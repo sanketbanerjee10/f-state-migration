@@ -12,7 +12,6 @@ import {
   type ZoneInputOptions,
 } from './DualJoystickInput';
 import type { ControlSettings } from './ControlSettings';
-import { renderGameScene } from '../rendering/Renderer';
 import { getArenaBackgroundCacheMetrics } from '../arenas/core/ArenaRenderer';
 import { EMPTY_RENDER_LAYERS, type RenderLayers } from '../rendering/RenderScene';
 import {
@@ -40,6 +39,12 @@ import {
   type GamePerformanceUiTimings,
   type GamePerformanceCanvasMetrics,
 } from './GamePerformanceDiagnostics';
+import type { ArenaRendererInterface } from '../rendering/ArenaRendererInterface';
+import { Canvas2DArenaRenderer } from '../rendering/Canvas2DArenaRenderer';
+import {
+  loadArenaRendererMode,
+  resolveArenaRendererMode,
+} from '../rendering/ArenaRendererSettings';
 
 export interface PlayerPosition {
   readonly x: number;
@@ -52,7 +57,8 @@ export interface GameDiagnostics {
 }
 
 export class GameEngine {
-  private context: CanvasRenderingContext2D | null = null;
+  private readonly renderer: ArenaRendererInterface;
+  private readonly requestedArenaRendererMode: '2d' | '3d';
   private animationFrameId: number | null = null;
   private previousFrameTime: number | null = null;
   private fpsWindowStart: number | null = null;
@@ -93,21 +99,24 @@ export class GameEngine {
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly onDiagnostics?: (diagnostics: GameDiagnostics) => void,
-  ) {}
+  ) {
+    this.requestedArenaRendererMode = resolveArenaRendererMode(
+      'standard',
+      loadArenaRendererMode(),
+    );
+    // 3D is opt-in only in later migration phases. Campaign and all future
+    // unavailable renderers continue to use this existing 2D implementation.
+    this.renderer = new Canvas2DArenaRenderer(canvas);
+  }
 
   initialize(mobileControls?: {
     readonly movement: HTMLElement;
     readonly aim: HTMLElement;
   }): void {
     this.assertNotDestroyed();
-    if (this.context) return;
+    if (this.renderer.initialized) return;
 
-    const context = this.canvas.getContext('2d', { alpha: false });
-    if (!context) {
-      throw new Error('Canvas 2D rendering is unavailable in this browser.');
-    }
-
-    this.context = context;
+    this.renderer.init();
     this.keyboardInput.attach(this.canvas, window);
     this.mouseAimInput.attach(this.canvas, this.handleMousePosition);
     this.canvas.addEventListener('pointerdown', this.handleCanvasPointerDown);
@@ -130,7 +139,7 @@ export class GameEngine {
 
   resize(width: number, height: number, devicePixelRatio: number): void {
     this.assertNotDestroyed();
-    if (!this.context) {
+    if (!this.renderer.initialized) {
       throw new Error('Initialize the game renderer before resizing it.');
     }
     if (
@@ -168,8 +177,11 @@ export class GameEngine {
     const backingHeight = Math.max(1, Math.round(height * this.pixelRatio));
     const dimensionsChanged =
       this.canvas.width !== backingWidth || this.canvas.height !== backingHeight;
-    if (this.canvas.width !== backingWidth) this.canvas.width = backingWidth;
-    if (this.canvas.height !== backingHeight) this.canvas.height = backingHeight;
+    this.renderer.resize({
+      cssWidth: width,
+      cssHeight: height,
+      devicePixelRatio: devicePixelRatio,
+    });
     if (dimensionsChanged && this.performanceRecorder) {
       this.performanceCanvasResizeCount += 1;
     }
@@ -189,7 +201,7 @@ export class GameEngine {
 
   start(): void {
     this.assertNotDestroyed();
-    if (!this.context) {
+    if (!this.renderer.initialized) {
       throw new Error('Initialize the game renderer before starting it.');
     }
 
@@ -217,7 +229,7 @@ export class GameEngine {
 
   resume(): void {
     this.assertNotDestroyed();
-    if (!this.context) {
+    if (!this.renderer.initialized) {
       throw new Error('Initialize the game renderer before resuming it.');
     }
 
@@ -242,6 +254,9 @@ export class GameEngine {
   ): void {
     this.assertNotDestroyed();
     this.gameMode = gameMode;
+    // This remains 2D in Phase 1. The resolved mode is calculated here so a
+    // future renderer implementation can switch without changing simulation.
+    void resolveArenaRendererMode(gameMode, this.requestedArenaRendererMode);
     this.setInputEnabled(false);
     this.mobileMovement = { x: 0, y: 0 };
     this.simulatedSeconds = 0;
@@ -489,7 +504,7 @@ export class GameEngine {
     this.motionPreferenceListener = null;
     this.performanceRecorder = null;
     this.performanceTimings = null;
-    this.context = null;
+    this.renderer.dispose();
     this.isDestroyed = true;
   }
 
@@ -665,16 +680,7 @@ export class GameEngine {
   private getWorldPosition(
     position: ClientPointerPosition,
   ): PlayerPosition | null {
-    if (this.cssWidth <= 0 || this.cssHeight <= 0) return null;
-
-    const bounds = this.canvas.getBoundingClientRect();
-    if (bounds.width <= 0 || bounds.height <= 0) return null;
-
-    const logicalSize = this.getLogicalViewportSize(this.cssWidth, this.cssHeight);
-    return {
-      x: ((position.x - bounds.left) / bounds.width) * logicalSize.width,
-      y: ((position.y - bounds.top) / bounds.height) * logicalSize.height,
-    };
+    return this.renderer.screenToWorld(position.x, position.y);
   }
 
   private readonly handleMobileMovement = (movement: JoystickVector): void => {
@@ -717,32 +723,15 @@ export class GameEngine {
   }
 
   private render(): void {
-    if (!this.context || this.cssWidth <= 0 || this.cssHeight <= 0) return;
-
-    const context = this.context;
-    const backingWidth = this.canvas.width;
-    const backingHeight = this.canvas.height;
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.fillStyle = '#17201e';
-    context.fillRect(0, 0, backingWidth, backingHeight);
-
-    const scale = this.getViewportScale(this.cssWidth, this.cssHeight);
-    const viewportWidth = this.cssWidth / scale;
-    const viewportHeight = this.cssHeight / scale;
-    context.setTransform(
-      this.pixelRatio * scale,
-      0,
-      0,
-      this.pixelRatio * scale,
-      0,
-      0,
-    );
-    renderGameScene(
-      context,
-      viewportWidth,
-      viewportHeight,
-      this.prefersReducedMotion ? 0 : this.simulatedSeconds,
+    if (!this.renderer.initialized || this.cssWidth <= 0 || this.cssHeight <= 0) return;
+    const state = this.gameState
+      ? createGameStateSnapshot(this.gameState)
+      : null;
+    if (!state) return;
+    this.renderer.render(
+      state,
       this.renderLayers,
+      this.prefersReducedMotion ? 0 : this.simulatedSeconds,
       this.performanceTimings ?? undefined,
     );
   }
