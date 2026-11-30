@@ -6,6 +6,7 @@ import {
 
 export type TouchControlsSetting = 'auto' | 'always' | 'never';
 export type HudDensitySetting = 'compact' | 'standard';
+export type ArenaRendererSetting = '2d' | '3d';
 
 export function resolveTouchControlsInputMode(
   setting: TouchControlsSetting,
@@ -82,6 +83,7 @@ export interface GameSettings {
   readonly musicVolume: number;
   readonly soundVolume: number;
   readonly touchControlSettings: ControlSettings;
+  readonly arenaRenderer: ArenaRendererSetting;
 }
 
 export const DEFAULT_GAME_SETTINGS: GameSettings = {
@@ -94,6 +96,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
   musicVolume: 0.5,
   soundVolume: 0.5,
   touchControlSettings: DEFAULT_CONTROL_SETTINGS,
+  arenaRenderer: '2d',
 };
 
 const GAME_SETTINGS_KEY = 'state565.game.settings.v1';
@@ -135,6 +138,9 @@ export function loadGameSettings(storage: Pick<Storage, 'getItem'>): GameSetting
     (settings.touchControls !== 'auto' &&
       settings.touchControls !== 'always' &&
       settings.touchControls !== 'never') ||
+    (settings.arenaRenderer !== undefined &&
+      settings.arenaRenderer !== '2d' &&
+      settings.arenaRenderer !== '3d') ||
     (settings.hudDensity !== 'compact' &&
       settings.hudDensity !== 'standard') ||
     !isGameKeyBindings(keyBindings) ||
@@ -166,6 +172,7 @@ export function loadGameSettings(storage: Pick<Storage, 'getItem'>): GameSetting
     touchControlSettings: normalizeControlSettings(
       settings.touchControlSettings ?? {},
     ),
+    arenaRenderer: settings.arenaRenderer === '3d' ? '3d' : '2d',
   };
 }
 

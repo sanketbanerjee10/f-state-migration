@@ -48,6 +48,7 @@ describe('game settings persistence', () => {
         layout: 'left',
         baseOpacity: 32,
       },
+      arenaRenderer: '2d' as const,
     };
 
     saveGameSettings(storage, settings);

@@ -50,6 +50,7 @@ import {
 import { useGameSettings } from './useGameSettings';
 import { useGamePlayerAuth } from './GamePlayerAuthProvider';
 import './game-canvas.css';
+import { saveArenaRendererMode } from '@/game/rendering/ArenaRendererSettings';
 
 interface TutorialBaseline {
   readonly playerX: number;
@@ -295,6 +296,17 @@ export function GameCanvas({
   useEffect(() => {
     engineRef.current?.setKeyBindings(settings.keyBindings);
   }, [settings.keyBindings]);
+
+  useEffect(() => {
+    engineRef.current?.setArenaRendererMode(settings.arenaRenderer);
+    if (typeof window !== 'undefined') {
+      try {
+        saveArenaRendererMode(window.localStorage, settings.arenaRenderer);
+      } catch {
+        // A blocked localStorage should not interrupt the renderer switch.
+      }
+    }
+  }, [settings.arenaRenderer]);
 
   useEffect(() => {
     const container = containerRef.current;

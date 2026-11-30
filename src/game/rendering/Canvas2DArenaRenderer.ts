@@ -13,6 +13,10 @@ export class Canvas2DArenaRenderer implements ArenaRendererInterface {
 
   constructor(private readonly canvas: HTMLCanvasElement) {}
 
+  get eventElement(): HTMLCanvasElement {
+    return this.canvas;
+  }
+
   get initialized(): boolean {
     return this.context !== null;
   }

@@ -41,6 +41,7 @@ import {
 } from './GamePerformanceDiagnostics';
 import type { ArenaRendererInterface } from '../rendering/ArenaRendererInterface';
 import { Canvas2DArenaRenderer } from '../rendering/Canvas2DArenaRenderer';
+import { ThreeArenaRenderer } from '../rendering/three/ThreeArenaRenderer';
 import {
   loadArenaRendererMode,
   resolveArenaRendererMode,
@@ -57,8 +58,8 @@ export interface GameDiagnostics {
 }
 
 export class GameEngine {
-  private readonly renderer: ArenaRendererInterface;
-  private readonly requestedArenaRendererMode: '2d' | '3d';
+  private renderer: ArenaRendererInterface;
+  private requestedArenaRendererMode: '2d' | '3d';
   private animationFrameId: number | null = null;
   private previousFrameTime: number | null = null;
   private fpsWindowStart: number | null = null;
@@ -104,9 +105,9 @@ export class GameEngine {
       'standard',
       loadArenaRendererMode(),
     );
-    // 3D is opt-in only in later migration phases. Campaign and all future
-    // unavailable renderers continue to use this existing 2D implementation.
-    this.renderer = new Canvas2DArenaRenderer(canvas);
+    this.renderer = this.requestedArenaRendererMode === '3d'
+      ? new ThreeArenaRenderer(canvas)
+      : new Canvas2DArenaRenderer(canvas);
   }
 
   initialize(mobileControls?: {
@@ -116,11 +117,21 @@ export class GameEngine {
     this.assertNotDestroyed();
     if (this.renderer.initialized) return;
 
-    this.renderer.init();
-    this.keyboardInput.attach(this.canvas, window);
-    this.mouseAimInput.attach(this.canvas, this.handleMousePosition);
-    this.canvas.addEventListener('pointerdown', this.handleCanvasPointerDown);
-    this.canvas.addEventListener('contextmenu', this.handleCanvasContextMenu);
+    try {
+      this.renderer.init();
+    } catch (error) {
+      if (this.renderer instanceof ThreeArenaRenderer) {
+        this.renderer.dispose();
+        this.renderer = new Canvas2DArenaRenderer(this.canvas);
+        this.renderer.init();
+      } else {
+        throw error;
+      }
+    }
+    this.keyboardInput.attach(this.renderer.eventElement, window);
+    this.mouseAimInput.attach(this.renderer.eventElement, this.handleMousePosition);
+    this.renderer.eventElement.addEventListener('pointerdown', this.handleCanvasPointerDown);
+    this.renderer.eventElement.addEventListener('contextmenu', this.handleCanvasContextMenu);
     if (mobileControls) this.setMobileControls(mobileControls);
     this.keyboardInput.setEnabled(false);
     this.mouseAimInput.setEnabled(false);
@@ -254,9 +265,10 @@ export class GameEngine {
   ): void {
     this.assertNotDestroyed();
     this.gameMode = gameMode;
-    // This remains 2D in Phase 1. The resolved mode is calculated here so a
-    // future renderer implementation can switch without changing simulation.
-    void resolveArenaRendererMode(gameMode, this.requestedArenaRendererMode);
+    this.ensureRendererMode(resolveArenaRendererMode(
+      gameMode,
+      this.requestedArenaRendererMode,
+    ));
     this.setInputEnabled(false);
     this.mobileMovement = { x: 0, y: 0 };
     this.simulatedSeconds = 0;
@@ -381,6 +393,16 @@ export class GameEngine {
     this.keyboardInput.setKeyBindings(keyBindings);
   }
 
+  setArenaRendererMode(mode: '2d' | '3d'): void {
+    this.assertNotDestroyed();
+    this.requestedArenaRendererMode = mode;
+    if (!this.renderer.initialized) return;
+    this.ensureRendererMode(resolveArenaRendererMode(
+      this.gameMode,
+      mode,
+    ));
+  }
+
   setMobileControls(controls: {
     readonly movement: HTMLElement;
     readonly aim: HTMLElement;
@@ -486,10 +508,11 @@ export class GameEngine {
     if (this.isDestroyed) return;
 
     this.pause();
+    const eventElement = this.renderer.eventElement;
     this.keyboardInput.detach();
     this.mouseAimInput.detach();
-    this.canvas.removeEventListener('pointerdown', this.handleCanvasPointerDown);
-    this.canvas.removeEventListener('contextmenu', this.handleCanvasContextMenu);
+    eventElement.removeEventListener('pointerdown', this.handleCanvasPointerDown);
+    eventElement.removeEventListener('contextmenu', this.handleCanvasContextMenu);
     this.dualJoystickInput.detach();
     this.mobileControlElements = null;
     this.mobileMovement = { x: 0, y: 0 };
@@ -696,6 +719,51 @@ export class GameEngine {
     this.refreshRenderLayers();
     this.render();
   };
+
+  private ensureRendererMode(mode: '2d' | '3d'): void {
+    const isThree = this.renderer instanceof ThreeArenaRenderer;
+    if ((mode === '3d' && isThree) || (mode === '2d' && !isThree)) {
+      if (!this.renderer.initialized) this.renderer.init();
+      return;
+    }
+
+    const previousEventElement = this.renderer.eventElement;
+    this.keyboardInput.detach();
+    this.mouseAimInput.detach();
+    previousEventElement.removeEventListener('pointerdown', this.handleCanvasPointerDown);
+    previousEventElement.removeEventListener('contextmenu', this.handleCanvasContextMenu);
+    this.renderer.dispose();
+
+    this.renderer = mode === '3d'
+      ? new ThreeArenaRenderer(this.canvas)
+      : new Canvas2DArenaRenderer(this.canvas);
+    try {
+      this.renderer.init();
+    } catch (error) {
+      if (mode === '3d') {
+        this.renderer.dispose();
+        this.renderer = new Canvas2DArenaRenderer(this.canvas);
+        this.renderer.init();
+      } else {
+        throw error;
+      }
+    }
+
+    this.keyboardInput.attach(this.renderer.eventElement, window);
+    this.mouseAimInput.attach(this.renderer.eventElement, this.handleMousePosition);
+    this.renderer.eventElement.addEventListener('pointerdown', this.handleCanvasPointerDown);
+    this.renderer.eventElement.addEventListener('contextmenu', this.handleCanvasContextMenu);
+
+    if (this.cssWidth > 0 && this.cssHeight > 0) {
+      this.renderer.resize({
+        cssWidth: this.cssWidth,
+        cssHeight: this.cssHeight,
+        devicePixelRatio: this.pixelRatio,
+      });
+    }
+    this.refreshRenderLayers();
+    this.render();
+  }
 
   private refreshRenderLayers(performanceTimings?: GamePerformanceTimings): void {
     const startedAt = performanceTimings ? performance.now() : 0;

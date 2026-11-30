@@ -276,6 +276,35 @@ export function GameSettingsPanel({
               <div className="settings-card-grid">
                 <section className="settings-card">
                   <div className="settings-card-heading">
+                    <span className="settings-card-icon">◫</span>
+                    <div>
+                      <h3>Survival renderer</h3>
+                      <p>Choose 2D or the 3D vertical slice</p>
+                    </div>
+                  </div>
+                  <div className="settings-choice-row" role="group" aria-label="Survival renderer">
+                    {([
+                      ['2d', '2D'],
+                      ['3d', '3D'],
+                    ] as const).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        className="settings-choice"
+                        aria-pressed={settings.arenaRenderer === value}
+                        onClick={() => onChange({ ...settings, arenaRenderer: value })}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="settings-card-footnote">
+                    Campaign and Siege always use 2D.
+                  </p>
+                </section>
+
+                <section className="settings-card">
+                  <div className="settings-card-heading">
                     <span className="settings-card-icon">☷</span>
                     <div>
                       <h3>{t('game.settings.touchControls')}</h3>

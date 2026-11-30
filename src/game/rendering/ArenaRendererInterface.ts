@@ -12,6 +12,7 @@ export interface ArenaRenderSize {
 
 export interface ArenaRendererInterface {
   readonly initialized: boolean;
+  readonly eventElement: HTMLCanvasElement;
   init(): void;
   resize(size: ArenaRenderSize): void;
   render(
