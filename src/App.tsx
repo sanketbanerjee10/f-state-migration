@@ -28,6 +28,13 @@ const About565 = lazy(() =>
 const GamePage = lazy(() =>
   import('./pages/game/GamePage').then((module) => ({ default: module.GamePage })),
 );
+const ThreeStressTestPage = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/game/ThreeStressTestPage').then((module) => ({
+        default: module.ThreeStressTestPage,
+      })),
+    )
+  : null;
 const WelcomePage = lazy(() =>
   import('./pages/WelcomePage').then((module) => ({ default: module.WelcomePage })),
 );
@@ -55,6 +62,9 @@ function App() {
           <Route path="/about-565" component={About565} />
 
           {/* Isolated 565 Zombie Survival entry point */}
+          {ThreeStressTestPage && (
+            <Route path="/game/3d-stress-test" component={ThreeStressTestPage} />
+          )}
           <Route path="/game" component={GamePage} />
 
           {/* Public Application Tracker routes */}

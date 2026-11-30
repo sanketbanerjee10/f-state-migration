@@ -49,6 +49,7 @@
     "@types/node": "^25.3.3",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.0.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -90,6 +91,7 @@
     "partycles": "^1.2.6",
     "ppu-paddle-ocr": "6.6.1",
     "react-i18next": "^17.1.9",
-    "tesseract.js": "^7.0.0"
+    "tesseract.js": "^7.0.0",
+    "three": "0.187.0"
   }
 }
