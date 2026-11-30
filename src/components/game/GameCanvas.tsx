@@ -51,6 +51,7 @@ import { useGameSettings } from './useGameSettings';
 import { useGamePlayerAuth } from './GamePlayerAuthProvider';
 import './game-canvas.css';
 import { saveArenaRendererMode } from '@/game/rendering/ArenaRendererSettings';
+import type { ArenaRendererDiagnostics } from '@/game/rendering/ArenaRendererInterface';
 
 interface TutorialBaseline {
   readonly playerX: number;
@@ -108,6 +109,8 @@ export function GameCanvas({
   const [diagnosticsPanelExpanded, setDiagnosticsPanelExpanded] = useState(true);
   const [diagnostics, setDiagnostics] =
     useState<GamePerformanceSnapshot | null>(null);
+  const [rendererDiagnostics, setRendererDiagnostics] =
+    useState<ArenaRendererDiagnostics | null>(null);
   const [diagnosticThresholds, setDiagnosticThresholds] =
     useState<[number, number, number]>([16.7, 33, 50]);
   const [diagnosticsError, setDiagnosticsError] = useState<string | null>(null);
@@ -437,6 +440,11 @@ export function GameCanvas({
           };
         }
         setGameState(nextState);
+        setRendererDiagnostics(
+          import.meta.env.DEV
+            ? engine.getRendererDiagnostics()
+            : null,
+        );
         if (measureUiPoll) {
           engine.recordPerformanceUiPoll({
             snapshotBuildMs,
@@ -1354,6 +1362,12 @@ export function GameCanvas({
                 <span>Objects</span><strong>{diagnostics.counts.arenaObstacles} obstacles · {diagnostics.counts.militaryObjects} military · {diagnostics.counts.industrialObjects} industrial · {diagnostics.counts.contaminatedObjects} contaminated · {diagnostics.counts.destructibleObjects} destructible · {diagnostics.counts.movingObjects} moving</strong>
                 <span>Effects</span><strong>{diagnostics.counts.explosions} explosions · {diagnostics.counts.activeEffects} effects · {diagnostics.counts.hazards} hazards · {diagnostics.counts.items} items</strong>
                 <span>Canvas</span><strong>{diagnostics.canvasMetrics.width}×{diagnostics.canvasMetrics.height} backing · {diagnostics.canvasMetrics.cssWidth.toFixed(0)}×{diagnostics.canvasMetrics.cssHeight.toFixed(0)} CSS · DPR {diagnostics.canvasMetrics.devicePixelRatio.toFixed(2)} · {diagnostics.canvasMetrics.resizeCount} resizes</strong>
+                {rendererDiagnostics && (
+                  <>
+                    <span>3D renderer</span>
+                    <strong>{rendererDiagnostics.mode.toUpperCase()} · {rendererDiagnostics.drawCalls} draw calls · {rendererDiagnostics.triangles.toLocaleString()} triangles · {rendererDiagnostics.activeInstances} active instances · {rendererDiagnostics.instanceBufferCapacity} buffer slots · {rendererDiagnostics.bufferGrowthCount} buffer growths · context {rendererDiagnostics.contextLost ? 'lost' : 'ready'}</strong>
+                  </>
+                )}
                 <span>Browser render pipeline</span><strong>Paint/raster/compositor/GPU per frame unavailable in-page; Paint Timing {diagnostics.browserMetrics.paintTimingSupport}; React commit not instrumented</strong>
                   </div>
                   <div className="game-performance-thresholds">

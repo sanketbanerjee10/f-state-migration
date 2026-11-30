@@ -1,11 +1,13 @@
 import * as THREE from 'three';
-import type { GameItemType, GameStateSnapshot, ZombieType } from '../../core/GameState';
+import type { GameItemType, GameState, GameStateSnapshot, ZombieType } from '../../core/GameState';
 import type { GamePerformanceTimings } from '../../core/GamePerformanceDiagnostics';
 import type { RenderLayers } from '../RenderScene';
 import type { ArenaRendererInterface, ArenaRenderSize } from '../ArenaRendererInterface';
 import { THREE_STRESS_CONFIG } from './ThreeStressConfig';
 import { getThreeFacingRotation, simulationToWorld, worldToSimulation } from './ThreeArenaCoordinates';
 import { ITEM_VISUAL_REGISTRY, ZOMBIE_VISUAL_REGISTRY, getEliteRingColor } from './ThreeVisualRegistry';
+import type { ArenaRendererDiagnostics } from '../ArenaRendererInterface';
+import { THREE_ARENA_CONFIG } from './ThreeArenaConfig';
 
 const ZOMBIE_TYPES: readonly ZombieType[] = [
   'walker', 'runner', 'spitter', 'swarm', 'armoured',
@@ -44,6 +46,9 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private arenaWidth = 960;
   private arenaHeight = 540;
   private contextLost = false;
+  private bufferGrowthCount = 0;
+  private readonly zombieCounts: Record<string, number> = Object.create(null);
+  private readonly itemCounts: Record<string, number> = Object.create(null);
   private readonly matrix = new THREE.Object3D();
   private readonly raycaster = new THREE.Raycaster();
   private readonly pointer = new THREE.Vector2();
@@ -100,10 +105,10 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     light.position.set(180, 420, 260);
     this.scene.add(light);
     this.camera = new THREE.PerspectiveCamera(
-      THREE_STRESS_CONFIG.fieldOfViewDegrees,
+      THREE_ARENA_CONFIG.fieldOfViewDegrees,
       1,
-      1,
-      3000,
+      THREE_ARENA_CONFIG.nearClip,
+      THREE_ARENA_CONFIG.farClip,
     );
 
     this.floor = new THREE.Mesh(
@@ -128,7 +133,10 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.gun.position.y = 18;
     this.scene.add(this.gun);
 
-    for (const type of [...ZOMBIE_TYPES, ...BOSS_TYPES]) {
+    for (const type of ZOMBIE_TYPES) {
+      this.zombieCounts[type] = 0;
+    }
+    for (const type of BOSS_TYPES) {
       const visual = ZOMBIE_VISUAL_REGISTRY[type];
       const mesh = this.createInstancedMesh(
         this.createGeometry(visual.geometry),
@@ -239,47 +247,49 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     if (!this.initialized || !this.webglCanvas) return;
     this.cssWidth = size.cssWidth;
     this.cssHeight = size.cssHeight;
-    this.renderer!.setPixelRatio(Math.min(size.devicePixelRatio, THREE_STRESS_CONFIG.maxPixelRatio));
+    this.renderer!.setPixelRatio(Math.min(size.devicePixelRatio, THREE_ARENA_CONFIG.maxPixelRatio));
     this.renderer!.setSize(size.cssWidth, size.cssHeight, false);
     this.webglCanvas.style.width = `${size.cssWidth}px`;
     this.webglCanvas.style.height = `${size.cssHeight}px`;
     this.camera!.aspect = size.cssWidth / size.cssHeight;
-    const pitch = THREE_STRESS_CONFIG.cameraPitchDegreesFromHorizontal * Math.PI / 180;
+    const pitch = THREE_ARENA_CONFIG.cameraPitchDegreesFromHorizontal * Math.PI / 180;
     const horizontalFit = (this.arenaWidth / 2) /
       (Math.tan(THREE.MathUtils.degToRad(
-        THREE_STRESS_CONFIG.fieldOfViewDegrees / 2,
+        THREE_ARENA_CONFIG.fieldOfViewDegrees / 2,
       )) * this.camera!.aspect);
     const verticalFit = (this.arenaHeight / 2) /
       Math.tan(THREE.MathUtils.degToRad(
-        THREE_STRESS_CONFIG.fieldOfViewDegrees / 2,
+        THREE_ARENA_CONFIG.fieldOfViewDegrees / 2,
       ));
-    const distance = Math.max(horizontalFit, verticalFit) * 1.08;
+    const distance = Math.max(horizontalFit, verticalFit) *
+      THREE_ARENA_CONFIG.cameraFitMargin;
     this.camera!.position.set(0, Math.sin(pitch) * distance, Math.cos(pitch) * distance);
     this.camera!.lookAt(0, 0, 0);
     this.camera!.updateProjectionMatrix();
   }
 
   render(
-    state: GameStateSnapshot,
+    state: GameStateSnapshot | GameState,
     _layers: RenderLayers,
     _alpha: number,
     _performanceTimings?: GamePerformanceTimings,
   ): void {
     if (!this.initialized || this.contextLost) return;
-    this.arenaWidth = state.arenaWidth;
-    this.arenaHeight = state.arenaHeight;
-    this.updateFloor(state);
-    this.updatePlayer(state);
-    this.updateZombies(state);
-    this.updateItems(state);
-    this.updateProjectiles(state);
-    this.updateHazards(state);
-    this.updateImpacts(state);
-    this.updateTurrets(state);
-    this.updateObstacles(state);
-    this.updateMilitaryObjects(state);
-    this.updateContaminatedObjects(state);
-    this.updateFeedback(state);
+    const renderState = state as unknown as GameStateSnapshot;
+    this.arenaWidth = renderState.arenaWidth;
+    this.arenaHeight = renderState.arenaHeight;
+    this.updateFloor(renderState);
+    this.updatePlayer(renderState);
+    this.updateZombies(renderState);
+    this.updateItems(renderState);
+    this.updateProjectiles(renderState);
+    this.updateHazards(renderState);
+    this.updateImpacts(renderState);
+    this.updateTurrets(renderState);
+    this.updateObstacles(renderState);
+    this.updateMilitaryObjects(renderState);
+    this.updateContaminatedObjects(renderState);
+    this.updateFeedback(renderState);
     this.renderer!.render(this.scene!, this.camera!);
   }
 
@@ -299,6 +309,58 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       { width: this.arenaWidth, height: this.arenaHeight },
     );
   }
+
+  getDiagnostics = (): ArenaRendererDiagnostics => {
+    if (!this.renderer) {
+      return {
+        mode: '3d',
+        drawCalls: 0,
+        triangles: 0,
+        activeInstances: 0,
+        instanceBufferCapacity: 0,
+        bufferGrowthCount: this.bufferGrowthCount,
+        contextLost: this.contextLost,
+        pixelRatio: 1,
+        cssWidth: this.cssWidth,
+        cssHeight: this.cssHeight,
+      };
+    }
+
+    let activeInstances = 0;
+    let instanceBufferCapacity = 0;
+    for (const mesh of [
+      ...this.zombieMeshes.values(),
+      ...this.itemMeshes.values(),
+      this.eliteRings,
+      this.healthBars,
+      this.projectiles,
+      this.hazards,
+      this.impacts,
+      this.turrets,
+      this.obstacles,
+      this.barrels,
+      this.militaryObjects,
+      this.contaminatedObjects,
+      this.damageNumbers,
+      this.collectionEffects,
+    ]) {
+      if (!mesh) continue;
+      activeInstances += mesh.count;
+      instanceBufferCapacity += mesh.instanceMatrix.array.length / 16;
+    }
+    return {
+      mode: '3d',
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      activeInstances,
+      instanceBufferCapacity,
+      bufferGrowthCount: this.bufferGrowthCount,
+      contextLost: this.contextLost,
+      pixelRatio: this.renderer.getPixelRatio(),
+      cssWidth: this.cssWidth,
+      cssHeight: this.cssHeight,
+    };
+  };
 
   dispose(): void {
     if (this.webglCanvas) {
@@ -324,6 +386,25 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.renderer = null;
     this.scene = null;
     this.camera = null;
+    this.floor = null;
+    this.player = null;
+    this.gun = null;
+    this.zombieMeshes.clear();
+    this.itemMeshes.clear();
+    this.eliteRings = null;
+    this.healthBars = null;
+    this.projectiles = null;
+    this.hazards = null;
+    this.impacts = null;
+    this.turrets = null;
+    this.obstacles = null;
+    this.barrels = null;
+    this.militaryObjects = null;
+    this.contaminatedObjects = null;
+    this.damageNumbers = null;
+    this.collectionEffects = null;
+    this.contextLost = false;
+    this.bufferGrowthCount = 0;
   }
 
   private createInstancedMesh(
@@ -368,6 +449,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       mesh.material,
       capacity,
     );
+    this.bufferGrowthCount += 1;
     replacement.count = 0;
     replacement.frustumCulled = false;
     this.scene!.remove(mesh);
@@ -409,7 +491,9 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   }
 
   private updateZombies(state: GameStateSnapshot): void {
-    const counts = new Map<string, number>();
+    for (const type of [...ZOMBIE_TYPES, ...BOSS_TYPES]) {
+      this.zombieCounts[type] = 0;
+    }
     let eliteIndex = 0;
     let healthIndex = 0;
     for (const zombie of state.zombies) {
@@ -423,8 +507,8 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       }
       let mesh = this.zombieMeshes.get(visualType);
       if (!mesh) continue;
-      const index = counts.get(visualType) ?? 0;
-      counts.set(visualType, index + 1);
+      const index = this.zombieCounts[visualType] ?? 0;
+      this.zombieCounts[visualType] = index + 1;
       mesh = this.growInstancedMesh(mesh, index + 1);
       this.zombieMeshes.set(visualType, mesh);
       const world = simulationToWorld(zombie.x, zombie.y, {
@@ -466,7 +550,16 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
         healthIndex += 1;
       }
     }
-    for (const [type, count] of counts) {
+    for (const type of ZOMBIE_TYPES) {
+      const count = this.zombieCounts[type];
+      const mesh = this.zombieMeshes.get(type);
+      if (mesh) {
+        mesh.count = count;
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
+    for (const type of BOSS_TYPES) {
+      const count = this.zombieCounts[type];
       const mesh = this.zombieMeshes.get(type);
       if (mesh) {
         mesh.count = count;
@@ -474,7 +567,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       }
     }
     for (const [type, mesh] of this.zombieMeshes) {
-      if (!counts.has(type)) mesh.count = 0;
+      if (this.zombieCounts[type] === 0) mesh.count = 0;
     }
     if (this.eliteRings) {
       this.eliteRings.count = eliteIndex;
@@ -487,12 +580,14 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   }
 
   private updateItems(state: GameStateSnapshot): void {
-    const counts = new Map<string, number>();
+    for (const type of ITEM_TYPES) {
+      this.itemCounts[type] = 0;
+    }
     for (const item of state.items) {
       let mesh = this.itemMeshes.get(item.type);
       if (!mesh) continue;
-      const index = counts.get(item.type) ?? 0;
-      counts.set(item.type, index + 1);
+      const index = this.itemCounts[item.type] ?? 0;
+      this.itemCounts[item.type] = index + 1;
       mesh = this.growInstancedMesh(mesh, index + 1);
       this.itemMeshes.set(item.type, mesh);
       const world = simulationToWorld(item.x, item.y, {
@@ -504,7 +599,8 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       mesh.setMatrixAt(index, this.matrix.matrix);
       void visual;
     }
-    for (const [type, count] of counts) {
+    for (const type of ITEM_TYPES) {
+      const count = this.itemCounts[type];
       const mesh = this.itemMeshes.get(type);
       if (mesh) {
         mesh.count = count;
@@ -512,7 +608,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       }
     }
     for (const [type, mesh] of this.itemMeshes) {
-      if (!counts.has(type)) mesh.count = 0;
+      if (this.itemCounts[type] === 0) mesh.count = 0;
     }
   }
 

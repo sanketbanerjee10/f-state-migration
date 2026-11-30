@@ -30,4 +30,16 @@ describe('Three.js simulation boundary', () => {
       }
     }
   });
+
+  it('renders the live authoritative state without frame snapshots', () => {
+    const engine = readFileSync(
+      resolve(process.cwd(), 'src/game/core/GameEngine.ts'),
+      'utf8',
+    );
+    const renderMethod = engine.slice(
+      engine.indexOf('private render(): void'),
+    );
+    expect(renderMethod).toContain('this.gameState');
+    expect(renderMethod).not.toContain('createGameStateSnapshot');
+  });
 });

@@ -39,7 +39,10 @@ import {
   type GamePerformanceUiTimings,
   type GamePerformanceCanvasMetrics,
 } from './GamePerformanceDiagnostics';
-import type { ArenaRendererInterface } from '../rendering/ArenaRendererInterface';
+import type {
+  ArenaRendererDiagnostics,
+  ArenaRendererInterface,
+} from '../rendering/ArenaRendererInterface';
 import { Canvas2DArenaRenderer } from '../rendering/Canvas2DArenaRenderer';
 import { ThreeArenaRenderer } from '../rendering/three/ThreeArenaRenderer';
 import {
@@ -358,6 +361,10 @@ export class GameEngine {
     this.performanceRecorder?.setCanvasMetrics(this.getPerformanceCanvasMetrics());
     this.updatePerformanceBackgroundCacheMetrics();
     return this.performanceRecorder?.getSnapshot() ?? null;
+  }
+
+  getRendererDiagnostics(): ArenaRendererDiagnostics | null {
+    return this.renderer.getDiagnostics?.() ?? null;
   }
 
   recordPerformanceUiPoll(
@@ -792,12 +799,9 @@ export class GameEngine {
 
   private render(): void {
     if (!this.renderer.initialized || this.cssWidth <= 0 || this.cssHeight <= 0) return;
-    const state = this.gameState
-      ? createGameStateSnapshot(this.gameState)
-      : null;
-    if (!state) return;
+    if (!this.gameState) return;
     this.renderer.render(
-      state,
+      this.gameState,
       this.renderLayers,
       this.prefersReducedMotion ? 0 : this.simulatedSeconds,
       this.performanceTimings ?? undefined,
