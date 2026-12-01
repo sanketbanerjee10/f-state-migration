@@ -12,7 +12,7 @@ describe('third-person camera config', () => {
     const distances = getThirdPersonCameraDistances();
     expect(distances.distance).toBe(176);
     expect(distances.height).toBeCloseTo(96.8);
-    expect(distances.shoulder).toBeCloseTo(35.2);
+    expect(distances.shoulder).toBe(0);
   });
 
   it('normalizes yaw across every boundary', () => {
@@ -36,5 +36,9 @@ describe('third-person camera config', () => {
     expect(look.z - 270).toBeGreaterThan(0);
     expect(muzzle.x - 480).toBeCloseTo(12.0208, 3);
     expect(muzzle.z - 270).toBeCloseTo(12.0208, 3);
+  });
+
+  it('uses no shoulder offset for a centered camera', () => {
+    expect(getThirdPersonCameraDistances().shoulder).toBe(0);
   });
 });

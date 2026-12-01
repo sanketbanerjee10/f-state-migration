@@ -44,13 +44,14 @@
   z-index: 20;
   width: 32px;
   height: 32px;
-  border: 2px solid rgb(255 246 204 / 92%);
+  width: 32px;
+  height: 32px;
+  border: 5px solid #14231f;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  filter:
-    drop-shadow(0 1px 2px rgb(10 14 13 / 100%))
-    drop-shadow(0 0 5px rgb(246 215 128 / 60%));
+  filter: none;
+  box-shadow: 0 0 0 2px #f6d780;
 }
 
 .game-three-crosshair::before,
@@ -61,30 +62,32 @@
 }
 
 .game-three-crosshair::before {
-  top: 14px;
-  left: -9px;
-  width: 46px;
-  height: 2px;
-  background: #fff5c9;
+  top: 13px;
+  left: -8px;
+  width: 38px;
+  height: 5px;
+  background: #14231f;
+  box-shadow: 0 0 0 2px #7be0cb;
 }
 
 .game-three-crosshair::after {
-  top: -9px;
-  left: 14px;
-  width: 2px;
-  height: 46px;
-  background: #fff5c9;
+  top: -8px;
+  left: 13px;
+  width: 5px;
+  height: 38px;
+  background: #14231f;
+  box-shadow: 0 0 0 2px #7be0cb;
 }
 
 .game-three-crosshair span {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #fffdf0;
-  box-shadow: 0 0 8px #f6d780;
+  background: #f6d780;
+  box-shadow: 0 0 0 2px #14231f;
   transform: translate(-50%, -50%);
 }
 

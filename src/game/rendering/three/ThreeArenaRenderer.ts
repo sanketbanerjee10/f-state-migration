@@ -577,7 +577,11 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       state.player.aimAngle,
       THIRD_PERSON_AIM_POINT_HEIGHT,
     );
-    this.camera!.lookAt(lookTarget.x, lookTarget.y, lookTarget.z);
+    this.camera!.lookAt(
+      lookTarget.x,
+      lookTarget.y - THIRD_PERSON_AIM_POINT_HEIGHT * 0.12,
+      lookTarget.z,
+    );
 
     this.crosshairWorld.set(
       world.x + forwardX * THIRD_PERSON_CAMERA_CONFIG.engagementDistance,
