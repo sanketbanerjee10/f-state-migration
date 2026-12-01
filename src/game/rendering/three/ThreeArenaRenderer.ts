@@ -48,6 +48,8 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private arenaHeight = 540;
   private contextLost = false;
   private zombieBlobShadow: THREE.InstancedMesh | null = null;
+  private zombieMarkers: THREE.InstancedMesh | null = null;
+  private zombieEyes: THREE.InstancedMesh | null = null;
   private bufferGrowthCount = 0;
   private readonly cameraTargetPosition = new THREE.Vector3();
   private readonly cameraForward = new THREE.Vector3();
@@ -145,13 +147,20 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     for (const type of ZOMBIE_TYPES) {
       this.zombieCounts[type] = 0;
     }
-    for (const type of BOSS_TYPES) {
+    for (const type of [...ZOMBIE_TYPES, ...BOSS_TYPES]) {
       const visual = ZOMBIE_VISUAL_REGISTRY[type];
       const mesh = this.createInstancedMesh(
         this.createGeometry(visual.geometry),
         visual.color,
         36,
       );
+      if (mesh.material instanceof THREE.MeshLambertMaterial) {
+        mesh.material.dispose();
+        mesh.material = new THREE.MeshBasicMaterial({
+          color: visual.color,
+          toneMapped: false,
+        });
+      }
       this.scene.add(mesh);
       this.zombieMeshes.set(type, mesh);
     }
@@ -254,6 +263,18 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     });
     this.zombieBlobShadow.rotation.x = -Math.PI / 2;
     this.scene.add(this.zombieBlobShadow);
+
+    this.zombieMarkers = this.createInstancedMesh(
+      new THREE.ConeGeometry(7, 18, 8),
+      '#ffef9a',
+      36,
+    );
+    this.zombieMarkers.material = new THREE.MeshBasicMaterial({
+      color: '#ffef9a',
+      toneMapped: false,
+    });
+    this.zombieMarkers.frustumCulled = false;
+    this.scene.add(this.zombieMarkers);
 
     this.handleContextLost = (event) => {
       event.preventDefault();
@@ -428,6 +449,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.damageNumbers = null;
     this.collectionEffects = null;
     this.zombieBlobShadow = null;
+    this.zombieMarkers = null;
     this.contextLost = false;
     this.bufferGrowthCount = 0;
   }
@@ -646,6 +668,20 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
         getThreeFacingRotation(zombie.facingAngle),
       );
       mesh.setMatrixAt(index, this.matrix.matrix);
+      if (this.zombieMarkers) {
+        this.zombieMarkers.count = state.zombies.length;
+        this.setMatrix(
+          world.x,
+          visual.scale[1] * scale * 0.82,
+          world.z,
+          1,
+          1,
+          1,
+          getThreeFacingRotation(zombie.facingAngle),
+        );
+        this.zombieMarkers.setMatrixAt(zombieShadowIndex, this.matrix.matrix);
+        this.zombieMarkers.instanceMatrix.needsUpdate = true;
+      }
       if (zombie.isElite && this.eliteRings) {
         this.eliteRings = this.growInstancedMesh(
           this.eliteRings,
