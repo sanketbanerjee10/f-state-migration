@@ -1,6 +1,7 @@
 export interface ClientPointerPosition {
   readonly x: number;
   readonly y: number;
+  readonly movementX?: number;
 }
 
 export class MouseAimInput {
@@ -35,6 +36,10 @@ export class MouseAimInput {
   private readonly handleMouseMove = (event: Event): void => {
     if (!this.isEnabled) return;
     const mouseEvent = event as MouseEvent;
-    this.onPosition?.({ x: mouseEvent.clientX, y: mouseEvent.clientY });
+    this.onPosition?.({
+      x: mouseEvent.clientX,
+      y: mouseEvent.clientY,
+      movementX: mouseEvent.movementX,
+    });
   };
 }

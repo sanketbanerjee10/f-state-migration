@@ -41,6 +41,7 @@ export interface ZoneInputOptions {
   readonly movementAxis?: 'both' | 'horizontal';
   readonly movementMode?: 'joystick' | 'swipe';
   readonly onMovementDelta?: (deltaX: number) => void;
+  readonly onAimDelta?: (deltaX: number) => void;
   readonly positionStick: (
     stick: JoystickName,
     point: ControlPoint | null,
@@ -391,6 +392,12 @@ export class DualJoystickInput {
       this.updateMovementDrag(event);
     } else {
       this.updateJoystick(state === this.movement ? 'movement' : 'aim', event);
+      if (
+        state === this.aim &&
+        typeof event.movementX === 'number'
+      ) {
+        this.zoneOptions?.onAimDelta?.(event.movementX);
+      }
     }
   }
 

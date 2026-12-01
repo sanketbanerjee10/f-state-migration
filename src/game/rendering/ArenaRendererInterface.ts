@@ -35,6 +35,7 @@ export interface ArenaRendererInterface {
     performanceTimings?: GamePerformanceTimings,
   ): void;
   screenToWorld(clientX: number, clientY: number): { x: number; y: number } | null;
+  getCrosshairScreenPosition?: () => { x: number; y: number } | null;
   getDiagnostics?: () => ArenaRendererDiagnostics;
   dispose(): void;
 }

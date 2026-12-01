@@ -301,6 +301,42 @@ export function GameSettingsPanel({
                   <p className="settings-card-footnote">
                     Campaign and Siege always use 2D.
                   </p>
+                  {settings.arenaRenderer === '3d' && (
+                    <div className="settings-choice-row" style={{ marginTop: 12 }}>
+                      <label>
+                        Mouse sensitivity
+                        <input
+                          type="range"
+                          min="0.0005"
+                          max="0.02"
+                          step="0.0005"
+                          value={settings.mouseSensitivity}
+                          onChange={(event) =>
+                            onChange({
+                              ...settings,
+                              mouseSensitivity: Number(event.target.value),
+                            })
+                          }
+                        />
+                      </label>
+                      <label>
+                        Touch turn sensitivity
+                        <input
+                          type="range"
+                          min="0.001"
+                          max="0.02"
+                          step="0.001"
+                          value={settings.touchTurnSensitivity}
+                          onChange={(event) =>
+                            onChange({
+                              ...settings,
+                              touchTurnSensitivity: Number(event.target.value),
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  )}
                 </section>
 
                 <section className="settings-card">

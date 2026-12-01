@@ -111,6 +111,9 @@ export function GameCanvas({
     useState<GamePerformanceSnapshot | null>(null);
   const [rendererDiagnostics, setRendererDiagnostics] =
     useState<ArenaRendererDiagnostics | null>(null);
+  const [crosshairPosition, setCrosshairPosition] =
+    useState<{ x: number; y: number } | null>(null);
+  const [pointerLockPrompt, setPointerLockPrompt] = useState(false);
   const [diagnosticThresholds, setDiagnosticThresholds] =
     useState<[number, number, number]>([16.7, 33, 50]);
   const [diagnosticsError, setDiagnosticsError] = useState<string | null>(null);
@@ -301,7 +304,9 @@ export function GameCanvas({
   }, [settings.keyBindings]);
 
   useEffect(() => {
-    engineRef.current?.setArenaRendererMode(settings.arenaRenderer);
+    if (typeof engineRef.current?.setArenaRendererMode === 'function') {
+      engineRef.current.setArenaRendererMode(settings.arenaRenderer);
+    }
     if (typeof window !== 'undefined') {
       try {
         saveArenaRendererMode(window.localStorage, settings.arenaRenderer);
@@ -312,12 +317,26 @@ export function GameCanvas({
   }, [settings.arenaRenderer]);
 
   useEffect(() => {
+    if (typeof engineRef.current?.setTurnSensitivities === 'function') {
+      engineRef.current.setTurnSensitivities(
+        settings.mouseSensitivity,
+        settings.touchTurnSensitivity,
+      );
+    }
+  }, [settings.mouseSensitivity, settings.touchTurnSensitivity]);
+
+  useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
     const engine = new GameEngine(canvas);
     engineRef.current = engine;
+    if (typeof engine.setPointerLockLossHandler === 'function') {
+      engine.setPointerLockLossHandler(() => {
+        if (engineRef.current === engine) pauseRun();
+      });
+    }
 
     let observer: ResizeObserver | null = null;
     let resizeListenerAttached = false;
@@ -443,6 +462,11 @@ export function GameCanvas({
         setRendererDiagnostics(
           import.meta.env.DEV
             ? engine.getRendererDiagnostics()
+            : null,
+        );
+        setCrosshairPosition(
+          settings.arenaRenderer === '3d'
+            ? engine.getCrosshairScreenPosition()
             : null,
         );
         if (measureUiPoll) {
@@ -632,6 +656,9 @@ export function GameCanvas({
   const pauseRun = () => {
     pushGameMenuNavigationState('home');
     isActivelyPlayingRef.current = false;
+    if (typeof engineRef.current?.releasePointerLock === 'function') {
+      engineRef.current.releasePointerLock();
+    }
     engineRef.current?.pause();
     audioRef.current?.pauseGameplay();
     syncGameState();
@@ -644,6 +671,10 @@ export function GameCanvas({
     engineRef.current?.resume();
     setIsPaused(false);
     canvasRef.current?.focus();
+    const requested = typeof engineRef.current?.requestPointerLock === 'function'
+      ? engineRef.current.requestPointerLock()
+      : false;
+    setPointerLockPrompt(!requested);
   };
 
   const restartRun = () => {
@@ -1153,6 +1184,33 @@ export function GameCanvas({
       >
         {t('game.canvas.notSupported')}
       </canvas>
+      {crosshairPosition && settings.arenaRenderer === '3d' && (
+        <div
+          className="game-three-crosshair"
+          style={{
+            left: `${crosshairPosition.x}px`,
+            top: `${crosshairPosition.y}px`,
+          }}
+          aria-hidden="true"
+        >
+          <span />
+        </div>
+      )}
+      {pointerLockPrompt && settings.arenaRenderer === '3d' && (
+        <button
+          type="button"
+          className="game-pointer-lock-prompt"
+          onClick={() => {
+            setPointerLockPrompt(false);
+              const requested = typeof engineRef.current?.requestPointerLock === 'function'
+                ? engineRef.current.requestPointerLock()
+                : false;
+              setPointerLockPrompt(!requested);
+          }}
+        >
+          Click to continue
+        </button>
+      )}
       {shouldMountTouchControls && (
         <GameTouchControls
           rootRef={touchControlsRootRef}
@@ -1305,7 +1363,8 @@ export function GameCanvas({
           />
         </>
       )}
-      {import.meta.env.DEV && (
+      {import.meta.env.DEV &&
+        globalThis.localStorage.getItem('state565.game.debugPerformance') === '1' && (
         <aside className="game-performance-tools" aria-label="Developer performance tools">
           <button
             type="button"

@@ -49,6 +49,8 @@ describe('game settings persistence', () => {
         baseOpacity: 32,
       },
       arenaRenderer: '2d' as const,
+      mouseSensitivity: 0.0025,
+      touchTurnSensitivity: 0.006,
     };
 
     saveGameSettings(storage, settings);

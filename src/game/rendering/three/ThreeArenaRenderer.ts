@@ -8,6 +8,7 @@ import { getThreeFacingRotation, simulationToWorld, worldToSimulation } from './
 import { ITEM_VISUAL_REGISTRY, ZOMBIE_VISUAL_REGISTRY, getEliteRingColor } from './ThreeVisualRegistry';
 import type { ArenaRendererDiagnostics } from '../ArenaRendererInterface';
 import { THREE_ARENA_CONFIG } from './ThreeArenaConfig';
+import { getThirdPersonCameraDistances, THIRD_PERSON_CAMERA_CONFIG, THIRD_PERSON_AIM_POINT_HEIGHT } from './ThirdPersonCameraConfig';
 
 const ZOMBIE_TYPES: readonly ZombieType[] = [
   'walker', 'runner', 'spitter', 'swarm', 'armoured',
@@ -47,6 +48,12 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private arenaHeight = 540;
   private contextLost = false;
   private bufferGrowthCount = 0;
+  private readonly cameraTargetPosition = new THREE.Vector3();
+  private readonly cameraForward = new THREE.Vector3();
+  private readonly cameraRight = new THREE.Vector3();
+  private readonly crosshairWorld = new THREE.Vector3();
+  private readonly crosshairScreen = new THREE.Vector3();
+  private previousRenderTime = 0;
   private readonly zombieCounts: Record<string, number> = Object.create(null);
   private readonly itemCounts: Record<string, number> = Object.create(null);
   private readonly matrix = new THREE.Object3D();
@@ -252,19 +259,10 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.webglCanvas.style.width = `${size.cssWidth}px`;
     this.webglCanvas.style.height = `${size.cssHeight}px`;
     this.camera!.aspect = size.cssWidth / size.cssHeight;
-    const pitch = THREE_ARENA_CONFIG.cameraPitchDegreesFromHorizontal * Math.PI / 180;
-    const horizontalFit = (this.arenaWidth / 2) /
-      (Math.tan(THREE.MathUtils.degToRad(
-        THREE_ARENA_CONFIG.fieldOfViewDegrees / 2,
-      )) * this.camera!.aspect);
-    const verticalFit = (this.arenaHeight / 2) /
-      Math.tan(THREE.MathUtils.degToRad(
-        THREE_ARENA_CONFIG.fieldOfViewDegrees / 2,
-      ));
-    const distance = Math.max(horizontalFit, verticalFit) *
-      THREE_ARENA_CONFIG.cameraFitMargin;
-    this.camera!.position.set(0, Math.sin(pitch) * distance, Math.cos(pitch) * distance);
-    this.camera!.lookAt(0, 0, 0);
+    const portrait = size.cssWidth / size.cssHeight < THIRD_PERSON_CAMERA_CONFIG.portraitAspectRatio;
+    this.camera!.fov = portrait
+      ? THIRD_PERSON_CAMERA_CONFIG.portraitFovDegrees
+      : 60;
     this.camera!.updateProjectionMatrix();
   }
 
@@ -309,6 +307,16 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       { width: this.arenaWidth, height: this.arenaHeight },
     );
   }
+
+  getCrosshairScreenPosition = (): { x: number; y: number } | null => {
+    if (!this.initialized || !this.webglCanvas) return null;
+    this.crosshairWorld.project(this.camera!);
+    if (this.crosshairWorld.z < -1 || this.crosshairWorld.z > 1) return null;
+    return {
+      x: (this.crosshairWorld.x * 0.5 + 0.5) * this.cssWidth,
+      y: (-this.crosshairWorld.y * 0.5 + 0.5) * this.cssHeight,
+    };
+  };
 
   getDiagnostics = (): ArenaRendererDiagnostics => {
     if (!this.renderer) {
@@ -484,10 +492,139 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       width: state.arenaWidth,
       height: state.arenaHeight,
     });
-    this.player.position.set(world.x, 22, world.z);
+    this.player.position.set(world.x, THIRD_PERSON_CAMERA_CONFIG.playerHeight * 0.5, world.z);
     this.player.rotation.y = getThreeFacingRotation(state.player.aimAngle);
-    this.gun.position.set(world.x, 18, world.z);
+
+    const forwardX = Math.cos(state.player.aimAngle);
+    const forwardZ = Math.sin(state.player.aimAngle);
+    const rightX = -forwardZ;
+    const rightZ = forwardX;
+    const distances = getThirdPersonCameraDistances();
+
+    let cameraDistance = distances.distance;
+    const boundaryPadding = 24;
+    const cameraHalfWidth = state.arenaWidth / 2 - boundaryPadding;
+    const cameraHalfHeight = state.arenaHeight / 2 - boundaryPadding;
+
+    const playerWorldX = world.x;
+    const playerWorldZ = world.z;
+    let cameraX = playerWorldX - forwardX * cameraDistance + rightX * distances.shoulder;
+    let cameraZ = playerWorldZ - forwardZ * cameraDistance + rightZ * distances.shoulder;
+
+    for (const obstacle of state.arenaObstacles) {
+      const obstacleWorldX =
+        obstacle.xFraction * state.arenaWidth - state.arenaWidth / 2;
+      const obstacleWorldZ =
+        obstacle.yFraction * state.arenaHeight - state.arenaHeight / 2;
+      const left = obstacleWorldX - obstacle.width / 2 - 8;
+      const right = obstacleWorldX + obstacle.width / 2 + 8;
+      const top = obstacleWorldZ - obstacle.height / 2 - 8;
+      const bottom = obstacleWorldZ + obstacle.height / 2 + 8;
+      if (
+        this.segmentIntersectsRect(
+          playerWorldX,
+          playerWorldZ,
+          cameraX,
+          cameraZ,
+          left,
+          top,
+          right,
+          bottom,
+        )
+      ) {
+        cameraDistance = Math.max(
+          distances.distance * THIRD_PERSON_CAMERA_CONFIG.cameraPositionNearLimitMultiplier /
+            4,
+          cameraDistance * 0.62,
+        );
+        cameraX = playerWorldX - forwardX * cameraDistance + rightX * distances.shoulder;
+        cameraZ = playerWorldZ - forwardZ * cameraDistance + rightZ * distances.shoulder;
+      }
+    }
+
+    cameraX = THREE.MathUtils.clamp(cameraX, -cameraHalfWidth, cameraHalfWidth);
+    cameraZ = THREE.MathUtils.clamp(cameraZ, -cameraHalfHeight, cameraHalfHeight);
+    this.cameraTargetPosition.set(cameraX, distances.height, cameraZ);
+
+    if (this.previousRenderTime === 0) {
+      this.camera!.position.copy(this.cameraTargetPosition);
+    } else {
+      const now = performance.now();
+      const deltaSeconds = THREE.MathUtils.clamp(
+        (now - this.previousRenderTime) / 1000,
+        0,
+        0.05,
+      );
+      const response = 1 - Math.exp(
+        -THIRD_PERSON_CAMERA_CONFIG.cameraFollowPositionResponse * deltaSeconds,
+      );
+      this.camera!.position.lerp(this.cameraTargetPosition, response);
+    }
+    this.previousRenderTime = performance.now();
+
+    const pitch = THREE.MathUtils.degToRad(
+      THIRD_PERSON_CAMERA_CONFIG.downwardPitchDegrees,
+    );
+    const lookDirectionX = forwardX * Math.cos(pitch);
+    const lookDirectionZ = forwardZ * Math.cos(pitch);
+    const lookDirectionY = -Math.sin(pitch);
+    this.camera!.lookAt(
+      this.camera!.position.x + lookDirectionX * 1000,
+      this.camera!.position.y + lookDirectionY * 1000,
+      this.camera!.position.z + lookDirectionZ * 1000,
+    );
+
+    this.crosshairWorld.set(
+      world.x + forwardX * THIRD_PERSON_CAMERA_CONFIG.engagementDistance,
+      THIRD_PERSON_AIM_POINT_HEIGHT,
+      world.z + forwardZ * THIRD_PERSON_CAMERA_CONFIG.engagementDistance,
+    );
+    this.crosshairWorld.project(this.camera!);
+
+    this.gun.position.set(
+      world.x + forwardX * 17,
+      THIRD_PERSON_AIM_POINT_HEIGHT,
+      world.z + forwardZ * 17,
+    );
     this.gun.rotation.y = getThreeFacingRotation(state.player.aimAngle);
+  }
+
+  private segmentIntersectsRect(
+    startX: number,
+    startZ: number,
+    endX: number,
+    endZ: number,
+    left: number,
+    top: number,
+    right: number,
+    bottom: number,
+  ): boolean {
+    const dx = endX - startX;
+    const dz = endZ - startZ;
+    let tMin = 0;
+    let tMax = 1;
+    const axes: readonly [number, number][] = [
+      [-dx, startX - left],
+      [dx, right - startX],
+      [-dz, startZ - top],
+      [dz, bottom - startZ],
+    ];
+    for (const [p, q] of axes) {
+      if (p === 0) {
+        if (q < 0) return false;
+        continue;
+      }
+      const t = q / p;
+      if (p < 0) {
+        if (t > tMax) return false;
+        tMax = Math.min(tMax, t);
+      } else {
+        if (t < tMin) return false;
+        tMin = Math.max(tMin, t);
+      }
+      if (tMax < tMin) return false;
+    }
+    return true;
   }
 
   private updateZombies(state: GameStateSnapshot): void {

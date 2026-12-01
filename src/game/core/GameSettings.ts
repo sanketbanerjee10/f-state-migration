@@ -84,6 +84,8 @@ export interface GameSettings {
   readonly soundVolume: number;
   readonly touchControlSettings: ControlSettings;
   readonly arenaRenderer: ArenaRendererSetting;
+  readonly mouseSensitivity: number;
+  readonly touchTurnSensitivity: number;
 }
 
 export const DEFAULT_GAME_SETTINGS: GameSettings = {
@@ -97,6 +99,8 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
   soundVolume: 0.5,
   touchControlSettings: DEFAULT_CONTROL_SETTINGS,
   arenaRenderer: '2d',
+  mouseSensitivity: 0.0025,
+  touchTurnSensitivity: 0.006,
 };
 
 const GAME_SETTINGS_KEY = 'state565.game.settings.v1';
@@ -156,7 +160,17 @@ export function loadGameSettings(storage: Pick<Storage, 'getItem'>): GameSetting
     typeof soundVolume !== 'number' ||
     !Number.isFinite(soundVolume) ||
     soundVolume < 0 ||
-    soundVolume > 1
+    soundVolume > 1 ||
+    (settings.mouseSensitivity !== undefined &&
+      (typeof settings.mouseSensitivity !== 'number' ||
+        !Number.isFinite(settings.mouseSensitivity) ||
+        settings.mouseSensitivity < 0.0005 ||
+        settings.mouseSensitivity > 0.02)) ||
+    (settings.touchTurnSensitivity !== undefined &&
+      (typeof settings.touchTurnSensitivity !== 'number' ||
+        !Number.isFinite(settings.touchTurnSensitivity) ||
+        settings.touchTurnSensitivity < 0.001 ||
+        settings.touchTurnSensitivity > 0.02))
   ) {
     throw new Error('Saved game settings are invalid. Reset them to continue.');
   }
@@ -173,6 +187,12 @@ export function loadGameSettings(storage: Pick<Storage, 'getItem'>): GameSetting
       settings.touchControlSettings ?? {},
     ),
     arenaRenderer: settings.arenaRenderer === '3d' ? '3d' : '2d',
+    mouseSensitivity: typeof settings.mouseSensitivity === 'number'
+      ? settings.mouseSensitivity
+      : 0.0025,
+    touchTurnSensitivity: typeof settings.touchTurnSensitivity === 'number'
+      ? settings.touchTurnSensitivity
+      : 0.006,
   };
 }
 

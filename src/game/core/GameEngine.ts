@@ -46,6 +46,10 @@ import type {
 import { Canvas2DArenaRenderer } from '../rendering/Canvas2DArenaRenderer';
 import { ThreeArenaRenderer } from '../rendering/three/ThreeArenaRenderer';
 import {
+  getThirdPersonRelativeMovement,
+  normalizeThirdPersonYaw,
+} from '../rendering/three/ThirdPersonCameraConfig';
+import {
   loadArenaRendererMode,
   resolveArenaRendererMode,
 } from '../rendering/ArenaRendererSettings';
@@ -99,6 +103,9 @@ export class GameEngine {
   private previousCallbackEndAt: number | null = null;
   private previousCallbackDurationMs = 0;
   private lastSnapshotBuildMs = 0;
+  private mouseSensitivity = 0.0025;
+  private touchTurnSensitivity = 0.006;
+  private pointerLockLossHandler: (() => void) | null = null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -140,6 +147,7 @@ export class GameEngine {
     this.mouseAimInput.setEnabled(false);
     this.dualJoystickInput.setEnabled(false);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
+    document.addEventListener('pointerlockchange', this.handlePointerLockChange);
     if (typeof window.matchMedia === 'function') {
       this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.prefersReducedMotion = this.motionPreference.matches;
@@ -367,6 +375,10 @@ export class GameEngine {
     return this.renderer.getDiagnostics?.() ?? null;
   }
 
+  getCrosshairScreenPosition(): { x: number; y: number } | null {
+    return this.renderer.getCrosshairScreenPosition?.() ?? null;
+  }
+
   recordPerformanceUiPoll(
     timings: GamePerformanceUiTimings,
     startTime: number,
@@ -398,6 +410,42 @@ export class GameEngine {
 
   setKeyBindings(keyBindings: GameKeyBindings): void {
     this.keyboardInput.setKeyBindings(keyBindings);
+  }
+
+  setTurnSensitivities(mouseSensitivity: number, touchTurnSensitivity: number): void {
+    this.mouseSensitivity = Number.isFinite(mouseSensitivity)
+      ? Math.max(0.0005, Math.min(0.02, mouseSensitivity))
+      : 0.0025;
+    this.touchTurnSensitivity = Number.isFinite(touchTurnSensitivity)
+      ? Math.max(0.001, Math.min(0.02, touchTurnSensitivity))
+      : 0.006;
+  }
+
+  setPointerLockLossHandler(handler: (() => void) | null): void {
+    this.pointerLockLossHandler = handler;
+  }
+
+  requestPointerLock(): boolean {
+    if (
+      this.requestedArenaRendererMode !== '3d' ||
+      this.gameMode === 'level' ||
+      !this.renderer.initialized ||
+      typeof this.renderer.eventElement.requestPointerLock !== 'function'
+    ) {
+      return false;
+    }
+    try {
+      void this.renderer.eventElement.requestPointerLock();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  releasePointerLock(): void {
+    if (document.pointerLockElement) {
+      document.exitPointerLock();
+    }
   }
 
   setArenaRendererMode(mode: '2d' | '3d'): void {
@@ -463,6 +511,8 @@ export class GameEngine {
           getZones: controls.getZones,
           settings: controls.settings,
           positionStick: controls.positionStick,
+          onAimDelta: (deltaX) =>
+            this.handleMobileAimDelta(deltaX),
         },
       );
     } else {
@@ -499,12 +549,31 @@ export class GameEngine {
 
   getMovementInput(): MovementVector {
     const keyboard = this.keyboardInput.getMovement();
-    if (!this.mobileControlElements) return keyboard;
-    const x = keyboard.x + this.mobileMovement.x;
-    const y = keyboard.y + this.mobileMovement.y;
+    const x = this.mobileControlElements
+      ? keyboard.x + this.mobileMovement.x
+      : keyboard.x;
+    const y = this.mobileControlElements
+      ? keyboard.y + this.mobileMovement.y
+      : keyboard.y;
     const magnitude = Math.hypot(x, y);
-    if (magnitude <= 1) return { x, y };
-    return { x: x / magnitude, y: y / magnitude };
+    const normalized = magnitude <= 1
+      ? { x, y }
+      : { x: x / magnitude, y: y / magnitude };
+
+    if (
+      this.requestedArenaRendererMode !== '3d' ||
+      this.gameMode === 'level'
+    ) {
+      return normalized;
+    }
+    const yaw = this.gameState?.player.aimAngle ?? 0;
+    const forwardAmount = -normalized.y;
+    const rightAmount = normalized.x;
+    return getThirdPersonRelativeMovement(
+      yaw,
+      forwardAmount,
+      rightAmount,
+    );
   }
 
   getAimAngle(): number {
@@ -524,6 +593,7 @@ export class GameEngine {
     this.mobileControlElements = null;
     this.mobileMovement = { x: 0, y: 0 };
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+    document.removeEventListener('pointerlockchange', this.handlePointerLockChange);
     if (this.motionPreference && this.motionPreferenceListener) {
       this.motionPreference.removeEventListener(
         'change',
@@ -537,6 +607,17 @@ export class GameEngine {
     this.renderer.dispose();
     this.isDestroyed = true;
   }
+
+  private readonly handlePointerLockChange = (): void => {
+    if (
+      this.requestedArenaRendererMode === '3d' &&
+      this.gameMode !== 'level' &&
+      this.isActive &&
+      document.pointerLockElement !== this.renderer.eventElement
+    ) {
+      this.pointerLockLossHandler?.();
+    }
+  };
 
   private readonly handleVisibilityChange = (): void => {
     if (document.hidden) {
@@ -645,6 +726,20 @@ export class GameEngine {
   private readonly handleMousePosition = (
     position: ClientPointerPosition,
   ): void => {
+    if (
+      this.requestedArenaRendererMode === '3d' &&
+      this.gameMode !== 'level' &&
+      document.pointerLockElement === this.renderer.eventElement
+    ) {
+      if (!this.gameState || position.movementX === undefined) return;
+      this.gameState.player.aimAngle = normalizeThirdPersonYaw(
+        this.gameState.player.aimAngle +
+        position.movementX * this.mouseSensitivity,
+      );
+      this.refreshRenderLayers();
+      this.render();
+      return;
+    }
     const worldPosition = this.getWorldPosition(position);
     if (!worldPosition) return;
     if (this.gameState === null) return;
@@ -660,6 +755,17 @@ export class GameEngine {
   private readonly handleCanvasPointerDown = (event: PointerEvent): void => {
     if (!this.isActive || !this.gameState) {
       this.lastTouchTap = null;
+      return;
+    }
+
+    if (
+      event.pointerType !== 'touch' &&
+      this.requestedArenaRendererMode === '3d' &&
+      this.gameMode !== 'level'
+    ) {
+      if (document.pointerLockElement !== this.renderer.eventElement) {
+        void this.requestPointerLock();
+      }
       return;
     }
 
@@ -717,9 +823,31 @@ export class GameEngine {
     this.mobileMovement = movement;
   };
 
+  private readonly handleMobileAimDelta = (deltaX: number): void => {
+    if (
+      !this.gameState ||
+      this.requestedArenaRendererMode !== '3d' ||
+      this.gameMode === 'level'
+    ) {
+      return;
+    }
+    this.gameState.player.aimAngle = normalizeThirdPersonYaw(
+      this.gameState.player.aimAngle +
+      deltaX * this.touchTurnSensitivity,
+    );
+    this.refreshRenderLayers();
+    this.render();
+  };
+
   private readonly handleMobileAim = (aim: JoystickVector): void => {
     if (aim.x === 0 && aim.y === 0) return;
     if (this.gameState === null) return;
+    if (
+      this.requestedArenaRendererMode === '3d' &&
+      this.gameMode !== 'level'
+    ) {
+      return;
+    }
     this.gameState.player.aimAngle = Math.atan2(aim.y, aim.x);
     if (this.cssWidth <= 0 || this.cssHeight <= 0) return;
 
