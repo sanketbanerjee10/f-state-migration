@@ -111,8 +111,6 @@ export function GameCanvas({
     useState<GamePerformanceSnapshot | null>(null);
   const [rendererDiagnostics, setRendererDiagnostics] =
     useState<ArenaRendererDiagnostics | null>(null);
-  const [crosshairPosition, setCrosshairPosition] =
-    useState<{ x: number; y: number } | null>(null);
   const [pointerLockPrompt, setPointerLockPrompt] = useState(false);
   const [diagnosticThresholds, setDiagnosticThresholds] =
     useState<[number, number, number]>([16.7, 33, 50]);
@@ -462,11 +460,6 @@ export function GameCanvas({
         setRendererDiagnostics(
           import.meta.env.DEV
             ? engine.getRendererDiagnostics()
-            : null,
-        );
-        setCrosshairPosition(
-          settings.arenaRenderer === '3d'
-            ? engine.getCrosshairScreenPosition()
             : null,
         );
         if (measureUiPoll) {
@@ -1184,18 +1177,14 @@ export function GameCanvas({
       >
         {t('game.canvas.notSupported')}
       </canvas>
-      {crosshairPosition && settings.arenaRenderer === '3d' && (
-        <div
-          className="game-three-crosshair"
-          style={{
-            left: `${crosshairPosition.x}px`,
-            top: `${crosshairPosition.y}px`,
-          }}
-          aria-hidden="true"
-        >
-          <span />
-        </div>
-      )}
+      {settings.arenaRenderer === '3d' &&
+        hasStarted &&
+        !isPaused &&
+        gameState?.wave.phase === 'combat' && (
+          <div className="game-three-crosshair" aria-label="Aim crosshair">
+            <span className="game-three-crosshair-hit" aria-hidden="true" />
+          </div>
+        )}
       {pointerLockPrompt && settings.arenaRenderer === '3d' && (
         <button
           type="button"
