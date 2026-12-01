@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getThirdPersonLookTarget,
+  getThirdPersonMuzzlePosition,
   getThirdPersonCameraDistances,
   getThirdPersonRelativeMovement,
   normalizeThirdPersonYaw,
@@ -24,5 +26,15 @@ describe('third-person camera config', () => {
     const quarterTurn = getThirdPersonRelativeMovement(Math.PI / 2, 1, 0);
     expect(quarterTurn.x).toBeCloseTo(0);
     expect(quarterTurn.y).toBeCloseTo(1);
+  });
+
+  it('uses the same yaw for look target and muzzle position', () => {
+    const yaw = Math.PI / 4;
+    const look = getThirdPersonLookTarget(480, 270, yaw);
+    const muzzle = getThirdPersonMuzzlePosition(480, 270, yaw);
+    expect(look.x - 480).toBeGreaterThan(0);
+    expect(look.z - 270).toBeGreaterThan(0);
+    expect(muzzle.x - 480).toBeCloseTo(12.0208, 3);
+    expect(muzzle.z - 270).toBeCloseTo(12.0208, 3);
   });
 });

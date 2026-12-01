@@ -8,7 +8,13 @@ import { getThreeFacingRotation, simulationToWorld, worldToSimulation } from './
 import { ITEM_VISUAL_REGISTRY, ZOMBIE_VISUAL_REGISTRY, getEliteRingColor } from './ThreeVisualRegistry';
 import type { ArenaRendererDiagnostics } from '../ArenaRendererInterface';
 import { THREE_ARENA_CONFIG } from './ThreeArenaConfig';
-import { getThirdPersonCameraDistances, THIRD_PERSON_CAMERA_CONFIG, THIRD_PERSON_AIM_POINT_HEIGHT } from './ThirdPersonCameraConfig';
+import {
+  getThirdPersonCameraDistances,
+  getThirdPersonLookTarget,
+  getThirdPersonMuzzlePosition,
+  THIRD_PERSON_CAMERA_CONFIG,
+  THIRD_PERSON_AIM_POINT_HEIGHT,
+} from './ThirdPersonCameraConfig';
 
 const ZOMBIE_TYPES: readonly ZombieType[] = [
   'walker', 'runner', 'spitter', 'swarm', 'armoured',
@@ -565,17 +571,13 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
 
     this.camera!.position.copy(this.cameraTargetPosition);
 
-    const pitch = THREE.MathUtils.degToRad(
-      THIRD_PERSON_CAMERA_CONFIG.downwardPitchDegrees,
+    const lookTarget = getThirdPersonLookTarget(
+      world.x,
+      world.z,
+      state.player.aimAngle,
+      THIRD_PERSON_AIM_POINT_HEIGHT,
     );
-    const lookDirectionX = forwardX * Math.cos(pitch);
-    const lookDirectionZ = forwardZ * Math.cos(pitch);
-    const lookDirectionY = -Math.sin(pitch);
-    this.camera!.lookAt(
-      this.camera!.position.x + lookDirectionX * 1000,
-      this.camera!.position.y + lookDirectionY * 1000,
-      this.camera!.position.z + lookDirectionZ * 1000,
-    );
+    this.camera!.lookAt(lookTarget.x, lookTarget.y, lookTarget.z);
 
     this.crosshairWorld.set(
       world.x + forwardX * THIRD_PERSON_CAMERA_CONFIG.engagementDistance,
@@ -584,11 +586,12 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     );
     this.crosshairWorld.project(this.camera!);
 
-    this.gun.position.set(
-      world.x + forwardX * 17,
-      THIRD_PERSON_AIM_POINT_HEIGHT,
-      world.z + forwardZ * 17,
+    const muzzle = getThirdPersonMuzzlePosition(
+      world.x,
+      world.z,
+      state.player.aimAngle,
     );
+    this.gun.position.set(muzzle.x, muzzle.y, muzzle.z);
     this.gun.rotation.y = getThreeFacingRotation(state.player.aimAngle);
   }
 

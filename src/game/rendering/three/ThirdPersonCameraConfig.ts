@@ -49,3 +49,29 @@ export function getThirdPersonRelativeMovement(
   if (magnitude <= 1) return { x: worldX, y: worldY };
   return { x: worldX / magnitude, y: worldY / magnitude };
 }
+
+export function getThirdPersonLookTarget(
+  playerWorldX: number,
+  playerWorldZ: number,
+  yaw: number,
+  aimHeight = THIRD_PERSON_AIM_POINT_HEIGHT,
+  distance = 1000,
+): { x: number; y: number; z: number } {
+  return {
+    x: playerWorldX + Math.cos(yaw) * distance,
+    y: aimHeight,
+    z: playerWorldZ + Math.sin(yaw) * distance,
+  };
+}
+
+export function getThirdPersonMuzzlePosition(
+  playerWorldX: number,
+  playerWorldZ: number,
+  yaw: number,
+): { x: number; y: number; z: number } {
+  return {
+    x: playerWorldX + Math.cos(yaw) * 17,
+    y: THIRD_PERSON_AIM_POINT_HEIGHT,
+    z: playerWorldZ + Math.sin(yaw) * 17,
+  };
+}
