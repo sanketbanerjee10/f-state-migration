@@ -47,6 +47,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private arenaWidth = 960;
   private arenaHeight = 540;
   private contextLost = false;
+  private zombieBlobShadow: THREE.InstancedMesh | null = null;
   private bufferGrowthCount = 0;
   private readonly cameraTargetPosition = new THREE.Vector3();
   private readonly cameraForward = new THREE.Vector3();
@@ -238,6 +239,20 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       this.damageNumbers,
       this.collectionEffects,
     );
+    this.zombieBlobShadow = this.createInstancedMesh(
+      new THREE.CircleGeometry(22, 18),
+      '#07100d',
+      36,
+    );
+    this.zombieBlobShadow.material = new THREE.MeshBasicMaterial({
+      color: '#07100d',
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.zombieBlobShadow.rotation.x = -Math.PI / 2;
+    this.scene.add(this.zombieBlobShadow);
 
     this.handleContextLost = (event) => {
       event.preventDefault();
@@ -411,6 +426,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.contaminatedObjects = null;
     this.damageNumbers = null;
     this.collectionEffects = null;
+    this.zombieBlobShadow = null;
     this.contextLost = false;
     this.bufferGrowthCount = 0;
   }
@@ -603,11 +619,11 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     const dz = endZ - startZ;
     let tMin = 0;
     let tMax = 1;
-    const axes: readonly [number, number][] = [
-      [-dx, startX - left],
-      [dx, right - startX],
-      [-dz, startZ - top],
-      [dz, bottom - startZ],
+    const axes: readonly [number, number, number][] = [
+      [-dx, startX - left, left],
+      [dx, right - startX, right],
+      [-dz, startZ - top, top],
+      [dz, bottom - startZ, bottom],
     ];
     for (const [p, q] of axes) {
       if (p === 0) {
@@ -633,6 +649,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     }
     let eliteIndex = 0;
     let healthIndex = 0;
+    let zombieShadowIndex = 0;
     for (const zombie of state.zombies) {
       let visualType: string = zombie.type;
       if (zombie.isBoss) {
@@ -653,7 +670,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
         height: state.arenaHeight,
       });
       const visual = ZOMBIE_VISUAL_REGISTRY[visualType as keyof typeof ZOMBIE_VISUAL_REGISTRY];
-      const scale = zombie.isBoss ? 1.5 : zombie.isElite ? 1.12 : 1;
+      const scale = zombie.isBoss ? 1.65 : zombie.isElite ? 1.28 : 1.16;
       this.setMatrix(
         world.x,
         visual.scale[1] * 0.5 * scale,
@@ -675,6 +692,24 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
         );
         this.eliteRings.setMatrixAt(eliteIndex, this.matrix.matrix);
         eliteIndex += 1;
+      }
+      if (this.zombieBlobShadow) {
+        this.zombieBlobShadow.count = state.zombies.length;
+        this.setMatrix(
+          world.x,
+          0.1,
+          world.z,
+          zombie.radius / 18,
+          1,
+          zombie.radius / 18,
+          -Math.PI / 2,
+        );
+        this.zombieBlobShadow.setMatrixAt(
+          zombieShadowIndex,
+          this.matrix.matrix,
+        );
+        zombieShadowIndex += 1;
+        this.zombieBlobShadow.instanceMatrix.needsUpdate = true;
       }
       if (this.healthBars) {
         this.healthBars = this.growInstancedMesh(

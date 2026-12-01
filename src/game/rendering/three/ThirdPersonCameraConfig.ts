@@ -7,7 +7,7 @@ export const THIRD_PERSON_CAMERA_CONFIG = {
   shoulderMultiplier: 0.8,
   downwardPitchDegrees: 15,
   engagementDistance: 260,
-  cameraFollowPositionResponse: 10,
+  cameraFollowPositionResponse: 24,
   cameraPositionNearLimitMultiplier: 1.5,
   pointerLockMouseSensitivity: 0.0025,
   touchTurnSensitivity: 0.006,

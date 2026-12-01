@@ -736,8 +736,6 @@ export class GameEngine {
         this.gameState.player.aimAngle +
         position.movementX * this.mouseSensitivity,
       );
-      this.refreshRenderLayers();
-      this.render();
       return;
     }
     const worldPosition = this.getWorldPosition(position);
@@ -835,8 +833,6 @@ export class GameEngine {
       this.gameState.player.aimAngle +
       deltaX * this.touchTurnSensitivity,
     );
-    this.refreshRenderLayers();
-    this.render();
   };
 
   private readonly handleMobileAim = (aim: JoystickVector): void => {
