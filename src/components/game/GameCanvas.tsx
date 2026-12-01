@@ -1181,9 +1181,20 @@ export function GameCanvas({
         hasStarted &&
         !isPaused &&
         gameState?.wave.phase === 'combat' && (
-          <div className="game-three-crosshair" aria-label="Aim crosshair">
-            <span className="game-three-crosshair-hit" aria-hidden="true" />
-          </div>
+          <svg
+            className="game-three-crosshair"
+            viewBox="0 0 32 32"
+            width="24"
+            height="24"
+            aria-label="Aim crosshair"
+            role="img"
+          >
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#14231f" strokeWidth="5" />
+            <path d="M16 1v7m0 16v7M1 16h7m16 0h7" stroke="#14231f" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#f6d780" strokeWidth="2" />
+            <path d="M16 1v7m0 16v7M1 16h7m16 0h7" stroke="#7be0cb" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="16" cy="16" r="2.5" fill="#f6d780" stroke="#14231f" strokeWidth="1.5" />
+          </svg>
         )}
       {pointerLockPrompt && settings.arenaRenderer === '3d' && (
         <button
