@@ -55,6 +55,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private readonly crosshairWorld = new THREE.Vector3();
   private readonly crosshairScreen = new THREE.Vector3();
   private previousRenderTime = 0;
+  private visualPlayerYaw = -0.22;
   private readonly zombieCounts: Record<string, number> = Object.create(null);
   private readonly itemCounts: Record<string, number> = Object.create(null);
   private readonly matrix = new THREE.Object3D();
@@ -509,7 +510,22 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
       height: state.arenaHeight,
     });
     this.player.position.set(world.x, THIRD_PERSON_CAMERA_CONFIG.playerHeight * 0.5, world.z);
-    this.player.rotation.y = getThreeFacingRotation(state.player.aimAngle);
+    const twoPi = Math.PI * 2;
+    let yawDelta = ((state.player.aimAngle - this.visualPlayerYaw + Math.PI) %
+      twoPi + twoPi) % twoPi - Math.PI;
+    const maxTurnRadiansPerSecond = 8;
+    const now = performance.now();
+    const deltaSeconds = this.previousRenderTime === 0
+      ? 1 / 60
+      : THREE.MathUtils.clamp((now - this.previousRenderTime) / 1000, 0, 0.05);
+    yawDelta = THREE.MathUtils.clamp(
+      yawDelta,
+      -maxTurnRadiansPerSecond * deltaSeconds,
+      maxTurnRadiansPerSecond * deltaSeconds,
+    );
+    this.visualPlayerYaw = ((this.visualPlayerYaw + yawDelta + Math.PI) %
+      twoPi + twoPi) % twoPi - Math.PI;
+    this.player.rotation.y = getThreeFacingRotation(this.visualPlayerYaw);
 
     const forwardX = Math.cos(state.player.aimAngle);
     const forwardZ = Math.sin(state.player.aimAngle);
@@ -517,66 +533,15 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     const rightZ = forwardX;
     const distances = getThirdPersonCameraDistances();
 
-    let cameraDistance = distances.distance;
-    const boundaryPadding = 24;
-    const cameraHalfWidth = state.arenaWidth / 2 - boundaryPadding;
-    const cameraHalfHeight = state.arenaHeight / 2 - boundaryPadding;
-
     const playerWorldX = world.x;
     const playerWorldZ = world.z;
-    let cameraX = playerWorldX - forwardX * cameraDistance + rightX * distances.shoulder;
-    let cameraZ = playerWorldZ - forwardZ * cameraDistance + rightZ * distances.shoulder;
-
-    for (const obstacle of state.arenaObstacles) {
-      const obstacleWorldX =
-        obstacle.xFraction * state.arenaWidth - state.arenaWidth / 2;
-      const obstacleWorldZ =
-        obstacle.yFraction * state.arenaHeight - state.arenaHeight / 2;
-      const left = obstacleWorldX - obstacle.width / 2 - 8;
-      const right = obstacleWorldX + obstacle.width / 2 + 8;
-      const top = obstacleWorldZ - obstacle.height / 2 - 8;
-      const bottom = obstacleWorldZ + obstacle.height / 2 + 8;
-      if (
-        this.segmentIntersectsRect(
-          playerWorldX,
-          playerWorldZ,
-          cameraX,
-          cameraZ,
-          left,
-          top,
-          right,
-          bottom,
-        )
-      ) {
-        cameraDistance = Math.max(
-          distances.distance * THIRD_PERSON_CAMERA_CONFIG.cameraPositionNearLimitMultiplier /
-            4,
-          cameraDistance * 0.62,
-        );
-        cameraX = playerWorldX - forwardX * cameraDistance + rightX * distances.shoulder;
-        cameraZ = playerWorldZ - forwardZ * cameraDistance + rightZ * distances.shoulder;
-      }
-    }
-
-    cameraX = THREE.MathUtils.clamp(cameraX, -cameraHalfWidth, cameraHalfWidth);
-    cameraZ = THREE.MathUtils.clamp(cameraZ, -cameraHalfHeight, cameraHalfHeight);
+    const cameraX = playerWorldX - forwardX * distances.distance +
+      rightX * distances.shoulder;
+    const cameraZ = playerWorldZ - forwardZ * distances.distance +
+      rightZ * distances.shoulder;
     this.cameraTargetPosition.set(cameraX, distances.height, cameraZ);
 
-    if (this.previousRenderTime === 0) {
-      this.camera!.position.copy(this.cameraTargetPosition);
-    } else {
-      const now = performance.now();
-      const deltaSeconds = THREE.MathUtils.clamp(
-        (now - this.previousRenderTime) / 1000,
-        0,
-        0.05,
-      );
-      const response = 1 - Math.exp(
-        -THIRD_PERSON_CAMERA_CONFIG.cameraFollowPositionResponse * deltaSeconds,
-      );
-      this.camera!.position.lerp(this.cameraTargetPosition, response);
-    }
-    this.previousRenderTime = performance.now();
+    this.camera!.position.copy(this.cameraTargetPosition);
 
     const pitch = THREE.MathUtils.degToRad(
       THIRD_PERSON_CAMERA_CONFIG.downwardPitchDegrees,
@@ -694,7 +659,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
         eliteIndex += 1;
       }
       if (this.zombieBlobShadow) {
-        this.zombieBlobShadow.count = state.zombies.length;
+          this.zombieBlobShadow.count = state.zombies.length;
         this.setMatrix(
           world.x,
           0.1,

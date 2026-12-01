@@ -13,7 +13,7 @@ export interface PrimitiveVisualDefinition {
 }
 
 export const ZOMBIE_VISUAL_REGISTRY: Readonly<Record<ZombieVisualKind, PrimitiveVisualDefinition>> = {
-  walker: { geometry: 'box', color: '#9dbb65', scale: [20, 28, 20] },
+  walker: { geometry: 'box', color: '#c4dc74', scale: [26, 38, 26] },
   runner: { geometry: 'box', color: '#d7a052', scale: [14, 24, 14] },
   spitter: { geometry: 'box', color: '#73aa67', scale: [20, 26, 20], accentColor: '#baff78' },
   swarm: { geometry: 'pyramid', color: '#ba8d56', scale: [12, 12, 12] },
