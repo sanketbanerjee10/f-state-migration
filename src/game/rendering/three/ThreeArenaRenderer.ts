@@ -87,6 +87,7 @@ import {
   type ZombieModelType,
 } from './ZombieModels';
 import { disposeTankModel, fitTankModel } from './TankModel';
+import { ArenaSky, getArenaSkyVariant } from './ArenaSky';
 
 const ITEM_TYPES: readonly GameItemType[] = [
   'health', 'damage', 'rapidFire', 'shield', 'bomb',
@@ -223,6 +224,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   private industrialAssetLoads = new Map<string, Promise<THREE.Object3D>>();
   private industrialAssetLoadToken = 0;
   private dracoLoader: DRACOLoader | null = null;
+  private arenaSky: ArenaSky | null = null;
   private industrialGroundTiles: THREE.Group | null = null;
   private industrialGroundLayoutKey: string | null = null;
   private industrialGroundTileToken = 0;
@@ -307,6 +309,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     canvas.style.height = '100%';
 
     this.scene = new THREE.Scene();
+    this.arenaSky = new ArenaSky(this.scene, this.createGLTFLoader());
     const militaryVisuals = THREE_ARENA_THEME_VISUALS.military;
     this.scene.background = new THREE.Color(militaryVisuals.sky);
     this.hemisphereLight = new THREE.HemisphereLight(militaryVisuals.ambient, '#2a2d3d', 0.85);
@@ -525,6 +528,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
   ): void {
     if (!this.initialized || this.contextLost) return;
     const renderState = state as unknown as GameStateSnapshot;
+    this.arenaSky?.setMode(getArenaSkyVariant(renderState.gameMode));
     this.arenaWidth = renderState.arenaWidth;
     this.arenaHeight = renderState.arenaHeight;
     const visualNow = performance.now();
@@ -542,6 +546,7 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     this.updateFloor(renderState);
     this.updateIndustrialGround(renderState);
     this.updatePlayer(renderState);
+    if (this.camera) this.arenaSky?.followCamera(this.camera);
     this.updateZombies(renderState);
     this.updateItems(renderState);
     this.updateProjectiles(renderState);
@@ -656,6 +661,8 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
     for (const visual of this.arenaEffectVisuals.values()) visual.dispose();
     this.arenaEffectVisuals.clear();
     this.activeArenaEffectIds.clear();
+    this.arenaSky?.dispose();
+    this.arenaSky = null;
     if (this.scene) {
       this.scene.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.InstancedMesh) {

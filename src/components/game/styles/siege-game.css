@@ -294,19 +294,6 @@
   font-size: 12px;
 }
 
-.game-hud-siege {
-  --hud-max-width: 420px;
-  width: min(420px, calc(100% - 78px));
-  padding: 9px 12px;
-  border: 1px solid rgb(var(--ah-lavender-rgb) / 30%);
-  border-radius: 12px;
-  background:
-    linear-gradient(145deg, rgb(var(--ah-purple-rgb) / 16%), transparent 75%),
-    rgb(var(--ah-midnight-rgb) / 82%);
-  box-shadow: 0 4px 16px rgb(var(--ah-shadow-rgb) / 52%);
-  backdrop-filter: blur(4px);
-}
-
 .game-siege-result-stars {
   display: grid;
   justify-items: center;
@@ -381,6 +368,33 @@
   z-index: 3;
   display: block !important;
   pointer-events: none;
+}
+
+.game-siege-troop-count {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(17vh, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 11px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(var(--ah-lavender-rgb) / 30%);
+  border-radius: 8px;
+  background: rgb(8 24 31 / 82%);
+  box-shadow: 0 3px 12px rgb(var(--ah-shadow-rgb) / 38%);
+  color: #effcff;
+  font: 800 10px/1 var(--app-font-mono, monospace);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.game-siege-troop-count strong {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
 }
 
 .game-siege-touch-controls .siege-joystick-proxy {

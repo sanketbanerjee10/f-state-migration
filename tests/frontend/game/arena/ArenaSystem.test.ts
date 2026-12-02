@@ -18,14 +18,16 @@ describe('arena system', () => {
   it('cycles to a new visual theme every ten waves', () => {
     expect(getArenaTheme(1).id).toBe('military');
     expect(getArenaTheme(9).id).toBe('military');
-    expect(getArenaTheme(10).id).toBe('industrial');
-    expect(getArenaTheme(20).id).toBe('contaminated');
-    expect(getArenaTheme(ARENA_THEME_CYCLE.length * 10).id).toBe('military');
+    expect(getArenaTheme(10).id).toBe('military');
+    expect(getArenaTheme(11).id).toBe('industrial');
+    expect(getArenaTheme(20).id).toBe('industrial');
+    expect(getArenaTheme(21).id).toBe('contaminated');
+    expect(getArenaTheme(ARENA_THEME_CYCLE.length * 10 + 1).id).toBe('military');
     expect(() => getArenaTheme(0)).toThrow(RangeError);
 
     const state = createGameState();
     startWave(state, 10);
-    expect(state.arenaTheme).toBe('industrial');
+    expect(state.arenaTheme).toBe('military');
   });
 
   it('creates destructible barricades and a clustered barrel pair', () => {

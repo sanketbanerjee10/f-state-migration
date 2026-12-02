@@ -432,7 +432,7 @@ export function getArenaTheme(waveNumber: number): ArenaTheme {
   if (!Number.isInteger(waveNumber) || waveNumber < 1) {
     throw new RangeError('Wave number must be a positive integer.');
   }
-  const themeIndex = Math.floor(waveNumber / 10) % ARENA_THEME_CYCLE.length;
+  const themeIndex = Math.floor((waveNumber - 1) / 10) % ARENA_THEME_CYCLE.length;
   return ARENA_THEME_CYCLE[themeIndex]!;
 }
 

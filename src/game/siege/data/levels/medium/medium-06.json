@@ -1,7 +1,7 @@
 {
   "id": "medium-06",
-  "name": "Switchyard",
-  "theme": "military_outpost",
+  "name": "Deadman Tunnel",
+  "theme": "underground_bunker",
   "gateColors": {
     "add": "#22C55E",
     "sub": "#FDA4AF",
@@ -10,8 +10,8 @@
   },
   "laneCount": 3,
   "stars": {
-    "two": 13212,
-    "three": 21139
+    "two": 63807,
+    "three": 102092
   },
   "sections": [
     {
@@ -21,18 +21,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "mul",
+              "op": "div",
               "value": 2
             },
             {
               "lane": 1,
               "op": "sub",
-              "value": 8
+              "value": 12
             },
             {
               "lane": 2,
-              "op": "div",
-              "value": 2
+              "op": "add",
+              "value": 16
             }
           ]
         },
@@ -41,18 +41,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "sub",
-              "value": 8
+              "op": "add",
+              "value": 16
             },
             {
               "lane": 1,
-              "op": "mul",
+              "op": "div",
               "value": 2
             },
             {
               "lane": 2,
-              "op": "div",
-              "value": 2
+              "op": "sub",
+              "value": 12
             }
           ]
         },
@@ -61,8 +61,8 @@
           "gates": [
             {
               "lane": 0,
-              "op": "sub",
-              "value": 8
+              "op": "add",
+              "value": 16
             },
             {
               "lane": 1,
@@ -71,8 +71,8 @@
             },
             {
               "lane": 2,
-              "op": "mul",
-              "value": 2
+              "op": "sub",
+              "value": 12
             }
           ]
         },
@@ -81,18 +81,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "sub",
-              "value": 8
-            },
-            {
-              "lane": 1,
               "op": "div",
               "value": 2
             },
             {
+              "lane": 1,
+              "op": "add",
+              "value": 16
+            },
+            {
               "lane": 2,
-              "op": "mul",
-              "value": 2
+              "op": "sub",
+              "value": 12
             }
           ]
         }
@@ -100,12 +100,12 @@
       "wall": {
         "zombies": [
           {
-            "kind": "armoured",
-            "count": 40
+            "kind": "screamer",
+            "count": 110
           },
           {
-            "kind": "spitter",
-            "count": 27
+            "kind": "bloater",
+            "count": 74
           }
         ]
       }
@@ -117,18 +117,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "div",
-              "value": 2
+              "op": "sub",
+              "value": 16
             },
             {
               "lane": 1,
-              "op": "sub",
-              "value": 12
+              "op": "mul",
+              "value": 3
             },
             {
               "lane": 2,
-              "op": "add",
-              "value": 16
+              "op": "div",
+              "value": 3
             }
           ]
         },
@@ -137,18 +137,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "div",
-              "value": 2
-            },
-            {
-              "lane": 1,
-              "op": "add",
+              "op": "sub",
               "value": 16
             },
             {
+              "lane": 1,
+              "op": "div",
+              "value": 3
+            },
+            {
               "lane": 2,
-              "op": "sub",
-              "value": 12
+              "op": "mul",
+              "value": 3
             }
           ]
         },
@@ -157,38 +157,44 @@
           "gates": [
             {
               "lane": 0,
-              "op": "add",
+              "op": "sub",
               "value": 16
             },
             {
               "lane": 1,
-              "op": "div",
-              "value": 2
+              "op": "mul",
+              "value": 3
             },
             {
               "lane": 2,
-              "op": "sub",
-              "value": 12
+              "op": "div",
+              "value": 3
             }
           ]
+        },
+        {
+          "type": "hazard",
+          "kind": "razor_wire",
+          "lane": 1,
+          "value": 2
         },
         {
           "type": "gateRow",
           "gates": [
             {
               "lane": 0,
-              "op": "div",
-              "value": 2
+              "op": "mul",
+              "value": 3
             },
             {
               "lane": 1,
-              "op": "add",
+              "op": "sub",
               "value": 16
             },
             {
               "lane": 2,
-              "op": "sub",
-              "value": 12
+              "op": "div",
+              "value": 3
             }
           ]
         }
@@ -197,11 +203,11 @@
         "zombies": [
           {
             "kind": "runner",
-            "count": 558
+            "count": 3049
           },
           {
             "kind": "walker",
-            "count": 372
+            "count": 2034
           }
         ]
       }
@@ -213,38 +219,18 @@
           "gates": [
             {
               "lane": 0,
-              "op": "sub",
-              "value": 16
-            },
-            {
-              "lane": 1,
-              "op": "mul",
-              "value": 3
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 3
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "mul",
-              "value": 3
+              "op": "add",
+              "value": 24
             },
             {
               "lane": 1,
               "op": "sub",
-              "value": 16
+              "value": 24
             },
             {
               "lane": 2,
               "op": "div",
-              "value": 3
+              "value": 4
             }
           ]
         },
@@ -254,17 +240,17 @@
             {
               "lane": 0,
               "op": "sub",
-              "value": 16
+              "value": 24
             },
             {
               "lane": 1,
-              "op": "mul",
-              "value": 3
+              "op": "add",
+              "value": 24
             },
             {
               "lane": 2,
               "op": "div",
-              "value": 3
+              "value": 4
             }
           ]
         },
@@ -273,18 +259,38 @@
           "gates": [
             {
               "lane": 0,
-              "op": "mul",
-              "value": 3
+              "op": "sub",
+              "value": 24
             },
             {
               "lane": 1,
-              "op": "sub",
-              "value": 16
+              "op": "div",
+              "value": 4
             },
             {
               "lane": 2,
+              "op": "add",
+              "value": 24
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 24
+            },
+            {
+              "lane": 1,
               "op": "div",
-              "value": 3
+              "value": 4
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 24
             }
           ]
         }
@@ -292,204 +298,12 @@
       "wall": {
         "zombies": [
           {
-            "kind": "armoured",
-            "count": 36
+            "kind": "screamer",
+            "count": 57
           },
           {
-            "kind": "spitter",
-            "count": 26
-          }
-        ]
-      }
-    },
-    {
-      "elements": [
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "sub",
-              "value": 24
-            },
-            {
-              "lane": 1,
-              "op": "div",
-              "value": 4
-            },
-            {
-              "lane": 2,
-              "op": "add",
-              "value": 24
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "sub",
-              "value": 24
-            },
-            {
-              "lane": 1,
-              "op": "div",
-              "value": 4
-            },
-            {
-              "lane": 2,
-              "op": "add",
-              "value": 24
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "add",
-              "value": 24
-            },
-            {
-              "lane": 1,
-              "op": "sub",
-              "value": 24
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 4
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "sub",
-              "value": 24
-            },
-            {
-              "lane": 1,
-              "op": "add",
-              "value": 24
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 4
-            }
-          ]
-        }
-      ],
-      "wall": {
-        "zombies": [
-          {
-            "kind": "runner",
-            "count": 515
-          },
-          {
-            "kind": "walker",
-            "count": 343
-          }
-        ]
-      }
-    },
-    {
-      "elements": [
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "mul",
-              "value": 2
-            },
-            {
-              "lane": 1,
-              "op": "sub",
-              "value": 8
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 2
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "sub",
-              "value": 8
-            },
-            {
-              "lane": 1,
-              "op": "mul",
-              "value": 2
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 2
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "sub",
-              "value": 8
-            },
-            {
-              "lane": 1,
-              "op": "div",
-              "value": 2
-            },
-            {
-              "lane": 2,
-              "op": "mul",
-              "value": 2
-            }
-          ]
-        },
-        {
-          "type": "gateRow",
-          "gates": [
-            {
-              "lane": 0,
-              "op": "mul",
-              "value": 2
-            },
-            {
-              "lane": 1,
-              "op": "sub",
-              "value": 8
-            },
-            {
-              "lane": 2,
-              "op": "div",
-              "value": 2
-            }
-          ]
-        }
-      ],
-      "wall": {
-        "zombies": [
-          {
-            "kind": "armoured",
-            "count": 54
-          },
-          {
-            "kind": "spitter",
-            "count": 37
+            "kind": "bloater",
+            "count": 39
           }
         ]
       }

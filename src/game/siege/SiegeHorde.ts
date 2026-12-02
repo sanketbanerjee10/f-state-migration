@@ -2,6 +2,7 @@ import type { ZombieType } from '../core/GameState';
 
 export interface SiegeHordeVisual {
   readonly type: ZombieType;
+  readonly visualType: ZombieType;
   readonly offsetX: number;
   readonly offsetY: number;
   remainingCount: number;
@@ -16,6 +17,13 @@ export interface SiegeZombieSpawnGroup {
 export const SIEGE_ZOMBIE_DEATH_DURATION_SECONDS = 0.48;
 
 const MAX_HORDE_VISUALS = 30;
+const HORDE_VISUAL_TYPES = [
+  'walker',
+  'runner',
+  'brute',
+  'spitter',
+  'armoured',
+] as const satisfies readonly ZombieType[];
 
 export function createSiegeHordeVisuals(
   groups: readonly SiegeZombieSpawnGroup[],
@@ -38,11 +46,12 @@ export function createSiegeHordeVisuals(
     const representedStart = Math.floor(index * total / count);
     const representedEnd = Math.floor((index + 1) * total / count);
     const angle = index * 2.399963229728653;
-    const radius = 16 + Math.sqrt(index) * 13;
+    const radius = 48 + Math.sqrt(index) * 40;
     visuals.push({
       type,
+      visualType: HORDE_VISUAL_TYPES[(index * 2) % HORDE_VISUAL_TYPES.length]!,
       offsetX: Math.cos(angle) * radius,
-      offsetY: Math.sin(angle) * radius * 0.72,
+      offsetY: Math.sin(angle) * radius * 0.8,
       remainingCount: representedEnd - representedStart,
       deathElapsed: null,
     });

@@ -43,9 +43,23 @@
         "min": 0.95,
         "max": 1
       },
-      "allowedOps": ["add", "sub", "mul", "div"],
+      "allowedOps": [
+        "add",
+        "sub",
+        "mul",
+        "div",
+        "pow",
+        "sqrt",
+        "mod",
+        "pct",
+        "fact",
+        "log",
+        "abs",
+        "sin",
+        "fib"
+      ],
       "hazards": ["razor_wire", "toxic_puddle", "fuel_drum"],
-      "maxDivisor": 4,
+      "maxDivisor": 1000000000,
       "gateSpawnIntervalSeconds": 2.125,
       "gateScrollSpeedPerViewport": 0.32
     }

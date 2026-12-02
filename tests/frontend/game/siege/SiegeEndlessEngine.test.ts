@@ -1,0 +1,140 @@
+// @vitest-environment jsdom
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  SiegeEngine,
+  getSiegeGateBounds,
+  type SiegeRenderFrame,
+  type SiegeRenderer,
+  type SiegeRuntimeState,
+} from '../../../../src/game/siege/SiegeEngine';
+import { loadSiegeDifficultyData } from '../../../../src/game/siege/SiegeRules';
+import { applySiegeGate } from '../../../../src/game/siege/SiegeRules';
+
+class SteeringRenderer implements SiegeRenderer {
+  engine: SiegeEngine | null = null;
+
+  resize(): void {}
+
+  render(frame: SiegeRenderFrame): void {
+    if (!this.engine || frame.phase !== 'running') return;
+    const element = frame.section.elements[frame.rowIndex];
+    if (!element || element.type !== 'gateRow') return;
+
+    const bestGate = element.gates.reduce((best, gate) => (
+      applySiegeGate(frame.troops, gate, true) >
+        applySiegeGate(frame.troops, best, true)
+        ? gate
+        : best
+    ));
+    const targetX = getSiegeGateBounds(
+      frame.width,
+      frame.laneCount,
+      bestGate,
+    ).center;
+    this.engine.movePlayerByTouch(targetX - frame.playerX);
+  }
+
+  dispose(): void {}
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('Impossible Siege engine', () => {
+  it('continues past multiple generated sections without declaring a win', async () => {
+    let scheduledFrame: FrameRequestCallback | null = null;
+    let nextFrameId = 0;
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      scheduledFrame = callback;
+      nextFrameId += 1;
+      return nextFrameId;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => undefined);
+
+    const loadedData = await loadSiegeDifficultyData('impossible');
+    const data = {
+      ...loadedData,
+      rules: {
+        ...loadedData.rules,
+        gateSpawnIntervalSeconds: 0.65,
+        gateScrollSpeedPerViewport: 5,
+      },
+    };
+    const level = { ...data.levels[0]!, startTroops: 1_000_000_000 };
+    const canvas = document.createElement('canvas');
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 900,
+      bottom: 600,
+      width: 900,
+      height: 600,
+      toJSON: () => ({}),
+    });
+    let state: SiegeRuntimeState | null = null;
+    let sawRunningHorde = false;
+    let sawWallWithZombies = false;
+    let sawGateProgressDuringHorde = false;
+    let lastConcurrentGateProgress: {
+      sectionIndex: number;
+      rowIndex: number;
+    } | null = null;
+    const renderer = new SteeringRenderer();
+    const engine = new SiegeEngine({
+      canvas,
+      data,
+      level,
+      renderer,
+      onState: (nextState) => {
+        state = nextState;
+        if (nextState.phase === 'wall' && nextState.zombiesRemaining > 0) {
+          sawWallWithZombies = true;
+        }
+        if (nextState.phase === 'running' && nextState.zombiesRemaining > 0) {
+          sawRunningHorde = true;
+          if (
+            lastConcurrentGateProgress &&
+            (
+              nextState.sectionIndex > lastConcurrentGateProgress.sectionIndex ||
+              (
+                nextState.sectionIndex === lastConcurrentGateProgress.sectionIndex &&
+                nextState.rowIndex > lastConcurrentGateProgress.rowIndex
+              )
+            )
+          ) {
+            sawGateProgressDuringHorde = true;
+          }
+          lastConcurrentGateProgress = {
+            sectionIndex: nextState.sectionIndex,
+            rowIndex: nextState.rowIndex,
+          };
+        }
+      },
+      onComplete: () => { throw new Error('Impossible mode must not declare a win.'); },
+      onPauseRequest: () => undefined,
+    });
+    renderer.engine = engine;
+
+    try {
+      for (let timestamp = 0; timestamp < 120_000; timestamp += 50) {
+        if (state?.sectionIndex && state.sectionIndex >= 2) break;
+        const frame = scheduledFrame;
+        scheduledFrame = null;
+        if (!frame) throw new Error('Siege engine did not schedule its next frame.');
+        frame(timestamp);
+      }
+
+      expect(state?.phase).toBe('running');
+      expect(state?.sectionIndex).toBeGreaterThanOrEqual(2);
+      expect(sawRunningHorde).toBe(true);
+      expect(sawWallWithZombies).toBe(false);
+      expect(sawGateProgressDuringHorde).toBe(true);
+    } finally {
+      engine.dispose();
+    }
+  });
+});

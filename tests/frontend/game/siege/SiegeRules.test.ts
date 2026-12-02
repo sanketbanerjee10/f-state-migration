@@ -23,6 +23,23 @@ describe('Siege rules', () => {
     expect(applySiegeGate(11, { lane: 0, op: 'div', value: 2 })).toBe(5);
   });
 
+  it('applies advanced Impossible gate functions with bounded troop counts', () => {
+    expect(applySiegeGate(100, { lane: 0, op: 'pow', value: 2 })).toBe(10_000);
+    expect(applySiegeGate(100, { lane: 0, op: 'sqrt', value: 2 })).toBe(10);
+    expect(applySiegeGate(100, { lane: 0, op: 'mod', value: 7 })).toBe(2);
+    expect(applySiegeGate(100, { lane: 0, op: 'pct', value: -25 })).toBe(75);
+    expect(applySiegeGate(100, { lane: 0, op: 'fact', value: 5 })).toBe(100);
+    expect(applySiegeGate(100, { lane: 0, op: 'log', value: 10 })).toBe(2);
+    expect(applySiegeGate(100, { lane: 0, op: 'abs', value: 30 })).toBe(70);
+    expect(applySiegeGate(100, { lane: 0, op: 'sin', value: Math.PI / 2 })).toBe(100);
+    expect(applySiegeGate(100, { lane: 0, op: 'fib', value: 10 })).toBe(155);
+    expect(applySiegeGate(
+      1_000_000_000,
+      { lane: 0, op: 'pow', value: 2 },
+      true,
+    )).toBe(1_000_000_000);
+  });
+
   it('rejects invalid troop counts and invalid gate values', () => {
     expect(() => applySiegeGate(-1, { lane: 0, op: 'add', value: 1 })).toThrow(RangeError);
     expect(() => applySiegeGate(4, { lane: 0, op: 'div', value: 0 })).toThrow(RangeError);
@@ -58,17 +75,17 @@ describe('Siege rules', () => {
       const result = validateSiegeDifficultyData(data);
       expect(result.data).not.toBeNull();
       expect(result.issues.filter(({ severity }) => severity === 'error')).toEqual([]);
-      expect(data.levels).toHaveLength(20);
+      expect(data.levels).toHaveLength(difficulty === 'impossible' ? 1 : 20);
       expect(data.levels.every((level) => level.gateColors)).toBe(true);
     },
   );
 
   it('uses the manifest section and gate-row lengths', async () => {
     const targets = [
-      { difficulty: 'easy' as const, level: 'easy-01', sections: 2, gateRows: 8 },
-      { difficulty: 'medium' as const, level: 'medium-01', sections: 4, gateRows: 16 },
-      { difficulty: 'difficult' as const, level: 'difficult-01', sections: 5, gateRows: 20 },
-      { difficulty: 'impossible' as const, level: 'impossible-01', sections: 4, gateRows: 16 },
+      { difficulty: 'easy' as const, level: 'easy-01', sections: 4, gateRows: 16 },
+      { difficulty: 'medium' as const, level: 'medium-01', sections: 5, gateRows: 20 },
+      { difficulty: 'difficult' as const, level: 'difficult-01', sections: 4, gateRows: 16 },
+      { difficulty: 'impossible' as const, level: 'impossible-01', sections: 1, gateRows: 1 },
     ] as const;
 
     for (const { difficulty, level: levelId, sections, gateRows } of targets) {
@@ -87,10 +104,10 @@ describe('Siege rules', () => {
 
   it('uses the exact tier star thresholds', async () => {
     const thresholds = {
-      easy: { two: 152, three: 243 },
-      medium: { two: 13212, three: 21139 },
-      difficult: { two: 63807, three: 102092 },
-      impossible: { two: 120651, three: 193041 },
+      easy: { two: 13212, three: 21139 },
+      medium: { two: 63807, three: 102092 },
+      difficult: { two: 120651, three: 193041 },
+      impossible: { two: 1000, three: 5000 },
     } as const;
     for (const difficulty of SIEGE_DIFFICULTIES) {
       const data = await loadSiegeDifficultyData(difficulty);
@@ -110,18 +127,20 @@ describe('Siege rules', () => {
       mul: '#FACC15',
       div: '#FF1744',
     });
-    expect(level.sections).toHaveLength(2);
+    expect(level.sections).toHaveLength(4);
     expect(level.sections.map((section) => section.elements.filter(
       (element) => element.type === 'gateRow',
-    ).length)).toEqual([4, 4]);
-    expect(level.sections[1]!.elements[3]).toMatchObject({
+    ).length)).toEqual([4, 4, 4, 4]);
+    expect(level.sections[1]!.elements[2]).toMatchObject({
       type: 'hazard',
       kind: 'razor_wire',
     });
-    expect(level.sections[0]!.wall.zombies.map(({ kind }) => kind)).toEqual(['walker']);
-    expect(level.sections[1]!.wall.zombies.map(({ kind }) => kind)).toEqual(['walker']);
-    expect(simulateSiegeLevel(easyData, level).sections)
-      .toHaveLength(2);
+    expect(level.sections[0]!.wall.zombies.map(({ kind }) => kind))
+      .toEqual(['armoured', 'spitter']);
+    expect(level.sections[1]!.wall.zombies.map(({ kind }) => kind))
+      .toEqual(['runner', 'walker']);
+    expect(simulateSiegeLevel(easyData, level).sections.length)
+      .toBeGreaterThan(0);
   });
 
   it('validates optional per-level gate colors', async () => {

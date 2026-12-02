@@ -239,11 +239,6 @@ export function SiegePlaySession({
     engineRef.current?.resume();
     canvasRef.current?.focus();
   };
-  const sectionNumber = runtime.sectionIndex + 1;
-  const sectionCount = run.level.sections.length;
-  const gateProgress = runtime.rowCount > 0
-    ? Math.min(1, runtime.rowIndex / runtime.rowCount)
-    : 0;
   const stars = runtime.phase === 'won'
     ? getSiegeStars(runtime.troops, run.level.stars)
     : 0;
@@ -256,40 +251,16 @@ export function SiegePlaySession({
         tabIndex={0}
         aria-label={t('game.siege.canvasLabel', { level: run.level.name })}
       />
-      <aside className="game-hud game-hud-compact game-hud-siege" aria-label={t('game.hud.runStatus')}>
-        <div className="game-hud-main">
-          <div className="game-hud-primary">
-            <div className="game-hud-wave">
-              <div className="game-hud-wave-heading">
-                <span className="game-hud-label">{run.level.name}</span>
-                <strong>{sectionNumber}/{sectionCount}</strong>
-              </div>
-              <div
-                className="game-hud-wave-progress"
-                role="progressbar"
-                aria-valuenow={runtime.rowIndex}
-                aria-valuemin={0}
-                aria-valuemax={runtime.rowCount}
-              >
-                <span style={{ width: `${gateProgress * 100}%` }} />
-              </div>
-            </div>
-            <div className="game-hud-stat game-hud-score">
-              <span className="game-hud-label">{t('game.siege.troops')}</span>
-              <strong>{formatSiegeCount(runtime.troops)}</strong>
-            </div>
-          </div>
-          <div className="game-hud-stats">
-            {runtime.phase === 'wall' && (
-              <div className="game-hud-stat game-hud-bombs">
-                <span className="game-hud-label">{t('game.siege.horde')}</span>
-                <strong>{formatSiegeCount(runtime.zombiesRemaining)}</strong>
-              </div>
-            )}
-          </div>
+      {runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
+        <div
+          className="game-siege-troop-count"
+          role="status"
+          aria-label={`${t('game.siege.troops')}: ${formatSiegeCount(runtime.troops)}`}
+        >
+          <strong>{formatSiegeCount(runtime.troops)}</strong>
+          <span>{t('game.siege.troops')}</span>
         </div>
-        <span className="game-hud-hint">{t('game.siege.controls')}</span>
-      </aside>
+      )}
       {runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
         <GamePauseButton onPause={pause} />
       )}

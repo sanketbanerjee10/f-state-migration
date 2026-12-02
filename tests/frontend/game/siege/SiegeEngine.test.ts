@@ -11,6 +11,7 @@ import {
   getSiegeGateSpacing,
   getSiegeGateWidth,
   getSiegeGateY,
+  getSiegeGatePreviewIndex,
   getSiegeTimedGateY,
   getSiegeKeyboardMovementX,
   getSiegeHordeWins,
@@ -20,6 +21,7 @@ import {
   getSiegeTankFormation,
   moveSiegePlayer,
   moveSiegePlayerByTouch,
+  formatSiegeGateLabel,
 } from '../../../../src/game/siege/SiegeEngine';
 import { formatSiegeCount } from '../../../../src/game/siege/SiegeFormatting';
 
@@ -37,6 +39,19 @@ describe('Siege engine controls', () => {
     expect(getSiegeGateColor('add', { add: '#123456' })).toBe('#123456');
     expect(getSiegeGateColor('add', { add: '#123456' }, '#654321')).toBe('#654321');
     expect(getSiegeGateSymbol('div')).toBe('/');
+  });
+
+  it('formats advanced mathematical gate operations clearly', () => {
+    expect(formatSiegeGateLabel({ lane: 0, op: 'pow', value: 2 })).toBe('x^2');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'sqrt', value: 2 })).toBe('√x');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'mod', value: 7 })).toBe('x mod 7');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'pct', value: -25 })).toBe('−25%');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'fact', value: 5 })).toBe('x mod 5!');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'log', value: 10 })).toBe('log10(x)');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'abs', value: 30 })).toBe('|x−30|');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'sin', value: Math.PI / 2 }))
+      .toBe('x·|sin(1.571)|');
+    expect(formatSiegeGateLabel({ lane: 0, op: 'fib', value: 10 })).toBe('x+F(10)');
   });
 
   it('only reads keyboard movement when keyboard input is selected', () => {
@@ -100,6 +115,13 @@ describe('Siege engine controls', () => {
     expect(getSiegeTimedGateY(-56, 3.99, 1, 2, 192)).toBeNull();
     expect(getSiegeTimedGateY(-56, 4, 1, 2, 192)).toBe(-56);
     expect(getSiegeTimedGateY(-56, 4.5, 1, 2, 192)).toBe(40);
+  });
+
+  it('previews one upcoming gate per spawn interval', () => {
+    expect(getSiegeGatePreviewIndex(0, 2)).toBe(0);
+    expect(getSiegeGatePreviewIndex(1.99, 2)).toBe(0);
+    expect(getSiegeGatePreviewIndex(2, 2)).toBe(1);
+    expect(getSiegeGatePreviewIndex(4.5, 2)).toBe(2);
   });
 
   it('keeps gate scrolling slower than free player movement', () => {

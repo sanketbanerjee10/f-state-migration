@@ -44,6 +44,12 @@ vi.mock('../../../../src/game/siege/SiegeEngine', () => ({
   },
 }));
 
+vi.mock('../../../../src/game/siege/SiegeThreeRenderer', () => ({
+  SiegeThreeRenderer: class {
+    dispose() {}
+  },
+}));
+
 vi.mock('../../../../src/components/game/GamePlayerAuthProvider', () => ({
   useGamePlayerAuth: () => ({
     playerProgress: null,
@@ -108,9 +114,32 @@ afterEach(() => {
 });
 
 describe('Siege UI', () => {
+  it('offers one playable Endless level in Impossible mode', async () => {
+    await act(async () => {
+      root?.render(createElement(SiegeGame, { onExit: vi.fn(), onGameStart: vi.fn() }));
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+    });
+
+    const impossibleButton = container?.querySelector(
+      '.game-siege-difficulty-card[data-difficulty="impossible"]',
+    ) as HTMLButtonElement;
+    expect(impossibleButton.disabled).toBe(false);
+    await act(async () => impossibleButton.click());
+    expect(container?.querySelectorAll(
+      '.game-siege-carousel-slide[data-level-index]',
+    )).toHaveLength(1);
+    expect(container?.querySelector(
+      '.game-siege-carousel-card[data-level-id="impossible-01"]',
+    )?.textContent).toContain('Gate Expectations');
+    expect(container?.textContent?.toLowerCase()).not.toContain('infinite');
+  });
+
   it('starts a scrolling-game session from the difficulty and level selectors', async () => {
     await act(async () => {
-      root?.render(createElement(SiegeGame, { onExit: vi.fn() }));
+      root?.render(createElement(SiegeGame, {
+        onExit: vi.fn(),
+        onGameStart: vi.fn(),
+      }));
       await new Promise((resolve) => window.setTimeout(resolve, 0));
     });
 
@@ -140,45 +169,11 @@ describe('Siege UI', () => {
     expect(new URLSearchParams(window.location.search).has('siegeLevel')).toBe(false);
     expect(container?.querySelector('.game-canvas')).not.toBeNull();
     expect(container?.querySelector('.game-siege-touch-controls')).toBeNull();
+    expect(container?.querySelector('.game-hud')).toBeNull();
+    expect(container?.querySelector('.game-siege-troop-count')).not.toBeNull();
     expect(engineHarness.created).toBe(true);
-    expect(container?.querySelector('.game-hud-siege')).not.toBeNull();
     expect(container?.querySelector('.game-pause-button')).not.toBeNull();
     expect(engineHarness.keyboardMovementEnabled).toBe(true);
-  });
-
-  it('formats player and enemy troop counts consistently in the HUD', async () => {
-    await act(async () => {
-      root?.render(createElement(SiegeGame, { onExit: vi.fn() }));
-      await new Promise((resolve) => window.setTimeout(resolve, 0));
-    });
-    await act(async () => {
-      (container?.querySelector(
-        '.game-siege-difficulty-card[data-difficulty="easy"]',
-      ) as HTMLButtonElement).click();
-    });
-    await act(async () => {
-      (container?.querySelector(
-        '.game-siege-carousel-card[data-level-id="easy-01"]',
-      ) as HTMLButtonElement).click();
-    });
-    await act(async () => {
-      engineHarness.onState?.({
-        phase: 'wall',
-        troops: 1234567,
-        playerX: 0,
-        playerY: 0,
-        sectionIndex: 0,
-        rowIndex: 1,
-        rowCount: 1,
-        zombiesRemaining: 2345678,
-        elapsedSeconds: 30,
-      });
-    });
-
-    expect(container?.querySelector('.game-hud-score strong')?.textContent)
-      .toBe('1,234,567');
-    expect(container?.querySelector('.game-hud-bombs strong')?.textContent)
-      .toBe('2,345,678');
   });
 
   it('returns to level selection for old URLs that requested an active level', async () => {

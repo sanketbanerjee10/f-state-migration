@@ -40,7 +40,7 @@ export function SiegeDifficultySelection({
               className={`game-menu-secondary game-siege-difficulty-card game-siege-difficulty-${difficulty}`}
               type="button"
               key={difficulty}
-              disabled={!unlocked}
+              disabled={!unlocked || levelCount === 0}
               data-difficulty={difficulty}
               onClick={() => onSelect(difficulty)}
             >

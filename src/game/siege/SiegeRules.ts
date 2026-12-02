@@ -15,7 +15,20 @@ export const SIEGE_DIFFICULTIES = [
 
 export const SIEGE_GAME_MODE = 'siege' as const;
 export type SiegeDifficulty = (typeof SIEGE_DIFFICULTIES)[number];
-export type SiegeOperation = 'add' | 'sub' | 'mul' | 'div';
+export type SiegeOperation =
+  | 'add'
+  | 'sub'
+  | 'mul'
+  | 'div'
+  | 'pow'
+  | 'sqrt'
+  | 'mod'
+  | 'pct'
+  | 'fact'
+  | 'log'
+  | 'abs'
+  | 'sin'
+  | 'fib';
 export type SiegeHazardKind = 'razor_wire' | 'fuel_drum' | 'toxic_puddle';
 
 export interface SiegeRules {
@@ -99,26 +112,106 @@ export interface SiegeSimulationResult {
   readonly sections: readonly SiegeSectionResult[];
 }
 
-const operationSchema = z.enum(['add', 'sub', 'mul', 'div']);
+const operationSchema = z.enum([
+  'add',
+  'sub',
+  'mul',
+  'div',
+  'pow',
+  'sqrt',
+  'mod',
+  'pct',
+  'fact',
+  'log',
+  'abs',
+  'sin',
+  'fib',
+]);
 const gateColorsSchema = z.object({
   add: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
   sub: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
   mul: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
   div: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  pow: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  sqrt: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  mod: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  pct: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  fact: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  log: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  abs: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  sin: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  fib: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
 }).strict();
 const hazardKindSchema = z.enum(['razor_wire', 'fuel_drum', 'toxic_puddle']);
 const gateSchema = z.object({
   lane: z.number().int().min(0).max(5),
   span: z.number().int().min(1).max(6).optional(),
   op: operationSchema,
-  value: z.number().finite().positive(),
+  value: z.number().finite(),
   color: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
 }).strict().superRefine((gate, context) => {
-  if ((gate.op === 'add' || gate.op === 'sub') && !Number.isInteger(gate.value)) {
+  if (gate.op === 'pct') {
+    if (gate.value === 0 || gate.value < -100 || gate.value > 1000) {
+      context.addIssue({
+        code: 'custom',
+        path: ['value'],
+        message: 'Percentage gates must be non-zero and between -100 and 1000.',
+      });
+    }
+    return;
+  }
+  if (gate.value <= 0) {
     context.addIssue({
       code: 'custom',
       path: ['value'],
-      message: 'Addition and subtraction gates must use whole-number values.',
+      message: 'Gate values must be greater than zero.',
+    });
+    return;
+  }
+  if (
+    ['add', 'sub', 'pow', 'sqrt', 'mod', 'fact', 'log', 'abs', 'fib']
+      .includes(gate.op) &&
+    !Number.isInteger(gate.value)
+  ) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'This gate operation requires a whole-number value.',
+    });
+  }
+  if (gate.op === 'pow' && gate.value > 12) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'Power gates cannot exceed an exponent of 12.',
+    });
+  }
+  if (gate.op === 'mod' && gate.value < 2) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'Modulo gates must use a divisor of at least 2.',
+    });
+  }
+  if (gate.op === 'fact' && (gate.value < 2 || gate.value > 12)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'Factorial modulo gates must use a value from 2 through 12.',
+    });
+  }
+  if (gate.op === 'log' && (gate.value < 2 || gate.value > 10)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'Logarithm gates must use a base from 2 through 10.',
+    });
+  }
+  if (gate.op === 'fib' && gate.value > 46) {
+    context.addIssue({
+      code: 'custom',
+      path: ['value'],
+      message: 'Fibonacci gates cannot exceed an index of 46.',
     });
   }
 });
@@ -220,7 +313,7 @@ const difficultyConfigSchema = z.object({
   rules: siegeRulesSchema,
 }).strict();
 const difficultyDataSchema = difficultyConfigSchema.extend({
-  levels: z.array(levelSchema).min(1),
+  levels: z.array(levelSchema),
 }).strict();
 const SIEGE_LEVEL_FILES = import.meta.glob<unknown>(
   './data/levels/**/*.json',
@@ -241,11 +334,35 @@ export const ZOMBIE_BASE_STRENGTH: Readonly<Record<ZombieType, number>> = {
 
 const MAX_TROOPS = 1_000_000_000;
 
-export function applySiegeGate(troops: number, gate: SiegeGate): number {
+function getFactorial(value: number): number {
+  let result = 1;
+  for (let factor = 2; factor <= value; factor += 1) result *= factor;
+  return result;
+}
+
+function getFibonacci(value: number): number {
+  let previous = 0;
+  let current = 1;
+  for (let index = 0; index < value; index += 1) {
+    [previous, current] = [current, previous + current];
+  }
+  return previous;
+}
+
+export function applySiegeGate(
+  troops: number,
+  gate: SiegeGate,
+  saturateOverflow = false,
+): number {
   if (!Number.isSafeInteger(troops) || troops < 0 || troops > MAX_TROOPS) {
     throw new RangeError('Troops must be a non-negative safe integer within the Siege limit.');
   }
-  if (!Number.isFinite(gate.value) || gate.value <= 0) {
+  if (
+    !Number.isFinite(gate.value) ||
+    (gate.op === 'pct'
+      ? gate.value === 0 || gate.value < -100 || gate.value > 1000
+      : gate.value <= 0)
+  ) {
     throw new RangeError('Gate values must be finite and greater than zero.');
   }
 
@@ -263,8 +380,43 @@ export function applySiegeGate(troops: number, gate: SiegeGate): number {
     case 'div':
       nextTroops = Math.floor(troops / gate.value);
       break;
+    case 'pow':
+      nextTroops = Math.min(MAX_TROOPS, Math.floor(troops ** gate.value));
+      break;
+    case 'sqrt':
+      nextTroops = Math.floor(Math.sqrt(troops));
+      break;
+    case 'mod':
+      nextTroops = troops % gate.value;
+      break;
+    case 'pct':
+      nextTroops = Math.max(0, Math.floor(troops * (1 + gate.value / 100)));
+      break;
+    case 'fact':
+      nextTroops = troops % getFactorial(gate.value);
+      break;
+    case 'log':
+      nextTroops = troops > 0
+        ? Math.floor(Math.log(troops) / Math.log(gate.value))
+        : 0;
+      break;
+    case 'abs':
+      nextTroops = Math.abs(troops - gate.value);
+      break;
+    case 'sin':
+      nextTroops = Math.floor(troops * Math.abs(Math.sin(gate.value)));
+      break;
+    case 'fib':
+      nextTroops = Math.min(MAX_TROOPS, troops + getFibonacci(gate.value));
+      break;
   }
 
+  if (
+    saturateOverflow &&
+    (!Number.isSafeInteger(nextTroops) || nextTroops > MAX_TROOPS)
+  ) {
+    return MAX_TROOPS;
+  }
   if (!Number.isSafeInteger(nextTroops) || nextTroops > MAX_TROOPS) {
     throw new RangeError('Gate result exceeds the Siege troop limit.');
   }
@@ -686,6 +838,9 @@ export async function loadSiegeDifficultyData(
     throw new Error(
       `Siege ${difficulty} level data is invalid: ${errors.map((issue) => issue.message).join('; ')}`,
     );
+  }
+  if (difficulty === 'impossible' && result.data.levels.length !== 1) {
+    throw new Error('Impossible mode must contain exactly one level.');
   }
   for (const [index, [path]] of difficultyLevelFiles.entries()) {
     const filename = path.slice(path.lastIndexOf('/') + 1).replace(/\.json$/, '');
