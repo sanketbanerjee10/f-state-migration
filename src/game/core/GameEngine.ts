@@ -12,8 +12,6 @@ import {
   type ZoneInputOptions,
 } from './DualJoystickInput';
 import type { ControlSettings } from './ControlSettings';
-import { getArenaBackgroundCacheMetrics } from '../arenas/core/ArenaRenderer';
-import { EMPTY_RENDER_LAYERS, type RenderLayers } from '../rendering/RenderScene';
 import {
   createGameState,
   createGameStateSnapshot,
@@ -30,10 +28,7 @@ import {
 import type { RareUpgradeId } from '../upgrades/ProgressionSystem';
 import { placeSupportTurret, updateGameState } from './GameSimulation';
 import { adjustRareUpgrade, adjustRunStat, startWave } from './GameProgression';
-import {
-  createGameStateRenderLayers,
-  getGameEntityCount,
-} from '../rendering/GameStateRenderer';
+import { getGameEntityCount } from './GameEntityCount';
 import {
   createGamePerformanceTimings,
   GamePerformanceRecorder,
@@ -47,16 +42,11 @@ import type {
   ArenaRendererDiagnostics,
   ArenaRendererInterface,
 } from '../rendering/ArenaRendererInterface';
-import { Canvas2DArenaRenderer } from '../rendering/Canvas2DArenaRenderer';
 import { ThreeArenaRenderer } from '../rendering/three/ThreeArenaRenderer';
 import {
   getThirdPersonRelativeMovement,
   normalizeThirdPersonYaw,
 } from '../rendering/three/ThirdPersonCameraConfig';
-import {
-  loadArenaRendererMode,
-  resolveArenaRendererMode,
-} from '../rendering/ArenaRendererSettings';
 
 export interface PlayerPosition {
   readonly x: number;
@@ -70,7 +60,6 @@ export interface GameDiagnostics {
 
 export class GameEngine {
   private renderer: ArenaRendererInterface;
-  private requestedArenaRendererMode: '2d' | '3d';
   private animationFrameId: number | null = null;
   private previousFrameTime: number | null = null;
   private fpsWindowStart: number | null = null;
@@ -84,7 +73,6 @@ export class GameEngine {
   private prefersReducedMotion = false;
   private motionPreference: MediaQueryList | null = null;
   private motionPreferenceListener: ((event: MediaQueryListEvent) => void) | null = null;
-  private renderLayers: RenderLayers = EMPTY_RENDER_LAYERS;
   private gameState: GameState | null = null;
   private gameMode: GameMode = 'standard';
   private readonly keyboardInput = new KeyboardInput();
@@ -115,13 +103,7 @@ export class GameEngine {
     private readonly canvas: HTMLCanvasElement,
     private readonly onDiagnostics?: (diagnostics: GameDiagnostics) => void,
   ) {
-    this.requestedArenaRendererMode = resolveArenaRendererMode(
-      'standard',
-      loadArenaRendererMode(),
-    );
-    this.renderer = this.requestedArenaRendererMode === '3d'
-      ? new ThreeArenaRenderer(canvas)
-      : new Canvas2DArenaRenderer(canvas);
+    this.renderer = new ThreeArenaRenderer(canvas);
   }
 
   initialize(mobileControls?: {
@@ -131,17 +113,7 @@ export class GameEngine {
     this.assertNotDestroyed();
     if (this.renderer.initialized) return;
 
-    try {
-      this.renderer.init();
-    } catch (error) {
-      if (this.renderer instanceof ThreeArenaRenderer) {
-        this.renderer.dispose();
-        this.renderer = new Canvas2DArenaRenderer(this.canvas);
-        this.renderer.init();
-      } else {
-        throw error;
-      }
-    }
+    this.renderer.init();
     this.keyboardInput.attach(this.renderer.eventElement, window);
     this.mouseAimInput.attach(this.renderer.eventElement, this.handleMousePosition);
     this.renderer.eventElement.addEventListener('pointerdown', this.handleCanvasPointerDown);
@@ -209,8 +181,6 @@ export class GameEngine {
         arenaSize.height,
       );
     }
-    this.refreshRenderLayers();
-
     const backingWidth = Math.max(1, Math.round(width * this.pixelRatio));
     const backingHeight = Math.max(1, Math.round(height * this.pixelRatio));
     const dimensionsChanged =
@@ -233,7 +203,6 @@ export class GameEngine {
       throw new Error('Resize the game canvas before adjusting a rare upgrade.');
     }
     adjustRareUpgrade(this.gameState, upgradeId, adjustment);
-    this.refreshRenderLayers();
     this.render();
   }
 
@@ -292,10 +261,6 @@ export class GameEngine {
   ): void {
     this.assertNotDestroyed();
     this.gameMode = gameMode;
-    this.ensureRendererMode(resolveArenaRendererMode(
-      gameMode,
-      this.requestedArenaRendererMode,
-    ));
     this.setInputEnabled(false);
     this.mobileMovement = { x: 0, y: 0 };
     this.simulatedSeconds = 0;
@@ -331,9 +296,6 @@ export class GameEngine {
     } else {
       this.gameState = null;
     }
-    this.renderLayers = this.gameState
-      ? createGameStateRenderLayers(this.gameState)
-      : EMPTY_RENDER_LAYERS;
     this.setInputEnabled(this.isActive);
     this.render();
   }
@@ -381,12 +343,10 @@ export class GameEngine {
     this.previousCallbackDurationMs = 0;
     this.performanceRecorder.startBrowserMonitoring();
     this.performanceRecorder.setCanvasMetrics(this.getPerformanceCanvasMetrics());
-    this.updatePerformanceBackgroundCacheMetrics();
   }
 
   getPerformanceDiagnostics(): GamePerformanceSnapshot | null {
     this.performanceRecorder?.setCanvasMetrics(this.getPerformanceCanvasMetrics());
-    this.updatePerformanceBackgroundCacheMetrics();
     return this.performanceRecorder?.getSnapshot() ?? null;
   }
 
@@ -419,7 +379,6 @@ export class GameEngine {
     if (!this.performanceRecorder) {
       throw new Error('Enable performance diagnostics before exporting a report.');
     }
-    this.updatePerformanceBackgroundCacheMetrics();
     return this.performanceRecorder.exportReport(
       this.canvas,
       this.pixelRatio,
@@ -450,7 +409,6 @@ export class GameEngine {
 
   requestPointerLock(): boolean {
     if (
-      this.requestedArenaRendererMode !== '3d' ||
       !this.renderer.initialized ||
       typeof this.renderer.eventElement.requestPointerLock !== 'function'
     ) {
@@ -468,33 +426,6 @@ export class GameEngine {
     if (document.pointerLockElement) {
       document.exitPointerLock();
     }
-  }
-
-  setArenaRendererMode(mode: '2d' | '3d'): void {
-    this.assertNotDestroyed();
-    this.requestedArenaRendererMode = mode;
-    const rendererMode = resolveArenaRendererMode(
-      this.gameMode,
-      mode,
-    );
-    if (this.gameState && this.cssWidth > 0 && this.cssHeight > 0) {
-      const logicalSize = this.getLogicalViewportSize(
-        this.cssWidth,
-        this.cssHeight,
-      );
-      const arenaMapSize: ArenaMapSize = rendererMode === '3d' ? 'big' : 'classic';
-      const arenaSize = this.getArenaSize(logicalSize, arenaMapSize);
-      resizeGameStateArenaMap(
-        this.gameState,
-        arenaMapSize,
-        arenaSize.width,
-        arenaSize.height,
-      );
-      this.refreshRenderLayers();
-    }
-    if (!this.renderer.initialized) return;
-    this.ensureRendererMode(rendererMode);
-    this.render();
   }
 
   setMobileControls(controls: {
@@ -582,7 +513,6 @@ export class GameEngine {
       throw new Error('Resize the game canvas before adjusting a stat.');
     }
     adjustRunStat(this.gameState, attribute, adjustment);
-    this.refreshRenderLayers();
     this.render();
   }
 
@@ -599,9 +529,6 @@ export class GameEngine {
       ? { x, y }
       : { x: x / magnitude, y: y / magnitude };
 
-    if (this.requestedArenaRendererMode !== '3d') {
-      return normalized;
-    }
     const yaw = this.gameState?.player.aimAngle ?? 0;
     const forwardAmount = -normalized.y;
     const rightAmount = normalized.x;
@@ -646,7 +573,6 @@ export class GameEngine {
 
   private readonly handlePointerLockChange = (): void => {
     if (
-      this.requestedArenaRendererMode === '3d' &&
       this.isActive &&
       document.pointerLockElement !== this.renderer.eventElement
     ) {
@@ -755,16 +681,12 @@ export class GameEngine {
       this.performanceTimings ?? undefined,
     );
     this.simulatedSeconds = this.gameState.elapsedSeconds;
-    this.refreshRenderLayers(this.performanceTimings ?? undefined);
   }
 
   private readonly handleMousePosition = (
     position: ClientPointerPosition,
   ): void => {
-    if (
-      this.requestedArenaRendererMode === '3d' &&
-      document.pointerLockElement === this.renderer.eventElement
-    ) {
+    if (document.pointerLockElement === this.renderer.eventElement) {
       if (!this.gameState || position.movementX === undefined) return;
       this.gameState.player.aimAngle = normalizeThirdPersonYaw(
         this.gameState.player.aimAngle +
@@ -780,7 +702,6 @@ export class GameEngine {
     if (deltaX === 0 && deltaY === 0) return;
 
     this.gameState.player.aimAngle = Math.atan2(deltaY, deltaX);
-    this.refreshRenderLayers();
     this.render();
   };
 
@@ -790,10 +711,7 @@ export class GameEngine {
       return;
     }
 
-    if (
-      event.pointerType !== 'touch' &&
-      this.requestedArenaRendererMode === '3d'
-    ) {
+    if (event.pointerType !== 'touch') {
       if (event.button === 2) {
         event.preventDefault();
         this.placeSupportTurretAtClientPosition(event.clientX, event.clientY);
@@ -840,7 +758,6 @@ export class GameEngine {
     const position = this.getWorldPosition({ x: clientX, y: clientY });
     if (!position) return;
     if (placeSupportTurret(this.gameState, position.x, position.y)) {
-      this.refreshRenderLayers();
       this.render();
     }
   }
@@ -860,91 +777,14 @@ export class GameEngine {
   };
 
   private readonly handleMobileAimDelta = (deltaX: number): void => {
-    if (
-      !this.gameState ||
-      this.requestedArenaRendererMode !== '3d'
-    ) {
-      return;
-    }
+    if (!this.gameState) return;
     this.gameState.player.aimAngle = normalizeThirdPersonYaw(
       this.gameState.player.aimAngle +
       deltaX * this.touchTurnSensitivity,
     );
   };
 
-  private readonly handleMobileAim = (aim: JoystickVector): void => {
-    if (aim.x === 0 && aim.y === 0) return;
-    if (this.gameState === null) return;
-    if (this.requestedArenaRendererMode === '3d') {
-      return;
-    }
-    this.gameState.player.aimAngle = Math.atan2(aim.y, aim.x);
-    if (this.cssWidth <= 0 || this.cssHeight <= 0) return;
-
-    this.refreshRenderLayers();
-    this.render();
-  };
-
-  private ensureRendererMode(mode: '2d' | '3d'): void {
-    const isThree = this.renderer instanceof ThreeArenaRenderer;
-    if ((mode === '3d' && isThree) || (mode === '2d' && !isThree)) {
-      if (!this.renderer.initialized) this.renderer.init();
-      return;
-    }
-
-    const previousEventElement = this.renderer.eventElement;
-    this.keyboardInput.detach();
-    this.mouseAimInput.detach();
-    previousEventElement.removeEventListener('pointerdown', this.handleCanvasPointerDown);
-    previousEventElement.removeEventListener('contextmenu', this.handleCanvasContextMenu);
-    this.renderer.dispose();
-
-    this.renderer = mode === '3d'
-      ? new ThreeArenaRenderer(this.canvas)
-      : new Canvas2DArenaRenderer(this.canvas);
-    try {
-      this.renderer.init();
-    } catch (error) {
-      if (mode === '3d') {
-        this.renderer.dispose();
-        this.renderer = new Canvas2DArenaRenderer(this.canvas);
-        this.renderer.init();
-      } else {
-        throw error;
-      }
-    }
-
-    this.keyboardInput.attach(this.renderer.eventElement, window);
-    this.mouseAimInput.attach(this.renderer.eventElement, this.handleMousePosition);
-    this.renderer.eventElement.addEventListener('pointerdown', this.handleCanvasPointerDown);
-    this.renderer.eventElement.addEventListener('contextmenu', this.handleCanvasContextMenu);
-
-    if (this.cssWidth > 0 && this.cssHeight > 0) {
-      this.renderer.resize({
-        cssWidth: this.cssWidth,
-        cssHeight: this.cssHeight,
-        devicePixelRatio: this.pixelRatio,
-      });
-    }
-    this.refreshRenderLayers();
-    this.render();
-  }
-
-  private refreshRenderLayers(performanceTimings?: GamePerformanceTimings): void {
-    const startedAt = performanceTimings ? performance.now() : 0;
-    this.renderLayers = this.gameState
-      ? createGameStateRenderLayers(this.gameState)
-      : EMPTY_RENDER_LAYERS;
-    if (performanceTimings) {
-      performanceTimings.renderLayersMs += performance.now() - startedAt;
-    }
-  }
-
-  private updatePerformanceBackgroundCacheMetrics(): void {
-    this.performanceRecorder?.setArenaBackgroundCacheMetrics(
-      getArenaBackgroundCacheMetrics(),
-    );
-  }
+  private readonly handleMobileAim = (_aim: JoystickVector): void => {};
 
   private setInputEnabled(enabled: boolean): void {
     const shouldEnable = enabled && !document.hidden;
@@ -958,12 +798,7 @@ export class GameEngine {
   private render(): void {
     if (!this.renderer.initialized || this.cssWidth <= 0 || this.cssHeight <= 0) return;
     if (!this.gameState) return;
-    this.renderer.render(
-      this.gameState,
-      this.renderLayers,
-      this.prefersReducedMotion ? 0 : this.simulatedSeconds,
-      this.performanceTimings ?? undefined,
-    );
+    this.renderer.render(this.gameState, this.performanceTimings ?? undefined);
   }
 
   private scheduleFrame(): void {
@@ -1039,12 +874,7 @@ export class GameEngine {
   }
 
   private getArenaMapSize(): ArenaMapSize {
-    return resolveArenaRendererMode(
-      this.gameMode,
-      this.requestedArenaRendererMode,
-    ) === '3d'
-      ? 'big'
-      : 'classic';
+    return 'big';
   }
 
   private getArenaSize(

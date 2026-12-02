@@ -284,95 +284,74 @@ export function GameSettingsPanel({
                   <div className="settings-card-heading">
                     <span className="settings-card-icon">◫</span>
                     <div>
-                      <h3>Game renderer</h3>
-                      <p>Choose 2D or 3D for Survival and Campaign</p>
+                      <h3>Game controls</h3>
+                      <p>Adjust camera controls for Survival and Campaign</p>
                     </div>
                   </div>
-                  <div className="settings-choice-row" role="group" aria-label="Game renderer">
-                    {([
-                      ['2d', '2D'],
-                      ['3d', '3D'],
-                    ] as const).map(([value, label]) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className="settings-choice"
-                        aria-pressed={settings.arenaRenderer === value}
-                        onClick={() => onChange({ ...settings, arenaRenderer: value })}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="settings-card-footnote">
-                    Siege always uses 2D.
-                  </p>
-                  {settings.arenaRenderer === '3d' && (
-                    <div className="settings-sensitivity-controls">
-                      <label className="settings-range settings-sensitivity-range">
-                        <span>
-                          Mouse sensitivity
-                          <output>
-                            {formatSensitivityPercent(
-                              settings.mouseSensitivity,
-                              0.0005,
-                              0.02,
-                            )}
-                          </output>
-                        </span>
-                        <input
-                          type="range"
-                          min="0.0005"
-                          max="0.02"
-                          step="0.0005"
-                          value={settings.mouseSensitivity}
-                          aria-label="Mouse sensitivity"
-                          aria-valuetext={formatSensitivityPercent(
+                  <div className="settings-sensitivity-controls">
+                    <label className="settings-range settings-sensitivity-range">
+                      <span>
+                        Mouse sensitivity
+                        <output>
+                          {formatSensitivityPercent(
                             settings.mouseSensitivity,
                             0.0005,
                             0.02,
                           )}
-                          onChange={(event) =>
-                            onChange({
-                              ...settings,
-                              mouseSensitivity: Number(event.target.value),
-                            })
-                          }
-                        />
-                      </label>
-                      <label className="settings-range settings-sensitivity-range">
-                        <span>
-                          Touch turn sensitivity
-                          <output>
-                            {formatSensitivityPercent(
-                              settings.touchTurnSensitivity,
-                              0.001,
-                              0.02,
-                            )}
-                          </output>
-                        </span>
-                        <input
-                          type="range"
-                          min="0.001"
-                          max="0.02"
-                          step="0.001"
-                          value={settings.touchTurnSensitivity}
-                          aria-label="Touch turn sensitivity"
-                          aria-valuetext={formatSensitivityPercent(
+                        </output>
+                      </span>
+                      <input
+                        type="range"
+                        min="0.0005"
+                        max="0.02"
+                        step="0.0005"
+                        value={settings.mouseSensitivity}
+                        aria-label="Mouse sensitivity"
+                        aria-valuetext={formatSensitivityPercent(
+                          settings.mouseSensitivity,
+                          0.0005,
+                          0.02,
+                        )}
+                        onChange={(event) =>
+                          onChange({
+                            ...settings,
+                            mouseSensitivity: Number(event.target.value),
+                          })
+                        }
+                      />
+                    </label>
+                    <label className="settings-range settings-sensitivity-range">
+                      <span>
+                        Touch turn sensitivity
+                        <output>
+                          {formatSensitivityPercent(
                             settings.touchTurnSensitivity,
                             0.001,
                             0.02,
                           )}
-                          onChange={(event) =>
-                            onChange({
-                              ...settings,
-                              touchTurnSensitivity: Number(event.target.value),
-                            })
-                          }
-                        />
-                      </label>
-                    </div>
-                  )}
+                        </output>
+                      </span>
+                      <input
+                        type="range"
+                        min="0.001"
+                        max="0.02"
+                        step="0.001"
+                        value={settings.touchTurnSensitivity}
+                        aria-label="Touch turn sensitivity"
+                        aria-valuetext={formatSensitivityPercent(
+                          settings.touchTurnSensitivity,
+                          0.001,
+                          0.02,
+                        )}
+                        onChange={(event) =>
+                          onChange({
+                            ...settings,
+                            touchTurnSensitivity: Number(event.target.value),
+                          })
+                        }
+                      />
+                    </label>
+                  </div>
                 </section>
 
                 <section className="settings-card">

@@ -7,7 +7,6 @@ import {
   ARENA_COLLIDER_HEIGHTS,
   getProjectileWorldHeight,
 } from '../../core/ArenaCollision3D';
-import type { RenderLayers } from '../RenderScene';
 import type { ArenaRendererInterface, ArenaRenderSize } from '../ArenaRendererInterface';
 import { GAME_PALETTE } from '../GamePalette';
 import { THREE_STRESS_CONFIG } from './ThreeStressConfig';
@@ -23,7 +22,7 @@ import {
 } from './ThreeVisualRegistry';
 import type { ArenaRendererDiagnostics } from '../ArenaRendererInterface';
 import { THREE_ARENA_CONFIG } from './ThreeArenaConfig';
-import { drawOrbGlyph } from '../OrbRenderer';
+import { drawOrbGlyph } from '../OrbGlyphRenderer';
 import {
   drawThreeArenaFloor,
   getThreeObstacleVisualDimensions,
@@ -522,8 +521,6 @@ export class ThreeArenaRenderer implements ArenaRendererInterface {
 
   render(
     state: GameStateSnapshot | GameState,
-    _layers: RenderLayers,
-    _alpha: number,
     _performanceTimings?: GamePerformanceTimings,
   ): void {
     if (!this.initialized || this.contextLost) return;

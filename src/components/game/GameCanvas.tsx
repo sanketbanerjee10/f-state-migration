@@ -50,7 +50,6 @@ import {
 import { useGameSettings } from './useGameSettings';
 import { useGamePlayerAuth } from './GamePlayerAuthProvider';
 import './game-canvas.css';
-import { saveArenaRendererMode } from '@/game/rendering/ArenaRendererSettings';
 import type { ArenaRendererDiagnostics } from '@/game/rendering/ArenaRendererInterface';
 
 interface TutorialBaseline {
@@ -312,19 +311,6 @@ export function GameCanvas({
   useEffect(() => {
     engineRef.current?.setKeyBindings(settings.keyBindings);
   }, [settings.keyBindings]);
-
-  useEffect(() => {
-    if (typeof engineRef.current?.setArenaRendererMode === 'function') {
-      engineRef.current.setArenaRendererMode(settings.arenaRenderer);
-    }
-    if (typeof window !== 'undefined') {
-      try {
-        saveArenaRendererMode(window.localStorage, settings.arenaRenderer);
-      } catch {
-        // A blocked localStorage should not interrupt the renderer switch.
-      }
-    }
-  }, [settings.arenaRenderer]);
 
   useEffect(() => {
     if (typeof engineRef.current?.setTurnSensitivities === 'function') {
@@ -1189,8 +1175,7 @@ export function GameCanvas({
       >
         {t('game.canvas.notSupported')}
       </canvas>
-      {settings.arenaRenderer === '3d' &&
-        hasStarted &&
+      {hasStarted &&
         !isPaused &&
         gameState?.wave.phase === 'combat' && (
           <svg
@@ -1208,7 +1193,7 @@ export function GameCanvas({
             <circle cx="16" cy="16" r="2.5" fill="#f6d780" stroke="#14231f" strokeWidth="1.5" />
           </svg>
         )}
-      {pointerLockPrompt && settings.arenaRenderer === '3d' && (
+      {pointerLockPrompt && (
         <button
           type="button"
           className="game-pointer-lock-prompt"
@@ -1415,7 +1400,6 @@ export function GameCanvas({
                 <span>Long tasks</span><strong>{diagnostics.browserMetrics.longTaskSupport === 'available' ? `${diagnostics.browserMetrics.longTaskCount} captured · ${(diagnostics.browserMetrics.totalLongTaskDurationMs).toFixed(1)} ms total · ${diagnostics.browserMetrics.longestLongTaskMs.toFixed(1)} ms max` : 'unavailable'}</strong>
                 <span>Garbage collection</span><strong>{diagnostics.browserMetrics.garbageCollectionSupport === 'available' ? `${diagnostics.browserMetrics.garbageCollectionCount} events · ${diagnostics.browserMetrics.totalGarbageCollectionDurationMs.toFixed(1)} ms total · ${diagnostics.browserMetrics.longestGarbageCollectionMs.toFixed(1)} ms max` : 'unavailable'}</strong>
                 <span>RAF scheduling gap</span><strong>{diagnostics.browserMetrics.latestRafSchedulingGapMs.toFixed(2)} ms latest · {diagnostics.browserMetrics.averageRafSchedulingGapMs.toFixed(2)} ms average · p95 {diagnostics.browserMetrics.p95RafSchedulingGapMs.toFixed(2)} ms · current callback {diagnostics.timings.frameCallbackMs.toFixed(2)} ms · {diagnostics.browserMetrics.consecutiveDelayedFrames} delayed ({diagnostics.browserMetrics.maximumConsecutiveDelayedFrames} max streak)</strong>
-                <span>Layers / sort</span><strong>{diagnostics.timings.renderLayersMs.toFixed(2)} / {diagnostics.timings.actorSortMs.toFixed(2)} ms</strong>
                 <span>Collision</span><strong>{diagnostics.collisionMs.toFixed(2)} ms · projectile {diagnostics.timings.projectileCollisionMs.toFixed(2)} · zombie subset {diagnostics.timings.zombieCollisionMs.toFixed(2)} · swarm {diagnostics.timings.swarmProjectileAvoidanceMs.toFixed(2)}</strong>
                 <span>Gameplay events / frame</span><strong>{diagnostics.timings.events.counts.hitEvents} hits · {diagnostics.timings.events.counts.enemyDeathEvents} enemy deaths · {diagnostics.timings.events.counts.arenaObjectDestructionEvents} objects destroyed · {diagnostics.timings.events.counts.impactEffectsCreated + diagnostics.timings.events.counts.damageNumbersCreated + diagnostics.timings.events.counts.collectionEffectsCreated + diagnostics.timings.events.counts.temporaryEffectsCreated} effects · {diagnostics.timings.events.counts.hazardsCreated} hazards · {diagnostics.counts.playerProjectiles + diagnostics.counts.enemyProjectiles + diagnostics.counts.turretProjectiles} active projectiles · {diagnostics.counts.zombies} enemies · {diagnostics.counts.arenaObjects} arena objects</strong>
                 <span>Events / capture</span><strong>{diagnostics.eventCountTotals.hitEvents} hits · {diagnostics.eventCountTotals.enemyDamageEvents} enemy damage · {diagnostics.eventCountTotals.enemyDeathEvents} deaths · {diagnostics.eventCountTotals.arenaObjectDestructionEvents} objects destroyed · {diagnostics.eventCountTotals.explosionsCreated} explosions · {diagnostics.eventCountTotals.hazardsCreated} hazards · {diagnostics.eventCountTotals.orbsGenerated}/{diagnostics.eventCountTotals.orbsCollected} orbs generated/collected · {diagnostics.eventCountTotals.splitterOffspringCreated} Splitter offspring · {diagnostics.eventCountTotals.temporaryEffectsCreated} temporary effects</strong>
@@ -1426,8 +1410,6 @@ export function GameCanvas({
                     <strong>{event.sampleCount >= 20 ? `${event.p95Ms.toFixed(3)} ms p95` : `p95 n/a (${event.sampleCount} samples)`} · {event.maxMs.toFixed(3)} ms max · {event.totalMs.toFixed(3)} ms total</strong>
                   </Fragment>
                 ))}
-                <span>Arena render / floor</span><strong>{diagnostics.timings.arenaRenderMs.toFixed(2)} / {diagnostics.timings.arenaFloorMs.toFixed(2)} ms</strong>
-                <span>Background cache</span><strong>{diagnostics.arenaBackgroundCache.generationCount} generated · {diagnostics.arenaBackgroundCache.cacheRebuildCount} cache builds</strong>
                 <span>Heap</span><strong>{diagnostics.memoryUsageBytes === null ? 'unavailable' : `${(diagnostics.memoryUsageBytes / 1024 / 1024).toFixed(1)} MB (${diagnostics.memoryTrend})`}</strong>
                 <span>Entities</span><strong>{diagnostics.counts.totalActiveEntities} current / {diagnostics.peakCounts.totalActiveEntities} peak · {diagnostics.counts.zombies} zombies · {diagnostics.counts.playerProjectiles}/{diagnostics.counts.enemyProjectiles}/{diagnostics.counts.turretProjectiles} player/enemy/turret shots</strong>
                 <span>Objects</span><strong>{diagnostics.counts.arenaObstacles} obstacles · {diagnostics.counts.militaryObjects} military · {diagnostics.counts.industrialObjects} industrial · {diagnostics.counts.contaminatedObjects} contaminated · {diagnostics.counts.destructibleObjects} destructible · {diagnostics.counts.movingObjects} moving</strong>

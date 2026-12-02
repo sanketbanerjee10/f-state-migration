@@ -20,7 +20,7 @@ export function ThreeStressTestPage() {
       });
     } catch (error) {
       metrics.textContent =
-        `WebGL unavailable: ${error instanceof Error ? error.message : String(error)}\nFallback: use 2D`;
+        `WebGL unavailable: ${error instanceof Error ? error.message : String(error)}`;
       return;
     }
 

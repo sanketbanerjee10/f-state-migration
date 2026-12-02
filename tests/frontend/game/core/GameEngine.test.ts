@@ -1,5 +1,55 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-vi.mock('@/game/rendering/Renderer', () => ({ renderGameScene: vi.fn() }));
+
+const rendererTestState = vi.hoisted(() => ({
+  initializationError: null as Error | null,
+}));
+
+vi.mock('@/game/rendering/three/ThreeArenaRenderer', () => ({
+  ThreeArenaRenderer: class {
+    initialized = false;
+    private state: { arenaWidth: number; arenaHeight: number } | null = null;
+
+    constructor(private readonly canvas: HTMLCanvasElement) {}
+
+    get eventElement(): HTMLCanvasElement {
+      return this.canvas;
+    }
+
+    init(): void {
+      if (rendererTestState.initializationError) {
+        throw rendererTestState.initializationError;
+      }
+      this.initialized = true;
+    }
+
+    resize(size: {
+      cssWidth: number;
+      cssHeight: number;
+      devicePixelRatio: number;
+    }): void {
+      this.canvas.width = Math.round(size.cssWidth * size.devicePixelRatio);
+      this.canvas.height = Math.round(size.cssHeight * size.devicePixelRatio);
+    }
+
+    render(state: { arenaWidth: number; arenaHeight: number }): void {
+      this.state = state;
+    }
+
+    screenToWorld(clientX: number, clientY: number) {
+      if (!this.state) return null;
+      const bounds = this.canvas.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) return null;
+      return {
+        x: ((clientX - bounds.left) / bounds.width) * this.state.arenaWidth,
+        y: ((clientY - bounds.top) / bounds.height) * this.state.arenaHeight,
+      };
+    }
+
+    dispose(): void {
+      this.initialized = false;
+    }
+  },
+}));
 
 import * as GameSimulation from '@/game/core/GameSimulation';
 import { GameEngine } from '@/game/core/GameEngine';
@@ -131,6 +181,7 @@ describe('GameEngine', () => {
   let windowListeners: Map<string, EventListener>;
 
   beforeEach(() => {
+    rendererTestState.initializationError = null;
     nextFrameId = 0;
     callbacks = new Map();
     hidden = false;
@@ -180,60 +231,45 @@ describe('GameEngine', () => {
     engine.destroy();
   });
 
-  it('creates a high-DPI canvas while preserving the logical arena aspect ratio', () => {
-    const { canvas, context } = createCanvas();
+  it('creates an expanded arena by default', () => {
+    const { canvas } = createCanvas();
     const engine = new GameEngine(canvas);
 
     engine.initialize();
     engine.resize(960, 540, 3);
 
-    expect(canvas.width).toBe(1920);
-    expect(canvas.height).toBe(1080);
     const state = engine.getGameState();
     if (!state) throw new Error('Game state must exist after resize.');
-    const scaleX = canvas.width / state.arenaWidth;
-    const scaleY = canvas.height / state.arenaHeight;
-    expect(scaleX).toBeCloseTo(scaleY);
-    expect(context.setTransform).toHaveBeenLastCalledWith(
-      scaleX,
-      0,
-      0,
-      scaleY,
-      0,
-      0,
-    );
+    expect(state.arenaMapSize).toBe('big');
+    expect(state.arenaWidth).toBe(4000);
+    expect(state.arenaHeight).toBe(2640);
 
     engine.destroy();
   });
 
-  it('switches between classic and expanded playable arenas with renderer mode', () => {
+  it('uses the expanded playable arena for Survival and Campaign', () => {
     const { canvas } = createCanvas();
     const engine = new GameEngine(canvas);
 
     engine.initialize();
     engine.resize(960, 540, 1);
-    let state = engine.getGameState();
+    const state = engine.getGameState();
     if (!state) throw new Error('Game state must exist after resize.');
-    expect(state.arenaMapSize).toBe('classic');
-    const classicWidth = state.arenaWidth;
-    const classicHeight = state.arenaHeight;
-
-    engine.setArenaRendererMode('3d');
-    state = engine.getGameState();
-    if (!state) throw new Error('Game state must exist after changing renderer mode.');
     expect(state.arenaMapSize).toBe('big');
     expect(state.arenaWidth).toBe(4000);
     expect(state.arenaHeight).toBe(2640);
     expect(state.arenaObstacles.length).toBeGreaterThan(7);
 
-    engine.setArenaRendererMode('2d');
-    state = engine.getGameState();
-    if (!state) throw new Error('Game state must exist after changing renderer mode.');
-    expect(state.arenaMapSize).toBe('classic');
-    expect(state.arenaWidth).toBe(classicWidth);
-    expect(state.arenaHeight).toBe(classicHeight);
-    expect(state.arenaObstacles).toHaveLength(7);
+    engine.destroy();
+  });
 
+  it('propagates 3D renderer initialization failures', () => {
+    const { canvas } = createCanvas();
+    const engine = new GameEngine(canvas);
+    const initializationError = new Error('WebGL is unavailable.');
+    rendererTestState.initializationError = initializationError;
+
+    expect(() => engine.initialize()).toThrow(initializationError);
     engine.destroy();
   });
 
@@ -243,7 +279,6 @@ describe('GameEngine', () => {
 
     engine.initialize();
     engine.resize(960, 540, 1);
-    engine.setArenaRendererMode('3d');
     engine.reset('level', 1);
     engine.start();
 
@@ -270,7 +305,6 @@ describe('GameEngine', () => {
 
     engine.initialize();
     engine.resize(960, 540, 1);
-    engine.setArenaRendererMode('3d');
     engine.start();
 
     const event = new Event('pointerdown', { cancelable: true }) as PointerEvent;
@@ -374,7 +408,9 @@ describe('GameEngine', () => {
     );
     expect(visibleKey.defaultPrevented).toBe(true);
     expect(visiblePointer.defaultPrevented).toBe(true);
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
+    const yaw = engine.getGameState()?.player.aimAngle ?? 0;
+    expect(engine.getMovementInput().x).toBeCloseTo(-Math.sin(yaw));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.cos(yaw));
     engine.destroy();
   });
 
@@ -456,12 +492,15 @@ describe('GameEngine', () => {
     engine.start();
 
     const initialPosition = engine.getPlayerPosition();
+    const yaw = engine.getGameState()?.player.aimAngle ?? 0;
     const up = dispatchKey(canvas, 'keydown', 'KeyW');
     const right = dispatchKey(canvas, 'keydown', 'ArrowRight');
     expect(up.defaultPrevented).toBe(true);
     expect(right.defaultPrevented).toBe(true);
-    expect(engine.getMovementInput().x).toBeCloseTo(Math.SQRT1_2);
-    expect(engine.getMovementInput().y).toBeCloseTo(-Math.SQRT1_2);
+    const diagonalX = (Math.cos(yaw) - Math.sin(yaw)) / Math.SQRT2;
+    const diagonalY = (Math.sin(yaw) + Math.cos(yaw)) / Math.SQRT2;
+    expect(engine.getMovementInput().x).toBeCloseTo(diagonalX);
+    expect(engine.getMovementInput().y).toBeCloseTo(diagonalY);
 
     const first = callbacks.entries().next().value as [number, FrameRequestCallback];
     callbacks.delete(first[0]);
@@ -476,21 +515,23 @@ describe('GameEngine', () => {
       throw new Error('Player movement speed must be available while running.');
     }
     expect(movedPosition.x - initialPosition.x).toBeCloseTo(
-      movementSpeed * 0.05 / Math.SQRT2,
+      movementSpeed * 0.05 * diagonalX,
     );
-    expect(initialPosition.y - movedPosition.y).toBeCloseTo(
-      movementSpeed * 0.05 / Math.SQRT2,
+    expect(movedPosition.y - initialPosition.y).toBeCloseTo(
+      movementSpeed * 0.05 * diagonalY,
     );
 
     dispatchKey(canvas, 'keyup', 'ArrowRight');
-    expect(engine.getMovementInput()).toEqual({ x: 0, y: -1 });
+    expect(engine.getMovementInput().x).toBeCloseTo(Math.cos(yaw));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.sin(yaw));
     engine.pause();
     expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
     dispatchKey(canvas, 'keydown', 'ArrowRight');
     expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
     engine.resume();
     dispatchKey(canvas, 'keydown', 'ArrowRight');
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(-Math.sin(yaw));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.cos(yaw));
     engine.destroy();
   });
 
@@ -501,18 +542,22 @@ describe('GameEngine', () => {
     engine.start();
 
     dispatchKey(canvas, 'keydown', 'KeyD');
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(0);
+    expect(engine.getMovementInput().y).toBeCloseTo(1);
     canvas.dispatchEvent(new Event('blur'));
-    expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(0);
+    expect(engine.getMovementInput().y).toBeCloseTo(0);
 
     dispatchKey(canvas, 'keydown', 'ArrowDown');
-    expect(engine.getMovementInput()).toEqual({ x: 0, y: 1 });
+    expect(engine.getMovementInput()).toEqual({ x: -1, y: 0 });
     windowListeners.get('blur')?.(new Event('blur'));
-    expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(0);
+    expect(engine.getMovementInput().y).toBeCloseTo(0);
 
     engine.destroy();
     dispatchKey(canvas, 'keydown', 'KeyA');
-    expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(0);
+    expect(engine.getMovementInput().y).toBeCloseTo(0);
     expect(windowListeners.has('blur')).toBe(false);
   });
 
@@ -582,7 +627,8 @@ describe('GameEngine', () => {
     expect(engine.getPlayerPosition()).toEqual(before);
 
     dispatchKey(canvas, 'keydown', 'KeyD');
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(-Math.sin(expectedAngle));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.cos(expectedAngle));
     expect(engine.getAimAngle()).toBeCloseTo(expectedAngle);
 
     engine.pause();
@@ -634,7 +680,7 @@ describe('GameEngine', () => {
     expect(engine.getAimAngle()).toBe(-0.22);
   });
 
-  it('integrates independent mobile movement and aim while preserving aim on release', () => {
+  it('transforms mobile movement relative to the camera direction', () => {
     const { canvas } = createCanvas();
     const movementJoystick = createJoystickTarget();
     const aimJoystick = createJoystickTarget(200);
@@ -647,10 +693,11 @@ describe('GameEngine', () => {
     engine.start();
 
     const initialPosition = engine.getPlayerPosition();
+    const initialAngle = engine.getAimAngle();
     dispatchPointer(movementJoystick, 'pointerdown', 1, 100, 50);
-    dispatchPointer(aimJoystick, 'pointerdown', 2, 250, 100);
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
-    expect(engine.getAimAngle()).toBeCloseTo(Math.PI / 2);
+    expect(engine.getMovementInput().x).toBeCloseTo(-Math.sin(initialAngle));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.cos(initialAngle));
+    expect(engine.getAimAngle()).toBe(initialAngle);
 
     const first = callbacks.entries().next().value as [number, FrameRequestCallback];
     callbacks.delete(first[0]);
@@ -661,16 +708,16 @@ describe('GameEngine', () => {
     expect(engine.getPlayerPosition().x).toBeGreaterThan(initialPosition.x);
 
     dispatchPointer(movementJoystick, 'pointerup', 1, 100, 50);
-    dispatchPointer(aimJoystick, 'pointerup', 2, 250, 100);
     expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
-    expect(engine.getAimAngle()).toBeCloseTo(Math.PI / 2);
+    expect(engine.getAimAngle()).toBe(initialAngle);
 
     engine.pause();
     dispatchPointer(movementJoystick, 'pointerdown', 3, 100, 50);
     expect(engine.getMovementInput()).toEqual({ x: 0, y: 0 });
     engine.resume();
     dispatchPointer(movementJoystick, 'pointerdown', 4, 100, 50);
-    expect(engine.getMovementInput()).toEqual({ x: 1, y: 0 });
+    expect(engine.getMovementInput().x).toBeCloseTo(-Math.sin(initialAngle));
+    expect(engine.getMovementInput().y).toBeCloseTo(Math.cos(initialAngle));
     engine.destroy();
 
     const priorCalls = movementJoystick.setPointerCapture;

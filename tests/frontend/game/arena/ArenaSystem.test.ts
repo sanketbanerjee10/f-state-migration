@@ -12,7 +12,6 @@ import {
 import { createGameState } from '@/game/core/GameState';
 import { circleOverlapsRectangle, getArenaObstacles } from '@/game/core/ArenaGeometry';
 import { prepareArenaForWave, startWave } from '@/game/core/GameProgression';
-import { createGameStateRenderLayers } from '@/game/rendering/GameStateRenderer';
 import { createValidSpawnPosition, isValidSpawnPosition } from '@/game/waves/SpawnSystem';
 
 describe('arena system', () => {
@@ -83,18 +82,13 @@ describe('arena system', () => {
     expect(wires.some((wire) => Math.abs(Math.sin(wire.rotation)) < 0.5)).toBe(true);
   });
 
-  it('spawns and includes abandoned turrets in Military Outpost campaign render data', () => {
+  it('spawns abandoned turrets in Military Outpost campaign state', () => {
     const militaryLevel = createGameState(960, 540, 'level', 1);
-    const militaryRenderLayers = createGameStateRenderLayers(militaryLevel);
-    const renderedTurrets = militaryRenderLayers.arena?.militaryObjects?.filter(
-      (object) => object.kind === 'abandoned-turret',
-    );
 
     expect(militaryLevel.arenaTheme).toBe('military');
     expect(militaryLevel.militaryObjects.filter(
       (object) => object.kind === 'abandoned-turret',
     )).toHaveLength(2);
-    expect(renderedTurrets).toHaveLength(2);
 
     const industrialLevel = createGameState(960, 540, 'level', 11);
     expect(industrialLevel.arenaTheme).toBe('industrial');

@@ -87,14 +87,9 @@ export function SiegePlaySession({
     let renderer: SiegeThreeRenderer | null = null;
     try {
       renderer = new SiegeThreeRenderer(canvas, run.level);
-    } catch (error) {
-      console.error('Unable to initialize the Siege 3D renderer; using the 2D fallback.', error);
-    }
-
-    try {
       engine = new SiegeEngine({
         canvas,
-        renderer: renderer ?? undefined,
+        renderer,
         data: run.data,
         level: run.level,
         onState: setRuntime,
@@ -105,7 +100,7 @@ export function SiegePlaySession({
       renderer?.dispose();
       const message = error instanceof Error ? error.message : String(error);
       setEngineError(message);
-      console.error('Unable to start the Siege game engine.', error);
+      console.error('Unable to start the Siege 3D game engine.', error);
       return;
     }
 

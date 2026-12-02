@@ -1,32 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ActiveTemporaryEffect } from '@/game/core/GameState';
-import { drawOrbGlyph } from '@/game/rendering/OrbRenderer';
-
-interface GameActiveEffectIconProps {
-  readonly type: ActiveTemporaryEffect['type'];
-}
-
-function GameActiveEffectIcon({ type }: GameActiveEffectIconProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
-
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    drawOrbGlyph(
-      context,
-      type,
-      canvas.width / 2,
-      canvas.height / 2,
-      9,
-    );
-  }, [type]);
-
-  return <canvas ref={canvasRef} width={24} height={24} />;
-}
 
 interface GameActiveEffectsProps {
   readonly effects: readonly Readonly<ActiveTemporaryEffect>[];
@@ -65,9 +38,6 @@ export function GameActiveEffects({ effects }: GameActiveEffectsProps) {
               count: secondsRemaining,
             })}
           >
-            <span className="game-effect-icon" aria-hidden="true">
-              <GameActiveEffectIcon type={effect.type} />
-            </span>
             <span className="game-effect-name">{label}</span>
             <strong className="game-effect-time">{secondsRemaining}s</strong>
             <span

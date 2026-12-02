@@ -1,0 +1,15 @@
+export const GAME_ENTITY_CONFIG = {
+  playerRadius: 18,
+  walkerRadius: 15,
+  runnerRadius: 12,
+  bruteRadius: 18,
+  spitterRadius: 15,
+  swarmRadius: 10,
+  armouredRadius: 16,
+  screamerRadius: 14,
+  bloaterRadius: 17,
+  splitterRadius: 14,
+  projectileRadius: 4,
+  orbRadius: 16,
+  supportTurretRadius: 13,
+} as const;

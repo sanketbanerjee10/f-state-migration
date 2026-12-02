@@ -1,13 +1,3 @@
-import type { ArenaThemeId } from '../arena/ArenaSystem';
-import { drawImpactEffect } from '../rendering/EffectsRenderer';
-import { GAME_PALETTE } from '../rendering/GamePalette';
-import { drawPlayer } from '../rendering/PlayerRenderer';
-import { drawProjectile } from '../rendering/ProjectileRenderer';
-import { drawRoundedRectangle } from '../rendering/ShapeLibrary';
-import { renderGameScene } from '../rendering/Renderer';
-import type { RenderActor, RenderCommand, RenderLayers } from '../rendering/RenderScene';
-import { drawZombie } from '../rendering/ZombieRenderer';
-import type { ZombieVisualState } from '../rendering/ZombieRenderer';
 import {
   advanceSiegeHordeDeaths,
   applySiegeHordeDamage,
@@ -26,22 +16,18 @@ import {
   type SiegeGate,
   type SiegeDifficulty,
   type SiegeDifficultyData,
-  type SiegeGateRow,
   type SiegeOperation,
   type SiegeHazard,
   type SiegeLevel,
   type SiegeSection,
 } from './SiegeRules';
-import { formatSiegeCount } from './SiegeFormatting';
 import {
-  MAX_PLAYER_VISUALS,
   getSiegeBulletDamage,
   getSiegeCombatSpawnGroups,
   getSiegeDisplayedUnitCount,
   getSiegeShotInterval,
   getSiegeTankFormation,
 } from './SiegeCombat';
-import { drawSiegeBattlefield } from './SiegeMapRenderer';
 
 export {
   MAX_PLAYER_VISUALS,
@@ -127,7 +113,7 @@ interface SiegeEngineOptions {
   readonly canvas: HTMLCanvasElement;
   readonly data: SiegeDifficultyData;
   readonly level: SiegeLevel;
-  readonly renderer?: SiegeRenderer;
+  readonly renderer: SiegeRenderer;
   readonly onState: (state: SiegeRuntimeState) => void;
   readonly onComplete: (result: SiegeRunResult) => void;
   readonly onPauseRequest: () => void;
@@ -146,8 +132,6 @@ const PLAYER_RADIUS = 18;
 const PLAYER_SPEED = 400;
 const PLAYER_SPEED_INCREASE = 2;
 const PLAYER_SPEED_REFERENCE_WIDTH = 1280;
-const PLAYER_FORMATION_TRAIL_OFFSET = 28;
-const PLAYER_FORMATION_TANK_SCALE = 0.55;
 const PLAYER_START_Y_FRACTION = 0.72;
 const GATE_HEIGHT = 56;
 const HAZARD_HEIGHT = 56;
@@ -160,14 +144,6 @@ const DIFFICULTY_SPACING_FRACTIONS: Readonly<Record<SiegeDifficulty, number>> = 
   difficult: 0.48,
   impossible: 0.34,
 };
-const ARENA_THEMES: Readonly<Record<string, ArenaThemeId>> = {
-  military_outpost: 'military',
-  industrial_complex: 'industrial',
-  contaminated_zone: 'contaminated',
-  urban_ruins: 'urban',
-  underground_bunker: 'bunker',
-};
-
 export function getSiegeGateSpacing(
   height: number,
   difficulty: SiegeDifficulty,
@@ -349,10 +325,6 @@ export function moveSiegePlayerByTouch(
   return Math.max(PLAYER_RADIUS, Math.min(width - PLAYER_RADIUS, x + deltaX));
 }
 
-function getTheme(theme: string): ArenaThemeId {
-  return ARENA_THEMES[theme] ?? 'military';
-}
-
 const DEFAULT_GATE_COLORS: Readonly<Record<SiegeOperation, string>> = {
   add: '#22C55E',
   sub: '#FDA4AF',
@@ -381,266 +353,17 @@ export function getSiegeGateSymbol(op: SiegeOperation): string {
   }
 }
 
-function drawCountBadge(
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  count: number,
-  color: string,
-): void {
-  const label = formatSiegeCount(count);
-  context.save();
-  context.font = '800 15px sans-serif';
-  const width = Math.max(42, context.measureText(label).width + 20);
-  context.restore();
-  drawRoundedRectangle(
-    context,
-    x - width / 2,
-    y - 13,
-    width,
-    26,
-    9,
-    { fill: 'rgba(13, 19, 20, 0.94)', stroke: color, lineWidth: 2 },
-  );
-  context.save();
-  context.fillStyle = '#F0F3DB';
-  context.font = '800 15px sans-serif';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.fillText(label, x, y);
-  context.restore();
-}
-
-function drawGate(
-  context: CanvasRenderingContext2D,
-  width: number,
-  laneCount: number,
-  y: number,
-  row: SiegeGateRow,
-  elapsedSeconds: number,
-  gateColors?: Partial<Record<SiegeOperation, string>>,
-): void {
-  for (const gate of row.gates) {
-    const bounds = getSiegeGateBounds(width, laneCount, gate);
-    const { left, width: gateWidth, center: x } = bounds;
-    const color = getSiegeGateColor(gate.op, gateColors, gate.color);
-    const top = y - GATE_HEIGHT / 2;
-    const pulse = 0.5 + Math.sin(elapsedSeconds * 4 + gate.lane) * 0.5;
-    const symbol = getSiegeGateSymbol(gate.op);
-
-    context.save();
-    context.shadowColor = color;
-    context.shadowBlur = 8 + pulse * 8;
-    drawRoundedRectangle(
-      context,
-      left + 3,
-      top + 2,
-      gateWidth - 6,
-      GATE_HEIGHT - 4,
-      10,
-      { fill: 'rgba(255, 255, 255, 0.06)', stroke: color, lineWidth: 2 },
-    );
-    context.restore();
-
-    const panelGradient = context.createLinearGradient(
-      left + 6,
-      0,
-      left + gateWidth - 6,
-      0,
-    );
-    panelGradient.addColorStop(0, 'transparent');
-    panelGradient.addColorStop(0.28, color);
-    panelGradient.addColorStop(0.72, color);
-    panelGradient.addColorStop(1, 'transparent');
-    context.save();
-    context.globalAlpha = 0.34;
-    drawRoundedRectangle(
-      context,
-      left + 6,
-      top + 5,
-      gateWidth - 12,
-      GATE_HEIGHT - 10,
-      7,
-      { fill: panelGradient, stroke: 'rgba(255, 255, 255, 0.14)', lineWidth: 1 },
-    );
-    context.restore();
-
-    context.save();
-    context.globalAlpha = 0.35 + pulse * 0.4;
-    context.fillStyle = color;
-    context.fillRect(left + 8, top + 5, gateWidth - 16, 2);
-    context.fillRect(left + 8, top + GATE_HEIGHT - 7, gateWidth - 16, 2);
-    context.restore();
-
-    context.save();
-    context.fillStyle = color;
-    context.shadowColor = color;
-    context.shadowBlur = 7;
-    for (let particle = 0; particle < 8; particle += 1) {
-      const edge = particle % 4;
-      const progress = (
-        elapsedSeconds * (0.3 + (particle % 3) * 0.08) +
-        particle * 0.19 +
-        gate.lane * 0.11
-      ) % 1;
-      const horizontalTravel = Math.max(1, gateWidth - 28);
-      const verticalTravel = GATE_HEIGHT - 24;
-      const particleX = edge < 2
-        ? left + 14 + progress * horizontalTravel
-        : edge === 2
-          ? left + 8
-          : left + gateWidth - 8;
-      const particleY = edge < 2
-        ? top + (edge === 0 ? 8 : GATE_HEIGHT - 8)
-        : top + 12 + progress * verticalTravel;
-      const radius = 1.2 + (particle % 3) * 0.45;
-      context.globalAlpha = 0.45 + (1 - progress) * 0.45;
-      context.beginPath();
-      context.arc(particleX, particleY, radius, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.restore();
-
-    context.save();
-    context.fillStyle = color;
-    context.globalAlpha = 0.18;
-    context.strokeStyle = color;
-    context.lineWidth = 2;
-    context.beginPath();
-    context.arc(x - 20, y, 15, 0, Math.PI * 2);
-    context.fill();
-    context.globalAlpha = 1;
-    context.globalAlpha = 0.7 + pulse * 0.3;
-    context.stroke();
-    context.fillStyle = color;
-    context.font = '900 22px sans-serif';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.fillText(symbol, x - 20, y + 1);
-    context.restore();
-
-    context.save();
-    context.fillStyle = '#F0F3DB';
-    context.shadowColor = color;
-    context.shadowBlur = 6;
-    context.font = `900 ${Math.min(26, Math.max(18, gateWidth * 0.22))}px sans-serif`;
-    context.textAlign = 'left';
-    context.textBaseline = 'middle';
-    context.fillText(String(gate.value), x + 3, y + 1, Math.max(20, gateWidth / 2 - 20));
-    context.restore();
-
-    context.save();
-    context.fillStyle = color;
-    context.globalAlpha = 0.9;
-    for (const side of [-1, 1]) {
-      const markerX = x + side * (gateWidth / 2 - 11);
-      context.beginPath();
-      context.moveTo(markerX - side * 3, y - 5);
-      context.lineTo(markerX + side * 2, y);
-      context.lineTo(markerX - side * 3, y + 5);
-      context.strokeStyle = color;
-      context.lineWidth = 2;
-      context.stroke();
-    }
-    context.restore();
-  }
-}
-
-function drawHazard(
-  context: CanvasRenderingContext2D,
-  width: number,
-  laneCount: number,
-  y: number,
-  hazard: SiegeHazard,
-): void {
-  const bounds = getSiegeGateBounds(width, laneCount, hazard);
-  const color = hazard.kind === 'fuel_drum'
-    ? '#F59E0B'
-    : hazard.kind === 'toxic_puddle'
-      ? '#84CC16'
-      : '#EF4444';
-  const label = hazard.kind === 'fuel_drum'
-    ? `FUEL -${hazard.value}%`
-    : hazard.kind === 'toxic_puddle'
-      ? `TOXIC -${hazard.value}/s`
-      : `WIRE -${hazard.value}`;
-
-  context.save();
-  drawRoundedRectangle(
-    context,
-    bounds.left + 3,
-    y - HAZARD_HEIGHT / 2 + 3,
-    bounds.width - 6,
-    HAZARD_HEIGHT - 6,
-    8,
-    { fill: `${color}33`, stroke: color, lineWidth: 3 },
-  );
-  context.fillStyle = color;
-  context.font = '800 14px sans-serif';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.fillText(label, bounds.center, y, Math.max(24, bounds.width - 20));
-  context.restore();
-}
-
-function drawSiegeGateEffect(
-  context: CanvasRenderingContext2D,
-  effect: ActiveSiegeGateEffect,
-): void {
-  const progress = Math.min(1, effect.elapsedSeconds / GATE_EFFECT_DURATION_SECONDS);
-  const color = effect.troopChange > 0
-    ? '#22C55E'
-    : effect.troopChange < 0
-      ? '#FF1744'
-      : '#FACC15';
-  const fade = 1 - progress;
-  const label = effect.troopChange > 0
-    ? `+${effect.troopChange} TROOPS`
-    : effect.troopChange < 0
-      ? `-${Math.abs(effect.troopChange)} TROOPS`
-      : 'NO CHANGE';
-  const labelY = effect.y - 78 - progress * 28;
-  const pop = 1 + Math.sin(Math.min(1, progress / 0.22) * Math.PI) * 0.12;
-
-  drawImpactEffect(context, {
-    x: effect.x,
-    y: effect.y,
-    progress,
-    color,
-    radius: 68,
-  });
-
-  context.save();
-  context.globalAlpha = fade;
-  context.translate(effect.x, labelY);
-  context.scale(pop, pop);
-  drawRoundedRectangle(context, -82, -15, 164, 30, 12, {
-    fill: 'rgba(8, 15, 20, 0.92)',
-    stroke: color,
-    lineWidth: 1.5,
-  });
-  context.fillStyle = color;
-  context.shadowColor = color;
-  context.shadowBlur = 12;
-  context.font = '900 16px sans-serif';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.fillText(label, 0, 0, 150);
-  context.restore();
-}
 
 export class SiegeEngine {
-  private readonly context: CanvasRenderingContext2D | null;
   private readonly canvas: HTMLCanvasElement;
   private readonly data: SiegeDifficultyData;
   private readonly level: SiegeLevel;
-  private readonly renderer?: SiegeRenderer;
+  private readonly renderer: SiegeRenderer;
   private readonly onState: (state: SiegeRuntimeState) => void;
   private readonly onComplete: (result: SiegeRunResult) => void;
   private readonly onPauseRequest: () => void;
   private readonly laneCount: number;
   private readonly difficultyIndex: number;
-  private readonly theme: ArenaThemeId;
   private readonly pressedKeys = new Set<string>();
   private readonly zombies: SiegeHordeVisual[] = [];
   private readonly bullets: SiegeBullet[] = [];
@@ -708,13 +431,6 @@ export class SiegeEngine {
   constructor(options: SiegeEngineOptions) {
     this.canvas = options.canvas;
     this.renderer = options.renderer;
-    if (this.renderer) {
-      this.context = null;
-    } else {
-      const context = this.canvas.getContext('2d');
-      if (!context) throw new Error('Unable to create the Siege canvas context.');
-      this.context = context;
-    }
     this.data = options.data;
     this.level = options.level;
     this.onState = options.onState;
@@ -722,7 +438,6 @@ export class SiegeEngine {
     this.onPauseRequest = options.onPauseRequest;
     this.laneCount = this.level.laneCount ?? 3;
     this.difficultyIndex = SIEGE_DIFFICULTIES.indexOf(this.data.difficulty);
-    this.theme = getTheme(this.level.theme);
     this.troops = this.level.startTroops ?? this.data.rules.startTroops;
 
     window.addEventListener('keydown', this.handleKeyDown);
@@ -783,13 +498,7 @@ export class SiegeEngine {
       this.hordeX = this.viewportWidth / 2;
     }
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    if (this.renderer) {
-      this.renderer.resize(this.viewportWidth, this.viewportHeight, this.pixelRatio);
-    } else {
-      this.canvas.width = Math.round(this.viewportWidth * this.pixelRatio);
-      this.canvas.height = Math.round(this.viewportHeight * this.pixelRatio);
-      this.context?.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
-    }
+    this.renderer.resize(this.viewportWidth, this.viewportHeight, this.pixelRatio);
     this.render();
   }
 
@@ -798,7 +507,7 @@ export class SiegeEngine {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('blur', this.handleWindowBlur);
-    this.renderer?.dispose();
+    this.renderer.dispose();
   }
 
   private update(deltaSeconds: number): void {
@@ -1117,220 +826,33 @@ export class SiegeEngine {
     });
   }
 
-  private getPlayerMovementActors(elapsedSeconds: number): RenderActor[] {
-    const formation = getSiegeTankFormation(
-      getSiegeDisplayedUnitCount(this.troops),
-    );
-    const aimAngle = this.phase === 'wall'
-      ? Math.atan2(this.hordeY - this.playerY, this.hordeX - this.playerX)
-      : -Math.PI / 2;
-    return formation.map((offset, index) => {
-      const x = this.playerX + offset.x;
-      const y = this.playerY + offset.y;
-      const scale = index === 0 ? 1 : PLAYER_FORMATION_TANK_SCALE;
-      return {
-        y,
-        draw: (context, frame) => {
-          context.save();
-          context.translate(x, y);
-          context.scale(scale, scale);
-          drawPlayer(context, {
-            x: 0,
-            y: 0,
-            aimAngle,
-            movementFactor: index === 0 ? 0.3 : 0.2,
-          }, frame.elapsedSeconds);
-          context.restore();
-        },
-      };
-    });
-  }
-
   private render(): void {
     if (this.viewportWidth <= 0 || this.viewportHeight <= 0) return;
     const section = this.level.sections[this.sectionIndex];
-    if (this.renderer && section) {
-      this.renderer.render({
-        width: this.viewportWidth,
-        height: this.viewportHeight,
-        pixelRatio: this.pixelRatio,
-        elapsedSeconds: this.elapsedSeconds,
-        phase: this.phase,
-        troops: this.troops,
-        playerX: this.playerX,
-        playerY: this.playerY,
-        sectionIndex: this.sectionIndex,
-        section,
-        rowIndex: this.rowIndex,
-        laneCount: this.laneCount,
-        scrollDistance: this.backgroundScrollDistance,
-        sectionElapsedSeconds: this.elapsedSeconds - this.sectionStartElapsedSeconds,
-        gateSpawnIntervalSeconds: this.data.rules.gateSpawnIntervalSeconds,
-        gateScrollSpeedPerViewport: this.data.rules.gateScrollSpeedPerViewport,
-        hordeX: this.hordeX,
-        hordeY: this.hordeY,
-        hordeCount: this.hordeCount,
-        zombies: this.zombies,
-        bullets: this.bullets,
-        gateEffects: this.gateEffects,
-      });
-      return;
-    }
-    const context = this.context;
-    if (!context) return;
-    const layers: RenderLayers = {
-      arena: {
-        obstacles: [],
-        barrels: [],
-        theme: this.theme,
-        elapsedSeconds: this.elapsedSeconds,
-      },
-      groundShadows: [
-        {
-          draw: (context) => {
-            drawSiegeBattlefield(
-              context,
-              this.viewportWidth,
-              this.viewportHeight,
-              this.backgroundScrollDistance,
-            );
-            if (!section) return;
-            const initialY = -GATE_HEIGHT;
-            for (let index = 0; index < section.elements.length; index += 1) {
-              const y = getSiegeTimedGateY(
-                initialY,
-                this.elapsedSeconds - this.sectionStartElapsedSeconds,
-                index,
-                this.data.rules.gateSpawnIntervalSeconds,
-                getSiegeGateScrollSpeed(
-                  this.viewportHeight,
-                  this.data.rules.gateScrollSpeedPerViewport,
-                ),
-              );
-              if (y === null) continue;
-              if (y < -GATE_HEIGHT || y > this.viewportHeight + GATE_HEIGHT) continue;
-              const element = section.elements[index];
-              if (!element) continue;
-              if (index < this.rowIndex && element.type !== 'gateRow') continue;
-              if (element.type === 'gateRow') {
-                drawGate(
-                  context,
-                  this.viewportWidth,
-                  this.laneCount,
-                  y,
-                  element,
-                  this.elapsedSeconds,
-                  this.level.gateColors,
-                );
-              } else {
-                drawHazard(
-                  context,
-                  this.viewportWidth,
-                  this.laneCount,
-                  y,
-                  element,
-                );
-              }
-            }
-          },
-        },
-      ],
-      pickups: [],
-      projectiles: this.bullets.map((bullet) => ({
-        draw: (context) => drawProjectile(context, {
-          x: bullet.x,
-          y: bullet.y,
-          directionX: bullet.directionX,
-          directionY: bullet.directionY,
-          type: 'standard',
-          radius: 4,
-        }),
-      })),
-      actors: [
-        ...this.zombies.map((zombie): RenderActor => {
-          const deathProgress = zombie.deathElapsed === null
-            ? 0
-            : Math.min(
-                1,
-                zombie.deathElapsed / SIEGE_ZOMBIE_DEATH_DURATION_SECONDS,
-              );
-          const popScale = deathProgress === 0
-            ? 1
-            : deathProgress < 0.18
-              ? 1 + (deathProgress / 0.18) * 0.32
-              : Math.max(0, 1.32 * (1 - (deathProgress - 0.18) / 0.82));
-          const x = this.hordeX + zombie.offsetX;
-          const y = this.hordeY + zombie.offsetY;
-          return {
-            y,
-            draw: (context, frame) => {
-              context.save();
-              try {
-                context.translate(x, y);
-                if (deathProgress > 0) {
-                  drawImpactEffect(context, {
-                    x: 0,
-                    y: 0,
-                    progress: deathProgress,
-                    kind: 'death',
-                    color: GAME_PALETTE.enemies[zombie.type],
-                    radius: 28,
-                  });
-                }
-                context.scale(popScale, popScale);
-                const visual: ZombieVisualState = {
-                  x: 0,
-                  y: 0,
-                  type: zombie.type,
-                  radius: 12 + Math.min(5, ZOMBIE_BASE_STRENGTH[zombie.type]),
-                  movementFactor: zombie.deathElapsed === null ? 0.15 : 0,
-                };
-                drawZombie(context, visual, frame.elapsedSeconds);
-              } finally {
-                context.restore();
-              }
-            },
-          };
-        }),
-        ...this.getPlayerMovementActors(this.elapsedSeconds),
-      ],
-      foregroundEffects: this.gateEffects.map((effect) => ({
-        draw: (context) => drawSiegeGateEffect(context, effect),
-      })),
-      feedback: [
-        {
-          draw: (context) => {
-            if (this.troops > 0) {
-              drawCountBadge(
-                context,
-                this.playerX,
-                this.playerY - 38,
-                this.troops,
-                GAME_PALETTE.player.outline,
-              );
-            }
-            if (this.phase === 'wall' && this.hordeCount > 0) {
-              drawCountBadge(
-                context,
-                this.hordeX,
-                this.hordeY - 64,
-                this.hordeCount,
-                GAME_PALETTE.enemies.healthFill,
-              );
-            }
-          },
-        },
-      ],
-      debugOverlays: [],
-    };
-    context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
-    context.clearRect(0, 0, this.viewportWidth, this.viewportHeight);
-    renderGameScene(
-      context,
-      this.viewportWidth,
-      this.viewportHeight,
-      this.elapsedSeconds,
-      layers,
-    );
+    if (!section) return;
+    this.renderer.render({
+      width: this.viewportWidth,
+      height: this.viewportHeight,
+      pixelRatio: this.pixelRatio,
+      elapsedSeconds: this.elapsedSeconds,
+      phase: this.phase,
+      troops: this.troops,
+      playerX: this.playerX,
+      playerY: this.playerY,
+      sectionIndex: this.sectionIndex,
+      section,
+      rowIndex: this.rowIndex,
+      laneCount: this.laneCount,
+      scrollDistance: this.backgroundScrollDistance,
+      sectionElapsedSeconds: this.elapsedSeconds - this.sectionStartElapsedSeconds,
+      gateSpawnIntervalSeconds: this.data.rules.gateSpawnIntervalSeconds,
+      gateScrollSpeedPerViewport: this.data.rules.gateScrollSpeedPerViewport,
+      hordeX: this.hordeX,
+      hordeY: this.hordeY,
+      hordeCount: this.hordeCount,
+      zombies: this.zombies,
+      bullets: this.bullets,
+      gateEffects: this.gateEffects,
+    });
   }
 }

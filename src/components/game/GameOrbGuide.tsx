@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GameItemType } from '@/game/core/GameState';
-import { drawOrb } from '@/game/rendering/OrbRenderer';
 import { GameGuideDetailDialog } from './GameGuideDetailDialog';
 
 const GAME_ITEM_TYPES = [
@@ -15,46 +14,6 @@ const GAME_ITEM_TYPES = [
   'cursed',
   'rareGold',
 ] as const satisfies readonly GameItemType[];
-
-interface GameOrbPortraitProps {
-  readonly type: GameItemType;
-}
-
-function GameOrbPortrait({ type }: GameOrbPortraitProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
-
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    drawOrb(
-      context,
-      {
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        type,
-        rarity: type === 'rareGold' ? 'special' : 'common',
-        remainingFraction: 0,
-        pulseOffset: 0,
-      },
-      0,
-    );
-  }, [type]);
-
-  return (
-    <div className="game-orb-guide-portrait" aria-hidden="true">
-      <span className="game-orb-guide-orbit" />
-      <canvas
-        ref={canvasRef}
-        className="game-orb-guide-image"
-        width={96}
-        height={96}
-      />
-    </div>
-  );
-}
 
 export function GameOrbGuideSection() {
   const { t } = useTranslation();
@@ -90,7 +49,6 @@ export function GameOrbGuideSection() {
               aria-label={t('game.orbs.viewDetails', { name })}
               onClick={() => setSelectedOrb(type)}
             >
-              <GameOrbPortrait type={type} />
               <div className="game-orb-guide-card-copy">
                 <div className="game-orb-guide-name">
                   <h3>{name}</h3>
@@ -107,7 +65,6 @@ export function GameOrbGuideSection() {
       {selectedOrb && (
         <GameGuideDetailDialog
           title={t(`game.orbs.${selectedOrb}Name`)}
-          preview={<GameOrbPortrait type={selectedOrb} />}
           onClose={() => setSelectedOrb(null)}
         >
           <p>{t(`game.orbs.${selectedOrb}Details`)}</p>

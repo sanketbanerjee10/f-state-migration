@@ -5,14 +5,12 @@ import { X } from 'lucide-react';
 
 interface GameGuideDetailDialogProps {
   readonly title: string;
-  readonly preview: ReactNode;
   readonly children: ReactNode;
   readonly onClose: () => void;
 }
 
 export function GameGuideDetailDialog({
   title,
-  preview,
   children,
   onClose,
 }: GameGuideDetailDialogProps) {
@@ -71,7 +69,6 @@ export function GameGuideDetailDialog({
             <X size={20} aria-hidden="true" />
           </button>
         </header>
-        <div className="game-guide-item-dialog-preview">{preview}</div>
         <div className="game-guide-item-dialog-copy">{children}</div>
       </section>
     </div>,

@@ -1,8 +1,5 @@
 import type { GameState, GameStateSnapshot } from '../core/GameState';
-import type { RenderLayers } from './RenderScene';
 import type { GamePerformanceTimings } from '../core/GamePerformanceDiagnostics';
-
-export type ArenaRendererMode = '2d' | '3d';
 
 export interface ArenaRenderSize {
   readonly cssWidth: number;
@@ -11,7 +8,7 @@ export interface ArenaRenderSize {
 }
 
 export interface ArenaRendererDiagnostics {
-  readonly mode: '2d' | '3d';
+  readonly mode: '3d';
   readonly drawCalls: number;
   readonly triangles: number;
   readonly activeInstances: number;
@@ -30,8 +27,6 @@ export interface ArenaRendererInterface {
   resize(size: ArenaRenderSize): void;
   render(
     state: GameStateSnapshot | GameState,
-    layers: RenderLayers,
-    alpha: number,
     performanceTimings?: GamePerformanceTimings,
   ): void;
   screenToWorld(clientX: number, clientY: number): { x: number; y: number } | null;

@@ -9,7 +9,7 @@ import {
   ZOMBIE_BASE_STATS,
 } from './GameConfig';
 import { findCirclePositionInArena, moveCircleInArena } from './ArenaGeometry';
-import { GAME_VISUAL_CONFIG } from '../rendering/VisualConfig';
+import { GAME_ENTITY_CONFIG } from './GameEntityConfig';
 import {
   ARENA_INTERACTION_CONFIG,
   createArenaLayoutForWave,
@@ -491,7 +491,7 @@ export interface GameStateSnapshot {
 
 const ZOMBIE_RADIUS_KEYS: Record<
   ZombieType,
-  keyof typeof GAME_VISUAL_CONFIG.entity
+  keyof typeof GAME_ENTITY_CONFIG
 > = {
   walker: 'walkerRadius',
   runner: 'runnerRadius',
@@ -530,7 +530,7 @@ export function createZombie(
     type,
     x,
     y,
-    radius: GAME_VISUAL_CONFIG.entity[ZOMBIE_RADIUS_KEYS[type]],
+    radius: GAME_ENTITY_CONFIG[ZOMBIE_RADIUS_KEYS[type]],
     health: Math.round(stats.health * healthMultiplier),
     maxHealth: Math.round(stats.health * healthMultiplier),
     movementSpeed:
@@ -585,7 +585,7 @@ export function createGameState(
   if (!Number.isSafeInteger(initialRarePoints) || initialRarePoints < 0) {
     throw new RangeError('Initial Rare Points must be a non-negative safe integer.');
   }
-  const playerRadius = GAME_VISUAL_CONFIG.entity.playerRadius;
+  const playerRadius = GAME_ENTITY_CONFIG.playerRadius;
   const resolvedArenaMapSize = arenaMapSize;
   const player: PlayerEntity = {
     x: width / 2,
@@ -858,7 +858,7 @@ export function resizeGameState(
   for (const turret of state.supportTurrets) {
     const resized = moveCircleInArena(
       { x: turret.x * scaleX, y: turret.y * scaleY },
-      GAME_VISUAL_CONFIG.entity.supportTurretRadius,
+      GAME_ENTITY_CONFIG.supportTurretRadius,
       0,
       0,
       width,
@@ -1011,7 +1011,7 @@ export function resizeGameStateArenaMap(
   for (const turret of state.supportTurrets) {
     const position = findCirclePositionInArena(
       turret,
-      GAME_VISUAL_CONFIG.entity.supportTurretRadius,
+      GAME_ENTITY_CONFIG.supportTurretRadius,
       width,
       height,
       collisionObstacles,

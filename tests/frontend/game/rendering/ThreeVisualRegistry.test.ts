@@ -24,7 +24,7 @@ describe('Three visual registry', () => {
     ]);
   });
 
-  it('uses spherical pickups with the 2D orb palette and glow colors', () => {
+  it('uses spherical pickups with their palette and glow colors', () => {
     expect(Object.keys(ITEM_VISUAL_REGISTRY)).toEqual([
       'health',
       'damage',

@@ -5467,11 +5467,9 @@ button.settings-key-row:hover {
 }
 
 .game-orb-guide-card {
-  display: flex;
+  display: block;
   min-width: 0;
   width: 100%;
-  align-items: center;
-  gap: 12px;
   padding: 12px;
   border: 1px solid var(--guide-line);
   border-radius: 12px;
@@ -5488,33 +5486,6 @@ button.settings-key-row:hover {
   transform: translateY(-2px);
   border-color: var(--guide-line-strong);
   background: linear-gradient(145deg, rgb(var(--ah-purple-rgb) / 0.92), rgb(var(--ah-midnight-rgb) / 0.98));
-}
-
-.game-orb-guide-portrait {
-  position: relative;
-  display: grid;
-  width: 70px;
-  height: 70px;
-  flex: 0 0 70px;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(var(--ah-blue-rgb) / 0.15);
-  border-radius: 11px;
-  background: radial-gradient(circle, rgb(var(--ah-blue-rgb) / 0.13), rgb(var(--ah-midnight-rgb) / 0.38) 72%);
-}
-
-.game-orb-guide-orbit {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  border: 1px dashed rgb(var(--ah-blue-rgb) / 0.24);
-  border-radius: 50%;
-}
-
-.game-orb-guide-image {
-  position: relative;
-  width: 64px;
-  height: 64px;
 }
 
 .game-orb-guide-card-copy,
@@ -5620,72 +5591,6 @@ button.settings-key-row:hover {
   box-shadow: 0 12px 26px rgb(var(--ah-shadow-rgb) / 0.28), 0 0 20px var(--guide-glow);
 }
 
-.game-enemy-guide-portrait {
-  position: relative;
-  display: grid;
-  height: 130px;
-  place-items: center;
-  overflow: hidden;
-  border-bottom: 1px solid var(--guide-line);
-  background:
-    radial-gradient(ellipse at 50% 85%, rgb(var(--ah-blue-rgb) / 0.17), transparent 58%),
-    linear-gradient(180deg, rgb(var(--ah-midnight-rgb) / 0.48), rgb(var(--ah-purple-rgb) / 0.35));
-}
-
-.game-enemy-guide-portrait-glow {
-  position: absolute;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: rgb(var(--ah-blue-rgb) / 0.09);
-  filter: blur(22px);
-}
-
-.game-enemy-guide-character {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 240px);
-  height: 130px;
-}
-
-.game-enemy-guide-scanline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 5px,
-    rgb(var(--ah-blue-rgb) / 0.07) 6px
-  );
-}
-
-.game-enemy-guide-question {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border: 1px solid rgb(var(--ah-lavender-rgb) / 0.42);
-  border-radius: 50%;
-  background: rgb(var(--ah-midnight-rgb) / 0.9);
-  color: var(--ah-muted);
-  font-size: 18px;
-  font-weight: 800;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-.game-enemy-guide-portrait.is-locked .game-enemy-guide-character {
-  opacity: 0.16;
-  filter: grayscale(1) blur(1.5px);
-}
-
-.game-enemy-guide-portrait.is-locked .game-enemy-guide-portrait-glow {
-  opacity: 0.3;
-}
-
 .game-enemy-guide-card-copy {
   padding: 13px;
 }
@@ -5736,16 +5641,6 @@ button.settings-key-row:hover {
   color: var(--ah-purple);
 }
 
-.game-enemy-guide-boss-card .game-enemy-guide-portrait {
-  background:
-    radial-gradient(ellipse at 50% 85%, rgb(var(--ah-lavender-rgb) / 0.2), transparent 60%),
-    linear-gradient(180deg, rgb(var(--ah-midnight-rgb) / 0.55), rgb(var(--ah-purple-rgb) / 0.55));
-}
-
-.game-enemy-guide-boss-card .game-enemy-guide-portrait-glow {
-  background: rgb(var(--ah-lavender-rgb) / 0.14);
-}
-
 .game-enemy-guide-boss-card .game-enemy-guide-ability {
   border-left-color: var(--ah-purple);
   background: rgb(var(--ah-lavender-rgb) / 0.08);
@@ -5783,50 +5678,6 @@ button.settings-key-row:hover {
 .game-arena-guide-card:hover {
   transform: translateY(-2px);
   border-color: var(--guide-line-strong);
-}
-
-.game-arena-guide-preview {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 2 / 1;
-  border-bottom: 1px solid var(--guide-line);
-  background: var(--ah-midnight);
-}
-
-.game-arena-guide-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.game-arena-guide-preview::after {
-  position: absolute;
-  inset: 35% 0 0;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgb(var(--ah-midnight-rgb) / 0.58));
-}
-
-.game-arena-guide-layout-label,
-.game-arena-guide-number {
-  position: absolute;
-  z-index: 1;
-  bottom: 10px;
-  color: var(--ah-cream);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.game-arena-guide-layout-label {
-  left: 12px;
-}
-
-.game-arena-guide-number {
-  right: 12px;
-  color: var(--ah-lavender);
 }
 
 .game-arena-guide-copy {
@@ -5995,39 +5846,10 @@ button.settings-key-row:hover {
     padding: 9px;
   }
 
-  .game-orb-guide-portrait {
-    width: 58px;
-    height: 58px;
-    flex-basis: 58px;
-  }
-
-  .game-orb-guide-image {
-    width: 56px;
-    height: 56px;
-  }
-
   .game-enemy-guide-grid,
   .game-enemy-guide-boss-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-  }
-
-  .game-enemy-guide-card {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .game-enemy-guide-portrait {
-    height: 100%;
-    min-height: 150px;
-    border-right: 1px solid var(--guide-line);
-    border-bottom: 0;
-  }
-
-  .game-enemy-guide-character {
-    width: 112px;
-    height: 130px;
   }
 
   .game-enemy-guide-card-copy {
@@ -6051,21 +5873,9 @@ button.settings-key-row:hover {
     gap: 10px;
   }
 
-  .game-arena-guide-preview {
-    aspect-ratio: 16 / 8;
-  }
-
 }
 
 @media (max-width: 360px) {
-  .game-enemy-guide-card {
-    grid-template-columns: 92px minmax(0, 1fr);
-  }
-
-  .game-enemy-guide-character {
-    width: 92px;
-  }
-
   .game-guide-hero-code {
     display: none;
   }
@@ -6225,51 +6035,6 @@ button.settings-key-row:hover {
   outline-offset: 3px;
 }
 
-.game-guide-item-dialog-preview {
-  flex: 0 0 auto;
-  max-height: min(28vh, 220px);
-  overflow: hidden;
-  border: 1px solid rgb(var(--ah-lavender-rgb) / 18%);
-  border-radius: 12px;
-  background: linear-gradient(
-    145deg,
-    rgb(var(--ah-purple-rgb) / 18%),
-    rgb(var(--ah-midnight-rgb) / 92%)
-  );
-}
-
-.game-guide-item-dialog-preview .game-orb-guide-portrait {
-  width: 100%;
-  height: 190px;
-  border: 0;
-  border-radius: 0;
-  background: radial-gradient(
-    circle,
-    rgb(var(--ah-purple-rgb) / 28%),
-    rgb(var(--ah-midnight-rgb) / 72%) 72%
-  );
-}
-
-.game-guide-item-dialog-preview .game-orb-guide-orbit {
-  width: 118px;
-  height: 118px;
-}
-
-.game-guide-item-dialog-preview .game-orb-guide-image {
-  width: 150px;
-  height: 150px;
-}
-
-.game-guide-item-dialog-preview .game-enemy-guide-portrait {
-  height: 190px;
-  border: 0;
-  border-radius: 0;
-}
-
-.game-guide-item-dialog-preview .game-enemy-guide-character {
-  height: 190px;
-}
-
 .game-guide-item-dialog-copy {
   padding-top: 16px;
 }
@@ -6368,14 +6133,6 @@ button.settings-key-row:hover {
     );
     padding: 14px;
     border-radius: 14px;
-  }
-
-  .game-guide-item-dialog-preview {
-    max-height: 20vh;
-  }
-
-  .game-guide-item-dialog-preview .game-arena-guide-preview {
-    max-height: 20vh;
   }
 
   .game-arena-renderables-list {
@@ -6499,72 +6256,14 @@ button.settings-key-row:hover {
   );
 }
 
-.game-guide-dialog .game-orb-guide-portrait {
-  border-color: rgb(var(--ah-blue-rgb) / 24%);
-  background: radial-gradient(
-    circle,
-    rgb(var(--ah-purple-rgb) / 28%),
-    rgb(var(--ah-midnight-rgb) / 72%) 72%
-  );
-}
-
-.game-guide-dialog .game-orb-guide-orbit {
-  border-color: rgb(var(--ah-lavender-rgb) / 30%);
-}
-
-.game-guide-dialog .game-enemy-guide-portrait {
-  border-color: var(--guide-line);
-  background:
-    radial-gradient(ellipse at 50% 85%, rgb(var(--ah-purple-rgb) / 24%), transparent 58%),
-    linear-gradient(180deg, rgb(var(--ah-midnight-rgb) / 58%), rgb(var(--ah-purple-rgb) / 12%));
-}
-
-.game-guide-dialog .game-enemy-guide-portrait-glow {
-  background: rgb(var(--ah-purple-rgb) / 24%);
-}
-
-.game-guide-dialog .game-enemy-guide-scanline {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 5px,
-    rgb(var(--ah-lavender-rgb) / 8%) 6px
-  );
-}
-
-.game-guide-dialog .game-enemy-guide-question {
-  border-color: rgb(var(--ah-lavender-rgb) / 44%);
-  background: rgb(var(--ah-midnight-rgb) / 92%);
-  box-shadow: 0 4px 15px rgb(var(--ah-shadow-rgb) / 55%);
-}
-
 .game-guide-dialog .game-enemy-guide-ability {
   border-left-color: var(--ah-blue);
   background: rgb(var(--ah-blue-rgb) / 10%);
 }
 
-.game-guide-dialog .game-enemy-guide-boss-card .game-enemy-guide-portrait {
-  background:
-    radial-gradient(ellipse at 50% 85%, rgb(var(--ah-pink-rgb) / 22%), transparent 60%),
-    linear-gradient(180deg, rgb(var(--ah-midnight-rgb) / 58%), rgb(var(--ah-purple-rgb) / 18%));
-}
-
-.game-guide-dialog .game-enemy-guide-boss-card .game-enemy-guide-portrait-glow {
-  background: rgb(var(--ah-pink-rgb) / 20%);
-}
-
 .game-guide-dialog .game-enemy-guide-boss-card .game-enemy-guide-ability {
   border-left-color: var(--ah-pink);
   background: rgb(var(--ah-pink-rgb) / 9%);
-}
-
-.game-guide-dialog .game-arena-guide-preview {
-  border-color: var(--guide-line);
-  background: var(--ah-midnight);
-}
-
-.game-guide-dialog .game-arena-guide-preview::after {
-  background: linear-gradient(180deg, transparent, rgb(var(--ah-shadow-rgb) / 76%));
 }
 
 .game-guide-dialog .game-enemy-guide-note {

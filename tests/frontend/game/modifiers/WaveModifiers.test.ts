@@ -10,9 +10,6 @@ import {
   createZombie,
 } from '@/game/core/GameState';
 import {
-  createGameStateRenderLayers,
-} from '@/game/rendering/GameStateRenderer';
-import {
   getWaveModifierForWave,
   WAVE_MODIFIER_CONFIG,
   WAVE_MODIFIER_IDS,
@@ -112,18 +109,6 @@ describe('wave modifiers', () => {
     expect(getWaveSpawnInterval(1)).toBe(1);
     expect(getWaveSpawnInterval(1, 'overrun')).toBe(0.75);
     expect(getWaveSpawnInterval(40, 'overrun')).toBe(0.375);
-  });
-
-  it('applies reduced visibility only to its active wave', () => {
-    const state = createGameState(960, 540);
-    expect(createGameStateRenderLayers(state).visibility).toBeUndefined();
-
-    state.wave.activeModifier = 'reducedVisibility';
-    expect(createGameStateRenderLayers(state).visibility).toMatchObject({
-      x: state.player.x,
-      y: state.player.y,
-      radius: 540 * 0.68,
-    });
   });
 
   it('keeps modifier rewards out of currency accounting', () => {

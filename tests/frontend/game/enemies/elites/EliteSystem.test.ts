@@ -6,7 +6,6 @@ import {
 } from '@/game/core/GameState';
 import { GAME_SCORING_CONFIG } from '@/game/core/GameConfig';
 import { updateGameState } from '@/game/core/GameSimulation';
-import { drawZombie } from '@/game/rendering/ZombieRenderer';
 import {
   advanceWaveProgression,
   getWaveEnemyBudget,
@@ -59,24 +58,6 @@ function prepareEliteHit(
     createStationaryProjectile(100, elite.x, elite.y, damage),
   ];
   return state;
-}
-
-function createCanvasContext(): CanvasRenderingContext2D {
-  return {
-    arc: vi.fn(),
-    beginPath: vi.fn(),
-    closePath: vi.fn(),
-    ellipse: vi.fn(),
-    fill: vi.fn(),
-    fillRect: vi.fn(),
-    lineTo: vi.fn(),
-    moveTo: vi.fn(),
-    quadraticCurveTo: vi.fn(),
-    restore: vi.fn(),
-    save: vi.fn(),
-    stroke: vi.fn(),
-    strokeRect: vi.fn(),
-  } as unknown as CanvasRenderingContext2D;
 }
 
 describe('elite enemies', () => {
@@ -298,20 +279,4 @@ describe('elite enemies', () => {
     )).toBe(false);
   });
 
-  it('renders elite gold details and modifier indicators', () => {
-    const context = createCanvasContext();
-    drawZombie(context, {
-      x: 120,
-      y: 120,
-      type: 'walker',
-      isElite: true,
-      eliteModifier: 'shielded',
-      shieldFraction: 0.5,
-      healthFraction: 0.8,
-    }, 1);
-
-    expect(context.arc).toHaveBeenCalled();
-    expect(context.stroke).toHaveBeenCalled();
-    expect(context.fillRect).toHaveBeenCalled();
-  });
 });

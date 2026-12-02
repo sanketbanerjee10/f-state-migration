@@ -36,7 +36,7 @@ import {
   isPointInIndustrialSteam,
   updateIndustrialMovingWalls,
 } from '../arena/IndustrialArenaSystem';
-import { GAME_VISUAL_CONFIG } from '../rendering/VisualConfig';
+import { GAME_ENTITY_CONFIG } from './GameEntityConfig';
 import { GAME_PALETTE } from '../rendering/GamePalette';
 import {
   advanceWaveProgression,
@@ -411,7 +411,7 @@ function spawnOrb(
     return undefined;
   }
   const startedAt = beginPerformanceEvent();
-  const radius = GAME_VISUAL_CONFIG.entity.orbRadius;
+  const radius = GAME_ENTITY_CONFIG.orbRadius;
   const id = state.nextEntityId++;
   const position = findCirclePositionInArena(
     { x, y },
@@ -1120,7 +1120,7 @@ export function placeSupportTurret(
   x: number,
   y: number,
 ): boolean {
-  const radius = GAME_VISUAL_CONFIG.entity.supportTurretRadius;
+  const radius = GAME_ENTITY_CONFIG.supportTurretRadius;
   if (
     !Number.isFinite(x) ||
     !Number.isFinite(y) ||
@@ -1157,7 +1157,7 @@ export function placeSupportTurret(
     ) ||
     state.supportTurrets.some((turret) =>
       Math.hypot(x - turret.x, y - turret.y) <
-        radius + GAME_VISUAL_CONFIG.entity.supportTurretRadius,
+        radius + GAME_ENTITY_CONFIG.supportTurretRadius,
     )
   ) {
     return false;
@@ -1323,7 +1323,7 @@ function updateOrbMagnetism(state: GameState, deltaSeconds: number): void {
   if (attractionRadius <= 0) return;
 
   const pickupDistance =
-    GAME_VISUAL_CONFIG.entity.orbRadius +
+    GAME_ENTITY_CONFIG.orbRadius +
     state.player.radius +
     GAME_PROGRESSION_CONFIG.orbPickupRadius;
   for (const item of state.items) {
@@ -1507,7 +1507,7 @@ function updateSupportTurrets(state: GameState, deltaSeconds: number): void {
         const angle = Math.atan2(target.y - turret.y, target.x - turret.x);
         const directionX = Math.cos(angle);
         const directionY = Math.sin(angle);
-        const radius = GAME_VISUAL_CONFIG.entity.projectileRadius;
+        const radius = GAME_ENTITY_CONFIG.projectileRadius;
         const muzzleDistance = 13 + radius;
         turret.aimAngle = angle;
         state.projectiles.push({
@@ -1569,7 +1569,7 @@ function updateMilitaryTurrets(state: GameState, deltaSeconds: number): void {
     const angle = Math.atan2(target.y - y, target.x - x);
     const directionX = Math.cos(angle);
     const directionY = Math.sin(angle);
-    const radius = GAME_VISUAL_CONFIG.entity.projectileRadius;
+    const radius = GAME_ENTITY_CONFIG.projectileRadius;
     const muzzleDistance = Math.max(turret.width, turret.height) * 0.5 + radius + 2;
     turret.facingAngle = angle;
     turret.muzzleFlashSeconds = GAME_COMBAT_CONFIG.muzzleFlashDurationSeconds;
@@ -1747,7 +1747,7 @@ function ruptureContaminatedObject(
           x: object.x + Math.cos(angle) * 34,
           y: object.y + Math.sin(angle) * 34,
         },
-        GAME_VISUAL_CONFIG.entity.armouredRadius,
+        GAME_ENTITY_CONFIG.armouredRadius,
         state.arenaWidth,
         state.arenaHeight,
         getMilitaryCollisionObstacles(state),
@@ -2674,7 +2674,7 @@ function fireProjectile(state: GameState): void {
   const projectileId = state.nextEntityId++;
   const directionX = Math.cos(player.aimAngle);
   const directionY = Math.sin(player.aimAngle);
-  const radius = GAME_VISUAL_CONFIG.entity.projectileRadius;
+  const radius = GAME_ENTITY_CONFIG.projectileRadius;
   const spawnDistance = player.radius + radius + 2;
   const criticalLevel = state.progression.rareUpgradeLevels.criticalMastery;
   const criticalChance = getRareUpgradeLevelEffect(

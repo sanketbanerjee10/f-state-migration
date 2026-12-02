@@ -1253,6 +1253,14 @@ describe('game UI scenarios', () => {
     expect(onBack).toHaveBeenCalledOnce();
   });
 
+  it('removes the renderer choice while keeping camera sensitivity controls', async () => {
+    await renderSettings();
+
+    expect(container?.textContent).not.toContain('Game renderer');
+    expect(container?.querySelector('[aria-label="Mouse sensitivity"]')).not.toBeNull();
+    expect(container?.querySelector('[aria-label="Touch turn sensitivity"]')).not.toBeNull();
+  });
+
   it('shows touch settings and hides keyboard bindings on touch devices', async () => {
     await act(async () => mediaQuery.setMatches(true));
     await renderSettings();

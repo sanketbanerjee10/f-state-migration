@@ -3,7 +3,7 @@ import {
   getArenaObstacles,
 } from '../core/ArenaGeometry';
 import type { GameState, ZombieType } from '../core/GameState';
-import { GAME_VISUAL_CONFIG } from '../rendering/VisualConfig';
+import { GAME_ENTITY_CONFIG } from '../core/GameEntityConfig';
 import { getArenaCollisionObstacles } from '../arena/ArenaSystem';
 import { WAVE_SPAWN_CONFIG } from '../core/GameConfig';
 
@@ -33,7 +33,7 @@ const ZOMBIE_RADIUS_KEYS: Record<ZombieType, ZombieRadiusKey> = {
 };
 
 function getZombieRadius(type: ZombieType): number {
-  return GAME_VISUAL_CONFIG.entity[ZOMBIE_RADIUS_KEYS[type]];
+  return GAME_ENTITY_CONFIG[ZOMBIE_RADIUS_KEYS[type]];
 }
 
 interface SpawnCandidate {

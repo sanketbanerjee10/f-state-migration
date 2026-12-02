@@ -48,7 +48,6 @@ describe('game settings persistence', () => {
         layout: 'left',
         baseOpacity: 32,
       },
-      arenaRenderer: '2d' as const,
       mouseSensitivity: 0.0025,
       touchTurnSensitivity: 0.006,
     };
@@ -95,6 +94,19 @@ describe('game settings persistence', () => {
       },
     );
     expect(storage.setItem).not.toHaveBeenCalled();
+  });
+
+  it('ignores a legacy 2D renderer preference in saved settings', () => {
+    const loaded = loadGameSettings({
+      getItem: () =>
+        JSON.stringify({
+          ...DEFAULT_GAME_SETTINGS,
+          arenaRenderer: '2d',
+        }),
+    });
+
+    expect(loaded).toEqual(DEFAULT_GAME_SETTINGS);
+    expect(loaded).not.toHaveProperty('arenaRenderer');
   });
 
   it('normalizes corrupt touch-control settings without rejecting other preferences', () => {

@@ -242,10 +242,6 @@ describe('GamePerformanceRecorder', () => {
     timings.renderMs = 2;
     recorder.recordFrame(16, 16, timings, null);
     recorder.recordUiPoll(0.7, 1.4);
-    recorder.setArenaBackgroundCacheMetrics({
-      generationCount: 2,
-      cacheRebuildCount: 2,
-    });
     const canvas = {
       width: 800,
       height: 600,
@@ -258,10 +254,6 @@ describe('GamePerformanceRecorder', () => {
       canvas: { devicePixelRatio: number };
       processingStatisticsMs: { renderMs: { currentMs: number } };
       latestUiTimingsMs: { snapshotBuildMs: number; pollWorkMs: number };
-      arenaBackgroundCache: {
-        generationCount: number;
-        cacheRebuildCount: number;
-      };
       frameHistory: unknown[];
       metricDefinitions: Record<string, string>;
       [key: string]: unknown;
@@ -273,10 +265,6 @@ describe('GamePerformanceRecorder', () => {
     expect(report.latestUiTimingsMs).toEqual({
       snapshotBuildMs: 0.7,
       pollWorkMs: 1.4,
-    });
-    expect(report.arenaBackgroundCache).toEqual({
-      generationCount: 2,
-      cacheRebuildCount: 2,
     });
     expect(report.frameHistory).toHaveLength(1);
     expect(report.metricDefinitions).toHaveProperty('processingCoverage');

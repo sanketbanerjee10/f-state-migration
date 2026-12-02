@@ -6,10 +6,6 @@ export interface GamePerformanceTimings {
   rafSchedulingGapMs: number;
   updateMs: number;
   renderMs: number;
-  renderLayersMs: number;
-  actorSortMs: number;
-  arenaRenderMs: number;
-  arenaFloorMs: number;
   projectileCollisionMs: number;
   zombieCollisionMs: number;
   swarmProjectileAvoidanceMs: number;
@@ -127,11 +123,6 @@ export interface GamePerformanceCanvasMetrics {
   resizeCount: number;
 }
 
-export interface GamePerformanceBackgroundCacheMetrics {
-  generationCount: number;
-  cacheRebuildCount: number;
-}
-
 export interface PerformanceActivityEntry {
   startTime: number;
   durationMs: number;
@@ -170,10 +161,6 @@ export function createGamePerformanceTimings(): GamePerformanceTimings {
     rafSchedulingGapMs: 0,
     updateMs: 0,
     renderMs: 0,
-    renderLayersMs: 0,
-    actorSortMs: 0,
-    arenaRenderMs: 0,
-    arenaFloorMs: 0,
     projectileCollisionMs: 0,
     zombieCollisionMs: 0,
     swarmProjectileAvoidanceMs: 0,
@@ -236,10 +223,6 @@ export interface GamePerformanceSpike {
   projectileCollisionMs: number;
   zombieCollisionMs: number;
   swarmProjectileAvoidanceMs: number;
-  renderLayersMs: number;
-  actorSortMs: number;
-  arenaRenderMs: number;
-  arenaFloorMs: number;
   arena: string;
   gameMode: string;
   wave: number;
@@ -275,7 +258,6 @@ export interface GamePerformanceSnapshot {
   uiTimings: GamePerformanceUiTimings;
   browserMetrics: GamePerformanceBrowserMetrics;
   canvasMetrics: GamePerformanceCanvasMetrics;
-  arenaBackgroundCache: GamePerformanceBackgroundCacheMetrics;
   collisionMs: number;
   counts: GamePerformanceCounts;
   peakCounts: GamePerformanceCounts;
@@ -297,10 +279,6 @@ const TIMING_KEYS = [
   'rafSchedulingGapMs',
   'updateMs',
   'renderMs',
-  'renderLayersMs',
-  'actorSortMs',
-  'arenaRenderMs',
-  'arenaFloorMs',
   'projectileCollisionMs',
   'zombieCollisionMs',
   'swarmProjectileAvoidanceMs',
@@ -602,11 +580,6 @@ export class GamePerformanceRecorder {
     devicePixelRatio: 0,
     resizeCount: 0,
   };
-  private latestArenaBackgroundCache: GamePerformanceBackgroundCacheMetrics = {
-    generationCount: 0,
-    cacheRebuildCount: 0,
-  };
-
   startBrowserMonitoring(): void {
     this.disconnectBrowserMonitoring();
     this.longTaskSupport = 'unavailable';
@@ -711,10 +684,6 @@ export class GamePerformanceRecorder {
       devicePixelRatio: 0,
       resizeCount: 0,
     };
-    this.latestArenaBackgroundCache = {
-      generationCount: 0,
-      cacheRebuildCount: 0,
-    };
   }
 
   recordUiPoll(
@@ -740,12 +709,6 @@ export class GamePerformanceRecorder {
     this.latestCanvasMetrics.cssHeight = metrics.cssHeight;
     this.latestCanvasMetrics.devicePixelRatio = metrics.devicePixelRatio;
     this.latestCanvasMetrics.resizeCount = metrics.resizeCount;
-  }
-
-  setArenaBackgroundCacheMetrics(
-    metrics: GamePerformanceBackgroundCacheMetrics,
-  ): void {
-    this.latestArenaBackgroundCache = { ...metrics };
   }
 
   private recordActivityEntry(
@@ -1028,7 +991,6 @@ export class GamePerformanceRecorder {
         maximumConsecutiveDelayedFrames: this.maximumConsecutiveDelayedFrames,
       },
       canvasMetrics: { ...this.latestCanvasMetrics },
-      arenaBackgroundCache: { ...this.latestArenaBackgroundCache },
       collisionMs,
       counts: { ...this.latestCounts },
       peakCounts: this.getPeakCounts(),
@@ -1116,7 +1078,6 @@ export class GamePerformanceRecorder {
         devicePixelRatio,
         resizeCount,
       },
-      arenaBackgroundCache: snapshot.arenaBackgroundCache,
       processingStatisticsMs,
       collisionMs: snapshot.collisionMs,
       latestCounts: snapshot.counts,
@@ -1162,17 +1123,15 @@ export class GamePerformanceRecorder {
         longTasks: 'PerformanceObserver longtask entries strictly over 50 ms; browser support and attribution detail vary.',
         garbageCollections: 'PerformanceObserver gc entries when supported by the browser; unavailable is not evidence that no collection occurred.',
         spikeCorrelations: 'Long tasks, GC entries, and UI polls whose monotonic-time ranges overlap the recorded RAF interval; correlation does not establish causation.',
-        canvasPipeline: 'Canvas JavaScript draw duration and backing/CSS dimensions are measured; style, layout, paint, raster, compositor, and GPU per-frame durations are not available through this page instrumentation.',
-        arenaBackgroundCache: 'Counts actual static-background generations and cache builds since the page loaded; a cache hit draws the stored bitmap without regenerating the floor/frame. Cache contents include static floor/frame only, not interactive arena objects.',
+        canvasPipeline: 'Backing/CSS dimensions are measured; WebGL draw, GPU, and browser-paint timings are not available through this page instrumentation.',
         reactCommit: 'React commit duration and component render counts are not instrumented; use React DevTools Profiler for those measurements.',
         averageFps: 'Average over non-zero recorded requestAnimationFrame intervals; p95/p99 and threshold counts use the rolling frame buffer.',
         uiTimings: 'snapshotBuildMs measures createGameStateSnapshot including its cloning; pollWorkMs includes snapshot cloning, event/discovery/audio polling, and React state scheduling, but not React commit/render duration.',
         frameCallbackMs: 'Time from callback entry through update, render, FPS callback, and workload counting; excludes recorder buffer writes and requestAnimationFrame scheduling.',
-        updateMs: 'Includes simulation and render-layer construction; do not add nested renderLayersMs.',
-        renderMs: 'Includes arena rendering; do not add nested arenaRenderMs or arenaFloorMs.',
+        updateMs: 'Time spent advancing the game simulation.',
+        renderMs: 'Time spent rendering the game scene.',
         collisionMs: 'Projectile collision plus swarm projectile avoidance. Zombie collision is nested inside projectile collision.',
         zombieCollisionMs: 'Zombie candidate filtering/sorting subset of projectile collision; not additive.',
-        arenaFloorMs: 'Arena floor draw subset of arenaRenderMs and renderMs.',
         activeEffects: 'Active temporary effects + impacts + damage numbers + collection effects.',
         totalActiveEntities: 'Unique ownership-array entries plus the player; category metrics can overlap and should not be summed.',
         industrialObjects: 'Gas cylinders and oil-fire patches; industrial arena obstacles remain counted as arena obstacles.',
@@ -1350,10 +1309,6 @@ export class GamePerformanceRecorder {
         frameCallbackMs: getTiming('frameCallbackMs'),
         updateMs: getTiming('updateMs'),
         renderMs: getTiming('renderMs'),
-        renderLayersMs: getTiming('renderLayersMs'),
-        actorSortMs: getTiming('actorSortMs'),
-        arenaRenderMs: getTiming('arenaRenderMs'),
-        arenaFloorMs: getTiming('arenaFloorMs'),
         projectileCollisionMs: getTiming('projectileCollisionMs'),
         zombieCollisionMs: getTiming('zombieCollisionMs'),
         swarmProjectileAvoidanceMs: getTiming('swarmProjectileAvoidanceMs'),
