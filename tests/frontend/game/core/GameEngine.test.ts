@@ -414,6 +414,51 @@ describe('GameEngine', () => {
     engine.destroy();
   });
 
+  it('continues turning while the aim joystick is held and stops on release', () => {
+    const { canvas } = createCanvas();
+    const movementJoystick = createJoystickTarget();
+    const aimJoystick = createJoystickTarget(200);
+    const engine = new GameEngine(canvas);
+    engine.initialize({
+      movement: movementJoystick,
+      aim: aimJoystick,
+    });
+    engine.resize(960, 540, 1);
+    engine.start();
+
+    const initialAngle = engine.getGameState()?.player.aimAngle;
+    if (initialAngle === undefined) {
+      throw new Error('Game state must exist before testing mobile aim.');
+    }
+
+    dispatchPointer(aimJoystick, 'pointerdown', 1, 250, 50);
+    dispatchPointer(aimJoystick, 'pointermove', 1, 300, 50);
+
+    const advanceFrame = (timestamp: number) => {
+      const frame = callbacks.entries().next().value as
+        | [number, FrameRequestCallback]
+        | undefined;
+      if (!frame) throw new Error('The game loop must schedule another frame.');
+      callbacks.delete(frame[0]);
+      frame[1](timestamp);
+    };
+    advanceFrame(0);
+    advanceFrame(100);
+    const angleAfterFirstStep = engine.getGameState()?.player.aimAngle;
+    advanceFrame(200);
+    const angleAfterSecondStep = engine.getGameState()?.player.aimAngle;
+
+    expect(angleAfterFirstStep).toBeGreaterThan(initialAngle);
+    expect(angleAfterSecondStep).toBeGreaterThan(angleAfterFirstStep ?? initialAngle);
+
+    dispatchPointer(aimJoystick, 'pointerup', 1, 300, 50);
+    advanceFrame(300);
+    expect(engine.getGameState()?.player.aimAngle).toBeCloseTo(
+      angleAfterSecondStep ?? initialAngle,
+    );
+    engine.destroy();
+  });
+
   it('reports the current gameplay entity count in development diagnostics', () => {
     const { canvas } = createCanvas();
     const onDiagnostics = vi.fn();

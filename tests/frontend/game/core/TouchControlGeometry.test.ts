@@ -40,6 +40,7 @@ describe('touch control geometry', () => {
     expect(zones.movement.left).toBe(16);
     expect(zones.movement.top).toBe(20);
     expect(zones.movement.width).toBe(398);
+    expect(zones.aim.left).toBe(414);
     expect(zones.aim.width).toBe(398);
     expect(zones.joystickDiameter).toBeLessThanOrEqual(
       zones.movement.width * 0.8,

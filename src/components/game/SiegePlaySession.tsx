@@ -50,11 +50,13 @@ export function SiegePlaySession({
   const [inputEnvironment, setInputEnvironment] = useState(() => ({
     viewportWidth: window.innerWidth,
     coarsePointer: window.matchMedia('(pointer: coarse)').matches,
+    maxTouchPoints: window.navigator.maxTouchPoints,
   }));
   const activeInputMode = resolveTouchControlsInputMode(
     settings.touchControls,
     inputEnvironment.viewportWidth,
     inputEnvironment.coarsePointer,
+    inputEnvironment.maxTouchPoints,
   );
   const shouldMountTouchControls = activeInputMode === 'touch';
   onCompleteRef.current = onComplete;
@@ -65,6 +67,7 @@ export function SiegePlaySession({
       setInputEnvironment({
         viewportWidth: window.innerWidth,
         coarsePointer: coarsePointerQuery.matches,
+        maxTouchPoints: window.navigator.maxTouchPoints,
       });
     };
     window.addEventListener('resize', updateInputEnvironment);

@@ -76,6 +76,7 @@ describe('Impossible Siege engine', () => {
       toJSON: () => ({}),
     });
     let state: SiegeRuntimeState | null = null;
+    let firstHordeCount: number | null = null;
     let sawRunningHorde = false;
     let sawWallWithZombies = false;
     let sawGateProgressDuringHorde = false;
@@ -84,11 +85,19 @@ describe('Impossible Siege engine', () => {
       rowIndex: number;
     } | null = null;
     const renderer = new SteeringRenderer();
+    const renderFrame = renderer.render.bind(renderer);
+    renderer.render = (frame) => {
+      if (frame.hordeCount > 0 && firstHordeCount === null) {
+        firstHordeCount = frame.hordeCount;
+      }
+      renderFrame(frame);
+    };
     const engine = new SiegeEngine({
       canvas,
       data,
       level,
       renderer,
+      runSeed: 129,
       onState: (nextState) => {
         state = nextState;
         if (nextState.phase === 'wall' && nextState.zombiesRemaining > 0) {
@@ -133,6 +142,7 @@ describe('Impossible Siege engine', () => {
       expect(sawRunningHorde).toBe(true);
       expect(sawWallWithZombies).toBe(false);
       expect(sawGateProgressDuringHorde).toBe(true);
+      expect(firstHordeCount).toBe(500);
     } finally {
       engine.dispose();
     }

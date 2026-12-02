@@ -54,6 +54,18 @@ describe('Siege engine controls', () => {
     expect(formatSiegeGateLabel({ lane: 0, op: 'fib', value: 10 })).toBe('x+F(10)');
   });
 
+  it('hides mystery gate details until the reveal animation', () => {
+    const mysteryGate = {
+    lane: 0,
+    op: 'pct' as const,
+    value: -50,
+    mystery: true,
+    };
+
+    expect(formatSiegeGateLabel(mysteryGate)).toBe('?');
+    expect(formatSiegeGateLabel(mysteryGate, true)).toBe('−50%');
+  });
+
   it('only reads keyboard movement when keyboard input is selected', () => {
     const leftKeys = new Set(['arrowleft', 'a', 'arrowup', 'w']);
     const rightKeys = new Set(['arrowright', 'd', 'arrowdown', 's']);

@@ -19,6 +19,7 @@ describe('game settings persistence', () => {
     expect(resolveTouchControlsInputMode('auto', 760, false)).toBe('touch');
     expect(resolveTouchControlsInputMode('auto', 761, false)).toBe('keyboard');
     expect(resolveTouchControlsInputMode('auto', 1200, true)).toBe('touch');
+    expect(resolveTouchControlsInputMode('auto', 1200, false, 1)).toBe('touch');
     expect(resolveTouchControlsInputMode('always', 1200, false)).toBe('touch');
     expect(resolveTouchControlsInputMode('never', 320, true)).toBe('keyboard');
   });

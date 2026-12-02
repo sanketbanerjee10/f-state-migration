@@ -100,7 +100,7 @@ function createHarness(
 }
 
 describe('DualJoystickInput zone ownership', () => {
-  it('only accepts touch pointers on the gameplay surface or a stick', () => {
+  it('accepts gameplay touches on noninteractive overlays and leaves controls clickable', () => {
     const harness = createHarness(DEFAULT_CONTROL_SETTINGS);
     const movementPoint = {
       x: harness.zones.movement.left + harness.zones.movement.width / 2,
@@ -110,11 +110,33 @@ describe('DualJoystickInput zone ownership', () => {
     harness.gameplaySurface.dispatchEvent(
       pointerEvent('pointerdown', 1, movementPoint.x, movementPoint.y, 'mouse'),
     );
+    expect(harness.positionStick).not.toHaveBeenCalled();
+
     harness.hud.dispatchEvent(
       pointerEvent('pointerdown', 2, movementPoint.x, movementPoint.y),
     );
-    expect(harness.onMovement).not.toHaveBeenCalled();
-    expect(harness.positionStick).not.toHaveBeenCalled();
+    expect(harness.positionStick).toHaveBeenCalledWith(
+      'movement',
+      expect.any(Object),
+      harness.zones,
+    );
+    expect(harness.captures.has(2)).toBe(true);
+
+    harness.surface.dispatchEvent(
+      pointerEvent('pointerup', 2, movementPoint.x, movementPoint.y),
+    );
+    const positionCallsBeforeInteractiveTouch =
+      harness.positionStick.mock.calls.length;
+    const button = document.createElement('button');
+    harness.hud.append(button);
+    button.dispatchEvent(
+      pointerEvent('pointerdown', 3, movementPoint.x, movementPoint.y),
+    );
+
+    expect(harness.positionStick).toHaveBeenCalledTimes(
+      positionCallsBeforeInteractiveTouch,
+    );
+    expect(harness.captures.has(3)).toBe(false);
     harness.input.detach();
   });
 
@@ -157,28 +179,133 @@ describe('DualJoystickInput zone ownership', () => {
       movementAxis: 'horizontal',
       movementMode: 'swipe',
     });
+    const movementStartX =
+      harness.zones.movement.left + harness.zones.movement.width / 2;
 
     harness.gameplaySurface.dispatchEvent(
-      pointerEvent('pointerdown', 5, 5, 300),
+      pointerEvent('pointerdown', 5, movementStartX, 300),
     );
     expect(harness.onMovementDelta).not.toHaveBeenCalled();
 
     harness.gameplaySurface.dispatchEvent(
-      pointerEvent('pointermove', 5, 35, 500),
+      pointerEvent(
+        'pointermove',
+        5,
+        movementStartX + 30,
+        500,
+      ),
     );
     expect(harness.onMovementDelta).toHaveBeenLastCalledWith(30);
 
     harness.gameplaySurface.dispatchEvent(
-      pointerEvent('pointermove', 5, 35, 500),
+      pointerEvent('pointermove', 5, movementStartX + 30, 500),
     );
     expect(harness.onMovementDelta).toHaveBeenLastCalledWith(0);
     expect(harness.onMovementDelta).toHaveBeenCalledTimes(2);
 
     harness.gameplaySurface.dispatchEvent(
-      pointerEvent('pointerup', 5, 25, 500),
+      pointerEvent('pointerup', 5, movementStartX + 20, 500),
     );
     expect(harness.onMovementDelta).toHaveBeenLastCalledWith(-10);
     expect(harness.onMovementDelta).toHaveBeenCalledTimes(3);
+    harness.input.detach();
+  });
+
+  it('updates the aim joystick vector while the pointer is held off-center', () => {
+    const harness = createHarness(DEFAULT_CONTROL_SETTINGS);
+    const aimPoint = {
+      x: harness.zones.aim.left + harness.zones.aim.width / 2,
+      y: 400,
+    };
+    harness.gameplaySurface.dispatchEvent(
+      pointerEvent('pointerdown', 9, aimPoint.x, aimPoint.y),
+    );
+    harness.gameplaySurface.dispatchEvent(
+      pointerEvent('pointermove', 9, aimPoint.x + 24, aimPoint.y),
+    );
+
+    expect(harness.onAim.mock.lastCall?.[0].x).toBeCloseTo(
+      24 / (harness.zones.joystickDiameter / 2),
+    );
+    harness.input.detach();
+  });
+
+  it('continues routing touch input when the browser rejects pointer capture', () => {
+    const harness = createHarness(DEFAULT_CONTROL_SETTINGS);
+    harness.surface.setPointerCapture = vi.fn(() => {
+      throw new DOMException('Pointer is no longer active', 'InvalidStateError');
+    });
+    const aimPoint = {
+      x: harness.zones.aim.left + harness.zones.aim.width / 2,
+      y: 120,
+    };
+
+    harness.gameplaySurface.dispatchEvent(
+      pointerEvent('pointerdown', 31, aimPoint.x, aimPoint.y),
+    );
+    expect(harness.onAim).toHaveBeenCalledTimes(1);
+    expect(harness.positionStick).toHaveBeenCalledWith(
+      'aim',
+      expect.objectContaining({ x: aimPoint.x, y: aimPoint.y }),
+      harness.zones,
+    );
+
+    window.dispatchEvent(
+      pointerEvent('pointermove', 31, aimPoint.x + 24, aimPoint.y),
+    );
+    expect(harness.onAim.mock.lastCall?.[0].x).toBeGreaterThan(0);
+    window.dispatchEvent(
+      pointerEvent('pointerup', 31, aimPoint.x + 24, aimPoint.y),
+    );
+    expect(harness.positionStick).toHaveBeenLastCalledWith(
+      'aim',
+      null,
+      harness.zones,
+    );
+
+    const movementPoint = {
+      x: harness.zones.movement.left + harness.zones.movement.width / 2,
+      y: 620,
+    };
+    harness.gameplaySurface.dispatchEvent(
+      pointerEvent('pointerdown', 32, movementPoint.x, movementPoint.y),
+    );
+    expect(harness.onMovement).toHaveBeenCalledTimes(1);
+    expect(harness.positionStick).toHaveBeenLastCalledWith(
+      'movement',
+      expect.objectContaining({ x: movementPoint.x, y: movementPoint.y }),
+      harness.zones,
+    );
+
+    window.dispatchEvent(
+      pointerEvent('pointerup', 32, movementPoint.x, movementPoint.y),
+    );
+    harness.input.detach();
+  });
+
+  it('keeps swipe movement restricted to its gameplay surface', () => {
+    const harness = createHarness(DEFAULT_CONTROL_SETTINGS, {
+      pointerType: 'any',
+      movementAxis: 'horizontal',
+      movementMode: 'swipe',
+    });
+    const point = {
+      x: harness.zones.movement.left + harness.zones.movement.width / 2,
+      y: 400,
+    };
+
+    harness.hud.dispatchEvent(pointerEvent('pointerdown', 5, point.x, point.y));
+    expect(harness.positionStick).not.toHaveBeenCalled();
+    expect(harness.captures.has(5)).toBe(false);
+
+    harness.gameplaySurface.dispatchEvent(
+      pointerEvent('pointerdown', 6, point.x, point.y),
+    );
+    expect(harness.positionStick).toHaveBeenCalledWith(
+      'movement',
+      expect.any(Object),
+      harness.zones,
+    );
     harness.input.detach();
   });
 

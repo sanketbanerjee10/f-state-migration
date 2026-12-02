@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getArenaSkyCloudRespawnZ,
   getArenaSkyCloudPlacements,
   getArenaSkyCloudParallaxOffset,
   getArenaSkyVariant,
@@ -25,6 +26,19 @@ describe('getArenaSkyVariant', () => {
       ))).toBe(true);
       expect(Math.max(...clouds.map(({ y }) => y)))
         .toBeGreaterThan(Math.min(...clouds.map(({ y }) => y)));
+    });
+
+    it('varies Siege cloud layouts by seed while keeping each layout repeatable', () => {
+      const firstLayout = getArenaSkyCloudPlacements('siege', 0, 12345);
+
+      expect(getArenaSkyCloudPlacements('siege', 0, 12345)).toEqual(firstLayout);
+      expect(getArenaSkyCloudPlacements('siege', 0, 67890)).not.toEqual(firstLayout);
+    });
+
+    it('respawns passed clouds ahead and leaves clouds that have not passed alone', () => {
+      expect(getArenaSkyCloudRespawnZ(-851, 0.5)).toBe(1275);
+      expect(getArenaSkyCloudRespawnZ(-850, 0.5)).toBeNull();
+      expect(getArenaSkyCloudRespawnZ(200, 0.5)).toBeNull();
     });
 
     describe('getArenaSkyCloudParallaxOffset', () => {

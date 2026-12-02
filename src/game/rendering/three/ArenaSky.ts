@@ -7,7 +7,6 @@ export type ArenaSkyVariant = 'survival' | 'campaign' | 'siege';
 const CLOUD_RING_RADIUS = 850;
 const CLOUD_WIDTH = 200;
 const CLOUD_HEIGHT = 25;
-const CLOUD_FIELD_HALF_EXTENT = 2200;
 const SIEGE_OUTER_CLOUD_COUNT = 16;
 const SIEGE_CENTER_CLOUD_X = [-120, 0, 0, 120] as const;
 const CLOUD_ASSETS: Readonly<Record<ArenaSkyVariant, readonly string[]>> = {
@@ -26,25 +25,33 @@ export interface ArenaSkyCloudPlacement {
 
 interface MovingCloud {
   readonly object: THREE.Object3D;
-  readonly parallaxSpeed: number;
+  readonly modelOffset: THREE.Vector3;
+  readonly baseScale: THREE.Vector3;
+  parallaxSpeed: number;
 }
 
 export function getArenaSkyCloudPlacements(
   mode: ArenaSkyVariant,
   setIndex: number,
+  seed = 0,
 ): readonly ArenaSkyCloudPlacement[] {
   const count = mode === 'siege'
     ? SIEGE_OUTER_CLOUD_COUNT + SIEGE_CENTER_CLOUD_X.length
     : 4;
+  const random = mode === 'siege'
+    ? createSeededRandom(seed + setIndex * 0x9e3779b9)
+    : null;
   return Array.from({ length: count }, (_, index) => {
     const isCenterCloud = mode === 'siege' && index >= SIEGE_OUTER_CLOUD_COUNT;
     const cloudIndex = isCenterCloud ? index - SIEGE_OUTER_CLOUD_COUNT : index;
-    const angle = ((cloudIndex + setIndex * 0.5) / (
+    const angle = ((cloudIndex + setIndex * 0.5 + (random?.() ?? 0)) / (
       mode === 'siege' ? SIEGE_OUTER_CLOUD_COUNT : count
     )) * Math.PI * 2;
-    const radius = CLOUD_RING_RADIUS - 200 + ((index * 79 + setIndex * 47) % 8) * 130;
+    const radius = random
+      ? CLOUD_RING_RADIUS - 200 + random() * 1040
+      : CLOUD_RING_RADIUS - 200 + ((index * 79 + setIndex * 47) % 8) * 130;
     const z = isCenterCloud
-      ? 300 + cloudIndex * 230
+      ? 300 + cloudIndex * 230 + (random?.() ?? 0) * 100
       : Math.cos(angle) * radius;
     const angledX = isCenterCloud
       ? SIEGE_CENTER_CLOUD_X[cloudIndex]!
@@ -59,12 +66,20 @@ export function getArenaSkyCloudPlacements(
         : angledX;
     return {
       x,
-      y: CLOUD_HEIGHT + (index % 3) * 45,
+      y: CLOUD_HEIGHT + (random ? random() * 135 : (index % 3) * 45),
       z,
-      scale: 0.85 + (index % 3) * 0.14,
-      parallaxSpeed: 0.65 + (index % 5) * 0.15,
+      scale: random ? 0.78 + random() * 0.42 : 0.85 + (index % 3) * 0.14,
+      parallaxSpeed: random ? 0.65 + random() * 0.75 : 0.65 + (index % 5) * 0.15,
     };
   });
+}
+
+export function getArenaSkyCloudRespawnZ(
+  cloudZ: number,
+  randomValue: number,
+): number | null {
+  if (cloudZ >= -CLOUD_RING_RADIUS) return null;
+  return CLOUD_RING_RADIUS + randomValue * CLOUD_RING_RADIUS;
 }
 
 export function getArenaSkyCloudParallaxOffset(
@@ -86,6 +101,8 @@ export class ArenaSky {
   private readonly movingClouds: MovingCloud[] = [];
   private previousCameraZ: number | null = null;
   private mode: ArenaSkyVariant | null = null;
+  private placementSeed = 0;
+  private random = Math.random;
   private loadToken = 0;
   private disposed = false;
 
@@ -102,11 +119,15 @@ export class ArenaSky {
   setMode(mode: ArenaSkyVariant): void {
     if (this.disposed || this.mode === mode) return;
     this.mode = mode;
+    this.placementSeed = Math.random() * 0x100000000;
+    this.random = createSeededRandom(this.placementSeed);
     const loadToken = ++this.loadToken;
     this.clearModels();
 
     for (const [index, fileName] of CLOUD_ASSETS[mode].entries()) {
-      this.loadModel(fileName, loadToken, (model) => this.addClouds(model, index));
+      this.loadModel(fileName, loadToken, (model) => (
+        this.addClouds(model, index, this.placementSeed)
+      ));
     }
   }
 
@@ -127,10 +148,19 @@ export class ArenaSky {
         boundedDeltaZ,
         cloud.parallaxSpeed,
       );
-      if (cloud.object.position.z > CLOUD_FIELD_HALF_EXTENT) {
-        cloud.object.position.z -= CLOUD_FIELD_HALF_EXTENT * 2;
-      } else if (cloud.object.position.z < -CLOUD_FIELD_HALF_EXTENT) {
-        cloud.object.position.z += CLOUD_FIELD_HALF_EXTENT * 2;
+      const respawnZ = cloud.object.position.z < -CLOUD_RING_RADIUS
+        ? getArenaSkyCloudRespawnZ(cloud.object.position.z, this.random())
+        : null;
+      if (respawnZ !== null) {
+        const x = (this.random() * 2 - 1) * CLOUD_RING_RADIUS * 1.8;
+        cloud.object.position.set(
+          x + cloud.modelOffset.x,
+          CLOUD_HEIGHT + this.random() * 135 + cloud.modelOffset.y,
+          respawnZ + cloud.modelOffset.z,
+        );
+        cloud.object.rotation.y = Math.atan2(x, respawnZ);
+        cloud.object.scale.copy(cloud.baseScale).multiplyScalar(0.78 + this.random() * 0.42);
+        cloud.parallaxSpeed = 0.65 + this.random() * 0.75;
       }
     }
   }
@@ -175,7 +205,7 @@ export class ArenaSky {
     );
   }
 
-  private addClouds(model: THREE.Object3D, setIndex: number): void {
+  private addClouds(model: THREE.Object3D, setIndex: number, seed: number): void {
     const bounds = new THREE.Box3().setFromObject(model);
     const size = bounds.getSize(new THREE.Vector3());
     const largestDimension = Math.max(size.x, size.z);
@@ -190,7 +220,7 @@ export class ArenaSky {
     const modelOffset = model.position.clone();
     setSkyMaterialProperties(model);
 
-    for (const placement of getArenaSkyCloudPlacements(this.mode ?? 'siege', setIndex)) {
+    for (const placement of getArenaSkyCloudPlacements(this.mode ?? 'siege', setIndex, seed)) {
       const cloud = model.clone(true);
       cloud.position.set(
         placement.x + modelOffset.x,
@@ -203,6 +233,8 @@ export class ArenaSky {
       if (this.mode === 'siege') {
         this.movingClouds.push({
           object: cloud,
+          modelOffset,
+          baseScale: cloud.scale.clone(),
           parallaxSpeed: placement.parallaxSpeed,
         });
       }
@@ -215,6 +247,17 @@ export class ArenaSky {
     for (const model of this.models) disposeSkyModel(model);
     this.models.clear();
   }
+}
+
+function createSeededRandom(seed: number): () => number {
+  let state = Math.floor(seed) >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 function createSkyGradient(): THREE.Mesh<

@@ -29,8 +29,13 @@ import {
   getSiegeTankFormation,
 } from './SiegeCombat';
 import {
-  createImpossibleSection,
+  DEFAULT_IMPOSSIBLE_CONFIG,
+  createImpossibleGeneratorAdapters,
+  createImpossiblePlan,
   getImpossibleGateSpawnInterval,
+  planToSiegeSection,
+  type ChoiceHistoryEntry,
+  type ImpossibleGenerationConfig,
 } from './SiegeEndless';
 import { formatSiegeCount } from './SiegeFormatting';
 
@@ -66,6 +71,7 @@ interface ActiveSiegeGateEffect {
   readonly sectionIndex: number;
   readonly rowIndex: number;
   readonly gateIndex: number;
+  readonly revealLabel?: string;
   elapsedSeconds: number;
 }
 
@@ -127,6 +133,15 @@ interface SiegeEngineOptions {
   readonly onState: (state: SiegeRuntimeState) => void;
   readonly onComplete: (result: SiegeRunResult) => void;
   readonly onPauseRequest: () => void;
+  readonly runSeed?: number;
+}
+
+function createImpossibleRunSeed(): number {
+  const cryptoApi = globalThis.crypto;
+  if (!cryptoApi?.getRandomValues) {
+    throw new Error('Impossible mode requires a cryptographic random seed source.');
+  }
+  return cryptoApi.getRandomValues(new Uint32Array(1))[0]!;
 }
 
 interface SiegeBullet {
@@ -407,7 +422,11 @@ export function getSiegeGateSymbol(op: SiegeOperation): string {
   }
 }
 
-export function formatSiegeGateLabel(gate: SiegeGate): string {
+export function formatSiegeGateLabel(
+  gate: SiegeGate,
+  revealMystery = false,
+): string {
+  if (gate.mystery && !revealMystery) return '?';
   const value = formatSiegeCount(Math.abs(gate.value));
   switch (gate.op) {
     case 'add':
@@ -451,6 +470,9 @@ export class SiegeEngine {
   private readonly laneCount: number;
   private readonly difficultyIndex: number;
   private readonly endless: boolean;
+  private readonly runSeed: number;
+  private readonly impossibleAdapters = createImpossibleGeneratorAdapters();
+  private readonly impossibleConfig: ImpossibleGenerationConfig = DEFAULT_IMPOSSIBLE_CONFIG;
   private readonly pressedKeys = new Set<string>();
   private readonly zombies: SiegeHordeVisual[] = [];
   private readonly bullets: SiegeBullet[] = [];
@@ -464,6 +486,11 @@ export class SiegeEngine {
   private rowIndex = 0;
   private gatesSurvived = 0;
   private endlessSection: SiegeSection | null = null;
+  private nextEncounterIndex = 1;
+  private currentGeneratedStage = 0;
+  private previousSequenceLengths: number[] = [];
+  private recentOperations: SiegeOperation[] = [];
+  private readonly recentChoices: ChoiceHistoryEntry[] = [];
   private troops: number;
   private playerX = 0;
   private playerY = 0;
@@ -529,16 +556,10 @@ export class SiegeEngine {
     this.laneCount = this.level.laneCount ?? 3;
     this.difficultyIndex = SIEGE_DIFFICULTIES.indexOf(this.data.difficulty);
     this.endless = this.data.difficulty === 'impossible';
+    this.runSeed = options.runSeed ?? (this.endless ? createImpossibleRunSeed() : 0);
     this.troops = this.level.startTroops ?? this.data.rules.startTroops;
     if (this.endless) {
-      const template = this.level.sections[0];
-      if (!template) throw new RangeError('Impossible mode requires one gate section template.');
-      this.endlessSection = createImpossibleSection(
-        0,
-        template,
-        this.laneCount,
-        this.troops,
-      );
+      this.endlessSection = this.createNextImpossibleSection();
     }
 
     window.addEventListener('keydown', this.handleKeyDown);
@@ -686,8 +707,12 @@ export class SiegeEngine {
             sectionIndex: this.sectionIndex,
             rowIndex: this.rowIndex,
             gateIndex,
+            ...(gate.mystery
+              ? { revealLabel: formatSiegeGateLabel(gate, true) }
+              : {}),
             elapsedSeconds: 0,
           });
+          if (this.endless) this.recordImpossibleGateChoice(gate);
         }
       } else {
         const bounds = getSiegeGateBounds(this.viewportWidth, this.laneCount, element);
@@ -726,24 +751,71 @@ export class SiegeEngine {
   }
 
   private advanceEndlessSection(): void {
-    const template = this.level.sections[0];
-    if (!template) throw new RangeError('Impossible mode requires one gate section template.');
     this.sectionIndex += 1;
     this.rowIndex = 0;
     this.sectionStartElapsedSeconds = this.elapsedSeconds;
-    this.endlessSection = createImpossibleSection(
-      this.gatesSurvived,
-      template,
-      this.laneCount,
-      this.troops,
-    );
+    this.endlessSection = this.createNextImpossibleSection();
+  }
+
+  private createNextImpossibleSection(): SiegeSection {
+    const template = this.level.sections[0];
+    if (!template) {
+      throw new RangeError('Impossible mode requires one gate section template.');
+    }
+    const planningTroops = this.hordeCount > 0
+      ? Math.max(1, this.troops - this.hordeCount)
+      : this.troops;
+    const plan = createImpossiblePlan({
+      runSeed: this.runSeed,
+      encounterIndex: this.nextEncounterIndex,
+      currentTroops: planningTroops,
+      laneCount: this.laneCount,
+      previousSequenceLengths: this.previousSequenceLengths,
+      recentOperations: this.recentOperations,
+      recentChoices: this.recentChoices,
+      actualTroops: this.troops,
+      ...(this.hordeCount > 0
+        ? { activeHordeRemaining: this.hordeCount }
+        : {}),
+    }, template, this.impossibleAdapters, this.impossibleConfig);
+    this.currentGeneratedStage = plan.stage;
+    this.nextEncounterIndex += 1;
+    this.previousSequenceLengths = [
+      ...this.previousSequenceLengths,
+      plan.sequenceLength,
+    ].slice(-2);
+    this.recentOperations = [
+      ...this.recentOperations,
+      ...plan.rows.flatMap((row) => row.gates.map(({ op }) => op)),
+    ].slice(-12);
+    if (plan.diagnostics.usedFallback && import.meta.env.DEV) {
+      console.warn('Impossible gate generation used its constructive fallback.', {
+        stage: plan.stage,
+        seed: plan.seed,
+        attempt: plan.attempt,
+        diagnostics: plan.diagnostics,
+      });
+    }
+    return planToSiegeSection(plan, template, this.impossibleAdapters);
+  }
+
+  private recordImpossibleGateChoice(gate: SiegeGate): void {
+    this.recentChoices.push({
+      operation: gate.op,
+      wasMystery: gate.mystery === true,
+      stage: this.currentGeneratedStage,
+    });
+    const retainedChoices = this.recentChoices
+      .filter(({ wasMystery }) => !wasMystery)
+      .slice(-12);
+    this.recentChoices.splice(0, this.recentChoices.length, ...retainedChoices);
   }
 
   private getGateSpawnIntervalSeconds(): number {
     return this.endless
       ? getImpossibleGateSpawnInterval(
         this.data.rules.gateSpawnIntervalSeconds,
-        this.gatesSurvived,
+        this.currentGeneratedStage,
       )
       : this.data.rules.gateSpawnIntervalSeconds;
   }
@@ -806,13 +878,15 @@ export class SiegeEngine {
       (total, group) => total + group.count,
       0,
     );
-    const targetZombieCount = getSiegeCombatHordeCount(
-      baseZombieCount,
-      this.troops,
-      this.data.difficulty,
-      levelIndex,
-      this.data.levels.length,
-    );
+    const targetZombieCount = this.endless
+      ? baseZombieCount
+      : getSiegeCombatHordeCount(
+        baseZombieCount,
+        this.troops,
+        this.data.difficulty,
+        levelIndex,
+        this.data.levels.length,
+      );
     this.spawnGroups = getSiegeCombatSpawnGroups(
       section.wall.zombies,
       targetZombieCount,

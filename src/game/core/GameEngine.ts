@@ -84,6 +84,7 @@ export class GameEngine {
   } | null = null;
   private mobileControlsActive = true;
   private mobileMovement: JoystickVector = { x: 0, y: 0 };
+  private mobileAim: JoystickVector = { x: 0, y: 0 };
   private lastTouchTap: {
     readonly time: number;
     readonly x: number;
@@ -263,6 +264,7 @@ export class GameEngine {
     this.gameMode = gameMode;
     this.setInputEnabled(false);
     this.mobileMovement = { x: 0, y: 0 };
+    this.mobileAim = { x: 0, y: 0 };
     this.simulatedSeconds = 0;
     this.previousFrameTime = null;
     this.fpsWindowStart = null;
@@ -460,6 +462,7 @@ export class GameEngine {
     );
     this.mobileControlElements = controls;
     this.mobileMovement = { x: 0, y: 0 };
+    this.mobileAim = { x: 0, y: 0 };
     this.mobileControlsActive = controls?.active ?? true;
     if (!controls) return;
 
@@ -481,8 +484,6 @@ export class GameEngine {
           getZones: controls.getZones,
           settings: controls.settings,
           positionStick: controls.positionStick,
-          onAimDelta: (deltaX) =>
-            this.handleMobileAimDelta(deltaX),
         },
       );
     } else {
@@ -555,6 +556,7 @@ export class GameEngine {
     this.dualJoystickInput.detach();
     this.mobileControlElements = null;
     this.mobileMovement = { x: 0, y: 0 };
+    this.mobileAim = { x: 0, y: 0 };
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     document.removeEventListener('pointerlockchange', this.handlePointerLockChange);
     if (this.motionPreference && this.motionPreferenceListener) {
@@ -669,6 +671,12 @@ export class GameEngine {
     ) return;
 
     const combinedMovement = this.getMovementInput();
+    if (this.mobileAim.x !== 0) {
+      this.gameState.player.aimAngle = normalizeThirdPersonYaw(
+        this.gameState.player.aimAngle +
+          this.mobileAim.x * this.touchTurnSensitivity * 60 * deltaSeconds,
+      );
+    }
     updateGameState(
       this.gameState,
       {
@@ -776,15 +784,9 @@ export class GameEngine {
     this.mobileMovement = movement;
   };
 
-  private readonly handleMobileAimDelta = (deltaX: number): void => {
-    if (!this.gameState) return;
-    this.gameState.player.aimAngle = normalizeThirdPersonYaw(
-      this.gameState.player.aimAngle +
-      deltaX * this.touchTurnSensitivity,
-    );
+  private readonly handleMobileAim = (aim: JoystickVector): void => {
+    this.mobileAim = aim;
   };
-
-  private readonly handleMobileAim = (_aim: JoystickVector): void => {};
 
   private setInputEnabled(enabled: boolean): void {
     const shouldEnable = enabled && !document.hidden;

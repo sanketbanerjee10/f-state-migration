@@ -47,6 +47,7 @@ export interface SiegeGate {
   readonly op: SiegeOperation;
   readonly value: number;
   readonly color?: string;
+  readonly mystery?: boolean;
 }
 
 export interface SiegeGateRow {
@@ -149,6 +150,7 @@ const gateSchema = z.object({
   op: operationSchema,
   value: z.number().finite(),
   color: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
+  mystery: z.boolean().optional(),
 }).strict().superRefine((gate, context) => {
   if (gate.op === 'pct') {
     if (gate.value === 0 || gate.value < -100 || gate.value > 1000) {
@@ -215,6 +217,11 @@ const gateSchema = z.object({
     });
   }
 });
+
+export function validateSiegeGate(value: unknown): value is SiegeGate {
+  return gateSchema.safeParse(value).success;
+}
+
 const gateRowSchema = z.object({
   type: z.literal('gateRow'),
   gates: z.array(gateSchema).min(1).max(6),

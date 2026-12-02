@@ -41,7 +41,6 @@ export interface ZoneInputOptions {
   readonly movementAxis?: 'both' | 'horizontal';
   readonly movementMode?: 'joystick' | 'swipe';
   readonly onMovementDelta?: (deltaX: number) => void;
-  readonly onAimDelta?: (deltaX: number) => void;
   readonly positionStick: (
     stick: JoystickName,
     point: ControlPoint | null,
@@ -57,11 +56,24 @@ interface SurfaceHandlers {
   readonly lostpointercapture: (event: Event) => void;
 }
 
+type WindowFallbackHandlers = Pick<
+  SurfaceHandlers,
+  'pointermove' | 'pointerup' | 'pointercancel' | 'lostpointercapture'
+>;
+
 function isWithin(target: EventTarget | null, element: HTMLElement): boolean {
   if (target === element) return true;
   return typeof Node !== 'undefined' &&
     target instanceof Node &&
     element.contains(target);
+}
+
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  return typeof Element !== 'undefined' &&
+    target instanceof Element &&
+    target.closest(
+      'button, a[href], input, select, textarea, [role="button"], [contenteditable="true"]',
+    ) !== null;
 }
 
 function isPointInRect(x: number, y: number, rect: ControlZones['movement']): boolean {
@@ -79,6 +91,7 @@ export class DualJoystickInput {
   private windowTarget: Window | null = null;
   private documentTarget: Document | null = null;
   private surfaceHandlers: SurfaceHandlers | null = null;
+  private windowFallbackHandlers: WindowFallbackHandlers | null = null;
   private zoneOptions: ZoneInputOptions | null = null;
   private animationFrameId: number | null = null;
   private isEnabled = true;
@@ -191,6 +204,7 @@ export class DualJoystickInput {
         );
       }
     }
+    this.detachWindowFallback();
     this.surfaceHandlers = null;
     this.zoneOptions = null;
     this.windowTarget?.removeEventListener('blur', this.handleWindowBlur);
@@ -335,7 +349,8 @@ export class DualJoystickInput {
     if (state.pointerId !== null) return;
     if (
       event.target !== options.gameplaySurface &&
-      !isWithin(event.target, state.element!)
+      !isWithin(event.target, state.element!) &&
+      (options.movementMode === 'swipe' || isInteractiveTarget(event.target))
     ) {
       return;
     }
@@ -373,8 +388,59 @@ export class DualJoystickInput {
       base,
       zones,
     );
-    options.surface.setPointerCapture(event.pointerId);
+    try {
+      options.surface.setPointerCapture(event.pointerId);
+    } catch (error) {
+      if (
+        !(error instanceof DOMException) ||
+        (error.name !== 'InvalidStateError' && error.name !== 'NotFoundError')
+      ) {
+        throw error;
+      }
+      this.attachWindowFallback();
+    }
     this.updateJoystick(name, event);
+  }
+
+  private attachWindowFallback(): void {
+    const target = this.windowTarget;
+    if (!target || this.windowFallbackHandlers) return;
+
+    const handlers: WindowFallbackHandlers = {
+      pointermove: (event) =>
+        this.handleSurfacePointerMove(event as PointerEvent),
+      pointerup: (event) =>
+        this.handleSurfacePointerEnd(event as PointerEvent),
+      pointercancel: (event) =>
+        this.handleSurfacePointerEnd(event as PointerEvent),
+      lostpointercapture: (event) =>
+        this.handleSurfacePointerEnd(event as PointerEvent),
+    };
+    this.windowFallbackHandlers = handlers;
+    for (const type of [
+      'pointermove',
+      'pointerup',
+      'pointercancel',
+      'lostpointercapture',
+    ] as const) {
+      target.addEventListener(type, handlers[type] as EventListener, true);
+    }
+  }
+
+  private detachWindowFallback(): void {
+    const target = this.windowTarget;
+    const handlers = this.windowFallbackHandlers;
+    if (!target || !handlers) return;
+
+    for (const type of [
+      'pointermove',
+      'pointerup',
+      'pointercancel',
+      'lostpointercapture',
+    ] as const) {
+      target.removeEventListener(type, handlers[type] as EventListener, true);
+    }
+    this.windowFallbackHandlers = null;
   }
 
   private handleSurfacePointerMove(event: PointerEvent): void {
@@ -392,12 +458,6 @@ export class DualJoystickInput {
       this.updateMovementDrag(event);
     } else {
       this.updateJoystick(state === this.movement ? 'movement' : 'aim', event);
-      if (
-        state === this.aim &&
-        typeof event.movementX === 'number'
-      ) {
-        this.zoneOptions?.onAimDelta?.(event.movementX);
-      }
     }
   }
 
@@ -534,6 +594,9 @@ export class DualJoystickInput {
       captureElement?.hasPointerCapture(pointerId)
     ) {
       captureElement.releasePointerCapture(pointerId);
+    }
+    if (this.movement.pointerId === null && this.aim.pointerId === null) {
+      this.detachWindowFallback();
     }
   }
 

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { GameEngine } from '@/game/core/GameEngine';
 import { GAME_TOUCH_CONTROLS_MEDIA_QUERY } from '@/game/core/GameConfig';
-import { supportsTouchControls } from '@/game/core/ControlSettings';
 import type { ControlPoint, ControlZones } from '@/game/core/TouchControlGeometry';
 import type { GamePerformanceSnapshot } from '@/game/core/GamePerformanceDiagnostics';
 import {
@@ -146,23 +145,13 @@ export function GameCanvas({
   const [isResponsiveLayout, setIsResponsiveLayout] = useState(
     () =>
       typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia(GAME_TOUCH_CONTROLS_MEDIA_QUERY).matches,
-  );
-  const [isTouchCapable, setIsTouchCapable] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      supportsTouchControls(
-        typeof window.matchMedia === 'function' &&
-          window.matchMedia('(pointer: coarse)').matches,
-        window.navigator.maxTouchPoints,
-      ),
+      ((typeof window.matchMedia === 'function' &&
+        window.matchMedia(GAME_TOUCH_CONTROLS_MEDIA_QUERY).matches) ||
+        window.navigator.maxTouchPoints > 0),
   );
   const shouldMountTouchControls =
     settings.touchControls === 'always' ||
-    (settings.touchControls === 'auto' &&
-      isResponsiveLayout &&
-      isTouchCapable);
+    (settings.touchControls === 'auto' && isResponsiveLayout);
   const touchControlsActive =
     hasStarted &&
     !isPaused &&
@@ -258,27 +247,13 @@ export function GameCanvas({
     if (typeof window.matchMedia !== 'function') return;
     const responsiveQuery = window.matchMedia(GAME_TOUCH_CONTROLS_MEDIA_QUERY);
     const updateResponsiveMode = () =>
-      setIsResponsiveLayout(responsiveQuery.matches);
+      setIsResponsiveLayout(
+        responsiveQuery.matches || window.navigator.maxTouchPoints > 0,
+      );
     updateResponsiveMode();
     responsiveQuery.addEventListener('change', updateResponsiveMode);
     return () =>
       responsiveQuery.removeEventListener('change', updateResponsiveMode);
-  }, []);
-
-  useEffect(() => {
-    const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
-    const updateTouchCapability = () => {
-      setIsTouchCapable(
-        supportsTouchControls(
-          coarsePointerQuery.matches,
-          window.navigator.maxTouchPoints,
-        ),
-      );
-    };
-    updateTouchCapability();
-    coarsePointerQuery.addEventListener('change', updateTouchCapability);
-    return () =>
-      coarsePointerQuery.removeEventListener('change', updateTouchCapability);
   }, []);
 
   useEffect(() => {
@@ -522,6 +497,15 @@ export function GameCanvas({
     setGameState(engineRef.current?.getGameState() ?? null);
   };
 
+  const requestDesktopPointerLock = () => {
+    if (isResponsiveLayout) {
+      setPointerLockPrompt(false);
+      return;
+    }
+    const requested = engineRef.current?.requestPointerLock() ?? false;
+    setPointerLockPrompt(!requested);
+  };
+
   const startRun = (gameMode: GameMode = 'survival', levelId?: number) => {
     let startingStatPoints = 0;
     let startingRarePoints = 0;
@@ -572,8 +556,7 @@ export function GameCanvas({
     setIsPaused(false);
     pushGameMenuNavigationState('playing');
     engineRef.current?.focusInput();
-    const requested = engineRef.current?.requestPointerLock() ?? false;
-    setPointerLockPrompt(!requested);
+    requestDesktopPointerLock();
   };
 
   const enterTutorialStep = (index: number) => {
@@ -664,8 +647,7 @@ export function GameCanvas({
     engineRef.current?.resume();
     setIsPaused(false);
     engineRef.current?.focusInput();
-    const requested = engineRef.current?.requestPointerLock() ?? false;
-    setPointerLockPrompt(!requested);
+    requestDesktopPointerLock();
   };
 
   const restartRun = () => {

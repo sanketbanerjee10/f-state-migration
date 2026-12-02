@@ -5,6 +5,7 @@ import {
   applySiegeHazard,
   loadSiegeDifficultyData,
   simulateSiegeLevel,
+  validateSiegeGate,
   validateSiegeDifficultyData,
   type SiegeDifficultyData,
 } from '../../../../src/game/siege/SiegeRules';
@@ -44,6 +45,27 @@ describe('Siege rules', () => {
     expect(() => applySiegeGate(-1, { lane: 0, op: 'add', value: 1 })).toThrow(RangeError);
     expect(() => applySiegeGate(4, { lane: 0, op: 'div', value: 0 })).toThrow(RangeError);
     expect(() => applySiegeGate(1_000_000_000, { lane: 0, op: 'mul', value: 2 })).toThrow(RangeError);
+  });
+
+  it('validates generated gates including the optional mystery marker', () => {
+    expect(validateSiegeGate({
+      lane: 0,
+      span: 2,
+      op: 'pct',
+      value: -50,
+      mystery: true,
+    })).toBe(true);
+    expect(validateSiegeGate({
+      lane: 0,
+      op: 'pow',
+      value: 13,
+    })).toBe(false);
+    expect(validateSiegeGate({
+      lane: 0,
+      op: 'add',
+      value: 5,
+      mystery: 'hidden',
+    })).toBe(false);
   });
 
   it('applies razor wire, fuel drum, and toxic puddle troop losses', () => {

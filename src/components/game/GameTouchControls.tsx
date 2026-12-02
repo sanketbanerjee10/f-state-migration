@@ -30,20 +30,6 @@ interface GameTouchControlsProps {
   readonly bombRef: RefObject<HTMLDivElement | null>;
 }
 
-function readSafeAreaInsets(element: HTMLElement) {
-  const styles = getComputedStyle(element);
-  const readInset = (name: string) => {
-    const parsed = Number.parseFloat(styles.getPropertyValue(name));
-    return Number.isFinite(parsed) ? parsed : 0;
-  };
-  return {
-    top: readInset('--touch-safe-top'),
-    right: readInset('--touch-safe-right'),
-    bottom: readInset('--touch-safe-bottom'),
-    left: readInset('--touch-safe-left'),
-  };
-}
-
 export function GameTouchControls({
   active,
   bombs,
@@ -70,7 +56,7 @@ export function GameTouchControls({
 
     const nextZones = computeZones(
       bounds,
-      readSafeAreaInsets(root),
+      undefined,
       settingsRef.current.layout,
       { size: settingsRef.current.joystickSize },
     );
@@ -96,6 +82,7 @@ export function GameTouchControls({
       onZonesChange(null);
     };
   }, [
+    active,
     controlSettings.joystickSize,
     controlSettings.layout,
     onZonesChange,

@@ -1067,14 +1067,18 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   private addGate(parent: THREE.Group, gate: SiegeGate, gateIndex: number): void {
     const laneCount = this.level.laneCount ?? 3;
     const bounds = getSiegeGateBounds(ROAD_WIDTH, laneCount, gate);
-    const type = getSiegeGateVisualType(gate.op, gate.value);
+    const type = gate.mystery
+      ? 'neutral'
+      : getSiegeGateVisualType(gate.op, gate.value);
     const visual = new SiegeGateVisual({
       type,
       text: formatSiegeGateLabel(gate),
-      color: gate.color ??
-        this.level.gateColors?.[gate.op] ??
-        getSiegeGateVisualColor(type),
-      tier: getSiegeGateVisualTier(gate.op, gate.value),
+      color: gate.mystery
+        ? getSiegeGateVisualColor('neutral')
+        : gate.color ??
+          this.level.gateColors?.[gate.op] ??
+          getSiegeGateVisualColor(type),
+      tier: gate.mystery ? 1 : getSiegeGateVisualTier(gate.op, gate.value),
       width: Math.max(1.2, bounds.width - 0.18),
       height: 2.4,
       delay: gateIndex * 0.12,
@@ -1257,6 +1261,10 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         child.userData.gateIndex === effect.gateIndex,
       );
       if (!(selectedGateRoot instanceof THREE.Group)) continue;
+      const selectedVisual = this.gateVisuals.get(selectedGateRoot);
+      if (selectedVisual && effect.revealLabel) {
+        selectedVisual.setLabel({ text: effect.revealLabel });
+      }
       for (const child of rowGroup.children) {
         if (!(child instanceof THREE.Group)) continue;
         const visual = this.gateVisuals.get(child);

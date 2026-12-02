@@ -5,7 +5,10 @@ import { act, createElement, createRef, Profiler } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameSettingsPanel } from '@/components/game/GameSettingsPanel';
-import { GameTouchControls } from '@/components/game/GameTouchControls';
+import {
+  GameTouchControls,
+  positionFloatingStick,
+} from '@/components/game/GameTouchControls';
 import { DualJoystickInput } from '@/game/core/DualJoystickInput';
 import { DEFAULT_GAME_SETTINGS, type GameSettings } from '@/game/core/GameSettings';
 import { GamePlayerAuthProvider } from '@/components/game/GamePlayerAuthProvider';
@@ -443,6 +446,7 @@ beforeEach(() => {
     { target: document, property: 'exitFullscreen', descriptor: Object.getOwnPropertyDescriptor(document, 'exitFullscreen') },
     { target: HTMLElement.prototype, property: 'requestFullscreen', descriptor: Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'requestFullscreen') },
     { target: navigator, property: 'keyboard', descriptor: Object.getOwnPropertyDescriptor(navigator, 'keyboard') },
+    { target: navigator, property: 'maxTouchPoints', descriptor: Object.getOwnPropertyDescriptor(navigator, 'maxTouchPoints') },
   ];
   Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: true });
   Object.defineProperty(document, 'fullscreenElement', { configurable: true, writable: true, value: null });
@@ -1113,6 +1117,23 @@ describe('game UI scenarios', () => {
     expect(document.activeElement).toBe(container?.querySelector('canvas'));
   });
 
+  it('does not request pointer lock on touch devices when starting or resuming', async () => {
+    Object.defineProperty(navigator, 'maxTouchPoints', {
+      configurable: true,
+      value: 1,
+    });
+    const { engine } = await mountGame();
+
+    await clickButton('Start survival');
+    expect(engine.requestPointerLock).not.toHaveBeenCalled();
+    expect(container?.querySelector('.game-pointer-lock-prompt')).toBeNull();
+
+    await clickButton('Pause run');
+    await clickButton('Resume run');
+    expect(engine.requestPointerLock).not.toHaveBeenCalled();
+    expect(container?.querySelector('.game-pointer-lock-prompt')).toBeNull();
+  });
+
   it('warns before leaving throughout a run, except on the menu or after campaign completion', async () => {
     const { engine } = await mountGame();
     const beforeUnload = () => {
@@ -1442,6 +1463,21 @@ describe('game UI scenarios', () => {
     expect(container?.querySelector('[aria-label="Touch controls"]')).toBeNull();
   });
 
+  it('auto-mounts touch controls when touch points are reported without a coarse pointer', async () => {
+    Object.defineProperty(navigator, 'maxTouchPoints', {
+      configurable: true,
+      value: 1,
+    });
+    await mountGame();
+
+    expect(container?.querySelector('[aria-label="Touch controls"]')).not.toBeNull();
+    expect(
+      container?.querySelector('.game-canvas-frame')?.classList.contains(
+        'game-controls-responsive',
+      ),
+    ).toBe(true);
+  });
+
   it('GAME-UI-13 invokes the bomb action only when the touch bomb control is enabled', async () => {
     const onUseBomb = vi.fn();
     const movementRef = createRef<HTMLButtonElement>();
@@ -1482,6 +1518,106 @@ describe('game UI scenarios', () => {
     await act(async () => (bombs[0] as HTMLButtonElement).click());
     await act(async () => (bombs[1] as HTMLButtonElement).click());
     expect(onUseBomb).toHaveBeenCalledOnce();
+  });
+
+  it('floats sticks at touch positions while preserving handedness and opacity settings', async () => {
+    const movementRef = createRef<HTMLButtonElement>();
+    const aimRef = createRef<HTMLButtonElement>();
+    const rootRef = createRef<HTMLDivElement>();
+    const controlSettings = {
+      ...DEFAULT_GAME_SETTINGS.touchControlSettings,
+      layout: 'left' as const,
+      baseOpacity: 25,
+      thumbOpacity: 50,
+    };
+    await render(
+      <GameTouchControls
+        active
+        bombs={1}
+        controlSettings={controlSettings}
+        onZonesChange={vi.fn()}
+        rootRef={rootRef}
+        onUseBomb={vi.fn()}
+        movementRef={movementRef}
+        aimRef={aimRef}
+        bombRef={createRef<HTMLDivElement>()}
+      />,
+    );
+
+    rootRef.current!.getBoundingClientRect = () =>
+      ({ left: 10, top: 20, width: 400, height: 800 }) as DOMRect;
+    await act(async () => window.dispatchEvent(new Event('resize')));
+
+    expect(rootRef.current?.dataset.layout).toBe('left');
+    expect(rootRef.current?.style.getPropertyValue('--joy-base-a')).toBe('0.25');
+    expect(rootRef.current?.style.getPropertyValue('--joy-thumb-a')).toBe('0.5');
+    expect(rootRef.current?.getAttribute('data-movement-active')).toBe('false');
+    expect(rootRef.current?.getAttribute('data-aim-active')).toBe('false');
+
+    const zones = {
+      movement: { left: 210, top: 20, width: 200, height: 800 },
+      aim: { left: 10, top: 20, width: 200, height: 800 },
+      joystickDiameter: 108,
+      viewport: { left: 10, top: 20, width: 400, height: 800 },
+    };
+    positionFloatingStick(
+      rootRef.current!,
+      'movement',
+      movementRef.current,
+      { x: 300, y: 250 },
+      zones,
+    );
+    positionFloatingStick(
+      rootRef.current!,
+      'aim',
+      aimRef.current,
+      { x: 100, y: 550 },
+      zones,
+    );
+    expect(movementRef.current?.style.left).toBe('290px');
+    expect(movementRef.current?.style.top).toBe('230px');
+    expect(aimRef.current?.style.left).toBe('90px');
+    expect(aimRef.current?.style.top).toBe('530px');
+    expect(rootRef.current?.getAttribute('data-movement-active')).toBe('true');
+    expect(rootRef.current?.getAttribute('data-aim-active')).toBe('true');
+  });
+
+  it('recomputes touch zones when gameplay reveals controls mounted while hidden', async () => {
+    const movementRef = createRef<HTMLButtonElement>();
+    const aimRef = createRef<HTMLButtonElement>();
+    const rootRef = createRef<HTMLDivElement>();
+    const onZonesChange = vi.fn();
+    const renderControls = (active: boolean) => (
+      <GameTouchControls
+        active={active}
+        bombs={1}
+        controlSettings={DEFAULT_GAME_SETTINGS.touchControlSettings}
+        onZonesChange={onZonesChange}
+        rootRef={rootRef}
+        onUseBomb={vi.fn()}
+        movementRef={movementRef}
+        aimRef={aimRef}
+        bombRef={createRef<HTMLDivElement>()}
+      />
+    );
+    await render(renderControls(false));
+
+    rootRef.current!.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 400, height: 800 }) as DOMRect;
+    await act(async () => root?.render(renderControls(true)));
+
+    expect(onZonesChange.mock.lastCall?.[0]).toEqual(
+      expect.objectContaining({
+        joystickDiameter: expect.any(Number),
+        viewport: expect.objectContaining({ width: 400, height: 800 }),
+        movement: expect.objectContaining({
+          left: 0,
+          top: 0,
+          height: 800,
+        }),
+        aim: expect.objectContaining({ left: 200 }),
+      }),
+    );
   });
 
   it('keeps the touch-controls subtree render count flat during pointer drags (proxy)', async () => {

@@ -11,10 +11,13 @@ export function resolveTouchControlsInputMode(
   setting: TouchControlsSetting,
   viewportWidth: number,
   coarsePointer: boolean,
+  maxTouchPoints = 0,
 ): 'touch' | 'keyboard' {
   if (setting === 'always') return 'touch';
   if (setting === 'never') return 'keyboard';
-  return viewportWidth <= 760 || coarsePointer ? 'touch' : 'keyboard';
+  return viewportWidth <= 760 || coarsePointer || maxTouchPoints > 0
+    ? 'touch'
+    : 'keyboard';
 }
 
 export const GAME_KEY_BINDING_ACTIONS = {
