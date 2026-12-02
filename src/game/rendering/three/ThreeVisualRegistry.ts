@@ -1,6 +1,7 @@
 import type { ZombieType } from '../../core/GameState';
 import type { GameItemType } from '../../core/GameState';
 import type { ZombieEliteModifier } from '../../core/GameState';
+import { GAME_PALETTE } from '../GamePalette';
 
 export type ZombieVisualKind = ZombieType | 'charger' | 'acidQueen' | 'hordeCaller';
 export type ItemVisualKind = GameItemType;
@@ -10,6 +11,23 @@ export interface PrimitiveVisualDefinition {
   readonly color: string;
   readonly scale: readonly [number, number, number];
   readonly accentColor?: string;
+}
+
+export interface ItemVisualDefinition extends PrimitiveVisualDefinition {
+  readonly glowColor: string;
+  readonly rimColor: string;
+}
+
+export function getOrbTimerProgress(
+  remainingSeconds: number,
+  durationSeconds: number,
+): number {
+  if (
+    !Number.isFinite(remainingSeconds) ||
+    !Number.isFinite(durationSeconds) ||
+    durationSeconds <= 0
+  ) return 0;
+  return Math.min(1, Math.max(0, remainingSeconds / durationSeconds));
 }
 
 export const ZOMBIE_VISUAL_REGISTRY: Readonly<Record<ZombieVisualKind, PrimitiveVisualDefinition>> = {
@@ -27,16 +45,70 @@ export const ZOMBIE_VISUAL_REGISTRY: Readonly<Record<ZombieVisualKind, Primitive
   hordeCaller: { geometry: 'cylinder', color: '#8e78b1', scale: [24, 24, 44], accentColor: '#c5aaff' },
 };
 
-export const ITEM_VISUAL_REGISTRY: Readonly<Record<ItemVisualKind, PrimitiveVisualDefinition>> = {
-  health: { geometry: 'box', color: '#63c178', scale: [16, 16, 16], accentColor: '#ffffff' },
-  damage: { geometry: 'cone', color: '#ed6a58', scale: [16, 22, 16] },
-  rapidFire: { geometry: 'cylinder', color: '#e6c85c', scale: [12, 12, 20] },
-  shield: { geometry: 'capsule', color: '#75a8c7', scale: [14, 18, 14] },
-  bomb: { geometry: 'sphere', color: '#d78a43', scale: [18, 18, 18], accentColor: '#ffdf78' },
-  magnet: { geometry: 'cylinder', color: '#9e79d6', scale: [13, 13, 13] },
-  turret: { geometry: 'box', color: '#64a9a1', scale: [18, 18, 18], accentColor: '#bce9d9' },
-  cursed: { geometry: 'cone', color: '#7d55a1', scale: [16, 24, 16], accentColor: '#cf9cff' },
-  rareGold: { geometry: 'pyramid', color: '#e5b84f', scale: [16, 22, 16], accentColor: '#fff1a8' },
+export const ITEM_VISUAL_REGISTRY: Readonly<Record<ItemVisualKind, ItemVisualDefinition>> = {
+  health: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.health,
+    glowColor: GAME_PALETTE.orbs.healthGlow,
+    rimColor: GAME_PALETTE.orbs.healthRim,
+    scale: [16, 16, 16],
+  },
+  damage: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.damage,
+    glowColor: GAME_PALETTE.orbs.damageGlow,
+    rimColor: GAME_PALETTE.orbs.damageRim,
+    scale: [16, 16, 16],
+  },
+  rapidFire: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.rapidFire,
+    glowColor: GAME_PALETTE.orbs.rapidFireGlow,
+    rimColor: GAME_PALETTE.orbs.rapidFireRim,
+    scale: [16, 16, 16],
+  },
+  shield: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.shield,
+    glowColor: GAME_PALETTE.orbs.shieldGlow,
+    rimColor: GAME_PALETTE.orbs.shieldRim,
+    scale: [16, 16, 16],
+  },
+  bomb: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.bomb,
+    glowColor: GAME_PALETTE.orbs.bombGlow,
+    rimColor: GAME_PALETTE.orbs.bombRim,
+    scale: [16, 16, 16],
+  },
+  magnet: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.magnet,
+    glowColor: GAME_PALETTE.orbs.magnetGlow,
+    rimColor: GAME_PALETTE.orbs.magnetRim,
+    scale: [16, 16, 16],
+  },
+  turret: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.turret,
+    glowColor: GAME_PALETTE.orbs.turretGlow,
+    rimColor: GAME_PALETTE.orbs.turretRim,
+    scale: [16, 16, 16],
+  },
+  cursed: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.cursed,
+    glowColor: GAME_PALETTE.orbs.cursedGlow,
+    rimColor: GAME_PALETTE.orbs.cursedRim,
+    scale: [16, 16, 16],
+  },
+  rareGold: {
+    geometry: 'sphere',
+    color: GAME_PALETTE.orbs.rareGold,
+    glowColor: GAME_PALETTE.orbs.rareGoldGlow,
+    rimColor: GAME_PALETTE.orbs.rareGoldRim,
+    scale: [16, 16, 16],
+  },
 };
 
 export function getEliteRingColor(modifier?: ZombieEliteModifier): string {

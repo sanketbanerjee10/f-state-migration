@@ -33,6 +33,7 @@ type SiegeScreen = 'difficulty' | 'levels' | 'playing';
 
 interface SiegeGameProps {
   readonly onExit: () => void;
+  readonly onGameStart: () => void;
 }
 
 function getInitialDifficulty(): SiegeDifficulty {
@@ -42,7 +43,7 @@ function getInitialDifficulty(): SiegeDifficulty {
     : 'easy';
 }
 
-export function SiegeGame({ onExit }: SiegeGameProps) {
+export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
   const { t } = useTranslation();
   const {
     playerProgress,
@@ -146,7 +147,8 @@ export function SiegeGame({ onExit }: SiegeGameProps) {
     setActiveRun({ data, level });
     setRunNonce((current) => current + 1);
     setScreen('playing');
-  }, [difficultyData]);
+    onGameStart();
+  }, [difficultyData, onGameStart]);
 
   const recordRun = useCallback((run: ActiveSiegeRun, result: SiegeRunResult) => {
     if (!result.won) return;

@@ -18,9 +18,8 @@ export function saveArenaRendererMode(
 }
 
 export function resolveArenaRendererMode(
-  gameMode: GameMode,
+  _gameMode: GameMode,
   preferredMode: ArenaRendererMode,
 ): ArenaRendererMode {
-  if (gameMode === 'level') return '2d';
   return preferredMode;
 }

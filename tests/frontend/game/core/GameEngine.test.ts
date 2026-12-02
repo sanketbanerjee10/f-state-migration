@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/game/rendering/Renderer', () => ({ renderGameScene: vi.fn() }));
 
+import * as GameSimulation from '@/game/core/GameSimulation';
 import { GameEngine } from '@/game/core/GameEngine';
 
 function createCanvas() {
@@ -24,6 +25,8 @@ function createCanvas() {
   const canvas = Object.assign(canvasTarget, {
     width: 0,
     height: 0,
+    style: { display: '' },
+    focus: vi.fn(),
     getContext: vi.fn(() => context),
     getBoundingClientRect: vi.fn(() => ({
       left: 0,
@@ -66,7 +69,7 @@ function dispatchMouseAtWorldPosition(
   x: number,
   y: number,
 ): void {
-  const state = engine.getGameState();
+  let state = engine.getGameState();
   if (!state) throw new Error('Game state must exist before aiming.');
   const bounds = canvas.getBoundingClientRect();
   dispatchMouse(
@@ -162,7 +165,19 @@ describe('GameEngine', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it('focuses the active renderer input element', () => {
+    const { canvas } = createCanvas();
+    const engine = new GameEngine(canvas);
+
+    engine.initialize();
+    engine.focusInput();
+
+    expect(canvas.focus).toHaveBeenCalledOnce();
+    engine.destroy();
   });
 
   it('creates a high-DPI canvas while preserving the logical arena aspect ratio', () => {
@@ -189,6 +204,90 @@ describe('GameEngine', () => {
     );
 
     engine.destroy();
+  });
+
+  it('switches between classic and expanded playable arenas with renderer mode', () => {
+    const { canvas } = createCanvas();
+    const engine = new GameEngine(canvas);
+
+    engine.initialize();
+    engine.resize(960, 540, 1);
+    let state = engine.getGameState();
+    if (!state) throw new Error('Game state must exist after resize.');
+    expect(state.arenaMapSize).toBe('classic');
+    const classicWidth = state.arenaWidth;
+    const classicHeight = state.arenaHeight;
+
+    engine.setArenaRendererMode('3d');
+    state = engine.getGameState();
+    if (!state) throw new Error('Game state must exist after changing renderer mode.');
+    expect(state.arenaMapSize).toBe('big');
+    expect(state.arenaWidth).toBe(4000);
+    expect(state.arenaHeight).toBe(2640);
+    expect(state.arenaObstacles.length).toBeGreaterThan(7);
+
+    engine.setArenaRendererMode('2d');
+    state = engine.getGameState();
+    if (!state) throw new Error('Game state must exist after changing renderer mode.');
+    expect(state.arenaMapSize).toBe('classic');
+    expect(state.arenaWidth).toBe(classicWidth);
+    expect(state.arenaHeight).toBe(classicHeight);
+    expect(state.arenaObstacles).toHaveLength(7);
+
+    engine.destroy();
+  });
+
+  it('uses third-person-relative movement for campaign in 3D mode', () => {
+    const { canvas } = createCanvas();
+    const engine = new GameEngine(canvas);
+
+    engine.initialize();
+    engine.resize(960, 540, 1);
+    engine.setArenaRendererMode('3d');
+    engine.reset('level', 1);
+    engine.start();
+
+    const state = engine.getGameState();
+    if (!state) throw new Error('Campaign state must exist in 3D mode.');
+    expect(state.arenaMapSize).toBe('big');
+
+    dispatchKey(canvas, 'keydown', 'KeyW');
+    const movement = engine.getMovementInput();
+    expect(movement.x).toBeCloseTo(Math.cos(state.player.aimAngle));
+    expect(movement.y).toBeCloseTo(Math.sin(state.player.aimAngle));
+
+    engine.destroy();
+  });
+
+  it('uses right-click for support-turret placement instead of pointer lock in 3D', () => {
+    const { canvas } = createCanvas();
+    const requestPointerLock = vi.fn();
+    Object.assign(canvas, { requestPointerLock });
+    const placeSupportTurret = vi
+      .spyOn(GameSimulation, 'placeSupportTurret')
+      .mockReturnValue(true);
+    const engine = new GameEngine(canvas);
+
+    engine.initialize();
+    engine.resize(960, 540, 1);
+    engine.setArenaRendererMode('3d');
+    engine.start();
+
+    const event = new Event('pointerdown', { cancelable: true }) as PointerEvent;
+    Object.defineProperties(event, {
+      button: { value: 2 },
+      clientX: { value: 480 },
+      clientY: { value: 270 },
+      pointerType: { value: 'mouse' },
+    });
+    canvas.dispatchEvent(event);
+
+    expect(placeSupportTurret).toHaveBeenCalledOnce();
+    expect(requestPointerLock).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(true);
+
+    engine.destroy();
+    placeSupportTurret.mockRestore();
   });
 
   it('keeps only one animation loop scheduled and clamps long frame delays', () => {

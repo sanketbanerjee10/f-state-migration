@@ -156,6 +156,7 @@ export interface ArenaLayoutDefinition {
   readonly name: string;
   readonly theme: ArenaThemeId;
   readonly obstacles: ArenaObstacle[];
+  readonly coreObstacleCount?: number;
   readonly barrels: ReadonlyArray<Pick<ExplosiveBarrelEntity, 'id' | 'xFraction' | 'yFraction'>>;
   readonly gasCylinders?: ReadonlyArray<{ readonly xFraction: number; readonly yFraction: number }>;
 }
@@ -504,9 +505,14 @@ export function createArenaObstacles(
 export function createArenaObstacleEntities(
   obstacles: readonly ArenaObstacle[],
   theme: ArenaThemeId,
+  industrialMotionLimit = obstacles.length,
 ): ArenaObstacleEntity[] {
   return obstacles.map((obstacle, index) => {
-    if (theme === 'industrial' && obstacle.kind === 'wall') {
+    if (
+      theme === 'industrial' &&
+      obstacle.kind === 'wall' &&
+      index < industrialMotionLimit
+    ) {
       return {
         ...obstacle,
         industrialMotion: {
@@ -618,10 +624,13 @@ export function createMilitaryOutpostObjects(
   theme: ArenaThemeId,
   arenaInstanceId = 'military',
   layout?: ArenaLayoutDefinition,
+  arenaDimensions?: { readonly width: number; readonly height: number },
 ): MilitaryOutpostEntity[] {
   if (theme !== 'military') return [];
-  const referenceWidth = 960;
-  const referenceHeight = 540;
+  const arenaWidth = arenaDimensions?.width ?? 960;
+  const arenaHeight = arenaDimensions?.height ?? 540;
+  const placementBoundsWidth = arenaDimensions?.width ?? 320;
+  const placementBoundsHeight = arenaDimensions?.height ?? 320;
   const random = createArenaRandom(`${arenaInstanceId}-${Math.random()}`);
   const occupied: ArenaObstacle[] = [];
   const candidatePoints = Array.from({ length: 43 }, (_, index) =>
@@ -631,7 +640,11 @@ export function createMilitaryOutpostObjects(
       Array.from({ length: 33 }, (_, index) => 0.1 + index * 0.025)
         .map((yFraction) => ({ xFraction, yFraction })),
     );
-  const choosePosition = (width: number, height: number) => {
+  const choosePosition = (
+    width: number,
+    height: number,
+    preferredSide?: 'west' | 'east',
+  ) => {
     const candidates = [...candidatePoints];
     for (let index = candidates.length - 1; index > 0; index -= 1) {
       const swapIndex = Math.floor(random() * (index + 1));
@@ -646,16 +659,16 @@ export function createMilitaryOutpostObjects(
       if (Math.abs(xFraction - 0.5) < 0.2 && Math.abs(yFraction - 0.5) < 0.2) {
         return false;
       }
-      if (xFraction * 320 < width / 2 ||
-          xFraction * 320 > 320 - width / 2 ||
-          yFraction * 320 < height / 2 ||
-          yFraction * 320 > 320 - height / 2) {
+      if (xFraction * placementBoundsWidth < width / 2 ||
+          xFraction * placementBoundsWidth > placementBoundsWidth - width / 2 ||
+          yFraction * placementBoundsHeight < height / 2 ||
+          yFraction * placementBoundsHeight > placementBoundsHeight - height / 2) {
         return false;
       }
       const overlaps = (other: ArenaObstacle): boolean =>
-        Math.abs(xFraction - other.xFraction) * referenceWidth <
+        Math.abs(xFraction - other.xFraction) * arenaWidth <
           (width + other.width) / 2 &&
-        Math.abs(yFraction - other.yFraction) * referenceHeight <
+        Math.abs(yFraction - other.yFraction) * arenaHeight <
           (height + other.height) / 2;
       if (checkLayout && layout?.obstacles.some(overlaps)) return false;
       if (layout?.barrels.some((barrel) => overlaps({
@@ -666,7 +679,15 @@ export function createMilitaryOutpostObjects(
       }))) return false;
       return !occupied.some(overlaps);
     };
-    const position = candidates.find((candidate) => isAvailable(candidate, true));
+    const position = candidates.find((candidate) =>
+      isAvailable(candidate, true) &&
+      (
+        preferredSide === undefined ||
+        (preferredSide === 'west'
+          ? candidate.xFraction <= 0.2
+          : candidate.xFraction >= 0.8)
+      ),
+    );
 
     if (!position) {
       throw new Error(`Unable to place military outpost object in arena "${arenaInstanceId}".`);
@@ -678,8 +699,9 @@ export function createMilitaryOutpostObjects(
     kind: MilitaryPlacement['kind'],
     width: number,
     height: number,
+    preferredSide?: 'west' | 'east',
   ) => {
-    const position = choosePosition(width, height);
+    const position = choosePosition(width, height, preferredSide);
     const placement = { ...position, kind, width, height, rotation: 0 };
     placements.push(placement);
     const turretWireClearance = kind === 'abandoned-turret'
@@ -706,7 +728,8 @@ export function createMilitaryOutpostObjects(
   for (let index = 0; index < 2; index += 1) {
     addPlacement(placements, 'abandoned-turret',
       MILITARY_OBJECT_CONFIG.abandonedTurret.width,
-      MILITARY_OBJECT_CONFIG.abandonedTurret.height);
+      MILITARY_OBJECT_CONFIG.abandonedTurret.height,
+      index === 0 ? 'west' : 'east');
   }
 
   const verticalGroups = Array.from({ length: 3 }, () => random() < 0.5);
@@ -727,9 +750,9 @@ export function createMilitaryOutpostObjects(
       const rowOffset = (rowIndex - (rowCount - 1) / 2) *
         (rowThickness + 4);
       const xFraction = position.xFraction +
-        (vertical ? rowOffset / referenceWidth : 0);
+        (vertical ? rowOffset / arenaWidth : 0);
       const yFraction = position.yFraction +
-        (vertical ? 0 : rowOffset / referenceHeight);
+        (vertical ? 0 : rowOffset / arenaHeight);
       const placement = {
         kind: 'razor-wire' as const,
         xFraction,

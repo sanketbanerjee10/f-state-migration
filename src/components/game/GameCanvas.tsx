@@ -73,8 +73,10 @@ function getAngleDifference(left: number, right: number): number {
 
 export function GameCanvas({
   onOpenSiege,
+  siegeGameplayActive = false,
 }: {
   readonly onOpenSiege?: () => void;
+  readonly siegeGameplayActive?: boolean;
 } = {}) {
   const { t } = useTranslation();
   const {
@@ -99,6 +101,7 @@ export function GameCanvas({
   const touchControlZonesRef = useRef<ControlZones | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
   const audioRef = useRef<GameAudioController | null>(null);
+  const previousSiegeGameplayActiveRef = useRef(siegeGameplayActive);
   const diagnosticsEnabledRef = useRef(false);
   const previousAudioEventsRef = useRef({
     impacts: new Set<number>(),
@@ -292,6 +295,15 @@ export function GameCanvas({
       audioRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (siegeGameplayActive) {
+      audioRef.current?.startGameplay();
+    } else if (previousSiegeGameplayActiveRef.current) {
+      audioRef.current?.startMenuMusic();
+    }
+    previousSiegeGameplayActiveRef.current = siegeGameplayActive;
+  }, [siegeGameplayActive]);
 
   useEffect(() => {
     audioRef.current?.setSettings(settings);
@@ -573,7 +585,9 @@ export function GameCanvas({
     setHasStarted(true);
     setIsPaused(false);
     pushGameMenuNavigationState('playing');
-    canvasRef.current?.focus();
+    engineRef.current?.focusInput();
+    const requested = engineRef.current?.requestPointerLock() ?? false;
+    setPointerLockPrompt(!requested);
   };
 
   const enterTutorialStep = (index: number) => {
@@ -601,7 +615,7 @@ export function GameCanvas({
       engine?.pause();
       audioRef.current?.pauseGameplay();
     }
-    if (step.simulate) canvasRef.current?.focus();
+    if (step.simulate) engineRef.current?.focusInput();
     syncGameState();
   };
 
@@ -663,10 +677,8 @@ export function GameCanvas({
     audioRef.current?.resumeGameplay();
     engineRef.current?.resume();
     setIsPaused(false);
-    canvasRef.current?.focus();
-    const requested = typeof engineRef.current?.requestPointerLock === 'function'
-      ? engineRef.current.requestPointerLock()
-      : false;
+    engineRef.current?.focusInput();
+    const requested = engineRef.current?.requestPointerLock() ?? false;
     setPointerLockPrompt(!requested);
   };
 
@@ -923,7 +935,7 @@ export function GameCanvas({
         audioRef.current?.resumeGameplay();
         engineRef.current?.resume();
         setIsPaused(false);
-        canvasRef.current?.focus();
+        engineRef.current?.focusInput();
       } else {
         isActivelyPlayingRef.current = false;
         engineRef.current?.pause();

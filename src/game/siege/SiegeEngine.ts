@@ -92,10 +92,42 @@ export interface SiegeRunResult {
   readonly finalTroops: number;
 }
 
+export interface SiegeRenderFrame {
+  readonly width: number;
+  readonly height: number;
+  readonly pixelRatio: number;
+  readonly elapsedSeconds: number;
+  readonly phase: SiegeRunPhase;
+  readonly troops: number;
+  readonly playerX: number;
+  readonly playerY: number;
+  readonly sectionIndex: number;
+  readonly section: SiegeSection;
+  readonly rowIndex: number;
+  readonly laneCount: number;
+  readonly scrollDistance: number;
+  readonly sectionElapsedSeconds: number;
+  readonly gateSpawnIntervalSeconds: number;
+  readonly gateScrollSpeedPerViewport: number;
+  readonly hordeX: number;
+  readonly hordeY: number;
+  readonly hordeCount: number;
+  readonly zombies: readonly SiegeHordeVisual[];
+  readonly bullets: readonly SiegeBullet[];
+  readonly gateEffects: readonly ActiveSiegeGateEffect[];
+}
+
+export interface SiegeRenderer {
+  resize(width: number, height: number, pixelRatio: number): void;
+  render(frame: SiegeRenderFrame): void;
+  dispose(): void;
+}
+
 interface SiegeEngineOptions {
   readonly canvas: HTMLCanvasElement;
   readonly data: SiegeDifficultyData;
   readonly level: SiegeLevel;
+  readonly renderer?: SiegeRenderer;
   readonly onState: (state: SiegeRuntimeState) => void;
   readonly onComplete: (result: SiegeRunResult) => void;
   readonly onPauseRequest: () => void;
@@ -598,10 +630,11 @@ function drawSiegeGateEffect(
 }
 
 export class SiegeEngine {
-  private readonly context: CanvasRenderingContext2D;
+  private readonly context: CanvasRenderingContext2D | null;
   private readonly canvas: HTMLCanvasElement;
   private readonly data: SiegeDifficultyData;
   private readonly level: SiegeLevel;
+  private readonly renderer?: SiegeRenderer;
   private readonly onState: (state: SiegeRuntimeState) => void;
   private readonly onComplete: (result: SiegeRunResult) => void;
   private readonly onPauseRequest: () => void;
@@ -674,9 +707,14 @@ export class SiegeEngine {
 
   constructor(options: SiegeEngineOptions) {
     this.canvas = options.canvas;
-    const context = this.canvas.getContext('2d');
-    if (!context) throw new Error('Unable to create the Siege canvas context.');
-    this.context = context;
+    this.renderer = options.renderer;
+    if (this.renderer) {
+      this.context = null;
+    } else {
+      const context = this.canvas.getContext('2d');
+      if (!context) throw new Error('Unable to create the Siege canvas context.');
+      this.context = context;
+    }
     this.data = options.data;
     this.level = options.level;
     this.onState = options.onState;
@@ -745,9 +783,13 @@ export class SiegeEngine {
       this.hordeX = this.viewportWidth / 2;
     }
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(this.viewportWidth * this.pixelRatio);
-    this.canvas.height = Math.round(this.viewportHeight * this.pixelRatio);
-    this.context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+    if (this.renderer) {
+      this.renderer.resize(this.viewportWidth, this.viewportHeight, this.pixelRatio);
+    } else {
+      this.canvas.width = Math.round(this.viewportWidth * this.pixelRatio);
+      this.canvas.height = Math.round(this.viewportHeight * this.pixelRatio);
+      this.context?.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+    }
     this.render();
   }
 
@@ -756,6 +798,7 @@ export class SiegeEngine {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('blur', this.handleWindowBlur);
+    this.renderer?.dispose();
   }
 
   private update(deltaSeconds: number): void {
@@ -1106,6 +1149,35 @@ export class SiegeEngine {
   private render(): void {
     if (this.viewportWidth <= 0 || this.viewportHeight <= 0) return;
     const section = this.level.sections[this.sectionIndex];
+    if (this.renderer && section) {
+      this.renderer.render({
+        width: this.viewportWidth,
+        height: this.viewportHeight,
+        pixelRatio: this.pixelRatio,
+        elapsedSeconds: this.elapsedSeconds,
+        phase: this.phase,
+        troops: this.troops,
+        playerX: this.playerX,
+        playerY: this.playerY,
+        sectionIndex: this.sectionIndex,
+        section,
+        rowIndex: this.rowIndex,
+        laneCount: this.laneCount,
+        scrollDistance: this.backgroundScrollDistance,
+        sectionElapsedSeconds: this.elapsedSeconds - this.sectionStartElapsedSeconds,
+        gateSpawnIntervalSeconds: this.data.rules.gateSpawnIntervalSeconds,
+        gateScrollSpeedPerViewport: this.data.rules.gateScrollSpeedPerViewport,
+        hordeX: this.hordeX,
+        hordeY: this.hordeY,
+        hordeCount: this.hordeCount,
+        zombies: this.zombies,
+        bullets: this.bullets,
+        gateEffects: this.gateEffects,
+      });
+      return;
+    }
+    const context = this.context;
+    if (!context) return;
     const layers: RenderLayers = {
       arena: {
         obstacles: [],
@@ -1251,10 +1323,10 @@ export class SiegeEngine {
       ],
       debugOverlays: [],
     };
-    this.context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
-    this.context.clearRect(0, 0, this.viewportWidth, this.viewportHeight);
+    context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+    context.clearRect(0, 0, this.viewportWidth, this.viewportHeight);
     renderGameScene(
-      this.context,
+      context,
       this.viewportWidth,
       this.viewportHeight,
       this.elapsedSeconds,

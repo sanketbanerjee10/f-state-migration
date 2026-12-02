@@ -273,6 +273,9 @@ export function findNextPathWaypointInArena(
     }
   }
 
+  const heuristicCosts = waypoints.map((waypoint) =>
+    Math.hypot(waypoint.x - target.x, waypoint.y - target.y),
+  );
   const distances = waypoints.map((_, index) =>
     index === 0 ? 0 : Number.POSITIVE_INFINITY,
   );
@@ -281,15 +284,16 @@ export function findNextPathWaypointInArena(
 
   for (let iteration = 0; iteration < waypoints.length; iteration += 1) {
     let current = -1;
+    let currentScore = Number.POSITIVE_INFINITY;
     for (let index = 0; index < waypoints.length; index += 1) {
-      if (
-        !visited[index] &&
-        (current < 0 || distances[index] < distances[current])
-      ) {
+      if (visited[index] || !Number.isFinite(distances[index])) continue;
+      const score = distances[index] + heuristicCosts[index];
+      if (score < currentScore) {
         current = index;
+        currentScore = score;
       }
     }
-    if (current < 0 || !Number.isFinite(distances[current])) break;
+    if (current < 0) break;
     if (current === 1) break;
     visited[current] = true;
 

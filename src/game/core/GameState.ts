@@ -3,9 +3,9 @@ import {
   GAME_SCORING_CONFIG,
   PLAYER_CONFIG,
   DEV_WAVE_ENEMY_BUDGET,
+  GAME_PROGRESSION_CONFIG,
   STANDARD_ATTRIBUTE_DEFINITIONS,
   WAVE_DIFFICULTY_CONFIG,
-  WAVE_ONE_ENEMY_BUDGET,
   ZOMBIE_BASE_STATS,
 } from './GameConfig';
 import { findCirclePositionInArena, moveCircleInArena } from './ArenaGeometry';
@@ -16,6 +16,8 @@ import {
   createArenaLayoutForLevel,
   createArenaObstacleEntities,
   getArenaCollisionObstacles,
+  getArenaLayoutPool,
+  getArenaTheme,
   createMilitaryOutpostObjects,
   type ArenaObstacleEntity,
   type ArenaThemeId,
@@ -25,6 +27,10 @@ import {
   type IndustrialGasCylinderEntity,
   type OilFirePatchEntity,
 } from '../arena/ArenaSystem';
+import {
+  createArenaLayoutForMapSize,
+  type ArenaMapSize,
+} from '../arena/ExpandedArenaSystem';
 import {
   cloneContaminatedArenaEntity,
   createContaminatedArenaObjects,
@@ -84,6 +90,20 @@ export type ZombieEliteModifier =
   | 'regenerating'
   | 'explosive'
   | 'none';
+
+export type ZombieVisualAction =
+  | 'scream'
+  | 'summon'
+  | 'spit'
+  | 'dash'
+  | 'dodge'
+  | 'recover'
+  | 'swell'
+  | 'brace'
+  | 'charge'
+  | 'stun'
+  | 'fan'
+  | 'pool';
 
 export type ProjectileOwner = 'player' | 'enemy' | 'turret';
 export type OrbRarity = 'common' | 'uncommon' | 'rare' | 'special';
@@ -250,7 +270,11 @@ export interface ZombieEntity {
   readonly contactDamage: number;
   facingAngle: number;
   hitFlashSeconds: number;
+  hitDirectionAngle?: number;
   attackCooldownSeconds: number;
+  visualAction?: ZombieVisualAction;
+  visualActionDurationSeconds?: number;
+  visualActionRemainingSeconds?: number;
   runnerDashCycleSeconds?: number;
   swarmDodgeRemainingSeconds?: number;
   swarmDodgeDirectionX?: number;
@@ -296,6 +320,31 @@ export interface ZombieEntity {
   bossAcidPoolTargetY?: number;
   bossAcidPoolWindupSeconds?: number;
   bossRewardIssued?: boolean;
+}
+
+export function triggerZombieVisualAction(
+  zombie: ZombieEntity,
+  action: ZombieVisualAction,
+  durationSeconds: number,
+): void {
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
+    throw new RangeError('Zombie visual action duration must be positive.');
+  }
+  zombie.visualAction = action;
+  zombie.visualActionDurationSeconds = durationSeconds;
+  zombie.visualActionRemainingSeconds = durationSeconds;
+}
+
+export function advanceZombieVisualAction(zombie: ZombieEntity, deltaSeconds: number): void {
+  const remaining = zombie.visualActionRemainingSeconds;
+  if (remaining === undefined) return;
+  const next = Math.max(0, remaining - deltaSeconds);
+  zombie.visualActionRemainingSeconds = next;
+  if (next === 0) {
+    zombie.visualAction = undefined;
+    zombie.visualActionDurationSeconds = undefined;
+    zombie.visualActionRemainingSeconds = undefined;
+  }
 }
 
 export interface ProjectileEntity {
@@ -374,6 +423,7 @@ export interface GameState {
   levelCompletionRewardEligible: boolean;
   arenaWidth: number;
   arenaHeight: number;
+  arenaMapSize: ArenaMapSize;
   elapsedSeconds: number;
   player: PlayerEntity;
   zombies: ZombieEntity[];
@@ -407,6 +457,7 @@ export interface GameStateSnapshot {
   readonly campaignLevelId: number | null;
   readonly arenaWidth: number;
   readonly arenaHeight: number;
+  readonly arenaMapSize: ArenaMapSize;
   readonly elapsedSeconds: number;
   readonly player: Readonly<PlayerEntity>;
   readonly zombies: readonly Readonly<ZombieEntity>[];
@@ -494,6 +545,7 @@ export function createZombie(
         ),
     facingAngle: 0,
     hitFlashSeconds: 0,
+    hitDirectionAngle: 0,
     attackCooldownSeconds: 0,
     ...(type === 'runner' ? { runnerDashCycleSeconds: 0 } : {}),
     ...(type === 'swarm'
@@ -524,6 +576,7 @@ export function createGameState(
   levelCompletionRewardEligible = true,
   initialStandardAttributeLevels?: Partial<Record<StandardAttributeId, number>>,
   initialRarePoints = 0,
+  arenaMapSize: ArenaMapSize = 'classic',
 ): GameState {
   assertArenaSize(width, height);
   if (!Number.isSafeInteger(initialStandardPoints) || initialStandardPoints < 0) {
@@ -533,9 +586,10 @@ export function createGameState(
     throw new RangeError('Initial Rare Points must be a non-negative safe integer.');
   }
   const playerRadius = GAME_VISUAL_CONFIG.entity.playerRadius;
+  const resolvedArenaMapSize = arenaMapSize;
   const player: PlayerEntity = {
     x: width / 2,
-    y: height / 2,
+    y: height / 2 + (resolvedArenaMapSize === 'big' ? 60 : 0),
     radius: playerRadius,
     health: PLAYER_STARTING_MAX_HEALTH,
     maxHealth: PLAYER_STARTING_MAX_HEALTH,
@@ -559,13 +613,39 @@ export function createGameState(
     spawnProtectionSeconds: 0,
     alive: true,
   };
-  const initialWave = gameMode === 'level' ? campaignLevelId ?? 1 : 1;
-  const initialLayout = gameMode === 'level'
+  // TEMPORARY: Remove this override to make Survival start at wave 1 again.
+  const initialWave = gameMode === 'level'
+    ? campaignLevelId ?? 1
+    : gameMode === 'survival'
+      ? 10
+      : 1;
+  const initialSpawnInterval = Math.max(
+    GAME_PROGRESSION_CONFIG.minimumSpawnIntervalSeconds,
+    GAME_PROGRESSION_CONFIG.baseSpawnIntervalSeconds -
+      (initialWave - 1) *
+        GAME_PROGRESSION_CONFIG.spawnIntervalDecreasePerWaveSeconds,
+  );
+  const initialTargetSpawnDuration =
+    GAME_PROGRESSION_CONFIG.baseSpawnDurationSeconds +
+    (initialWave - 1) *
+      GAME_PROGRESSION_CONFIG.additionalSpawnDurationPerWaveSeconds;
+  const initialEnemyBudget = gameMode === 'dev'
+    ? DEV_WAVE_ENEMY_BUDGET
+    : Math.round(
+        (Math.ceil(initialTargetSpawnDuration / initialSpawnInterval) + 1) *
+          GAME_PROGRESSION_CONFIG.enemyBudgetMultiplier,
+      );
+  const baseLayout = gameMode === 'level'
     ? createArenaLayoutForLevel(initialWave)
     : createArenaLayoutForWave(initialWave);
+  const initialLayout = createArenaLayoutForMapSize(
+    baseLayout,
+    resolvedArenaMapSize,
+  );
   const initialArenaObstacles = createArenaObstacleEntities(
     initialLayout.obstacles,
     initialLayout.theme,
+    initialLayout.coreObstacleCount ?? initialLayout.obstacles.length,
   );
   const initialBarrels = initialLayout.barrels.map((barrel, index) => ({
     ...barrel,
@@ -578,6 +658,7 @@ export function createGameState(
     initialLayout.theme,
     `${initialLayout.id}-${initialWave}`,
     initialLayout,
+    resolvedArenaMapSize === 'big' ? { width, height } : undefined,
   );
   const initialContaminatedObjects = createContaminatedArenaObjects(
     initialLayout,
@@ -654,6 +735,7 @@ export function createGameState(
     levelCompletionRewardEligible,
     arenaWidth: width,
     arenaHeight: height,
+    arenaMapSize: resolvedArenaMapSize,
     elapsedSeconds: 0,
     player,
     zombies: [],
@@ -678,9 +760,7 @@ export function createGameState(
       currentWave: initialWave,
       activeModifier: getWaveModifierForWave(initialWave),
       phase: 'combat',
-      enemyBudget: gameMode === 'dev'
-        ? DEV_WAVE_ENEMY_BUDGET
-        : WAVE_ONE_ENEMY_BUDGET,
+      enemyBudget: initialEnemyBudget,
       enemiesSpawned: 0,
       spawnCooldownSeconds: 0,
       requiredBossesRemaining: 0,
@@ -691,7 +771,7 @@ export function createGameState(
       bossSummonsSpawned: 0,
       bossSummonCooldownSeconds: 0,
       bossUpgradeOpportunity: false,
-      announcement: 'Wave 1',
+      announcement: gameMode === 'level' ? `Level ${initialWave}` : `Wave ${initialWave}`,
       announcementSeconds: 3,
       arenaTransitionRemainingSeconds: 0,
       transitionCountdownSeconds: 0,
@@ -825,12 +905,129 @@ export function resizeGameState(
   }
 }
 
+export function resizeGameStateArenaMap(
+  state: GameState,
+  arenaMapSize: ArenaMapSize,
+  width: number,
+  height: number,
+): void {
+  const resolvedMapSize = arenaMapSize;
+  if (state.arenaMapSize === resolvedMapSize) {
+    resizeGameState(state, width, height);
+    return;
+  }
+  assertArenaSize(width, height);
+
+  const offsetX = (width - state.arenaWidth) / 2;
+  const offsetY = (height - state.arenaHeight) / 2;
+  for (const entity of [
+    state.player,
+    ...state.zombies,
+    ...state.projectiles,
+    ...state.items,
+    ...state.hazards,
+    ...state.supportTurrets,
+  ]) {
+    entity.x += offsetX;
+    entity.y += offsetY;
+  }
+  state.impacts = state.impacts.map((impact) => ({
+    ...impact,
+    x: impact.x + offsetX,
+    y: impact.y + offsetY,
+  }));
+  state.damageNumbers = state.damageNumbers.map((damage) => ({
+    ...damage,
+    x: damage.x + offsetX,
+    y: damage.y + offsetY,
+  }));
+  state.collectionEffects = state.collectionEffects.map((effect) => ({
+    ...effect,
+    x: effect.x + offsetX,
+    y: effect.y + offsetY,
+  }));
+
+  const previousLayout = getArenaLayoutPool(
+    getArenaTheme(state.wave.currentWave).id,
+  ).find((layout) => layout.id === state.wave.lastArenaLayoutId);
+  const baseLayout = previousLayout ?? createArenaLayoutForWave(
+    state.wave.currentWave,
+  );
+  const layout = createArenaLayoutForMapSize(baseLayout, resolvedMapSize);
+  state.arenaWidth = width;
+  state.arenaHeight = height;
+  state.arenaMapSize = resolvedMapSize;
+  state.arenaTheme = layout.theme;
+  state.arenaObstacles = createArenaObstacleEntities(
+    layout.obstacles,
+    layout.theme,
+    layout.coreObstacleCount ?? layout.obstacles.length,
+  );
+  state.wave.lastArenaLayoutId = baseLayout.id;
+  state.arenaTransitionFrom = undefined;
+  state.wave.arenaTransitionRemainingSeconds = 0;
+  state.wave.transitionCountdownSeconds = 0;
+  state.barrels = layout.barrels.map((barrel, index) => ({
+    ...barrel,
+    radius: ARENA_INTERACTION_CONFIG.barrelRadius,
+    health: ARENA_INTERACTION_CONFIG.barrelHealth,
+    maxHealth: ARENA_INTERACTION_CONFIG.barrelHealth,
+    id: `${barrel.id}-${index}`,
+  }));
+  state.militaryObjects = createMilitaryOutpostObjects(
+    layout.theme,
+    `${layout.id}-${state.wave.currentWave}`,
+    layout,
+    resolvedMapSize === 'big' ? { width, height } : undefined,
+  );
+  state.contaminatedObjects = createContaminatedArenaObjects(
+    layout,
+    width,
+    height,
+  );
+  state.gasCylinders = createIndustrialGasCylinders(layout, width, height);
+  state.oilFirePatches = [];
+
+  const collisionObstacles = getArenaCollisionObstacles(
+    state.arenaObstacles,
+    state.barrels,
+    state.militaryObjects,
+  );
+  for (const entity of [
+    state.player,
+    ...state.zombies,
+    ...state.items,
+  ]) {
+    const position = findCirclePositionInArena(
+      entity,
+      entity.radius,
+      width,
+      height,
+      collisionObstacles,
+    );
+    entity.x = position.x;
+    entity.y = position.y;
+  }
+  for (const turret of state.supportTurrets) {
+    const position = findCirclePositionInArena(
+      turret,
+      GAME_VISUAL_CONFIG.entity.supportTurretRadius,
+      width,
+      height,
+      collisionObstacles,
+    );
+    turret.x = position.x;
+    turret.y = position.y;
+  }
+}
+
 export function createGameStateSnapshot(state: GameState): GameStateSnapshot {
   return {
     gameMode: state.gameMode,
     campaignLevelId: state.campaignLevelId,
     arenaWidth: state.arenaWidth,
     arenaHeight: state.arenaHeight,
+    arenaMapSize: state.arenaMapSize,
     elapsedSeconds: state.elapsedSeconds,
     player: { ...state.player },
     zombies: state.zombies.map((zombie) => ({ ...zombie })),

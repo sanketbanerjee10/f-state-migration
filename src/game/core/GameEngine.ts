@@ -17,12 +17,16 @@ import { EMPTY_RENDER_LAYERS, type RenderLayers } from '../rendering/RenderScene
 import {
   createGameState,
   createGameStateSnapshot,
-  resizeGameState,
+  resizeGameStateArenaMap,
   type GameState,
   type GameStateSnapshot,
   type GameMode,
   type RunStatAttribute,
 } from './GameState';
+import {
+  BIG_ARENA_SIZE,
+  type ArenaMapSize,
+} from '../arena/ExpandedArenaSystem';
 import type { RareUpgradeId } from '../upgrades/ProgressionSystem';
 import { placeSupportTurret, updateGameState } from './GameSimulation';
 import { adjustRareUpgrade, adjustRunStat, startWave } from './GameProgression';
@@ -182,16 +186,28 @@ export class GameEngine {
       GAME_RUNTIME_CONFIG.maximumDevicePixelRatio,
     );
 
-    const { width: logicalWidth, height: logicalHeight } =
-      this.getLogicalViewportSize(width, height);
+    const logicalSize = this.getLogicalViewportSize(width, height);
+    const arenaMapSize = this.getArenaMapSize();
+    const arenaSize = this.getArenaSize(logicalSize, arenaMapSize);
     if (this.gameState === null) {
       this.gameState = createGameState(
-        logicalWidth,
-        logicalHeight,
+        arenaSize.width,
+        arenaSize.height,
         this.gameMode,
+        null,
+        0,
+        true,
+        undefined,
+        0,
+        arenaMapSize,
       );
     } else {
-      resizeGameState(this.gameState, logicalWidth, logicalHeight);
+      resizeGameStateArenaMap(
+        this.gameState,
+        arenaMapSize,
+        arenaSize.width,
+        arenaSize.height,
+      );
     }
     this.refreshRenderLayers();
 
@@ -296,17 +312,20 @@ export class GameEngine {
         this.cssWidth,
         this.cssHeight,
       );
+      const arenaMapSize = this.getArenaMapSize();
+      const arenaSize = this.getArenaSize(logicalSize, arenaMapSize);
       this.gameState = createGameState(
-        logicalSize.width,
-        logicalSize.height,
+        arenaSize.width,
+        arenaSize.height,
         this.gameMode,
         campaignLevelId,
         initialStandardPoints,
         levelCompletionRewardEligible,
         initialStandardAttributeLevels,
         initialRarePoints,
+        arenaMapSize,
       );
-      if (this.gameMode === 'level' && this.gameState) {
+      if ((this.gameMode === 'level' || this.gameMode === 'survival') && this.gameState) {
         startWave(this.gameState, this.gameState.wave.currentWave);
       }
     } else {
@@ -425,10 +444,13 @@ export class GameEngine {
     this.pointerLockLossHandler = handler;
   }
 
+  focusInput(): void {
+    this.renderer.eventElement.focus();
+  }
+
   requestPointerLock(): boolean {
     if (
       this.requestedArenaRendererMode !== '3d' ||
-      this.gameMode === 'level' ||
       !this.renderer.initialized ||
       typeof this.renderer.eventElement.requestPointerLock !== 'function'
     ) {
@@ -451,11 +473,28 @@ export class GameEngine {
   setArenaRendererMode(mode: '2d' | '3d'): void {
     this.assertNotDestroyed();
     this.requestedArenaRendererMode = mode;
-    if (!this.renderer.initialized) return;
-    this.ensureRendererMode(resolveArenaRendererMode(
+    const rendererMode = resolveArenaRendererMode(
       this.gameMode,
       mode,
-    ));
+    );
+    if (this.gameState && this.cssWidth > 0 && this.cssHeight > 0) {
+      const logicalSize = this.getLogicalViewportSize(
+        this.cssWidth,
+        this.cssHeight,
+      );
+      const arenaMapSize: ArenaMapSize = rendererMode === '3d' ? 'big' : 'classic';
+      const arenaSize = this.getArenaSize(logicalSize, arenaMapSize);
+      resizeGameStateArenaMap(
+        this.gameState,
+        arenaMapSize,
+        arenaSize.width,
+        arenaSize.height,
+      );
+      this.refreshRenderLayers();
+    }
+    if (!this.renderer.initialized) return;
+    this.ensureRendererMode(rendererMode);
+    this.render();
   }
 
   setMobileControls(controls: {
@@ -560,10 +599,7 @@ export class GameEngine {
       ? { x, y }
       : { x: x / magnitude, y: y / magnitude };
 
-    if (
-      this.requestedArenaRendererMode !== '3d' ||
-      this.gameMode === 'level'
-    ) {
+    if (this.requestedArenaRendererMode !== '3d') {
       return normalized;
     }
     const yaw = this.gameState?.player.aimAngle ?? 0;
@@ -611,7 +647,6 @@ export class GameEngine {
   private readonly handlePointerLockChange = (): void => {
     if (
       this.requestedArenaRendererMode === '3d' &&
-      this.gameMode !== 'level' &&
       this.isActive &&
       document.pointerLockElement !== this.renderer.eventElement
     ) {
@@ -728,7 +763,6 @@ export class GameEngine {
   ): void => {
     if (
       this.requestedArenaRendererMode === '3d' &&
-      this.gameMode !== 'level' &&
       document.pointerLockElement === this.renderer.eventElement
     ) {
       if (!this.gameState || position.movementX === undefined) return;
@@ -758,9 +792,13 @@ export class GameEngine {
 
     if (
       event.pointerType !== 'touch' &&
-      this.requestedArenaRendererMode === '3d' &&
-      this.gameMode !== 'level'
+      this.requestedArenaRendererMode === '3d'
     ) {
+      if (event.button === 2) {
+        event.preventDefault();
+        this.placeSupportTurretAtClientPosition(event.clientX, event.clientY);
+        return;
+      }
       if (document.pointerLockElement !== this.renderer.eventElement) {
         void this.requestPointerLock();
       }
@@ -824,8 +862,7 @@ export class GameEngine {
   private readonly handleMobileAimDelta = (deltaX: number): void => {
     if (
       !this.gameState ||
-      this.requestedArenaRendererMode !== '3d' ||
-      this.gameMode === 'level'
+      this.requestedArenaRendererMode !== '3d'
     ) {
       return;
     }
@@ -838,10 +875,7 @@ export class GameEngine {
   private readonly handleMobileAim = (aim: JoystickVector): void => {
     if (aim.x === 0 && aim.y === 0) return;
     if (this.gameState === null) return;
-    if (
-      this.requestedArenaRendererMode === '3d' &&
-      this.gameMode !== 'level'
-    ) {
+    if (this.requestedArenaRendererMode === '3d') {
       return;
     }
     this.gameState.player.aimAngle = Math.atan2(aim.y, aim.x);
@@ -1002,6 +1036,24 @@ export class GameEngine {
   } {
     const scale = this.getViewportScale(width, height);
     return { width: width / scale, height: height / scale };
+  }
+
+  private getArenaMapSize(): ArenaMapSize {
+    return resolveArenaRendererMode(
+      this.gameMode,
+      this.requestedArenaRendererMode,
+    ) === '3d'
+      ? 'big'
+      : 'classic';
+  }
+
+  private getArenaSize(
+    logicalSize: { readonly width: number; readonly height: number },
+    arenaMapSize: ArenaMapSize,
+  ): { readonly width: number; readonly height: number } {
+    return arenaMapSize === 'big'
+      ? BIG_ARENA_SIZE
+      : logicalSize;
   }
 
   private assertNotDestroyed(): void {

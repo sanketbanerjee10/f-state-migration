@@ -43,6 +43,15 @@ function grantStandardPoints(
 }
 
 describe('wave progression and stat points', () => {
+  it('starts Survival mode at wave 10 with TEMPORARY override', () => {
+    const survival = createGameState(960, 540, 'survival');
+    const standard = createGameState(960, 540, 'standard');
+
+    expect(survival.wave.currentWave).toBe(10);
+    expect(survival.statistics.highestWaveReached).toBe(10);
+    expect(survival.wave.announcement).toBe('Wave 10');
+    expect(standard.wave.currentWave).toBe(1);
+  });
   afterEach(() => {
     vi.restoreAllMocks();
   });

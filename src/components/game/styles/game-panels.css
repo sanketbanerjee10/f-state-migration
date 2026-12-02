@@ -3522,6 +3522,63 @@
   accent-color: var(--ah-pink);
 }
 
+.settings-sensitivity-controls {
+  min-width: 0;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.settings-sensitivity-range {
+  min-width: 0;
+  margin: 0;
+  gap: 8px;
+  color: var(--ah-lavender);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.settings-sensitivity-range > span {
+  align-items: baseline;
+}
+
+.settings-sensitivity-range input {
+  height: 5px;
+  margin: 3px 0 0;
+  display: block;
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  outline: none;
+  background: color-mix(in srgb, var(--ah-midnight) 30%, transparent);
+  cursor: pointer;
+}
+
+.settings-sensitivity-range input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border: 2px solid var(--ah-midnight);
+  border-radius: 50%;
+  background: var(--ah-pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ah-pink) 50%, transparent);
+}
+
+.settings-sensitivity-range input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ah-midnight);
+  border-radius: 50%;
+  background: var(--ah-pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ah-pink) 50%, transparent);
+}
+
+.settings-sensitivity-range input:focus-visible {
+  outline: 2px solid var(--ah-blue);
+  outline-offset: 5px;
+}
+
 @media (max-height: 600px) {
   .settings-touch-controls .settings-choice {
     min-height: 44px;

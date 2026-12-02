@@ -15,7 +15,10 @@ import {
   CONTAMINATED_OBJECT_CONFIG,
   MILITARY_OBJECT_CONFIG,
 } from '@/game/core/GameConfig';
-import { updateGameState } from '@/game/core/GameSimulation';
+import {
+  isProjectileBlockedByObstacle,
+  updateGameState,
+} from '@/game/core/GameSimulation';
 
 describe('game simulation', () => {
   function suppressWaveSpawns(
@@ -526,6 +529,8 @@ describe('game simulation', () => {
   it('routes zombies around obstacles instead of leaving them pressed against a crate', () => {
     const state = createGameState();
     suppressWaveSpawns(state);
+    state.militaryObjects = [];
+    state.barrels = [];
     state.player.x = 340;
     state.player.y = 184;
     state.player.fireCooldownSeconds = 1_000;
@@ -558,6 +563,64 @@ describe('game simulation', () => {
     expect(
       getArenaObstacles(state.arenaWidth, state.arenaHeight).some((bounds) =>
         circleOverlapsRectangle(zombie, zombie.radius, bounds),
+      ),
+    ).toBe(false);
+  });
+
+  it('updates a cached zombie route after its cache expires when the player crosses an obstacle', () => {
+    const state = createGameState();
+    suppressWaveSpawns(state);
+    state.arenaTheme = 'urban';
+    state.arenaObstacles = [{
+      kind: 'wall',
+      xFraction: 0.4,
+      yFraction: 0.5,
+      width: 42,
+      height: 160,
+    }];
+    state.militaryObjects = [];
+    state.barrels = [];
+    state.player.x = state.arenaWidth * 0.55;
+    state.player.y = state.arenaHeight * 0.5;
+    state.player.fireCooldownSeconds = 1_000;
+    const zombie = createZombie(
+      11,
+      'walker',
+      state.arenaWidth * 0.25,
+      state.arenaHeight * 0.5,
+    );
+    state.zombies = [zombie];
+
+    updateGameState(
+      state,
+      { movementX: 0, movementY: 0, aimAngle: 0 },
+      0.05,
+    );
+    state.player.y = state.arenaHeight * 0.75;
+    const initialDistance = Math.hypot(
+      zombie.x - state.player.x,
+      zombie.y - state.player.y,
+    );
+
+    for (let frame = 0; frame < 30; frame += 1) {
+      updateGameState(
+        state,
+        { movementX: 0, movementY: 0, aimAngle: 0 },
+        0.05,
+      );
+    }
+
+    expect(Math.hypot(
+      zombie.x - state.player.x,
+      zombie.y - state.player.y,
+    )).toBeLessThan(initialDistance);
+    expect(
+      getArenaObstacles(
+        state.arenaWidth,
+        state.arenaHeight,
+        state.arenaObstacles,
+      ).some((obstacle) =>
+        circleOverlapsRectangle(zombie, zombie.radius, obstacle),
       ),
     ).toBe(false);
   });
@@ -716,6 +779,54 @@ describe('game simulation', () => {
       0.2,
     );
     expect(contactState.player.health).toBe(90);
+  });
+
+  it('uses 3D collider height when checking whether bullets hit arena obstacles', () => {
+    const state = createGameState();
+    state.barrels = [];
+    state.militaryObjects = [];
+    state.contaminatedObjects = [];
+    state.arenaObstacles = [{
+      xFraction: 0.25,
+      yFraction: 0.5,
+      width: 40,
+      height: 40,
+      kind: 'cover',
+    }];
+    const projectile = {
+      id: 1,
+      x: 180,
+      y: 270,
+      directionX: 1,
+      directionY: 0,
+      radius: 2,
+      damage: 1,
+      speed: 0,
+      remainingSeconds: 1,
+      owner: 'player' as const,
+    };
+
+    expect(isProjectileBlockedByObstacle(state, projectile, 300, 270)).toBe(false);
+
+    state.arenaObstacles = [{
+      xFraction: 0.25,
+      yFraction: 0.5,
+      width: 40,
+      height: 40,
+      kind: 'crate',
+    }];
+    expect(isProjectileBlockedByObstacle(state, projectile, 300, 270)).toBe(true);
+
+    state.arenaObstacles = [];
+    state.barrels = [{
+      id: '3d-collision-test',
+      xFraction: 0.25,
+      yFraction: 0.5,
+      radius: 16,
+      health: 80,
+      maxHealth: 80,
+    }];
+    expect(isProjectileBlockedByObstacle(state, projectile, 300, 270)).toBe(true);
   });
 
   it('deals 50 contact damage when a brute attacks', () => {

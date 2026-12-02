@@ -21,6 +21,7 @@ import {
   createGameState,
   createZombie,
 } from '@/game/core/GameState';
+import { BIG_ARENA_SIZE } from '@/game/arena/ExpandedArenaSystem';
 import {
   DEV_ENEMY_GROUP_SIZE,
   DEV_WAVE_ENEMY_BUDGET,
@@ -224,6 +225,46 @@ describe('wave composition and spawn progression', () => {
     const second = createValidSpawnPosition(state, 'walker');
     expect(second).toBeDefined();
     expect(second!.candidateIndex).not.toBe(first!.candidateIndex);
+  });
+
+  it('distributes big-arena spawns across the interior more often than the edges', () => {
+    const state = createGameState(
+      BIG_ARENA_SIZE.width,
+      BIG_ARENA_SIZE.height,
+      'standard',
+      null,
+      0,
+      true,
+      undefined,
+      0,
+      'big',
+    );
+    state.player.x = BIG_ARENA_SIZE.width / 2;
+    state.player.y = BIG_ARENA_SIZE.height / 2;
+    state.arenaObstacles = [];
+    state.barrels = [];
+    state.militaryObjects = [];
+    state.wave.lastSpawnCandidateIndex = -1;
+
+    let sampleIndex = 0;
+    vi.spyOn(Math, 'random').mockImplementation(() =>
+      sampleIndex++ / 370,
+    );
+    let interiorSpawns = 0;
+    let edgeSpawns = 0;
+    for (let index = 0; index < 370; index += 1) {
+      const spawn = createValidSpawnPosition(state, 'walker');
+      expect(spawn).toBeDefined();
+      const isEdgeSpawn =
+        spawn!.x < BIG_ARENA_SIZE.width * 0.1 ||
+        spawn!.x > BIG_ARENA_SIZE.width * 0.9 ||
+        spawn!.y < BIG_ARENA_SIZE.height * 0.1 ||
+        spawn!.y > BIG_ARENA_SIZE.height * 0.9;
+      if (isEdgeSpawn) edgeSpawns += 1;
+      else interiorSpawns += 1;
+    }
+
+    expect(interiorSpawns).toBeGreaterThan(edgeSpawns * 1.5);
   });
 
   it('defers invalid or capped spawns without consuming scheduled enemies', () => {

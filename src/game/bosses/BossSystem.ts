@@ -6,6 +6,7 @@ import {
 } from '../core/ArenaGeometry';
 import {
   createZombie,
+  triggerZombieVisualAction,
   type GameState,
   type HazardEntity,
   type ZombieEntity,
@@ -314,6 +315,7 @@ function updateAcidQueen(
   boss.facingAngle = targetAngle;
   const pattern = (boss.bossAttackPatternIndex ?? 0) % 2;
   if (pattern === 0) {
+    triggerZombieVisualAction(boss, 'fan', 0.7);
     for (const offset of [-0.28, 0, 0.28]) {
       createBossProjectile(state, boss, targetAngle + offset);
     }
@@ -330,6 +332,7 @@ function updateAcidQueen(
       radius: 44,
     });
   } else {
+    triggerZombieVisualAction(boss, 'pool', BOSS_CONFIG.acidQueenPoolTelegraphSeconds);
     const poolX = state.player.x;
     const poolY = state.player.y;
     state.impacts.push({
@@ -410,6 +413,7 @@ function updateHordeCaller(
   ) {
     const spawned = spawnHordeSupport(state, boss);
     if (spawned) {
+      triggerZombieVisualAction(boss, 'summon', 0.9);
       boss.bossShielded = true;
       boss.bossSummonCooldownSeconds = BOSS_CONFIG.summonIntervalSeconds;
       state.impacts.push({

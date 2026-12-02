@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ARENA_OBSTACLES } from '@/game/core/GameConfig';
 import { renderArena } from '@/game/rendering/ArenaRenderer';
 import { getArenaBackgroundCacheMetrics } from '@/game/arenas/core/ArenaRenderer';
+import { drawIndustrialGroundTiles } from '@/game/arenas/environments/industrial/environment/IndustrialFloorRenderer';
 
 function createContext() {
   const gradient = { addColorStop: vi.fn() };
@@ -65,6 +66,20 @@ function createCachedContext() {
 }
 
 describe('renderArena', () => {
+  it('draws the complete industrial tile layout in the default canvas renderer', () => {
+    const context = createContext();
+
+    drawIndustrialGroundTiles(context, 960, 540);
+
+    const tileWidth = 960 / 9;
+    const tileHeight = 540 / 5;
+    const inset = Math.min(tileWidth, tileHeight) * 0.012;
+    expect(context.fillRect.mock.calls.filter(([, , width, height]) =>
+      Math.abs(width - (tileWidth - inset * 2)) < 0.01 &&
+      Math.abs(height - (tileHeight - inset * 2)) < 0.01,
+    )).toHaveLength(45);
+  });
+
   it('draws the configured procedural obstacles after the ground layer', () => {
     const context = createContext();
 

@@ -138,6 +138,18 @@ describe('Military Outpost gameplay', () => {
       projectile,
       sandbagX + 100,
       sandbagY,
+    )).toBe(false);
+
+    const ammoCrate = findObject(state, 'military-ammo-crate');
+    const crateX = state.arenaWidth * ammoCrate.xFraction;
+    const crateY = state.arenaHeight * ammoCrate.yFraction;
+    projectile.x = crateX - 100;
+    projectile.y = crateY;
+    expect(isProjectileBlockedByObstacle(
+      state,
+      projectile,
+      crateX + 100,
+      crateY,
     )).toBe(true);
 
     const wire = findObject(state, 'razor-wire');
@@ -153,12 +165,12 @@ describe('Military Outpost gameplay', () => {
     )).toBe(false);
   });
 
-  it('blocks spitter shots on military structures while razor wire remains passable and damaging', () => {
+  it('blocks spitter shots on tall military structures while low sandbags and razor wire are passable', () => {
     const state = createMilitaryTestState();
-    const sandbag = findObject(state, 'sandbag-barricade');
-    state.militaryObjects = [sandbag];
-    const x = state.arenaWidth * sandbag.xFraction;
-    const y = state.arenaHeight * sandbag.yFraction;
+    const ammoCrate = findObject(state, 'military-ammo-crate');
+    state.militaryObjects = [ammoCrate];
+    const x = state.arenaWidth * ammoCrate.xFraction;
+    const y = state.arenaHeight * ammoCrate.yFraction;
     state.player.x = x + 150;
     state.player.y = y;
     const health = state.player.health;
@@ -226,8 +238,10 @@ describe('Military Outpost gameplay', () => {
   it('slows movement through destroyed sandbags and active razor wire', () => {
     const slowedState = createMilitaryTestState();
     const sandbag = findObject(slowedState, 'sandbag-barricade');
-    shootObject(slowedState, sandbag);
-    expect(sandbag.destroyed).toBe(true);
+    sandbag.health = 0;
+    sandbag.destroyed = true;
+    sandbag.spillRemainingSeconds =
+      MILITARY_OBJECT_CONFIG.sandbag.spillDurationSeconds;
 
     const clearState = createMilitaryTestState();
     const clearSandbag = findObject(clearState, 'sandbag-barricade');

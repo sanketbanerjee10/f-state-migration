@@ -22,6 +22,8 @@ describe('Screamer abilities', () => {
     )?.type).toBe('walker');
     expect(screamer.specialCooldownSeconds)
       .toBe(SCREAMER_CONFIG.summonIntervalSeconds);
+    expect(screamer.visualAction).toBe('scream');
+    expect(screamer.visualActionRemainingSeconds).toBe(0.9);
     expect(state.impacts.some((impact) => impact.kind === 'telegraph')).toBe(true);
 
     updateScreamerAbilities(state, 1);

@@ -37,6 +37,7 @@ import {
   getArenaCollisionObstacles,
   getArenaTheme,
 } from '../arena/ArenaSystem';
+import { createArenaLayoutForMapSize } from '../arena/ExpandedArenaSystem';
 import {
   cloneContaminatedArenaEntity,
   createContaminatedArenaObjects,
@@ -176,15 +177,19 @@ export function prepareArenaForWave(
   waveNumber: number,
   previousLayoutId?: string,
 ): void {
-  const layout = createArenaLayoutForWave(
-    waveNumber,
-    previousLayoutId ?? state.wave.lastArenaLayoutId,
+  const layout = createArenaLayoutForMapSize(
+    createArenaLayoutForWave(
+      waveNumber,
+      previousLayoutId ?? state.wave.lastArenaLayoutId,
+    ),
+    state.arenaMapSize,
   );
   state.arenaTheme = layout.theme;
   state.wave.lastArenaLayoutId = layout.id;
   state.arenaObstacles = createArenaObstacleEntities(
     layout.obstacles,
     layout.theme,
+    layout.coreObstacleCount ?? layout.obstacles.length,
   );
   state.barrels = layout.barrels.map((barrel, index) => ({
     ...barrel,
@@ -197,6 +202,9 @@ export function prepareArenaForWave(
     layout.theme,
     `${layout.id}-${waveNumber}`,
     layout,
+    state.arenaMapSize === 'big'
+      ? { width: state.arenaWidth, height: state.arenaHeight }
+      : undefined,
   );
   state.contaminatedObjects = createContaminatedArenaObjects(
     layout,

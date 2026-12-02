@@ -7,6 +7,13 @@ import {
   findCirclePositionInArena,
   findNextPathWaypointInArena,
 } from './ArenaGeometry';
+import {
+  ARENA_COLLIDER_HEIGHTS,
+  getProjectileWorldHeight,
+  segmentBoxHitFraction3D,
+  segmentCylinderHitFraction3D,
+  simulationToWorldPoint3D,
+} from './ArenaCollision3D';
 import { getArenaCollisionObstacles } from '../arena/ArenaSystem';
 import type { MilitaryOutpostEntity } from '../arena/ArenaSystem';
 import {
@@ -49,9 +56,12 @@ import {
   RARE_UPGRADE_EFFECT_CONFIG,
   WAVE_MODIFIER_CONFIG,
   WAVE_SPAWN_CONFIG,
+  type ArenaObstacle,
 } from './GameConfig';
 import {
+  advanceZombieVisualAction,
   createZombie,
+  triggerZombieVisualAction,
 } from './GameState';
 import {
   absorbEliteShieldDamage,
@@ -102,7 +112,18 @@ export { GAME_COMBAT_CONFIG } from './GameConfig';
 const SPITTER_CONFIG = ENEMY_ABILITY_CONFIG.spitter;
 const RUNNER_DASH_CONFIG = ENEMY_ABILITY_CONFIG.runnerDash;
 const SWARM_DODGE_CONFIG = ENEMY_ABILITY_CONFIG.swarmDodge;
+const ZOMBIE_PATH_CACHE_SECONDS = 0.75;
 let activePerformanceTimings: GamePerformanceTimings | undefined;
+
+interface CachedZombiePath {
+  readonly targetKey: string;
+  readonly arenaWidth: number;
+  readonly arenaHeight: number;
+  readonly waypoint: { readonly x: number; readonly y: number };
+  readonly expiresAtSeconds: number;
+}
+
+const zombiePathCache = new WeakMap<ZombieEntity, CachedZombiePath>();
 
 function beginPerformanceEvent(): number | undefined {
   return activePerformanceTimings ? performance.now() : undefined;
@@ -565,6 +586,7 @@ function applyZombieDamage(
   damage: number,
   fromEliteExplosion = false,
   source: 'weapon' | 'splash' | 'other' = 'other',
+  hitDirectionAngle?: number,
 ): number {
   const startedAt = beginPerformanceEvent();
   countPerformanceEvent('enemyDamageEvents');
@@ -574,6 +596,7 @@ function applyZombieDamage(
     damage,
     fromEliteExplosion,
     source,
+    hitDirectionAngle,
   );
   endPerformanceEvent('enemyDamage', startedAt);
   return damageDealt;
@@ -585,6 +608,7 @@ function applyZombieDamageCore(
   damage: number,
   fromEliteExplosion = false,
   source: 'weapon' | 'splash' | 'other' = 'other',
+  hitDirectionAngle?: number,
 ): number {
   if (zombie.eliteExplosionSeconds !== undefined && !fromEliteExplosion) return 0;
 
@@ -607,6 +631,10 @@ function applyZombieDamageCore(
     );
   }
   zombie.hitFlashSeconds = 0.16;
+  const relativeHitAngle = hitDirectionAngle === undefined
+    ? 0
+    : hitDirectionAngle - zombie.facingAngle;
+  zombie.hitDirectionAngle = Math.atan2(Math.sin(relativeHitAngle), Math.cos(relativeHitAngle));
   state.statistics.totalDamageDealt += damageDealt;
   state.impacts.push(createImpact(state, zombie.x, zombie.y, {
     critical: zombie.health === 0 && zombie.eliteModifier !== 'explosive',
@@ -627,6 +655,7 @@ function applyZombieDamageCore(
   );
 
   if (zombie.health === 0) {
+    if (zombie.type === 'bloater') triggerZombieVisualAction(zombie, 'swell', 0.6);
     if (zombie.isElite && zombie.eliteModifier === 'explosive' && !fromEliteExplosion) {
       zombie.health = 1;
       zombie.eliteExplosionSeconds = ELITE_CONFIG.explosionFuseSeconds;
@@ -2686,6 +2715,46 @@ function fireProjectile(state: GameState): void {
   player.muzzleFlashSeconds = GAME_COMBAT_CONFIG.muzzleFlashDurationSeconds;
 }
 
+function getZombiePathWaypoint(
+  state: GameState,
+  zombie: ZombieEntity,
+  target: { readonly x: number; readonly y: number },
+  targetKey: string,
+  obstacles: readonly ArenaObstacle[],
+  deltaSeconds: number,
+): { readonly x: number; readonly y: number } {
+  const cachedPath = zombiePathCache.get(zombie);
+  if (
+    cachedPath &&
+    cachedPath.targetKey === targetKey &&
+    cachedPath.arenaWidth === state.arenaWidth &&
+    cachedPath.arenaHeight === state.arenaHeight &&
+    cachedPath.expiresAtSeconds > state.elapsedSeconds
+  ) {
+    return cachedPath.waypoint;
+  }
+
+  const waypoint = findNextPathWaypointInArena(
+    zombie,
+    target,
+    zombie.radius,
+    state.arenaWidth,
+    state.arenaHeight,
+    obstacles,
+  );
+  zombiePathCache.set(zombie, {
+    targetKey,
+    arenaWidth: state.arenaWidth,
+    arenaHeight: state.arenaHeight,
+    waypoint,
+    expiresAtSeconds: state.elapsedSeconds + Math.max(
+      ZOMBIE_PATH_CACHE_SECONDS,
+      deltaSeconds,
+    ),
+  });
+  return waypoint;
+}
+
 function moveZombie(
   state: GameState,
   zombie: ZombieEntity,
@@ -2997,13 +3066,22 @@ function moveZombie(
       arenaObstacles,
     );
   }
-  const waypoint = findNextPathWaypointInArena(
+  const movementTargetKey = targetSpill
+    ? `spill:${targetSpill.id}`
+    : targetTurret
+      ? `turret:${targetTurret.id}`
+      : zombie.type === 'spitter'
+        ? 'spitter'
+        : zombie.type === 'swarm' && isSwarmDodging
+          ? 'swarm-dodge'
+          : 'player';
+  const waypoint = getZombiePathWaypoint(
+    state,
     zombie,
     movementTarget,
-    zombie.radius,
-    state.arenaWidth,
-    state.arenaHeight,
+    movementTargetKey,
     navigationObstacles,
+    deltaSeconds,
   );
   const waypointX = waypoint.x - zombie.x;
   const waypointY = waypoint.y - zombie.y;
@@ -3226,6 +3304,7 @@ function trySpitterAttack(state: GameState, zombie: ZombieEntity): void {
   const distance = Math.hypot(state.player.x - zombie.x, state.player.y - zombie.y);
   if (distance > SPITTER_CONFIG.attackRange) return;
   if (zombie.attackCooldownSeconds > 0) return;
+  triggerZombieVisualAction(zombie, 'spit', 0.7);
   zombie.attackCooldownSeconds = SPITTER_CONFIG.attackCooldownSeconds;
   const directionX = state.player.x - zombie.x;
   const directionY = state.player.y - zombie.y;
@@ -3484,6 +3563,7 @@ function resolveProjectileHitCore(
     projectile.damage,
     false,
     projectile.owner === 'player' ? 'weapon' : 'other',
+    Math.atan2(projectile.y - zombie.y, projectile.x - zombie.x),
   );
   if (
     (projectile.explosiveChance ?? 0) > 0 &&
@@ -3695,31 +3775,45 @@ function findArenaProjectileHit(
 ): ArenaProjectileHit | undefined {
   const startedAt = beginPerformanceEvent();
   let nearestHit: ArenaProjectileHit | undefined;
+  const worldHeight = getProjectileWorldHeight(projectile.owner);
+  const worldStart = simulationToWorldPoint3D(
+    startX,
+    worldHeight,
+    startY,
+    state.arenaWidth,
+    state.arenaHeight,
+  );
+  const worldEnd = simulationToWorldPoint3D(
+    endX,
+    worldHeight,
+    endY,
+    state.arenaWidth,
+    state.arenaHeight,
+  );
+
   for (const obstacle of state.arenaObstacles) {
     if (obstacle.health !== undefined && obstacle.health <= 0) continue;
-    const bounds = getArenaObstacleBounds(
-      obstacle,
+    const center = simulationToWorldPoint3D(
+      obstacle.xFraction * state.arenaWidth,
+      0,
+      obstacle.yFraction * state.arenaHeight,
       state.arenaWidth,
       state.arenaHeight,
     );
-    if (
-      !segmentIntersectsRectangle(
-        { x: startX, y: startY },
-        { x: endX, y: endY },
-        bounds,
-        projectile.radius,
-      )
-    ) {
-      continue;
-    }
-    const fraction = getSegmentFraction(
-      startX,
-      startY,
-      endX,
-      endY,
-      bounds.x + bounds.width / 2,
-      bounds.y + bounds.height / 2,
+    const fraction = segmentBoxHitFraction3D(
+      worldStart,
+      worldEnd,
+      {
+        centerX: center.x,
+        centerZ: center.z,
+        width: obstacle.width,
+        depth: obstacle.height,
+        height: ARENA_COLLIDER_HEIGHTS.obstacles[obstacle.kind],
+        rotationY: obstacle.industrialMotion?.angle,
+      },
+      projectile.radius,
     );
+    if (fraction === undefined) continue;
     if (!nearestHit || fraction < nearestHit.fraction) {
       nearestHit = { fraction, obstacle };
     }
@@ -3727,16 +3821,23 @@ function findArenaProjectileHit(
 
   for (const barrel of state.barrels) {
     if (barrel.health <= 0) continue;
-    const x = state.arenaWidth * barrel.xFraction;
-    const y = state.arenaHeight * barrel.yFraction;
-    const fraction = getSegmentCircleHitFraction(
-      startX,
-      startY,
-      endX,
-      endY,
-      x,
-      y,
-      barrel.radius + projectile.radius,
+    const center = simulationToWorldPoint3D(
+      state.arenaWidth * barrel.xFraction,
+      0,
+      state.arenaHeight * barrel.yFraction,
+      state.arenaWidth,
+      state.arenaHeight,
+    );
+    const fraction = segmentCylinderHitFraction3D(
+      worldStart,
+      worldEnd,
+      {
+        centerX: center.x,
+        centerZ: center.z,
+        radius: barrel.radius,
+        height: ARENA_COLLIDER_HEIGHTS.barrel,
+      },
+      projectile.radius,
     );
     if (fraction === undefined) continue;
     if (!nearestHit || fraction < nearestHit.fraction) {
@@ -3752,20 +3853,36 @@ function findArenaProjectileHit(
         : object.destroyed)
     ) continue;
     const bounds = getMilitaryObjectBounds(state, object);
-    if (!segmentIntersectsRectangle(
-      { x: startX, y: startY },
-      { x: endX, y: endY },
-      bounds,
-      projectile.radius,
-    )) continue;
-    const fraction = getSegmentFraction(
-      startX,
-      startY,
-      endX,
-      endY,
+    const center = simulationToWorldPoint3D(
       bounds.x + bounds.width / 2,
+      0,
       bounds.y + bounds.height / 2,
+      state.arenaWidth,
+      state.arenaHeight,
     );
+    const height = object.kind === 'sandbag-barricade'
+      ? ARENA_COLLIDER_HEIGHTS.military.sandbag
+      : object.kind === 'military-ammo-crate'
+        ? ARENA_COLLIDER_HEIGHTS.military.ammoCrate
+        : object.kind === 'fuel-drum'
+          ? ARENA_COLLIDER_HEIGHTS.military.fuelDrum
+          : object.kind === 'abandoned-turret'
+            ? ARENA_COLLIDER_HEIGHTS.military.abandonedTurret
+            : ARENA_COLLIDER_HEIGHTS.military.supplyCrate;
+    const fraction = segmentBoxHitFraction3D(
+      worldStart,
+      worldEnd,
+      {
+        centerX: center.x,
+        centerZ: center.z,
+        width: bounds.width,
+        depth: bounds.height,
+        height,
+        rotationY: object.rotation,
+      },
+      projectile.radius,
+    );
+    if (fraction === undefined) continue;
     if (!nearestHit || fraction < nearestHit.fraction) {
       nearestHit = { fraction, militaryObject: object };
     }
@@ -3773,26 +3890,37 @@ function findArenaProjectileHit(
 
   for (const object of state.contaminatedObjects) {
     if (!('health' in object) || object.destroyed) continue;
-    const bounds = {
-      x: object.x - object.width / 2,
-      y: object.y - object.height / 2,
-      width: object.width,
-      height: object.height,
-    };
-    if (!segmentIntersectsRectangle(
-      { x: startX, y: startY },
-      { x: endX, y: endY },
-      bounds,
-      projectile.radius,
-    )) continue;
-    const fraction = getSegmentFraction(
-      startX,
-      startY,
-      endX,
-      endY,
+    const center = simulationToWorldPoint3D(
       object.x,
+      0,
       object.y,
+      state.arenaWidth,
+      state.arenaHeight,
     );
+    const height = object.kind === 'toxic-barrel'
+      ? ARENA_COLLIDER_HEIGHTS.contaminated.toxicBarrel
+      : object.kind === 'chemical-tank'
+        ? ARENA_COLLIDER_HEIGHTS.contaminated.chemicalTank
+        : object.kind === 'mutagen-container'
+          ? ARENA_COLLIDER_HEIGHTS.contaminated.mutagenContainer
+          : object.kind === 'biohazard-waste-bin'
+            ? ARENA_COLLIDER_HEIGHTS.contaminated.wasteBin
+            : 0;
+    if (height === 0) continue;
+    const fraction = segmentBoxHitFraction3D(
+      worldStart,
+      worldEnd,
+      {
+        centerX: center.x,
+        centerZ: center.z,
+        width: object.width,
+        depth: object.height,
+        height,
+        rotationY: object.rotation,
+      },
+      projectile.radius,
+    );
+    if (fraction === undefined) continue;
     if (!nearestHit || fraction < nearestHit.fraction) {
       nearestHit = { fraction, contaminatedObject: object };
     }
@@ -4014,7 +4142,11 @@ function handleArenaProjectileCollision(
     }
   }
   else if (hit.obstacle) damageArenaObstacle(state, hit.obstacle, projectile.damage);
-  state.impacts.push(createImpact(state, endX, endY));
+  state.impacts.push(createImpact(
+    state,
+    startX + (endX - startX) * hit.fraction,
+    startY + (endY - startY) * hit.fraction,
+  ));
   return true;
 }
 
@@ -4197,6 +4329,7 @@ function updateGameStateCore(
   updateElites(state, deltaSeconds);
 
   for (const zombie of [...state.zombies]) {
+    advanceZombieVisualAction(zombie, deltaSeconds);
     zombie.hitFlashSeconds = Math.max(0, zombie.hitFlashSeconds - deltaSeconds);
     zombie.attackCooldownSeconds = Math.max(
       0,
@@ -4239,17 +4372,12 @@ export function isProjectileBlockedByObstacle(
   endX: number,
   endY: number,
 ): boolean {
-  const obstacles = getArenaObstacles(
-    state.arenaWidth,
-    state.arenaHeight,
-    getMilitaryCollisionObstacles(state),
-  );
-  return obstacles.some((obstacle) =>
-    segmentIntersectsRectangle(
-      { x: projectile.x, y: projectile.y },
-      { x: endX, y: endY },
-      obstacle,
-      projectile.radius,
-    ),
-  );
+  return findArenaProjectileHit(
+    state,
+    projectile,
+    projectile.x,
+    projectile.y,
+    endX,
+    endY,
+  ) !== undefined;
 }

@@ -376,8 +376,12 @@ function drawWireBody(
   });
 }
 
-function drawTurretBody(context: CanvasRenderingContext2D, object: AbandonedTurretVisual): void {
+function drawTurretBody(
+  context: CanvasRenderingContext2D,
+  object: AbandonedTurretVisual,
+): void {
   const { width: w, height: h } = object;
+  const needsRevival = object.state === 'broken' || object.state === 'revive-ready';
   withObjectTransform(context, object, () => {
     drawShadow(context, w, h);
     if (object.state === 'destroyed') {
@@ -388,8 +392,13 @@ function drawTurretBody(context: CanvasRenderingContext2D, object: AbandonedTurr
     }
     fillRounded(context, -w * 0.42, -h * 0.12, w * 0.84, h * 0.52, 5, '#303C35');
     strokeRounded(context, -w * 0.42, -h * 0.12, w * 0.84, h * 0.52, 5, '#1E2A24', 1.8);
-    ellipse(context, 0, h * 0.12, w * 0.34, h * 0.2, '#65705A');
+    ellipse(context, 0, h * 0.12, w * 0.34, h * 0.2,
+      needsRevival ? '#A48748' : '#65705A');
     ellipse(context, 0, h * 0.12, w * 0.25, h * 0.13, '#303D34');
+    if (needsRevival) {
+      fillRounded(context, -w * 0.29, h * 0.25, w * 0.58, h * 0.09, 2, '#E0B54E');
+      line(context, -w * 0.2, h * 0.29, w * 0.2, h * 0.29, '#3F3827', 1.2);
+    }
     withMilitaryCanvasState(context, () => {
       context.translate(0, -h * 0.12);
       context.rotate(object.facingAngle);
@@ -398,18 +407,18 @@ function drawTurretBody(context: CanvasRenderingContext2D, object: AbandonedTurr
       fillRounded(context, w * 0.16, -h * 0.25, w * 0.48, h * 0.11, 2, '#29352E');
       fillRounded(context, w * 0.54, -h * 0.23, w * 0.12, h * 0.07, 1, '#A19B7D');
       line(context, -w * 0.18, -h * 0.29, -w * 0.1, -h * 0.42, '#A99B73', 1.5);
-      if (object.state === 'broken' || object.state === 'revive-ready') {
-        line(context, -w * 0.2, -h * 0.04, -w * 0.34, h * 0.11, '#B58B56', 1.6);
+      if (needsRevival) {
+        line(context, -w * 0.2, -h * 0.04, -w * 0.34, h * 0.11, '#F1C45C', 2);
       }
     });
     const indicator = object.state === 'broken'
-      ? '#594A38'
+      ? '#F1C45C'
       : object.state === 'revive-ready' || object.state === 'reviving'
         ? '#B99A55'
         : object.state === 'damaged'
           ? '#89564A'
           : '#778866';
-    ellipse(context, 0, -h * 0.03, 3, 2.5, indicator);
+    ellipse(context, 0, -h * 0.03, needsRevival ? 4 : 3, 3, indicator);
     if (object.state === 'reviving') {
       const progress = clamp01(object.reviveProgress ?? 0);
       context.strokeStyle = '#C5A865';

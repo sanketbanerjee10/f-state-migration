@@ -56,6 +56,12 @@ const TOUCH_CONTROLS_HINTS: Record<GameSettings['touchControls'], string> = {
   never: 'touchNeverHint',
 };
 
+const formatSensitivityPercent = (
+  value: number,
+  min: number,
+  max: number,
+) => `${Math.round(1 + ((value - min) / (max - min)) * 99)}%`;
+
 export function GameSettingsPanel({
   settings,
   error,
@@ -278,11 +284,11 @@ export function GameSettingsPanel({
                   <div className="settings-card-heading">
                     <span className="settings-card-icon">◫</span>
                     <div>
-                      <h3>Survival renderer</h3>
-                      <p>Choose 2D or the 3D vertical slice</p>
+                      <h3>Game renderer</h3>
+                      <p>Choose 2D or 3D for Survival and Campaign</p>
                     </div>
                   </div>
-                  <div className="settings-choice-row" role="group" aria-label="Survival renderer">
+                  <div className="settings-choice-row" role="group" aria-label="Game renderer">
                     {([
                       ['2d', '2D'],
                       ['3d', '3D'],
@@ -299,18 +305,33 @@ export function GameSettingsPanel({
                     ))}
                   </div>
                   <p className="settings-card-footnote">
-                    Campaign and Siege always use 2D.
+                    Siege always uses 2D.
                   </p>
                   {settings.arenaRenderer === '3d' && (
-                    <div className="settings-choice-row" style={{ marginTop: 12 }}>
-                      <label>
-                        Mouse sensitivity
+                    <div className="settings-sensitivity-controls">
+                      <label className="settings-range settings-sensitivity-range">
+                        <span>
+                          Mouse sensitivity
+                          <output>
+                            {formatSensitivityPercent(
+                              settings.mouseSensitivity,
+                              0.0005,
+                              0.02,
+                            )}
+                          </output>
+                        </span>
                         <input
                           type="range"
                           min="0.0005"
                           max="0.02"
                           step="0.0005"
                           value={settings.mouseSensitivity}
+                          aria-label="Mouse sensitivity"
+                          aria-valuetext={formatSensitivityPercent(
+                            settings.mouseSensitivity,
+                            0.0005,
+                            0.02,
+                          )}
                           onChange={(event) =>
                             onChange({
                               ...settings,
@@ -319,14 +340,29 @@ export function GameSettingsPanel({
                           }
                         />
                       </label>
-                      <label>
-                        Touch turn sensitivity
+                      <label className="settings-range settings-sensitivity-range">
+                        <span>
+                          Touch turn sensitivity
+                          <output>
+                            {formatSensitivityPercent(
+                              settings.touchTurnSensitivity,
+                              0.001,
+                              0.02,
+                            )}
+                          </output>
+                        </span>
                         <input
                           type="range"
                           min="0.001"
                           max="0.02"
                           step="0.001"
                           value={settings.touchTurnSensitivity}
+                          aria-label="Touch turn sensitivity"
+                          aria-valuetext={formatSensitivityPercent(
+                            settings.touchTurnSensitivity,
+                            0.001,
+                            0.02,
+                          )}
                           onChange={(event) =>
                             onChange({
                               ...settings,

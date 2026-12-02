@@ -27,7 +27,9 @@ describe('ArenaRendererSettings', () => {
     })).toBe('3d');
   });
 
-  it('always resolves Campaign to 2D', () => {
-    expect(resolveArenaRendererMode('level', '3d')).toBe('2d');
+  it('honors the renderer preference for campaign and survival', () => {
+    expect(resolveArenaRendererMode('level', '3d')).toBe('3d');
+    expect(resolveArenaRendererMode('level', '2d')).toBe('2d');
+    expect(resolveArenaRendererMode('survival', '3d')).toBe('3d');
   });
 });

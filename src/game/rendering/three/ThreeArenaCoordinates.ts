@@ -29,3 +29,7 @@ export function worldToSimulation(
 export function getThreeFacingRotation(simulationAimAngle: number): number {
   return -simulationAimAngle;
 }
+
+export function getThreeZombieFacingRotation(simulationAimAngle: number): number {
+  return Math.PI / 2 - simulationAimAngle;
+}

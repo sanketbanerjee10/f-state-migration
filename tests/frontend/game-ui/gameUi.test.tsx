@@ -182,6 +182,10 @@ vi.mock('@/game/core/GameEngine', () => {
       start = vi.fn();
       pause = vi.fn();
       resume = vi.fn();
+      focusInput = vi.fn(() =>
+        document.querySelector<HTMLCanvasElement>('.game-canvas')?.focus(),
+      );
+      requestPointerLock = vi.fn(() => true);
       destroy = vi.fn();
       resize = vi.fn();
       setKeyBindings = vi.fn();
@@ -234,12 +238,13 @@ vi.mock('react-i18next', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/game/GameMenuOverlay', () => ({
-  GameMenuOverlay: ({ mode, settings, onSettingsChange, onStart, onStartTutorial, onResume, onRestart, onReturnToMenu }: any) => (
+  GameMenuOverlay: ({ mode, settings, onSettingsChange, onStart, onStartTutorial, onOpenSiege, onResume, onRestart, onReturnToMenu }: any) => (
     <section data-testid={`game-menu-${mode}`}>
       {mode === 'main' ? (
         <>
           <button type="button" onClick={() => onStart('survival')}>Start survival</button>
           <button type="button" onClick={onStartTutorial}>Start tutorial</button>
+          <button type="button" onClick={onOpenSiege}>Open Siege</button>
         </>
       ) : (
         <>
@@ -264,6 +269,15 @@ vi.mock('@/components/game/GameMenuOverlay', () => ({
         Pause Q
       </button>
     </section>
+  ),
+}));
+
+vi.mock('@/components/game/SiegeGame', () => ({
+  SiegeGame: ({ onExit, onGameStart }: { onExit: () => void; onGameStart: () => void }) => (
+    <>
+      <button type="button" onClick={onGameStart}>Start Siege</button>
+      <button type="button" onClick={onExit}>Exit Siege</button>
+    </>
   ),
 }));
 
@@ -476,6 +490,22 @@ afterEach(async () => {
 });
 
 describe('game UI scenarios', () => {
+  it('switches between menu and gameplay music when entering and exiting Siege', async () => {
+    const { audio } = await mountGame();
+    expect(audio.startMenuMusic).toHaveBeenCalledOnce();
+    expect(audio.startGameplay).not.toHaveBeenCalled();
+
+    await clickButton('Open Siege');
+    expect(audio.startGameplay).not.toHaveBeenCalled();
+    expect(audio.startMenuMusic).toHaveBeenCalledOnce();
+
+    await clickButton('Start Siege');
+    expect(audio.startGameplay).toHaveBeenCalledOnce();
+
+    await clickButton('Exit Siege');
+    expect(audio.startMenuMusic).toHaveBeenCalledTimes(2);
+  });
+
   it('shows only the sign-in action for a guest player', async () => {
     const onSignIn = vi.fn();
     await render(
@@ -1075,6 +1105,8 @@ describe('game UI scenarios', () => {
 
     expect(engine.reset).toHaveBeenCalledWith('survival', null, 0, false, undefined, 0);
     expect(engine.resume).toHaveBeenCalledOnce();
+    expect(engine.focusInput).toHaveBeenCalledOnce();
+    expect(engine.requestPointerLock).toHaveBeenCalledOnce();
     expect(audio.startGameplay).toHaveBeenCalledOnce();
     expect(container?.querySelector('[data-testid="game-menu-main"]')).toBeNull();
     expect(container?.querySelector('canvas')?.classList.contains('game-canvas-playing')).toBe(true);
@@ -1116,6 +1148,8 @@ describe('game UI scenarios', () => {
 
     await clickButton('Resume run');
     expect(engine.resume).toHaveBeenCalledTimes(2);
+    expect(engine.focusInput).toHaveBeenCalledTimes(2);
+    expect(engine.requestPointerLock).toHaveBeenCalledTimes(2);
     expect(audio.resumeGameplay).toHaveBeenCalledOnce();
     expect(container?.querySelector('[data-testid="game-menu-pause"]')).toBeNull();
     expect(document.activeElement).toBe(container?.querySelector('canvas'));

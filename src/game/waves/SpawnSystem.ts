@@ -5,7 +5,7 @@ import {
 import type { GameState, ZombieType } from '../core/GameState';
 import { GAME_VISUAL_CONFIG } from '../rendering/VisualConfig';
 import { getArenaCollisionObstacles } from '../arena/ArenaSystem';
-import { SPAWN_FRACTIONS, WAVE_SPAWN_CONFIG } from '../core/GameConfig';
+import { WAVE_SPAWN_CONFIG } from '../core/GameConfig';
 
 export { WAVE_SPAWN_CONFIG } from '../core/GameConfig';
 
@@ -42,6 +42,9 @@ interface SpawnCandidate {
   readonly y: number;
 }
 
+const INTERIOR_SPAWN_FRACTIONS = [0.18, 0.34, 0.5, 0.66, 0.82] as const;
+const EDGE_SPAWN_FRACTIONS = [0.2, 0.5, 0.8] as const;
+
 function getSpawnCandidates(
   state: GameState,
   radius: number,
@@ -49,7 +52,16 @@ function getSpawnCandidates(
   const inset = radius + 8;
   const candidates: SpawnCandidate[] = [];
 
-  for (const fraction of SPAWN_FRACTIONS) {
+  for (const yFraction of INTERIOR_SPAWN_FRACTIONS) {
+    for (const xFraction of INTERIOR_SPAWN_FRACTIONS) {
+      candidates.push({
+        index: candidates.length,
+        x: state.arenaWidth * xFraction,
+        y: state.arenaHeight * yFraction,
+      });
+    }
+  }
+  for (const fraction of EDGE_SPAWN_FRACTIONS) {
     const y = Math.max(
       inset,
       Math.min(state.arenaHeight - inset, state.arenaHeight * fraction),
@@ -59,7 +71,7 @@ function getSpawnCandidates(
       { index: candidates.length + 1, x: state.arenaWidth - inset, y },
     );
   }
-  for (const fraction of SPAWN_FRACTIONS) {
+  for (const fraction of EDGE_SPAWN_FRACTIONS) {
     const x = Math.max(
       inset,
       Math.min(state.arenaWidth - inset, state.arenaWidth * fraction),

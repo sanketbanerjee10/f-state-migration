@@ -10,6 +10,145 @@ import {
   line,
   withCanvasState,
 } from './IndustrialCanvas';
+import { getIndustrialGroundTileLayout } from '../../../../arena/IndustrialArenaGroundTiles';
+
+const GROUND_TILE_COLORS = {
+  concreteSlab: '#414A47',
+  gravel: '#303A38',
+  haulRoadCorner: '#363D3B',
+  haulRoadPlate: '#47504D',
+  haulRoadStraight: '#363D3B',
+  haulRoadT: '#363D3B',
+  mud: '#302F28',
+} as const;
+
+export function drawIndustrialGroundTiles(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+): void {
+  const tiles = getIndustrialGroundTileLayout(width, height);
+  for (let index = 0; index < tiles.length; index += 1) {
+    const tile = tiles[index]!;
+    const x = tile.x + (width - tile.width) / 2;
+    const y = tile.z + (height - tile.depth) / 2;
+    const centerX = x + tile.width / 2;
+    const centerY = y + tile.depth / 2;
+    const inset = Math.max(0.5, Math.min(tile.width, tile.depth) * 0.012);
+
+    context.fillStyle = GROUND_TILE_COLORS[tile.type];
+    context.fillRect(
+      x + inset,
+      y + inset,
+      tile.width - inset * 2,
+      tile.depth - inset * 2,
+    );
+    context.strokeStyle = 'rgba(11, 18, 19, 0.58)';
+    context.lineWidth = 1;
+    context.strokeRect(
+      x + inset,
+      y + inset,
+      tile.width - inset * 2,
+      tile.depth - inset * 2,
+    );
+
+    if (tile.type === 'concreteSlab') {
+      drawConcreteSeam(
+        context,
+        x + tile.width * 0.18,
+        centerY,
+        x + tile.width * 0.82,
+        centerY,
+      );
+      line(
+        context,
+        x + tile.width * 0.5,
+        y + tile.depth * 0.2,
+        x + tile.width * 0.5,
+        y + tile.depth * 0.8,
+        'rgba(196, 199, 183, 0.09)',
+        0.8,
+      );
+    } else if (tile.type === 'gravel') {
+      for (let mark = 0; mark < 7; mark += 1) {
+        const seed = index * 37 + mark * 53;
+        const markX = x + tile.width * (0.12 + ((seed * 17) % 76) / 100);
+        const markY = y + tile.depth * (0.12 + ((seed * 29) % 76) / 100);
+        ellipse(
+          context,
+          markX,
+          markY,
+          1.1 + (mark % 2) * 0.6,
+          0.8,
+          'rgba(172, 173, 151, 0.24)',
+        );
+      }
+    } else if (tile.type === 'mud') {
+      ellipse(
+        context,
+        centerX,
+        centerY,
+        tile.width * 0.27,
+        tile.depth * 0.16,
+        'rgba(12, 19, 17, 0.36)',
+        (index % 3) * 0.24,
+      );
+      if (tile.puddle) {
+        ellipse(
+          context,
+          centerX + tile.width * 0.08,
+          centerY - tile.depth * 0.04,
+          tile.width * 0.2,
+          tile.depth * 0.095,
+          'rgba(87, 118, 116, 0.48)',
+          -0.18,
+        );
+        line(
+          context,
+          centerX - tile.width * 0.06,
+          centerY - tile.depth * 0.055,
+          centerX + tile.width * 0.14,
+          centerY - tile.depth * 0.055,
+          'rgba(196, 208, 192, 0.25)',
+          1,
+        );
+      }
+    } else if (tile.type === 'haulRoadPlate') {
+      drawGrate(
+        context,
+        x + tile.width * 0.22,
+        y + tile.depth * 0.22,
+        tile.width * 0.56,
+        tile.depth * 0.56,
+        true,
+      );
+    } else {
+      withCanvasState(context, () => {
+        context.translate(centerX, centerY);
+        context.rotate(tile.rotationY);
+        context.strokeStyle = 'rgba(218, 174, 101, 0.56)';
+        context.lineWidth = 1.5;
+        context.lineCap = 'round';
+        context.setLineDash([7, 7]);
+        context.beginPath();
+        if (tile.type === 'haulRoadStraight') {
+          context.moveTo(-tile.width * 0.45, 0);
+          context.lineTo(tile.width * 0.45, 0);
+        } else if (tile.type === 'haulRoadCorner') {
+          context.moveTo(0, -tile.depth * 0.45);
+          context.quadraticCurveTo(0, 0, tile.width * 0.45, 0);
+        } else {
+          context.moveTo(-tile.width * 0.45, 0);
+          context.lineTo(tile.width * 0.45, 0);
+          context.moveTo(0, 0);
+          context.lineTo(0, tile.depth * 0.45);
+        }
+        context.stroke();
+        context.setLineDash([]);
+      });
+    }
+  }
+}
 
 function drawFloorBase(
   context: CanvasRenderingContext2D,
@@ -194,6 +333,7 @@ export function drawIndustrialFloor(
 
   withCanvasState(context, () => {
     drawFloorBase(context, width, height);
+    drawIndustrialGroundTiles(context, width, height);
     drawDrainage(context, width, height);
     drawPipeAndCableRoutes(context, width, height);
     drawMaintenancePanels(context, width, height);

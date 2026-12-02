@@ -15,9 +15,14 @@ function hasSiegeRequest(): boolean {
 
 export function GamePage() {
   const [siegeModeOpen, setSiegeModeOpen] = useState(hasSiegeRequest);
+  const [siegeGameplayActive, setSiegeGameplayActive] = useState(false);
 
   useEffect(() => {
-    const handlePopState = () => setSiegeModeOpen(hasSiegeRequest());
+    const handlePopState = () => {
+      const siegeRequested = hasSiegeRequest();
+      setSiegeModeOpen(siegeRequested);
+      if (!siegeRequested) setSiegeGameplayActive(false);
+    };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
@@ -30,13 +35,22 @@ export function GamePage() {
   const closeSiege = () => {
     clearSiegeNavigationState();
     setSiegeModeOpen(false);
+    setSiegeGameplayActive(false);
   };
 
   return (
     <main className="game-screen" data-testid="game-page">
       <GamePlayerAuthProvider>
-        <GameCanvas onOpenSiege={openSiege} />
-        {siegeModeOpen && <SiegeGame onExit={closeSiege} />}
+        <GameCanvas
+          onOpenSiege={openSiege}
+          siegeGameplayActive={siegeGameplayActive}
+        />
+        {siegeModeOpen && (
+          <SiegeGame
+            onExit={closeSiege}
+            onGameStart={() => setSiegeGameplayActive(true)}
+          />
+        )}
       </GamePlayerAuthProvider>
     </main>
   );

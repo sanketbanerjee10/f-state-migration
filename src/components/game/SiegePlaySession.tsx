@@ -6,6 +6,7 @@ import { computeZones, type ControlZones } from '@/game/core/TouchControlGeometr
 import { getSiegeStars } from '@/game/siege/SiegeProgress';
 import { formatSiegeCount } from '@/game/siege/SiegeFormatting';
 import { SiegeEngine, type SiegeRunResult, type SiegeRuntimeState } from '@/game/siege/SiegeEngine';
+import { SiegeThreeRenderer } from '@/game/siege/SiegeThreeRenderer';
 import { GamePauseButton } from './GamePauseButton';
 import { positionFloatingStick } from './GameTouchControls';
 import type { SiegePauseView } from './SiegeRunOverlays';
@@ -83,9 +84,17 @@ export function SiegePlaySession({
     if (!canvas) return;
 
     let engine: SiegeEngine;
+    let renderer: SiegeThreeRenderer | null = null;
+    try {
+      renderer = new SiegeThreeRenderer(canvas, run.level);
+    } catch (error) {
+      console.error('Unable to initialize the Siege 3D renderer; using the 2D fallback.', error);
+    }
+
     try {
       engine = new SiegeEngine({
         canvas,
+        renderer: renderer ?? undefined,
         data: run.data,
         level: run.level,
         onState: setRuntime,
@@ -93,6 +102,7 @@ export function SiegePlaySession({
         onPauseRequest: () => engineRef.current?.pause(),
       });
     } catch (error) {
+      renderer?.dispose();
       const message = error instanceof Error ? error.message : String(error);
       setEngineError(message);
       console.error('Unable to start the Siege game engine.', error);

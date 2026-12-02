@@ -1,5 +1,6 @@
 import {
   createZombie,
+  triggerZombieVisualAction,
   type GameState,
   type ZombieEntity,
 } from '../core/GameState';
@@ -54,6 +55,7 @@ export function updateScreamerAbilities(
     if (screamer.specialCooldownSeconds > 0) continue;
 
     if (spawnScreamerSupport(state, screamer)) {
+      triggerZombieVisualAction(screamer, 'scream', 0.9);
       screamer.specialCooldownSeconds = SCREAMER_CONFIG.summonIntervalSeconds;
       state.impacts.push({
         id: state.nextEntityId++,
