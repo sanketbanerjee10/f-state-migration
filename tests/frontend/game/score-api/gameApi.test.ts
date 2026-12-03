@@ -12,6 +12,8 @@ import {
   saveGamePlayerSiegeProgress,
   saveGamePlayerAvatar,
   submitGameScore,
+  getSiegeImpossibleLeaderboard,
+  submitSiegeImpossibleScore,
 } from '@/lib/gameApi';
 import {
   clearGamePlayerBestScoreCache,
@@ -113,6 +115,59 @@ describe('game API', () => {
       survivalTime: 67,
     });
     expect(options.credentials).toBe('include');
+  });
+
+  it('submits a Siege Impossible score to its dedicated authenticated endpoint', async () => {
+    const response = {
+      message: 'New Siege Impossible personal best recorded.',
+      scoreReference: 'siege-score-reference',
+      isPersonalBest: true,
+    };
+    const fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(response), {
+        status: 201,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetch);
+
+    await expect(submitSiegeImpossibleScore(250)).resolves.toEqual(response);
+    expect(fetch.mock.calls[0]?.[0]).toBe('/api/game/siege/impossible-scores');
+    expect(fetch.mock.calls[0]?.[1]).toMatchObject({
+      method: 'POST',
+      body: JSON.stringify({ score: 250 }),
+      credentials: 'include',
+    });
+  });
+
+  it('rejects invalid Siege Impossible scores before making a request', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+
+    await expect(submitSiegeImpossibleScore(-1)).rejects.toThrow(RangeError);
+    await expect(submitSiegeImpossibleScore(1.5)).rejects.toThrow(RangeError);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('loads the Siege Impossible leaderboard with requested pagination', async () => {
+    const page = {
+      items: [{ playerName: 'Aster', avatar, score: 250, createdAt: bestScore.createdAt }],
+      total: 1,
+      limit: 10,
+      offset: 20,
+    };
+    const fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(page), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetch);
+
+    await expect(getSiegeImpossibleLeaderboard({ limit: 10, offset: 20 })).resolves.toEqual(page);
+    expect(fetch.mock.calls[0]?.[0]).toBe(
+      '/api/game/siege/impossible-leaderboard?limit=10&offset=20',
+    );
   });
 
   it.each(GAME_PLAYER_AVATAR_STYLES)('renders the %s DiceBear style to a local SVG', (style) => {

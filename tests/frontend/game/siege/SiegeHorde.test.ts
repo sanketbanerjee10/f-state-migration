@@ -1,12 +1,44 @@
 import { describe, expect, it } from 'vitest';
 import {
+  advanceSiegeHordeSpawns,
   advanceSiegeHordeDeaths,
   applySiegeHordeDamage,
   createSiegeHordeVisuals,
   hasSiegeHordeDeathAnimation,
+  synchronizeSiegeHordeVisuals,
+  SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS,
 } from '../../../../src/game/siege/SiegeHorde';
 
 describe('Siege horde visuals', () => {
+  it('advances newly spawned zombies into their full-size state', () => {
+    const visuals = createSiegeHordeVisuals([{ kind: 'walker', count: 2 }]);
+    expect(visuals.every(({ spawnElapsed }) => spawnElapsed === 0)).toBe(true);
+
+    advanceSiegeHordeSpawns(visuals, SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS / 2);
+    expect(visuals.every(({ spawnElapsed }) => spawnElapsed > 0)).toBe(true);
+    expect(visuals.every(({ spawnElapsed }) => spawnElapsed < SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS))
+      .toBe(true);
+
+    advanceSiegeHordeSpawns(visuals, SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS);
+    expect(visuals.every(({ spawnElapsed }) =>
+      spawnElapsed === SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS,
+    )).toBe(true);
+  });
+
+  it('resynchronizes visuals to a recalculated horde without restarting their spawn', () => {
+    const visuals = createSiegeHordeVisuals([{ kind: 'walker', count: 3 }]);
+    advanceSiegeHordeSpawns(visuals, 0.4);
+
+    synchronizeSiegeHordeVisuals(visuals, [
+      { kind: 'runner', count: 2 },
+      { kind: 'brute', count: 5 },
+    ]);
+
+    expect(visuals.reduce((sum, visual) => sum + visual.remainingCount, 0)).toBe(7);
+    expect(visuals.map(({ type }) => type)).toEqual(['runner', 'brute', 'brute']);
+    expect(visuals.every(({ spawnElapsed }) => spawnElapsed === 0.4)).toBe(true);
+  });
+
   it('keeps visible survivors synchronized with large logical hordes', () => {
     const visuals = createSiegeHordeVisuals([{ kind: 'walker', count: 48 }]);
     expect(visuals).toHaveLength(30);

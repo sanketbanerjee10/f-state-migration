@@ -12,6 +12,7 @@ import {
   getSiegeGateWidth,
   getSiegeGateY,
   getSiegeGatePreviewIndex,
+  getSiegeGateQueueRange,
   getSiegeTimedGateY,
   getSiegeKeyboardMovementX,
   getSiegeHordeWins,
@@ -134,6 +135,13 @@ describe('Siege engine controls', () => {
     expect(getSiegeGatePreviewIndex(1.99, 2)).toBe(0);
     expect(getSiegeGatePreviewIndex(2, 2)).toBe(1);
     expect(getSiegeGatePreviewIndex(4.5, 2)).toBe(2);
+  });
+
+  it('keeps three gate rows in the queue and adds the fourth when the first is reached', () => {
+    expect(getSiegeGateQueueRange(0, 8)).toEqual({ startIndex: 0, endIndex: 3 });
+    expect(getSiegeGateQueueRange(1, 8)).toEqual({ startIndex: 1, endIndex: 4 });
+    expect(getSiegeGateQueueRange(6, 8)).toEqual({ startIndex: 6, endIndex: 8 });
+    expect(getSiegeGateQueueRange(8, 8)).toEqual({ startIndex: 8, endIndex: 8 });
   });
 
   it('keeps gate scrolling slower than free player movement', () => {

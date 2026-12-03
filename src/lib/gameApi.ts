@@ -70,6 +70,24 @@ export interface GameLeaderboardPage {
   offset: number;
 }
 
+export type SiegeImpossibleLeaderboardEntry = Pick<
+  GameLeaderboardEntry,
+  'playerName' | 'avatar' | 'score' | 'createdAt'
+>;
+
+export interface SiegeImpossibleLeaderboardPage {
+  items: SiegeImpossibleLeaderboardEntry[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface SiegeImpossibleScoreSubmissionResponse {
+  message: string;
+  scoreReference: string;
+  isPersonalBest: boolean;
+}
+
 export interface GamePlayerBestScoreResponse {
   bestScore: GameLeaderboardEntry | null;
 }
@@ -124,6 +142,32 @@ export async function submitGameScore(
     || !isGameLeaderboardEntry(response.bestScore)
   ) {
     throw new Error('The game score service returned an invalid best-score response.');
+  }
+  return response;
+}
+
+export async function submitSiegeImpossibleScore(
+  score: number,
+  options?: CustomFetchOptions,
+): Promise<SiegeImpossibleScoreSubmissionResponse> {
+  if (!Number.isSafeInteger(score) || score < 0 || score > 1_000_000_000) {
+    throw new RangeError('Siege Impossible score must be a non-negative integer within the score cap.');
+  }
+  const response = await customFetch<SiegeImpossibleScoreSubmissionResponse>(
+    '/api/game/siege/impossible-scores',
+    {
+      ...options,
+      method: 'POST',
+      skipAuthToken: true,
+      body: JSON.stringify({ score }),
+    },
+  );
+  if (
+    typeof response.message !== 'string'
+    || typeof response.scoreReference !== 'string'
+    || typeof response.isPersonalBest !== 'boolean'
+  ) {
+    throw new Error('The game score service returned an invalid Siege Impossible score response.');
   }
   return response;
 }
@@ -235,6 +279,23 @@ export async function getGameLeaderboard(
   });
 }
 
+export async function getSiegeImpossibleLeaderboard(
+  params: GameLeaderboardParams = {},
+  options?: CustomFetchOptions,
+): Promise<SiegeImpossibleLeaderboardPage> {
+  const query = new URLSearchParams({
+    limit: String(params.limit ?? DEFAULT_LEADERBOARD_LIMIT),
+    offset: String(params.offset ?? DEFAULT_LEADERBOARD_OFFSET),
+  });
+  return customFetch<SiegeImpossibleLeaderboardPage>(
+    `/api/game/siege/impossible-leaderboard?${query}`,
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
+}
+
 export async function getGamePlayerBestScore(
   options?: CustomFetchOptions,
 ): Promise<GamePlayerBestScoreResponse> {
@@ -271,6 +332,21 @@ export function useGameLeaderboard(
 ) {
   return useQuery({
     ...getGameLeaderboardQueryOptions(params),
+    enabled,
+  });
+}
+
+export function useSiegeImpossibleLeaderboard(
+  params: GameLeaderboardParams = {},
+  enabled = true,
+) {
+  const normalizedParams = {
+    limit: params.limit ?? DEFAULT_LEADERBOARD_LIMIT,
+    offset: params.offset ?? DEFAULT_LEADERBOARD_OFFSET,
+  };
+  return useQuery({
+    queryKey: ['game', 'siege-impossible-leaderboard', normalizedParams] as const,
+    queryFn: ({ signal }) => getSiegeImpossibleLeaderboard(normalizedParams, { signal }),
     enabled,
   });
 }

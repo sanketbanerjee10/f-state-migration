@@ -82,9 +82,14 @@ export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
 
       const navigation = getSiegeNavigationState(window.location.search);
       if (navigation?.screen === 'levels') {
-        setSiegeNavigationState(navigation);
         setSelectedDifficulty(navigation.difficulty);
-        setScreen('levels');
+        if (navigation.difficulty === 'impossible') {
+          setSiegeNavigationState({ screen: 'difficulty' });
+          setScreen('difficulty');
+        } else {
+          setSiegeNavigationState(navigation);
+          setScreen('levels');
+        }
       }
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : String(error));
@@ -113,7 +118,12 @@ export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
       setSelectedDifficulty(navigation.difficulty);
       if (navigation.screen === 'levels') {
         setActiveRun(null);
-        setScreen('levels');
+        if (navigation.difficulty === 'impossible') {
+          setSiegeNavigationState({ screen: 'difficulty' });
+          setScreen('difficulty');
+        } else {
+          setScreen('levels');
+        }
       }
     };
 
@@ -121,17 +131,21 @@ export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [difficultyData]);
 
-  const showLevelSelection = (difficulty: SiegeDifficulty) => {
-    setSiegeNavigationState({ screen: 'levels', difficulty });
-    setSelectedDifficulty(difficulty);
-    setActiveRun(null);
-    setScreen('levels');
-  };
-
   const returnToDifficultySelection = () => {
     setSiegeNavigationState({ screen: 'difficulty' });
     setActiveRun(null);
     setScreen('difficulty');
+  };
+
+  const showLevelSelection = (difficulty: SiegeDifficulty) => {
+    if (difficulty === 'impossible') {
+      returnToDifficultySelection();
+      return;
+    }
+    setSiegeNavigationState({ screen: 'levels', difficulty });
+    setSelectedDifficulty(difficulty);
+    setActiveRun(null);
+    setScreen('levels');
   };
 
   const startLevel = useCallback((difficulty: SiegeDifficulty, level: SiegeLevel) => {
@@ -149,6 +163,20 @@ export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
     setScreen('playing');
     onGameStart();
   }, [difficultyData, onGameStart]);
+
+  const handleDifficultySelect = useCallback((difficulty: SiegeDifficulty) => {
+    if (difficulty !== 'impossible') {
+      showLevelSelection(difficulty);
+      return;
+    }
+    const data = difficultyData?.impossible;
+    const level = data?.levels[0];
+    if (!data || !level) {
+      setLoadError('Impossible mode does not contain a playable level.');
+      return;
+    }
+    startLevel(difficulty, level);
+  }, [difficultyData, startLevel]);
 
   const recordRun = useCallback((run: ActiveSiegeRun, result: SiegeRunResult) => {
     if (!result.won) return;
@@ -219,7 +247,7 @@ export function SiegeGame({ onExit, onGameStart }: SiegeGameProps) {
             }
             onExit={onExit}
             onRetry={() => void loadContent()}
-            onDifficultySelect={showLevelSelection}
+            onDifficultySelect={handleDifficultySelect}
             onLevelSelect={startLevel}
           />
         )}

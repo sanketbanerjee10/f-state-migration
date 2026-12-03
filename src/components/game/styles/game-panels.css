@@ -5049,6 +5049,18 @@ button.settings-key-row:hover {
   line-height: 1.5;
 }
 
+.game-leaderboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.game-leaderboard-tabs button[aria-pressed='true'] {
+  border-color: rgb(var(--ah-pink-rgb) / 68%);
+  background: rgb(var(--ah-purple-rgb) / 28%);
+}
+
 .game-leaderboard-table-wrap {
   min-height: 0;
   flex: 1;

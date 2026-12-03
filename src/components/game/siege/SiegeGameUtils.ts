@@ -22,6 +22,10 @@ export function getInitialRuntimeState(run: ActiveSiegeRun): SiegeRuntimeState {
   return {
     phase: 'running',
     troops: getStartingTroops(run.data, run.level),
+    score: 0,
+    sectionsCompleted: 0,
+    gatesCleared: 0,
+    zombiesKilled: 0,
     playerX: 0,
     playerY: 0,
     sectionIndex: 0,

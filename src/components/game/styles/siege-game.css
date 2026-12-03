@@ -397,6 +397,17 @@
   font-weight: 900;
 }
 
+.game-siege-troop-count .game-siege-score-value {
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid rgb(var(--ah-lavender-rgb) / 30%);
+}
+
+.game-phase-panel.game-siege-impossible-summary .afterhours-run-summary__personal-best {
+  color: var(--ah-pink);
+  font-weight: 800;
+}
+
 .game-siege-touch-controls .siege-joystick-proxy {
   display: none;
 }

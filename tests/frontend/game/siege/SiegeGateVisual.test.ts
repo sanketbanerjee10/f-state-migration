@@ -1,11 +1,60 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment jsdom
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import * as THREE from 'three';
 import {
+  SiegeGateVisual,
+  getSiegeGatePostBoundaries,
   getSiegeGateVisualColor,
   getSiegeGateVisualTier,
   getSiegeGateVisualType,
 } from '../../../../src/game/siege/SiegeGateVisual';
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe('Siege gate visual mapping', () => {
+  it('places ground arrows above the road tile surface', () => {
+    const context = {
+      clearRect: vi.fn(),
+      measureText: vi.fn((text: string) => ({ width: text.length * 100 })),
+      strokeText: vi.fn(),
+      fillText: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
+
+    const visual = new SiegeGateVisual({
+      type: 'add',
+      text: '+5',
+      color: '#4fbf7f',
+      tier: 1,
+      width: 3,
+    });
+
+    try {
+      const guide = visual.group.children.find((child) =>
+        child instanceof THREE.Mesh && child.position.z === -3.5,
+      );
+      expect(guide).toBeInstanceOf(THREE.Mesh);
+      expect(guide?.position.y).toBeGreaterThan(0.182);
+    } finally {
+      visual.dispose();
+    }
+  });
+
+  it('omits posts inside a gate that spans multiple lanes', () => {
+    expect(getSiegeGatePostBoundaries([{ lane: 0, span: 3 }], 3)).toEqual([0, 3]);
+    expect(getSiegeGatePostBoundaries([{ lane: 1, span: 2 }], 4)).toEqual([0, 1, 3, 4]);
+  });
+
+  it('keeps posts between separate gates and at their edges', () => {
+    expect(getSiegeGatePostBoundaries([
+      { lane: 0, span: 2 },
+      { lane: 2, span: 1 },
+    ], 3)).toEqual([0, 2, 3]);
+  });
+
   it('uses distinct styles for the core arithmetic operations', () => {
     expect(getSiegeGateVisualType('add', 5)).toBe('add');
     expect(getSiegeGateVisualType('mul', 2)).toBe('multiply');
@@ -37,5 +86,40 @@ describe('Siege gate visual mapping', () => {
     expect(getSiegeGateVisualTier('mul', 1.4)).toBe(1);
     expect(getSiegeGateVisualTier('mul', 1.5)).toBe(2);
     expect(getSiegeGateVisualTier('mul', 3)).toBe(3);
+  });
+});
+
+describe('Siege mystery gate labels', () => {
+  it('flips from the mystery marker to the revealed value', () => {
+    const drawnTexts: string[] = [];
+    const context = {
+      clearRect: vi.fn(),
+      measureText: vi.fn((text: string) => ({ width: text.length * 100 })),
+      strokeText: vi.fn((text: string) => drawnTexts.push(text)),
+      fillText: vi.fn((text: string) => drawnTexts.push(text)),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
+
+    const visual = new SiegeGateVisual({
+      type: 'neutral',
+      text: '?',
+      color: '#8794a3',
+      tier: 1,
+      width: 3,
+    }, 2);
+
+    try {
+      expect(visual.group.userData.gateIndex).toBe(2);
+      expect(drawnTexts).toContain('?');
+      visual.revealLabel('+10');
+      visual.collect();
+      visual.update(0.1, 0.1);
+      expect(drawnTexts).not.toContain('+10');
+
+      visual.update(0.1, 0.2);
+      expect(drawnTexts).toContain('+10');
+    } finally {
+      visual.dispose();
+    }
   });
 });

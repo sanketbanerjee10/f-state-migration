@@ -4,6 +4,10 @@ import { DualJoystickInput } from '@/game/core/DualJoystickInput';
 import { resolveTouchControlsInputMode } from '@/game/core/GameSettings';
 import { computeZones, type ControlZones } from '@/game/core/TouchControlGeometry';
 import { getSiegeStars } from '@/game/siege/SiegeProgress';
+import {
+  readImpossibleBestScore,
+  recordImpossibleScore,
+} from '@/game/siege/SiegeScore';
 import { formatSiegeCount } from '@/game/siege/SiegeFormatting';
 import { SiegeEngine, type SiegeRunResult, type SiegeRuntimeState } from '@/game/siege/SiegeEngine';
 import { SiegeThreeRenderer } from '@/game/siege/SiegeThreeRenderer';
@@ -13,6 +17,9 @@ import type { SiegePauseView } from './SiegeRunOverlays';
 import { useGameSettings } from './useGameSettings';
 import { getInitialRuntimeState, type ActiveSiegeRun } from './siege/SiegeGameUtils';
 import { SiegeRunOverlays } from './SiegeRunOverlays';
+import { useGamePlayerAuth } from './GamePlayerAuthProvider';
+import { submitSiegeImpossibleScore } from '@/lib/gameApi';
+import { toast } from 'sonner';
 
 interface SiegePlaySessionProps {
   readonly run: ActiveSiegeRun;
@@ -36,6 +43,9 @@ export function SiegePlaySession({
   onNextLevel,
 }: SiegePlaySessionProps) {
   const { t } = useTranslation();
+  const { account } = useGamePlayerAuth();
+  const accountRef = useRef(account);
+  const translateRef = useRef(t);
   const { settings, error: settingsError, updateSettings } = useGameSettings();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const touchRootRef = useRef<HTMLDivElement>(null);
@@ -47,6 +57,7 @@ export function SiegePlaySession({
   const [pauseView, setPauseView] = useState<SiegePauseView>('menu');
   const [engineInstance, setEngineInstance] = useState<SiegeEngine | null>(null);
   const [engineError, setEngineError] = useState<string | null>(null);
+  const [bestImpossibleScore, setBestImpossibleScore] = useState(readImpossibleBestScore);
   const [inputEnvironment, setInputEnvironment] = useState(() => ({
     viewportWidth: window.innerWidth,
     coarsePointer: window.matchMedia('(pointer: coarse)').matches,
@@ -60,6 +71,8 @@ export function SiegePlaySession({
   );
   const shouldMountTouchControls = activeInputMode === 'touch';
   onCompleteRef.current = onComplete;
+  accountRef.current = account;
+  translateRef.current = t;
 
   useEffect(() => {
     const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
@@ -96,7 +109,21 @@ export function SiegePlaySession({
         data: run.data,
         level: run.level,
         onState: setRuntime,
-        onComplete: (result) => onCompleteRef.current(result),
+        onComplete: (result) => {
+          if (run.data.difficulty === 'impossible') {
+            const record = recordImpossibleScore(result.score);
+            setBestImpossibleScore(record.bestScore);
+            if (accountRef.current.status === 'authenticated') {
+              void submitSiegeImpossibleScore(result.score).catch((error: unknown) => {
+                console.error('Unable to record the Siege Impossible leaderboard score.', error);
+                toast.error(translateRef.current('game.leaderboard.siegeImpossibleSubmissionFailed'));
+              });
+            } else {
+              toast.info(translateRef.current('game.leaderboard.siegeImpossibleSignIn'));
+            }
+          }
+          onCompleteRef.current(result);
+        },
         onPauseRequest: () => engineRef.current?.pause(),
       });
     } catch (error) {
@@ -262,6 +289,12 @@ export function SiegePlaySession({
         >
           <strong>{formatSiegeCount(runtime.troops)}</strong>
           <span>{t('game.siege.troops')}</span>
+          {run.data.difficulty === 'impossible' && (
+            <>
+              <strong className="game-siege-score-value">{formatSiegeCount(runtime.score)}</strong>
+              <span>{t('game.siege.score')}</span>
+            </>
+          )}
         </div>
       )}
       {runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
@@ -301,6 +334,8 @@ export function SiegePlaySession({
         engineError={engineError}
         saveError={saveError}
         stars={stars}
+        score={runtime.score}
+        bestImpossibleScore={bestImpossibleScore}
         settings={settings}
         settingsError={settingsError}
         pauseView={pauseView}

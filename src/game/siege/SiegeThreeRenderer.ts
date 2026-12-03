@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { SimplifyModifier } from 'three/addons/modifiers/SimplifyModifier.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -10,8 +11,9 @@ import type { SiegeRenderFrame, SiegeRenderer } from './SiegeEngine';
 import {
   formatSiegeGateLabel,
   getSiegeGateBounds,
-  getSiegeGatePreviewIndex,
+  getSiegeGateQueueRange,
   getSiegeGateScrollSpeed,
+  SIEGE_GATE_QUEUE_SIZE,
 } from './SiegeEngine';
 import { fitTankModel, disposeTankModel } from '../rendering/three/TankModel';
 import { THREE_ARENA_CONFIG } from '../rendering/three/ThreeArenaConfig';
@@ -24,6 +26,7 @@ import type { ZombieModel } from '../rendering/three/ZombieModels';
 import { formatSiegeCount } from './SiegeFormatting';
 import {
   createSiegeGatePost,
+  getSiegeGatePostBoundaries,
   getSiegeGateVisualColor,
   getSiegeGateVisualTier,
   getSiegeGateVisualType,
@@ -42,6 +45,7 @@ import {
   type SiegeEnvironmentPlacement,
 } from './SiegeEnvironment';
 import {
+  SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS,
   SIEGE_ZOMBIE_DEATH_DURATION_SECONDS,
   type SiegeHordeVisual,
 } from './SiegeHorde';
@@ -62,16 +66,19 @@ const GATE_HALF_HEIGHT = GATE_HEIGHT / 2;
 const PLAYER_VISUAL_REAR_OFFSET = 2.5;
 const PLAYER_VISUAL_REAR_OFFSET_PIXELS = PLAYER_VISUAL_REAR_OFFSET / FORWARD_UNITS_PER_PIXEL;
 const GATE_PREVIEW_DISTANCE = 180;
-const GATE_TRAILING_DISTANCE = 12;
+const GATE_TRAILING_VIEWPORTS = 1;
 const MAX_RENDERED_BULLETS = 120;
 const MAX_GATE_EFFECTS = 8;
 const ENVIRONMENT_INSTANCE_CHUNK_LENGTH = 256;
-const ENVIRONMENT_SPAWN_AHEAD_DISTANCE = 384;
+const ENVIRONMENT_SPAWN_AHEAD_DISTANCE = 512;
+const ENVIRONMENT_VIEW_DISTANCE = 380;
+const MAX_ENVIRONMENT_ASSET_VERTICES = 3000;
 const SIEGE_ENVIRONMENT_ASSETS = import.meta.glob<string>(
   '../../../docs/tank/siege map/assets/*.glb',
   { eager: true, query: '?url', import: 'default' },
 );
 const siegeEnvironmentAssetCache = new Map<string, Promise<THREE.Object3D>>();
+const siegeEnvironmentSimplifier = new SimplifyModifier();
 
 interface SpriteLabel {
   readonly sprite: THREE.Sprite;
@@ -145,11 +152,8 @@ function updateLabel(label: SpriteLabel, text: string, color: string): void {
 }
 
 function isSiegeHordeVisible(frame: SiegeRenderFrame): boolean {
-  return frame.phase === 'wall' || (
-    frame.phase === 'running' &&
-    frame.isEndless === true &&
-    (frame.hordeCount > 0 || frame.zombies.length > 0)
-  );
+  return frame.phase === 'wall' ||
+    (frame.phase === 'running' && frame.zombies.length > 0);
 }
 
 function disposeLoadedScene(root: THREE.Object3D): void {
@@ -161,6 +165,25 @@ function disposeLoadedScene(root: THREE.Object3D): void {
       : [object.material];
     for (const material of materials) material.dispose();
   });
+}
+
+async function simplifyEnvironmentScene(root: THREE.Object3D): Promise<void> {
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((object) => {
+    if (object instanceof THREE.Mesh) meshes.push(object);
+  });
+
+  for (const mesh of meshes) {
+    const geometry = mesh.geometry;
+    const position = geometry.getAttribute('position');
+    if (!position || position.count <= MAX_ENVIRONMENT_ASSET_VERTICES) continue;
+
+    mesh.geometry = await siegeEnvironmentSimplifier.modify(
+      geometry,
+      position.count - MAX_ENVIRONMENT_ASSET_VERTICES,
+    );
+    geometry.dispose();
+  }
 }
 
 export class SiegeThreeRenderer implements SiegeRenderer {
@@ -203,6 +226,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   >();
   private readonly environmentSources = new Map<string, THREE.Object3D>();
   private readonly environmentChunks = new Map<string, THREE.Group>();
+  private readonly environmentSeed = Math.random().toString(36).slice(2);
   private endlessGateSectionIndex = -1;
   private readonly roadDetail: THREE.Group;
   private readonly hordeLabel: SpriteLabel;
@@ -238,6 +262,11 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     this.renderer.toneMappingExposure = 0.96;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    const viewAspect = canvas.clientWidth > 0 && canvas.clientHeight > 0
+      ? canvas.clientWidth / canvas.clientHeight
+      : 16 / 9;
+    this.camera.aspect = viewAspect;
+    this.camera.updateProjectionMatrix();
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.composer.addPass(
@@ -261,10 +290,10 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       `${import.meta.env.BASE_URL}models/siege/countryside-grass-tile.glb`,
       'grass',
     );
-    this.loadEnvironmentProps(skyLoader);
+    this.loadEnvironmentProps(skyLoader, viewAspect);
 
-    this.scene.background = new THREE.Color('#86aeb6');
-    this.scene.fog = new THREE.FogExp2('#849486', 0.009);
+    this.scene.background = new THREE.Color('#5fa9d4');
+    this.scene.fog = new THREE.FogExp2('#a9d6e8', 0.0012);
     this.camera.position.set(0, 9.5, -15);
     this.camera.lookAt(0, 1.2, 13);
 
@@ -425,13 +454,18 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     for (const material of this.labelMaterials) material.dispose();
   }
 
-  private loadEnvironmentProps(loader: GLTFLoader): void {
+  private loadEnvironmentProps(loader: GLTFLoader, viewAspect: number): void {
     const placementsByModel = new Map<string, SiegeEnvironmentPlacement[]>();
+    const viewHalfWidth = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) *
+      viewAspect *
+      ENVIRONMENT_VIEW_DISTANCE;
     for (const placement of createSiegeEnvironmentLayout(
       this.level.id,
       this.level.theme,
       ROAD_LENGTH,
       ROAD_SURFACE_WIDTH,
+      this.environmentSeed,
+      viewHalfWidth,
     )) {
       const placements = placementsByModel.get(placement.model) ?? [];
       placements.push(placement);
@@ -462,7 +496,9 @@ export class SiegeThreeRenderer implements SiegeRenderer {
           console.error(`[SiegeThreeRenderer] Environment asset URL is empty for "${model}".`);
           continue;
         }
-        assetPromise = loader.loadAsync(modelUrl).then(({ scene }) => {
+        assetPromise = loader.loadAsync(modelUrl).then(async ({ scene }) => {
+          scene.updateMatrixWorld(true);
+          await simplifyEnvironmentScene(scene);
           scene.updateMatrixWorld(true);
           return scene;
         });
@@ -553,6 +589,10 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       -bounds.min.y,
       -center.z,
     );
+    const translation = new THREE.Matrix4();
+    const rotation = new THREE.Matrix4();
+    const scaleTransform = new THREE.Matrix4();
+    const transform = new THREE.Matrix4();
     const instancesGroup = new THREE.Group();
     instancesGroup.name = `siege-environment-${model}-${chunk}`;
     for (const sourceMesh of sourceMeshes) {
@@ -568,10 +608,12 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       for (let index = 0; index < placements.length; index += 1) {
         const placement = placements[index]!;
         const scale = (placement.height * placement.scale) / dimensions.y;
-        const transform = new THREE.Matrix4()
-          .makeTranslation(placement.x, 0, placement.z)
-          .multiply(new THREE.Matrix4().makeRotationY(placement.rotation))
-          .multiply(new THREE.Matrix4().makeScale(scale, scale, scale))
+        translation.makeTranslation(placement.x, 0, placement.z);
+        rotation.makeRotationY(placement.rotation);
+        scaleTransform.makeScale(scale, scale, scale);
+        transform.copy(translation)
+          .multiply(rotation)
+          .multiply(scaleTransform)
           .multiply(centerAndGround)
           .multiply(sourceMesh.matrixWorld);
         instances.setMatrixAt(index, transform);
@@ -585,35 +627,41 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   }
 
   private updateEnvironmentProps(cameraZ: number): void {
+    const firstChunk = Math.max(
+      0,
+      Math.floor(cameraZ / ENVIRONMENT_INSTANCE_CHUNK_LENGTH),
+    );
+    const lastChunk = Math.floor(
+      (cameraZ + ENVIRONMENT_SPAWN_AHEAD_DISTANCE) /
+      ENVIRONMENT_INSTANCE_CHUNK_LENGTH,
+    );
+
+    for (const [key, group] of this.environmentChunks) {
+      const chunk = Number(key.slice(key.lastIndexOf(':') + 1));
+      if (chunk >= firstChunk && chunk <= lastChunk) continue;
+      this.scene.remove(group);
+      group.traverse((object) => {
+        if (object instanceof THREE.InstancedMesh) object.dispose();
+      });
+      this.environmentChunks.delete(key);
+    }
+
     for (const [model, chunks] of this.environmentPlacements) {
       const source = this.environmentSources.get(model);
-      for (const [chunk, placements] of chunks) {
-        const chunkStart = chunk * ENVIRONMENT_INSTANCE_CHUNK_LENGTH;
-        const chunkEnd = chunkStart + ENVIRONMENT_INSTANCE_CHUNK_LENGTH;
+      if (!source) continue;
+
+      for (let chunk = firstChunk; chunk <= lastChunk; chunk += 1) {
+        const placements = chunks.get(chunk);
+        if (!placements) continue;
         const key = `${model}:${chunk}`;
-        const inRange = chunkStart <= cameraZ + ENVIRONMENT_SPAWN_AHEAD_DISTANCE &&
-          chunkEnd > cameraZ;
-        const existing = this.environmentChunks.get(key);
-
-        if (!inRange) {
-          if (!existing) continue;
-          this.scene.remove(existing);
-          existing.traverse((object) => {
-            if (object instanceof THREE.InstancedMesh) object.dispose();
-          });
-          this.environmentChunks.delete(key);
-          continue;
-        }
-
-        if (!existing && source) {
-          try {
-            this.addEnvironmentInstances(source, model, chunk, placements);
-          } catch (error) {
-            console.error(
-              `[SiegeThreeRenderer] Unable to prepare environment asset "${model}".`,
-              error,
-            );
-          }
+        if (this.environmentChunks.has(key)) continue;
+        try {
+          this.addEnvironmentInstances(source, model, chunk, placements);
+        } catch (error) {
+          console.error(
+            `[SiegeThreeRenderer] Unable to prepare environment asset "${model}".`,
+            error,
+          );
         }
       }
     }
@@ -961,7 +1009,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         this.addGate(group, gate, gateIndex);
       });
       const laneCount = this.level.laneCount ?? 3;
-      for (let boundary = 0; boundary <= laneCount; boundary += 1) {
+      for (const boundary of getSiegeGatePostBoundaries(element.gates, laneCount)) {
         const post = createSiegeGatePost();
         post.group.position.x =
           ROAD_WIDTH / 2 - (ROAD_WIDTH / laneCount) * boundary;
@@ -1263,7 +1311,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       if (!(selectedGateRoot instanceof THREE.Group)) continue;
       const selectedVisual = this.gateVisuals.get(selectedGateRoot);
       if (selectedVisual && effect.revealLabel) {
-        selectedVisual.setLabel({ text: effect.revealLabel });
+        selectedVisual.revealLabel(effect.revealLabel);
       }
       for (const child of rowGroup.children) {
         if (!(child instanceof THREE.Group)) continue;
@@ -1297,8 +1345,15 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         this.endlessGateSectionIndex = frame.sectionIndex;
       }
       const groups = this.sectionGateGroups[0] ?? [];
+      const queueRange = getSiegeGateQueueRange(
+        frame.rowIndex,
+        frame.section.elements.length,
+      );
+      const trailingDistance = frame.height * GATE_TRAILING_VIEWPORTS;
       const previewDistance = GATE_PREVIEW_DISTANCE +
-        scrollSpeed * SIEGE_GATE_SPAWN_DURATION_SECONDS;
+        scrollSpeed * SIEGE_GATE_SPAWN_DURATION_SECONDS +
+        gateCrossingDistance +
+        gateSpacing * SIEGE_GATE_QUEUE_SIZE;
       const sectionStartProgress =
         (frame.endlessStartElapsedSeconds ?? 0) *
         getSiegeGateScrollSpeed(frame.height, frame.gateScrollSpeedPerViewport);
@@ -1307,19 +1362,14 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         const group = groups[index];
         if (!element || !group) continue;
 
-        const hasSpawned = index < frame.rowIndex ||
-          frame.sectionElapsedSeconds >= (index + 1) * frame.gateSpawnIntervalSeconds;
-        const isUpcomingPreview = index === getSiegeGatePreviewIndex(
-          frame.sectionElapsedSeconds,
-          frame.gateSpawnIntervalSeconds,
-        );
+        const isQueued = index < queueRange.endIndex;
         const gateProgress =
           sectionStartProgress + (index + 1) * gateSpacing + gateCrossingDistance;
         const gateZ = gateProgress * FORWARD_UNITS_PER_PIXEL;
         const gateDistance = gateZ - tankZ;
         group.visible =
-          (hasSpawned || isUpcomingPreview) &&
-          gateDistance >= -GATE_TRAILING_DISTANCE &&
+          isQueued &&
+          gateDistance >= -trailingDistance &&
           gateDistance <= previewDistance;
         if (!group.visible) continue;
 
@@ -1339,33 +1389,34 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       const section = this.level.sections[sectionIndex];
       const groups = this.sectionGateGroups[sectionIndex];
       if (!section || !groups) continue;
+      const queueRange = getSiegeGateQueueRange(
+        sectionIndex === frame.sectionIndex ? frame.rowIndex : 0,
+        sectionIndex === frame.sectionIndex ? section.elements.length : 0,
+      );
+      const trailingDistance = frame.height * GATE_TRAILING_VIEWPORTS;
+      const previewDistance = GATE_PREVIEW_DISTANCE +
+        scrollSpeed * SIEGE_GATE_SPAWN_DURATION_SECONDS +
+        gateCrossingDistance +
+        gateSpacing * SIEGE_GATE_QUEUE_SIZE;
 
       for (let index = 0; index < section.elements.length; index += 1) {
         const element = section.elements[index];
         const group = groups[index];
         if (!element || !group) continue;
 
-        const hasSpawned = sectionIndex < frame.sectionIndex ||
+        const isInQueue = sectionIndex < frame.sectionIndex ||
           (
             sectionIndex === frame.sectionIndex &&
-            (
-              index < frame.rowIndex ||
-              frame.sectionElapsedSeconds >= (index + 1) * frame.gateSpawnIntervalSeconds
-            )
+            index < queueRange.endIndex
           );
         const gateProgress =
           sectionStartProgress + (index + 1) * gateSpacing + gateCrossingDistance;
         const gateZ = gateProgress * FORWARD_UNITS_PER_PIXEL;
-        const isUpcomingPreview = sectionIndex === frame.sectionIndex &&
-          index === getSiegeGatePreviewIndex(
-            frame.sectionElapsedSeconds,
-            frame.gateSpawnIntervalSeconds,
-          );
         const gateDistance = gateZ - tankZ;
         group.visible =
-          (hasSpawned || isUpcomingPreview) &&
-          gateDistance >= -GATE_TRAILING_DISTANCE &&
-          gateDistance <= GATE_PREVIEW_DISTANCE;
+          isInQueue &&
+          gateDistance >= -trailingDistance &&
+          gateDistance <= previewDistance;
         if (!group.visible) continue;
 
         if (element.type === 'hazard') {
@@ -1456,9 +1507,17 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         : 0;
       model.lastSimulationPosition = { x: simulationX, y: simulationY };
 
+      const spawnProgress = Math.min(
+        1,
+        visual.spawnElapsed / SIEGE_ZOMBIE_SPAWN_DURATION_SECONDS,
+      );
+      const easedSpawnProgress = 1 - (1 - spawnProgress) ** 3;
       model.group.visible = true;
-      model.group.position.set(worldX, 0, worldZ);
+      model.group.position.set(worldX, -0.65 * (1 - easedSpawnProgress), worldZ);
       model.group.rotation.y = Math.atan2(playerX - worldX, playerZ - worldZ);
+      model.group.scale.setScalar(
+        FORWARD_UNITS_PER_PIXEL * (0.12 + easedSpawnProgress * 0.88),
+      );
       const death = visual.deathElapsed === null
         ? 0
         : Math.min(

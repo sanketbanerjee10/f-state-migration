@@ -119,6 +119,13 @@ export class ArenaSky {
   setMode(mode: ArenaSkyVariant): void {
     if (this.disposed || this.mode === mode) return;
     this.mode = mode;
+    const isSiege = mode === 'siege';
+    this.gradient.material.uniforms.horizonColor.value.set(
+      isSiege ? '#a9d6e8' : '#738c96',
+    );
+    this.gradient.material.uniforms.zenithColor.value.set(
+      isSiege ? '#5fa9d4' : '#263d49',
+    );
     this.placementSeed = Math.random() * 0x100000000;
     this.random = createSeededRandom(this.placementSeed);
     const loadToken = ++this.loadToken;

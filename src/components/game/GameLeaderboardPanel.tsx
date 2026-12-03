@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from 'lucide-react';
-import { useGameLeaderboard } from '@/lib/gameApi';
+import {
+  useGameLeaderboard,
+  useSiegeImpossibleLeaderboard,
+  type GameLeaderboardEntry,
+  type SiegeImpossibleLeaderboardEntry,
+} from '@/lib/gameApi';
 import {
   createDefaultGamePlayerAvatar,
   getGamePlayerAvatarBackground,
@@ -22,6 +27,12 @@ function formatSeconds(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+function isSurvivalEntry(
+  entry: GameLeaderboardEntry | SiegeImpossibleLeaderboardEntry,
+): entry is GameLeaderboardEntry {
+  return 'waveCleared' in entry;
+}
+
 export function GameLeaderboardPanel({
   onBack,
   backLabel,
@@ -29,8 +40,18 @@ export function GameLeaderboardPanel({
   const { t } = useTranslation();
   const resolvedBackLabel = backLabel ?? t('game.menu.backToMenu');
   const [offset, setOffset] = useState(0);
-  const leaderboard = useGameLeaderboard({ limit: PAGE_SIZE, offset });
-  const page = leaderboard.data;
+  const [activeLeaderboard, setActiveLeaderboard] = useState<'survival' | 'siege-impossible'>('survival');
+  const leaderboard = useGameLeaderboard(
+    { limit: PAGE_SIZE, offset },
+    activeLeaderboard === 'survival',
+  );
+  const siegeLeaderboard = useSiegeImpossibleLeaderboard(
+    { limit: PAGE_SIZE, offset },
+    activeLeaderboard === 'siege-impossible',
+  );
+  const isSiegeLeaderboard = activeLeaderboard === 'siege-impossible';
+  const activeQuery = isSiegeLeaderboard ? siegeLeaderboard : leaderboard;
+  const page = activeQuery.data;
 
   return (
     <section className="game-leaderboard" aria-labelledby="game-leaderboard-title">
@@ -58,12 +79,38 @@ export function GameLeaderboardPanel({
         </div>
         <GamePauseMoon />
       </header>
-      <p className="game-leaderboard-ranking">{t('game.leaderboard.ranking')}</p>
-      {leaderboard.isPending ? (
+      <div className="game-leaderboard-tabs" role="group" aria-label={t('game.leaderboard.title')}>
+        <button
+          className="game-menu-secondary"
+          type="button"
+          aria-pressed={!isSiegeLeaderboard}
+          onClick={() => {
+            setOffset(0);
+            setActiveLeaderboard('survival');
+          }}
+        >
+          {t('game.leaderboard.survival')}
+        </button>
+        <button
+          className="game-menu-secondary"
+          type="button"
+          aria-pressed={isSiegeLeaderboard}
+          onClick={() => {
+            setOffset(0);
+            setActiveLeaderboard('siege-impossible');
+          }}
+        >
+          {t('game.leaderboard.siegeImpossible')}
+        </button>
+      </div>
+      <p className="game-leaderboard-ranking">
+        {t(isSiegeLeaderboard ? 'game.leaderboard.siegeImpossibleRanking' : 'game.leaderboard.ranking')}
+      </p>
+      {activeQuery.isPending ? (
         <p className="game-leaderboard-message" role="status">
           {t('game.leaderboard.loading')}
         </p>
-      ) : leaderboard.isError ? (
+      ) : activeQuery.isError ? (
         <div className="game-leaderboard-message" role="alert">
           <p>
             {t('game.leaderboard.loadFailed')}
@@ -71,10 +118,10 @@ export function GameLeaderboardPanel({
           <button
             className="game-menu-secondary"
             type="button"
-            disabled={leaderboard.isFetching}
-            onClick={() => void leaderboard.refetch()}
+            disabled={activeQuery.isFetching}
+            onClick={() => void activeQuery.refetch()}
           >
-            {t(leaderboard.isFetching ? 'game.leaderboard.retrying' : 'game.leaderboard.retry')}
+            {t(activeQuery.isFetching ? 'game.leaderboard.retrying' : 'game.leaderboard.retry')}
           </button>
         </div>
       ) : page && page.items.length === 0 ? (
@@ -89,10 +136,10 @@ export function GameLeaderboardPanel({
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">{t('game.leaderboard.player')}</th>
-                  <th scope="col">{t('game.leaderboard.cleared')}</th>
+                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.cleared')}</th>}
                   <th scope="col">{t('game.leaderboard.score')}</th>
-                  <th scope="col">{t('game.leaderboard.kills')}</th>
-                  <th scope="col">{t('game.leaderboard.time')}</th>
+                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.kills')}</th>}
+                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.time')}</th>}
                 </tr>
               </thead>
               <tbody>
@@ -123,10 +170,10 @@ export function GameLeaderboardPanel({
                           </div>
                         </div>
                       </td>
-                      <td>{entry.waveCleared}</td>
+                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? entry.waveCleared : null}</td>}
                       <td>{entry.score.toLocaleString()}</td>
-                      <td>{entry.zombiesKilled.toLocaleString()}</td>
-                      <td>{formatSeconds(entry.survivalTime)}</td>
+                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? entry.zombiesKilled.toLocaleString() : null}</td>}
+                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? formatSeconds(entry.survivalTime) : null}</td>}
                     </tr>
                   );
                 })}
@@ -147,7 +194,7 @@ export function GameLeaderboardPanel({
               <button
                 className="game-menu-secondary"
                 type="button"
-                disabled={offset === 0 || leaderboard.isFetching}
+                disabled={offset === 0 || activeQuery.isFetching}
                 onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
               >
                 {t('game.leaderboard.previous')}
@@ -159,7 +206,7 @@ export function GameLeaderboardPanel({
                   !page ||
                   offset + PAGE_SIZE >= page.total ||
                   offset >= MAX_LEADERBOARD_OFFSET ||
-                  leaderboard.isFetching
+                  activeQuery.isFetching
                 }
                 onClick={() => setOffset(Math.min(MAX_LEADERBOARD_OFFSET, offset + PAGE_SIZE))}
               >

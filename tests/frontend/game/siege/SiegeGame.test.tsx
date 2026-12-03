@@ -114,9 +114,10 @@ afterEach(() => {
 });
 
 describe('Siege UI', () => {
-  it('offers one playable Endless level in Impossible mode', async () => {
+  it('starts Impossible mode directly without a level selector', async () => {
+    const onGameStart = vi.fn();
     await act(async () => {
-      root?.render(createElement(SiegeGame, { onExit: vi.fn(), onGameStart: vi.fn() }));
+      root?.render(createElement(SiegeGame, { onExit: vi.fn(), onGameStart }));
       await new Promise((resolve) => window.setTimeout(resolve, 0));
     });
 
@@ -125,12 +126,12 @@ describe('Siege UI', () => {
     ) as HTMLButtonElement;
     expect(impossibleButton.disabled).toBe(false);
     await act(async () => impossibleButton.click());
-    expect(container?.querySelectorAll(
-      '.game-siege-carousel-slide[data-level-index]',
-    )).toHaveLength(1);
-    expect(container?.querySelector(
-      '.game-siege-carousel-card[data-level-id="impossible-01"]',
-    )?.textContent).toContain('Gate Expectations');
+    expect(container?.querySelector('.game-siege-screen')?.getAttribute('data-screen'))
+      .toBe('playing');
+    expect(container?.querySelector('.game-canvas')).not.toBeNull();
+    expect(container?.querySelector('.game-siege-carousel-slide')).toBeNull();
+    expect(engineHarness.created).toBe(true);
+    expect(onGameStart).toHaveBeenCalledOnce();
     expect(container?.textContent?.toLowerCase()).not.toContain('infinite');
   });
 

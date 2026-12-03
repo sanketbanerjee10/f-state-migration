@@ -2,6 +2,7 @@ import type { GameSettings } from '@/game/core/GameSettings';
 import { useTranslation } from 'react-i18next';
 import type { SiegeRuntimeState } from '@/game/siege/SiegeEngine';
 import { GameEnemyGuide } from './GameEnemyGuide';
+import { GameFranchiseWordmark } from './GameFranchiseWordmark';
 import { GamePauseQuickAccess } from './GamePauseQuickAccess';
 import { GameSettingsPanel } from './GameSettingsPanel';
 import type { ActiveSiegeRun } from './siege/SiegeGameUtils';
@@ -15,6 +16,8 @@ interface SiegeRunOverlaysProps {
   readonly engineError: string | null;
   readonly saveError: string | null;
   readonly stars: number;
+  readonly score: number;
+  readonly bestImpossibleScore: number | null;
   readonly settings: GameSettings;
   readonly settingsError: string | null;
   readonly pauseView: SiegePauseView;
@@ -34,6 +37,8 @@ export function SiegeRunOverlays({
   engineError,
   saveError,
   stars,
+  score,
+  bestImpossibleScore,
   settings,
   settingsError,
   pauseView,
@@ -138,6 +143,78 @@ export function SiegeRunOverlays({
   }
 
   if (runtime.phase !== 'won' && runtime.phase !== 'lost') return null;
+
+  if (run.data.difficulty === 'impossible') {
+    return (
+      <>
+        <div className="game-modal-backdrop game-siege-backdrop" aria-hidden="true" />
+        <section
+          className="game-phase-panel game-phase-panel-compact afterhours-run-summary game-siege-impossible-summary"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="siege-impossible-summary-brand"
+        >
+          <div className="afterhours-run-summary__ambient" aria-hidden="true">
+            <span className="afterhours-run-summary__orb afterhours-run-summary__orb--one" />
+            <span className="afterhours-run-summary__orb afterhours-run-summary__orb--two" />
+            <span className="afterhours-run-summary__stars" />
+          </div>
+          <div className="afterhours-run-summary__content">
+            <header className="afterhours-run-summary__header">
+              <p
+                id="siege-impossible-summary-brand"
+                className="game-dialog-wordmark afterhours-run-summary__brand"
+              >
+                <GameFranchiseWordmark />
+              </p>
+              <div className="game-pause-moon afterhours-run-summary__moon" aria-hidden="true">
+                <span className="game-pause-moon-halo" />
+                <span className="game-pause-moon-core">☾</span>
+                <span className="game-pause-moon-star game-pause-moon-star-one">✦</span>
+                <span className="game-pause-moon-star game-pause-moon-star-two">·</span>
+              </div>
+            </header>
+            <section
+              className="afterhours-run-summary__score"
+              aria-label={t('game.results.finalScore')}
+            >
+              <div className="afterhours-run-summary__score-topline">
+                <span className="afterhours-run-summary__score-icon" aria-hidden="true">✦</span>
+                <span>{t('game.results.finalScore')}</span>
+                <span className="afterhours-run-summary__score-icon" aria-hidden="true">✦</span>
+              </div>
+              <strong>{score.toLocaleString()}</strong>
+              {bestImpossibleScore !== null && (
+                <p className="afterhours-run-summary__personal-best">
+                  {t('game.siege.bestScore')}: {bestImpossibleScore.toLocaleString()}
+                </p>
+              )}
+            </section>
+            <footer className="afterhours-run-summary__footer">
+              <div className="game-menu-actions game-result-actions afterhours-run-summary__actions">
+                <button
+                  className="game-menu-secondary afterhours-run-summary__menu"
+                  type="button"
+                  onClick={onMainMenu}
+                >
+                  <span className="afterhours-run-summary__action-icon afterhours-run-summary__action-icon--muted" aria-hidden="true">⌂</span>
+                  <span>{t('game.siege.mainMenu')}</span>
+                </button>
+                <button
+                  className="game-menu-primary afterhours-run-summary__play"
+                  type="button"
+                  onClick={onPlayAgain}
+                >
+                  <span className="afterhours-run-summary__action-icon" aria-hidden="true">↻</span>
+                  <span>{t('game.siege.playAgain')}</span>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <SiegeModal

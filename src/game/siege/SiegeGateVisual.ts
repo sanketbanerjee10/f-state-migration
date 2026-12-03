@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import type { SiegeOperation } from './SiegeRules';
+import type { SiegeGate, SiegeOperation } from './SiegeRules';
 import { getSiegeGateAnimationState } from './SiegeGateAnimation';
 
 export const SIEGE_GATE_SPAWN_DURATION_SECONDS = 0.7;
+export const SIEGE_GATE_LABEL_REVEAL_DURATION_SECONDS = 0.36;
 
 export type SiegeGateVisualType =
   | 'add'
@@ -50,6 +51,20 @@ export interface SiegeGateVisualOptions {
 export interface SiegeGatePostVisual {
   readonly group: THREE.Group;
   update(timeSeconds: number): void;
+}
+
+export function getSiegeGatePostBoundaries(
+  gates: readonly Pick<SiegeGate, 'lane' | 'span'>[],
+  laneCount: number,
+): number[] {
+  const boundaries: number[] = [];
+  for (let boundary = 0; boundary <= laneCount; boundary += 1) {
+    const insideGate = gates.some((gate) => (
+      gate.lane < boundary && boundary < gate.lane + (gate.span ?? 1)
+    ));
+    if (!insideGate) boundaries.push(boundary);
+  }
+  return boundaries;
 }
 
 const GATE_TYPE_IDS: Readonly<Record<SiegeGateVisualType, number>> = {
@@ -356,6 +371,9 @@ export class SiegeGateVisual {
   private spawnElapsedSeconds = -0;
   private collectElapsedSeconds = 0;
   private rejectElapsedSeconds = 0;
+  private revealElapsedSeconds = 0;
+  private revealText: string | null = null;
+  private hasRevealedText = false;
   private approachIntensity = 0;
   private state: GateVisualState = 'spawn';
   private isFinished = false;
@@ -383,6 +401,7 @@ export class SiegeGateVisual {
     this.type = type;
     this.tier = tier;
     this.gateIndex = gateIndex;
+    this.group.userData.gateIndex = gateIndex;
     this.width = width;
     this.height = height;
     this.phase = phase;
@@ -512,7 +531,7 @@ export class SiegeGateVisual {
     const guideGeometry = new THREE.PlaneGeometry(width * 0.9, 7);
     guideGeometry.rotateX(-Math.PI / 2);
     const guide = new THREE.Mesh(guideGeometry, this.guideMaterial);
-    guide.position.set(0, 0.03, -3.5);
+    guide.position.set(0, 0.2, -3.5);
     this.group.add(guide);
   }
 
@@ -523,8 +542,19 @@ export class SiegeGateVisual {
   setLabel(patch: Partial<GateLabelData>): void {
     if (patch.text !== undefined) this.labelData.text = patch.text;
     if (patch.hex !== undefined) this.labelData.hex = patch.hex;
+    this.revealText = null;
     drawLabel(this.labelCanvas, this.labelData);
     this.labelTexture.needsUpdate = true;
+  }
+
+  revealLabel(text: string): void {
+    if (this.reducedMotion) {
+      this.setLabel({ text });
+      return;
+    }
+    this.revealText = text;
+    this.revealElapsedSeconds = 0;
+    this.hasRevealedText = false;
   }
 
   update(
@@ -536,6 +566,9 @@ export class SiegeGateVisual {
   ): void {
     if (this.isFinished) return;
     this.reducedMotion = reducedMotion;
+    if (reducedMotion && this.revealText !== null) {
+      this.setLabel({ text: this.revealText });
+    }
     this.uniforms.uTime.value = timeSeconds;
 
     if (reducedMotion && (this.state === 'collect' || this.state === 'reject')) {
@@ -630,6 +663,7 @@ export class SiegeGateVisual {
       if (progress >= 1) this.state = 'done';
     }
 
+    this.updateLabelReveal(deltaSeconds);
     this.#updateBursts(deltaSeconds);
     if (this.state === 'done' && this.bursts.length === 0) this.#finish();
   }
@@ -657,6 +691,26 @@ export class SiegeGateVisual {
 
   getLabelWorldPosition(target = new THREE.Vector3()): THREE.Vector3 {
     return this.label.getWorldPosition(target);
+  }
+
+  private updateLabelReveal(deltaSeconds: number): void {
+    if (this.revealText === null) return;
+
+    this.revealElapsedSeconds = Math.min(
+      SIEGE_GATE_LABEL_REVEAL_DURATION_SECONDS,
+      this.revealElapsedSeconds + deltaSeconds,
+    );
+    const progress =
+      this.revealElapsedSeconds / SIEGE_GATE_LABEL_REVEAL_DURATION_SECONDS;
+    if (!this.hasRevealedText && progress >= 0.5) {
+      this.labelData.text = this.revealText;
+      drawLabel(this.labelCanvas, this.labelData);
+      this.labelTexture.needsUpdate = true;
+      this.hasRevealedText = true;
+    }
+
+    this.label.scale.x *= Math.max(0.04, Math.abs(Math.cos(progress * Math.PI)));
+    if (progress >= 1) this.revealText = null;
   }
 
   dispose(): void {
