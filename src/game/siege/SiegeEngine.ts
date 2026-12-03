@@ -29,16 +29,12 @@ import {
   getSiegeDisplayedUnitCount,
   getSiegeShotInterval,
   getSiegeTankFormation,
+  simulateSiegeHordeEncounter,
 } from './SiegeCombat';
 import { calculateImpossibleScore } from './SiegeScore';
 import {
-  DEFAULT_IMPOSSIBLE_CONFIG,
-  createImpossibleGeneratorAdapters,
-  createImpossiblePlan,
+  generateImpossibleSequence,
   getImpossibleGateSpawnInterval,
-  planToSiegeSection,
-  type ChoiceHistoryEntry,
-  type ImpossibleGenerationConfig,
 } from './SiegeEndless';
 import { formatSiegeCount } from './SiegeFormatting';
 
@@ -500,8 +496,6 @@ export class SiegeEngine {
   private readonly difficultyIndex: number;
   private readonly endless: boolean;
   private readonly runSeed: number;
-  private readonly impossibleAdapters = createImpossibleGeneratorAdapters();
-  private readonly impossibleConfig: ImpossibleGenerationConfig = DEFAULT_IMPOSSIBLE_CONFIG;
   private readonly pressedKeys = new Set<string>();
   private readonly zombies: SiegeHordeVisual[] = [];
   private readonly bullets: SiegeBullet[] = [];
@@ -520,11 +514,7 @@ export class SiegeEngine {
   private gatesCleared = 0;
   private zombiesKilled = 0;
   private endlessSection: SiegeSection | null = null;
-  private nextEncounterIndex = 1;
-  private currentGeneratedStage = 0;
-  private previousSequenceLengths: number[] = [];
-  private recentOperations: SiegeOperation[] = [];
-  private readonly recentChoices: ChoiceHistoryEntry[] = [];
+  private nextEncounterIndex = 0;
   private troops: number;
   private playerX = 0;
   private playerY = 0;
@@ -762,7 +752,6 @@ export class SiegeEngine {
               : {}),
             elapsedSeconds: 0,
           });
-          if (this.endless) this.recordImpossibleGateChoice(gate);
         }
       } else {
         const bounds = getSiegeGateBounds(this.viewportWidth, this.laneCount, element);
@@ -816,60 +805,55 @@ export class SiegeEngine {
     if (!template) {
       throw new RangeError('Impossible mode requires one gate section template.');
     }
-    const planningTroops = this.hordeCount > 0
-      ? Math.max(1, this.troops - this.hordeCount)
-      : this.troops;
-    const plan = createImpossiblePlan({
+    let projectedTroops = this.troops;
+    if (this.hordeCount > 0) {
+      const activeGroups = this.spawnGroups
+        .filter(({ remaining }) => remaining > 0)
+        .map(({ kind, remaining }) => ({ kind, count: remaining }));
+      const encounter = simulateSiegeHordeEncounter(
+        projectedTroops,
+        activeGroups,
+        this.hordeCount,
+        'impossible',
+      );
+      projectedTroops = Math.max(1, projectedTroops - encounter.remainingHorde);
+    }
+    for (const pendingSection of this.pendingEndlessHordes) {
+      const zombieCount = pendingSection.wall.zombies.reduce(
+        (total, zombie) => total + zombie.count,
+        0,
+      );
+      const encounter = simulateSiegeHordeEncounter(
+        projectedTroops,
+        pendingSection.wall.zombies,
+        zombieCount,
+        'impossible',
+      );
+      projectedTroops = Math.max(1, projectedTroops - encounter.remainingHorde);
+    }
+    const generated = generateImpossibleSequence({
       runSeed: this.runSeed,
-      encounterIndex: this.nextEncounterIndex,
-      currentTroops: planningTroops,
+      sequenceIndex: this.nextEncounterIndex,
+      entryTroops: projectedTroops,
       laneCount: this.laneCount,
-      previousSequenceLengths: this.previousSequenceLengths,
-      recentOperations: this.recentOperations,
-      recentChoices: this.recentChoices,
-      actualTroops: this.troops,
-      ...(this.hordeCount > 0
-        ? { activeHordeRemaining: this.hordeCount }
-        : {}),
-    }, template, this.impossibleAdapters, this.impossibleConfig);
-    this.currentGeneratedStage = plan.stage;
+      template,
+    });
     this.nextEncounterIndex += 1;
-    this.previousSequenceLengths = [
-      ...this.previousSequenceLengths,
-      plan.sequenceLength,
-    ].slice(-2);
-    this.recentOperations = [
-      ...this.recentOperations,
-      ...plan.rows.flatMap((row) => row.gates.map(({ op }) => op)),
-    ].slice(-12);
-    if (plan.diagnostics.usedFallback && import.meta.env.DEV) {
-      console.warn('Impossible gate generation used its constructive fallback.', {
-        stage: plan.stage,
-        seed: plan.seed,
-        attempt: plan.attempt,
-        diagnostics: plan.diagnostics,
+    if (generated.meta.tier === 'fallback' && import.meta.env.DEV) {
+      console.warn('Impossible sequence generation exhausted its acceptance tiers.', {
+        stage: generated.meta.stage,
+        seed: this.runSeed,
+        attempts: generated.meta.attempts,
       });
     }
-    return planToSiegeSection(plan, template, this.impossibleAdapters);
-  }
-
-  private recordImpossibleGateChoice(gate: SiegeGate): void {
-    this.recentChoices.push({
-      operation: gate.op,
-      wasMystery: gate.mystery === true,
-      stage: this.currentGeneratedStage,
-    });
-    const retainedChoices = this.recentChoices
-      .filter(({ wasMystery }) => !wasMystery)
-      .slice(-12);
-    this.recentChoices.splice(0, this.recentChoices.length, ...retainedChoices);
+    return generated.section;
   }
 
   private getGateSpawnIntervalSeconds(): number {
     return this.endless
       ? getImpossibleGateSpawnInterval(
         this.data.rules.gateSpawnIntervalSeconds,
-        this.currentGeneratedStage,
+        this.gatesSurvived,
       )
       : this.data.rules.gateSpawnIntervalSeconds;
   }

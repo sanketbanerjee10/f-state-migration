@@ -18,6 +18,9 @@ const engineHarness = vi.hoisted(() => ({
   onState: null as ((state: SiegeRuntimeState) => void) | null,
   onComplete: null as ((result: SiegeRunResult) => void) | null,
 }));
+const rendererHarness = vi.hoisted(() => ({
+  ready: Promise.resolve(),
+}));
 
 vi.mock('../../../../src/game/siege/SiegeEngine', () => ({
   SiegeEngine: class {
@@ -46,6 +49,10 @@ vi.mock('../../../../src/game/siege/SiegeEngine', () => ({
 
 vi.mock('../../../../src/game/siege/SiegeThreeRenderer', () => ({
   SiegeThreeRenderer: class {
+    get ready() {
+      return rendererHarness.ready;
+    }
+
     dispose() {}
   },
 }));
@@ -76,6 +83,7 @@ beforeEach(() => {
   engineHarness.keyboardMovementEnabled = false;
   engineHarness.onState = null;
   engineHarness.onComplete = null;
+  rendererHarness.ready = Promise.resolve();
   vi.stubGlobal('matchMedia', (media: string) => ({
     matches: false,
     media,
@@ -114,6 +122,35 @@ afterEach(() => {
 });
 
 describe('Siege UI', () => {
+  it('waits for renderer preparation before creating the game engine', async () => {
+    let resolveRendererReady!: () => void;
+    rendererHarness.ready = new Promise<void>((resolve) => {
+      resolveRendererReady = resolve;
+    });
+
+    await act(async () => {
+      root?.render(createElement(SiegeGame, { onExit: vi.fn(), onGameStart: vi.fn() }));
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+    });
+
+    const impossibleButton = container?.querySelector(
+      '.game-siege-difficulty-card[data-difficulty="impossible"]',
+    ) as HTMLButtonElement;
+    await act(async () => impossibleButton.click());
+    expect(engineHarness.created).toBe(false);
+    expect(container?.querySelector('.game-siege-loading')?.getAttribute('aria-busy'))
+      .toBe('true');
+    expect(container?.querySelector('.game-siege-troop-count')).toBeNull();
+    expect(container?.querySelector('.game-pause-button')).toBeNull();
+
+    await act(async () => {
+      resolveRendererReady();
+      await Promise.resolve();
+    });
+    expect(engineHarness.created).toBe(true);
+    expect(container?.querySelector('.game-siege-loading')).toBeNull();
+  });
+
   it('starts Impossible mode directly without a level selector', async () => {
     const onGameStart = vi.fn();
     await act(async () => {

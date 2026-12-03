@@ -39,6 +39,8 @@ const profiles: Readonly<Record<string, EnvironmentProfile>> = {
       { model: 'lineside-oak', weight: 2, height: 7 },
       { model: 'arborvitae-conifer', weight: 2, height: 6 },
       { model: 'birch-tree', weight: 2, height: 7 },
+      { model: 'black-pine-01', weight: 3, height: 9 },
+      { model: 'cedar-sugi-01', weight: 3, height: 8 },
     ],
     distantTrees: distantForestTrees,
     understory: [
@@ -60,6 +62,8 @@ const profiles: Readonly<Record<string, EnvironmentProfile>> = {
       { model: 'arborvitae-conifer', weight: 2, height: 6 },
       { model: 'lineside-oak', weight: 2, height: 7 },
       { model: 'windbreak-poplar', weight: 1, height: 8 },
+      { model: 'black-pine-01', weight: 3, height: 9 },
+      { model: 'cedar-sugi-01', weight: 3, height: 8 },
     ],
     distantTrees: distantForestTrees,
     understory: [
@@ -83,6 +87,8 @@ const profiles: Readonly<Record<string, EnvironmentProfile>> = {
       { model: 'birch-tree', weight: 2, height: 7 },
       { model: 'apple-tree', weight: 1, height: 6 },
       { model: 'arborvitae-conifer', weight: 1, height: 6 },
+      { model: 'black-pine-01', weight: 3, height: 9 },
+      { model: 'cedar-sugi-01', weight: 3, height: 8 },
     ],
     distantTrees: distantForestTrees,
     understory: [
@@ -106,6 +112,8 @@ const profiles: Readonly<Record<string, EnvironmentProfile>> = {
       { model: 'birch-tree', weight: 2, height: 7 },
       { model: 'windbreak-poplar', weight: 2, height: 8 },
       { model: 'lineside-oak', weight: 1, height: 7 },
+      { model: 'black-pine-01', weight: 3, height: 9 },
+      { model: 'cedar-sugi-01', weight: 3, height: 8 },
     ],
     distantTrees: distantForestTrees,
     understory: [
@@ -144,7 +152,24 @@ const profiles: Readonly<Record<string, EnvironmentProfile>> = {
   },
 };
 
+export const SIEGE_ENVIRONMENT_TREE_MODELS: ReadonlySet<string> = new Set(
+  Object.values(profiles).flatMap((profile) => [
+    ...profile.nearTrees.map(({ model }) => model),
+    ...profile.distantTrees.map(({ model }) => model),
+  ]),
+);
+
+export const SIEGE_ENVIRONMENT_UNDERSTORY_MODELS: ReadonlySet<string> = new Set(
+  Object.values(profiles).flatMap((profile) =>
+    profile.understory.map(({ model }) => model),
+  ),
+);
+
 const assetWeightTotals = new WeakMap<readonly EnvironmentAssetOption[], number>();
+
+export function hasSiegeEnvironmentProfile(theme: string): boolean {
+  return Object.hasOwn(profiles, theme);
+}
 
 function hashSeed(value: string): number {
   let hash = 2166136261;
@@ -191,7 +216,7 @@ export function createSiegeEnvironmentLayout(
   variation = levelId,
   viewHalfWidth = 160,
 ): readonly SiegeEnvironmentPlacement[] {
-  const profile = Object.hasOwn(profiles, theme) ? profiles[theme] : undefined;
+  const profile = hasSiegeEnvironmentProfile(theme) ? profiles[theme] : undefined;
   if (!profile) return [];
   if (!Number.isFinite(roadLength) || roadLength <= 24) {
     throw new RangeError('Siege environment road length must be greater than 24.');

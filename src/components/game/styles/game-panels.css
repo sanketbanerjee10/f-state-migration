@@ -5051,14 +5051,67 @@ button.settings-key-row:hover {
 
 .game-leaderboard-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--ah-lavender) 18%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ah-midnight) 58%, transparent);
 }
 
-.game-leaderboard-tabs button[aria-pressed='true'] {
-  border-color: rgb(var(--ah-pink-rgb) / 68%);
-  background: rgb(var(--ah-purple-rgb) / 28%);
+.game-leaderboard-tab {
+  appearance: none;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ah-muted);
+  cursor: pointer;
+  font-family: var(--app-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+.game-leaderboard-tab:hover {
+  background: rgb(var(--ah-purple-rgb) / 22%);
+  color: var(--ah-cream);
+}
+
+.game-leaderboard-tab[aria-pressed='true'] {
+  border-color: rgb(var(--ah-pink-rgb) / 50%);
+  background: linear-gradient(120deg, rgb(var(--ah-pink-rgb) / 20%), rgb(var(--ah-purple-rgb) / 32%));
+  box-shadow:
+    0 2px 12px rgb(var(--ah-pink-rgb) / 10%),
+    inset 0 1px 0 rgb(var(--ah-cream-rgb) / 8%);
+  color: var(--ah-cream);
+}
+
+.game-leaderboard-tab:focus-visible {
+  outline: 2px solid var(--ah-pink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .game-leaderboard-tabs {
+    width: 100%;
+  }
+
+  .game-leaderboard-tab {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
 }
 
 .game-leaderboard-table-wrap {

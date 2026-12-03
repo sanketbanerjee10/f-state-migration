@@ -374,7 +374,8 @@
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: max(17vh, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px));
+  bottom: auto;
   display: inline-flex;
   align-items: baseline;
   gap: 7px;
@@ -401,6 +402,129 @@
   margin-left: 8px;
   padding-left: 8px;
   border-left: 1px solid rgb(var(--ah-lavender-rgb) / 30%);
+}
+
+.game-siege-loading {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) 20px
+    max(24px, env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 36%, rgb(var(--ah-purple-rgb) / 22%), transparent 48%),
+    linear-gradient(155deg, #121d2b 0%, #0a111b 55%, #080d15 100%);
+  color: var(--ah-cream);
+  pointer-events: all;
+}
+
+.game-siege-loading-card {
+  width: min(440px, 100%);
+  padding: clamp(26px, 6vw, 42px);
+  border: 1px solid rgb(var(--ah-lavender-rgb) / 26%);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(var(--ah-purple-rgb) / 18%), transparent 54%),
+    linear-gradient(145deg, rgb(var(--ah-midnight-rgb) / 94%), rgb(7 13 21 / 96%));
+  box-shadow:
+    0 28px 90px rgb(var(--ah-shadow-rgb) / 64%),
+    0 0 0 1px rgb(var(--ah-white-rgb) / 3%) inset,
+    0 0 54px rgb(var(--ah-purple-rgb) / 10%);
+  text-align: center;
+}
+
+.game-siege-loading-mark {
+  position: relative;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 1px solid rgb(var(--ah-pink-rgb) / 28%);
+  border-radius: 18px;
+  background: rgb(var(--ah-pink-rgb) / 7%);
+}
+
+.game-siege-loading-mark::before,
+.game-siege-loading-mark::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.game-siege-loading-mark::before {
+  inset: 8px;
+  border: 2px solid rgb(var(--ah-lavender-rgb) / 22%);
+  border-top-color: var(--ah-pink);
+  animation: game-siege-loading-spin 1.15s linear infinite;
+}
+
+.game-siege-loading-mark::after {
+  width: 7px;
+  height: 7px;
+  background: var(--ah-cream);
+  box-shadow: 0 0 12px rgb(var(--ah-pink-rgb) / 85%);
+}
+
+.game-siege-loading-kicker {
+  margin: 0 0 9px;
+  color: var(--ah-pink);
+  font: 800 10px/1.2 var(--app-font-mono, monospace);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.game-siege-loading-card h1 {
+  margin: 0;
+  color: var(--ah-cream);
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.game-siege-loading-description {
+  max-width: 330px;
+  margin: 12px auto 24px;
+  color: var(--ah-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.game-siege-loading-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(var(--ah-lavender-rgb) / 16%);
+}
+
+.game-siege-loading-track span {
+  position: absolute;
+  inset: 0 auto 0 -38%;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--ah-pink), var(--ah-peach));
+  box-shadow: 0 0 14px rgb(var(--ah-pink-rgb) / 48%);
+  animation: game-siege-loading-sweep 1.5s ease-in-out infinite;
+}
+
+.game-siege-loading-status {
+  margin: 13px 0 0;
+  color: rgb(var(--ah-muted-rgb) / 82%);
+  font: 700 9px/1.2 var(--app-font-mono, monospace);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@keyframes game-siege-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes game-siege-loading-sweep {
+  to { transform: translateX(365%); }
 }
 
 .game-phase-panel.game-siege-impossible-summary .afterhours-run-summary__personal-best {
@@ -520,7 +644,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .game-siege-carousel-card,
-  .game-siege-difficulty-card {
+  .game-siege-difficulty-card,
+  .game-siege-loading-mark::before,
+  .game-siege-loading-track span {
     transition: none;
+    animation: none;
   }
 }

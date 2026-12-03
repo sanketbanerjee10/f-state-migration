@@ -15,11 +15,10 @@ describe('getArenaSkyVariant', () => {
     it('places Siege clouds across the outer sky and near its center', () => {
       const clouds = getArenaSkyCloudPlacements('siege', 0);
 
-      expect(clouds).toHaveLength(20);
-      expect(new Set(clouds.map(({ x, z }) => `${x}:${z}`)).size).toBe(20);
-      expect(clouds.slice(0, 16).every(({ x }) => Math.abs(x) >= 350)).toBe(true);
-      expect(clouds.slice(16).some(({ x }) => x === 0)).toBe(true);
-      expect(clouds.slice(16).every(({ x }) => Math.abs(x) <= 120)).toBe(true);
+      expect(clouds).toHaveLength(8);
+      expect(new Set(clouds.map(({ x, z }) => `${x}:${z}`)).size).toBe(8);
+      expect(clouds.slice(0, 6).every(({ x }) => Math.abs(x) >= 350)).toBe(true);
+      expect(clouds.slice(6).every(({ x }) => Math.abs(x) <= 100)).toBe(true);
       expect(new Set(clouds.map(({ parallaxSpeed }) => parallaxSpeed)).size).toBeGreaterThan(1);
       expect(clouds.every(({ parallaxSpeed }) => (
         parallaxSpeed >= 0.65 && parallaxSpeed < 1.4

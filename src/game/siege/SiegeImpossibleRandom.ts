@@ -1,10 +1,17 @@
-export function hashSeed(...values: number[]): number {
+export function hashSeed(...values: Array<number | string>): number {
   let hash = 0x811c9dc5;
   for (const value of values) {
-    hash ^= value | 0;
-    hash = Math.imul(hash, 0x01000193);
-    hash ^= hash >>> 13;
+    const text = `${value}|`;
+    for (let index = 0; index < text.length; index += 1) {
+      hash ^= text.charCodeAt(index);
+      hash = Math.imul(hash, 0x01000193);
+    }
   }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
   return hash >>> 0;
 }
 
@@ -54,4 +61,26 @@ export class SeededRandom {
     }
     return validWeights.length - 1;
   }
+
+  range(min: number, max: number): number {
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) {
+      throw new RangeError(`Invalid Impossible random range: ${min}..${max}.`);
+    }
+    return min + (max - min) * this.next();
+  }
+
+  chance(probability: number): boolean {
+    if (!Number.isFinite(probability) || probability < 0 || probability > 1) {
+      throw new RangeError('Impossible random probability must be between zero and one.');
+    }
+    return this.next() < probability;
+  }
+
+  exponential(): number {
+    return -Math.log(1 - this.next());
+  }
+}
+
+export function stream(seed: number, ...labels: Array<string | number>): SeededRandom {
+  return new SeededRandom(hashSeed(seed, ...labels));
 }

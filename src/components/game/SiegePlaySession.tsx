@@ -99,33 +99,60 @@ export function SiegePlaySession({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let engine: SiegeEngine;
+    let engine: SiegeEngine | null = null;
     let renderer: SiegeThreeRenderer | null = null;
+    let observer: ResizeObserver | null = null;
+    let resize: (() => void) | null = null;
+    let cancelled = false;
+
+    const startEngine = () => {
+      if (!renderer || cancelled) return;
+      try {
+        engine = new SiegeEngine({
+          canvas,
+          renderer,
+          data: run.data,
+          level: run.level,
+          onState: setRuntime,
+          onComplete: (result) => {
+            if (run.data.difficulty === 'impossible') {
+              const record = recordImpossibleScore(result.score);
+              setBestImpossibleScore(record.bestScore);
+              if (accountRef.current.status === 'authenticated') {
+                void submitSiegeImpossibleScore(result.score).catch((error: unknown) => {
+                  console.error('Unable to record the Siege Impossible leaderboard score.', error);
+                  toast.error(translateRef.current('game.leaderboard.siegeImpossibleSubmissionFailed'));
+                });
+              } else {
+                toast.info(translateRef.current('game.leaderboard.siegeImpossibleSignIn'));
+              }
+            }
+            onCompleteRef.current(result);
+          },
+          onPauseRequest: () => engineRef.current?.pause(),
+        });
+      } catch (error) {
+        renderer.dispose();
+        const message = error instanceof Error ? error.message : String(error);
+        setEngineError(message);
+        console.error('Unable to start the Siege 3D game engine.', error);
+        return;
+      }
+
+      engineRef.current = engine;
+      setEngineInstance(engine);
+      canvas.focus();
+
+      resize = () => engine?.resize();
+      window.addEventListener('resize', resize);
+      observer = typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(resize);
+      observer?.observe(canvas);
+    };
+
     try {
       renderer = new SiegeThreeRenderer(canvas, run.level);
-      engine = new SiegeEngine({
-        canvas,
-        renderer,
-        data: run.data,
-        level: run.level,
-        onState: setRuntime,
-        onComplete: (result) => {
-          if (run.data.difficulty === 'impossible') {
-            const record = recordImpossibleScore(result.score);
-            setBestImpossibleScore(record.bestScore);
-            if (accountRef.current.status === 'authenticated') {
-              void submitSiegeImpossibleScore(result.score).catch((error: unknown) => {
-                console.error('Unable to record the Siege Impossible leaderboard score.', error);
-                toast.error(translateRef.current('game.leaderboard.siegeImpossibleSubmissionFailed'));
-              });
-            } else {
-              toast.info(translateRef.current('game.leaderboard.siegeImpossibleSignIn'));
-            }
-          }
-          onCompleteRef.current(result);
-        },
-        onPauseRequest: () => engineRef.current?.pause(),
-      });
     } catch (error) {
       renderer?.dispose();
       const message = error instanceof Error ? error.message : String(error);
@@ -134,21 +161,20 @@ export function SiegePlaySession({
       return;
     }
 
-    engineRef.current = engine;
-    setEngineInstance(engine);
-    canvas.focus();
-
-    const resize = () => engine.resize();
-    window.addEventListener('resize', resize);
-    const observer = typeof ResizeObserver === 'undefined'
-      ? null
-      : new ResizeObserver(resize);
-    observer?.observe(canvas);
+    void renderer.ready.then(startEngine, (error: unknown) => {
+      if (cancelled) return;
+      renderer?.dispose();
+      const message = error instanceof Error ? error.message : String(error);
+      setEngineError(message);
+      console.error('Unable to prepare the Siege 3D game engine.', error);
+    });
 
     return () => {
+      cancelled = true;
       observer?.disconnect();
-      window.removeEventListener('resize', resize);
-      engine.dispose();
+      if (resize) window.removeEventListener('resize', resize);
+      if (engine) engine.dispose();
+      else renderer?.dispose();
       if (engineRef.current === engine) engineRef.current = null;
       setEngineInstance(null);
     };
@@ -272,6 +298,7 @@ export function SiegePlaySession({
   const stars = runtime.phase === 'won'
     ? getSiegeStars(runtime.troops, run.level.stars)
     : 0;
+  const isPreparing = engineInstance === null && engineError === null;
 
   return (
     <>
@@ -279,9 +306,33 @@ export function SiegePlaySession({
         ref={canvasRef}
         className="game-canvas"
         tabIndex={0}
+        aria-hidden={isPreparing}
         aria-label={t('game.siege.canvasLabel', { level: run.level.name })}
       />
-      {runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
+      {isPreparing && (
+        <div
+          className="game-siege-loading"
+          role="status"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <div className="game-siege-loading-card">
+            <span className="game-siege-loading-mark" aria-hidden="true" />
+            <p className="game-siege-loading-kicker">{t('game.siege.title')}</p>
+            <h1>{t('game.siege.preparingTitle')}</h1>
+            <p className="game-siege-loading-description">
+              {t('game.siege.preparingDescription', { level: run.level.name })}
+            </p>
+            <div className="game-siege-loading-track" aria-hidden="true">
+              <span />
+            </div>
+            <p className="game-siege-loading-status">
+              {t('common.status.loadingEllipsis')}
+            </p>
+          </div>
+        </div>
+      )}
+      {engineInstance && runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
         <div
           className="game-siege-troop-count"
           role="status"
@@ -297,10 +348,10 @@ export function SiegePlaySession({
           )}
         </div>
       )}
-      {runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
+      {engineInstance && runtime.phase !== 'won' && runtime.phase !== 'lost' && !engineError && (
         <GamePauseButton onPause={pause} />
       )}
-      {shouldMountTouchControls && (
+      {engineInstance && shouldMountTouchControls && (
         <div
           ref={touchRootRef}
           className="game-mobile-controls game-siege-touch-controls"

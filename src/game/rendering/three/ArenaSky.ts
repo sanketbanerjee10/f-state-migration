@@ -7,8 +7,8 @@ export type ArenaSkyVariant = 'survival' | 'campaign' | 'siege';
 const CLOUD_RING_RADIUS = 850;
 const CLOUD_WIDTH = 200;
 const CLOUD_HEIGHT = 25;
-const SIEGE_OUTER_CLOUD_COUNT = 16;
-const SIEGE_CENTER_CLOUD_X = [-120, 0, 0, 120] as const;
+const SIEGE_OUTER_CLOUD_COUNT = 6;
+const SIEGE_CENTER_CLOUD_X = [-100, 100] as const;
 const CLOUD_ASSETS: Readonly<Record<ArenaSkyVariant, readonly string[]>> = {
   survival: ['cloud-set-01.glb', 'cumulus-cloud-set.glb'],
   campaign: ['autumn-cloud-set.glb'],

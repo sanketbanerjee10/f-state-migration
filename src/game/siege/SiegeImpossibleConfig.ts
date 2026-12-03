@@ -1,129 +1,234 @@
-export interface ImpossibleGenerationConfig {
+import type { SiegeOperation } from './SiegeRules';
+
+export interface Ramp {
+  readonly from: number;
+  readonly to: number;
+  readonly over: number;
+}
+
+export interface ImpossibleGeneratorConfig {
   readonly troopCap: number;
-  readonly minRows: number;
-  readonly maxRows: number;
-  readonly maxGenerationAttempts: number;
-  readonly beamWidth: number;
-  readonly minViableRoutes: number;
-  readonly recoveryMinStage: number;
-  readonly mysteryBaseChance: number;
-  readonly mysteryChancePerStage: number;
-  readonly mysteryChanceCap: number;
-  readonly mysteryPositiveBaseChance: number;
-  readonly mysteryPositiveFalloffPerStage: number;
-  readonly mysteryPositiveChanceFloor: number;
-  readonly zombieBaseCount: number;
-  readonly zombieLinearGrowth: number;
-  readonly zombieQuadraticGrowth: number;
-  readonly zombieCountCap: number;
-  readonly intervalWeights: {
-    readonly early: readonly [number, number, number];
-    readonly middle: readonly [number, number, number];
-    readonly late: readonly [number, number, number];
+  readonly sequence: {
+    readonly minEncounters: number;
+    readonly maxEncounters: number;
+    readonly buckets: readonly {
+      readonly min: number;
+      readonly max: number;
+      readonly weight: Ramp;
+    }[];
   };
-  readonly intervalBuckets: {
-    readonly short: readonly [number, number];
-    readonly medium: readonly [number, number];
-    readonly long: readonly [number, number];
+  readonly zombies: {
+    readonly stageTable: readonly number[];
+    readonly growthAfterTable: number;
+    readonly variation: number;
+    readonly maxCount: number;
+  };
+  readonly layout: {
+    readonly gateCountWeights: Readonly<Record<number, Ramp>>;
+    readonly openLaneChance: Ramp;
+  };
+  readonly gates: {
+    readonly ops: Readonly<Record<SiegeOperation, {
+      readonly unlockStage: number;
+      readonly weight: Ramp;
+    }>>;
+    readonly maxMultiplier: Ramp;
+    readonly baitChance: Ramp;
+    readonly altGoodChance: number;
+    readonly neutralChance: number;
+    readonly mildLossChance: number;
+    readonly severeLossChance: Ramp;
+    readonly sacrificeRowChance: Ramp;
+    readonly recoveryRowChance: Ramp;
+    readonly crushChance: Ramp;
+    readonly ceilingChance: Ramp;
+    readonly overshootPerRow: number;
+    readonly synthTolerance: number;
+  };
+  readonly mystery: {
+    readonly ops: readonly SiegeOperation[];
+    readonly densityOptions: readonly number[];
+    readonly densityWeights: readonly Ramp[];
+    readonly positiveChance: Ramp;
+    readonly rewardMin: number;
+    readonly rewardMax: Ramp;
+    readonly penaltyMin: number;
+    readonly penaltyMax: Ramp;
+    readonly maxForcedRows: number;
+  };
+  readonly difficulty: {
+    readonly oracleMargin: Ramp;
+    readonly recoverySlackLn: Ramp;
+    readonly aheadKeep: number;
+    readonly targetBandLn: {
+      readonly below: Ramp;
+      readonly above: Ramp;
+    };
+    readonly trapRequiredChance: Ramp;
+    readonly greedyGapLn: Ramp;
+  };
+  readonly validation: {
+    readonly randomClearFrac: {
+      readonly lo: Ramp;
+      readonly hi: Ramp;
+    };
+    readonly recoveryScore: {
+      readonly lo: Ramp;
+      readonly hi: Ramp;
+    };
+    readonly altViableRowFrac: Ramp;
+  };
+  readonly generation: {
+    readonly maxAttempts: number;
+    readonly strictUntil: number;
+    readonly relaxedUntil: number;
+    readonly beamStates: number;
+    readonly deviationBeamStates: number;
+    readonly maxDeviations: number;
+    readonly maxLaneShift: number | null;
   };
 }
 
-export const DEFAULT_IMPOSSIBLE_CONFIG: ImpossibleGenerationConfig = {
+const R = (from: number, to: number, over = 40): Ramp => ({ from, to, over });
+
+export const ramp = (value: Ramp, stage: number): number => (
+  value.from + (value.to - value.from) *
+  Math.min(1, Math.max(0, stage / value.over))
+);
+
+export const DEFAULT_IMPOSSIBLE_CONFIG: ImpossibleGeneratorConfig = {
   troopCap: 1_000_000_000,
-  minRows: 2,
-  maxRows: 30,
-  maxGenerationAttempts: 32,
-  beamWidth: 128,
-  minViableRoutes: 1,
-  recoveryMinStage: 1,
-  mysteryBaseChance: 0.08,
-  mysteryChancePerStage: 0.008,
-  mysteryChanceCap: 0.22,
-  mysteryPositiveBaseChance: 0.55,
-  mysteryPositiveFalloffPerStage: 0.025,
-  mysteryPositiveChanceFloor: 0.25,
-  zombieBaseCount: 500,
-  zombieLinearGrowth: 0.9,
-  zombieQuadraticGrowth: 0.1,
-  zombieCountCap: 1_000_000_000,
-  intervalWeights: {
-    early: [0.45, 0.4, 0.15],
-    middle: [0.3, 0.45, 0.25],
-    late: [0.2, 0.4, 0.4],
+  sequence: {
+    minEncounters: 2,
+    maxEncounters: 30,
+    buckets: [
+      { min: 2, max: 4, weight: R(0.3, 0.18) },
+      { min: 5, max: 11, weight: R(0.4, 0.34) },
+      { min: 12, max: 20, weight: R(0.22, 0.32) },
+      { min: 21, max: 30, weight: R(0.08, 0.16) },
+    ],
   },
-  intervalBuckets: {
-    short: [2, 6],
-    medium: [7, 14],
-    long: [15, 30],
+  zombies: {
+    stageTable: [320, 760, 1500, 2500, 4000],
+    growthAfterTable: 1.25,
+    variation: 0.08,
+    maxCount: 2_000_000_000,
+  },
+  layout: {
+    gateCountWeights: {
+      1: R(0.1, 0.14),
+      2: R(0.34, 0.26),
+      3: R(0.42, 0.28),
+      4: R(0.08, 0.16),
+      5: R(0.04, 0.1),
+      6: R(0.02, 0.06),
+    },
+    openLaneChance: R(0.04, 0.12),
+  },
+  gates: {
+    ops: {
+      add: { unlockStage: 0, weight: R(1, 0.8) },
+      sub: { unlockStage: 0, weight: R(0.8, 0.8) },
+      mul: { unlockStage: 0, weight: R(1, 1) },
+      div: { unlockStage: 0, weight: R(0.5, 0.8) },
+      pct: { unlockStage: 0, weight: R(1, 1) },
+      fib: { unlockStage: 0, weight: R(0.4, 0.5) },
+      abs: { unlockStage: 1, weight: R(0.4, 0.9) },
+      sin: { unlockStage: 1, weight: R(0.3, 0.6) },
+      mod: { unlockStage: 2, weight: R(0.3, 0.7) },
+      fact: { unlockStage: 2, weight: R(0.2, 0.5) },
+      sqrt: { unlockStage: 2, weight: R(0.2, 0.5) },
+      log: { unlockStage: 3, weight: R(0.2, 0.5) },
+      pow: { unlockStage: 3, weight: R(0.3, 0.5) },
+    },
+    maxMultiplier: R(5, 2.6),
+    baitChance: R(0.3, 0.45),
+    altGoodChance: 0.22,
+    neutralChance: 0.14,
+    mildLossChance: 0.24,
+    severeLossChance: R(0.1, 0.24),
+    sacrificeRowChance: R(0.05, 0.16),
+    recoveryRowChance: R(0.35, 0.06),
+    crushChance: R(0, 0.08),
+    ceilingChance: R(0.18, 0.3),
+    overshootPerRow: 0.07,
+    synthTolerance: 0.22,
+  },
+  mystery: {
+    ops: ['add', 'mul', 'div', 'pct', 'fib', 'pow', 'sin'],
+    densityOptions: [0, 0.12, 0.25, 0.45],
+    densityWeights: [R(0.45, 0.15), R(0.35, 0.3), R(0.18, 0.35), R(0.02, 0.2)],
+    positiveChance: R(0.55, 0.45),
+    rewardMin: 1.6,
+    rewardMax: R(3.5, 5),
+    penaltyMin: 1.6,
+    penaltyMax: R(4, 6),
+    maxForcedRows: 1,
+  },
+  difficulty: {
+    oracleMargin: R(1.22, 1.03, 30),
+    recoverySlackLn: R(0.95, 0.15, 30),
+    aheadKeep: 0.8,
+    targetBandLn: {
+      below: R(0.3, 0.12, 30),
+      above: R(0.75, 0.35, 30),
+    },
+    trapRequiredChance: R(0.6, 0.9, 30),
+    greedyGapLn: R(0.08, 0.16, 30),
+  },
+  validation: {
+    randomClearFrac: { lo: R(0.1, 0.02, 30), hi: R(0.9, 0.55, 30) },
+    recoveryScore: { lo: R(0.35, 0, 30), hi: R(0.95, 0.55, 30) },
+    altViableRowFrac: R(0.4, 0.15, 30),
+  },
+  generation: {
+    maxAttempts: 24,
+    strictUntil: 12,
+    relaxedUntil: 20,
+    beamStates: 96,
+    deviationBeamStates: 32,
+    maxDeviations: 16,
+    maxLaneShift: null,
   },
 };
 
 export function validateImpossibleGenerationConfig(
-  config: ImpossibleGenerationConfig,
+  config: ImpossibleGeneratorConfig,
 ): void {
-  const positiveIntegers: Array<[string, number]> = [
-    ['troopCap', config.troopCap],
-    ['minRows', config.minRows],
-    ['maxRows', config.maxRows],
-    ['maxGenerationAttempts', config.maxGenerationAttempts],
-    ['beamWidth', config.beamWidth],
-    ['minViableRoutes', config.minViableRoutes],
-    ['zombieBaseCount', config.zombieBaseCount],
-    ['zombieCountCap', config.zombieCountCap],
+  const positiveIntegers = [
+    config.troopCap,
+    config.sequence.minEncounters,
+    config.sequence.maxEncounters,
+    config.zombies.maxCount,
+    config.generation.maxAttempts,
+    config.generation.beamStates,
+    config.generation.maxDeviations,
   ];
-  for (const [name, value] of positiveIntegers) {
-    if (!Number.isSafeInteger(value) || value < 1) {
-      throw new RangeError(`Impossible generation ${name} must be a positive safe integer.`);
-    }
+  if (positiveIntegers.some((value) => !Number.isSafeInteger(value) || value < 1)) {
+    throw new RangeError('Impossible generation integer settings must be positive safe integers.');
   }
-  if (config.minRows > config.maxRows) {
-    throw new RangeError('Impossible generation minRows must not exceed maxRows.');
+  if (config.sequence.minEncounters > config.sequence.maxEncounters ||
+    config.sequence.maxEncounters > 30 ||
+    config.troopCap > 1_000_000_000 ||
+    config.zombies.maxCount > 2_000_000_000 ||
+    config.zombies.stageTable.length === 0 ||
+    config.zombies.stageTable.some((value) => !Number.isSafeInteger(value) || value < 1) ||
+    !Number.isFinite(config.zombies.growthAfterTable) ||
+    config.zombies.growthAfterTable <= 1 ||
+    !Number.isFinite(config.zombies.variation) ||
+    config.zombies.variation < 0 ||
+    config.zombies.variation >= 1) {
+    throw new RangeError('Impossible generation progression settings are invalid.');
   }
-  if (config.minViableRoutes > config.beamWidth) {
-    throw new RangeError('Impossible minimum viable route count cannot exceed beamWidth.');
+  if (config.generation.strictUntil > config.generation.relaxedUntil ||
+    config.generation.relaxedUntil > config.generation.maxAttempts) {
+    throw new RangeError('Impossible generation attempt tiers are invalid.');
   }
-  if (!Number.isSafeInteger(config.recoveryMinStage) || config.recoveryMinStage < 1) {
-    throw new RangeError('Impossible recoveryMinStage must be a positive safe integer.');
-  }
-  if (config.troopCap > 1_000_000_000 || config.zombieCountCap > 1_000_000_000) {
-    throw new RangeError('Impossible generation caps cannot exceed the Siege troop limit.');
-  }
-  for (const [name, value] of [
-    ['zombieLinearGrowth', config.zombieLinearGrowth],
-    ['zombieQuadraticGrowth', config.zombieQuadraticGrowth],
-  ] as const) {
-    if (!Number.isFinite(value) || value < 0) {
-      throw new RangeError(`Impossible generation ${name} must be finite and non-negative.`);
-    }
-  }
-  for (const [name, value] of [
-    ['mysteryBaseChance', config.mysteryBaseChance],
-    ['mysteryChancePerStage', config.mysteryChancePerStage],
-    ['mysteryChanceCap', config.mysteryChanceCap],
-    ['mysteryPositiveBaseChance', config.mysteryPositiveBaseChance],
-    ['mysteryPositiveFalloffPerStage', config.mysteryPositiveFalloffPerStage],
-    ['mysteryPositiveChanceFloor', config.mysteryPositiveChanceFloor],
-  ] as const) {
-    if (!Number.isFinite(value) || value < 0 || value > 1) {
-      throw new RangeError(`Impossible generation ${name} must be between zero and one.`);
-    }
-  }
-  if (config.mysteryPositiveChanceFloor > config.mysteryPositiveBaseChance) {
-    throw new RangeError('Impossible mystery positive chance floor cannot exceed its base chance.');
-  }
-  for (const [name, weights] of Object.entries(config.intervalWeights)) {
-    const total = weights.reduce((sum, weight) => sum + weight, 0);
-    if (weights.some((weight) => !Number.isFinite(weight) || weight <= 0) ||
-      !Number.isFinite(total) || total <= 0) {
-      throw new RangeError(`Impossible ${name} interval weights must have a positive finite sum.`);
-    }
-  }
-  for (const [name, bounds] of Object.entries(config.intervalBuckets)) {
-    const [min, max] = bounds;
-    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) ||
-      min < 1 || max < min ||
-      Math.max(min, config.minRows) > Math.min(max, config.maxRows)) {
-      throw new RangeError(`Impossible ${name} interval bucket bounds are invalid.`);
-    }
+  if (config.mystery.densityOptions.length === 0 ||
+    config.mystery.densityOptions.length !== config.mystery.densityWeights.length ||
+    config.mystery.densityOptions.some((value) => !Number.isFinite(value) || value < 0 || value > 1) ||
+    config.mystery.densityWeights.some((value) => !Number.isFinite(value.from) || !Number.isFinite(value.to) ||
+      value.from < 0 || value.to < 0 || value.over <= 0)) {
+    throw new RangeError('Impossible mystery settings are invalid.');
   }
 }

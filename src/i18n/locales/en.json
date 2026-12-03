@@ -1066,6 +1066,8 @@
             "continue": "Choose another level",
             "paused": "Paused",
             "resume": "Resume",
+            "preparingTitle": "Preparing the battlefield",
+            "preparingDescription": "Loading scenery and defenses for {{level}}.",
             "canvasLabel": "Siege gameplay: {{level}}. Move freely in any direction.",
             "loading": "Loading Siege levels…",
             "loadError": "Siege levels could not be loaded: {{error}}",

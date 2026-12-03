@@ -12,6 +12,7 @@ import {
 } from '../../../../src/game/siege/SiegeEngine';
 import { loadSiegeDifficultyData } from '../../../../src/game/siege/SiegeRules';
 import { applySiegeGate } from '../../../../src/game/siege/SiegeRules';
+import { DEFAULT_IMPOSSIBLE_CONFIG, zombieCountForStage } from '../../../../src/game/siege/SiegeEndless';
 
 class SteeringRenderer implements SiegeRenderer {
   engine: SiegeEngine | null = null;
@@ -265,7 +266,9 @@ describe('Impossible Siege engine', () => {
       expect(sawWorldAnchoredHorde).toBe(true);
       expect(sawWallWithZombies).toBe(false);
       expect(sawGateProgressDuringHorde).toBe(true);
-      expect(firstHordeCount).toBe(500);
+      expect(firstHordeCount).toBe(
+        zombieCountForStage(DEFAULT_IMPOSSIBLE_CONFIG, 129, 0),
+      );
     } finally {
       engine.dispose();
     }

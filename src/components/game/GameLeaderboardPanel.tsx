@@ -81,7 +81,7 @@ export function GameLeaderboardPanel({
       </header>
       <div className="game-leaderboard-tabs" role="group" aria-label={t('game.leaderboard.title')}>
         <button
-          className="game-menu-secondary"
+          className="game-leaderboard-tab"
           type="button"
           aria-pressed={!isSiegeLeaderboard}
           onClick={() => {
@@ -92,7 +92,7 @@ export function GameLeaderboardPanel({
           {t('game.leaderboard.survival')}
         </button>
         <button
-          className="game-menu-secondary"
+          className="game-leaderboard-tab"
           type="button"
           aria-pressed={isSiegeLeaderboard}
           onClick={() => {
