@@ -95,6 +95,11 @@ const mocks = vi.hoisted(() => ({
     'game.tutorial.steps.movement.title': 'Move around',
     'game.account.checking': 'Checking player account…',
     'game.account.title': 'Player Account',
+    'game.account.recordsTitle': 'Leaderboard records',
+    'game.account.rank': 'Rank',
+    'game.account.highScore': 'High score',
+    'game.account.unranked': 'Not ranked',
+    'game.account.noScore': 'No score yet',
     'game.account.requestFailed': 'The account request could not be completed.',
     'game.account.invalidCredentials': 'The username or password is incorrect.',
     'game.account.usernameConflict': 'That username is already taken. Try another one.',
@@ -121,6 +126,11 @@ const mocks = vi.hoisted(() => ({
     'game.account.avatarSaved': 'Avatar saved.',
     'game.account.working': 'Please wait…',
     'game.account.signingOut': 'Signing out…',
+    'game.leaderboard.survival': 'Survival',
+    'game.leaderboard.siegeImpossible': 'Siege Impossible',
+    'game.leaderboard.loading': 'Loading leaderboard…',
+    'game.leaderboard.retrying': 'Retrying…',
+    'game.leaderboard.retry': 'Retry',
   },
 }));
 
@@ -610,7 +620,14 @@ describe('game UI scenarios', () => {
         ? { authenticated: false }
         : url === '/api/game/account/availability?username=Aster'
           ? { available: true }
-          : { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }),
+          : url === '/api/game/account/best-score'
+            ? { bestScore: null }
+            : url === '/api/game/account/leaderboard-records'
+              ? {
+                survival: { rank: 4, highScore: 12_000 },
+                siegeImpossible: { rank: 2, highScore: 400 },
+              }
+              : { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }),
       {
         status: url === '/api/game/account/register' ? 201 : 200,
         headers: { 'Content-Type': 'application/json' },
@@ -656,10 +673,17 @@ describe('game UI scenarios', () => {
 
     await waitFor(() => container?.querySelector('form') === null);
     expect(container?.textContent).toContain('Signed in as Aster.');
+    await waitFor(() => container?.textContent?.includes('High score: 12,000') === true);
+    expect(container?.textContent).toContain('Survival');
+    expect(container?.textContent).toContain('Rank: #4');
+    expect(container?.textContent).toContain('Siege Impossible');
+    expect(container?.textContent).toContain('Rank: #2');
+    expect(container?.textContent).toContain('High score: 400');
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
       '/api/game/account/session',
       '/api/game/account/availability?username=Aster',
       '/api/game/account/register',
+      '/api/game/account/leaderboard-records',
     ]);
     expect(JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body))).toMatchObject({
       username: 'Aster',
@@ -700,7 +724,12 @@ describe('game UI scenarios', () => {
 
   it('shows the saved avatar without a randomizer for signed-in players', async () => {
     const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
-      JSON.stringify({ authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }),
+      JSON.stringify(url === '/api/game/account/session'
+        ? { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }
+        : {
+          survival: { rank: null, highScore: null },
+          siegeImpossible: { rank: null, highScore: null },
+        }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     )));
     vi.stubGlobal('fetch', fetchMock);
@@ -714,7 +743,40 @@ describe('game UI scenarios', () => {
     const picker = container!.querySelector('.game-player-avatar-picker') as HTMLDivElement;
     expect(avatarImage.src).toBe(renderGamePlayerAvatar(testAvatar));
     expect(picker.querySelector('.game-player-avatar-randomize-button')).toBeNull();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(container?.textContent).toContain('No score yet'));
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/game/account/session',
+      '/api/game/account/leaderboard-records',
+    ]);
+  });
+
+  it('hides leaderboard records when their API request fails', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
+      JSON.stringify(url === '/api/game/account/session'
+        ? { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }
+        : url === '/api/game/account/best-score'
+          ? { bestScore: null }
+          : { error: 'Route not found.' }),
+      {
+        status: url === '/api/game/account/leaderboard-records' ? 404 : 200,
+        headers: { 'Content-Type': 'application/json' },
+      },
+    )));
+    vi.stubGlobal('fetch', fetchMock);
+    await render(
+      <GamePlayerAuthProvider>
+        <GamePlayerAccountPanel onBack={vi.fn()} backLabel="Back to menu" />
+      </GamePlayerAuthProvider>,
+    );
+
+    await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
+      '/api/game/account/leaderboard-records',
+    ));
+    expect(container?.querySelector('.game-player-account-records')).toBeNull();
+    expect(container?.textContent).not.toContain('Unable to load your leaderboard records');
+    expect(container?.textContent).not.toContain('Retry');
+    await waitFor(() => expect(consoleError).toHaveBeenCalledOnce());
   });
 
   it('shows a friendly toast instead of technical account service errors', async () => {

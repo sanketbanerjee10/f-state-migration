@@ -1272,7 +1272,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Überlebensrekorde nach abgeschlossenen Wellen, Punkten, Kills und Spielzeit.",
             "loading": "Bestenliste wird geladen…",
             "loadFailed": "Die Bestenliste kann derzeit nicht geladen werden.",
             "retrying": "Erneuter Versuch…",

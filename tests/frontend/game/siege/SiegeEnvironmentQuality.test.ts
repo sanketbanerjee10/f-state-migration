@@ -14,6 +14,14 @@ function recordWindow(
 }
 
 describe('Siege automatic environment quality', () => {
+  it('downgrades immediately after a severe render stall but honors manual tiers', () => {
+    const automatic = new SiegeEnvironmentQuality('medium', null);
+    expect(automatic.recordFrame(100, 0)).toBe('low');
+
+    const manual = new SiegeEnvironmentQuality('high', 'high');
+    expect(manual.recordFrame(500, 0)).toBe('high');
+  });
+
   it('steps down after two slow windows and honors manual choices', () => {
     const automatic = new SiegeEnvironmentQuality('medium', null);
     for (let now = 0; now <= 3000; now += 100) automatic.recordFrame(50, now);

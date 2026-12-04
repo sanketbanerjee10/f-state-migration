@@ -1272,7 +1272,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Records de survie classés par vagues terminées, score, éliminations, puis temps.",
             "loading": "Chargement du classement…",
             "loadFailed": "Impossible de charger le classement pour le moment.",
             "retrying": "Nouvelle tentative…",

@@ -37,6 +37,7 @@ import {
   getImpossibleGateSpawnInterval,
 } from './SiegeEndless';
 import { formatSiegeCount } from './SiegeFormatting';
+import { logSiegeDiagnostic } from './SiegeDiagnostics';
 
 export {
   MAX_PLAYER_VISUALS,
@@ -555,14 +556,65 @@ export class SiegeEngine {
     this.pressedKeys.clear();
     this.setMovementInput({ x: 0 });
   };
+  private readonly handleVisibilityChange = (): void => {
+    logSiegeDiagnostic('visibility-change', {
+      phase: this.phase,
+      elapsedSeconds: this.elapsedSeconds,
+      canvas: {
+        width: this.canvas.clientWidth,
+        height: this.canvas.clientHeight,
+      },
+    });
+  };
   private readonly tick = (timestamp: number): void => {
     if (this.phase !== 'won' && this.phase !== 'lost') {
+      const frameGapMs = this.lastFrameTime === 0
+        ? 0
+        : timestamp - this.lastFrameTime;
       const deltaSeconds = this.lastFrameTime === 0
         ? 0
-        : Math.min(0.05, (timestamp - this.lastFrameTime) / 1000);
+        : Math.min(0.05, frameGapMs / 1000);
+      if (frameGapMs >= 250) {
+        logSiegeDiagnostic('long-animation-frame-gap', {
+          frameGapMs,
+          simulatedDeltaSeconds: deltaSeconds,
+          elapsedSeconds: this.elapsedSeconds,
+          phase: this.phase,
+          canvas: {
+            width: this.canvas.clientWidth,
+            height: this.canvas.clientHeight,
+          },
+        });
+      }
       this.lastFrameTime = timestamp;
-      if (this.phase !== 'paused') this.update(deltaSeconds);
-      this.render();
+      try {
+        if (this.phase !== 'paused') {
+          const updateStartedAt = performance.now();
+          this.update(deltaSeconds);
+          const updateMs = performance.now() - updateStartedAt;
+          if (updateMs >= 50) {
+            logSiegeDiagnostic('slow-engine-update', {
+              updateMs,
+              elapsedSeconds: this.elapsedSeconds,
+              phase: this.phase,
+              sectionIndex: this.sectionIndex,
+              rowIndex: this.rowIndex,
+              frameGapMs,
+            });
+          }
+        }
+        this.render();
+      } catch (error) {
+        logSiegeDiagnostic('animation-frame-error', {
+          error: error instanceof Error
+            ? { name: error.name, message: error.message, stack: error.stack }
+            : String(error),
+          elapsedSeconds: this.elapsedSeconds,
+          phase: this.phase,
+          frameGapMs,
+        });
+        throw error;
+      }
       this.frameId = requestAnimationFrame(this.tick);
     } else {
       this.render();
@@ -589,6 +641,7 @@ export class SiegeEngine {
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
     window.addEventListener('blur', this.handleWindowBlur);
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
     this.resize();
     this.publishState(true);
     this.frameId = requestAnimationFrame(this.tick);
@@ -630,7 +683,15 @@ export class SiegeEngine {
 
   resize(): void {
     const bounds = this.canvas.getBoundingClientRect();
-    if (bounds.width <= 0 || bounds.height <= 0) return;
+    if (bounds.width <= 0 || bounds.height <= 0) {
+      logSiegeDiagnostic('zero-sized-canvas', {
+        width: bounds.width,
+        height: bounds.height,
+        phase: this.phase,
+        elapsedSeconds: this.elapsedSeconds,
+      });
+      return;
+    }
     const previousWidth = this.viewportWidth;
     const previousHeight = this.viewportHeight;
     this.viewportWidth = bounds.width;
@@ -653,6 +714,7 @@ export class SiegeEngine {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('blur', this.handleWindowBlur);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     this.renderer.dispose();
   }
 
@@ -831,6 +893,7 @@ export class SiegeEngine {
       );
       projectedTroops = Math.max(1, projectedTroops - encounter.remainingHorde);
     }
+    const generationStartedAt = performance.now();
     const generated = generateImpossibleSequence({
       runSeed: this.runSeed,
       sequenceIndex: this.nextEncounterIndex,
@@ -838,6 +901,17 @@ export class SiegeEngine {
       laneCount: this.laneCount,
       template,
     });
+    const generationMs = performance.now() - generationStartedAt;
+    if (generationMs >= 50) {
+      logSiegeDiagnostic('slow-impossible-sequence-generation', {
+        generationMs,
+        stage: generated.meta.stage,
+        attempts: generated.meta.attempts,
+        tier: generated.meta.tier,
+        entryTroops: projectedTroops,
+        runSeed: this.runSeed,
+      });
+    }
     this.nextEncounterIndex += 1;
     if (generated.meta.tier === 'fallback' && import.meta.env.DEV) {
       console.warn('Impossible sequence generation exhausted its acceptance tiers.', {

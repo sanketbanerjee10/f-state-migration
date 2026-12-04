@@ -1278,7 +1278,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Recordes históricos de sobrevivência, ordenados por ondas concluídas, pontuação, eliminações e tempo.",
             "loading": "Carregando classificação…",
             "loadFailed": "Não foi possível carregar a classificação agora.",
             "retrying": "Tentando novamente…",

@@ -46,6 +46,18 @@ export class SiegeEnvironmentQuality {
         !Number.isFinite(now)) {
       return this.tier;
     }
+    if (frameMs >= 100) {
+      const lowerTier = this.getAdjacentTier(this.tier, -1);
+      if (lowerTier) {
+        this.tier = lowerTier;
+        this.startedAt = now;
+        this.goodSince = null;
+        this.badWindows = 0;
+        this.upgradeTier = null;
+        this.resetWindow();
+        return this.tier;
+      }
+    }
 
     this.startedAt ??= now;
     if (now - this.startedAt < IGNORE_INITIAL_MS) return this.tier;

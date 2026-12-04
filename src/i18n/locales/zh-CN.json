@@ -1278,7 +1278,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "生存历史记录按通关波次、得分、击杀数和用时排序。",
             "loading": "正在加载排行榜…",
             "loadFailed": "暂时无法加载排行榜。",
             "retrying": "正在重试…",

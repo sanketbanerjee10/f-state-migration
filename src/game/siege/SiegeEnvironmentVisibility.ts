@@ -16,6 +16,19 @@ export function getSiegeEnvironmentCell(x: number, z: number): SiegeEnvironmentC
   };
 }
 
+export function isSiegeEnvironmentPointWithinTerrainTiles(
+  x: number,
+  z: number,
+  terrainHalfWidth: number,
+  terrainStartZ: number,
+  terrainEndZ: number,
+  modelRadius: number,
+): boolean {
+  return Math.abs(x) + modelRadius <= terrainHalfWidth &&
+    z - modelRadius >= terrainStartZ &&
+    z + modelRadius <= terrainEndZ;
+}
+
 export function getSiegeEnvironmentViewHalfWidth(
   aspect: number,
   verticalFovDegrees: number,

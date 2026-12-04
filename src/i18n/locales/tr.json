@@ -1278,7 +1278,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Tüm zamanların rekorları; dalga, puan, öldürme ve süreye göre sıralanır.",
             "loading": "Sıralama yükleniyor…",
             "loadFailed": "Sıralama şu anda yüklenemiyor.",
             "retrying": "Yeniden deneniyor…",

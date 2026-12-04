@@ -73,7 +73,11 @@ export interface GameLeaderboardPage {
 export type SiegeImpossibleLeaderboardEntry = Pick<
   GameLeaderboardEntry,
   'playerName' | 'avatar' | 'score' | 'createdAt'
->;
+> & {
+  survivalTime?: number;
+  elapsedSeconds?: number;
+  time?: number;
+};
 
 export interface SiegeImpossibleLeaderboardPage {
   items: SiegeImpossibleLeaderboardEntry[];
@@ -90,6 +94,17 @@ export interface SiegeImpossibleScoreSubmissionResponse {
 
 export interface GamePlayerBestScoreResponse {
   bestScore: GameLeaderboardEntry | null;
+}
+
+export interface GamePlayerLeaderboardRecords {
+  survival: {
+    rank: number | null;
+    highScore: number | null;
+  };
+  siegeImpossible: {
+    rank: number | null;
+    highScore: number | null;
+  };
 }
 
 export interface GameLeaderboardParams {
@@ -310,6 +325,39 @@ export async function getGamePlayerBestScore(
     || (response.bestScore !== null && !isGameLeaderboardEntry(response.bestScore))
   ) {
     throw new Error('The game score service returned an invalid best-score response.');
+  }
+  return response;
+}
+
+export async function getGamePlayerLeaderboardRecords(
+  options?: CustomFetchOptions,
+): Promise<GamePlayerLeaderboardRecords> {
+  const response = await customFetch<GamePlayerLeaderboardRecords>(
+    '/api/game/account/leaderboard-records',
+    {
+      ...options,
+      method: 'GET',
+      skipAuthToken: true,
+    },
+  );
+  const isValidStanding = (standing: unknown) => {
+    if (!standing || typeof standing !== 'object') return false;
+    const value = standing as { rank?: unknown; highScore?: unknown };
+    return (
+      (value.rank === null || (Number.isSafeInteger(value.rank) && Number(value.rank) > 0))
+      && (
+        value.highScore === null
+        || (Number.isSafeInteger(value.highScore) && Number(value.highScore) >= 0)
+      )
+      && ((value.rank === null) === (value.highScore === null))
+    );
+  };
+  if (
+    !response
+    || !isValidStanding(response.survival)
+    || !isValidStanding(response.siegeImpossible)
+  ) {
+    throw new Error('The game score service returned invalid player leaderboard records.');
   }
   return response;
 }

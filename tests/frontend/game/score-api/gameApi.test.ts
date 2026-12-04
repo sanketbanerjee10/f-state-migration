@@ -3,6 +3,7 @@ import {
   checkGamePlayerUsernameAvailability,
   getGameLeaderboard,
   getGamePlayerBestScore,
+  getGamePlayerLeaderboardRecords,
   getGamePlayerSession,
   loginGamePlayer,
   logoutGamePlayer,
@@ -243,6 +244,28 @@ describe('game API', () => {
 
     expect(fetch).toHaveBeenCalledOnce();
     expect(fetch.mock.calls[0]?.[0]).toBe('/api/game/account/best-score');
+    expect(fetch.mock.calls[0]?.[1]).toMatchObject({
+      method: 'GET',
+      credentials: 'include',
+    });
+    expect(new Headers(fetch.mock.calls[0]?.[1]?.headers).has('authorization')).toBe(false);
+  });
+
+  it('fetches and validates the signed-in player leaderboard records', async () => {
+    const records = {
+      survival: { rank: 4, highScore: 12_000 },
+      siegeImpossible: { rank: null, highScore: null },
+    };
+    const fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(records), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetch);
+
+    await expect(getGamePlayerLeaderboardRecords()).resolves.toEqual(records);
+    expect(fetch.mock.calls[0]?.[0]).toBe('/api/game/account/leaderboard-records');
     expect(fetch.mock.calls[0]?.[1]).toMatchObject({
       method: 'GET',
       credentials: 'include',

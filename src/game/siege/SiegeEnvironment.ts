@@ -166,6 +166,7 @@ export const SIEGE_ENVIRONMENT_UNDERSTORY_MODELS: ReadonlySet<string> = new Set(
 );
 
 const assetWeightTotals = new WeakMap<readonly EnvironmentAssetOption[], number>();
+const ENVIRONMENT_PLACEMENT_KEEP_FRACTION = 0.8;
 
 export function hasSiegeEnvironmentProfile(theme: string): boolean {
   return Object.hasOwn(profiles, theme);
@@ -299,6 +300,19 @@ export function createSiegeEnvironmentLayout(
       }
     }
   }
+
+  const keptPlacementCount = Math.round(
+    placements.length * ENVIRONMENT_PLACEMENT_KEEP_FRACTION,
+  );
+  for (let index = 0; index < keptPlacementCount; index += 1) {
+    const selectedIndex = index +
+      Math.floor(random() * (placements.length - index));
+    [placements[index], placements[selectedIndex]] = [
+      placements[selectedIndex]!,
+      placements[index]!,
+    ];
+  }
+  placements.length = keptPlacementCount;
 
   return placements;
 }

@@ -11,6 +11,7 @@ import {
   getSiegeEnvironmentCell,
   getSiegeEnvironmentCellOffsetKey,
   getSiegeEnvironmentViewHalfWidth,
+  isSiegeEnvironmentPointWithinTerrainTiles,
   isSiegeEnvironmentPointInCellMask,
   SIEGE_ENVIRONMENT_CELL_SIZE,
 } from '../../../../src/game/siege/SiegeEnvironmentVisibility';
@@ -63,6 +64,15 @@ describe('Siege environment visibility mask', () => {
   it('rejects invalid view geometry', () => {
     expect(() => createSiegeEnvironmentCellOffsets(0, 54, 300, 48)).toThrow(RangeError);
     expect(() => getSiegeEnvironmentViewHalfWidth(0, 54, 650, 48)).toThrow(RangeError);
+  });
+
+  it('keeps scenery within the rendered terrain tile bounds', () => {
+    expect(isSiegeEnvironmentPointWithinTerrainTiles(100, 100, 200, 0, 200, 16))
+      .toBe(true);
+    expect(isSiegeEnvironmentPointWithinTerrainTiles(190, 100, 200, 0, 200, 16))
+      .toBe(false);
+    expect(isSiegeEnvironmentPointWithinTerrainTiles(100, 190, 200, 0, 200, 16))
+      .toBe(false);
   });
 
   it('sizes forest bounds to the full horizontal view envelope', () => {

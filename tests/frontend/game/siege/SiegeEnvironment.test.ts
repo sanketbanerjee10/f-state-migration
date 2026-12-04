@@ -130,7 +130,7 @@ describe('Siege environment layout', () => {
     const farProps = placements.filter(({ x }) => Math.abs(x) > 48);
 
     expect(nearbyTallProps.length).toBeGreaterThan(10);
-    expect(nearbyProps.length).toBeGreaterThan(1800);
+    expect(nearbyProps.length).toBeGreaterThan(1440);
     expect(Math.max(...placements.map(({ x }) => Math.abs(x)))).toBeGreaterThan(150);
     expect(farProps.length).toBeGreaterThan(100);
     expect(farProps.every(({ model }) => farTreeModels.has(model))).toBe(true);

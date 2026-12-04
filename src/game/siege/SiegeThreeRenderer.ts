@@ -58,6 +58,7 @@ import {
   getSiegeEnvironmentCell,
   getSiegeEnvironmentCellOffsetKey,
   getSiegeEnvironmentViewHalfWidth,
+  isSiegeEnvironmentPointWithinTerrainTiles,
   SIEGE_ENVIRONMENT_CELL_SIZE,
   type SiegeEnvironmentCell,
 } from './SiegeEnvironmentVisibility';
@@ -66,6 +67,7 @@ import {
   SIEGE_ZOMBIE_DEATH_DURATION_SECONDS,
   type SiegeHordeVisual,
 } from './SiegeHorde';
+import { logSiegeDiagnostic } from './SiegeDiagnostics';
 
 const ROAD_WIDTH = 18;
 const ROAD_SURFACE_WIDTH = 24;
@@ -77,6 +79,8 @@ const GRASS_TILE_SCALE = 8;
 const GRASS_TILE_SIZE = TERRAIN_TILE_SIZE * GRASS_TILE_SCALE;
 const GRASS_TILE_ROWS = TERRAIN_TILE_ROWS / GRASS_TILE_SCALE + 1;
 const GRASS_TILE_COLUMNS_PER_SIDE = 13;
+const GRASS_TERRAIN_HALF_WIDTH =
+  ROAD_SURFACE_WIDTH / 2 + GRASS_TILE_COLUMNS_PER_SIDE * GRASS_TILE_SIZE;
 const FORWARD_UNITS_PER_PIXEL = 0.045;
 const TANK_LENGTH = 2.8;
 const TANK_VISUAL_SCALE = 1.5;
@@ -360,9 +364,9 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     string,
     Map<SiegeEnvironmentPlacement, number>
   >();
-  private readonly environmentPlacementCells = new Map<
-    SiegeEnvironmentPlacement,
-    SiegeEnvironmentCell
+  private readonly environmentPlacementsByCell = new Map<
+    number,
+    Map<string, SiegeEnvironmentPlacement[]>
   >();
   private readonly environmentPools = new Map<
     string,
@@ -377,7 +381,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   private readonly pendingEnvironmentLoads = new Set<Promise<void>>();
   private readonly pendingBaseAssetLoads: Promise<void>[] = [];
   private readonly environmentLoader: GLTFLoader;
-  private readonly environmentCellOffsets = new Set<number>();
+  private readonly environmentCellOffsets: SiegeEnvironmentCell[] = [];
   private readonly environmentBackdropTexture: THREE.Texture;
   private readonly environmentAtlasReady: Promise<void>;
   private readonly environmentQuality: SiegeEnvironmentQuality;
@@ -389,8 +393,11 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   private readonly perfOverlay: HTMLPreElement | null;
   private readonly perfFrameTimes: number[] = [];
   private lastPerfOverlayUpdate = 0;
+  private lastSlowFrameDiagnosticAt = 0;
   private lastEnvironmentUpdateCellX = Number.NaN;
   private lastEnvironmentUpdateCellZ = Number.NaN;
+  private lastEnvironmentGrassTileStartZ = Number.NaN;
+  private lastEnvironmentPlacementCandidates = 0;
   private impostorInstances: THREE.InstancedMesh | null = null;
   private impostorUvAttribute: THREE.InstancedBufferAttribute | null = null;
   private environmentLayout: readonly SiegeEnvironmentPlacement[] = [];
@@ -421,6 +428,21 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   private readonly handleMotionPreferenceChange = () => {
     this.reducedMotion = this.motionPreference.matches;
   };
+  private readonly handleWebGLContextLost = (event: Event): void => {
+    logSiegeDiagnostic('webgl-context-lost', {
+      statusMessage: (event as WebGLContextEvent).statusMessage,
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      canvas: { width: this.width, height: this.height },
+    });
+  };
+  private readonly handleWebGLContextRestored = (): void => {
+    logSiegeDiagnostic('webgl-context-restored', {
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      canvas: { width: this.width, height: this.height },
+    });
+  };
 
   constructor(canvas: HTMLCanvasElement, level: SiegeLevel) {
     this.level = level;
@@ -448,6 +470,8 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       antialias: true,
       powerPreference: 'high-performance',
     });
+    canvas.addEventListener('webglcontextlost', this.handleWebGLContextLost);
+    canvas.addEventListener('webglcontextrestored', this.handleWebGLContextRestored);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.96;
@@ -686,6 +710,14 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.renderer.domElement.removeEventListener(
+      'webglcontextlost',
+      this.handleWebGLContextLost,
+    );
+    this.renderer.domElement.removeEventListener(
+      'webglcontextrestored',
+      this.handleWebGLContextRestored,
+    );
     this.motionPreference.removeEventListener('change', this.handleMotionPreferenceChange);
     for (const visual of this.gateVisuals.values()) visual.dispose();
     this.gateVisuals.clear();
@@ -732,6 +764,24 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   private recordPerformanceFrame(frameStart: number): void {
     const now = performance.now();
     const frameMs = now - frameStart;
+    if (frameMs >= 100 && now - this.lastSlowFrameDiagnosticAt >= 1000) {
+      this.lastSlowFrameDiagnosticAt = now;
+      logSiegeDiagnostic('slow-render-frame', {
+        frameMs,
+        drawCalls: this.renderer.info.render.calls,
+        triangles: this.renderer.info.render.triangles,
+        tier: this.environmentTier,
+        visibleZombieModels: this.hordeGroup.visible ? this.zombieModels.size : 0,
+        environmentPlacementCandidates: this.lastEnvironmentPlacementCandidates,
+        visibleGateGroups: this.sectionGateGroups.reduce(
+          (total, groups) => total + groups.filter(({ visible }) => visible).length,
+          0,
+        ),
+        transitioningGateRows: this.transitioningGateRows.length,
+        canvas: { width: this.width, height: this.height },
+        pixelRatio: this.renderer.getPixelRatio(),
+      });
+    }
     const nextTier = this.environmentQuality.recordFrame(frameMs, now);
     if (nextTier !== this.environmentTier) {
       this.environmentTier = nextTier;
@@ -794,8 +844,6 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     for (const placement of this.environmentLayout) {
       const placements = this.allEnvironmentPlacements.get(placement.model) ?? [];
       const indices = this.environmentPlacementIndices.get(placement.model) ?? new Map();
-      const cell = getSiegeEnvironmentCell(placement.x, placement.z);
-      this.environmentPlacementCells.set(placement, cell);
       indices.set(placement, placements.length);
       placements.push(placement);
       this.allEnvironmentPlacements.set(placement.model, placements);
@@ -827,8 +875,18 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     }
 
     this.environmentPlacements.clear();
+    this.environmentPlacementsByCell.clear();
     for (const [model, placements] of selectedByModel) {
       this.environmentPlacements.set(model, placements);
+      for (const placement of placements) {
+        const cell = getSiegeEnvironmentCell(placement.x, placement.z);
+        const cellKey = getSiegeEnvironmentCellOffsetKey(cell.x, cell.z);
+        const byModel = this.environmentPlacementsByCell.get(cellKey) ?? new Map();
+        const cellPlacements = byModel.get(model) ?? [];
+        cellPlacements.push(placement);
+        byModel.set(model, cellPlacements);
+        this.environmentPlacementsByCell.set(cellKey, byModel);
+      }
     }
     this.rebuildEnvironmentCellMask();
 
@@ -1123,7 +1181,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
 
   private rebuildEnvironmentCellMask(): void {
     const tierSettings = SIEGE_ENVIRONMENT_TIER_SETTINGS[this.environmentLayoutTier];
-    this.environmentCellOffsets.clear();
+    this.environmentCellOffsets.length = 0;
     for (const cell of createSiegeEnvironmentCellOffsets(
       this.camera.aspect,
       this.camera.fov,
@@ -1131,20 +1189,21 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       ENVIRONMENT_MODEL_RADIUS + ENVIRONMENT_CELL_TRAVEL_MARGIN,
       this.environmentViewHalfWidth,
     )) {
-      this.environmentCellOffsets.add(
-        getSiegeEnvironmentCellOffsetKey(cell.x, cell.z),
-      );
+      this.environmentCellOffsets.push(cell);
     }
   }
 
   private updateEnvironmentProps(cameraX: number, cameraZ: number): void {
+    if (!Number.isFinite(this.grassTileStartZ)) return;
     const cameraCell = getSiegeEnvironmentCell(cameraX, cameraZ);
     if (
       cameraCell.x === this.lastEnvironmentUpdateCellX &&
-      cameraCell.z === this.lastEnvironmentUpdateCellZ
+      cameraCell.z === this.lastEnvironmentUpdateCellZ &&
+      this.grassTileStartZ === this.lastEnvironmentGrassTileStartZ
     ) return;
     this.lastEnvironmentUpdateCellX = cameraCell.x;
     this.lastEnvironmentUpdateCellZ = cameraCell.z;
+    this.lastEnvironmentGrassTileStartZ = this.grassTileStartZ;
 
     for (const modelPools of this.environmentPools.values()) {
       for (const pools of modelPools.values()) {
@@ -1154,41 +1213,56 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     const impostors = this.impostorInstances;
     if (impostors) impostors.count = 0;
 
-    for (const [model, placements] of this.environmentPlacements) {
-      const modelPools = this.environmentPools.get(model);
-      const placementIndices = this.environmentPlacementIndices.get(model);
-      if (!modelPools || !placementIndices) continue;
+    let placementCandidates = 0;
+    const terrainEndZ =
+      this.grassTileStartZ + GRASS_TILE_ROWS * GRASS_TILE_SIZE;
+    for (const offset of this.environmentCellOffsets) {
+      const placementsByModel = this.environmentPlacementsByCell.get(
+        getSiegeEnvironmentCellOffsetKey(
+          cameraCell.x + offset.x,
+          cameraCell.z + offset.z,
+        ),
+      );
+      if (!placementsByModel) continue;
 
-      for (const placement of placements) {
-        const distance = placement.z - cameraZ;
-        const isUnderstory = isSiegeEnvironmentUnderstoryModel(placement.model);
-        const lod = getSiegeEnvironmentLod(
-          distance,
-          placement.x,
-          this.environmentLayoutTier,
-          isUnderstory,
-          ROAD_SURFACE_WIDTH,
-        );
-        if (!lod) continue;
+      for (const [model, placements] of placementsByModel) {
+        const modelPools = this.environmentPools.get(model);
+        const placementIndices = this.environmentPlacementIndices.get(model);
+        if (!modelPools || !placementIndices) continue;
 
-        const placementCell = this.environmentPlacementCells.get(placement);
-        if (!placementCell || !this.environmentCellOffsets.has(
-          getSiegeEnvironmentCellOffsetKey(
-            placementCell.x - cameraCell.x,
-            placementCell.z - cameraCell.z,
-          ),
-        )) continue;
+        placementCandidates += placements.length;
+        for (const placement of placements) {
+          const distance = placement.z - cameraZ;
+          if (!isSiegeEnvironmentPointWithinTerrainTiles(
+            placement.x,
+            placement.z,
+            GRASS_TERRAIN_HALF_WIDTH,
+            this.grassTileStartZ,
+            terrainEndZ,
+            ENVIRONMENT_MODEL_RADIUS,
+          )) continue;
+          const isUnderstory = isSiegeEnvironmentUnderstoryModel(placement.model);
+          const lod = getSiegeEnvironmentLod(
+            distance,
+            placement.x,
+            this.environmentLayoutTier,
+            isUnderstory,
+            ROAD_SURFACE_WIDTH,
+          );
+          if (!lod) continue;
 
-        if (lod === 'lod0') {
-          this.addEnvironmentInstance(modelPools.get('lod0'), placement, placementIndices);
-        } else if (lod === 'lod1') {
-          this.addEnvironmentInstance(modelPools.get('lod1'), placement, placementIndices);
-        } else if (impostors) {
-          this.addTreeImpostor(impostors.count, placement);
-          impostors.count += 1;
+          if (lod === 'lod0') {
+            this.addEnvironmentInstance(modelPools.get('lod0'), placement, placementIndices);
+          } else if (lod === 'lod1') {
+            this.addEnvironmentInstance(modelPools.get('lod1'), placement, placementIndices);
+          } else if (impostors) {
+            this.addTreeImpostor(impostors.count, placement);
+            impostors.count += 1;
+          }
         }
       }
     }
+    this.lastEnvironmentPlacementCandidates = placementCandidates;
 
     for (const modelPools of this.environmentPools.values()) {
       for (const pools of modelPools.values()) {

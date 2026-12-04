@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronLeft, CircleHelp, Eye, EyeOff, LoaderCircle, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { ApiError } from '@/lib/api-client/custom-fetch';
-import { checkGamePlayerUsernameAvailability } from '@/lib/gameApi';
+import {
+  checkGamePlayerUsernameAvailability,
+  getGamePlayerLeaderboardRecords,
+  type GamePlayerLeaderboardRecords,
+} from '@/lib/gameApi';
 import {
   createDefaultGamePlayerAvatar,
   getGamePlayerAvatarBackground,
@@ -20,6 +24,9 @@ interface GamePlayerAccountPanelProps {
 }
 
 type UsernameAvailabilityStatus = 'idle' | 'checking' | 'available' | 'unavailable' | 'error';
+type LeaderboardRecordsState =
+  | { username: string; status: 'loading' }
+  | { username: string; status: 'ready'; records: GamePlayerLeaderboardRecords };
 
 export function GamePlayerAccountPanel({
   onBack,
@@ -28,6 +35,7 @@ export function GamePlayerAccountPanel({
 }: GamePlayerAccountPanelProps) {
   const { t } = useTranslation();
   const { account, createAccount, signIn, signOut } = useGamePlayerAuth();
+  const [leaderboardRecords, setLeaderboardRecords] = useState<LeaderboardRecordsState | null>(null);
   const [isRegistering, setIsRegistering] = useState(initialTab === 'sign-up');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -44,6 +52,31 @@ export function GamePlayerAccountPanel({
 
   useEffect(() => {
     if (account.status === 'authenticated') setAvatarDraft(account.avatar);
+  }, [account]);
+
+  useEffect(() => {
+    if (account.status !== 'authenticated') {
+      setLeaderboardRecords(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    const username = account.username;
+    setLeaderboardRecords({ username, status: 'loading' });
+    void getGamePlayerLeaderboardRecords({ signal: controller.signal })
+      .then((records) => {
+        if (!controller.signal.aborted) {
+          setLeaderboardRecords({ username, status: 'ready', records });
+        }
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error('Unable to load player leaderboard records.', error);
+          setLeaderboardRecords(null);
+        }
+      });
+
+    return () => controller.abort();
   }, [account]);
 
   useEffect(() => {
@@ -158,6 +191,30 @@ export function GamePlayerAccountPanel({
               <p>{t('game.account.signedInDescription')}</p>
             </div>
           </div>
+          {leaderboardRecords?.username === account.username && leaderboardRecords.status === 'ready' && (
+            <section className="game-player-account-records" aria-label={t('game.account.recordsTitle')}>
+              <h3>{t('game.account.recordsTitle')}</h3>
+              <div className="game-player-account-record-list">
+                {([
+                  ['survival', t('game.leaderboard.survival')],
+                  ['siegeImpossible', t('game.leaderboard.siegeImpossible')],
+                ] as const).map(([mode, label]) => {
+                  const record = leaderboardRecords.records[mode];
+                  return (
+                    <div className="game-player-account-record" key={mode}>
+                      <strong>{label}</strong>
+                      <span>
+                        {t('game.account.rank')}: {record.rank === null ? t('game.account.unranked') : `#${record.rank}`}
+                      </span>
+                      <span>
+                        {t('game.account.highScore')}: {record.highScore?.toLocaleString() ?? t('game.account.noScore')}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
           <button
             className="game-menu-primary"
             type="button"

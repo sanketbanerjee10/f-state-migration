@@ -1272,7 +1272,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Rekor bertahan hidup sepanjang masa, diurutkan berdasarkan gelombang tuntas, skor, jumlah musuh dikalahkan, lalu waktu.",
             "loading": "Memuat papan peringkat…",
             "loadFailed": "Papan peringkat tidak dapat dimuat saat ini.",
             "retrying": "Mencoba lagi…",

@@ -33,6 +33,29 @@ function isSurvivalEntry(
   return 'waveCleared' in entry;
 }
 
+function getSiegeTime(entry: SiegeImpossibleLeaderboardEntry): number | null {
+  if ('survivalTime' in entry && typeof entry.survivalTime === 'number') {
+    return entry.survivalTime;
+  }
+  if ('elapsedSeconds' in entry && typeof entry.elapsedSeconds === 'number') {
+    return entry.elapsedSeconds;
+  }
+  if ('time' in entry && typeof entry.time === 'number') {
+    return entry.time;
+  }
+  return null;
+}
+
+function formatLeaderboardTime(
+  entry: GameLeaderboardEntry | SiegeImpossibleLeaderboardEntry,
+): string {
+  if (isSurvivalEntry(entry)) {
+    return formatSeconds(entry.survivalTime);
+  }
+  const siegeTime = getSiegeTime(entry);
+  return siegeTime === null ? '—' : formatSeconds(siegeTime);
+}
+
 export function GameLeaderboardPanel({
   onBack,
   backLabel,
@@ -103,9 +126,6 @@ export function GameLeaderboardPanel({
           {t('game.leaderboard.siegeImpossible')}
         </button>
       </div>
-      <p className="game-leaderboard-ranking">
-        {t(isSiegeLeaderboard ? 'game.leaderboard.siegeImpossibleRanking' : 'game.leaderboard.ranking')}
-      </p>
       {activeQuery.isPending ? (
         <p className="game-leaderboard-message" role="status">
           {t('game.leaderboard.loading')}
@@ -136,10 +156,8 @@ export function GameLeaderboardPanel({
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">{t('game.leaderboard.player')}</th>
-                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.cleared')}</th>}
                   <th scope="col">{t('game.leaderboard.score')}</th>
-                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.kills')}</th>}
-                  {!isSiegeLeaderboard && <th scope="col">{t('game.leaderboard.time')}</th>}
+                  <th scope="col">{t('game.leaderboard.time')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -170,10 +188,8 @@ export function GameLeaderboardPanel({
                           </div>
                         </div>
                       </td>
-                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? entry.waveCleared : null}</td>}
                       <td>{entry.score.toLocaleString()}</td>
-                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? entry.zombiesKilled.toLocaleString() : null}</td>}
-                      {!isSiegeLeaderboard && <td>{isSurvivalEntry(entry) ? formatSeconds(entry.survivalTime) : null}</td>}
+                      <td>{formatLeaderboardTime(entry)}</td>
                     </tr>
                   );
                 })}

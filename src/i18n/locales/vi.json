@@ -1278,7 +1278,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Kỷ lục sinh tồn mọi thời đại, xếp theo số đợt vượt qua, điểm, số mạng hạ rồi đến thời gian.",
             "loading": "Đang tải bảng xếp hạng…",
             "loadFailed": "Hiện không tải được bảng xếp hạng.",
             "retrying": "Đang thử lại…",

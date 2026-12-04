@@ -1272,7 +1272,6 @@
             }
         },
         "leaderboard": {
-            "ranking": "Récords de supervivencia: oleadas, puntuación, bajas y tiempo.",
             "loading": "Cargando clasificación…",
             "loadFailed": "No se pudo cargar la clasificación.",
             "retrying": "Reintentando…",
