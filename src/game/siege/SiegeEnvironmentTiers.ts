@@ -18,7 +18,7 @@ export const SIEGE_ENVIRONMENT_TIER_SETTINGS: Readonly<
   Record<SiegeEnvironmentTier, SiegeEnvironmentTierSettings>
 > = {
   low: {
-    nearTreeKeepFraction: 2 / 4,
+    nearTreeKeepFraction: 2 / 5,
     outerTreeKeepFraction: 1 / 6,
     understoryKeepFraction: 2 / 12,
     treeViewDistance: 350,
@@ -26,7 +26,7 @@ export const SIEGE_ENVIRONMENT_TIER_SETTINGS: Readonly<
     pixelRatioCap: 1,
   },
   medium: {
-    nearTreeKeepFraction: 3 / 4,
+    nearTreeKeepFraction: 3 / 5,
     outerTreeKeepFraction: 3 / 6,
     understoryKeepFraction: 4 / 12,
     treeViewDistance: 500,
@@ -34,7 +34,7 @@ export const SIEGE_ENVIRONMENT_TIER_SETTINGS: Readonly<
     pixelRatioCap: 1.5,
   },
   high: {
-    nearTreeKeepFraction: 1,
+    nearTreeKeepFraction: 4 / 5,
     outerTreeKeepFraction: 5 / 6,
     understoryKeepFraction: 8 / 12,
     treeViewDistance: 650,

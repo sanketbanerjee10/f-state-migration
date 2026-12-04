@@ -87,6 +87,7 @@ export interface SiegeLevel {
   readonly gateColors?: Partial<Record<SiegeOperation, string>>;
   readonly startTroops?: number;
   readonly laneCount?: number;
+  readonly sectionCount?: number;
   readonly stars: { readonly two: number; readonly three: number };
   readonly sections: readonly SiegeSection[];
 }
@@ -275,6 +276,12 @@ const zombieGroupSchema = z.object({
   ]),
   count: z.number().int().positive().max(1_000_000),
 }).strict();
+const siegeSectionSchema = z.object({
+  elements: z.array(siegeElementSchema).min(1),
+  wall: z.object({
+    zombies: z.array(zombieGroupSchema).min(1),
+  }).strict(),
+}).strict();
 const levelSchema = z.object({
   id: z.string().min(1).max(80),
   name: z.string().min(1).max(120),
@@ -282,16 +289,12 @@ const levelSchema = z.object({
   gateColors: gateColorsSchema.optional(),
   startTroops: z.number().int().positive().max(1_000_000).optional(),
   laneCount: z.number().int().min(2).max(6).optional(),
+  sectionCount: z.number().int().positive().optional(),
   stars: z.object({
     two: z.number().int().positive(),
     three: z.number().int().positive(),
   }).strict(),
-  sections: z.array(z.object({
-    elements: z.array(siegeElementSchema).min(1),
-    wall: z.object({
-      zombies: z.array(zombieGroupSchema).min(1),
-    }).strict(),
-  }).strict()).min(1),
+  sections: z.array(siegeSectionSchema).min(1),
 }).strict();
 const siegeRulesSchema = z.object({
   startTroops: z.number().int().positive().max(1_000_000),
@@ -326,6 +329,25 @@ const SIEGE_LEVEL_FILES = import.meta.glob<unknown>(
   './data/levels/**/*.json',
   { eager: true, import: 'default' },
 );
+const IMPOSSIBLE_SECTION_CHUNKS = import.meta.glob<unknown>(
+  './data/impossible-sections/*.json',
+  { import: 'default' },
+);
+const impossibleSectionChunkSchema = z.object({
+  chunkNumber: z.number().int().positive(),
+  sections: z.array(siegeSectionSchema).min(1),
+}).strict();
+const IMPOSSIBLE_LEVEL_METADATA: Omit<SiegeLevel, 'sections'> = {
+  id: 'impossible-01',
+  name: 'The Hundred Walls',
+  theme: 'underground_bunker',
+  laneCount: 3,
+  sectionCount: 100,
+  stars: {
+    two: 275377,
+    three: 282437,
+  },
+};
 
 export const ZOMBIE_BASE_STRENGTH: Readonly<Record<ZombieType, number>> = {
   walker: 1,
@@ -716,6 +738,12 @@ export function validateSiegeDifficultyData(
     if (level.stars.two >= level.stars.three) {
       addIssue('stars.two must be less than stars.three.', 'error');
     }
+    if (
+      level.sectionCount !== undefined &&
+      level.sectionCount < level.sections.length
+    ) {
+      addIssue('sectionCount cannot be less than the loaded section count.', 'error');
+    }
 
     for (const [sectionIndex, section] of level.sections.entries()) {
       for (const [elementIndex, element] of section.elements.entries()) {
@@ -753,6 +781,11 @@ export function validateSiegeDifficultyData(
         }
       }
     }
+
+    if (
+      level.sectionCount !== undefined &&
+      level.sectionCount > level.sections.length
+    ) continue;
 
     let simulation: SiegeSimulationResult;
     try {
@@ -836,9 +869,23 @@ export async function loadSiegeDifficultyData(
   const difficultyLevelFiles = levelFileEntries
     .filter(([path]) => path.startsWith(levelDirectory))
     .sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true }));
+  const levels = difficultyLevelFiles.map(([, level]) => level);
+  if (difficulty === 'impossible') {
+    if (difficultyLevelFiles.length > 0) {
+      throw new Error(
+        'Impossible level stages must be loaded from section chunks, not a duplicate level JSON.',
+      );
+    }
+    const sections = await loadImpossibleSectionChunk(
+      1,
+      IMPOSSIBLE_LEVEL_METADATA.laneCount ?? 3,
+      config.data.rules,
+    );
+    levels.push({ ...IMPOSSIBLE_LEVEL_METADATA, sections });
+  }
   const result = validateSiegeDifficultyData({
     ...config.data,
-    levels: difficultyLevelFiles.map(([, level]) => level),
+    levels,
   });
   const errors = result.issues.filter((issue) => issue.severity === 'error');
   if (!result.data || errors.length > 0) {
@@ -864,4 +911,71 @@ export async function loadSiegeDifficultyData(
     );
   }
   return result.data;
+}
+
+export async function loadImpossibleSectionChunk(
+  chunkNumber: number,
+  laneCount: number,
+  rules: SiegeRules,
+): Promise<readonly SiegeSection[]> {
+  if (!Number.isSafeInteger(chunkNumber) || chunkNumber < 1) {
+    throw new RangeError('Impossible section chunk number must be 1 or greater.');
+  }
+  const filename =
+    `./data/impossible-sections/impossible-${String(chunkNumber).padStart(2, '0')}.json`;
+  const loadChunk = IMPOSSIBLE_SECTION_CHUNKS[filename];
+  if (!loadChunk) {
+    throw new Error(`Impossible section chunk ${chunkNumber} is unavailable.`);
+  }
+
+  const parsed = impossibleSectionChunkSchema.safeParse(await loadChunk());
+  if (!parsed.success) {
+    throw new Error(
+      `Impossible section chunk ${chunkNumber} is invalid: ${parsed.error.issues
+        .map((issue) => `${issue.path.join('.') || 'data'}: ${issue.message}`)
+        .join('; ')}`,
+    );
+  }
+  if (parsed.data.chunkNumber !== chunkNumber) {
+    throw new Error(
+      `Impossible section chunk ${chunkNumber} contains chunk ${parsed.data.chunkNumber}.`,
+    );
+  }
+  for (const [sectionIndex, section] of parsed.data.sections.entries()) {
+    for (const [elementIndex, element] of section.elements.entries()) {
+      const location = `chunk ${chunkNumber}, section ${sectionIndex + 1}, element ${elementIndex + 1}`;
+      if (element.type === 'gateRow') {
+        const lanes = new Set<number>();
+        for (const gate of element.gates) {
+          const span = gate.span ?? 1;
+          if (gate.lane + span > laneCount) {
+            throw new Error(`Impossible ${location} has a gate outside laneCount.`);
+          }
+          for (let lane = gate.lane; lane < gate.lane + span; lane += 1) {
+            if (lanes.has(lane)) {
+              throw new Error(`Impossible ${location} has overlapping gate spans.`);
+            }
+            lanes.add(lane);
+          }
+          if (!rules.allowedOps.includes(gate.op)) {
+            throw new Error(`Impossible ${location} uses disallowed operator "${gate.op}".`);
+          }
+          if (
+            gate.op === 'div' &&
+            (gate.value < 2 || gate.value > rules.maxDivisor)
+          ) {
+            throw new Error(`Impossible ${location} has an invalid divisor.`);
+          }
+        }
+      } else {
+        if (element.lane + (element.span ?? 1) > laneCount) {
+          throw new Error(`Impossible ${location} has a hazard outside laneCount.`);
+        }
+        if (!rules.hazards.includes(element.kind)) {
+          throw new Error(`Impossible ${location} uses disallowed hazard "${element.kind}".`);
+        }
+      }
+    }
+  }
+  return parsed.data.sections;
 }

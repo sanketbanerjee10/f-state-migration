@@ -11,10 +11,21 @@ import {
 } from '@/components/game/GameTouchControls';
 import { DualJoystickInput } from '@/game/core/DualJoystickInput';
 import { DEFAULT_GAME_SETTINGS, type GameSettings } from '@/game/core/GameSettings';
-import { GamePlayerAuthProvider } from '@/components/game/GamePlayerAuthProvider';
+import {
+  GamePlayerAuthProvider,
+  useGamePlayerAuth,
+} from '@/components/game/GamePlayerAuthProvider';
 import { GamePlayerAccountPanel } from '@/components/game/GamePlayerAccountPanel';
 import { GamePlayerProfileWidget } from '@/components/game/GamePlayerProfileWidget';
 import { renderGamePlayerAvatar } from '@/lib/gamePlayerAvatar';
+import { GAME_PLAYER_RECORDS_CACHE_TTL_MS } from '@/lib/gamePlayerRecordsCache';
+import { IMPOSSIBLE_BEST_SCORE_STORAGE_KEY } from '@/game/siege/SiegeScore';
+import { LEVEL_CAMPAIGN_STORAGE_KEY } from '@/game/core/LevelCampaign';
+import { SIEGE_PROGRESS_STORAGE_KEY } from '@/game/siege/SiegeProgress';
+import {
+  BOSS_DISCOVERY_STORAGE_KEY,
+  ENEMY_DISCOVERY_STORAGE_KEY,
+} from '@/game/discovery/EnemyDiscovery';
 import { GamePage } from '@/pages/game/GamePage';
 import { toast } from 'sonner';
 
@@ -116,7 +127,6 @@ const mocks = vi.hoisted(() => ({
     'game.account.signIn': 'Sign in',
     'game.account.signOut': 'Sign out',
     'game.account.signedInAs': 'Signed in as {{username}}.',
-    'game.account.signedInDescription': 'Survival scores use this username.',
     'game.account.createAccount': 'Create account',
     'game.account.username': 'Username',
     'game.account.password': 'Password',
@@ -162,6 +172,21 @@ const testPlayerProgress = {
   siege: { schemaVersion: 1, levels: {} },
   discoveries: { enemies: [], bosses: [] },
 };
+
+const testLeaderboardRecords = {
+  survival: { rank: null, highScore: null },
+  siegeImpossible: { rank: null, highScore: null },
+};
+
+function RecordsRefreshControl() {
+  const { refreshLeaderboardRecords } = useGamePlayerAuth();
+  return <button type="button" onClick={() => void refreshLeaderboardRecords()}>Refresh records</button>;
+}
+
+function SignInControl() {
+  const { signIn } = useGamePlayerAuth();
+  return <button type="button" onClick={() => void signIn('NewPlayer', 'password')}>Sign in NewPlayer</button>;
+}
 
 vi.mock('@/game/core/GameEngine', () => {
   function makeSnapshot(gameMode = 'survival') {
@@ -543,9 +568,29 @@ describe('game UI scenarios', () => {
     expect(onSignIn).toHaveBeenCalledOnce();
   });
 
+  it('uses a username pattern valid with Unicode-set regular expressions', async () => {
+    await render(
+      <GamePlayerAuthProvider>
+        <GamePlayerAccountPanel onBack={vi.fn()} backLabel="Back to menu" />
+      </GamePlayerAuthProvider>,
+    );
+
+    await waitFor(() => container?.querySelector('#game-account-username') !== null);
+    const usernameInput = container!.querySelector('#game-account-username') as HTMLInputElement;
+    const pattern = new RegExp(`^(?:${usernameInput.pattern})$`, 'v');
+    expect(pattern.test('Player_1-name')).toBe(true);
+    expect(pattern.test('Player.name')).toBe(false);
+  });
+
   it('shows the signed-in username and avatar in the profile widget', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(
-      JSON.stringify({ authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }),
+      JSON.stringify({
+        authenticated: true,
+        username: 'Aster',
+        avatar: testAvatar,
+        progress: testPlayerProgress,
+        leaderboardRecords: testLeaderboardRecords,
+      }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     )));
     const onOpenProfile = vi.fn();
@@ -584,6 +629,7 @@ describe('game UI scenarios', () => {
           username: 'Aster',
           avatar: testAvatar,
           progress: { ...testPlayerProgress, campaign },
+          leaderboardRecords: testLeaderboardRecords,
         }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     ))));
@@ -596,6 +642,67 @@ describe('game UI scenarios', () => {
 
     expect(JSON.parse(window.localStorage.getItem('state565-level-campaign-v1') ?? '{}'))
       .toMatchObject(campaign);
+  });
+
+  it('replaces stale local progress with the signed-in player progress', async () => {
+    const staleCampaign = {
+      ...testPlayerProgress.campaign,
+      highestUnlockedLevel: 3,
+      completedLevelIds: [1, 2],
+      bestScores: { 1: 999 },
+    };
+    window.localStorage.setItem(LEVEL_CAMPAIGN_STORAGE_KEY, JSON.stringify(staleCampaign));
+    window.localStorage.setItem(SIEGE_PROGRESS_STORAGE_KEY, JSON.stringify({
+      schemaVersion: 1,
+      levels: { easy: { 'old-player-level': { stars: 3, bestFinalTroops: 99 } } },
+    }));
+    window.localStorage.setItem(ENEMY_DISCOVERY_STORAGE_KEY, JSON.stringify(['walker']));
+    window.localStorage.setItem(BOSS_DISCOVERY_STORAGE_KEY, JSON.stringify(['acid-queen']));
+
+    const playerCampaign = {
+      ...testPlayerProgress.campaign,
+      highestUnlockedLevel: 2,
+      completedLevelIds: [1],
+      bestScores: { 1: 620 },
+    };
+    const playerProgress = {
+      ...testPlayerProgress,
+      campaign: playerCampaign,
+      siege: {
+        schemaVersion: 1 as const,
+        levels: { easy: { 'new-player-level': { stars: 2, bestFinalTroops: 4 } } },
+      },
+    };
+    vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(new Response(
+      JSON.stringify(url === '/api/game/account/session'
+        ? { authenticated: false }
+        : url === '/api/game/account/best-score'
+          ? { bestScore: null }
+          : {
+            authenticated: true,
+            username: 'NewPlayer',
+            avatar: testAvatar,
+            progress: playerProgress,
+            leaderboardRecords: testLeaderboardRecords,
+          }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    ))));
+
+    await render(
+      <GamePlayerAuthProvider>
+        <SignInControl />
+      </GamePlayerAuthProvider>,
+    );
+    await waitFor(() => container?.textContent?.includes('Sign in NewPlayer') === true);
+    await clickButton('Sign in NewPlayer', container!);
+
+    await waitFor(() => expect(JSON.parse(
+      window.localStorage.getItem(LEVEL_CAMPAIGN_STORAGE_KEY) ?? '{}',
+    )).toMatchObject(playerCampaign));
+    expect(JSON.parse(window.localStorage.getItem(SIEGE_PROGRESS_STORAGE_KEY) ?? '{}'))
+      .toEqual(playerProgress.siege);
+    expect(JSON.parse(window.localStorage.getItem(ENEMY_DISCOVERY_STORAGE_KEY) ?? '[]')).toEqual([]);
+    expect(JSON.parse(window.localStorage.getItem(BOSS_DISCOVERY_STORAGE_KEY) ?? '[]')).toEqual([]);
   });
 
   it('initializes the account panel on the requested sign-up tab', async () => {
@@ -622,12 +729,16 @@ describe('game UI scenarios', () => {
           ? { available: true }
           : url === '/api/game/account/best-score'
             ? { bestScore: null }
-            : url === '/api/game/account/leaderboard-records'
-              ? {
+            : {
+              authenticated: true,
+              username: 'Aster',
+              avatar: testAvatar,
+              progress: testPlayerProgress,
+              leaderboardRecords: {
                 survival: { rank: 4, highScore: 12_000 },
                 siegeImpossible: { rank: 2, highScore: 400 },
-              }
-              : { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }),
+              },
+            }),
       {
         status: url === '/api/game/account/register' ? 201 : 200,
         headers: { 'Content-Type': 'application/json' },
@@ -683,7 +794,6 @@ describe('game UI scenarios', () => {
       '/api/game/account/session',
       '/api/game/account/availability?username=Aster',
       '/api/game/account/register',
-      '/api/game/account/leaderboard-records',
     ]);
     expect(JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body))).toMatchObject({
       username: 'Aster',
@@ -725,11 +835,14 @@ describe('game UI scenarios', () => {
   it('shows the saved avatar without a randomizer for signed-in players', async () => {
     const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
       JSON.stringify(url === '/api/game/account/session'
-        ? { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }
-        : {
-          survival: { rank: null, highScore: null },
-          siegeImpossible: { rank: null, highScore: null },
-        }),
+        ? {
+          authenticated: true,
+          username: 'Aster',
+          avatar: testAvatar,
+          progress: testPlayerProgress,
+          leaderboardRecords: testLeaderboardRecords,
+        }
+        : { bestScore: null }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     )));
     vi.stubGlobal('fetch', fetchMock);
@@ -746,22 +859,28 @@ describe('game UI scenarios', () => {
     await waitFor(() => expect(container?.textContent).toContain('No score yet'));
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
       '/api/game/account/session',
-      '/api/game/account/leaderboard-records',
     ]);
   });
 
-  it('hides leaderboard records when their API request fails', async () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  it.each([
+    [1, 'gold'],
+    [2, 'silver'],
+    [3, 'bronze'],
+  ])('shows rank %s podium styling independently per mode', async (rank, tier) => {
     const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
       JSON.stringify(url === '/api/game/account/session'
-        ? { authenticated: true, username: 'Aster', avatar: testAvatar, progress: testPlayerProgress }
-        : url === '/api/game/account/best-score'
-          ? { bestScore: null }
-          : { error: 'Route not found.' }),
-      {
-        status: url === '/api/game/account/leaderboard-records' ? 404 : 200,
-        headers: { 'Content-Type': 'application/json' },
-      },
+        ? {
+          authenticated: true,
+          username: 'Aster',
+          avatar: testAvatar,
+          progress: testPlayerProgress,
+          leaderboardRecords: {
+            survival: { rank, highScore: 12_345 },
+            siegeImpossible: { rank: 4, highScore: 900 },
+          },
+        }
+        : { bestScore: null }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
     )));
     vi.stubGlobal('fetch', fetchMock);
     await render(
@@ -770,13 +889,145 @@ describe('game UI scenarios', () => {
       </GamePlayerAuthProvider>,
     );
 
+    await waitFor(() => container?.querySelector('[data-mode="survival"]') !== null);
+    const survival = container!.querySelector('[data-mode="survival"]') as HTMLElement;
+    const siege = container!.querySelector('[data-mode="siegeImpossible"]') as HTMLElement;
+
+    expect(survival.classList.contains('game-player-account-record--podium')).toBe(true);
+    expect(survival.classList.contains(`game-player-account-record--${tier}`)).toBe(true);
+    expect(survival.querySelector('.game-player-account-record-medal')?.getAttribute('aria-hidden')).toBe('true');
+
+    expect(siege.classList.contains('game-player-account-record--podium')).toBe(false);
+    expect(siege.querySelector('.game-player-account-record-medal')).toBeNull();
+  });
+
+  it('gives unranked and no-score records no podium styling', async () => {
+    const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
+      JSON.stringify(url === '/api/game/account/session'
+        ? {
+          authenticated: true,
+          username: 'Aster',
+          avatar: testAvatar,
+          progress: testPlayerProgress,
+          leaderboardRecords: {
+            survival: { rank: null, highScore: null },
+            siegeImpossible: { rank: 12, highScore: 50 },
+          },
+        }
+        : { bestScore: null }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    )));
+    vi.stubGlobal('fetch', fetchMock);
+    await render(
+      <GamePlayerAuthProvider>
+        <GamePlayerAccountPanel onBack={vi.fn()} backLabel="Back to menu" />
+      </GamePlayerAuthProvider>,
+    );
+
+    await waitFor(() => container?.textContent?.includes('Not ranked') === true);
+    expect(container?.querySelectorAll('.game-player-account-record--podium')).toHaveLength(0);
+  });
+
+  it('uses account-session leaderboard records without fetching them again for the panel', async () => {
+    const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
+      JSON.stringify(url === '/api/game/account/session'
+        ? {
+          authenticated: true,
+          username: 'CachePlayer',
+          avatar: testAvatar,
+          progress: testPlayerProgress,
+          leaderboardRecords: {
+            survival: { rank: 1, highScore: 500 },
+            siegeImpossible: { rank: null, highScore: null },
+          },
+        }
+        : { bestScore: null }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      },
+    )));
+    vi.stubGlobal('fetch', fetchMock);
+    await render(
+      <GamePlayerAuthProvider>
+        <GamePlayerAccountPanel onBack={vi.fn()} backLabel="Back to menu" />
+        <RecordsRefreshControl />
+      </GamePlayerAuthProvider>,
+    );
+
+    await waitFor(() => expect(container?.querySelector('[data-mode="survival"]')).not.toBeNull());
+    expect(container?.textContent).toContain('High score: 500');
+    window.localStorage.setItem(
+      'state565.gamePlayerRecords.v1.cacheplayer',
+      JSON.stringify({
+        records: {
+          survival: { rank: 1, highScore: 500 },
+          siegeImpossible: { rank: null, highScore: null },
+        },
+        fetchedAt: Date.now() - GAME_PLAYER_RECORDS_CACHE_TTL_MS - 1,
+      }),
+    );
+    await clickButton('Refresh records', container!);
+    expect(fetchMock.mock.calls.map(([url]) => url)).not.toContain(
+      '/api/game/account/leaderboard-records',
+    );
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/game/account/session',
+      '/api/game/account/best-score',
+    ]);
+  });
+
+  it('refreshes expired records only when local score is higher and reconciles the local score', async () => {
+    const fetchMock = vi.fn((url: string) => {
+      const body = url === '/api/game/account/session'
+        ? {
+          authenticated: true,
+          username: 'Aster',
+          avatar: testAvatar,
+          progress: testPlayerProgress,
+          leaderboardRecords: {
+            survival: { rank: 1, highScore: 500 },
+            siegeImpossible: { rank: 2, highScore: 500 },
+          },
+        }
+        : url === '/api/game/account/best-score'
+          ? { bestScore: null }
+          : {
+            survival: { rank: 1, highScore: 500 },
+            siegeImpossible: { rank: 1, highScore: 750 },
+          };
+      return Promise.resolve(new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await render(
+      <GamePlayerAuthProvider>
+        <RecordsRefreshControl />
+      </GamePlayerAuthProvider>,
+    );
+    await waitFor(() => expect(window.localStorage.getItem('state565.gamePlayerRecords.v1.aster')).not.toBeNull());
+
+    window.localStorage.setItem(
+      'state565.gamePlayerRecords.v1.aster',
+      JSON.stringify({
+        records: {
+          survival: { rank: 1, highScore: 500 },
+          siegeImpossible: { rank: 2, highScore: 500 },
+        },
+        fetchedAt: Date.now() - GAME_PLAYER_RECORDS_CACHE_TTL_MS - 1,
+      }),
+    );
+    window.localStorage.setItem(IMPOSSIBLE_BEST_SCORE_STORAGE_KEY, JSON.stringify(900));
+    await clickButton('Refresh records', container!);
+
     await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
       '/api/game/account/leaderboard-records',
     ));
-    expect(container?.querySelector('.game-player-account-records')).toBeNull();
-    expect(container?.textContent).not.toContain('Unable to load your leaderboard records');
-    expect(container?.textContent).not.toContain('Retry');
-    await waitFor(() => expect(consoleError).toHaveBeenCalledOnce());
+    expect(JSON.parse(window.localStorage.getItem(IMPOSSIBLE_BEST_SCORE_STORAGE_KEY) ?? 'null')).toBe(750);
+    expect(JSON.parse(window.localStorage.getItem('state565.gamePlayerRecords.v1.aster') ?? '{}'))
+      .toMatchObject({ records: { siegeImpossible: { rank: 1, highScore: 750 } } });
   });
 
   it('shows a friendly toast instead of technical account service errors', async () => {

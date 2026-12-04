@@ -1,0 +1,4470 @@
+{
+  "chunkNumber": 10,
+  "sections": [
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.95
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 8050,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -21.4
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.08,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 7,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 3000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.04,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 7400,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.92
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.3
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -45.7,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.6,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 5.47,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 9000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 7820,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -42.6
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.01,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.02
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.122,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.04,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.13
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 11000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -43.4
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 10500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.3,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 40000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.008
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 37000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.9,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 18900
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 19100
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 3000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 2400,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.8
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 15000
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 300,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.886,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.67,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.879,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 7.4
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 3500,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.069,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 9300,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.07,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 81100
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 2.27,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 15400,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.91,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.73,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.005,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 220,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.79,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 6720,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.05,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 4.76,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.8,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.85
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 4.83,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.005,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 153772
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.57,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 1000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.001,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.013
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 2.1
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 15000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.001
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.01,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -20.3,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 8000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 6200
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -5.3,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1220,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.016,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 780,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -38.9
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 1500,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.038,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.05
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 23000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.5
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.7,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 13000,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -11.8,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 900
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.995,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 2000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 16300
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 1500,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -16
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 8000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 4.4
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 19300,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 17500
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 2.53,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.01
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.003
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -5.9,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 2.5,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 3.1
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 75000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 7000
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.9,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 50
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.76
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -8.6,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 13500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 8000
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 8100
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 6.5,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.87,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.003
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.01,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 20000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.4
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 4.84,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.3,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 820
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 95500
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 160652
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.068,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 7.3
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 92000,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 4.8,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 52800,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 11000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 11000
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.07,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 48500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.006,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.997
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 66200,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.2,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 1.71,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.64
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 8700,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -17.9,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.952,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 29500
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -6.4,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 14500,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -7.9
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 3.8,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 5500,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 29100,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.931,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.94
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.023,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 3.2
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.85
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.924,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 31000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 14760,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 500
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.997,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 18000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 1,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 300
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 29000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 20000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -17.2,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 21600,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 100,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.7
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -11.7,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -19.4
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -9.9,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.89,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 2800,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 17000
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 16500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 6
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 52000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.07
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 3650,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 3.2
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.86,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 1000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 800,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 21000,
+              "color": "#FDA4AF"
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 169697
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.03
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 2.3
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 5000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.02,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 5.54,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.013
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.04,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 13000
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.036
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 2.3,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.016,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 25000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.42,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 350,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.1,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.995,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 101000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.95,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -6,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 21400,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.03
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 2.5,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -15.6,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 11400,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.95
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -16.3
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 13000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 22000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.064,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.089,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 10.1,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 9000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.004,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 1700
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -15.7,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.79,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -10.7
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.884,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 21300
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 20000
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 41000,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.993
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 72000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 300,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.91,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.01
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 12400,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 700,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.8,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 700
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.88
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.6
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.82
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.8
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "fib",
+              "value": 14,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.63,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 1000
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 172164
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.993
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.001
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.92,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.5,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 4000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 1.9
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 4.62,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.2
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 91100,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 2.1
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -10.9
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 1.6
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 30000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.02
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 1,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.02
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 3240,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 18700
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 4.5
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 5.2
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.91
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.93,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -7.6,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 44000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.007,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -15.9
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.3
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 8600
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.6,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.003
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 300
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 800,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 29100
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 200000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 6.4
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 6,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 24000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.07,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 6.1,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 30000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 4.81
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 200,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.4,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.005,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9995
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.006,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.94
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.994,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 1800
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.4,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 61500,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.3,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.004,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.96
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.001,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.997,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.95
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 800
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 125000
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 500,
+              "color": "#22C55E"
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 222236
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.001,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.994,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 38300,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.93
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -7.4
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -17.3,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 20250,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.11,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 3000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -1
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -45.5,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.91
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 1.7,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.011,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.058
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 28700,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 15000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.9
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 900,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 1000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 20
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.008,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 3.6,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 39000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 3.1
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 15000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 5000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.052,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.003,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 880,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.87
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 25000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.006
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 900
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.2,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.95,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 3000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.004
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -0.5,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -6.7
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.7
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.6
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.5,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 49000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 2600,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.3,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 18500,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.8,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 1000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.001
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.5,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -47.5
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 1,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 1500
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 2000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -17.7
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1100,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.999,
+              "color": "#FACC15"
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 287954
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 4.2
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.92
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 3.5,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.001,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.76,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.997,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -12.2
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 2.9
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 6500
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -49,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 20000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 18000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.9,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.7,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.6
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 300,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -20.7
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.008
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.9
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.93
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 17800,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.3,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1500,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -11.7
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -22
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 34340
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 500
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 0.52,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 700,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 200,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.004,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -10.4
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 1300
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 19000
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.3,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.8
+            },
+            {
+              "lane": 1,
+              "op": "abs",
+              "value": 600,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 12500,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 50,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.007,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 32000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 35000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.007
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9997
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.1,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.49,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 8.9,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.91
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.007,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 450
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.4,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 37900,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.007,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 5.22
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 4.67,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.005,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.92,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.005
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.4
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 283986
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.999
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1500
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 39000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "abs",
+              "value": 43000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -0.01
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.3
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 4.26
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.01
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 1000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 1.51,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 105000
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.001
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 7000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 5000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 9000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 45000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 1840
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 2000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 26000
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.943,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 14000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 9100,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 4.19,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.04
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 39700
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 4.31
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -7.4,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.93,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.04
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 7600
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 2.33
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.3,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 2000,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 50,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.4
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.63
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.8,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.48
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.999,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.6,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 100,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 5.3
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 1700
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.003
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 3.75
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.4,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 41000,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.91
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.1,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.994,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.8
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.997,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 24500,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 29500,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -9.9,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.6
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.87,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 400,
+              "color": "#FF1744"
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 271432
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.914,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.76,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -7.8
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.66,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 5720,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 3.3,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.009,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 1.4
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 142000,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.995,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.05
+            },
+            {
+              "lane": 2,
+              "op": "add",
+              "value": 17000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.039,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 61000
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 5.2,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -2.6
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 2.7,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 1.5,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 400,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.95
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.005
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 36500
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.005,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 2000,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.4,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.001
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 53000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 5.01
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -3.3
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 46500,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 25500
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 27000
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 52000,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 1000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 2000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 128000
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 9000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 7000
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 14000,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 35000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 7100
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.014,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 32100
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -26.6,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 78000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 1500,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.004,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 600
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.7
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 39000,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.008
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -17.3
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.3
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 16350
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.95
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.9,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -0.9,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 0.1
+            },
+            {
+              "lane": 2,
+              "op": "abs",
+              "value": 128000
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 251680
+          }
+        ]
+      }
+    },
+    {
+      "elements": [
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 9500,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sin",
+              "value": 4.27
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.024,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 3.5
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 4.3
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.97
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 6000,
+              "color": "#22C55E"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.76
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 2.8
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.49
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 4.1
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.05,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -8.4,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.992,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 1.07,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 25000
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 6.1
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 0.5,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -0.7,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 33000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.989,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 1.001,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "sin",
+              "value": 5.85
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -8.1,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 49000
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.929,
+              "color": "#22C55E"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": -9.6
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": -19.2
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 0.907
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "pct",
+              "value": 1.8
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 7000
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.03
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.996,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 37100
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.7,
+              "color": "#FDA4AF"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 3.78,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -0.8
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 9000,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 1,
+              "op": "pct",
+              "value": 2.9,
+              "color": "#FDA4AF"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.022,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 19500
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.998,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.7
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "mul",
+              "value": 0.84,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 1500,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.002,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "add",
+              "value": 1500
+            },
+            {
+              "lane": 1,
+              "op": "add",
+              "value": 400,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 2,
+              "op": "sub",
+              "value": 13000,
+              "color": "#FF1744"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 100000,
+              "color": "#FACC15"
+            },
+            {
+              "lane": 1,
+              "op": "mul",
+              "value": 0.93
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": -7.8,
+              "color": "#FACC15"
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sub",
+              "value": 17000,
+              "color": "#FF1744"
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 250
+            },
+            {
+              "lane": 2,
+              "op": "pct",
+              "value": 0.5
+            }
+          ]
+        },
+        {
+          "type": "gateRow",
+          "gates": [
+            {
+              "lane": 0,
+              "op": "sin",
+              "value": 1.68
+            },
+            {
+              "lane": 1,
+              "op": "sub",
+              "value": 68500
+            },
+            {
+              "lane": 2,
+              "op": "mul",
+              "value": 1.005
+            }
+          ]
+        }
+      ],
+      "wall": {
+        "zombies": [
+          {
+            "kind": "walker",
+            "count": 278201
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -15,6 +15,10 @@ afterEach(() => {
 });
 
 describe('Siege gate visual mapping', () => {
+  it('omits posts when a gate row has no gates', () => {
+    expect(getSiegeGatePostBoundaries([], 3)).toEqual([]);
+  });
+
   it('places ground arrows above the road tile surface', () => {
     const context = {
       clearRect: vi.fn(),

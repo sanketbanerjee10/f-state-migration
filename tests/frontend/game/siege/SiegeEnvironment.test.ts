@@ -9,9 +9,22 @@ import {
   getSiegeEnvironmentLod,
   getSiegeEnvironmentTier,
   isSiegeEnvironmentUnderstoryModel,
+  SIEGE_ENVIRONMENT_TIER_SETTINGS,
 } from '../../../../src/game/siege/SiegeEnvironmentTiers';
 
 describe('Siege environment layout', () => {
+  it('reduces high-resolution roadside trees by 20% at every quality tier', () => {
+    const newKeepFractions = [
+      SIEGE_ENVIRONMENT_TIER_SETTINGS.low.nearTreeKeepFraction,
+      SIEGE_ENVIRONMENT_TIER_SETTINGS.medium.nearTreeKeepFraction,
+      SIEGE_ENVIRONMENT_TIER_SETTINGS.high.nearTreeKeepFraction,
+    ];
+
+    [0.5, 0.75, 1].forEach((previousKeepFraction, index) => {
+      expect(newKeepFractions[index] / previousKeepFraction).toBeCloseTo(0.8);
+    });
+  });
+
   it('creates a stable layout for the same level and theme', () => {
     const first = createSiegeEnvironmentLayout(
       'easy-01',

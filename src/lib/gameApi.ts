@@ -37,6 +37,7 @@ export interface GamePlayerSession {
   username: string;
   avatar: GamePlayerAvatar;
   progress: GamePlayerProgress;
+  leaderboardRecords: GamePlayerLeaderboardRecords;
 }
 
 export interface GamePlayerProgress {
@@ -105,6 +106,24 @@ export interface GamePlayerLeaderboardRecords {
     rank: number | null;
     highScore: number | null;
   };
+}
+
+export function isGamePlayerLeaderboardRecords(value: unknown): value is GamePlayerLeaderboardRecords {
+  if (!value || typeof value !== 'object') return false;
+  const records = value as Partial<GamePlayerLeaderboardRecords>;
+  const isValidStanding = (standing: unknown) => {
+    if (!standing || typeof standing !== 'object') return false;
+    const item = standing as { rank?: unknown; highScore?: unknown };
+    return (
+      (item.rank === null || (Number.isSafeInteger(item.rank) && Number(item.rank) > 0))
+      && (
+        item.highScore === null
+        || (Number.isSafeInteger(item.highScore) && Number(item.highScore) >= 0)
+      )
+      && ((item.rank === null) === (item.highScore === null))
+    );
+  };
+  return isValidStanding(records.survival) && isValidStanding(records.siegeImpossible);
 }
 
 export interface GameLeaderboardParams {
@@ -340,23 +359,7 @@ export async function getGamePlayerLeaderboardRecords(
       skipAuthToken: true,
     },
   );
-  const isValidStanding = (standing: unknown) => {
-    if (!standing || typeof standing !== 'object') return false;
-    const value = standing as { rank?: unknown; highScore?: unknown };
-    return (
-      (value.rank === null || (Number.isSafeInteger(value.rank) && Number(value.rank) > 0))
-      && (
-        value.highScore === null
-        || (Number.isSafeInteger(value.highScore) && Number(value.highScore) >= 0)
-      )
-      && ((value.rank === null) === (value.highScore === null))
-    );
-  };
-  if (
-    !response
-    || !isValidStanding(response.survival)
-    || !isValidStanding(response.siegeImpossible)
-  ) {
+  if (!isGamePlayerLeaderboardRecords(response)) {
     throw new Error('The game score service returned invalid player leaderboard records.');
   }
   return response;

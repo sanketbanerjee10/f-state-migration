@@ -15,6 +15,7 @@ import {
   applySiegeGate,
   applySiegeHazard,
   getSiegeCombatHordeCount,
+  loadImpossibleSectionChunk,
   type SiegeGate,
   type SiegeDifficulty,
   type SiegeDifficultyData,
@@ -29,11 +30,9 @@ import {
   getSiegeDisplayedUnitCount,
   getSiegeShotInterval,
   getSiegeTankFormation,
-  simulateSiegeHordeEncounter,
 } from './SiegeCombat';
 import { calculateImpossibleScore } from './SiegeScore';
 import {
-  generateImpossibleSequence,
   getImpossibleGateSpawnInterval,
 } from './SiegeEndless';
 import { formatSiegeCount } from './SiegeFormatting';
@@ -138,15 +137,7 @@ interface SiegeEngineOptions {
   readonly onState: (state: SiegeRuntimeState) => void;
   readonly onComplete: (result: SiegeRunResult) => void;
   readonly onPauseRequest: () => void;
-  readonly runSeed?: number;
-}
-
-function createImpossibleRunSeed(): number {
-  const cryptoApi = globalThis.crypto;
-  if (!cryptoApi?.getRandomValues) {
-    throw new Error('Impossible mode requires a cryptographic random seed source.');
-  }
-  return cryptoApi.getRandomValues(new Uint32Array(1))[0]!;
+  readonly onDataError?: (error: Error) => void;
 }
 
 interface SiegeBullet {
@@ -167,6 +158,8 @@ const PLAYER_SPEED_REFERENCE_WIDTH = 1280;
 const PLAYER_START_Y_FRACTION = 0.72;
 const GATE_HEIGHT = 56;
 const HAZARD_HEIGHT = 56;
+const FINAL_GATE_EXIT_VIEWPORT_FRACTION = 0.35;
+const HORDE_CLEAR_ACCELERATION_SECONDS = 0.75;
 const GATE_EFFECT_DURATION_SECONDS = 0.85;
 const DEFAULT_GATE_SCROLL_SPEED_PER_VIEWPORT = 0.32;
 const BACKGROUND_SCROLL_SPEED_RATIO = 0.4;
@@ -496,13 +489,14 @@ export class SiegeEngine {
   private readonly laneCount: number;
   private readonly difficultyIndex: number;
   private readonly endless: boolean;
-  private readonly runSeed: number;
+  private readonly onDataError: ((error: Error) => void) | undefined;
+  private readonly totalSections: number;
+  private readonly sections: SiegeSection[];
   private readonly pressedKeys = new Set<string>();
   private readonly zombies: SiegeHordeVisual[] = [];
   private readonly bullets: SiegeBullet[] = [];
   private readonly toxicPuddles: ActiveToxicPuddle[] = [];
   private readonly gateEffects: ActiveSiegeGateEffect[] = [];
-  private readonly pendingEndlessHordes: SiegeSection[] = [];
   private spawnGroups: Array<SiegeZombieSpawnGroup & { remaining: number }> = [];
   private preparedHordeSection: SiegeSection | null = null;
   private preparedHordeCount = 0;
@@ -514,8 +508,9 @@ export class SiegeEngine {
   private sectionsCompleted = 0;
   private gatesCleared = 0;
   private zombiesKilled = 0;
-  private endlessSection: SiegeSection | null = null;
-  private nextEncounterIndex = 0;
+  private nextImpossibleChunkNumber = 2;
+  private impossibleChunkLoading = false;
+  private waitingSectionIndex: number | null = null;
   private troops: number;
   private playerX = 0;
   private playerY = 0;
@@ -523,8 +518,15 @@ export class SiegeEngine {
   private hordeX = 0;
   private hordeY = -80;
   private hordeCount = 0;
+  private finalGateExitStarted = false;
+  private finalGateExitDistancePixels = 0;
+  private finalGateExitProgressPixels = 0;
+  private finalGateExitDurationSeconds = 0;
+  private finalGateExitElapsedSeconds = 0;
+  private accelerationElapsedSeconds = HORDE_CLEAR_ACCELERATION_SECONDS;
   private backgroundScrollDistance = 0;
   private elapsedSeconds = 0;
+  private forwardElapsedSeconds = 0;
   private sectionStartElapsedSeconds = 0;
   private frameId = 0;
   private lastFrameTime = 0;
@@ -535,6 +537,7 @@ export class SiegeEngine {
   private viewportHeight = 0;
   private pixelRatio = 1;
   private completed = false;
+  private disposed = false;
   private keyboardMovementEnabled = false;
   private readonly handleKeyDown = (event: KeyboardEvent): void => {
     const key = event.key.toLowerCase();
@@ -629,14 +632,13 @@ export class SiegeEngine {
     this.onState = options.onState;
     this.onComplete = options.onComplete;
     this.onPauseRequest = options.onPauseRequest;
+    this.onDataError = options.onDataError;
     this.laneCount = this.level.laneCount ?? 3;
     this.difficultyIndex = SIEGE_DIFFICULTIES.indexOf(this.data.difficulty);
     this.endless = this.data.difficulty === 'impossible';
-    this.runSeed = options.runSeed ?? (this.endless ? createImpossibleRunSeed() : 0);
+    this.totalSections = this.level.sectionCount ?? this.level.sections.length;
+    this.sections = [...this.level.sections];
     this.troops = this.level.startTroops ?? this.data.rules.startTroops;
-    if (this.endless) {
-      this.endlessSection = this.createNextImpossibleSection();
-    }
 
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
@@ -654,6 +656,7 @@ export class SiegeEngine {
   }
 
   movePlayerByTouch(deltaX: number): void {
+    if (this.phase !== 'running' && this.phase !== 'wall') return;
     this.playerX = moveSiegePlayerByTouch(
       this.playerX,
       deltaX,
@@ -710,6 +713,7 @@ export class SiegeEngine {
   }
 
   dispose(): void {
+    this.disposed = true;
     cancelAnimationFrame(this.frameId);
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
@@ -721,32 +725,38 @@ export class SiegeEngine {
   private update(deltaSeconds: number): void {
     if (deltaSeconds === 0 || this.viewportHeight <= 0) return;
     this.elapsedSeconds += deltaSeconds;
+    const forwardDeltaSeconds = this.getForwardDeltaSeconds(deltaSeconds);
+    if (this.phase === 'running') {
+      this.forwardElapsedSeconds += forwardDeltaSeconds;
+    }
     advanceSiegeHordeSpawns(this.zombies, deltaSeconds);
     this.updateGateEffects(deltaSeconds);
-    this.backgroundScrollDistance += deltaSeconds * getSiegeBackgroundScrollSpeed(
-      this.viewportHeight,
-      this.data.rules.gateScrollSpeedPerViewport,
-    );
-    const keyboardX = getSiegeKeyboardMovementX(
-      this.pressedKeys,
-      this.keyboardMovementEnabled,
-    );
-    const movementX = keyboardX + this.movementInput.x;
-    const moved = moveSiegePlayer(
-      this.playerX,
-      this.playerY,
-      movementX,
-      deltaSeconds,
-      this.viewportWidth,
-      this.viewportHeight,
-    );
-    this.playerX = moved.x;
-    this.playerY = moved.y;
-    if (this.preparedHordeSection) {
+    if (this.phase === 'running' || this.phase === 'wall') {
+      this.backgroundScrollDistance += forwardDeltaSeconds * getSiegeBackgroundScrollSpeed(
+        this.viewportHeight,
+        this.data.rules.gateScrollSpeedPerViewport,
+      );
+      const keyboardX = getSiegeKeyboardMovementX(
+        this.pressedKeys,
+        this.keyboardMovementEnabled,
+      );
+      const movementX = keyboardX + this.movementInput.x;
+      const moved = moveSiegePlayer(
+        this.playerX,
+        this.playerY,
+        movementX,
+        deltaSeconds,
+        this.viewportWidth,
+        this.viewportHeight,
+      );
+      this.playerX = moved.x;
+      this.playerY = moved.y;
+    }
+    if (this.phase === 'running' && this.preparedHordeSection) {
       this.hordeY += getSiegeGateScrollSpeed(
         this.viewportHeight,
         this.data.rules.gateScrollSpeedPerViewport,
-      ) * deltaSeconds;
+      ) * forwardDeltaSeconds;
     }
     if (
       this.phase === 'wall' ||
@@ -763,16 +773,36 @@ export class SiegeEngine {
     if (this.phase === 'running' || this.phase === 'wall') {
       this.updateToxicPuddles(deltaSeconds);
     }
-    if (this.phase === 'running') this.updateGates(deltaSeconds);
+    if (this.phase === 'running') this.updateGates(forwardDeltaSeconds);
     this.publishState();
   }
 
   private updateGates(deltaSeconds: number): void {
     const section = this.getSection();
+    if (this.finalGateExitStarted) {
+      this.finalGateExitProgressPixels += getSiegeGateScrollSpeed(
+        this.viewportHeight,
+        this.data.rules.gateScrollSpeedPerViewport,
+      ) * deltaSeconds;
+      if (
+        this.finalGateExitProgressPixels >= this.finalGateExitDistancePixels ||
+        this.finalGateExitElapsedSeconds >= this.finalGateExitDurationSeconds
+      ) {
+        this.finalGateExitStarted = false;
+        this.finalGateExitDistancePixels = 0;
+        this.finalGateExitProgressPixels = 0;
+        this.finalGateExitDurationSeconds = 0;
+        this.finalGateExitElapsedSeconds = 0;
+        if (this.endless) this.startEndlessHorde(section);
+        else this.startWall(section);
+        this.publishState(true);
+      }
+      return;
+    }
     const gateSpawnIntervalSeconds = this.getGateSpawnIntervalSeconds();
     const elementY = getSiegeTimedGateY(
       -GATE_HEIGHT,
-      this.elapsedSeconds - this.sectionStartElapsedSeconds,
+      this.forwardElapsedSeconds - this.sectionStartElapsedSeconds,
       this.rowIndex,
       gateSpawnIntervalSeconds,
       getSiegeGateScrollSpeed(
@@ -801,7 +831,7 @@ export class SiegeEngine {
         const gate = element.gates[gateIndex];
         if (gate) {
           const previousTroops = this.troops;
-          this.troops = applySiegeGate(this.troops, gate, this.endless);
+          this.troops = applySiegeGate(this.troops, gate, true);
           this.gateEffects.push({
             x: this.playerX,
             y: this.playerY,
@@ -843,84 +873,96 @@ export class SiegeEngine {
         if (element.type === 'gateRow') this.gatesCleared += 1;
       }
       if (this.rowIndex >= section.elements.length) {
-        if (this.endless) {
-          this.sectionsCompleted += 1;
-          this.startEndlessHorde(section);
-          this.advanceEndlessSection();
-        } else {
-          this.startWall(section);
-        }
+        this.finalGateExitStarted = true;
+        this.finalGateExitDistancePixels = this.getFinalGateExitDistancePixels();
+        this.finalGateExitProgressPixels = 0;
+        this.finalGateExitElapsedSeconds = 0;
+        this.finalGateExitDurationSeconds =
+          2 * this.finalGateExitDistancePixels /
+          getSiegeGateScrollSpeed(
+            this.viewportHeight,
+            this.data.rules.gateScrollSpeedPerViewport,
+          );
       }
     }
     this.publishState(true);
   }
 
   private advanceEndlessSection(): void {
-    this.sectionIndex += 1;
+    const nextSectionIndex = this.sectionIndex + 1;
+    if (nextSectionIndex >= this.totalSections) {
+      this.finish(true);
+      return;
+    }
+
+    const section = this.sections[nextSectionIndex];
+    if (!section) {
+      this.waitingSectionIndex = nextSectionIndex;
+      this.phase = 'paused';
+      this.phaseBeforePause = 'running';
+      this.requestNextImpossibleChunk();
+      this.publishState(true);
+      return;
+    }
+
+    this.sectionIndex = nextSectionIndex;
     this.rowIndex = 0;
-    this.sectionStartElapsedSeconds = this.elapsedSeconds;
-    this.endlessSection = this.createNextImpossibleSection();
+    this.sectionStartElapsedSeconds = this.forwardElapsedSeconds;
+    this.requestNextImpossibleChunk();
+    this.publishState(true);
   }
 
-  private createNextImpossibleSection(): SiegeSection {
-    const template = this.level.sections[0];
-    if (!template) {
-      throw new RangeError('Impossible mode requires one gate section template.');
-    }
-    let projectedTroops = this.troops;
-    if (this.hordeCount > 0) {
-      const activeGroups = this.spawnGroups
-        .filter(({ remaining }) => remaining > 0)
-        .map(({ kind, remaining }) => ({ kind, count: remaining }));
-      const encounter = simulateSiegeHordeEncounter(
-        projectedTroops,
-        activeGroups,
-        this.hordeCount,
-        'impossible',
-      );
-      projectedTroops = Math.max(1, projectedTroops - encounter.remainingHorde);
-    }
-    for (const pendingSection of this.pendingEndlessHordes) {
-      const zombieCount = pendingSection.wall.zombies.reduce(
-        (total, zombie) => total + zombie.count,
-        0,
-      );
-      const encounter = simulateSiegeHordeEncounter(
-        projectedTroops,
-        pendingSection.wall.zombies,
-        zombieCount,
-        'impossible',
-      );
-      projectedTroops = Math.max(1, projectedTroops - encounter.remainingHorde);
-    }
-    const generationStartedAt = performance.now();
-    const generated = generateImpossibleSequence({
-      runSeed: this.runSeed,
-      sequenceIndex: this.nextEncounterIndex,
-      entryTroops: projectedTroops,
-      laneCount: this.laneCount,
-      template,
+  private requestNextImpossibleChunk(): void {
+    if (
+      !this.endless ||
+      this.impossibleChunkLoading ||
+      this.sections.length >= this.totalSections ||
+      this.sections.length - this.sectionIndex > 3
+    ) return;
+
+    const chunkNumber = this.nextImpossibleChunkNumber;
+    this.nextImpossibleChunkNumber += 1;
+    this.impossibleChunkLoading = true;
+    void loadImpossibleSectionChunk(
+      chunkNumber,
+      this.laneCount,
+      this.data.rules,
+    ).then((sections) => {
+      if (this.completed || this.disposed) return;
+      if (sections.length > this.totalSections - this.sections.length) {
+        throw new Error(
+          `Impossible chunk ${chunkNumber} exceeds the level's ${this.totalSections} sections.`,
+        );
+      }
+      this.sections.push(...sections);
+      if (this.waitingSectionIndex !== null) {
+        if (!this.sections[this.waitingSectionIndex]) {
+          throw new Error(
+            `Impossible chunk ${chunkNumber} did not provide section ${this.waitingSectionIndex + 1}.`,
+          );
+        }
+        this.sectionIndex = this.waitingSectionIndex;
+        this.waitingSectionIndex = null;
+        this.rowIndex = 0;
+        this.sectionStartElapsedSeconds = this.forwardElapsedSeconds;
+        this.accelerationElapsedSeconds = 0;
+        this.phase = 'running';
+      }
+      this.publishState(true);
+    }).catch((error: unknown) => {
+      if (this.disposed) return;
+      const loadError = error instanceof Error ? error : new Error(String(error));
+      this.phase = 'paused';
+      this.phaseBeforePause = 'running';
+      this.publishState(true);
+      if (this.onDataError) {
+        this.onDataError(loadError);
+      } else {
+        console.error('Unable to load the next Siege Impossible section chunk.', loadError);
+      }
+    }).finally(() => {
+      this.impossibleChunkLoading = false;
     });
-    const generationMs = performance.now() - generationStartedAt;
-    if (generationMs >= 50) {
-      logSiegeDiagnostic('slow-impossible-sequence-generation', {
-        generationMs,
-        stage: generated.meta.stage,
-        attempts: generated.meta.attempts,
-        tier: generated.meta.tier,
-        entryTroops: projectedTroops,
-        runSeed: this.runSeed,
-      });
-    }
-    this.nextEncounterIndex += 1;
-    if (generated.meta.tier === 'fallback' && import.meta.env.DEV) {
-      console.warn('Impossible sequence generation exhausted its acceptance tiers.', {
-        stage: generated.meta.stage,
-        seed: this.runSeed,
-        attempts: generated.meta.attempts,
-      });
-    }
-    return generated.section;
   }
 
   private getGateSpawnIntervalSeconds(): number {
@@ -968,6 +1010,7 @@ export class SiegeEngine {
 
   private startWall(section: SiegeSection): void {
     this.phase = 'wall';
+    this.accelerationElapsedSeconds = HORDE_CLEAR_ACCELERATION_SECONDS;
     if (this.preparedHordeSection === section) {
       this.activatePreparedHorde();
     } else {
@@ -978,13 +1021,57 @@ export class SiegeEngine {
   private startEndlessHorde(section: SiegeSection): void {
     if (this.preparedHordeSection === section) {
       this.activatePreparedHorde();
-      return;
+    } else {
+      this.spawnHorde(section);
     }
-    if (this.hordeCount > 0 || this.zombies.length > 0) {
-      this.pendingEndlessHordes.push(section);
-      return;
+    this.phase = 'wall';
+    this.accelerationElapsedSeconds = HORDE_CLEAR_ACCELERATION_SECONDS;
+  }
+
+  private getForwardDeltaSeconds(deltaSeconds: number): number {
+    if (this.phase !== 'running') return 0;
+    if (this.finalGateExitStarted) {
+      const activeDelta = Math.min(
+        deltaSeconds,
+        Math.max(0, this.finalGateExitDurationSeconds - this.finalGateExitElapsedSeconds),
+      );
+      const startSpeedRatio = Math.max(
+        0,
+        1 - this.finalGateExitElapsedSeconds / this.finalGateExitDurationSeconds,
+      );
+      const endSpeedRatio = Math.max(
+        0,
+        1 -
+          (this.finalGateExitElapsedSeconds + activeDelta) /
+            this.finalGateExitDurationSeconds,
+      );
+      this.finalGateExitElapsedSeconds += activeDelta;
+      return activeDelta * (startSpeedRatio + endSpeedRatio) / 2;
     }
-    this.spawnHorde(section);
+    if (this.accelerationElapsedSeconds < HORDE_CLEAR_ACCELERATION_SECONDS) {
+      const activeDelta = Math.min(
+        deltaSeconds,
+        HORDE_CLEAR_ACCELERATION_SECONDS - this.accelerationElapsedSeconds,
+      );
+      const startSpeedRatio =
+        this.accelerationElapsedSeconds / HORDE_CLEAR_ACCELERATION_SECONDS;
+      const endSpeedRatio =
+        (this.accelerationElapsedSeconds + activeDelta) /
+        HORDE_CLEAR_ACCELERATION_SECONDS;
+      this.accelerationElapsedSeconds += activeDelta;
+      return (
+        activeDelta * (startSpeedRatio + endSpeedRatio) / 2 +
+        deltaSeconds - activeDelta
+      );
+    }
+    return deltaSeconds;
+  }
+
+  private getFinalGateExitDistancePixels(): number {
+    return Math.max(
+      GATE_HEIGHT * 2,
+      this.viewportHeight * FINAL_GATE_EXIT_VIEWPORT_FRACTION,
+    );
   }
 
   private prepareHorde(section: SiegeSection, finalGateY: number): void {
@@ -1036,7 +1123,7 @@ export class SiegeEngine {
       this.data.rules.gateScrollSpeedPerViewport,
     );
     const gateSpacing = gateScrollSpeed * this.getGateSpawnIntervalSeconds();
-    return Math.max(GATE_HEIGHT * 5, gateSpacing * 1.5);
+    return Math.max(GATE_HEIGHT * 8, gateSpacing * 3);
   }
 
   private configureHorde(section: SiegeSection): number {
@@ -1127,8 +1214,10 @@ export class SiegeEngine {
     this.hordeCount = 0;
     this.zombies.length = 0;
     this.bullets.length = 0;
-    const nextHordeSection = this.pendingEndlessHordes.shift();
-    if (nextHordeSection) this.spawnHorde(nextHordeSection);
+    this.sectionsCompleted += 1;
+    this.phase = 'running';
+    this.accelerationElapsedSeconds = 0;
+    this.advanceEndlessSection();
   }
 
   private fireAtHorde(): void {
@@ -1199,7 +1288,8 @@ export class SiegeEngine {
     }
     this.sectionIndex += 1;
     this.rowIndex = 0;
-    this.sectionStartElapsedSeconds = this.elapsedSeconds;
+    this.sectionStartElapsedSeconds = this.forwardElapsedSeconds;
+    this.accelerationElapsedSeconds = 0;
     this.zombies.length = 0;
     this.bullets.length = 0;
     this.phase = 'running';
@@ -1231,8 +1321,7 @@ export class SiegeEngine {
   }
 
   private getSection(): SiegeSection {
-    if (this.endless && this.endlessSection) return this.endlessSection;
-    const section = this.level.sections[this.sectionIndex];
+    const section = this.sections[this.sectionIndex];
     if (!section) throw new RangeError('Siege section is out of range.');
     return section;
   }
@@ -1276,7 +1365,7 @@ export class SiegeEngine {
       rowIndex: this.rowIndex,
       laneCount: this.laneCount,
       scrollDistance: this.backgroundScrollDistance,
-      sectionElapsedSeconds: this.elapsedSeconds - this.sectionStartElapsedSeconds,
+      sectionElapsedSeconds: this.forwardElapsedSeconds - this.sectionStartElapsedSeconds,
       gateSpawnIntervalSeconds: this.getGateSpawnIntervalSeconds(),
       gateScrollSpeedPerViewport: this.data.rules.gateScrollSpeedPerViewport,
       isEndless: this.endless,

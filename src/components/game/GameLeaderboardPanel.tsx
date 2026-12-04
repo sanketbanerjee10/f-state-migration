@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft } from 'lucide-react';
 import {
@@ -7,28 +7,30 @@ import {
   type GameLeaderboardEntry,
   type SiegeImpossibleLeaderboardEntry,
 } from '@/lib/gameApi';
-import {
-  createDefaultGamePlayerAvatar,
-  getGamePlayerAvatarBackground,
-  renderGamePlayerAvatar,
-} from '@/lib/gamePlayerAvatar';
+import { renderGamePlayerAvatar } from '@/lib/gamePlayerAvatar';
 import { GameFranchiseWordmark } from './GameFranchiseWordmark';
 import { GamePauseMoon } from './GamePauseMoon';
+import { useGamePlayerAuth } from './GamePlayerAuthProvider';
+import {
+  type CurrentLeaderboardPlayer,
+  type RankedLeaderboardPlayer,
+} from './leaderboard/leaderboardUtils';
+import { LeaderboardMyRankBar } from './leaderboard/LeaderboardMyRankBar';
+import { LeaderboardPodium } from './leaderboard/LeaderboardPodium';
+import { LeaderboardTable } from './leaderboard/LeaderboardTable';
+import './styles/game-leaderboard.css';
 
-const PAGE_SIZE = 10;
-const MAX_LEADERBOARD_OFFSET = 10_000;
+const TOP_N = 30;
 
 interface GameLeaderboardPanelProps {
   readonly onBack?: () => void;
   readonly backLabel?: string;
 }
 
-function formatSeconds(seconds: number): string {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
+type GameLeaderboardEntryUnion = GameLeaderboardEntry | SiegeImpossibleLeaderboardEntry;
 
 function isSurvivalEntry(
-  entry: GameLeaderboardEntry | SiegeImpossibleLeaderboardEntry,
+  entry: GameLeaderboardEntryUnion,
 ): entry is GameLeaderboardEntry {
   return 'waveCleared' in entry;
 }
@@ -46,14 +48,8 @@ function getSiegeTime(entry: SiegeImpossibleLeaderboardEntry): number | null {
   return null;
 }
 
-function formatLeaderboardTime(
-  entry: GameLeaderboardEntry | SiegeImpossibleLeaderboardEntry,
-): string {
-  if (isSurvivalEntry(entry)) {
-    return formatSeconds(entry.survivalTime);
-  }
-  const siegeTime = getSiegeTime(entry);
-  return siegeTime === null ? '—' : formatSeconds(siegeTime);
+function getEntryTime(entry: GameLeaderboardEntryUnion): number | null {
+  return isSurvivalEntry(entry) ? entry.survivalTime : getSiegeTime(entry);
 }
 
 export function GameLeaderboardPanel({
@@ -61,25 +57,63 @@ export function GameLeaderboardPanel({
   backLabel,
 }: GameLeaderboardPanelProps) {
   const { t } = useTranslation();
+  const { account, leaderboardRecords } = useGamePlayerAuth();
   const resolvedBackLabel = backLabel ?? t('game.menu.backToMenu');
-  const [offset, setOffset] = useState(0);
   const [activeLeaderboard, setActiveLeaderboard] = useState<'survival' | 'siege-impossible'>('survival');
   const leaderboard = useGameLeaderboard(
-    { limit: PAGE_SIZE, offset },
+    { limit: TOP_N, offset: 0 },
     activeLeaderboard === 'survival',
   );
   const siegeLeaderboard = useSiegeImpossibleLeaderboard(
-    { limit: PAGE_SIZE, offset },
+    { limit: TOP_N, offset: 0 },
     activeLeaderboard === 'siege-impossible',
   );
   const isSiegeLeaderboard = activeLeaderboard === 'siege-impossible';
   const activeQuery = isSiegeLeaderboard ? siegeLeaderboard : leaderboard;
   const page = activeQuery.data;
+  const entries = useMemo(() => (
+    page?.items.map((entry, index) => ({
+      id: `${entry.createdAt}-${entry.playerName}-${index}`,
+      name: entry.playerName,
+      score: entry.score,
+      time: getEntryTime(entry),
+      avatarUrl: renderGamePlayerAvatar(entry.avatar),
+    })) ?? []
+  ), [page]);
+
+  const currentRecord = isSiegeLeaderboard
+    ? leaderboardRecords?.siegeImpossible
+    : leaderboardRecords?.survival;
+  let me: CurrentLeaderboardPlayer | null = null;
+  if (
+    account.status === 'authenticated'
+    && currentRecord
+    && currentRecord.rank !== null
+    && currentRecord.highScore !== null
+  ) {
+    me = {
+      rank: currentRecord.rank,
+      name: account.username,
+      score: currentRecord.highScore,
+      time: entries[currentRecord.rank - 1]?.time ?? null,
+      avatarUrl: renderGamePlayerAvatar(account.avatar),
+    };
+  }
+
+  const ranked: RankedLeaderboardPlayer[] = entries.map((entry, index) => ({
+    ...entry,
+    rank: index + 1,
+    isMe: me?.rank === index + 1,
+  }));
+  const podiumPlayers = ranked.slice(0, 3);
+  const tableRows = ranked.slice(3);
+  const ready = !activeQuery.isPending && !activeQuery.isError && ranked.length > 0;
+  const replayKey = activeLeaderboard;
 
   return (
-    <section className="game-leaderboard" aria-labelledby="game-leaderboard-title">
-      <header className="game-leaderboard-heading">
-        <div className="game-leaderboard-brand">
+    <main className="lb-panel" aria-labelledby="game-leaderboard-title">
+      <header className="lb-header settings-header">
+        <div className="settings-brand">
           {onBack && (
             <button
               className="game-level-back-button"
@@ -100,43 +134,41 @@ export function GameLeaderboardPanel({
             </h1>
           </div>
         </div>
-        <GamePauseMoon />
+        <div className="settings-header-actions game-settings-header-actions">
+          <GamePauseMoon />
+        </div>
       </header>
-      <div className="game-leaderboard-tabs" role="group" aria-label={t('game.leaderboard.title')}>
+
+      <div
+        className="lb-tabs"
+        data-active={activeLeaderboard}
+        role="group"
+        aria-label={t('game.leaderboard.title')}
+      >
         <button
-          className="game-leaderboard-tab"
           type="button"
           aria-pressed={!isSiegeLeaderboard}
-          onClick={() => {
-            setOffset(0);
-            setActiveLeaderboard('survival');
-          }}
+          onClick={() => setActiveLeaderboard('survival')}
         >
           {t('game.leaderboard.survival')}
         </button>
         <button
-          className="game-leaderboard-tab"
           type="button"
           aria-pressed={isSiegeLeaderboard}
-          onClick={() => {
-            setOffset(0);
-            setActiveLeaderboard('siege-impossible');
-          }}
+          onClick={() => setActiveLeaderboard('siege-impossible')}
         >
           {t('game.leaderboard.siegeImpossible')}
         </button>
       </div>
+
       {activeQuery.isPending ? (
-        <p className="game-leaderboard-message" role="status">
+        <p className="lb-message" role="status">
           {t('game.leaderboard.loading')}
         </p>
       ) : activeQuery.isError ? (
-        <div className="game-leaderboard-message" role="alert">
-          <p>
-            {t('game.leaderboard.loadFailed')}
-          </p>
+        <div className="lb-message" role="alert">
+          <p>{t('game.leaderboard.loadFailed')}</p>
           <button
-            className="game-menu-secondary"
             type="button"
             disabled={activeQuery.isFetching}
             onClick={() => void activeQuery.refetch()}
@@ -144,94 +176,24 @@ export function GameLeaderboardPanel({
             {t(activeQuery.isFetching ? 'game.leaderboard.retrying' : 'game.leaderboard.retry')}
           </button>
         </div>
-      ) : page && page.items.length === 0 ? (
-        <p className="game-leaderboard-message" role="status">
+      ) : ranked.length === 0 ? (
+        <p className="lb-message" role="status">
           {t('game.leaderboard.empty')}
         </p>
-      ) : page ? (
+      ) : ready ? (
         <>
-          <div className="game-leaderboard-table-wrap">
-            <table className="game-leaderboard-table">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">{t('game.leaderboard.player')}</th>
-                  <th scope="col">{t('game.leaderboard.score')}</th>
-                  <th scope="col">{t('game.leaderboard.time')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {page.items.map((entry, index) => {
-                  const rank = offset + index + 1;
-                  const avatar = entry.avatar ?? createDefaultGamePlayerAvatar(entry.playerName);
-
-                  return (
-                    <tr
-                      className={rank <= 3 ? `game-leaderboard-top-${rank}` : undefined}
-                      key={`${entry.createdAt}-${entry.playerName}-${index}`}
-                    >
-                      <td>
-                        <span className="game-leaderboard-rank">
-                          {String(rank).padStart(2, '0')}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="game-leaderboard-player">
-                          <img
-                            src={renderGamePlayerAvatar(avatar)}
-                            alt=""
-                            aria-hidden="true"
-                            style={{ backgroundColor: getGamePlayerAvatarBackground(avatar) }}
-                          />
-                          <div>
-                            <strong>{entry.playerName}</strong>
-                          </div>
-                        </div>
-                      </td>
-                      <td>{entry.score.toLocaleString()}</td>
-                      <td>{formatLeaderboardTime(entry)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="game-leaderboard-pagination">
-            <span>
-              {page.total === 0
-                ? t('game.leaderboard.entries', { count: 0 })
-                : t('game.leaderboard.range', {
-                    start: offset + 1,
-                    end: offset + page.items.length,
-                    total: page.total,
-                  })}
-            </span>
-            <div>
-              <button
-                className="game-menu-secondary"
-                type="button"
-                disabled={offset === 0 || activeQuery.isFetching}
-                onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-              >
-                {t('game.leaderboard.previous')}
-              </button>
-              <button
-                className="game-menu-secondary"
-                type="button"
-                disabled={
-                  !page ||
-                  offset + PAGE_SIZE >= page.total ||
-                  offset >= MAX_LEADERBOARD_OFFSET ||
-                  activeQuery.isFetching
-                }
-                onClick={() => setOffset(Math.min(MAX_LEADERBOARD_OFFSET, offset + PAGE_SIZE))}
-              >
-                {t('game.leaderboard.next')}
-              </button>
-            </div>
-          </div>
+          <LeaderboardPodium key={`podium-${replayKey}`} players={podiumPlayers} />
+          <LeaderboardTable key={`table-${replayKey}`} rows={tableRows} />
+          {me && (
+            <LeaderboardMyRankBar
+              key={`me-${replayKey}`}
+              me={me}
+              ranked={ranked}
+              total={page?.total}
+            />
+          )}
         </>
       ) : null}
-    </section>
+    </main>
   );
 }

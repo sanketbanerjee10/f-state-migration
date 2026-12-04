@@ -114,6 +114,10 @@ export function SiegePlaySession({
           data: run.data,
           level: run.level,
           onState: setRuntime,
+          onDataError: (error) => {
+            setEngineError(error.message);
+            console.error('Unable to load the next Siege Impossible section chunk.', error);
+          },
           onComplete: (result) => {
             if (run.data.difficulty === 'impossible') {
               const record = recordImpossibleScore(result.score);

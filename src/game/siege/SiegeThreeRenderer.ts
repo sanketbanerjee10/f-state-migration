@@ -1615,9 +1615,12 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         (frame.endlessStartElapsedSeconds ?? 0) * scrollSpeed;
       const sectionDistance =
         frame.section.elements.length * gateSpacing + gateCrossingDistance;
+      const sectionProgress = frame.rowIndex >= frame.section.elements.length
+        ? frame.sectionElapsedSeconds * scrollSpeed
+        : Math.min(sectionDistance, frame.sectionElapsedSeconds * scrollSpeed);
       return startProgress + Math.max(
         0,
-        Math.min(sectionDistance, frame.sectionElapsedSeconds * scrollSpeed),
+        sectionProgress,
       );
     }
 
@@ -1639,6 +1642,8 @@ export class SiegeThreeRenderer implements SiegeRenderer {
     const sectionProgress = this.currentSectionHasWall
       ? Math.max(0, sectionDistance - GATE_HALF_HEIGHT) +
         this.currentSectionWallTravelPixels
+      : frame.rowIndex >= sectionLength
+        ? Math.max(0, frame.sectionElapsedSeconds * scrollSpeed)
       : Math.max(
           0,
           Math.min(
@@ -1650,6 +1655,22 @@ export class SiegeThreeRenderer implements SiegeRenderer {
   }
 
   private createGateGroups(): void {
+    if (this.level.sectionCount !== undefined) {
+      const firstSection = this.level.sections[0];
+      if (!firstSection) return;
+      const groups = new Array<THREE.Group>(firstSection.elements.length);
+      for (
+        let index = 0;
+        index < Math.min(firstSection.elements.length, SIEGE_GATE_QUEUE_SIZE);
+        index += 1
+      ) {
+        const element = firstSection.elements[index];
+        if (element) groups[index] = this.createGateGroup(element);
+      }
+      this.sectionGateGroups[0] = groups;
+      this.endlessGateSectionIndex = 0;
+      return;
+    }
     for (const section of this.level.sections) {
       const sectionGroups: THREE.Group[] = [];
       for (const element of section.elements) {
@@ -1690,6 +1711,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         .map((effect) => effect.rowIndex),
     );
     for (const [rowIndex, group] of (this.sectionGateGroups[0] ?? []).entries()) {
+      if (!group) continue;
       if (activeRows.has(rowIndex) && group.visible) {
         const visuals = [...group.children]
           .filter((child): child is THREE.Group => child instanceof THREE.Group)
@@ -1702,8 +1724,7 @@ export class SiegeThreeRenderer implements SiegeRenderer {
       }
       this.disposeGateGroup(group);
     }
-    this.sectionGateGroups[0] = section.elements.map((element) =>
-      this.createGateGroup(element));
+    this.sectionGateGroups[0] = new Array<THREE.Group>(section.elements.length);
   }
 
   private updateTransitioningGateRows(
@@ -2018,10 +2039,19 @@ export class SiegeThreeRenderer implements SiegeRenderer {
         getSiegeGateScrollSpeed(frame.height, frame.gateScrollSpeedPerViewport);
       for (let index = 0; index < frame.section.elements.length; index += 1) {
         const element = frame.section.elements[index];
-        const group = groups[index];
+        const isQueued = index < queueRange.endIndex;
+        let group = groups[index];
+        if (
+          !group &&
+          isQueued &&
+          index >= queueRange.startIndex &&
+          element
+        ) {
+          group = this.createGateGroup(element);
+          groups[index] = group;
+        }
         if (!element || !group) continue;
 
-        const isQueued = index < queueRange.endIndex;
         const gateProgress =
           sectionStartProgress + (index + 1) * gateSpacing + gateCrossingDistance;
         const gateZ = gateProgress * FORWARD_UNITS_PER_PIXEL;

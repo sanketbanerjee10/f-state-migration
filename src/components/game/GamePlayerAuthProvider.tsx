@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   forgetGamePlayerBestScoreCache,
+  getLocallyStoredGamePlayerBestScore,
   loadGamePlayerBestScore,
   recordGameScoreIfPersonalBest,
   refreshGamePlayerBestScore,
@@ -8,6 +9,7 @@ import {
 } from '@/lib/gameScoreTracker';
 import {
   getGamePlayerSession,
+  getGamePlayerLeaderboardRecords,
   loginGamePlayer,
   logoutGamePlayer,
   registerGamePlayer,
@@ -17,20 +19,31 @@ import {
   saveGamePlayerSiegeProgress,
   type GameLeaderboardEntry,
   type GamePlayerProgress,
+  type GamePlayerLeaderboardRecords,
   type GameScoreSubmission,
 } from '@/lib/gameApi';
+import {
+  isGamePlayerRecordsCacheFresh,
+  readGamePlayerRecordsCache,
+  writeGamePlayerRecordsCache,
+} from '@/lib/gamePlayerRecordsCache';
 import type { GamePlayerAvatar } from '@/lib/gamePlayerAvatar';
 import {
   createDefaultLevelCampaignProgress,
+  LEVEL_CAMPAIGN_STORAGE_KEY,
   readLevelCampaignProgress,
   saveLevelCampaignProgress as saveLocalCampaignProgress,
 } from '@/game/core/LevelCampaign';
 import {
   createDefaultSiegeProgress,
+  SIEGE_PROGRESS_STORAGE_KEY,
   readSiegeProgress,
   saveSiegeProgress as saveLocalSiegeProgress,
 } from '@/game/siege/SiegeProgress';
+import { readImpossibleBestScore, syncImpossibleBestScore } from '@/game/siege/SiegeScore';
 import {
+  BOSS_DISCOVERY_STORAGE_KEY,
+  ENEMY_DISCOVERY_STORAGE_KEY,
   getEnemyDiscoveryStorage,
   readDiscoveredBosses,
   readDiscoveredEnemies,
@@ -51,6 +64,7 @@ export type GamePlayerBestScoreState =
 interface GamePlayerAuthContextValue {
   account: GamePlayerAccountState;
   bestScore: GamePlayerBestScoreState;
+  leaderboardRecords: GamePlayerLeaderboardRecords | null;
   playerProgress: GamePlayerProgress | null;
   createAccount: (username: string, password: string, avatar: GamePlayerAvatar) => Promise<void>;
   signIn: (username: string, password: string) => Promise<void>;
@@ -60,6 +74,7 @@ interface GamePlayerAuthContextValue {
   saveSiegeProgress: (progress: GamePlayerProgress['siege']) => Promise<void>;
   saveDiscoveries: (discoveries: GamePlayerProgress['discoveries']) => Promise<void>;
   refreshBestScore: () => Promise<void>;
+  refreshLeaderboardRecords: () => Promise<void>;
   recordScoreIfBest: (score: GameScoreSubmission) => Promise<{
     submitted: boolean;
     isPersonalBest: boolean;
@@ -136,6 +151,28 @@ function applyPlayerProgressLocally(progress: GamePlayerProgress): void {
   writeDiscoveredBosses(storage, progress.discoveries.bosses);
 }
 
+function clearLocalPlayerProgress(): void {
+  localStorage.removeItem(LEVEL_CAMPAIGN_STORAGE_KEY);
+  localStorage.removeItem(SIEGE_PROGRESS_STORAGE_KEY);
+  localStorage.removeItem(ENEMY_DISCOVERY_STORAGE_KEY);
+  localStorage.removeItem(BOSS_DISCOVERY_STORAGE_KEY);
+}
+
+function hasHigherLocalPlayerScore(
+  username: string,
+  records: GamePlayerLeaderboardRecords,
+): boolean {
+  const localSurvivalScore = getLocallyStoredGamePlayerBestScore(username);
+  const localSiegeImpossibleScore = readImpossibleBestScore();
+  return (
+    (localSurvivalScore !== null
+      && (records.survival.highScore === null || localSurvivalScore > records.survival.highScore))
+    || (localSiegeImpossibleScore !== null
+      && (records.siegeImpossible.highScore === null
+        || localSiegeImpossibleScore > records.siegeImpossible.highScore))
+  );
+}
+
 export function GamePlayerAuthProvider({ children }: { readonly children: ReactNode }) {
   const [account, setAccount] = useState<GamePlayerAccountState>({
     status: 'loading',
@@ -148,9 +185,23 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     score: null,
     error: null,
   });
+  const [leaderboardRecords, setLeaderboardRecords] = useState<GamePlayerLeaderboardRecords | null>(null);
   const [playerProgress, setPlayerProgress] = useState<GamePlayerProgress | null>(null);
 
-  const hydratePlayerProgress = useCallback(async (username: string, serverProgress: GamePlayerProgress) => {
+  const applyLeaderboardRecords = useCallback((
+    username: string,
+    records: GamePlayerLeaderboardRecords,
+  ) => {
+    setLeaderboardRecords(records);
+    writeGamePlayerRecordsCache(username, records);
+    syncImpossibleBestScore(records.siegeImpossible.highScore);
+  }, []);
+
+  const hydratePlayerProgress = useCallback(async (
+    username: string,
+    serverProgress: GamePlayerProgress,
+    importLegacyProgress = true,
+  ) => {
     let resolvedProgress = serverProgress;
     let localProgress: GamePlayerProgress = {
       campaign: createDefaultLevelCampaignProgress(),
@@ -171,7 +222,8 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     }
     const canImportLocalProgress = localProgressOwner === null
       || localProgressOwner === normalizedUsername;
-    const importedLegacyProgress = canImportLocalProgress
+    const importedLegacyProgress = importLegacyProgress
+      && canImportLocalProgress
       && !hasSavedPlayerProgress(serverProgress)
       && hasSavedPlayerProgress(localProgress);
     if (importedLegacyProgress) resolvedProgress = localProgress;
@@ -183,6 +235,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
       discoveries: pending.discoveries ?? resolvedProgress.discoveries,
     };
     try {
+      clearLocalPlayerProgress();
       applyPlayerProgressLocally(resolvedProgress);
     } catch (error) {
       console.error('Unable to hydrate player progress into browser storage.', error);
@@ -251,9 +304,11 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
           avatar: session.avatar,
           sessionError: false,
         });
+        applyLeaderboardRecords(session.username, session.leaderboardRecords);
         void loadBestScore(session.username);
       } else {
         setPlayerProgress(null);
+        setLeaderboardRecords(null);
         setAccount({ status: 'guest', username: null, avatar: null, sessionError: false });
         setBestScore({ status: 'ready', score: null, error: null });
       }
@@ -270,7 +325,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     return () => {
       active = false;
     };
-  }, [hydratePlayerProgress, loadBestScore]);
+  }, [applyLeaderboardRecords, hydratePlayerProgress, loadBestScore]);
 
   useEffect(() => {
     if (account.status !== 'authenticated' || bestScore.status !== 'ready') return;
@@ -325,27 +380,30 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
   const value = useMemo<GamePlayerAuthContextValue>(() => ({
     account,
     bestScore,
+    leaderboardRecords,
     playerProgress,
     async createAccount(username, password, avatar) {
       const session = await registerGamePlayer({ username, password }, avatar);
-      await hydratePlayerProgress(session.username, session.progress);
+      await hydratePlayerProgress(session.username, session.progress, false);
       setAccount({
         status: 'authenticated',
         username: session.username,
         avatar: session.avatar,
         sessionError: false,
       });
+      applyLeaderboardRecords(session.username, session.leaderboardRecords);
       await loadBestScore(session.username);
     },
     async signIn(username, password) {
       const session = await loginGamePlayer({ username, password });
-      await hydratePlayerProgress(session.username, session.progress);
+      await hydratePlayerProgress(session.username, session.progress, false);
       setAccount({
         status: 'authenticated',
         username: session.username,
         avatar: session.avatar,
         sessionError: false,
       });
+      applyLeaderboardRecords(session.username, session.leaderboardRecords);
       await loadBestScore(session.username);
     },
     async updateAvatar(avatar) {
@@ -356,6 +414,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
         avatar: session.avatar,
         sessionError: false,
       });
+      applyLeaderboardRecords(session.username, session.leaderboardRecords);
     },
     async signOut() {
       await logoutGamePlayer();
@@ -364,6 +423,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
       }
       setAccount({ status: 'guest', username: null, avatar: null, sessionError: false });
       setBestScore({ status: 'ready', score: null, error: null });
+      setLeaderboardRecords(null);
       setPlayerProgress(null);
     },
     async saveCampaignProgress(progress) {
@@ -466,6 +526,17 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
         throw error;
       }
     },
+    async refreshLeaderboardRecords() {
+      if (account.status !== 'authenticated') {
+        throw new Error('Sign in before refreshing player leaderboard records.');
+      }
+      const cached = readGamePlayerRecordsCache(account.username);
+      if (!cached || isGamePlayerRecordsCacheFresh(cached)) return;
+      if (!hasHigherLocalPlayerScore(account.username, cached.records)) return;
+
+      const records = await getGamePlayerLeaderboardRecords();
+      applyLeaderboardRecords(account.username, records);
+    },
     async recordScoreIfBest(score) {
       if (account.status !== 'authenticated') {
         throw new Error('Sign in before recording a Survival leaderboard score.');
@@ -474,7 +545,15 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
       setBestScore({ status: 'ready', score: result.bestScore, error: null });
       return result;
     },
-  }), [account, bestScore, hydratePlayerProgress, loadBestScore, playerProgress]);
+  }), [
+    account,
+    applyLeaderboardRecords,
+    bestScore,
+    hydratePlayerProgress,
+    leaderboardRecords,
+    loadBestScore,
+    playerProgress,
+  ]);
 
   return (
     <GamePlayerAuthContext.Provider value={value}>

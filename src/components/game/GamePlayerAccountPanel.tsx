@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronLeft, CircleHelp, Eye, EyeOff, LoaderCircle, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { ApiError } from '@/lib/api-client/custom-fetch';
-import {
-  checkGamePlayerUsernameAvailability,
-  getGamePlayerLeaderboardRecords,
-  type GamePlayerLeaderboardRecords,
-} from '@/lib/gameApi';
+import { checkGamePlayerUsernameAvailability } from '@/lib/gameApi';
 import {
   createDefaultGamePlayerAvatar,
   getGamePlayerAvatarBackground,
@@ -24,9 +20,12 @@ interface GamePlayerAccountPanelProps {
 }
 
 type UsernameAvailabilityStatus = 'idle' | 'checking' | 'available' | 'unavailable' | 'error';
-type LeaderboardRecordsState =
-  | { username: string; status: 'loading' }
-  | { username: string; status: 'ready'; records: GamePlayerLeaderboardRecords };
+
+const PODIUM_TIERS = { 1: 'gold', 2: 'silver', 3: 'bronze' } as const;
+
+function getPodiumTier(rank: number | null) {
+  return rank === 1 || rank === 2 || rank === 3 ? PODIUM_TIERS[rank] : null;
+}
 
 export function GamePlayerAccountPanel({
   onBack,
@@ -34,8 +33,14 @@ export function GamePlayerAccountPanel({
   initialTab = 'sign-in',
 }: GamePlayerAccountPanelProps) {
   const { t } = useTranslation();
-  const { account, createAccount, signIn, signOut } = useGamePlayerAuth();
-  const [leaderboardRecords, setLeaderboardRecords] = useState<LeaderboardRecordsState | null>(null);
+  const {
+    account,
+    createAccount,
+    leaderboardRecords,
+    refreshLeaderboardRecords,
+    signIn,
+    signOut,
+  } = useGamePlayerAuth();
   const [isRegistering, setIsRegistering] = useState(initialTab === 'sign-up');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -56,28 +61,13 @@ export function GamePlayerAccountPanel({
 
   useEffect(() => {
     if (account.status !== 'authenticated') {
-      setLeaderboardRecords(null);
       return;
     }
 
-    const controller = new AbortController();
-    const username = account.username;
-    setLeaderboardRecords({ username, status: 'loading' });
-    void getGamePlayerLeaderboardRecords({ signal: controller.signal })
-      .then((records) => {
-        if (!controller.signal.aborted) {
-          setLeaderboardRecords({ username, status: 'ready', records });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted) {
-          console.error('Unable to load player leaderboard records.', error);
-          setLeaderboardRecords(null);
-        }
-      });
-
-    return () => controller.abort();
-  }, [account]);
+    void refreshLeaderboardRecords().catch((error: unknown) => {
+      console.error('Unable to refresh player leaderboard records.', error);
+    });
+  }, [account, refreshLeaderboardRecords]);
 
   useEffect(() => {
     if (
@@ -188,27 +178,48 @@ export function GamePlayerAccountPanel({
             </div>
             <div className="game-player-profile-copy">
               <strong>{t('game.account.signedInAs', { username: account.username })}</strong>
-              <p>{t('game.account.signedInDescription')}</p>
             </div>
           </div>
-          {leaderboardRecords?.username === account.username && leaderboardRecords.status === 'ready' && (
+          {leaderboardRecords && (
             <section className="game-player-account-records" aria-label={t('game.account.recordsTitle')}>
-              <h3>{t('game.account.recordsTitle')}</h3>
               <div className="game-player-account-record-list">
                 {([
                   ['survival', t('game.leaderboard.survival')],
                   ['siegeImpossible', t('game.leaderboard.siegeImpossible')],
                 ] as const).map(([mode, label]) => {
-                  const record = leaderboardRecords.records[mode];
+                  const record = leaderboardRecords[mode];
+                  const tier = getPodiumTier(record.rank);
+                  const className = [
+                    'game-player-account-record',
+                    tier && 'game-player-account-record--podium',
+                    tier && `game-player-account-record--${tier}`,
+                  ].filter(Boolean).join(' ');
+
                   return (
-                    <div className="game-player-account-record" key={mode}>
-                      <strong>{label}</strong>
-                      <span>
-                        {t('game.account.rank')}: {record.rank === null ? t('game.account.unranked') : `#${record.rank}`}
-                      </span>
-                      <span>
-                        {t('game.account.highScore')}: {record.highScore?.toLocaleString() ?? t('game.account.noScore')}
-                      </span>
+                    <div
+                      className={className}
+                      data-mode={mode}
+                      data-podium={tier ?? undefined}
+                      key={mode}
+                    >
+                      {tier && (
+                        <span
+                          className="game-player-account-record-medal"
+                          data-rank={record.rank}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <div className="game-player-account-record-body">
+                        <div className="game-player-account-record-head">
+                          <strong>{label}</strong>
+                        </div>
+                        <span className="game-player-account-record-rank">
+                          {t('game.account.rank')}: {record.rank === null ? t('game.account.unranked') : `#${record.rank}`}
+                        </span>
+                        <span className="game-player-account-record-score">
+                          {t('game.account.highScore')}: {record.highScore?.toLocaleString() ?? t('game.account.noScore')}
+                        </span>
+                      </div>
                     </div>
                   );
                 })}
@@ -273,7 +284,7 @@ export function GamePlayerAccountPanel({
                 autoComplete="username"
                 minLength={3}
                 maxLength={32}
-                pattern="[A-Za-z0-9_-]+"
+                pattern="[A-Za-z0-9_\x2d]+"
                 required
                 value={username}
                 onChange={(event) => setUsername(event.currentTarget.value)}

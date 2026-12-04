@@ -3,6 +3,7 @@ import {
   SIEGE_DIFFICULTIES,
   applySiegeGate,
   applySiegeHazard,
+  loadImpossibleSectionChunk,
   loadSiegeDifficultyData,
   simulateSiegeLevel,
   validateSiegeGate,
@@ -12,9 +13,44 @@ import {
 import { simulateSiegeHordeEncounter } from '../../../../src/game/siege/SiegeCombat';
 
 describe('Siege rules', () => {
-  it('uses doubled incoming gate spacing in Impossible mode', async () => {
+  it('loads the authored 100-stage Impossible level', async () => {
     const data = await loadSiegeDifficultyData('impossible');
     expect(data.rules.gateSpawnIntervalSeconds).toBe(2.125);
+    const level = data.levels[0]!;
+    expect(level.id).toBe('impossible-01');
+    expect(level.sectionCount).toBe(100);
+    expect(level.sections).toHaveLength(10);
+    expect(level.sections.every((section) => (
+      section.elements.length === 20 &&
+      section.elements.every((element) => element.type === 'gateRow')
+    ))).toBe(true);
+  });
+
+  it('loads the remaining Impossible stages in optimized chunks', async () => {
+    const data = await loadSiegeDifficultyData('impossible');
+    const level = data.levels[0]!;
+    const firstChunk = await loadImpossibleSectionChunk(
+      1,
+      level.laneCount ?? 3,
+      data.rules,
+    );
+    const laterSections = [];
+    for (let chunkNumber = 2; chunkNumber <= 10; chunkNumber += 1) {
+      laterSections.push(...await loadImpossibleSectionChunk(
+        chunkNumber,
+        level.laneCount ?? 3,
+        data.rules,
+      ));
+    }
+
+    expect(firstChunk).toEqual(level.sections);
+    expect(firstChunk.length + laterSections.length).toBe(level.sectionCount);
+    expect(firstChunk).toHaveLength(10);
+    expect(laterSections).toHaveLength(90);
+    expect(laterSections.every((section) => (
+      section.elements.length === 20 &&
+      section.elements.every((element) => element.type === 'gateRow')
+    ))).toBe(true);
   });
 
   it('applies all gate operators with integer troop counts', () => {
@@ -98,7 +134,6 @@ describe('Siege rules', () => {
       expect(result.data).not.toBeNull();
       expect(result.issues.filter(({ severity }) => severity === 'error')).toEqual([]);
       expect(data.levels).toHaveLength(difficulty === 'impossible' ? 1 : 20);
-      expect(data.levels.every((level) => level.gateColors)).toBe(true);
     },
   );
 
@@ -107,7 +142,6 @@ describe('Siege rules', () => {
       { difficulty: 'easy' as const, level: 'easy-01', sections: 4, gateRows: 16 },
       { difficulty: 'medium' as const, level: 'medium-01', sections: 5, gateRows: 20 },
       { difficulty: 'difficult' as const, level: 'difficult-01', sections: 4, gateRows: 16 },
-      { difficulty: 'impossible' as const, level: 'impossible-01', sections: 1, gateRows: 1 },
     ] as const;
 
     for (const { difficulty, level: levelId, sections, gateRows } of targets) {
@@ -129,7 +163,7 @@ describe('Siege rules', () => {
       easy: { two: 13212, three: 21139 },
       medium: { two: 63807, three: 102092 },
       difficult: { two: 120651, three: 193041 },
-      impossible: { two: 1000, three: 5000 },
+      impossible: { two: 275377, three: 282437 },
     } as const;
     for (const difficulty of SIEGE_DIFFICULTIES) {
       const data = await loadSiegeDifficultyData(difficulty);

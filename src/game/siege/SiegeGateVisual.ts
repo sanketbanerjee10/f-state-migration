@@ -57,6 +57,8 @@ export function getSiegeGatePostBoundaries(
   gates: readonly Pick<SiegeGate, 'lane' | 'span'>[],
   laneCount: number,
 ): number[] {
+  if (gates.length === 0) return [];
+
   const boundaries: number[] = [];
   for (let boundary = 0; boundary <= laneCount; boundary += 1) {
     const insideGate = gates.some((gate) => (

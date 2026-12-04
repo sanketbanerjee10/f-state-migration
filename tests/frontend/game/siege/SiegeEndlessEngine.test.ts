@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SiegeEngine,
+  getSiegeBackgroundScrollSpeed,
   getSiegeGateBounds,
   getSiegeGateScrollSpeed,
   getSiegeTimedGateY,
@@ -12,7 +13,6 @@ import {
 } from '../../../../src/game/siege/SiegeEngine';
 import { loadSiegeDifficultyData } from '../../../../src/game/siege/SiegeRules';
 import { applySiegeGate } from '../../../../src/game/siege/SiegeRules';
-import { DEFAULT_IMPOSSIBLE_CONFIG, zombieCountForStage } from '../../../../src/game/siege/SiegeEndless';
 
 class SteeringRenderer implements SiegeRenderer {
   engine: SiegeEngine | null = null;
@@ -46,6 +46,81 @@ afterEach(() => {
 });
 
 describe('Impossible Siege engine', () => {
+  it('caps a gate reward at the troop limit instead of crashing the run', async () => {
+    let scheduledFrame: FrameRequestCallback | null = null;
+    let nextFrameId = 0;
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      scheduledFrame = callback;
+      nextFrameId += 1;
+      return nextFrameId;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => undefined);
+
+    const loadedData = await loadSiegeDifficultyData('medium');
+    const data = {
+      ...loadedData,
+      rules: {
+        ...loadedData.rules,
+        gateSpawnIntervalSeconds: 0.65,
+        gateScrollSpeedPerViewport: 5,
+      },
+    };
+    const level = {
+      ...data.levels[0]!,
+      startTroops: 1_000_000_000,
+      sections: [{
+        elements: [{
+          type: 'gateRow' as const,
+          gates: [0, 1, 2].map((lane) => ({
+            lane,
+            op: 'add' as const,
+            value: lane + 1,
+          })),
+        }],
+        wall: { zombies: [{ kind: 'walker' as const, count: 1 }] },
+      }],
+    };
+    const canvas = document.createElement('canvas');
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 900,
+      bottom: 600,
+      width: 900,
+      height: 600,
+      toJSON: () => ({}),
+    });
+    let state: SiegeRuntimeState | null = null;
+    const renderer = new SteeringRenderer();
+    const engine = new SiegeEngine({
+      canvas,
+      data,
+      level,
+      renderer,
+      onState: (nextState) => { state = nextState; },
+      onComplete: () => undefined,
+      onPauseRequest: () => undefined,
+    });
+    renderer.engine = engine;
+
+    try {
+      for (let timestamp = 0; timestamp < 5_000; timestamp += 50) {
+        if (state?.rowIndex === 1) break;
+        const frame = scheduledFrame;
+        scheduledFrame = null;
+        if (!frame) throw new Error('Siege engine did not schedule its next frame.');
+        frame(timestamp);
+      }
+
+      expect(state?.rowIndex).toBe(1);
+      expect(state?.troops).toBe(1_000_000_000);
+    } finally {
+      engine.dispose();
+    }
+  });
+
   it('pre-spawns campaign zombies before the final gate and activates them after it', async () => {
     let scheduledFrame: FrameRequestCallback | null = null;
     let nextFrameId = 0;
@@ -80,6 +155,7 @@ describe('Impossible Siege engine', () => {
     });
     let state: SiegeRuntimeState | null = null;
     let sawPreSpawn = false;
+    const wallTankPositions: number[] = [];
     const renderer = new SteeringRenderer();
     const renderFrame = renderer.render.bind(renderer);
     renderer.render = (frame) => {
@@ -90,6 +166,9 @@ describe('Impossible Siege engine', () => {
         frame.zombies.length > 0
       ) {
         sawPreSpawn = true;
+      }
+      if (frame.phase === 'wall' && frame.hordeCount > 0) {
+        wallTankPositions.push(frame.playerX);
       }
       renderFrame(frame);
     };
@@ -116,12 +195,19 @@ describe('Impossible Siege engine', () => {
       expect(sawPreSpawn).toBe(true);
       expect(state?.phase).toBe('wall');
       expect(state?.zombiesRemaining).toBeGreaterThan(0);
+      const stoppedX = wallTankPositions.at(-1)!;
+      engine.movePlayerByTouch(45);
+      const nextFrame = scheduledFrame;
+      scheduledFrame = null;
+      if (!nextFrame) throw new Error('Siege engine did not schedule its next frame.');
+      nextFrame(60_050);
+      expect(wallTankPositions.at(-1)).toBeGreaterThan(stoppedX);
     } finally {
       engine.dispose();
     }
   });
 
-  it('continues past multiple generated sections without declaring a win', async () => {
+  it('continues through authored sections without declaring a win early', async () => {
     let scheduledFrame: FrameRequestCallback | null = null;
     let nextFrameId = 0;
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -155,17 +241,33 @@ describe('Impossible Siege engine', () => {
     });
     let state: SiegeRuntimeState | null = null;
     let firstHordeCount: number | null = null;
-    let sawRunningHorde = false;
     let sawWallWithZombies = false;
     let sawGateProgressDuringHorde = false;
     let sawHordeSpawnBeforeLastGate = false;
     let sawLargerGateGap = false;
     let sawWorldAnchoredHorde = false;
+    const finalGateExitSamples: Array<{
+      elapsedSeconds: number;
+      scrollDistance: number;
+      expectedScrollSpeed: number;
+    }> = [];
+    const postCombatAccelerationSamples: Array<{
+      elapsedSeconds: number;
+      scrollDistance: number;
+      expectedScrollSpeed: number;
+    }> = [];
     let previousPreviewGap: number | null = null;
-    let lastConcurrentGateProgress: {
+    let lastWallProgress: {
       sectionIndex: number;
       rowIndex: number;
     } | null = null;
+    const wallMovementSamples: Array<{
+      playerX: number;
+      playerY: number;
+      scrollDistance: number;
+      sectionElapsedSeconds: number;
+      hordeDistance: number;
+    }> = [];
     const renderer = new SteeringRenderer();
     const renderFrame = renderer.render.bind(renderer);
     renderer.render = (frame) => {
@@ -190,7 +292,7 @@ describe('Impossible Siege engine', () => {
         if (finalGateY !== null) {
           const gap = finalGateY - frame.hordeY;
           const gateSpacing = scrollSpeed * frame.gateSpawnIntervalSeconds;
-          if (gap > gateSpacing) sawLargerGateGap = true;
+          if (gap > gateSpacing * 2) sawLargerGateGap = true;
           if (
             previousPreviewGap !== null &&
             Math.abs(gap - previousPreviewGap) < 1
@@ -200,8 +302,49 @@ describe('Impossible Siege engine', () => {
           previousPreviewGap = gap;
         }
       }
+      if (
+        frame.phase === 'running' &&
+        frame.sectionIndex === 0 &&
+        frame.rowIndex === frame.section.elements.length &&
+        frame.hordeCount === 0
+      ) {
+        finalGateExitSamples.push({
+          elapsedSeconds: frame.elapsedSeconds,
+          scrollDistance: frame.scrollDistance,
+          expectedScrollSpeed: getSiegeBackgroundScrollSpeed(
+            frame.height,
+            frame.gateScrollSpeedPerViewport,
+          ),
+        });
+      }
+      if (frame.phase === 'running' && frame.sectionIndex === 1) {
+        postCombatAccelerationSamples.push({
+          elapsedSeconds: frame.elapsedSeconds,
+          scrollDistance: frame.scrollDistance,
+          expectedScrollSpeed: getSiegeBackgroundScrollSpeed(
+            frame.height,
+            frame.gateScrollSpeedPerViewport,
+          ),
+        });
+      }
       if (frame.hordeCount > 0 && firstHordeCount === null) {
         firstHordeCount = frame.hordeCount;
+      }
+      if (
+        frame.phase === 'wall' &&
+        frame.hordeCount > 0 &&
+        frame.sectionIndex === 0
+      ) {
+        wallMovementSamples.push({
+          playerX: frame.playerX,
+          playerY: frame.playerY,
+          scrollDistance: frame.scrollDistance,
+          sectionElapsedSeconds: frame.sectionElapsedSeconds,
+          hordeDistance: Math.hypot(
+            frame.playerX - frame.hordeX,
+            frame.playerY - frame.hordeY,
+          ),
+        });
       }
       renderFrame(frame);
     };
@@ -210,30 +353,30 @@ describe('Impossible Siege engine', () => {
       data,
       level,
       renderer,
-      runSeed: 129,
       onState: (nextState) => {
         state = nextState;
         if (nextState.phase === 'wall' && nextState.zombiesRemaining > 0) {
           sawWallWithZombies = true;
         }
-        if (nextState.phase === 'running' && nextState.zombiesRemaining > 0) {
-          sawRunningHorde = true;
+        if (nextState.phase === 'wall' && nextState.zombiesRemaining > 0) {
           if (
-            lastConcurrentGateProgress &&
+            lastWallProgress &&
             (
-              nextState.sectionIndex > lastConcurrentGateProgress.sectionIndex ||
+              nextState.sectionIndex > lastWallProgress.sectionIndex ||
               (
-                nextState.sectionIndex === lastConcurrentGateProgress.sectionIndex &&
-                nextState.rowIndex > lastConcurrentGateProgress.rowIndex
+                nextState.sectionIndex === lastWallProgress.sectionIndex &&
+                nextState.rowIndex > lastWallProgress.rowIndex
               )
             )
           ) {
             sawGateProgressDuringHorde = true;
           }
-          lastConcurrentGateProgress = {
+          lastWallProgress = {
             sectionIndex: nextState.sectionIndex,
             rowIndex: nextState.rowIndex,
           };
+        } else {
+          lastWallProgress = null;
         }
       },
       onComplete: () => { throw new Error('Impossible mode must not declare a win.'); },
@@ -260,14 +403,46 @@ describe('Impossible Siege engine', () => {
         10 * state!.gatesCleared +
         10 * state!.zombiesKilled,
       );
-      expect(sawRunningHorde).toBe(true);
       expect(sawHordeSpawnBeforeLastGate).toBe(true);
       expect(sawLargerGateGap).toBe(true);
       expect(sawWorldAnchoredHorde).toBe(true);
-      expect(sawWallWithZombies).toBe(false);
-      expect(sawGateProgressDuringHorde).toBe(true);
+      expect(sawWallWithZombies).toBe(true);
+      expect(sawGateProgressDuringHorde).toBe(false);
+      expect(finalGateExitSamples.length).toBeGreaterThan(1);
+      const exitSpeeds = finalGateExitSamples.slice(1).map(
+        (sample, index) => (
+          (sample.scrollDistance - finalGateExitSamples[index]!.scrollDistance) /
+          (sample.elapsedSeconds - finalGateExitSamples[index]!.elapsedSeconds)
+        ),
+      );
+      expect(exitSpeeds.length).toBeGreaterThan(1);
+      expect(exitSpeeds[0]).toBeLessThan(
+        finalGateExitSamples[0]!.expectedScrollSpeed * 0.95,
+      );
+      expect(exitSpeeds.at(-1)).toBeLessThan(exitSpeeds[0]!);
+      const accelerationSpeeds = postCombatAccelerationSamples.slice(1).map(
+        (sample, index) => (
+          (sample.scrollDistance - postCombatAccelerationSamples[index]!.scrollDistance) /
+          (sample.elapsedSeconds - postCombatAccelerationSamples[index]!.elapsedSeconds)
+        ),
+      );
+      expect(accelerationSpeeds.length).toBeGreaterThan(3);
+      expect(accelerationSpeeds[0]).toBeLessThan(
+        postCombatAccelerationSamples[0]!.expectedScrollSpeed * 0.5,
+      );
+      expect(accelerationSpeeds.at(-1)).toBeGreaterThan(accelerationSpeeds[0]!);
+      expect(wallMovementSamples.length).toBeGreaterThan(1);
+      expect(new Set(wallMovementSamples.map(({ playerX }) => playerX)).size).toBe(1);
+      expect(new Set(wallMovementSamples.map(({ playerY }) => playerY)).size).toBe(1);
+      expect(new Set(wallMovementSamples.map(({ scrollDistance }) => scrollDistance)).size).toBe(1);
+      expect(new Set(wallMovementSamples.map(({ sectionElapsedSeconds }) => sectionElapsedSeconds)).size).toBe(1);
+      expect(wallMovementSamples.at(-1)!.hordeDistance)
+        .toBeLessThan(wallMovementSamples[0]!.hordeDistance);
       expect(firstHordeCount).toBe(
-        zombieCountForStage(DEFAULT_IMPOSSIBLE_CONFIG, 129, 0),
+        level.sections[0]!.wall.zombies.reduce(
+          (total, group) => total + group.count,
+          0,
+        ),
       );
     } finally {
       engine.dispose();

@@ -63,6 +63,19 @@ function readPendingScore(cacheKey: string): GameScoreSubmission | null {
   }
 }
 
+export function getLocallyStoredGamePlayerBestScore(username: string): number | null {
+  const cacheKey = getAccountCacheKey(username);
+  const cached = scoreCache.get(cacheKey);
+  const cachedScore = cached?.status === 'ready' ? cached.bestScore?.score ?? null : null;
+  const pendingScore = cached?.status === 'ready'
+    ? cached.pendingScore
+    : readPendingScore(cacheKey);
+  const pendingValue = pendingScore?.score ?? null;
+  if (cachedScore === null) return pendingValue;
+  if (pendingValue === null) return cachedScore;
+  return Math.max(cachedScore, pendingValue);
+}
+
 function writePendingScore(cacheKey: string, score: GameScoreSubmission | null): void {
   if (typeof localStorage === 'undefined') return;
   const storageKey = getPendingScoreStorageKey(cacheKey);

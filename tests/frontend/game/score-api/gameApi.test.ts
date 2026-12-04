@@ -489,7 +489,16 @@ describe('game API', () => {
 
   it('uses the cookie-backed account endpoints without attaching leadership bearer tokens', async () => {
     setAuthTokenGetter(() => 'leadership-session-token');
-    const session = { authenticated: true, username: 'Aster', avatar, progress: playerProgress };
+    const session = {
+      authenticated: true,
+      username: 'Aster',
+      avatar,
+      progress: playerProgress,
+      leaderboardRecords: {
+        survival: { rank: null, highScore: null },
+        siegeImpossible: { rank: null, highScore: null },
+      },
+    };
     const fetch = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify(session), {
         status: 201,

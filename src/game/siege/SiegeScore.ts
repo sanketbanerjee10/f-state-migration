@@ -79,3 +79,19 @@ export function recordImpossibleScore(
   }
   return { bestScore, isPersonalBest };
 }
+
+export function syncImpossibleBestScore(
+  score: number | null,
+  storage: Pick<Storage, 'removeItem' | 'setItem'> | undefined = globalThis.localStorage,
+): void {
+  if (score !== null && (!Number.isSafeInteger(score) || score < 0 || score > MAX_IMPOSSIBLE_SCORE)) {
+    throw new RangeError('Impossible score must be a non-negative safe integer within the score cap.');
+  }
+  if (!storage) return;
+  try {
+    if (score === null) storage.removeItem(IMPOSSIBLE_BEST_SCORE_STORAGE_KEY);
+    else storage.setItem(IMPOSSIBLE_BEST_SCORE_STORAGE_KEY, JSON.stringify(score));
+  } catch (error) {
+    console.error('Unable to synchronize the Impossible best score in browser storage.', error);
+  }
+}
