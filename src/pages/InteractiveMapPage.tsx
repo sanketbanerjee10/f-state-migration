@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
@@ -7,11 +7,13 @@ import { useLeadershipSession } from '../lib/auth';
 import { PageLoader } from '../components/PageLoader';
 import { LanguageSelector } from '../components/LanguageSelector';
 import { InteractiveMapEditor } from '../components/InteractiveMapEditor';
+import { MapImageDownloadButton } from '../components/MapImageDownloadButton';
 
 export function InteractiveMapPage() {
   const { t } = useTranslation();
   const { session, loading } = useLeadershipSession();
   const [, setLocation] = useLocation();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!loading && !session) setLocation('/leadership');
@@ -31,9 +33,12 @@ export function InteractiveMapPage() {
         >
           <ArrowLeft size={16} />
         </Link>
-        <LanguageSelector />
+        <div className="interactive-map-header-actions">
+          <MapImageDownloadButton canvasRef={canvasRef} />
+          <LanguageSelector />
+        </div>
       </header>
-      <InteractiveMapEditor />
+      <InteractiveMapEditor canvasRef={canvasRef} />
     </main>
   );
 }

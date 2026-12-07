@@ -152,6 +152,10 @@
                     "final": "Final",
                     "both": "Les deux"
                 },
+                "downloadImage": "Télécharger la carte au format PNG",
+                "downloadImageFailed": "L’image de la carte n’a pas pu être téléchargée.",
+                "downloadImageSuccess": "L’image de la carte a été téléchargée avec succès.",
+                "finalModeNote": "Seules les régions finales sont affichées ; les bonus utilisent les affectations finales.",
                 "cityTypes": {
                     "small-town": "Petite ville",
                     "midsize-town": "Ville de taille moyenne",

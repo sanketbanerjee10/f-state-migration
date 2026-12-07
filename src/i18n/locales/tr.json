@@ -160,6 +160,10 @@
                     "final": "Son",
                     "both": "Her ikisi"
                 },
+                "downloadImage": "Haritayı PNG olarak indir",
+                "downloadImageFailed": "Harita görseli indirilemedi.",
+                "downloadImageSuccess": "Harita görseli başarıyla indirildi.",
+                "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
                 "cityTypes": {
                     "small-town": "Küçük Kasaba",
                     "midsize-town": "Orta Ölçekli Kasaba",

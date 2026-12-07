@@ -160,6 +160,10 @@
                     "final": "最终",
                     "both": "两者"
                 },
+                "downloadImage": "下载 PNG 格式地图",
+                "downloadImageFailed": "无法下载地图图片。",
+                "downloadImageSuccess": "地图图片已成功下载。",
+                "finalModeNote": "仅显示最终区域；增益按最终分配计算。",
                 "cityTypes": {
                     "small-town": "小镇",
                     "midsize-town": "中型城市",

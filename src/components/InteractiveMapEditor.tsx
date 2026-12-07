@@ -5,6 +5,7 @@ import {
   useState,
   type ChangeEvent,
   type PointerEvent as ReactPointerEvent,
+  type RefObject,
 } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -317,7 +318,13 @@ function darkenAllianceColor(color: string): string {
   return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
 }
 
-export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean }) {
+export function InteractiveMapEditor({
+  readOnly = false,
+  canvasRef: externalCanvasRef,
+}: {
+  readOnly?: boolean;
+  canvasRef?: RefObject<HTMLCanvasElement | null>;
+}) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const alliancesQuery = useCachedActiveAlliances();
@@ -328,7 +335,8 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     queryKey: MAP_ASSIGNMENTS_QUERY_KEY,
     queryFn: ({ signal }) => getMapAssignments(signal),
   });
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const canvasRef = externalCanvasRef ?? internalCanvasRef;
   const stageRef = useRef<HTMLDivElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
   const [data, setData] = useState<MapExport>(() => createInitialMap());
@@ -789,10 +797,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     ? alliancesQuery.data?.find((alliance) => alliance.tag === viewingAllianceTag)
     : undefined;
   const viewingAllianceRegions = viewingAllianceTag
-    ? data.regions.filter((region) =>
-      mapMode === 'both'
-        ? assignmentSets.initial.get(region.id) === viewingAllianceTag || assignmentSets.final.get(region.id) === viewingAllianceTag
-        : assignmentSets[activeAssignmentStage].get(region.id) === viewingAllianceTag)
+    ? data.regions
+      .filter((region) => assignmentSets.final.get(region.id) === viewingAllianceTag)
+      .sort((first, second) =>
+        (getRegionLevel(second, data.cities) ?? 0) - (getRegionLevel(first, data.cities) ?? 0))
     : [];
   const viewingAllianceLevelCounts = new Map<number, number>();
   for (const region of viewingAllianceRegions) {
@@ -1298,6 +1306,9 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
               </DialogTitle>
               <DialogDescription>
                 {t('pages.leadership.map.regionCount', { count: viewingAllianceRegions.length })}
+              </DialogDescription>
+              <DialogDescription>
+                {t('pages.leadership.map.finalModeNote')}
               </DialogDescription>
             </DialogHeader>
             {viewingAllianceRegions.length ? (

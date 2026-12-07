@@ -160,6 +160,10 @@
                     "final": "Akhir",
                     "both": "Keduanya"
                 },
+                "downloadImage": "Unduh peta sebagai PNG",
+                "downloadImageFailed": "Gambar peta tidak dapat diunduh.",
+                "downloadImageSuccess": "Gambar peta berhasil diunduh.",
+                "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
                 "cityTypes": {
                     "small-town": "Kota Kecil",
                     "midsize-town": "Kota Menengah",

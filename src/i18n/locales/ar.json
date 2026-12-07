@@ -152,6 +152,10 @@
                     "final": "النهائي",
                     "both": "كلاهما"
                 },
+                "downloadImage": "تنزيل الخريطة بصيغة PNG",
+                "downloadImageFailed": "تعذّر تنزيل صورة الخريطة.",
+                "downloadImageSuccess": "تم تنزيل صورة الخريطة بنجاح.",
+                "finalModeNote": "تُعرض المناطق النهائية فقط؛ وتُحتسب التعزيزات وفق التعيينات النهائية.",
                 "cityTypes": {
                     "small-town": "بلدة",
                     "midsize-town": "بلدة متوسطة الحجم",

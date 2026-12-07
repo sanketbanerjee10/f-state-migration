@@ -163,6 +163,10 @@
                     "final": "最終",
                     "both": "兩者"
                 },
+                "downloadImage": "下載 PNG 格式地圖",
+                "downloadImageFailed": "無法下載地圖圖片。",
+                "downloadImageSuccess": "地圖圖片已成功下載。",
+                "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
                 "cityTypes": {
                     "small-town": "小鎮",
                     "midsize-town": "中型城鎮",

@@ -160,6 +160,10 @@
                     "final": "최종",
                     "both": "모두"
                 },
+                "downloadImage": "지도를 PNG로 다운로드",
+                "downloadImageFailed": "지도 이미지를 다운로드할 수 없습니다.",
+                "downloadImageSuccess": "지도 이미지를 다운로드했습니다.",
+                "finalModeNote": "최종 지역만 표시되며, 버프는 최종 배정을 기준으로 합니다.",
                 "cityTypes": {
                     "small-town": "작은 도시",
                     "midsize-town": "중간 크기의 도시",

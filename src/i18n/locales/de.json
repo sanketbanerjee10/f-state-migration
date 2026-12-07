@@ -152,6 +152,10 @@
                     "final": "Final",
                     "both": "Beide"
                 },
+                "downloadImage": "Karte als PNG herunterladen",
+                "downloadImageFailed": "Das Kartenbild konnte nicht heruntergeladen werden.",
+                "downloadImageSuccess": "Kartenbild erfolgreich heruntergeladen.",
+                "finalModeNote": "Es werden nur finale Regionen angezeigt; Boni basieren auf den finalen Zuweisungen.",
                 "cityTypes": {
                     "small-town": "Kleinstadt",
                     "midsize-town": "Mittelgroße Stadt",

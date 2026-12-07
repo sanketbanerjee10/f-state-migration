@@ -160,6 +160,10 @@
                     "final": "Final",
                     "both": "Ambos"
                 },
+                "downloadImage": "Baixar mapa como PNG",
+                "downloadImageFailed": "Não foi possível baixar a imagem do mapa.",
+                "downloadImageSuccess": "Imagem do mapa baixada com sucesso.",
+                "finalModeNote": "Apenas as regiões finais são exibidas; os bônus usam as atribuições finais.",
                 "cityTypes": {
                     "small-town": "Cidade pequena",
                     "midsize-town": "Cidade média",
