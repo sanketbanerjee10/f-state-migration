@@ -13,6 +13,12 @@ const LeadershipDashboard = lazy(() =>
 const LeadershipSettings = lazy(() =>
   import('./pages/LeadershipSettings').then((module) => ({ default: module.LeadershipSettings })),
 );
+const InteractiveMapPage = lazy(() =>
+  import('./pages/InteractiveMapPage').then((module) => ({ default: module.InteractiveMapPage })),
+);
+const PublicMapPage = lazy(() =>
+  import('./pages/PublicMapPage').then((module) => ({ default: module.PublicMapPage })),
+);
 const ApplicationWizard = lazy(() =>
   import('./pages/application/ApplicationWizard').then((module) => ({ default: module.ApplicationWizard })),
 );
@@ -60,6 +66,7 @@ function App() {
           {/* About 565 public route */}
           <Route path="/about" component={About565} />
           <Route path="/about-565" component={About565} />
+          <Route path="/map" component={PublicMapPage} />
 
           {/* Isolated 565 Zombie Survival entry point */}
           {ThreeStressTestPage && (
@@ -78,6 +85,7 @@ function App() {
           <Route path="/leadership" component={LeadershipLogin} />
           <Route path="/leadership/dashboard" component={LeadershipDashboard} />
           <Route path="/leadership/settings" component={LeadershipSettings} />
+          <Route path="/leadership/map" component={InteractiveMapPage} />
           <Route path="/leadership/alliances" component={LeadershipSettings} />
           <Route path="/leadership/thresholds" component={LeadershipSettings} />
           <Route path="/admin/access" component={LeadershipLogin} />

@@ -1,25 +1,27 @@
-import { getActiveAlliances, getGetActiveAlliancesQueryKey, useGetActiveAlliances, type Alliance } from '@/lib/api-client';
+import { getActiveAlliances, getGetActiveAlliancesQueryKey, useGetActiveAlliances, type ActiveAlliance } from '@/lib/api-client';
 
 const ACTIVE_ALLIANCES_CACHE_KEY = 'state565_active_alliances';
 export const ACTIVE_ALLIANCES_CACHE_TTL = 24 * 60 * 60 * 1000;
 
 interface CachedActiveAlliances {
   cachedAt: number;
-  alliances: Alliance[];
+  alliances: ActiveAlliance[];
 }
 
-function isAlliance(value: unknown): value is Alliance {
+function isAlliance(value: unknown): value is ActiveAlliance {
   if (typeof value !== 'object' || value === null) return false;
   const alliance = value as Record<string, unknown>;
   return (
     typeof alliance.id === 'number' &&
     Number.isFinite(alliance.id) &&
     typeof alliance.tag === 'string' &&
-    typeof alliance.name === 'string'
+    typeof alliance.name === 'string' &&
+    typeof alliance.color === 'string' &&
+    /^#[0-9a-f]{6}$/i.test(alliance.color)
   );
 }
 
-function readCachedActiveAlliances(): Alliance[] | null {
+function readCachedActiveAlliances(): ActiveAlliance[] | null {
   try {
     const raw = localStorage.getItem(ACTIVE_ALLIANCES_CACHE_KEY);
     if (!raw) return null;
@@ -53,7 +55,7 @@ export function clearCachedActiveAlliances(): void {
   }
 }
 
-export async function getCachedActiveAlliances(signal?: AbortSignal): Promise<Alliance[]> {
+export async function getCachedActiveAlliances(signal?: AbortSignal): Promise<ActiveAlliance[]> {
   const cachedAlliances = readCachedActiveAlliances();
   if (cachedAlliances) return cachedAlliances;
 

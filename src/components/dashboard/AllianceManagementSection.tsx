@@ -12,7 +12,20 @@ import {
 import { clearCachedActiveAlliances } from '../../lib/activeAlliancesCache';
 import { clearCachedAdminAlliances, useCachedAdminAlliances } from '../../lib/adminAlliancesCache';
 
-const emptyAlliance = { tag: '', name: '', displayOrder: 0 };
+const ALLIANCE_COLOR_OPTIONS = [
+  { name: 'Crimson', value: '#E53935' },
+  { name: 'Orange', value: '#FB8C00' },
+  { name: 'Gold', value: '#FDD835' },
+  { name: 'Green', value: '#43A047' },
+  { name: 'Teal', value: '#00ACC1' },
+  { name: 'Blue', value: '#1E88E5' },
+  { name: 'Indigo', value: '#3949AB' },
+  { name: 'Purple', value: '#8E24AA' },
+  { name: 'Pink', value: '#D81B60' },
+  { name: 'Slate', value: '#718096' },
+] as const;
+
+const emptyAlliance = { tag: '', name: '', displayOrder: 0, color: '#718096' };
 
 interface AllianceManagementSectionProps {
   enabled?: boolean;
@@ -44,6 +57,7 @@ export function AllianceManagementSection({
             tag: alliance.tag,
             name: alliance.name,
             displayOrder: alliance.displayOrder,
+            color: alliance.color,
           }
         : emptyAlliance,
     );
@@ -145,6 +159,17 @@ export function AllianceManagementSection({
               >
                 <div>
                   <strong>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        display: 'inline-block',
+                        width: 10,
+                        height: 10,
+                        borderRadius: '50%',
+                        backgroundColor: item.color,
+                        marginRight: 6,
+                      }}
+                    />
                     <span>{item.tag}</span> {item.name}
                   </strong>
                   <small>
@@ -230,6 +255,51 @@ export function AllianceManagementSection({
                 }
                 data-testid="alliance-name-input"
               />
+              <span className="label auth-label" id="alliance-color-label">
+                {t('components.dashboard.allianceColor')}
+              </span>
+              <div
+                role="radiogroup"
+                aria-labelledby="alliance-color-label"
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}
+              >
+                {ALLIANCE_COLOR_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    className="button button-quiet"
+                    type="button"
+                    role="radio"
+                    aria-checked={allianceForm.color === option.value}
+                    aria-label={option.name}
+                    title={option.name}
+                    onClick={() =>
+                      setAllianceForm((old) => ({ ...old, color: option.value }))
+                    }
+                    style={{
+                      borderColor: allianceForm.color === option.value ? option.value : undefined,
+                      boxShadow: allianceForm.color === option.value
+                        ? `0 0 0 2px ${option.value}`
+                        : undefined,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                    }}
+                    data-testid={`alliance-color-${option.name.toLowerCase()}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        display: 'inline-block',
+                        width: 14,
+                        height: 14,
+                        borderRadius: '50%',
+                        backgroundColor: option.value,
+                      }}
+                    />
+                    {option.name}
+                  </button>
+                ))}
+              </div>
               <label className="label auth-label" htmlFor="alliance-order">
                 {t('components.dashboard.displayOrderLabel')}
               </label>

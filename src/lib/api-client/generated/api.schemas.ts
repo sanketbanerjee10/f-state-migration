@@ -45,7 +45,12 @@ export interface Alliance {
   name: string;
 }
 
+export type ActiveAlliance = Alliance & {
+  color: string;
+};
+
 export type AdminAlliance = Alliance & {
+  color: string;
   isActive: boolean;
   displayOrder: number;
 };
@@ -256,6 +261,8 @@ export interface AllianceInput {
      * @maxLength 80
      */
   name: string;
+  /** @pattern ^#[0-9A-Fa-f]{6}$ */
+  color: string;
   /**
      * @minimum 0
      * @maximum 32767
@@ -274,6 +281,8 @@ export interface AllianceUpdate {
      * @maxLength 80
      */
   name?: string;
+  /** @pattern ^#[0-9A-Fa-f]{6}$ */
+  color?: string;
   isActive?: boolean;
   /**
      * @minimum 0

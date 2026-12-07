@@ -21,6 +21,8 @@ function isAdminAlliance(value: unknown): value is AdminAlliance {
     Number.isFinite(alliance.id) &&
     typeof alliance.tag === 'string' &&
     typeof alliance.name === 'string' &&
+    typeof alliance.color === 'string' &&
+    /^#[0-9a-f]{6}$/i.test(alliance.color) &&
     typeof alliance.isActive === 'boolean' &&
     typeof alliance.displayOrder === 'number' &&
     Number.isFinite(alliance.displayOrder)

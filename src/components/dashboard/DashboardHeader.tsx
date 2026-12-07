@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { LogOut, Settings, X } from 'lucide-react';
+import { LogOut, Map, Settings, X } from 'lucide-react';
 import { PageHeader } from '../PageHeader';
 
 interface DashboardHeaderProps {
@@ -42,15 +42,26 @@ export function DashboardHeader({
               <span>{t('common.navigation.applications')}</span>
             </Link>
           ) : (
-            <Link
-              href="/leadership/settings"
-              className="button button-quiet"
-              data-testid="nav-settings"
-              title={t('components.dashboard.settingsTitle')}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-            >
-              <Settings size={15} />
-            </Link>
+            <>
+              <Link
+                href="/leadership/map"
+                className="button button-quiet"
+                data-testid="nav-map"
+                title={t('pages.leadership.map.title')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                <Map size={15} />
+              </Link>
+              <Link
+                href="/leadership/settings"
+                className="button button-quiet"
+                data-testid="nav-settings"
+                title={t('components.dashboard.settingsTitle')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                <Settings size={15} />
+              </Link>
+            </>
           )
         }
         actions={

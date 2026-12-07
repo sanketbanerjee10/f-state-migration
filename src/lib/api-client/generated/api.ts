@@ -24,6 +24,7 @@ import type {
   AdminApplication,
   AdminApplicationPage,
   AdminOverview,
+  ActiveAlliance,
   Alliance,
   AllianceInput,
   AllianceUpdate,
@@ -158,9 +159,9 @@ export const getGetActiveAlliancesUrl = () => {
 /**
  * @summary List active migration destination alliances
  */
-export const getActiveAlliances = async ( options?: Parameters<typeof customFetch>[1]): Promise<Alliance[]> => {
+export const getActiveAlliances = async ( options?: Parameters<typeof customFetch>[1]): Promise<ActiveAlliance[]> => {
 
-  return customFetch<Alliance[]>(getGetActiveAlliancesUrl(),
+  return customFetch<ActiveAlliance[]>(getGetActiveAlliancesUrl(),
   {
     ...options,
     method: 'GET'
