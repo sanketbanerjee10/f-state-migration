@@ -6,27 +6,16 @@
             "close": "Fechar",
             "copy": "Copiar",
             "copied": "✓ Copiado!",
-            "continue": "Continuar",
-            "confirm": "Confirmar",
             "edit": "Editar",
             "retry": "Tentar novamente",
             "remove": "Remover",
-            "save": "Salvar",
             "saving": "Salvando…",
-            "search": "Buscar",
             "activate": "Ativar",
             "deactivate": "Desativar",
             "returnToForm": "Voltar ao formulário",
-            "returnToApplication": "Voltar à candidatura",
             "submitApplication": "Enviar candidatura",
             "closeDialog": "Fechar janela",
             "startNew": "Iniciar uma nova candidatura",
-            "track": "Acompanhar esta candidatura",
-            "chooseDifferent": "Escolher outra candidatura",
-            "viewDetails": "Ver detalhes",
-            "add": "Adicionar",
-            "show": "Mostrar",
-            "hide": "Ocultar",
             "pending": "Marcar como pendente",
             "approve": "Aprovar",
             "reject": "Rejeitar",
@@ -71,8 +60,7 @@
             "about": "Sobre o Estado 565",
             "applications": "Candidaturas",
             "applicationsDashboard": "Painel de candidaturas",
-            "backToApplication": "Voltar à candidatura",
-            "stateMigration": "MIGRAÇÃO DO ESTADO 565"
+            "backToApplication": "Voltar à candidatura"
         }
     },
     "pages": {
@@ -104,16 +92,7 @@
                     "description": "Encare o desafio de sobrevivência do Estado 565 e descubra por quanto tempo consegue resistir.",
                     "action": "Entrar no jogo"
                 }
-            },
-            "footerBrand": "ESTADO 565",
-            "footerPortal": "PORTAL DE MIGRAÇÃO",
-            "footerTagline": "GENTE BOA. BONS MOMENTOS. UM LUGAR PARA CHAMAR DE LAR."
-        },
-        "notFound": {
-            "title": "Página não encontrada",
-            "description": "Esta página do portal não existe.",
-            "componentTitle": "Erro 404: página não encontrada",
-            "componentDescription": "Você esqueceu de adicionar a página ao roteador?"
+            }
         },
         "tracker": {
             "eyebrow": "Estado 565 / Acompanhamento de solicitações",
@@ -121,10 +100,6 @@
             "description": "Consulte o status em tempo real, os dados dos jogadores e a pontuação detalhada da sua candidatura de migração."
         },
         "leadership": {
-            "checkingSession": "Verificando a sessão da liderança",
-            "state565": "ESTADO 565",
-            "settingsShort": "AJUSTES E CONFIGURAÇÕES",
-            "migrationReview": "ANÁLISE DE MIGRAÇÃO",
             "settingsAndConfig": "Configurações de alianças e categorias",
             "settingsDescription": "Configure as alianças de destino e as faixas de pontuação da migração.",
             "settingsNavLabel": "Navegação das configurações",
@@ -133,7 +108,6 @@
             "tierThresholds": "Limites de pontuação por categoria",
             "portalSettings": "Liderança / Configurações",
             "returnDashboard": "Voltar ao painel de candidaturas",
-            "leadershipAuthorized": "Acesso da liderança autorizado",
             "sessionExpired": "A sessão da liderança expirou.",
             "sessionSignInAgain": "Entre novamente para continuar.",
             "signIn": "Entrar",
@@ -148,7 +122,54 @@
             "tokenLabel": "Token de acesso da liderança ou UUID",
             "verifying": "Verificando…",
             "authenticate": "Autenticar",
-            "loginPrivacy": "Acesso exclusivo à liderança. As sessões expiram automaticamente e podem ser revogadas pela administração do estado."
+            "loginPrivacy": "Acesso exclusivo à liderança. As sessões expiram automaticamente e podem ser revogadas pela administração do estado.",
+            "map": {
+                "title": "Mapa interativo de alianças",
+                "zoomIn": "Ampliar",
+                "zoomOut": "Reduzir",
+                "fit": "Ajustar mapa",
+                "export": "Exportar JSON",
+                "import": "Importar JSON",
+                "alliances": "Alianças",
+                "regionCount": "{{count}} regiões",
+                "noAssignedRegions": "Nenhuma região está atribuída a esta aliança.",
+                "moreDetail": "Mais detalhes →",
+                "levelCity": "Nível {{level}} - {{city}}",
+                "zoomPercent": "{{percent}}%",
+                "level": "Nível",
+                "alliance": "Aliança",
+                "region": "Região",
+                "unassigned": "Não atribuída",
+                "cities": "Cidades",
+                "regionName": "Região {{number}}",
+                "loadingSavedMap": "Carregando mapa salvo…",
+                "savedMapLoadFailed": "Não foi possível carregar o mapa salvo.",
+                "savedMapSaveFailed": "Não foi possível salvar as alterações do mapa.",
+                "savingMap": "Salvando mapa…",
+                "mapSaved": "Mapa salvo",
+                "captureBuffs": {
+                    "total": "Bônus total final",
+                    "foodProductionSpeed": "Velocidade de produção de alimentos +{{percent}}%",
+                    "zentYieldsBonus": "Bônus de rendimento de Zent +{{percent}}%",
+                    "constructionSpeed": "Velocidade de construção +{{percent}}%",
+                    "troopAtk": "ATQ das tropas +{{percent}}%"
+                },
+                "assignmentModes": {
+                    "label": "Modo de atribuição no mapa",
+                    "initial": "Inicial",
+                    "final": "Final",
+                    "both": "Ambos"
+                },
+                "cityTypes": {
+                    "small-town": "Cidade pequena",
+                    "midsize-town": "Cidade média",
+                    "big-town": "Cidade grande",
+                    "big-city": "Metrópole",
+                    "mega-city": "Megacidade",
+                    "trade-hub": "Centro comercial",
+                    "capital": "Capital"
+                }
+            }
         },
         "about565": {
             "state": "ESTADO 565",
@@ -217,6 +238,9 @@
                 "peopleTitle": "Pessoas acima dos rankings",
                 "peopleDescription": "Queremos vencer, mas nunca às custas da comunidade. Nenhum evento ou ranking vale a pena se fizer as pessoas sofrerem em um jogo que deveria ser divertido."
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Confirmação"
         }
     },
     "wizard": {
@@ -263,8 +287,7 @@
             "reviewDescription": "Confirme todos os dados antes de enviar a candidatura à liderança",
             "back": "Voltar",
             "continue": "Continuar",
-            "skip": "Pular esta etapa",
-            "confirm": "Confirmar"
+            "skip": "Pular esta etapa"
         },
         "character": {
             "continue": "Continuar para os atributos de combate",
@@ -334,8 +357,6 @@
             "type": "Tipo de migração",
             "typeQuestion": "Migração individual ou em grupo?",
             "typeDescription": "Indique se está solicitando a migração por conta própria ou representando um grupo que migrará junto.",
-            "individual": "Individual",
-            "group": "Grupo",
             "representative": "Representante do grupo",
             "representativeHint": "Nome no jogo da pessoa de contato principal ou da pessoa coordenadora do seu grupo.",
             "representativePlaceholder": "Digite o nome da pessoa representante no jogo",
@@ -357,17 +378,7 @@
                 "translating": "Traduzindo neste dispositivo…",
                 "downloading": "Baixando modelo de tradução…",
                 "alreadyInLanguage": "O texto já está em {{language}}.",
-                "languagePair": "Idioma detectado: {{source}} · traduzido para {{target}}.",
-                "errors": {
-                    "unsupportedBrowser": "A tradução no dispositivo não está disponível neste navegador. O texto original não foi alterado.",
-                    "textTooShort": "Digite um pouco mais de texto para detectar o idioma.",
-                    "detectionFailed": "Não foi possível detectar o idioma. Tente novamente.",
-                    "lowConfidence": "Não foi possível identificar o idioma com segurança. Adicione mais texto e tente novamente.",
-                    "unsupportedPair": "A tradução no dispositivo não está disponível para este par de idiomas.",
-                    "translatorInitFailed": "Não foi possível iniciar o modelo de tradução. Tente novamente.",
-                    "modelDownloadFailed": "Não foi possível baixar o modelo de tradução. Verifique a conexão e tente novamente.",
-                    "translationFailed": "A tradução falhou. O texto original não foi alterado; tente novamente."
-                }
+                "languagePair": "Idioma detectado: {{source}} · traduzido para {{target}}."
             },
             "loadError": "Não foi possível carregar as opções de alianças ativas. Tente novamente antes de continuar.",
             "anyAlliance": "Qualquer aliança",
@@ -415,9 +426,6 @@
             "troop": "Poder de tropas",
             "hero": "Poder de heróis",
             "vehicle": "Poder de veículos modificados",
-            "base": "Base:",
-            "techBonus": "Bônus de tecnologia e veículos:",
-            "eliteBonus": "Bônus de tecnologia de elite:",
             "estimatedScore": "Pontuação de migração estimada:",
             "tier": "Categoria",
             "passesRequired": "{{passes}} passes de migração obrigatórios",
@@ -617,7 +625,6 @@
             "attention": "Alguns dados precisam da sua atenção",
             "checkNumbers": "Não foi possível ler todos os números com clareza. Revise os valores abaixo.",
             "question": "Qual captura de tela devo enviar?",
-            "guideIntro": "Envie a tela de dados do jogador no jogo. Veja um exemplo para conferir se os atributos estão legíveis.",
             "viewExample": "Ver exemplo",
             "exampleAlt": "Exemplo de captura de tela dos dados do jogador",
             "correctScreenshot": "Envie a captura de tela correta dos dados de poder",
@@ -675,12 +682,10 @@
             "detected": "Detectado · verifique o dado"
         },
         "returning": {
-            "title": "Boas-vindas de volta!",
             "welcome": "Boas-vindas de volta!",
             "found": "Candidaturas salvas encontradas",
             "foundDescription": "Encontramos {{count}} candidaturas de migração ({{applicationNoun}}). Quer consultar e acompanhar uma candidatura existente ou enviar uma nova?",
             "unnamed": "Jogador sem nome",
-            "individual": "Individual",
             "pending": "Pendente",
             "approved": "Aprovada",
             "rejected": "Rejeitada",
@@ -734,8 +739,6 @@
                 "advanced": "Avançada",
                 "elite": "Elite"
             },
-            "powerBase": "Base:",
-            "powerTechBonus": "Bônus de tecnologia e veículos:",
             "note": "⚠️ Observação: esta pontuação é uma estimativa automática baseada nas fórmulas padrão de poder do jogo e serve como referência para o planejamento da migração. Os requisitos finais de passes de migração serão confirmados no jogo quando a janela oficial de migração abrir.",
             "tooltipSimple": "Pontuação de migração: {{score}} ({{tier}})",
             "passes": "{{passes}} passes de migração",
@@ -776,8 +779,6 @@
             "highestPower": "Maior poder",
             "none": "Nenhum",
             "breakdown": "Detalhamento do poder",
-            "power": "Poder",
-            "kills": "Eliminações",
             "structure": "Estruturas",
             "tech": "Tecnologia",
             "troop": "Tropas",
@@ -786,7 +787,6 @@
             "f1": "Arena F1",
             "roster": "Lista do grupo",
             "savedCount": "Candidaturas salvas ({{count}})",
-            "additionalCount": "{{count}} membro(s) adicional(is)",
             "additionalMember_one": "{{count}} membro adicional",
             "additionalMember_other": "{{count}} membros adicionais",
             "noAdditional": "Nenhum membro adicional do grupo está vinculado a esta candidatura.",
@@ -805,7 +805,6 @@
             "workspace": "Liderança / Solicitações",
             "title": "Candidaturas de migração",
             "subtitle": "Analise as candidaturas e gerencie os destinos no Estado 565.",
-            "refresh": "Atualizar",
             "overviewFailed": "Não foi possível carregar as métricas gerais.",
             "overviewTitle": "Total de candidaturas",
             "all": "Todas as candidaturas",
@@ -828,6 +827,7 @@
             "addDestination": "Adicionar aliança de destino",
             "tag": "Etiqueta",
             "allianceName": "Nome da aliança",
+            "allianceColor": "Cor da aliança",
             "displayOrderLabel": "Ordem de exibição",
             "saveAlliance": "Salvar aliança",
             "tierNameRequired": "O nome da categoria é obrigatório.",
@@ -882,7 +882,6 @@
             "statusFailed": "Não foi possível atualizar o status.",
             "review": "Análise da candidatura",
             "application": "Candidatura",
-            "loadingDetails": "Carregando candidatura…",
             "detailsFailed": "Não foi possível carregar os detalhes da candidatura.",
             "decision": "Decisão sobre a candidatura",
             "currentStatus": "Atual: {{status}}",
@@ -893,7 +892,6 @@
             "noPreference": "Nenhuma preferência indicada",
             "tiersBreakdown": "Detalhamento das categorias dos jogadores",
             "reason": "Motivo da migração",
-            "reference": "Referência do personagem",
             "comments": "Comentários adicionais",
             "profile": "PERFIL DO JOGADOR SOLICITANTE",
             "rosterCount": "LISTA DO GRUPO ({{count}} PESSOAS)",
@@ -922,8 +920,6 @@
             "statusFilter": "Filtro de status",
             "ascending": "crescente",
             "descending": "decrescente",
-            "tierPlayerCount_one": "{{count}} jogador da categoria {{tier}}",
-            "tierPlayerCount_other": "{{count}} jogadores da categoria {{tier}}",
             "paginationSummary": "Exibindo {{start}}–{{end}} de {{total}}",
             "pageSummary": "Página {{page}} de {{totalPages}}",
             "settingsTitle": "Configurações do portal (alianças e limites de categorias)",
@@ -944,7 +940,6 @@
             "taglineEmphasis": "CAOS POR DENTRO.",
             "survival": "Modo Sobrevivência",
             "campaign": "Modo Campanha",
-            "devLevel": "Iniciar fase de desenvolvedor",
             "howToPlay": "Como jogar",
             "fieldGuides": "Guias de campo",
             "leaderboard": "Classificação",
@@ -953,7 +948,6 @@
             "communityTail": "CRIAÇÃO DA COMUNIDADE",
             "backToMenu": "Voltar ao menu",
             "backToPauseMenu": "Voltar ao menu de pausa",
-            "carousel": "carrossel",
             "stagesReached": "FASES ALCANÇADAS",
             "statPoints": "PONTOS DE ATRIBUTO",
             "area": "ÁREA {{number}}",
@@ -1016,7 +1010,14 @@
             "closeCampaign": "Fechar seleção de campanha",
             "closeLeaderboard": "Fechar classificação",
             "closeGuides": "Fechar guias",
-            "closeSettings": "Fechar configurações"
+            "closeSettings": "Fechar configurações",
+            "survivalDescription": "Sobreviva às ondas.",
+            "campaignDescription": "Conclua as missões.",
+            "siege": "Cerco",
+            "siegeDescription": "Defenda seu território.",
+            "guides": "Guias",
+            "secondaryNavigation": "Menu do jogo",
+            "closeAccount": "Fechar conta do jogador"
         },
         "settings": {
             "title": "Configurações",
@@ -1284,27 +1285,27 @@
             "retry": "Tentar novamente",
             "empty": "Ainda não há partidas enviadas. Seja o primeiro a registrar uma pontuação.",
             "player": "Jogador",
-            "cleared": "Concluídas",
             "score": "Pontuação",
-            "kills": "Eliminações",
             "time": "Tempo",
-            "reached": "Alcançou {{wave}}",
             "title": "Classificação",
-            "entries": "{{count}} registros",
-            "range": "{{start}}–{{end}} de {{total}}",
             "previous": "Anterior",
-            "next": "Próxima"
+            "next": "Próxima",
+            "survival": "Sobrevivência",
+            "siegeImpossible": "Cerco impossível",
+            "siegeImpossibleSubmissionFailed": "Não foi possível enviar sua pontuação de Cerco impossível. Tente novamente em outra partida.",
+            "siegeImpossibleSignIn": "Entre antes de iniciar uma partida impossível para enviar sua pontuação ao ranking.",
+            "topThree": "Os três melhores jogadores",
+            "you": "VOCÊ",
+            "yourRank": "Sua posição",
+            "topPercentile": "Top {{percentile}}%",
+            "pointsToPass": "{{points}} pts para ultrapassar #{{rank}}",
+            "onTop": "Você está no topo!",
+            "pointsToReachTop": "{{points}} pts para alcançar o topo {{topN}}",
+            "pointsLabel": "{{score}} pontos"
         },
         "submission": {
-            "title": "Enviar sua partida",
             "name": "Nome na classificação",
-            "enterName": "Digite um nome para enviar sua pontuação.",
-            "submitting": "Enviando…",
-            "retry": "Tentar enviar novamente",
-            "submitted": "Pontuação enviada",
-            "submit": "Enviar pontuação",
-            "success": "Pontuação enviada. Sua partida agora pode aparecer na classificação histórica.",
-            "failed": "Não foi possível enviar a pontuação. Verifique sua conexão e tente novamente."
+            "enterName": "Digite um nome para enviar sua pontuação."
         },
         "results": {
             "practice": "Partida de treino",
@@ -1347,7 +1348,10 @@
             "wavesCleared": "Ondas concluídas",
             "zombiesEliminated": "Zumbis eliminados",
             "timeSurvived": "Tempo sobrevivido",
-            "playAgain": "Jogar novamente"
+            "playAgain": "Jogar novamente",
+            "newHighScore": "Novo recorde!",
+            "newHighScoreRecorded": "Novo recorde registrado!",
+            "personalBest": "Melhor pessoal"
         },
         "guides": {
             "closeDetails": "Fechar detalhes do guia",
@@ -1380,7 +1384,6 @@
             "identifiedCount": "{{count}} de {{total}} identificados",
             "arenaRenderables": "Objetos de {{name}}",
             "viewArenaObjects": "Ver objetos de {{name}}",
-            "layout": "Layout de {{name}}",
             "zone": "ZONA {{number}}",
             "waves": "ONDAS {{start}}–{{end}}",
             "arenaObjects": "Objetos que podem aparecer neste ambiente. O estado e a posição variam a cada partida.",
@@ -1433,7 +1436,8 @@
             "campaignPointsSaveFailed": "Não foi possível salvar os pontos de atributo da campanha: {{error}}",
             "campaignPointsSaveFailedSimple": "Não foi possível salvar os pontos de atributo da campanha.",
             "fullscreenHoldEscape": "Segure Esc para sair da tela cheia.",
-            "fullscreenPauseShortcut": "Pressione {{key}} para pausar o jogo no modo de tela cheia."
+            "fullscreenPauseShortcut": "Pressione {{key}} para pausar o jogo no modo de tela cheia.",
+            "scoreSubmissionFailed": "Não foi possível salvar sua nova pontuação máxima. Tente novamente mais tarde."
         },
         "canvas": {
             "ariaLabel": "565 Zombie Survival. Use as teclas de movimento configuradas ou os controles por toque para se mover. Mire com o mouse ou o controle analógico de mira. A arma dispara automaticamente na direção escolhida. Colete bombas e pressione a tecla configurada ou o botão de toque para usá-las. Colete até cinco torres e clique com o botão direito ou toque duas vezes em um espaço livre da arena para posicioná-las.",
@@ -1443,28 +1447,6 @@
             "thresholdUpdateFailed": "Não foi possível atualizar os limites.",
             "unavailable": "O diagnóstico de desempenho está indisponível.",
             "exportFailed": "Não foi possível exportar os diagnósticos."
-        },
-        "arenaLayouts": {
-            "military-open-centre": "Centro Aberto",
-            "military-corridor-network": "Rede de Corredores",
-            "military-scattered-cover": "Coberturas Dispersas",
-            "military-central-structure": "Estrutura Central",
-            "industrial-open-centre": "Centro Aberto",
-            "industrial-cluster-split": "Complexo Industrial",
-            "industrial-corridor": "Grade de Corredores",
-            "industrial-rust-scrap": "Sucata Enferrujada",
-            "contaminated-open-lab": "Laboratório Aberto",
-            "contaminated-split-lab": "Laboratório Dividido",
-            "contaminated-scattered-tanks": "Tanques Dispersos",
-            "contaminated-central-structure": "Contenção Central",
-            "urban-open-road": "Rua Aberta",
-            "urban-rubble-lane": "Rua com Escombros",
-            "urban-ruined-block": "Quadra em Ruínas",
-            "urban-roadblock-loop": "Circuito de Bloqueios",
-            "bunker-open-bay": "Baía Aberta",
-            "bunker-split-hall": "Salão Dividido",
-            "bunker-core-structure": "Estrutura Central",
-            "bunker-perimeter-defence": "Defesa do Perímetro"
         },
         "announcements": {
             "bossEntered": "{{name}} entrou na arena",
@@ -1701,9 +1683,6 @@
                 }
             }
         },
-        "campaign": {
-            "levelName": "Fase {{level}} — {{name}}"
-        },
         "arenas": {
             "military": {
                 "name": "Posto Militar",
@@ -1775,6 +1754,73 @@
         "fullscreenButton": {
             "enter": "Entrar em tela cheia",
             "exit": "Sair da tela cheia"
+        },
+        "siege": {
+            "title": "Cerco",
+            "difficulty": {
+                "easy": "Fácil",
+                "medium": "Médio",
+                "difficult": "Difícil",
+                "impossible": "Impossível"
+            },
+            "locked": "Bloqueado",
+            "unlocked": "Desbloqueado",
+            "levels": "Níveis",
+            "level": "Nível {{number}}",
+            "levelNotCleared": "Não conquistado",
+            "back": "Voltar",
+            "mainMenu": "Menu principal",
+            "troops": "Exército",
+            "survivors": "{{count}} tropas restantes",
+            "score": "Pontuação",
+            "bestScore": "Melhor pessoal",
+            "lost": "Derrota",
+            "won": "Nível concluído",
+            "stars": "{{count}} estrelas",
+            "best": "Melhor: {{count}} tropas",
+            "playAgain": "Jogar novamente",
+            "continue": "Escolher outro nível",
+            "paused": "Pausado",
+            "preparingTitle": "Preparando o campo de batalha",
+            "preparingDescription": "Carregando o cenário e as defesas para {{level}}.",
+            "canvasLabel": "Jogabilidade de cerco: {{level}}. Mova-se livremente em qualquer direção.",
+            "loading": "Carregando níveis de Cerco…",
+            "loadError": "Não foi possível carregar os níveis de Cerco: {{error}}",
+            "engineError": "Não foi possível iniciar o Cerco: {{error}}",
+            "retry": "Tentar novamente",
+            "progressSaveError": "Não foi possível salvar o progresso: {{error}}"
+        },
+        "account": {
+            "title": "Conta do jogador",
+            "checking": "Verificando conta do jogador…",
+            "signedInAs": "Sessão iniciada como {{username}}.",
+            "recordsTitle": "Recordes do ranking",
+            "rank": "Posição",
+            "highScore": "Recorde",
+            "unranked": "Sem classificação",
+            "noScore": "Ainda sem pontuação",
+            "signIn": "Entrar",
+            "signOut": "Sair",
+            "signingOut": "Saindo…",
+            "createAccount": "Criar conta",
+            "username": "Nome de usuário",
+            "password": "Senha",
+            "working": "Aguarde…",
+            "requestFailed": "Não foi possível concluir a solicitação da conta. Tente novamente.",
+            "invalidCredentials": "O nome de usuário ou a senha estão incorretos.",
+            "usernameConflict": "Esse nome de usuário já está em uso. Tente outro.",
+            "invalidInput": "Verifique seu nome de usuário e senha e tente novamente.",
+            "tooManyRequests": "Muitas tentativas. Aguarde um momento e tente novamente.",
+            "serviceUnavailable": "O serviço de contas está temporariamente indisponível. Tente novamente mais tarde.",
+            "statusCheckFailed": "Não foi possível verificar o status da sua conta. Atualize a página e tente novamente.",
+            "usernameChecking": "Verificando disponibilidade do nome de usuário",
+            "usernameAvailable": "Nome de usuário disponível",
+            "usernameUnavailable": "Nome de usuário indisponível",
+            "usernameError": "Não foi possível verificar a disponibilidade do nome de usuário",
+            "usernameTakenHint": "Nome de usuário em uso. Tente outro.",
+            "showPassword": "Mostrar senha",
+            "hidePassword": "Ocultar senha",
+            "randomizeAvatar": "Aleatorizar avatar"
         }
     },
     "ui": {

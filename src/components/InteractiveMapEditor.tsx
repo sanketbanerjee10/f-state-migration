@@ -38,8 +38,12 @@ import {
   MAP_ASSIGNMENTS_QUERY_KEY,
   replaceMapAssignments,
   groupRegionsByAlliance,
+  isUnassignedInBothStages,
+  type MapAssignmentStage,
+  type MapViewMode,
   type RegionAllianceAssignment,
 } from '@/lib/mapAssignments';
+import { constrainMapPan } from '@/lib/mapViewport';
 
 type Selection = { id: string } | null;
 type DragState = { startX: number; startY: number; panX: number; panY: number } | null;
@@ -80,6 +84,17 @@ function getRegionLevel(region: Region, cities: City[]): number | undefined {
   return region.level ?? getRegionPrimaryCity(region, cities)?.level;
 }
 
+type CityCaptureBuffType = 'foodProductionSpeed' | 'zentYieldsBonus' | 'constructionSpeed' | 'troopAtk';
+
+const CITY_CAPTURE_BUFFS: Partial<Record<number, { type: CityCaptureBuffType; percent: number }>> = {
+  1: { type: 'foodProductionSpeed', percent: 5 },
+  2: { type: 'foodProductionSpeed', percent: 10 },
+  3: { type: 'zentYieldsBonus', percent: 10 },
+  4: { type: 'constructionSpeed', percent: 10 },
+  5: { type: 'troopAtk', percent: 10 },
+  6: { type: 'troopAtk', percent: 15 },
+};
+
 function regionDisplayName(name: string, t: (key: string, options?: Record<string, unknown>) => string): string {
   if (name.startsWith('region-')) {
     const number = Number(name.slice(7));
@@ -98,17 +113,16 @@ function drawTradeHubMarking(
   label: string,
   showLabel: boolean,
 ): void {
-  const radius = 5;
+  const radius = 7;
   ctx.save();
   ctx.beginPath();
   ctx.arc(city.x, city.y, radius, 0, Math.PI * 2);
-  const markerGradient = ctx.createRadialGradient(city.x - 1.5, city.y - 1.5, 0, city.x, city.y, radius);
-  markerGradient.addColorStop(0, '#fff0a5');
-  markerGradient.addColorStop(1, '#bb841d');
-  ctx.fillStyle = markerGradient;
+  ctx.fillStyle = '#164E83';
   ctx.fill();
-  ctx.strokeStyle = '#49330f';
-  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(city.x, city.y, radius - 1.5, 0, Math.PI * 2);
+  ctx.strokeStyle = '#72B7D9';
+  ctx.lineWidth = 0.75;
   ctx.stroke();
 
   if (showLabel) {
@@ -118,14 +132,14 @@ function drawTradeHubMarking(
     ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
     const labelWidth = ctx.measureText(label).width + 10;
     const labelLeft = city.x - labelWidth / 2;
-    ctx.fillStyle = '#a83232';
+    ctx.fillStyle = '#263747';
     ctx.fillRect(labelLeft, labelTop, labelWidth, labelHeight);
-    ctx.strokeStyle = '#57201d';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(labelLeft, labelTop, labelWidth, labelHeight);
+    ctx.strokeStyle = '#72B7D9';
+    ctx.lineWidth = 0.75;
+    ctx.strokeRect(labelLeft + 1, labelTop + 1, labelWidth - 2, labelHeight - 2);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#fff8ee';
+    ctx.fillStyle = '#ffffff';
     ctx.fillText(label, city.x, labelTop + labelHeight / 2);
   }
   ctx.restore();
@@ -136,29 +150,34 @@ function drawCityMarking(
   city: City,
   label: string,
   showLabel: boolean,
+  zoom: number,
 ): void {
   if (city.type === 'trade-hub') {
     drawTradeHubMarking(ctx, city, label, showLabel);
     return;
   }
 
-  const badgeWidth = 18;
-  const badgeHeight = 24;
-  const bannerHeight = 18;
+  const badgeWidth = 24;
+  const badgeHeight = 32;
   const x = city.x - badgeWidth / 2;
-  const y = city.y - badgeHeight / 2;
-  const badgeCenterY = y + badgeHeight / 2;
+  const pointsDown = city.y < badgeHeight;
+  const y = pointsDown ? city.y : city.y - badgeHeight;
+  const badgeBodyHeight = badgeHeight * 0.68;
+  const bodyTop = pointsDown ? y + badgeHeight - badgeBodyHeight : y;
+  const bodyBottom = pointsDown ? y + badgeHeight : y + badgeBodyHeight;
+  const tipY = pointsDown ? y : y + badgeHeight;
+  const badgeCenterY = (bodyTop + bodyBottom) / 2;
   ctx.save();
 
   if (showLabel) {
     const bannerCenterY = badgeCenterY;
-    const bannerTop = bannerCenterY - bannerHeight / 2;
-    const bannerBottom = bannerCenterY + bannerHeight / 2;
+    const bannerTop = bodyTop;
+    const bannerBottom = bodyBottom;
     ctx.font = '700 8px Inter, Arial, sans-serif';
-    const bannerLeft = x + badgeWidth - 4;
+    const bannerLeft = x + badgeWidth - 2;
     const bannerRight = bannerLeft + ctx.measureText(label).width + 12;
 
-    ctx.shadowColor = '#080705';
+    ctx.shadowColor = '#263747';
     ctx.shadowBlur = 2;
     ctx.shadowOffsetY = 1;
     ctx.beginPath();
@@ -168,68 +187,77 @@ function drawCityMarking(
     ctx.lineTo(bannerRight - 8, bannerBottom);
     ctx.lineTo(bannerLeft, bannerBottom);
     ctx.closePath();
-    const bannerGradient = ctx.createLinearGradient(0, bannerTop, 0, bannerBottom);
-    bannerGradient.addColorStop(0, '#4b321d');
-    bannerGradient.addColorStop(0.45, '#352213');
-    bannerGradient.addColorStop(1, '#21150c');
-    ctx.fillStyle = bannerGradient;
+    ctx.fillStyle = '#263747';
     ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = '#160e08';
-    ctx.lineWidth = 1;
-    ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(bannerLeft + 2, bannerTop + 1.5);
-    ctx.lineTo(bannerRight - 7, bannerTop + 1.5);
-    ctx.strokeStyle = '#765333';
-    ctx.lineWidth = 0.8;
+    ctx.moveTo(bannerLeft + 1.5, bannerTop + 1.5);
+    ctx.lineTo(bannerRight - 8.5, bannerTop + 1.5);
+    ctx.lineTo(bannerRight - 1.5, bannerCenterY);
+    ctx.lineTo(bannerRight - 8.5, bannerBottom - 1.5);
+    ctx.lineTo(bannerLeft + 1.5, bannerBottom - 1.5);
+    ctx.closePath();
+    ctx.strokeStyle = '#72B7D9';
+    ctx.lineWidth = 0.75;
+    ctx.lineJoin = 'round';
     ctx.stroke();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#f6f2ec';
+    ctx.fillStyle = '#ffffff';
     ctx.fillText(label, bannerLeft + 6, bannerCenterY);
   }
 
   ctx.beginPath();
-  ctx.moveTo(x + 2, y);
-  ctx.lineTo(x + badgeWidth - 2, y);
-  ctx.lineTo(x + badgeWidth - 2, y + badgeHeight * 0.68);
-  ctx.lineTo(city.x, y + badgeHeight);
-  ctx.lineTo(x + 2, y + badgeHeight * 0.68);
+  if (pointsDown) {
+    ctx.moveTo(city.x, tipY);
+    ctx.lineTo(x + badgeWidth - 2, bodyTop);
+    ctx.lineTo(x + badgeWidth - 2, bodyBottom);
+    ctx.lineTo(x + 2, bodyBottom);
+    ctx.lineTo(x + 2, bodyTop);
+  } else {
+    ctx.moveTo(x + 2, bodyTop);
+    ctx.lineTo(x + badgeWidth - 2, bodyTop);
+    ctx.lineTo(x + badgeWidth - 2, bodyBottom);
+    ctx.lineTo(city.x, tipY);
+    ctx.lineTo(x + 2, bodyBottom);
+  }
   ctx.closePath();
-  const badgeGradient = ctx.createLinearGradient(x, y, x + badgeWidth, y + badgeHeight);
-  badgeGradient.addColorStop(0, '#ffec9a');
-  badgeGradient.addColorStop(0.45, '#e8b943');
-  badgeGradient.addColorStop(1, '#bb841d');
-  ctx.fillStyle = badgeGradient;
+  ctx.fillStyle = '#164E83';
   ctx.fill();
-  ctx.strokeStyle = '#49330f';
-  ctx.lineWidth = 1;
-  ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(x + 4, y + 3);
-  ctx.lineTo(x + badgeWidth - 4, y + 3);
-  ctx.lineTo(x + badgeWidth - 4, y + badgeHeight * 0.63);
-  ctx.lineTo(city.x, y + badgeHeight - 3);
-  ctx.lineTo(x + 4, y + badgeHeight * 0.63);
+  if (pointsDown) {
+    ctx.moveTo(city.x, tipY + 2);
+    ctx.lineTo(x + badgeWidth - 3, bodyTop + 1.5);
+    ctx.lineTo(x + badgeWidth - 3, bodyBottom - 1.5);
+    ctx.lineTo(x + 3, bodyBottom - 1.5);
+    ctx.lineTo(x + 3, bodyTop + 1.5);
+  } else {
+    ctx.moveTo(x + 3, bodyTop + 2);
+    ctx.lineTo(x + badgeWidth - 3, bodyTop + 2);
+    ctx.lineTo(x + badgeWidth - 3, bodyBottom - 1.5);
+    ctx.lineTo(city.x, tipY - 2);
+    ctx.lineTo(x + 3, bodyBottom - 1.5);
+  }
   ctx.closePath();
-  ctx.strokeStyle = '#fff0a5';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#72B7D9';
+  ctx.lineWidth = 0.75;
+  ctx.lineJoin = 'round';
   ctx.stroke();
 
   if (city.level !== undefined) {
     const level = String(city.level);
-    ctx.font = '800 14px Inter, Arial, sans-serif';
+    const zoomOutCompensation = 1 / Math.min(zoom, 1);
+    ctx.font = `600 ${14 * zoomOutCompensation}px Inter, Arial, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#4d3713';
-    ctx.lineWidth = 1.8;
-    ctx.strokeText(level, city.x, city.y - 1);
-    ctx.fillStyle = '#fffdf5';
-    ctx.fillText(level, city.x, city.y - 1);
+    ctx.strokeStyle = '#263747';
+    ctx.lineWidth = zoomOutCompensation;
+    ctx.strokeText(level, city.x, badgeCenterY + 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(level, city.x, badgeCenterY + 2);
   }
   ctx.restore();
 }
@@ -247,6 +275,48 @@ function pointInPolygon(point: Point, polygon: Point[]): boolean {
   return inside;
 }
 
+function drawRegionStripes(
+  ctx: CanvasRenderingContext2D,
+  points: Point[],
+  color: string,
+  scale: number,
+): void {
+  if (scale <= 0) return;
+  const minX = Math.min(...points.map(({ x }) => x));
+  const maxX = Math.max(...points.map(({ x }) => x));
+  const minY = Math.min(...points.map(({ y }) => y));
+  const maxY = Math.max(...points.map(({ y }) => y));
+  const height = maxY - minY;
+  const stripeStep = 16 / scale;
+
+  ctx.save();
+  ctx.beginPath();
+  points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+  ctx.closePath();
+  ctx.clip();
+  ctx.globalAlpha = 0.5;
+  ctx.fillStyle = color;
+  ctx.fillRect(minX, minY, maxX - minX, height);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 7 / scale;
+  for (let x = minX - height; x <= maxX; x += stripeStep * 2) {
+    ctx.beginPath();
+    ctx.moveTo(x, minY);
+    ctx.lineTo(x + height, maxY);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function darkenAllianceColor(color: string): string {
+  const match = /^#([0-9a-f]{6})$/i.exec(color);
+  if (!match) return color;
+  const channels = [0, 2, 4].map((offset) =>
+    Math.round(Number.parseInt(match[1].slice(offset, offset + 2), 16) * 0.55));
+  return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+}
+
 export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -262,10 +332,17 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
   const stageRef = useRef<HTMLDivElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
   const [data, setData] = useState<MapExport>(() => createInitialMap());
+  const [mapMode, setMapMode] = useState<MapViewMode>('both');
+  const [assignmentStage, setAssignmentStage] = useState<MapAssignmentStage>('final');
+  const [assignmentSets, setAssignmentSets] = useState<Record<MapAssignmentStage, Map<string, string | null>>>({
+    initial: new Map(),
+    final: new Map(),
+  });
   const [selection, setSelection] = useState<Selection>(null);
   const [assignmentPopup, setAssignmentPopup] = useState<AssignmentPopup>(null);
   const [highlightedUnassignedLevel, setHighlightedUnassignedLevel] = useState<number | null>(null);
   const [viewingAllianceTag, setViewingAllianceTag] = useState<string | null>(null);
+  const [isAllianceDetailsOpen, setIsAllianceDetailsOpen] = useState(false);
   const [hover, setHover] = useState<Selection>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
@@ -284,6 +361,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     mutationFn: replaceMapAssignments,
     onSuccess: (response) => {
       queryClient.setQueryData(MAP_ASSIGNMENTS_QUERY_KEY, response);
+      setAssignmentSets({
+        initial: new Map(response.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+        final: new Map(response.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+      });
       setMapSaveError(null);
       setMapSaveState('saved');
     },
@@ -305,6 +386,25 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
       offsetY: (cssHeight - data.mapHeight * scale) / 2 + pan.y,
     };
   }, [data.mapWidth, data.mapHeight, zoom, pan]);
+
+  const constrainPan = useCallback((nextPan: Point, nextZoom: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return nextPan;
+    return constrainMapPan(
+      nextPan,
+      nextZoom,
+      canvas.clientWidth,
+      canvas.clientHeight,
+      data.mapWidth,
+      data.mapHeight,
+    );
+  }, [data.mapWidth, data.mapHeight]);
+
+  const changeZoom = (nextZoom: number) => {
+    const clampedZoom = clampMapZoom(nextZoom);
+    setZoom(clampedZoom);
+    setPan((current) => constrainPan(current, clampedZoom));
+  };
 
   const screenToMap = useCallback((clientX: number, clientY: number): Point => {
     const canvas = canvasRef.current!;
@@ -331,6 +431,7 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
       item.visible !== false && pointInPolygon(point, item.points));
     return region ? { id: region.id } : null;
   }, [data.regions]);
+  const activeAssignmentStage: MapAssignmentStage = mapMode === 'both' ? assignmentStage : mapMode;
 
   const redraw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -346,77 +447,148 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
     const view = getView();
-    const showCityLabels = zoom >= 2;
+    // Temporarily hide city names next to level markers.
+    const showCityLabels = false;
     ctx.translate(view.offsetX, view.offsetY);
     ctx.scale(view.scale, view.scale);
 
     ctx.fillStyle = '#0d151f';
     ctx.fillRect(0, 0, data.mapWidth, data.mapHeight);
-    ctx.strokeStyle = '#89a8ca';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2 / view.scale;
     ctx.strokeRect(0, 0, data.mapWidth, data.mapHeight);
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const allianceGlowPulse = prefersReducedMotion ? 0.9 : 0.42 + (Math.sin(Date.now() / 240) + 1) * 0.26;
     for (const region of data.regions) {
       if (region.visible === false) continue;
-      const alliance = data.alliances.find((item) => item.id === region.allianceId);
-      const color = region.allianceId
-        ? getAllianceColor(region.allianceId, alliance?.color ?? '#718096')
+      const initialAllianceTag = assignmentSets.initial.get(region.id) ?? null;
+      const finalAllianceTag = assignmentSets.final.get(region.id) ?? null;
+      const allianceTag = mapMode === 'initial' ? initialAllianceTag : finalAllianceTag;
+      const alliance = data.alliances.find((item) => item.id === allianceTag);
+      const allianceColor = allianceTag
+        ? getAllianceColor(allianceTag, alliance?.color ?? '#718096')
         : alliance?.color;
+      const color = allianceColor;
       const isSelected = selection?.id === region.id;
       const isHovered = hover?.id === region.id;
-      const isUnassignedLevelHighlighted = region.allianceId === null &&
+      const isAllianceHighlighted = (mapMode === 'both'
+        ? initialAllianceTag === viewingAllianceTag || finalAllianceTag === viewingAllianceTag
+        : allianceTag === viewingAllianceTag) && viewingAllianceTag !== null;
+      const isUnassignedLevelHighlighted = allianceTag === null &&
         highlightedUnassignedLevel !== null &&
         getRegionLevel(region, data.cities) === highlightedUnassignedLevel;
       ctx.beginPath();
       region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
       ctx.closePath();
-      ctx.fillStyle = isUnassignedLevelHighlighted
-        ? 'rgba(0, 174, 255, 0.28)'
-        : color ? `${color}66` : '#6f829020';
-      ctx.fill();
-      if (isUnassignedLevelHighlighted) {
-        ctx.save();
-        ctx.strokeStyle = '#36d9ff';
-        ctx.lineWidth = 3 / view.scale;
-        ctx.shadowColor = '#00aaff';
-        ctx.shadowBlur = 14;
+      if (mapMode === 'both') {
+        const initialColor = initialAllianceTag
+          ? getAllianceColor(initialAllianceTag, data.alliances.find((item) => item.id === initialAllianceTag)?.color ?? '#718096')
+          : null;
+        const finalColor = finalAllianceTag
+          ? getAllianceColor(finalAllianceTag, data.alliances.find((item) => item.id === finalAllianceTag)?.color ?? '#718096')
+          : null;
+        if (finalColor) {
+          ctx.fillStyle = `${finalColor}B8`;
+          ctx.fill();
+        }
+        if (initialColor) {
+          drawRegionStripes(ctx, region.points, darkenAllianceColor(initialColor), view.scale);
+        }
+        ctx.beginPath();
+        region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+        ctx.closePath();
+        ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+        ctx.lineWidth = (isSelected ? 3 : isHovered ? 1.5 : 1) / view.scale;
         ctx.stroke();
-        ctx.restore();
+        if (isAllianceHighlighted && viewingAllianceTag) {
+          const highlightColor = getAllianceColor(viewingAllianceTag);
+          ctx.save();
+          ctx.beginPath();
+          region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+          ctx.closePath();
+          ctx.fillStyle = highlightColor;
+          ctx.globalAlpha = allianceGlowPulse * 0.22;
+          ctx.fill();
+          ctx.globalAlpha = allianceGlowPulse;
+          ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+          ctx.lineWidth = 5 / view.scale;
+          ctx.shadowColor = highlightColor;
+          ctx.shadowBlur = 28;
+          ctx.stroke();
+          ctx.restore();
+        }
       } else {
-        ctx.strokeStyle = isSelected ? '#ffffff' : isHovered ? '#bde0ff' : '#8394a8';
-        ctx.lineWidth = (isSelected ? 3 : 1) / view.scale;
-        ctx.stroke();
+        ctx.fillStyle = isUnassignedLevelHighlighted
+          ? 'rgba(0, 174, 255, 0.28)'
+          : color ? `${color}8C` : '#6f829020';
+        ctx.fill();
+      }
+      if (mapMode !== 'both') {
+        if (isAllianceHighlighted && color) {
+          ctx.save();
+          ctx.fillStyle = color;
+          ctx.globalAlpha = allianceGlowPulse * 0.5;
+          ctx.fill();
+          ctx.globalAlpha = allianceGlowPulse;
+          ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+          ctx.lineWidth = 5 / view.scale;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 28;
+          ctx.stroke();
+          ctx.restore();
+        } else if (isUnassignedLevelHighlighted) {
+          ctx.save();
+          ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+          ctx.lineWidth = 3 / view.scale;
+          ctx.shadowColor = '#00aaff';
+          ctx.shadowBlur = 14;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+          ctx.lineWidth = (isSelected ? 3 : 1) / view.scale;
+          ctx.stroke();
+        }
       }
     }
 
     for (const city of data.cities) {
-      drawCityMarking(ctx, city, t(cityTypeKey(city.type)), showCityLabels);
+      drawCityMarking(ctx, city, t(cityTypeKey(city.type)), showCityLabels, zoom);
     }
-  }, [data, getAllianceColor, getView, highlightedUnassignedLevel, hover, selection, t, zoom]);
+  }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, selection, t, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     redraw();
   }, [redraw]);
 
   useEffect(() => {
-    const observer = new ResizeObserver(redraw);
+    if (!viewingAllianceTag || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frameId = 0;
+    const animate = () => {
+      redraw();
+      frameId = window.requestAnimationFrame(animate);
+    };
+    frameId = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [redraw, viewingAllianceTag]);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      setPan((current) => constrainPan(current, zoom));
+      redraw();
+    });
     if (stageRef.current) observer.observe(stageRef.current);
     return () => observer.disconnect();
-  }, [redraw]);
+  }, [constrainPan, redraw, zoom]);
 
   useEffect(() => {
     if (!mapAssignmentsQuery.isSuccess || mapAssignmentsLoadedRef.current) return;
     mapAssignmentsLoadedRef.current = true;
-    const assignments = new Map(
-      mapAssignmentsQuery.data.assignments.map(({ regionId, allianceTag }) => [regionId, allianceTag]),
-    );
-    setData((current) => ({
-      ...current,
-      regions: current.regions.map((region) => ({
-        ...region,
-        allianceId: assignments.get(region.id) ?? null,
-      })),
-    }));
+    setAssignmentSets({
+      initial: new Map(mapAssignmentsQuery.data.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+      final: new Map(mapAssignmentsQuery.data.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+    });
   }, [mapAssignmentsQuery.data, mapAssignmentsQuery.isSuccess]);
 
   useEffect(() => () => {
@@ -500,10 +672,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
         const midpointX = midpoint.x - rect.left;
         const midpointY = midpoint.y - rect.top;
         setZoom(nextZoom);
-        setPan({
+        setPan(constrainPan({
           x: midpointX - (rect.width - data.mapWidth * nextScale) / 2 - pinch.anchorMapPoint.x * nextScale,
           y: midpointY - (rect.height - data.mapHeight * nextScale) / 2 - pinch.anchorMapPoint.y * nextScale,
-        });
+        }, nextZoom));
         return;
       }
     }
@@ -515,10 +687,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
       ) > 5) {
         setAssignmentPopup(null);
       }
-      setPan({
+      setPan(constrainPan({
         x: drag.panX + event.clientX - drag.startX,
         y: drag.panY + event.clientY - drag.startY,
-      });
+      }, zoom));
       return;
     }
     if (!readOnly) setHover(hitTest(screenToMap(event.clientX, event.clientY)));
@@ -572,12 +744,12 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     const mapY = (mouseY - oldView.offsetY) / oldView.scale;
     const nextZoom = clampMapZoom(zoom * (event.deltaY > 0 ? 0.9 : 1.1));
     const nextScale = Math.min(rect.width / data.mapWidth, rect.height / data.mapHeight) * nextZoom;
-    setPan({
+    setPan(constrainPan({
       x: mouseX - (rect.width - data.mapWidth * nextScale) / 2 - mapX * nextScale,
       y: mouseY - (rect.height - data.mapHeight * nextScale) / 2 - mapY * nextScale,
-    });
+    }, nextZoom));
     setZoom(nextZoom);
-  }, [data.mapWidth, data.mapHeight, getView, zoom]);
+  }, [constrainPan, data.mapWidth, data.mapHeight, getView, zoom]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -589,9 +761,21 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
   const popupRegion = assignmentPopup
     ? data.regions.find((region) => region.id === assignmentPopup.regionId)
     : undefined;
-  const selectedRegion = selection
+  const selectedRegionData = selection
     ? data.regions.find((region) => region.id === selection.id)
     : undefined;
+  const popupRegionAlliance = popupRegion
+    ? assignmentSets[activeAssignmentStage].get(popupRegion.id) ?? null
+    : null;
+  const selectedRegion = selectedRegionData
+    ? { ...selectedRegionData, allianceId: assignmentSets[activeAssignmentStage].get(selectedRegionData.id) ?? null }
+    : undefined;
+  const initialSelectedAllianceTag = selectedRegionData
+    ? assignmentSets.initial.get(selectedRegionData.id) ?? null
+    : null;
+  const finalSelectedAllianceTag = selectedRegionData
+    ? assignmentSets.final.get(selectedRegionData.id) ?? null
+    : null;
   const selectedRegionCity = selectedRegion
     ? getRegionPrimaryCity(selectedRegion, data.cities)
     : undefined;
@@ -605,21 +789,56 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     ? alliancesQuery.data?.find((alliance) => alliance.tag === viewingAllianceTag)
     : undefined;
   const viewingAllianceRegions = viewingAllianceTag
-    ? data.regions
-      .filter((region) => region.allianceId === viewingAllianceTag)
-      .sort((first, second) => {
-        const firstLevel = getRegionLevel(first, data.cities);
-        const secondLevel = getRegionLevel(second, data.cities);
-        if (firstLevel === undefined) return secondLevel === undefined ? 0 : 1;
-        if (secondLevel === undefined) return -1;
-        return secondLevel - firstLevel;
-      })
+    ? data.regions.filter((region) =>
+      mapMode === 'both'
+        ? assignmentSets.initial.get(region.id) === viewingAllianceTag || assignmentSets.final.get(region.id) === viewingAllianceTag
+        : assignmentSets[activeAssignmentStage].get(region.id) === viewingAllianceTag)
     : [];
-  const legendGroups = groupRegionsByAlliance(data.regions, alliancesQuery.data ?? []);
+  const viewingAllianceLevelCounts = new Map<number, number>();
+  for (const region of viewingAllianceRegions) {
+    const level = getRegionLevel(region, data.cities);
+    if (level !== undefined) {
+      viewingAllianceLevelCounts.set(level, (viewingAllianceLevelCounts.get(level) ?? 0) + 1);
+    }
+  }
+  const viewingAllianceLevels = Array.from(viewingAllianceLevelCounts.entries())
+    .sort(([firstLevel], [secondLevel]) => secondLevel - firstLevel);
+  const viewingAllianceBuffTotals: Record<CityCaptureBuffType, number> = {
+    foodProductionSpeed: 0,
+    zentYieldsBonus: 0,
+    constructionSpeed: 0,
+    troopAtk: 0,
+  };
+  for (const region of viewingAllianceRegions) {
+    const level = getRegionLevel(region, data.cities);
+    const buff = level === undefined ? undefined : CITY_CAPTURE_BUFFS[level];
+    if (buff) viewingAllianceBuffTotals[buff.type] += buff.percent;
+  }
+  const viewingAllianceBuffTotalEntries = Object.entries(viewingAllianceBuffTotals)
+    .filter(([, percent]) => percent > 0) as [CityCaptureBuffType, number][];
+  const selectViewingAlliance = (tag: string) => {
+    setViewingAllianceTag(tag);
+    setIsAllianceDetailsOpen(false);
+    setAssignmentPopup(null);
+  };
+  const legendRegions = mapMode === 'both'
+    ? data.regions.flatMap((region) => Array.from(new Set([
+      assignmentSets.initial.get(region.id) ?? null,
+      assignmentSets.final.get(region.id) ?? null,
+    ])).filter((tag): tag is string => tag !== null)
+      .map((allianceId) => ({ ...region, allianceId })))
+    : data.regions.map((region) => ({
+      ...region,
+      allianceId: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
+    }));
+  const legendGroups = groupRegionsByAlliance(legendRegions, alliancesQuery.data ?? []);
   const unassignedRegionsByLevel = Array.from({ length: 6 }, (_, index) => {
     const level = index + 1;
     const count = data.regions.filter((region) =>
-      region.allianceId === null && getRegionLevel(region, data.cities) === level).length;
+      (mapMode === 'both'
+        ? isUnassignedInBothStages(region.id, assignmentSets.initial, assignmentSets.final)
+        : (assignmentSets[activeAssignmentStage].get(region.id) ?? null) === null) &&
+      getRegionLevel(region, data.cities) === level).length;
     return { level, count };
   });
   const cursorView = cursorPosition ? getView() : null;
@@ -641,24 +860,26 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     }
     : null;
 
-  const persistAssignments = (regions: MapExport['regions']) => {
+  const persistAssignments = (stage: MapAssignmentStage, assignments: RegionAllianceAssignment[]) => {
     setMapSaveState('saving');
     setMapSaveError(null);
-    mapSaveMutation.mutate(assignmentsForRegions(regions));
+    mapSaveMutation.mutate({ stage, assignments });
   };
 
   const assignAlliance = (regionId: string, allianceId: string | null) => {
-    const nextData = {
-      ...data,
-      alliances: allianceId && !data.alliances.some((alliance) => alliance.id === allianceId)
-        ? [...data.alliances, { id: allianceId, color: getAllianceColor(allianceId) }]
-        : data.alliances,
-      regions: data.regions.map((region) => region.id === regionId
-        ? { ...region, allianceId }
-        : region),
-    };
-    setData(nextData);
-    persistAssignments(nextData.regions);
+    const nextAssignments = new Map(assignmentSets[activeAssignmentStage]);
+    nextAssignments.set(regionId, allianceId);
+    setAssignmentSets((current) => ({ ...current, [activeAssignmentStage]: nextAssignments }));
+    if (allianceId && !data.alliances.some((alliance) => alliance.id === allianceId)) {
+      setData((current) => ({
+        ...current,
+        alliances: [...current.alliances, { id: allianceId, color: getAllianceColor(allianceId) }],
+      }));
+    }
+    persistAssignments(activeAssignmentStage, data.regions.map((region) => ({
+      regionId: region.id,
+      allianceTag: nextAssignments.get(region.id) ?? null,
+    })));
     dismissAssignment();
   };
 
@@ -668,6 +889,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
       alliances: data.alliances.map((alliance) => ({
         ...alliance,
         color: getAllianceColor(alliance.id, alliance.color),
+      })),
+      regions: data.regions.map((region) => ({
+        ...region,
+        allianceId: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
       })),
     });
     const errors = validateMapData(payload);
@@ -692,11 +917,13 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
       try {
         const parsed = parseMapData(JSON.parse(String(reader.result)));
         setData(parsed);
+        const nextAssignments = new Map(parsed.regions.map((region) => [region.id, region.allianceId]));
+        setAssignmentSets((current) => ({ ...current, [activeAssignmentStage]: nextAssignments }));
         setSelection(null);
         setAssignmentPopup(null);
         setZoom(1);
         setPan({ x: 0, y: 0 });
-        persistAssignments(parsed.regions);
+        persistAssignments(activeAssignmentStage, assignmentsForRegions(parsed.regions));
       } catch (error) {
         window.alert(error instanceof Error ? error.message : String(error));
       }
@@ -709,8 +936,8 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
     <div className={`map-editor${readOnly ? ' map-editor-readonly' : ''}`} data-testid="interactive-map-editor">
       {!readOnly && (
         <div className="map-toolbar">
-          <button onClick={() => setZoom((value) => clampMapZoom(value * 1.15))} title={t('pages.leadership.map.zoomIn')}><ZoomIn size={16} /></button>
-          <button onClick={() => setZoom((value) => clampMapZoom(value * 0.85))} title={t('pages.leadership.map.zoomOut')}><ZoomOut size={16} /></button>
+          <button onClick={() => changeZoom(zoom * 1.15)} title={t('pages.leadership.map.zoomIn')}><ZoomIn size={16} /></button>
+          <button onClick={() => changeZoom(zoom * 0.85)} title={t('pages.leadership.map.zoomOut')}><ZoomOut size={16} /></button>
           <button onClick={fitMap} title={t('pages.leadership.map.fit')}><Crosshair size={16} /></button>
           <span className="map-toolbar-divider" />
           <button onClick={exportMap} title={t('pages.leadership.map.export')}><Download size={16} /></button>
@@ -729,6 +956,41 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
         {!readOnly && (
           <aside className="map-sidebar map-sidebar-left">
             <section>
+              <h3>{t('pages.leadership.map.alliances')}</h3>
+              {(alliancesQuery.data ?? []).map((alliance) => (
+                <button
+                  type="button"
+                  className={`map-list-row map-alliance-row${viewingAllianceTag === alliance.tag ? ' selected' : ''}`}
+                  key={alliance.id}
+                  aria-label={`${alliance.tag} ${alliance.name}`}
+                  aria-pressed={viewingAllianceTag === alliance.tag}
+                  onClick={() => selectViewingAlliance(alliance.tag)}
+                >
+                  <span className="map-color-dot" style={{
+                    background: alliance.color,
+                  }} />
+                  <span className="map-alliance-details">
+                    <span className="map-alliance-tag">{alliance.tag}</span>
+                    <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
+                  </span>
+                  <span className="map-region-count">
+                    {legendGroups.find((group) => group.tag === alliance.tag)?.regions.length ?? 0}
+                  </span>
+                </button>
+              ))}
+              {alliancesQuery.isLoading && (
+                <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
+              )}
+              {alliancesQuery.isError && !alliancesQuery.data && (
+                <div className="map-assignment-message map-assignment-error">
+                  <p>{t('components.dashboard.alliancesFailed')}</p>
+                  <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
+                    {t('common.actions.retry')}
+                  </button>
+                </div>
+              )}
+            </section>
+            <section>
               <h3>{t('pages.leadership.map.unassigned')} {t('pages.leadership.map.cities')}</h3>
               {unassignedRegionsByLevel.map(({ level, count }) => (
                 <button
@@ -745,40 +1007,6 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
                 </button>
               ))}
             </section>
-            <section>
-              <h3>{t('pages.leadership.map.alliances')}</h3>
-              {(alliancesQuery.data ?? []).map((alliance) => (
-                <button
-                  type="button"
-                  className="map-list-row map-alliance-row"
-                  key={alliance.id}
-                  aria-label={`${alliance.tag} ${alliance.name}`}
-                  onClick={() => setViewingAllianceTag(alliance.tag)}
-                >
-                  <span className="map-color-dot" style={{
-                    background: alliance.color,
-                  }} />
-                  <span className="map-alliance-details">
-                    <span className="map-alliance-tag">{alliance.tag}</span>
-                    <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
-                  </span>
-                  <span className="map-region-count">
-                    {data.regions.filter((region) => region.allianceId === alliance.tag).length}
-                  </span>
-                </button>
-              ))}
-              {alliancesQuery.isLoading && (
-                <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
-              )}
-              {alliancesQuery.isError && !alliancesQuery.data && (
-                <div className="map-assignment-message map-assignment-error">
-                  <p>{t('components.dashboard.alliancesFailed')}</p>
-                  <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
-                    {t('common.actions.retry')}
-                  </button>
-                </div>
-              )}
-            </section>
           </aside>
         )}
 
@@ -793,6 +1021,22 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
             onPointerCancel={handlePointerCancel}
             data-testid="interactive-map-canvas"
           />
+          <nav className="map-view-mode-controls" aria-label={t('pages.leadership.map.assignmentModes.label')}>
+            {(['initial', 'final', 'both'] as const).map((mode) => (
+              <button
+                type="button"
+                key={mode}
+                className={mapMode === mode ? 'selected' : ''}
+                aria-pressed={mapMode === mode}
+                onClick={() => {
+                  setMapMode(mode);
+                  setAssignmentPopup(null);
+                }}
+              >
+                {t(`pages.leadership.map.assignmentModes.${mode}`)}
+              </button>
+            ))}
+          </nav>
           {readOnly && (
             <aside className="map-public-legend" aria-label={t('pages.leadership.map.alliances')}>
               {alliancesQuery.isLoading && (
@@ -809,10 +1053,11 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
               {legendGroups.map((group) => (
                 <button
                   type="button"
-                  className="map-public-legend-alliance"
+                  className={`map-public-legend-alliance${viewingAllianceTag === (group.tag ?? group.id) ? ' selected' : ''}`}
                   key={group.id}
                   aria-label={`${group.tag ?? group.id}, ${t('pages.leadership.map.regionCount', { count: group.regions.length })}`}
-                  onClick={() => setViewingAllianceTag(group.tag ?? group.id)}
+                  aria-pressed={viewingAllianceTag === (group.tag ?? group.id)}
+                  onClick={() => selectViewingAlliance(group.tag ?? group.id)}
                 >
                   <span className="map-color-dot" style={{ background: group.color }} aria-hidden="true" />
                   <span className="map-public-legend-tag">{group.tag ?? group.id}</span>
@@ -822,7 +1067,11 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
             </aside>
           )}
           {readOnly && selectedRegion && (
-            <section className="map-selected-region" aria-live="polite" data-testid="map-selected-region">
+            <section
+              className={`map-selected-region${viewingAllianceTag ? ' map-selected-region-with-alliance' : ''}`}
+              aria-live="polite"
+              data-testid="map-selected-region"
+            >
               <div className="map-selected-region-heading">
                 <h2>
                   {selectedRegionCity && selectedRegionLevel !== undefined
@@ -843,11 +1092,57 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
               </div>
               <p>{selectedRegion.name}</p>
               <p>
-                {t('pages.leadership.map.alliance')}:{' '}
-                {selectedRegion.allianceId === null
-                  ? t('pages.leadership.map.unassigned')
-                  : `${selectedRegion.allianceId} ${selectedAlliance?.name ?? selectedRegion.allianceId}`}
+                {mapMode === 'both'
+                  ? `${t('pages.leadership.map.assignmentModes.initial')}: ${initialSelectedAllianceTag ?? t('pages.leadership.map.unassigned')} · ${t('pages.leadership.map.assignmentModes.final')}: ${finalSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}`
+                  : `${t('pages.leadership.map.alliance')}: ${selectedRegion.allianceId === null
+                    ? t('pages.leadership.map.unassigned')
+                    : `${selectedRegion.allianceId} ${selectedAlliance?.name ?? selectedRegion.allianceId}`}`}
               </p>
+            </section>
+          )}
+          {viewingAllianceTag && (
+            <section
+              className="map-alliance-summary"
+              aria-live="polite"
+              data-testid="map-alliance-summary"
+              style={{ borderLeftColor: viewingAlliance?.color ?? '#718096' }}
+            >
+              <div className="map-alliance-summary-heading">
+                <span className="map-color-dot" style={{ background: viewingAlliance?.color ?? '#718096' }} />
+                <h2>{viewingAlliance ? `${viewingAlliance.tag} ${viewingAlliance.name}` : viewingAllianceTag}</h2>
+                <button
+                  type="button"
+                  className="map-assignment-close"
+                  aria-label={t('common.actions.close')}
+                  onClick={() => {
+                    setViewingAllianceTag(null);
+                    setIsAllianceDetailsOpen(false);
+                  }}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+              {viewingAllianceLevels.length ? (
+                <div className="map-alliance-levels">
+                  {viewingAllianceLevels.map(([level, count]) => (
+                    <div className="map-alliance-level" key={level}>
+                      <span>{t('pages.leadership.map.level')} {level}</span>
+                      <strong>{count}</strong>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="map-alliance-summary-empty">
+                  {t('pages.leadership.map.noAssignedRegions')}
+                </p>
+              )}
+              <button
+                type="button"
+                className="map-alliance-more-detail"
+                onClick={() => setIsAllianceDetailsOpen(true)}
+              >
+                {t('pages.leadership.map.moreDetail')}
+              </button>
             </section>
           )}
           {mapAssignmentsQuery.isLoading && (
@@ -908,33 +1203,54 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
                   </button>
                 </div>
               ) : alliancesQuery.data?.length ? (
-                <div className="map-assignment-options">
-                  <button
-                    type="button"
-                    className={popupRegion.allianceId === null ? 'selected' : ''}
-                    disabled={mapSaveMutation.isPending}
-                    onClick={() => assignAlliance(popupRegion.id, null)}
-                  >
-                    {t('pages.leadership.map.unassigned')}
-                  </button>
-                  {alliancesQuery.data.map((alliance) => (
+                <>
+                  {mapMode === 'both' && (
+                    <div
+                      className="map-assignment-stage-controls"
+                      role="group"
+                      aria-label={t('pages.leadership.map.assignmentModes.label')}
+                    >
+                      {(['initial', 'final'] as const).map((stage) => (
+                        <button
+                          type="button"
+                          key={stage}
+                          className={assignmentStage === stage ? 'selected' : ''}
+                          aria-pressed={assignmentStage === stage}
+                          onClick={() => setAssignmentStage(stage)}
+                        >
+                          {t(`pages.leadership.map.assignmentModes.${stage}`)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div className="map-assignment-options">
                     <button
                       type="button"
-                      key={alliance.id}
-                      className={popupRegion.allianceId === alliance.tag ? 'selected' : ''}
+                      className={popupRegionAlliance === null ? 'selected' : ''}
                       disabled={mapSaveMutation.isPending}
-                      onClick={() => assignAlliance(popupRegion.id, alliance.tag)}
+                      onClick={() => assignAlliance(popupRegion.id, null)}
                     >
-                      <span
-                        className="map-color-dot"
-                        style={{
-                          background: alliance.color,
-                        }}
-                      />
-                      {alliance.tag} {alliance.name}
+                      {t('pages.leadership.map.unassigned')}
                     </button>
-                  ))}
-                </div>
+                    {alliancesQuery.data.map((alliance) => (
+                      <button
+                        type="button"
+                        key={alliance.id}
+                        className={popupRegionAlliance === alliance.tag ? 'selected' : ''}
+                        disabled={mapSaveMutation.isPending}
+                        onClick={() => assignAlliance(popupRegion.id, alliance.tag)}
+                      >
+                        <span
+                          className="map-color-dot"
+                          style={{
+                            background: alliance.color,
+                          }}
+                        />
+                        {alliance.tag} {alliance.name}
+                      </button>
+                    ))}
+                  </div>
+                </>
               ) : (
                 <p className="map-assignment-message">{t('components.dashboard.noAlliances')}</p>
               )}
@@ -950,7 +1266,10 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
                   <button
                     type="button"
                     disabled={mapSaveMutation.isPending}
-                    onClick={() => persistAssignments(data.regions)}
+                    onClick={() => persistAssignments(activeAssignmentStage, data.regions.map((region) => ({
+                      regionId: region.id,
+                      allianceTag: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
+                    })))}
                   >
                     {t('common.actions.retry')}
                   </button>
@@ -966,10 +1285,8 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
 
       </div>
       <Dialog
-        open={Boolean(viewingAllianceTag)}
-        onOpenChange={(open) => {
-          if (!open) setViewingAllianceTag(null);
-        }}
+        open={isAllianceDetailsOpen && Boolean(viewingAllianceTag)}
+        onOpenChange={setIsAllianceDetailsOpen}
       >
         {viewingAllianceTag && (
           <DialogContent>
@@ -992,9 +1309,15 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
                   const cityLabel = level !== undefined && primaryCity
                     ? t('pages.leadership.map.levelCity', { level, city: primaryCity.name })
                     : null;
+                  const buff = level === undefined ? undefined : CITY_CAPTURE_BUFFS[level];
                   return (
                     <li key={region.id}>
-                      {cityLabel ?? regionName}
+                      <span>{cityLabel ?? regionName}</span>
+                      {buff && (
+                        <span className="map-alliance-region-buff">
+                          {t(`pages.leadership.map.captureBuffs.${buff.type}`, { percent: buff.percent })}
+                        </span>
+                      )}
                     </li>
                   );
                 })}
@@ -1003,6 +1326,18 @@ export function InteractiveMapEditor({ readOnly = false }: { readOnly?: boolean 
               <p className="map-alliance-region-empty">
                 {t('pages.leadership.map.noAssignedRegions')}
               </p>
+            )}
+            {viewingAllianceBuffTotalEntries.length > 0 && (
+              <section className="map-alliance-buff-totals" aria-label={t('pages.leadership.map.captureBuffs.total')}>
+                <h3>{t('pages.leadership.map.captureBuffs.total')}</h3>
+                <ul>
+                  {viewingAllianceBuffTotalEntries.map(([type, percent]) => (
+                    <li key={type}>
+                      {t(`pages.leadership.map.captureBuffs.${type}`, { percent })}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
           </DialogContent>
         )}

@@ -6,27 +6,16 @@
             "close": "Tutup",
             "copy": "Salin",
             "copied": "Berhasil disalin!",
-            "continue": "Lanjutkan",
-            "confirm": "Konfirmasi",
             "edit": "Ubah",
             "retry": "Coba lagi",
             "remove": "Hapus",
-            "save": "Simpan",
             "saving": "Menyimpan…",
-            "search": "Cari",
             "activate": "Aktifkan",
             "deactivate": "Nonaktifkan",
             "returnToForm": "Kembali ke formulir",
-            "returnToApplication": "Kembali ke pengajuan",
             "submitApplication": "Kirim pengajuan",
             "closeDialog": "Tutup dialog",
             "startNew": "Buat pengajuan baru",
-            "track": "Lacak pengajuan ini",
-            "chooseDifferent": "Pilih pengajuan lain",
-            "viewDetails": "Lihat detail",
-            "add": "Tambah",
-            "show": "Tampilkan",
-            "hide": "Sembunyikan",
             "pending": "Atur menjadi Menunggu",
             "approve": "Setujui",
             "reject": "Tolak",
@@ -71,8 +60,7 @@
             "about": "Tentang 565",
             "applications": "Pengajuan",
             "applicationsDashboard": "Dasbor Pengajuan",
-            "backToApplication": "Kembali ke Pengajuan",
-            "stateMigration": "MIGRASI NEGARA BAGIAN 565"
+            "backToApplication": "Kembali ke Pengajuan"
         }
     },
     "pages": {
@@ -104,16 +92,7 @@
                     "description": "Ikuti tantangan bertahan hidup di Negara Bagian 565 dan lihat berapa lama Anda bisa bertahan.",
                     "action": "Mulai bermain"
                 }
-            },
-            "footerBrand": "NEGARA BAGIAN 565",
-            "footerPortal": "PORTAL MIGRASI",
-            "footerTagline": "ORANG-ORANG BAIK. SAAT YANG MENYENANGKAN. TEMPAT UNTUK MERASA DI RUMAH."
-        },
-        "notFound": {
-            "title": "Halaman tidak ditemukan",
-            "description": "Halaman portal ini tidak tersedia.",
-            "componentTitle": "404 Halaman Tidak Ditemukan",
-            "componentDescription": "Apakah Anda lupa menambahkan halaman ini ke sistem navigasi?"
+            }
         },
         "tracker": {
             "eyebrow": "Negara Bagian 565 / Pelacakan aplikasi",
@@ -121,10 +100,6 @@
             "description": "Periksa status terkini, detail pemain, dan rincian skor pengajuan migrasi Anda."
         },
         "leadership": {
-            "checkingSession": "Memeriksa sesi pimpinan",
-            "state565": "NEGARA BAGIAN 565",
-            "settingsShort": "PENGATURAN & KONFIGURASI",
-            "migrationReview": "TINJAUAN MIGRASI",
             "settingsAndConfig": "Konfigurasi Aliansi & tingkat",
             "settingsDescription": "Atur aliansi tujuan dan rentang skor migrasi.",
             "settingsNavLabel": "Navigasi pengaturan",
@@ -133,7 +108,6 @@
             "tierThresholds": "Ambang Skor tingkat",
             "portalSettings": "Pimpinan / Pengaturan",
             "returnDashboard": "Kembali ke Dasbor Pengajuan",
-            "leadershipAuthorized": "Akses Pimpinan Diizinkan",
             "sessionExpired": "Sesi pimpinan telah berakhir.",
             "sessionSignInAgain": "Masuk kembali untuk melanjutkan.",
             "signIn": "Masuk",
@@ -148,7 +122,54 @@
             "tokenLabel": "Token akses pimpinan atau UUID",
             "verifying": "Memverifikasi…",
             "authenticate": "Autentikasi",
-            "loginPrivacy": "Akses khusus pimpinan. Sesi berakhir otomatis dan dapat dicabut oleh administrator negara bagian."
+            "loginPrivacy": "Akses khusus pimpinan. Sesi berakhir otomatis dan dapat dicabut oleh administrator negara bagian.",
+            "map": {
+                "title": "Peta Aliansi Interaktif",
+                "zoomIn": "Perbesar",
+                "zoomOut": "Perkecil",
+                "fit": "Sesuaikan peta",
+                "export": "Ekspor JSON",
+                "import": "Impor JSON",
+                "alliances": "Aliansi",
+                "regionCount": "{{count}} wilayah",
+                "noAssignedRegions": "Tidak ada wilayah yang ditetapkan untuk aliansi ini.",
+                "moreDetail": "Rincian Lebih Lanjut →",
+                "levelCity": "Lv {{level}} - {{city}}",
+                "zoomPercent": "{{percent}}%",
+                "level": "Level",
+                "alliance": "Aliansi",
+                "region": "Wilayah",
+                "unassigned": "Belum ditetapkan",
+                "cities": "Kota",
+                "regionName": "Wilayah {{number}}",
+                "loadingSavedMap": "Memuat peta tersimpan…",
+                "savedMapLoadFailed": "Peta tersimpan tidak dapat dimuat.",
+                "savedMapSaveFailed": "Perubahan peta tidak dapat disimpan.",
+                "savingMap": "Menyimpan peta…",
+                "mapSaved": "Peta disimpan",
+                "captureBuffs": {
+                    "total": "Total Bonus Akhir",
+                    "foodProductionSpeed": "Kecepatan Produksi Makanan +{{percent}}%",
+                    "zentYieldsBonus": "Bonus Hasil Zent +{{percent}}%",
+                    "constructionSpeed": "Kecepatan Konstruksi +{{percent}}%",
+                    "troopAtk": "ATK Pasukan +{{percent}}%"
+                },
+                "assignmentModes": {
+                    "label": "Mode penetapan peta",
+                    "initial": "Awal",
+                    "final": "Akhir",
+                    "both": "Keduanya"
+                },
+                "cityTypes": {
+                    "small-town": "Kota Kecil",
+                    "midsize-town": "Kota Menengah",
+                    "big-town": "Kota Besar",
+                    "big-city": "Metropolitan",
+                    "mega-city": "Kota Mega",
+                    "trade-hub": "Pusat Perdagangan",
+                    "capital": "Ibu Kota"
+                }
+            }
         },
         "about565": {
             "state": "NEGARA BAGIAN 565",
@@ -217,6 +238,9 @@
                 "peopleTitle": "Kebersamaan lebih penting daripada peringkat",
                 "peopleDescription": "Kami ingin menang, tetapi tidak dengan mengorbankan komunitas. Tidak ada acara atau peringkat yang sepadan dengan membuat orang merasa sengsara dalam permainan yang seharusnya menyenangkan."
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Konfirmasi"
         }
     },
     "wizard": {
@@ -263,8 +287,7 @@
             "reviewDescription": "Konfirmasikan semua data pengajuan sebelum mengirimkannya kepada pimpinan.",
             "back": "Kembali",
             "continue": "Lanjutkan",
-            "skip": "Lewati langkah ini",
-            "confirm": "Konfirmasi"
+            "skip": "Lewati langkah ini"
         },
         "character": {
             "continue": "Lanjutkan ke Statistik Tempur",
@@ -334,8 +357,6 @@
             "type": "Jenis Migrasi",
             "typeQuestion": "Migrasi individu atau grup?",
             "typeDescription": "Pilih apakah Anda mengajukan sendiri atau mewakili grup yang bermigrasi bersama.",
-            "individual": "Individu",
-            "group": "Grup",
             "representative": "Perwakilan grup",
             "representativeHint": "Nama dalam permainan dari kontak utama atau koordinator grup Anda.",
             "representativePlaceholder": "Masukkan nama perwakilan dalam permainan",
@@ -357,17 +378,7 @@
                 "translating": "Menerjemahkan di perangkat ini…",
                 "downloading": "Mengunduh model terjemahan…",
                 "alreadyInLanguage": "Teks sudah dalam bahasa {{language}}.",
-                "languagePair": "Bahasa terdeteksi: {{source}} · diterjemahkan ke {{target}}.",
-                "errors": {
-                    "unsupportedBrowser": "Terjemahan di perangkat tidak tersedia di browser ini. Teks asli tidak diubah.",
-                    "textTooShort": "Masukkan teks yang lebih panjang agar bahasanya dapat dideteksi.",
-                    "detectionFailed": "Bahasa tidak dapat dideteksi. Silakan coba lagi.",
-                    "lowConfidence": "Bahasa yang terdeteksi belum pasti. Tambahkan teks lalu coba lagi.",
-                    "unsupportedPair": "Terjemahan di perangkat tidak mendukung pasangan bahasa ini.",
-                    "translatorInitFailed": "Model terjemahan tidak dapat dimulai. Silakan coba lagi.",
-                    "modelDownloadFailed": "Model terjemahan tidak dapat diunduh. Periksa koneksi lalu coba lagi.",
-                    "translationFailed": "Terjemahan gagal. Teks asli tidak diubah; silakan coba lagi."
-                }
+                "languagePair": "Bahasa terdeteksi: {{source}} · diterjemahkan ke {{target}}."
             },
             "loadError": "Pilihan aliansi aktif tidak dapat dimuat. Silakan coba lagi sebelum melanjutkan.",
             "anyAlliance": "Aliansi mana saja",
@@ -415,9 +426,6 @@
             "troop": "Kekuatan Pasukan",
             "hero": "Kekuatan Pahlawan",
             "vehicle": "Kekuatan Kendaraan Modifikasi",
-            "base": "Dasar:",
-            "techBonus": "Bonus Teknologi & Kendaraan:",
-            "eliteBonus": "Bonus Teknologi Elit:",
             "estimatedScore": "Perkiraan Skor Migrasi:",
             "tier": "Tingkat",
             "passesRequired": "{{passes}} tiket migrasi diperlukan",
@@ -617,7 +625,6 @@
             "attention": "Beberapa detail memerlukan perhatian Anda",
             "checkNumbers": "Tidak semua angka terbaca dengan jelas. Silakan periksa nilai di bawah.",
             "question": "Tangkapan layar mana yang harus saya unggah?",
-            "guideIntro": "Unggah layar detail pemain di dalam permainan. Anda dapat melihat contoh untuk memastikan statistik terbaca dengan benar.",
             "viewExample": "Lihat contoh",
             "exampleAlt": "Contoh tangkapan layar detail pemain",
             "correctScreenshot": "Unggah tangkapan layar detail kekuatan yang benar",
@@ -675,12 +682,10 @@
             "detected": "Terdeteksi · harap periksa"
         },
         "returning": {
-            "title": "Selamat Datang Kembali!",
             "welcome": "Selamat Datang Kembali!",
             "found": "Pengajuan Tersimpan Ditemukan",
             "foundDescription": "Kami menemukan {{count}} pengajuan migrasi {{applicationNoun}} yang sudah ada. Apakah Anda ingin melihat dan melacak pengajuan tersebut, atau mengajukan permintaan baru?",
             "unnamed": "Pemain Tanpa Nama",
-            "individual": "Individu",
             "pending": "Menunggu",
             "approved": "Disetujui",
             "rejected": "Ditolak",
@@ -734,8 +739,6 @@
                 "advanced": "Lanjutan",
                 "elite": "Elit"
             },
-            "powerBase": "Dasar:",
-            "powerTechBonus": "Bonus Teknologi & Kendaraan:",
             "note": "⚠️ Catatan: Skor ini merupakan perkiraan otomatis berdasarkan rumus kekuatan standar dalam permainan dan dimaksudkan sebagai panduan untuk merencanakan migrasi Anda. Persyaratan akhir tiket akan dikonfirmasi dalam permainan saat periode migrasi resmi dibuka.",
             "tooltipSimple": "Migrasi Skor: {{score}} ({{tier}})",
             "passes": "{{passes}} tiket migrasi",
@@ -776,8 +779,6 @@
             "highestPower": "Kekuatan tertinggi",
             "none": "Tidak ada",
             "breakdown": "Rincian kekuatan",
-            "power": "Kekuatan",
-            "kills": "Jumlah Musuh Dikalahkan",
             "structure": "Bangunan",
             "tech": "Teknologi",
             "troop": "Pasukan",
@@ -786,7 +787,6 @@
             "f1": "Arena F1",
             "roster": "Daftar anggota grup",
             "savedCount": "Pengajuan tersimpan ({{count}})",
-            "additionalCount": "{{count}} anggota tambahan",
             "additionalMember_one": "{{count}} anggota tambahan",
             "additionalMember_other": "{{count}} anggota tambahan",
             "noAdditional": "Tidak ada anggota grup tambahan yang terlampir pada pengajuan ini.",
@@ -805,7 +805,6 @@
             "workspace": "Pimpinan / Aplikasi",
             "title": "Pengajuan migrasi",
             "subtitle": "Tinjau permohonan dan kelola tujuan perpindahan ke Negara Bagian 565.",
-            "refresh": "Muat ulang",
             "overviewFailed": "Gagal memuat metrik ringkasan.",
             "overviewTitle": "Jumlah pengajuan",
             "all": "Semua pengajuan",
@@ -828,6 +827,7 @@
             "addDestination": "Tambah aliansi tujuan",
             "tag": "Kode aliansi",
             "allianceName": "Nama aliansi",
+            "allianceColor": "Warna aliansi",
             "displayOrderLabel": "Urutan tampilan",
             "saveAlliance": "Simpan aliansi",
             "tierNameRequired": "Nama tingkat wajib diisi.",
@@ -882,7 +882,6 @@
             "statusFailed": "Gagal memperbarui status.",
             "review": "Peninjauan pengajuan",
             "application": "Pengajuan",
-            "loadingDetails": "Memuat pengajuan…",
             "detailsFailed": "Gagal memuat detail pengajuan.",
             "decision": "Keputusan Pengajuan",
             "currentStatus": "Saat ini: {{status}}",
@@ -893,7 +892,6 @@
             "noPreference": "Tidak ada preferensi yang dicantumkan",
             "tiersBreakdown": "Rincian tingkat pemain",
             "reason": "Alasan bermigrasi",
-            "reference": "Referensi karakter",
             "comments": "Komentar tambahan",
             "profile": "PROFIL PEMAIN PEMOHON",
             "rosterCount": "DAFTAR ANGGOTA GRUP ({{count}} ORANG)",
@@ -922,8 +920,6 @@
             "statusFilter": "Filter status",
             "ascending": "menaik",
             "descending": "menurun",
-            "tierPlayerCount_one": "{{count}} {{tier}} pemain",
-            "tierPlayerCount_other": "{{count}} pemain {{tier}}",
             "paginationSummary": "Menampilkan {{start}}–{{end}} dari {{total}}",
             "pageSummary": "Halaman {{page}} dari {{totalPages}}",
             "settingsTitle": "Pengaturan portal (Aliansi & Ambang Tingkat)",
@@ -944,7 +940,6 @@
             "taglineEmphasis": "KACAU DI DALAM.",
             "survival": "Mode Bertahan Hidup",
             "campaign": "Mode Kampanye",
-            "devLevel": "Mulai Level Dev",
             "howToPlay": "Cara Bermain",
             "fieldGuides": "Panduan Lapangan",
             "leaderboard": "Papan Peringkat",
@@ -953,7 +948,6 @@
             "communityTail": "KARYA KOMUNITAS",
             "backToMenu": "Kembali ke menu",
             "backToPauseMenu": "Kembali ke menu jeda",
-            "carousel": "karusel",
             "stagesReached": "LEVEL DICAPAI",
             "statPoints": "POIN STATUS",
             "area": "AREA {{number}}",
@@ -1016,7 +1010,14 @@
             "closeCampaign": "Tutup pilihan kampanye",
             "closeLeaderboard": "Tutup papan peringkat",
             "closeGuides": "Tutup panduan",
-            "closeSettings": "Tutup pengaturan"
+            "closeSettings": "Tutup pengaturan",
+            "survivalDescription": "Bertahanlah melawan gelombang musuh.",
+            "campaignDescription": "Selesaikan semua misi.",
+            "siege": "Pengepungan",
+            "siegeDescription": "Pertahankan wilayah Anda.",
+            "guides": "Panduan",
+            "secondaryNavigation": "Menu permainan",
+            "closeAccount": "Tutup akun pemain"
         },
         "settings": {
             "title": "Pengaturan",
@@ -1278,27 +1279,27 @@
             "retry": "Coba lagi",
             "empty": "Belum ada permainan yang dikirim. Jadilah yang pertama mencetak skor.",
             "player": "Pemain",
-            "cleared": "Dituntaskan",
             "score": "Skor",
-            "kills": "Musuh dikalahkan",
             "time": "Waktu",
-            "reached": "Mencapai {{wave}}",
             "title": "Papan Peringkat",
-            "entries": "{{count}} entri",
-            "range": "{{start}}–{{end}} dari {{total}}",
             "previous": "Sebelumnya",
-            "next": "Berikutnya"
+            "next": "Berikutnya",
+            "survival": "Mode Bertahan Hidup",
+            "siegeImpossible": "Pengepungan Mustahil",
+            "siegeImpossibleSubmissionFailed": "Skor Pengepungan Mustahil tidak dapat dikirim. Silakan coba lagi pada permainan berikutnya.",
+            "siegeImpossibleSignIn": "Masuk sebelum memulai mode Mustahil untuk mengirim skornya ke papan peringkat.",
+            "topThree": "Tiga pemain teratas",
+            "you": "ANDA",
+            "yourRank": "Peringkat Anda",
+            "topPercentile": "{{percentile}}% teratas",
+            "pointsToPass": "{{points}} poin untuk melewati #{{rank}}",
+            "onTop": "Anda berada di puncak!",
+            "pointsToReachTop": "{{points}} poin untuk mencapai {{topN}} teratas",
+            "pointsLabel": "{{score}} poin"
         },
         "submission": {
-            "title": "Kirim permainanmu",
             "name": "Nama di papan peringkat",
-            "enterName": "Masukkan nama untuk mengirim skormu.",
-            "submitting": "Mengirim…",
-            "retry": "Coba kirim lagi",
-            "submitted": "Skor terkirim",
-            "submit": "Kirim skor",
-            "success": "Skor terkirim. Permainanmu kini memenuhi syarat untuk papan peringkat sepanjang masa.",
-            "failed": "Skor gagal dikirim. Periksa koneksi lalu coba lagi."
+            "enterName": "Masukkan nama untuk mengirim skormu."
         },
         "results": {
             "practice": "Sesi latihan",
@@ -1341,7 +1342,10 @@
             "wavesCleared": "Gelombang dituntaskan",
             "zombiesEliminated": "Zombie dikalahkan",
             "timeSurvived": "Waktu bertahan",
-            "playAgain": "Main lagi"
+            "playAgain": "Main lagi",
+            "newHighScore": "Skor tertinggi baru!",
+            "newHighScoreRecorded": "Skor tertinggi baru tercatat!",
+            "personalBest": "Rekor pribadi"
         },
         "guides": {
             "closeDetails": "Tutup detail panduan",
@@ -1374,7 +1378,6 @@
             "identifiedCount": "{{count}} dari {{total}} dikenali",
             "arenaRenderables": "Objek {{name}}",
             "viewArenaObjects": "Lihat objek {{name}}",
-            "layout": "Tata letak {{name}}",
             "zone": "ZONA {{number}}",
             "waves": "GELOMBANG {{start}}–{{end}}",
             "arenaObjects": "Objek yang mungkin muncul di lingkungan ini. Kondisi dan posisinya dapat berbeda di setiap permainan.",
@@ -1427,7 +1430,8 @@
             "campaignPointsSaveFailedSimple": "Poin Status kampanye gagal disimpan.",
             "fullscreenExitFailed": "Mode layar penuh gagal ditutup.",
             "fullscreenHoldEscape": "Tahan Esc untuk keluar dari layar penuh.",
-            "fullscreenPauseShortcut": "Tekan {{key}} untuk menjeda permainan dalam mode layar penuh."
+            "fullscreenPauseShortcut": "Tekan {{key}} untuk menjeda permainan dalam mode layar penuh.",
+            "scoreSubmissionFailed": "Skor tertinggi baru Anda tidak dapat disimpan. Silakan coba lagi nanti."
         },
         "canvas": {
             "ariaLabel": "565 Zombie Survival. Gunakan tombol gerak yang ditetapkan atau kontrol sentuh untuk bergerak. Bidik dengan mouse atau joystick bidik. Senjata menembak otomatis ke arah yang dipilih. Ambil bom lalu tekan tombol bom yang ditetapkan atau tombol sentuh untuk menggunakannya. Kumpulkan hingga lima turet, lalu klik kanan atau ketuk dua kali area kosong di arena untuk memasangnya.",
@@ -1437,28 +1441,6 @@
             "thresholdUpdateFailed": "Ambang batas gagal diperbarui.",
             "unavailable": "Diagnostik performa tidak tersedia.",
             "exportFailed": "Diagnostik gagal diekspor."
-        },
-        "arenaLayouts": {
-            "military-open-centre": "Pusat Terbuka",
-            "military-corridor-network": "Jaringan Koridor",
-            "military-scattered-cover": "Perlindungan Tersebar",
-            "military-central-structure": "Struktur Tengah",
-            "industrial-open-centre": "Pusat Terbuka",
-            "industrial-cluster-split": "Klaster Industri",
-            "industrial-corridor": "Kisi Koridor",
-            "industrial-rust-scrap": "Besi Tua Berkarat",
-            "contaminated-open-lab": "Laboratorium Terbuka",
-            "contaminated-split-lab": "Laboratorium Terpisah",
-            "contaminated-scattered-tanks": "Tangki Tersebar",
-            "contaminated-central-structure": "Karantina Tengah",
-            "urban-open-road": "Jalan Terbuka",
-            "urban-rubble-lane": "Jalur Reruntuhan",
-            "urban-ruined-block": "Blok Hancur",
-            "urban-roadblock-loop": "Putaran Blokade Jalan",
-            "bunker-open-bay": "Teluk Terbuka",
-            "bunker-split-hall": "Aula Terpisah",
-            "bunker-core-structure": "Struktur Inti",
-            "bunker-perimeter-defence": "Pertahanan Perimeter"
         },
         "announcements": {
             "bossEntered": "{{name}} muncul",
@@ -1695,9 +1677,6 @@
                 }
             }
         },
-        "campaign": {
-            "levelName": "Level {{level}} — {{name}}"
-        },
         "arenas": {
             "military": {
                 "name": "Pos Militer",
@@ -1769,6 +1748,73 @@
         "fullscreenButton": {
             "enter": "Masuk ke layar penuh",
             "exit": "Keluar dari layar penuh"
+        },
+        "siege": {
+            "title": "Pengepungan",
+            "difficulty": {
+                "easy": "Mudah",
+                "medium": "Sedang",
+                "difficult": "Sulit",
+                "impossible": "Mustahil"
+            },
+            "locked": "Terkunci",
+            "unlocked": "Terbuka",
+            "levels": "Level",
+            "level": "Level {{number}}",
+            "levelNotCleared": "Belum diselesaikan",
+            "back": "Kembali",
+            "mainMenu": "Menu utama",
+            "troops": "Pasukan",
+            "survivors": "{{count}} pasukan tersisa",
+            "score": "Skor",
+            "bestScore": "Rekor terbaik",
+            "lost": "Kalah",
+            "won": "Level selesai",
+            "stars": "{{count}} bintang",
+            "best": "Terbaik: {{count}} pasukan",
+            "playAgain": "Main lagi",
+            "continue": "Pilih level lain",
+            "paused": "Dijeda",
+            "preparingTitle": "Menyiapkan medan pertempuran",
+            "preparingDescription": "Memuat pemandangan dan pertahanan untuk {{level}}.",
+            "canvasLabel": "Permainan Pengepungan: {{level}}. Bergerak bebas ke segala arah.",
+            "loading": "Memuat level Pengepungan…",
+            "loadError": "Level Pengepungan tidak dapat dimuat: {{error}}",
+            "engineError": "Pengepungan tidak dapat dimulai: {{error}}",
+            "retry": "Coba lagi",
+            "progressSaveError": "Kemajuan tidak dapat disimpan: {{error}}"
+        },
+        "account": {
+            "title": "Akun Pemain",
+            "checking": "Memeriksa akun pemain…",
+            "signedInAs": "Masuk sebagai {{username}}.",
+            "recordsTitle": "Catatan papan peringkat",
+            "rank": "Peringkat",
+            "highScore": "Skor tertinggi",
+            "unranked": "Belum berperingkat",
+            "noScore": "Belum ada skor",
+            "signIn": "Masuk",
+            "signOut": "Keluar",
+            "signingOut": "Sedang keluar…",
+            "createAccount": "Buat akun",
+            "username": "Nama pengguna",
+            "password": "Kata sandi",
+            "working": "Mohon tunggu…",
+            "requestFailed": "Permintaan akun tidak dapat diselesaikan. Silakan coba lagi.",
+            "invalidCredentials": "Nama pengguna atau kata sandi salah.",
+            "usernameConflict": "Nama pengguna itu sudah digunakan. Coba nama lain.",
+            "invalidInput": "Periksa nama pengguna dan kata sandi Anda, lalu coba lagi.",
+            "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+            "serviceUnavailable": "Layanan akun sementara tidak tersedia. Silakan coba lagi nanti.",
+            "statusCheckFailed": "Kami tidak dapat memeriksa status akun Anda. Muat ulang halaman dan coba lagi.",
+            "usernameChecking": "Memeriksa ketersediaan nama pengguna",
+            "usernameAvailable": "Nama pengguna tersedia",
+            "usernameUnavailable": "Nama pengguna tidak tersedia",
+            "usernameError": "Tidak dapat memeriksa ketersediaan nama pengguna",
+            "usernameTakenHint": "Nama pengguna sudah digunakan. Coba nama lain.",
+            "showPassword": "Tampilkan kata sandi",
+            "hidePassword": "Sembunyikan kata sandi",
+            "randomizeAvatar": "Acak avatar"
         }
     },
     "ui": {

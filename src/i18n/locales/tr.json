@@ -6,27 +6,16 @@
             "close": "Kapat",
             "copy": "Kopyala",
             "copied": "Kopyalandı!",
-            "continue": "Devam et",
-            "confirm": "Onayla",
             "edit": "Düzenle",
             "retry": "Yeniden dene",
             "remove": "Kaldır",
-            "save": "Kaydet",
             "saving": "Kaydediliyor…",
-            "search": "Ara",
             "activate": "Etkinleştir",
             "deactivate": "Devre dışı bırak",
             "returnToForm": "Forma dön",
-            "returnToApplication": "Başvuruya dön",
             "submitApplication": "Başvuruyu gönder",
             "closeDialog": "Pencereyi kapat",
             "startNew": "Yeni başvuru başlat",
-            "track": "Bu başvuruyu takip et",
-            "chooseDifferent": "Başka bir başvuru seç",
-            "viewDetails": "Ayrıntıları görüntüle",
-            "add": "Ekle",
-            "show": "Göster",
-            "hide": "Gizle",
             "pending": "Beklemede olarak ayarla",
             "approve": "Onayla",
             "reject": "Reddet",
@@ -71,8 +60,7 @@
             "about": "565 Hakkında",
             "applications": "Başvurular",
             "applicationsDashboard": "Başvuru Paneli",
-            "backToApplication": "Başvuruya Dön",
-            "stateMigration": "565 EYALET GÖÇÜ"
+            "backToApplication": "Başvuruya Dön"
         }
     },
     "pages": {
@@ -104,16 +92,7 @@
                     "description": "565. Eyalet'te hayatta kalma mücadelesine katılın ve ne kadar dayanabileceğinizi görün.",
                     "action": "Oynamaya başla"
                 }
-            },
-            "footerBrand": "565. EYALET",
-            "footerPortal": "GÖÇ PORTALI",
-            "footerTagline": "İYİ İNSANLAR. GÜZEL ANLAR. EVİNİZ DİYECEĞİNİZ BİR YER."
-        },
-        "notFound": {
-            "title": "Sayfa bulunamadı",
-            "description": "Bu sayfa mevcut değil.",
-            "componentTitle": "404 Sayfa Bulunamadı",
-            "componentDescription": "Sayfayı yönlendiriciye eklemeyi mi unuttunuz?"
+            }
         },
         "tracker": {
             "eyebrow": "565. Eyalet / Başvuru takibi",
@@ -121,10 +100,6 @@
             "description": "Göç başvurunuzun canlı durumunu, oyuncu bilgilerini ve puan dökümünü inceleyin."
         },
         "leadership": {
-            "checkingSession": "Liderlik oturumu denetleniyor",
-            "state565": "565. EYALET",
-            "settingsShort": "AYARLAR VE YAPILANDIRMA",
-            "migrationReview": "GÖÇ BAŞVURULARINI İNCELEME",
             "settingsAndConfig": "İttifak ve kademe ayarları",
             "settingsDescription": "Hedef ittifakları ve göç puanlama aralıklarını yapılandırın.",
             "settingsNavLabel": "Ayarlar menüsü",
@@ -133,7 +108,6 @@
             "tierThresholds": "Kademe puanlama eşikleri",
             "portalSettings": "Liderlik / Ayarlar",
             "returnDashboard": "Başvuru panosuna dön",
-            "leadershipAuthorized": "Liderlik erişimi yetkilendirildi",
             "sessionExpired": "Liderlik oturumunun süresi doldu.",
             "sessionSignInAgain": "Devam etmek için yeniden oturum açın.",
             "signIn": "Oturum aç",
@@ -148,7 +122,54 @@
             "tokenLabel": "Liderlik erişim belirteci veya UUID",
             "verifying": "Doğrulanıyor…",
             "authenticate": "Kimliğini doğrula",
-            "loginPrivacy": "Yalnızca liderlik erişimi. Oturumların süresi otomatik olarak dolar ve eyalet yönetimi tarafından iptal edilebilir."
+            "loginPrivacy": "Yalnızca liderlik erişimi. Oturumların süresi otomatik olarak dolar ve eyalet yönetimi tarafından iptal edilebilir.",
+            "map": {
+                "title": "Etkileşimli İttifak Haritası",
+                "zoomIn": "Yakınlaştır",
+                "zoomOut": "Uzaklaştır",
+                "fit": "Haritayı sığdır",
+                "export": "JSON olarak dışa aktar",
+                "import": "JSON içe aktar",
+                "alliances": "İttifaklar",
+                "regionCount": "{{count}} bölge",
+                "noAssignedRegions": "Bu ittifaka atanmış bölge yok.",
+                "moreDetail": "Daha Fazla Ayrıntı →",
+                "levelCity": "Sv {{level}} - {{city}}",
+                "zoomPercent": "%{{percent}}",
+                "level": "Seviye",
+                "alliance": "İttifak",
+                "region": "Bölge",
+                "unassigned": "Atanmamış",
+                "cities": "Şehirler",
+                "regionName": "{{number}}. Bölge",
+                "loadingSavedMap": "Kayıtlı harita yükleniyor…",
+                "savedMapLoadFailed": "Kayıtlı harita yüklenemedi.",
+                "savedMapSaveFailed": "Harita değişiklikleri kaydedilemedi.",
+                "savingMap": "Harita kaydediliyor…",
+                "mapSaved": "Harita kaydedildi",
+                "captureBuffs": {
+                    "total": "Nihai Toplam Güçlendirme",
+                    "foodProductionSpeed": "Yiyecek Üretim Hızı +{{percent}}%",
+                    "zentYieldsBonus": "Zent Getiri Bonusu +{{percent}}%",
+                    "constructionSpeed": "İnşaat Hızı +{{percent}}%",
+                    "troopAtk": "Birlik Saldırısı +{{percent}}%"
+                },
+                "assignmentModes": {
+                    "label": "Harita atama modu",
+                    "initial": "Başlangıç",
+                    "final": "Son",
+                    "both": "Her ikisi"
+                },
+                "cityTypes": {
+                    "small-town": "Küçük Kasaba",
+                    "midsize-town": "Orta Ölçekli Kasaba",
+                    "big-town": "Büyük Kasaba",
+                    "big-city": "Büyük Şehir",
+                    "mega-city": "Mega Kent",
+                    "trade-hub": "Ticaret Merkezi",
+                    "capital": "Başkent"
+                }
+            }
         },
         "about565": {
             "state": "565. EYALET",
@@ -217,6 +238,9 @@
                 "peopleTitle": "Sıralamalardan önce insanlar",
                 "peopleDescription": "Kazanmak istiyoruz, ancak bunu topluluğumuz pahasına asla yapmayız. Eğlenmek için oynanan bir oyunda hiçbir etkinlik veya sıralama insanları mutsuz etmeye değmez."
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Onay"
         }
     },
     "wizard": {
@@ -263,8 +287,7 @@
             "reviewDescription": "Liderliğe göndermeden önce tüm başvuru bilgilerini onaylayın",
             "back": "Geri",
             "continue": "Devam et",
-            "skip": "Bu adımı atla",
-            "confirm": "Onayla"
+            "skip": "Bu adımı atla"
         },
         "character": {
             "continue": "Savaş istatistiklerine devam et",
@@ -334,8 +357,6 @@
             "type": "Göç türü",
             "typeQuestion": "Bireysel mi, grup hâlinde mi göç ediyorsunuz?",
             "typeDescription": "Tek başınıza mı yoksa birlikte göç eden bir grubu temsilen mi başvurduğunuzu seçin.",
-            "individual": "Bireysel",
-            "group": "Grup",
             "representative": "Grup temsilcisi",
             "representativeHint": "Grubunuzun birincil irtibat kişisinin veya koordinatörünün oyun içi adı.",
             "representativePlaceholder": "Temsilcinin oyun içi adını girin",
@@ -357,17 +378,7 @@
                 "translating": "Bu cihazda çevriliyor…",
                 "downloading": "Çeviri modeli indiriliyor…",
                 "alreadyInLanguage": "Metin zaten {{language}} dilinde.",
-                "languagePair": "{{source}} algılandı · {{target}} diline çevrildi.",
-                "errors": {
-                    "unsupportedBrowser": "Bu tarayıcıda cihaz içi çeviri kullanılamıyor. Orijinal metin değiştirilmedi.",
-                    "textTooShort": "Dilin algılanabilmesi için lütfen biraz daha metin girin.",
-                    "detectionFailed": "Dil algılanamadı. Lütfen tekrar deneyin.",
-                    "lowConfidence": "Algılanan dil kesin değil. Daha fazla metin ekleyip tekrar deneyin.",
-                    "unsupportedPair": "Bu dil çifti için cihaz içi çeviri desteklenmiyor.",
-                    "translatorInitFailed": "Çeviri modeli başlatılamadı. Lütfen tekrar deneyin.",
-                    "modelDownloadFailed": "Çeviri modeli indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
-                    "translationFailed": "Çeviri başarısız oldu. Orijinal metin değiştirilmedi; lütfen tekrar deneyin."
-                }
+                "languagePair": "{{source}} algılandı · {{target}} diline çevrildi."
             },
             "loadError": "Etkin ittifak seçenekleri yüklenemedi. Devam etmeden önce lütfen yeniden deneyin.",
             "anyAlliance": "Herhangi bir ittifak",
@@ -415,9 +426,6 @@
             "troop": "Birlik Gücü",
             "hero": "Kahraman Gücü",
             "vehicle": "Modifiye Araç Gücü",
-            "base": "Temel:",
-            "techBonus": "Teknoloji ve Araç Bonusu:",
-            "eliteBonus": "Elit Teknoloji Bonusu:",
             "estimatedScore": "Tahmini Göç Puanı:",
             "tier": "Kademe",
             "passesRequired": "{{passes}} göç bileti gerekiyor",
@@ -617,7 +625,6 @@
             "attention": "Bazı ayrıntıları kontrol etmeniz gerekiyor",
             "checkNumbers": "Tüm sayıları net okuyamadık. Lütfen aşağıdaki değerleri kontrol edin.",
             "question": "Hangi ekran görüntüsünü yüklemeliyim?",
-            "guideIntro": "Oyundaki Oyuncu Ayrıntıları ekranının görüntüsünü yükleyin. İstatistiklerinizin doğru okunması için bir örneği görüntüleyebilirsiniz.",
             "viewExample": "Örneği görüntüle",
             "exampleAlt": "Örnek oyuncu ayrıntıları ekran görüntüsü",
             "correctScreenshot": "Doğru güç ayrıntıları ekran görüntüsünü yükleyin",
@@ -675,12 +682,10 @@
             "detected": "Algılandı · lütfen doğrulayın"
         },
         "returning": {
-            "title": "Tekrar hoş geldiniz!",
             "welcome": "Tekrar hoş geldiniz!",
             "found": "Kayıtlı başvurular bulundu",
             "foundDescription": "Mevcut {{count}} göç {{applicationNoun}} bulduk. Mevcut başvurunuzu görüntüleyip takip etmek mi, yoksa yeni bir başvuru yapmak mı istersiniz?",
             "unnamed": "İsimsiz oyuncu",
-            "individual": "Bireysel",
             "pending": "Beklemede",
             "approved": "Onaylandı",
             "rejected": "Reddedildi",
@@ -734,8 +739,6 @@
                 "advanced": "İleri",
                 "elite": "Elit"
             },
-            "powerBase": "Temel:",
-            "powerTechBonus": "Teknoloji ve Araç Bonusu:",
             "note": "⚠️ Not: Bu puan, standart oyun gücü formüllerine dayalı otomatik bir tahmindir ve göç planlamanızda yol gösterici olması amacıyla sunulur. Nihai geçiş gereksinimleri, resmi göç dönemi açıldığında oyun içinde doğrulanır.",
             "tooltipSimple": "Göç Puan: {{score}} ({{tier}})",
             "passes": "{{passes}} göç bileti",
@@ -776,8 +779,6 @@
             "highestPower": "En yüksek güç",
             "none": "Yok",
             "breakdown": "Güç dökümü",
-            "power": "Güç",
-            "kills": "Öldürme",
             "structure": "Yapı",
             "tech": "Teknoloji",
             "troop": "Birlik",
@@ -786,7 +787,6 @@
             "f1": "Arena F1",
             "roster": "Grup listesi",
             "savedCount": "Kaydedilen başvurular ({{count}})",
-            "additionalCount": "{{count}} ek üye",
             "additionalMember_one": "{{count}} ek üye",
             "additionalMember_other": "{{count}} ek üye",
             "noAdditional": "Bu başvuruya ek grup üyesi eklenmedi.",
@@ -805,7 +805,6 @@
             "workspace": "Liderlik / Başvurular",
             "title": "Göç başvuruları",
             "subtitle": "Başvuruları inceleyin ve 565. Eyalet’teki hedefleri yönetin.",
-            "refresh": "Yenile",
             "overviewFailed": "Genel bakış ölçümleri yüklenemedi.",
             "overviewTitle": "Başvuru toplamları",
             "all": "Tüm başvurular",
@@ -828,6 +827,7 @@
             "addDestination": "Hedef ittifak ekle",
             "tag": "Etiket",
             "allianceName": "İttifak adı",
+            "allianceColor": "İttifak rengi",
             "displayOrderLabel": "Görüntüleme sırası",
             "saveAlliance": "İttifakı kaydet",
             "tierNameRequired": "Kademe adı gereklidir.",
@@ -882,7 +882,6 @@
             "statusFailed": "Durum güncellenemedi.",
             "review": "Başvuru incelemesi",
             "application": "Başvuru",
-            "loadingDetails": "Başvuru yükleniyor…",
             "detailsFailed": "Başvuru ayrıntıları yüklenemedi.",
             "decision": "Başvuru kararı",
             "currentStatus": "Mevcut: {{status}}",
@@ -893,7 +892,6 @@
             "noPreference": "Tercih belirtilmedi",
             "tiersBreakdown": "Oyuncu kademelerinin dökümü",
             "reason": "Göç nedeni",
-            "reference": "Karakter referansı",
             "comments": "Ek yorumlar",
             "profile": "BAŞVURAN OYUNCU PROFİLİ",
             "rosterCount": "GRUP ÜYE LİSTESİ ({{count}} KİŞİ)",
@@ -922,8 +920,6 @@
             "statusFilter": "Durum filtresi",
             "ascending": "artan",
             "descending": "azalan",
-            "tierPlayerCount_one": "{{count}} {{tier}} oyuncu",
-            "tierPlayerCount_other": "{{count}} {{tier}} oyuncular",
             "paginationSummary": "{{start}}–{{end}} arası gösteriliyor; toplam kayıt sayısı: {{total}}",
             "pageSummary": "{{totalPages}} sayfanın {{page}}. sayfası",
             "settingsTitle": "Başvuru sistemi ayarları (ittifaklar ve kademe eşikleri)",
@@ -944,7 +940,6 @@
             "taglineEmphasis": "İÇERİSİ KAOS.",
             "survival": "Hayatta Kalma",
             "campaign": "Sefer",
-            "devLevel": "Test bölümünü başlat",
             "howToPlay": "Nasıl oynanır",
             "fieldGuides": "Rehberler",
             "leaderboard": "Sıralama",
@@ -953,7 +948,6 @@
             "communityTail": "TOPLULUK YAPIMI",
             "backToMenu": "Menüye dön",
             "backToPauseMenu": "Duraklatma menüsüne dön",
-            "carousel": "karusel",
             "stagesReached": "ULAŞILAN BÖLÜMLER",
             "statPoints": "ÖZELLİK PUANLARI",
             "area": "BÖLGE {{number}}",
@@ -1016,7 +1010,14 @@
             "closeCampaign": "Sefer seçimini kapat",
             "closeLeaderboard": "Sıralamayı kapat",
             "closeGuides": "Rehberleri kapat",
-            "closeSettings": "Ayarları kapat"
+            "closeSettings": "Ayarları kapat",
+            "survivalDescription": "Dalgalara karşı hayatta kal.",
+            "campaignDescription": "Görevleri tamamla.",
+            "siege": "Kuşatma",
+            "siegeDescription": "Topraklarını koru.",
+            "guides": "Rehberler",
+            "secondaryNavigation": "Oyun menüsü",
+            "closeAccount": "Oyuncu hesabını kapat"
         },
         "settings": {
             "title": "Ayarlar",
@@ -1284,27 +1285,27 @@
             "retry": "Yeniden dene",
             "empty": "Henüz oyun gönderilmedi. İlk rekoru sen kır!",
             "player": "Oyuncu",
-            "cleared": "Tamamlanan",
             "score": "Puan",
-            "kills": "Öldürme",
             "time": "Süre",
-            "reached": "{{wave}}. dalgaya ulaşıldı",
             "title": "Sıralama",
-            "entries": "{{count}} kayıt",
-            "range": "{{start}}–{{end}} / {{total}}",
             "previous": "Önceki",
-            "next": "Sonraki"
+            "next": "Sonraki",
+            "survival": "Hayatta Kalma",
+            "siegeImpossible": "İmkânsız Kuşatma",
+            "siegeImpossibleSubmissionFailed": "İmkânsız Kuşatma skorunuz gönderilemedi. Bir sonraki oyunda tekrar deneyin.",
+            "siegeImpossibleSignIn": "Skorunuzu liderlik tablosuna göndermek için İmkânsız moduna başlamadan önce giriş yapın.",
+            "topThree": "İlk üç oyuncu",
+            "you": "SİZ",
+            "yourRank": "Sıralamanız",
+            "topPercentile": "İlk %{{percentile}}",
+            "pointsToPass": "#{{rank}} sıralamasını geçmek için {{points}} puan",
+            "onTop": "Zirvedesiniz!",
+            "pointsToReachTop": "İlk {{topN}} sıraya ulaşmak için {{points}} puan",
+            "pointsLabel": "{{score}} puan"
         },
         "submission": {
-            "title": "Oyunu gönder",
             "name": "Sıralama adı",
-            "enterName": "Puanını göndermek için bir ad gir.",
-            "submitting": "Gönderiliyor…",
-            "retry": "Yeniden gönder",
-            "submitted": "Puan gönderildi",
-            "submit": "Puanı gönder",
-            "success": "Puan gönderildi. Artık tüm zamanlar sıralamasına girebilirsin.",
-            "failed": "Puan gönderilemedi. Bağlantını kontrol edip yeniden dene."
+            "enterName": "Puanını göndermek için bir ad gir."
         },
         "results": {
             "practice": "Alıştırma",
@@ -1347,7 +1348,10 @@
             "wavesCleared": "Tamamlanan dalga",
             "zombiesEliminated": "Öldürülen zombi",
             "timeSurvived": "Hayatta kalma süresi",
-            "playAgain": "Yeniden oyna"
+            "playAgain": "Yeniden oyna",
+            "newHighScore": "Yeni yüksek skor!",
+            "newHighScoreRecorded": "Yeni yüksek skor kaydedildi!",
+            "personalBest": "Kişisel en iyi"
         },
         "guides": {
             "closeDetails": "Rehber ayrıntılarını kapat",
@@ -1380,7 +1384,6 @@
             "identifiedCount": "{{count}}/{{total}} tanındı",
             "arenaRenderables": "{{name}} nesneleri",
             "viewArenaObjects": "{{name}} nesnelerini gör",
-            "layout": "{{name}} düzeni",
             "zone": "BÖLGE {{number}}",
             "waves": "DALGALAR {{start}}–{{end}}",
             "arenaObjects": "Bu ortamda çıkabilecek nesneler. Durumları ve yerleri oyuna göre değişir.",
@@ -1433,7 +1436,8 @@
             "campaignPointsSaveFailed": "Sefer özellik puanları kaydedilemedi: {{error}}",
             "campaignPointsSaveFailedSimple": "Sefer özellik puanları kaydedilemedi.",
             "fullscreenHoldEscape": "Tam ekrandan çıkmak için Esc tuşunu basılı tutun.",
-            "fullscreenPauseShortcut": "Oyunu tam ekran modunda duraklatmak için {{key}} tuşuna basın."
+            "fullscreenPauseShortcut": "Oyunu tam ekran modunda duraklatmak için {{key}} tuşuna basın.",
+            "scoreSubmissionFailed": "Yeni yüksek skorunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin."
         },
         "canvas": {
             "ariaLabel": "565 Zombi Hayatta Kalma. Hareket etmek için atadığın tuşları veya dokunmatik kontrolleri kullan. Fareyle ya da nişan çubuğuyla nişan al. Silah seçilen yöne otomatik ateş eder. Bomba topla ve kullanmak için atadığın tuşa ya da dokunmatik bomba düğmesine bas. En fazla beş taret topla; arenada boş bir yere sağ tıkla veya çift dokunarak yerleştir.",
@@ -1443,28 +1447,6 @@
             "thresholdUpdateFailed": "Eşikler güncellenemedi.",
             "unavailable": "Performans tanılaması kullanılamıyor.",
             "exportFailed": "Tanılama verileri dışa aktarılamadı."
-        },
-        "arenaLayouts": {
-            "military-open-centre": "Açık Merkez",
-            "military-corridor-network": "Koridor Ağı",
-            "military-scattered-cover": "Dağınık Siperler",
-            "military-central-structure": "Merkezî Yapı",
-            "industrial-open-centre": "Açık Merkez",
-            "industrial-cluster-split": "Sanayi Kümesi",
-            "industrial-corridor": "Koridor Ağı",
-            "industrial-rust-scrap": "Paslı Hurda",
-            "contaminated-open-lab": "Açık Laboratuvar",
-            "contaminated-split-lab": "Bölünmüş Laboratuvar",
-            "contaminated-scattered-tanks": "Dağınık Tanklar",
-            "contaminated-central-structure": "Merkezî Muhafaza",
-            "urban-open-road": "Açık Cadde",
-            "urban-rubble-lane": "Enkazlı Sokak",
-            "urban-ruined-block": "Yıkık Blok",
-            "urban-roadblock-loop": "Barikatlı Yol",
-            "bunker-open-bay": "Açık Hangar",
-            "bunker-split-hall": "Bölünmüş Salon",
-            "bunker-core-structure": "Merkezî Yapı",
-            "bunker-perimeter-defence": "Çevre Savunması"
         },
         "announcements": {
             "bossEntered": "{{name}} sahaya girdi",
@@ -1701,9 +1683,6 @@
                 }
             }
         },
-        "campaign": {
-            "levelName": "{{level}}. Bölüm — {{name}}"
-        },
         "arenas": {
             "military": {
                 "name": "Askerî Karakol",
@@ -1775,6 +1754,73 @@
         "fullscreenButton": {
             "enter": "Tam ekrana girin",
             "exit": "Tam ekrandan çık"
+        },
+        "siege": {
+            "title": "Kuşatma",
+            "difficulty": {
+                "easy": "Kolay",
+                "medium": "Orta",
+                "difficult": "Zor",
+                "impossible": "İmkânsız"
+            },
+            "locked": "Kilitli",
+            "unlocked": "Kilidi açık",
+            "levels": "Bölümler",
+            "level": "{{number}}. Bölüm",
+            "levelNotCleared": "Tamamlanmadı",
+            "back": "Geri",
+            "mainMenu": "Ana menü",
+            "troops": "Ordu",
+            "survivors": "{{count}} asker kaldı",
+            "score": "Skor",
+            "bestScore": "Kişisel en iyi",
+            "lost": "Yenilgi",
+            "won": "Bölüm tamamlandı",
+            "stars": "{{count}} yıldız",
+            "best": "En iyi: {{count}} asker",
+            "playAgain": "Tekrar oyna",
+            "continue": "Başka bir bölüm seç",
+            "paused": "Duraklatıldı",
+            "preparingTitle": "Savaş alanı hazırlanıyor",
+            "preparingDescription": "{{level}} için manzara ve savunmalar yükleniyor.",
+            "canvasLabel": "Kuşatma oyunu: {{level}}. Her yöne serbestçe hareket et.",
+            "loading": "Kuşatma bölümleri yükleniyor…",
+            "loadError": "Kuşatma bölümleri yüklenemedi: {{error}}",
+            "engineError": "Kuşatma başlatılamadı: {{error}}",
+            "retry": "Tekrar dene",
+            "progressSaveError": "İlerleme kaydedilemedi: {{error}}"
+        },
+        "account": {
+            "title": "Oyuncu Hesabı",
+            "checking": "Oyuncu hesabı kontrol ediliyor…",
+            "signedInAs": "{{username}} olarak giriş yapıldı.",
+            "recordsTitle": "Liderlik tablosu kayıtları",
+            "rank": "Sıra",
+            "highScore": "En yüksek skor",
+            "unranked": "Sıralamada yok",
+            "noScore": "Henüz skor yok",
+            "signIn": "Giriş yap",
+            "signOut": "Çıkış yap",
+            "signingOut": "Çıkış yapılıyor…",
+            "createAccount": "Hesap oluştur",
+            "username": "Kullanıcı adı",
+            "password": "Parola",
+            "working": "Lütfen bekleyin…",
+            "requestFailed": "Hesap isteği tamamlanamadı. Lütfen tekrar deneyin.",
+            "invalidCredentials": "Kullanıcı adı veya parola yanlış.",
+            "usernameConflict": "Bu kullanıcı adı zaten alınmış. Başka bir tane deneyin.",
+            "invalidInput": "Kullanıcı adınızı ve parolanızı kontrol edip tekrar deneyin.",
+            "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+            "serviceUnavailable": "Hesap hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+            "statusCheckFailed": "Hesap durumunuz kontrol edilemedi. Lütfen sayfayı yenileyip tekrar deneyin.",
+            "usernameChecking": "Kullanıcı adı kullanılabilirliği kontrol ediliyor",
+            "usernameAvailable": "Kullanıcı adı kullanılabilir",
+            "usernameUnavailable": "Kullanıcı adı kullanılamıyor",
+            "usernameError": "Kullanıcı adı kullanılabilirliği kontrol edilemedi",
+            "usernameTakenHint": "Kullanıcı adı alınmış. Başka bir tane deneyin.",
+            "showPassword": "Parolayı göster",
+            "hidePassword": "Parolayı gizle",
+            "randomizeAvatar": "Avatarı rastgele oluştur"
         }
     },
     "ui": {

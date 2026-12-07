@@ -13,19 +13,19 @@ import { clearCachedActiveAlliances } from '../../lib/activeAlliancesCache';
 import { clearCachedAdminAlliances, useCachedAdminAlliances } from '../../lib/adminAlliancesCache';
 
 const ALLIANCE_COLOR_OPTIONS = [
-  { name: 'Crimson', value: '#E53935' },
-  { name: 'Orange', value: '#FB8C00' },
-  { name: 'Gold', value: '#FDD835' },
-  { name: 'Green', value: '#43A047' },
-  { name: 'Teal', value: '#00ACC1' },
-  { name: 'Blue', value: '#1E88E5' },
-  { name: 'Indigo', value: '#3949AB' },
-  { name: 'Purple', value: '#8E24AA' },
-  { name: 'Pink', value: '#D81B60' },
-  { name: 'Slate', value: '#718096' },
+  { name: 'Crimson', value: '#FF1744' },
+  { name: 'Orange', value: '#FF6D00' },
+  { name: 'Gold', value: '#FFD600' },
+  { name: 'Green', value: '#00E676' },
+  { name: 'Teal', value: '#00E5FF' },
+  { name: 'Blue', value: '#2979FF' },
+  { name: 'Indigo', value: '#651FFF' },
+  { name: 'Purple', value: '#D500F9' },
+  { name: 'Pink', value: '#FF4081' },
+  { name: 'Lime', value: '#C6FF00' },
 ] as const;
 
-const emptyAlliance = { tag: '', name: '', displayOrder: 0, color: '#718096' };
+const emptyAlliance = { tag: '', name: '', displayOrder: 0, color: '#C6FF00' };
 
 interface AllianceManagementSectionProps {
   enabled?: boolean;

@@ -6,27 +6,16 @@
             "close": "閉じる",
             "copy": "コピー",
             "copied": "コピーしました！",
-            "continue": "続行",
-            "confirm": "確認",
             "edit": "編集",
             "retry": "再試行",
             "remove": "削除",
-            "save": "保存",
             "saving": "保存中…",
-            "search": "検索",
             "activate": "有効化",
             "deactivate": "無効化",
             "returnToForm": "フォームに戻る",
-            "returnToApplication": "申請に戻る",
             "submitApplication": "申請を送信",
             "closeDialog": "ダイアログを閉じる",
             "startNew": "新しい申請を開始",
-            "track": "この申請を追跡",
-            "chooseDifferent": "別の申請を選択",
-            "viewDetails": "詳細を表示",
-            "add": "追加",
-            "show": "表示",
-            "hide": "非表示",
             "pending": "審査待ちに設定",
             "approve": "承認",
             "reject": "却下",
@@ -71,8 +60,7 @@
             "about": "565について",
             "applications": "申請一覧",
             "applicationsDashboard": "申請ダッシュボード",
-            "backToApplication": "申請に戻る",
-            "stateMigration": "州 565 移民申請"
+            "backToApplication": "申請に戻る"
         }
     },
     "pages": {
@@ -104,16 +92,7 @@
                     "description": "州565のサバイバルに挑戦して、どれだけ長く生き残れるか試してみましょう。",
                     "action": "ゲームを始める"
                 }
-            },
-            "footerBrand": "州565",
-            "footerPortal": "移籍ポータル",
-            "footerTagline": "素敵な仲間。楽しい時間。帰りたくなる場所。"
-        },
-        "notFound": {
-            "title": "ページが見つかりません",
-            "description": "このポータルページは存在しません。",
-            "componentTitle": "404：ページが見つかりません",
-            "componentDescription": "ページ遷移の設定にこのページを追加し忘れていませんか？"
+            }
         },
         "tracker": {
             "eyebrow": "州565 / 申請状況",
@@ -121,10 +100,6 @@
             "description": "移民申請の最新ステータス、プレイヤー情報、スコアの内訳を確認できます。"
         },
         "leadership": {
-            "checkingSession": "リーダーセッションを確認中",
-            "state565": "州565",
-            "settingsShort": "設定・構成",
-            "migrationReview": "移民申請の審査",
             "settingsAndConfig": "同盟・ティア設定",
             "settingsDescription": "移転先の同盟と移民スコアの区分を設定します。",
             "settingsNavLabel": "設定ナビゲーション",
@@ -133,7 +108,6 @@
             "tierThresholds": "ティアのスコア基準",
             "portalSettings": "リーダー / 設定",
             "returnDashboard": "申請ダッシュボードに戻る",
-            "leadershipAuthorized": "リーダー権限を確認済み",
             "sessionExpired": "リーダーセッションの有効期限が切れました。",
             "sessionSignInAgain": "続行するには再度サインインしてください。",
             "signIn": "サインイン",
@@ -148,7 +122,54 @@
             "tokenLabel": "リーダー用アクセストークンまたはUUID",
             "verifying": "確認中…",
             "authenticate": "認証",
-            "loginPrivacy": "リーダー専用アクセスです。セッションは自動的に期限切れとなり、州管理者が無効化できます。"
+            "loginPrivacy": "リーダー専用アクセスです。セッションは自動的に期限切れとなり、州管理者が無効化できます。",
+            "map": {
+                "title": "インタラクティブ・アライアンスの地図",
+                "zoomIn": "拡大する",
+                "zoomOut": "縮小",
+                "fit": "地図全体を表示",
+                "export": "JSONをエクスポート",
+                "import": "JSONをインポート",
+                "alliances": "連合",
+                "regionCount": "{{count}}地域",
+                "noAssignedRegions": "この同盟には地域が割り当てられていない.",
+                "moreDetail": "詳細 →",
+                "levelCity": "Lvl {{level}} - {{city}}",
+                "zoomPercent": "{{percent}}%",
+                "level": "レベル",
+                "alliance": "連合",
+                "region": "地域",
+                "unassigned": "割り当てられていない",
+                "cities": "都市",
+                "regionName": "地域 {{number}}",
+                "loadingSavedMap": "保存した地図を読み込み中...",
+                "savedMapLoadFailed": "保存した地図を読み込めませんでした。",
+                "savedMapSaveFailed": "地図の変更を保存できませんでした。",
+                "savingMap": "地図を保存中...",
+                "mapSaved": "地図を保存しました",
+                "captureBuffs": {
+                    "total": "最終合計バフ",
+                    "foodProductionSpeed": "食料生産速度 +{{percent}}%",
+                    "zentYieldsBonus": "Zent収益ボーナス +{{percent}}%",
+                    "constructionSpeed": "建設速度 +{{percent}}%",
+                    "troopAtk": "部隊攻撃力 +{{percent}}%"
+                },
+                "assignmentModes": {
+                    "label": "マップの割り当てモード",
+                    "initial": "初期",
+                    "final": "最終",
+                    "both": "両方"
+                },
+                "cityTypes": {
+                    "small-town": "小さな町",
+                    "midsize-town": "中型町",
+                    "big-town": "大都市",
+                    "big-city": "大都市",
+                    "mega-city": "メガシティ",
+                    "trade-hub": "貿易枢纽",
+                    "capital": "資本"
+                }
+            }
         },
         "about565": {
             "state": "州565",
@@ -217,6 +238,9 @@
                 "peopleTitle": "順位より仲間",
                 "peopleDescription": "勝ちたい気持ちはありますが、コミュニティを犠牲にしてまで勝とうとは思いません。楽しむためのゲームで、誰かを苦しめてまで得る価値のあるイベントや順位はありません。"
             }
+        },
+        "confirmation": {
+            "breadcrumb": "確認"
         }
     },
     "wizard": {
@@ -263,8 +287,7 @@
             "reviewDescription": "リーダーに送信する前に申請内容を確認",
             "back": "戻る",
             "continue": "続行",
-            "skip": "このステップをスキップ",
-            "confirm": "確認"
+            "skip": "このステップをスキップ"
         },
         "character": {
             "continue": "戦闘ステータスへ進む",
@@ -334,8 +357,6 @@
             "type": "移民タイプ",
             "typeQuestion": "個人で移民しますか、それともグループですか？",
             "typeDescription": "個人で申請するか、一緒に移民するグループを代表して申請するかを選択してください。",
-            "individual": "個人",
-            "group": "グループ",
             "representative": "グループ代表者",
             "representativeHint": "グループの主な連絡担当者または調整役のゲーム内名です。",
             "representativePlaceholder": "代表者のゲーム内名を入力",
@@ -357,17 +378,7 @@
                 "translating": "このデバイスで翻訳中…",
                 "downloading": "翻訳モデルをダウンロード中…",
                 "alreadyInLanguage": "すでに{{language}}です。",
-                "languagePair": "{{source}}と判定 · {{target}}に翻訳しました。",
-                "errors": {
-                    "unsupportedBrowser": "このブラウザーではオンデバイス翻訳を利用できません。原文は変更されていません。",
-                    "textTooShort": "言語を判定するため、もう少し長いテキストを入力してください。",
-                    "detectionFailed": "言語を判定できませんでした。もう一度お試しください。",
-                    "lowConfidence": "言語を確実に判定できませんでした。テキストを追加して再度お試しください。",
-                    "unsupportedPair": "この言語の組み合わせはオンデバイス翻訳に対応していません。",
-                    "translatorInitFailed": "翻訳モデルを初期化できませんでした。もう一度お試しください。",
-                    "modelDownloadFailed": "翻訳モデルをダウンロードできませんでした。接続を確認して再度お試しください。",
-                    "translationFailed": "翻訳に失敗しました。原文は変更されていません。もう一度お試しください。"
-                }
+                "languagePair": "{{source}}と判定 · {{target}}に翻訳しました。"
             },
             "loadError": "有効な同盟候補を読み込めませんでした。続行する前に再試行してください。",
             "anyAlliance": "どの同盟でも",
@@ -415,9 +426,6 @@
             "troop": "部隊戦力",
             "hero": "英雄戦力",
             "vehicle": "改造車両戦力",
-            "base": "基本値：",
-            "techBonus": "技術・車両ボーナス：",
-            "eliteBonus": "エリート技術ボーナス：",
             "estimatedScore": "推定移民スコア：",
             "tier": "ティア",
             "passesRequired": "移民パス{{passes}}枚が必要",
@@ -617,7 +625,6 @@
             "attention": "確認が必要な項目があります",
             "checkNumbers": "すべての数値を明確に読み取れませんでした。以下の値を確認してください。",
             "question": "どのスクリーンショットをアップロードすればよいですか？",
-            "guideIntro": "ゲーム内の「プレイヤー詳細」画面をアップロードしてください。例を表示して、ステータスが正しく読み取られるか確認できます。",
             "viewExample": "例を表示",
             "exampleAlt": "プレイヤー詳細画面の参考例",
             "correctScreenshot": "正しい戦力詳細のスクリーンショットをアップロード",
@@ -675,12 +682,10 @@
             "detected": "検出済み・確認してください"
         },
         "returning": {
-            "title": "おかえりなさい！",
             "welcome": "おかえりなさい！",
             "found": "保存済みの申請が見つかりました",
             "foundDescription": "既存の移民申請（{{count}}）が{{applicationNoun}}件見つかりました。既存の申請を確認して進捗を追跡しますか？それとも新しい申請を行いますか？",
             "unnamed": "名前未設定のプレイヤー",
-            "individual": "個人",
             "pending": "審査待ち",
             "approved": "承認済み",
             "rejected": "却下",
@@ -734,8 +739,6 @@
                 "advanced": "上級",
                 "elite": "エリート"
             },
-            "powerBase": "基本値：",
-            "powerTechBonus": "技術・車両ボーナス：",
             "note": "⚠️ このスコアはゲームの標準的な戦力計算式に基づく自動推定値で、移民計画の参考情報です。最終的な移民パスの必要数は、正式な移民期間が始まった際にゲーム内で確認してください。",
             "tooltipSimple": "移民 スコア: {{score}} ({{tier}})",
             "passes": "移民パス{{passes}}枚",
@@ -776,8 +779,6 @@
             "highestPower": "最高戦力",
             "none": "なし",
             "breakdown": "戦力の内訳",
-            "power": "戦力",
-            "kills": "キル数",
             "structure": "施設",
             "tech": "技術",
             "troop": "部隊",
@@ -786,7 +787,6 @@
             "f1": "F1アリーナ",
             "roster": "グループ名簿",
             "savedCount": "保存済み申請（{{count}}）",
-            "additionalCount": "追加メンバー{{count}}人",
             "additionalMember_one": "追加メンバー{{count}}人",
             "additionalMember_other": "追加メンバー{{count}}人",
             "noAdditional": "この申請には追加のグループメンバーが添付されていません。",
@@ -805,7 +805,6 @@
             "workspace": "リーダー / 申請",
             "title": "移民申請",
             "subtitle": "申請を審査し、州565の移転先を管理します。",
-            "refresh": "更新",
             "overviewFailed": "概要指標を読み込めませんでした。",
             "overviewTitle": "申請総数",
             "all": "すべての申請",
@@ -828,6 +827,7 @@
             "addDestination": "移転先の同盟を追加",
             "tag": "タグ",
             "allianceName": "同盟名",
+            "allianceColor": "同盟カラー",
             "displayOrderLabel": "表示順",
             "saveAlliance": "同盟を保存",
             "tierNameRequired": "ティア名は必須です。",
@@ -882,7 +882,6 @@
             "statusFailed": "更新失敗：ステータス.",
             "review": "申請審査",
             "application": "申請",
-            "loadingDetails": "申請を読み込み中…",
             "detailsFailed": "申請詳細を読み込めませんでした。",
             "decision": "申請の判定",
             "currentStatus": "現在：{{status}}",
@@ -893,7 +892,6 @@
             "noPreference": "希望なし",
             "tiersBreakdown": "プレイヤーのティア内訳",
             "reason": "移民理由",
-            "reference": "キャラクター参照",
             "comments": "追加コメント",
             "profile": "申請者のプレイヤープロフィール",
             "rosterCount": "グループ名簿（{{count}}人）",
@@ -922,8 +920,6 @@
             "statusFilter": "ステータスフィルター",
             "ascending": "昇順",
             "descending": "降順",
-            "tierPlayerCount_one": "{{count}}のプレイヤー{{tier}}人",
-            "tierPlayerCount_other": "{{count}}のプレイヤー{{tier}}人",
             "paginationSummary": "全{{total}}件中{{start}}～{{end}}件を表示",
             "pageSummary": "{{page}}ページ中 {{totalPages}}ページ",
             "settingsTitle": "ポータル設定（同盟・ティア基準）",
@@ -944,7 +940,6 @@
             "taglineEmphasis": "中は混沌。",
             "survival": "サバイバルモード",
             "campaign": "キャンペーンモード",
-            "devLevel": "開発用レベルを開始",
             "howToPlay": "遊び方",
             "fieldGuides": "フィールドガイド",
             "leaderboard": "ランキング",
@@ -953,7 +948,6 @@
             "communityTail": "による作品",
             "backToMenu": "メニューに戻る",
             "backToPauseMenu": "ポーズメニューに戻る",
-            "carousel": "カルーセル",
             "stagesReached": "到達ステージ",
             "statPoints": "ステータスポイント",
             "area": "エリア {{number}}",
@@ -1016,7 +1010,14 @@
             "closeCampaign": "キャンペーン選択を閉じる",
             "closeLeaderboard": "ランキングを閉じる",
             "closeGuides": "ガイドを閉じる",
-            "closeSettings": "設定を閉じる"
+            "closeSettings": "設定を閉じる",
+            "survivalDescription": "ウェーブから生き延びる",
+            "campaignDescription": "ミッションをクリアする",
+            "siege": "包囲",
+            "siegeDescription": "領土を守り抜く",
+            "guides": "ガイド",
+            "secondaryNavigation": "ゲームメニュー",
+            "closeAccount": "プレイヤーのアカウントを閉じる"
         },
         "settings": {
             "title": "設定",
@@ -1284,27 +1285,27 @@
             "retry": "再試行",
             "empty": "まだ記録はありません。最初のスコアを登録しましょう。",
             "player": "プレイヤー",
-            "cleared": "クリア",
             "score": "スコア",
-            "kills": "撃破数",
             "time": "時間",
-            "reached": "{{wave}}到達",
             "title": "ランキング",
-            "entries": "{{count}}件",
-            "range": "{{total}}件中{{start}}～{{end}}件",
             "previous": "前へ",
-            "next": "次へ"
+            "next": "次へ",
+            "survival": "生き残る",
+            "siegeImpossible": "包囲は不可能",
+            "siegeImpossibleSubmissionFailed": "Siege Impossibleのスコアを提出できないので 後で再試してください",
+            "siegeImpossibleSignIn": "ランキングボードにスコアを提出する前にサインインしてください.",
+            "topThree": "トップ3人の選手",
+            "you": "あなた",
+            "yourRank": "あなたのランク",
+            "topPercentile": "トップ {{percentile}}%",
+            "pointsToPass": "{{points}} pts 通過する #{{rank}}",
+            "onTop": "お前は上だ!",
+            "pointsToReachTop": "{{points}} pts 頂点に到達する {{topN}}",
+            "pointsLabel": "{{score}}ポイント"
         },
         "submission": {
-            "title": "プレイ記録を送信",
             "name": "ランキング表示名",
-            "enterName": "スコアを送信する名前を入力してください。",
-            "submitting": "送信中…",
-            "retry": "送信を再試行",
-            "submitted": "スコアを送信しました",
-            "submit": "スコアを送信",
-            "success": "スコアを送信しました。歴代ランキングに掲載される対象になりました。",
-            "failed": "スコアを送信できませんでした。接続を確認して再試行してください。"
+            "enterName": "スコアを送信する名前を入力してください。"
         },
         "results": {
             "practice": "練習プレイ",
@@ -1347,7 +1348,10 @@
             "wavesCleared": "クリアしたウェーブ",
             "zombiesEliminated": "ゾンビ撃破数",
             "timeSurvived": "生存時間",
-            "playAgain": "もう一度プレイ"
+            "playAgain": "もう一度プレイ",
+            "newHighScore": "新しい高点!",
+            "newHighScoreRecorded": "新しい高点記録!",
+            "personalBest": "個人的なベスト"
         },
         "guides": {
             "closeDetails": "ガイドの詳細を閉じる",
@@ -1380,7 +1384,6 @@
             "identifiedCount": "{{total}}件中{{count}}件確認済み",
             "arenaRenderables": "{{name}}のオブジェクト",
             "viewArenaObjects": "{{name}}のオブジェクトを見る",
-            "layout": "{{name}}の配置",
             "zone": "ゾーン{{number}}",
             "waves": "ウェーブ{{start}}～{{end}}",
             "arenaObjects": "この環境に出現するオブジェクトです。状態や配置はプレイごとに異なります。",
@@ -1433,7 +1436,8 @@
             "campaignPointsSaveFailed": "キャンペーンのステータスポイントを保存できませんでした：{{error}}",
             "campaignPointsSaveFailedSimple": "キャンペーンのステータスポイントを保存できませんでした。",
             "fullscreenHoldEscape": "全画面表示を終了するには、Esc キーを押し続けます。",
-            "fullscreenPauseShortcut": "{{key}} を押して、全画面モードでゲームを一時停止します。"
+            "fullscreenPauseShortcut": "{{key}} を押して、全画面モードでゲームを一時停止します。",
+            "scoreSubmissionFailed": "あなたの新しい高分は保存できませんでした. 後でもう一度試してみてください."
         },
         "canvas": {
             "ariaLabel": "565 Zombie Survival。設定した移動キーまたはタッチ操作で移動します。マウスか照準ジョイスティックで狙います。武器は選択方向へ自動で発射します。爆弾を拾い、設定した爆弾キーまたは画面ボタンを押して使います。タレットは最大5基まで所持でき、アリーナの空き場所を右クリックまたはダブルタップすると設置できます。",
@@ -1443,28 +1447,6 @@
             "thresholdUpdateFailed": "しきい値を更新できませんでした。",
             "unavailable": "パフォーマンス診断を利用できません。",
             "exportFailed": "診断データをエクスポートできませんでした。"
-        },
-        "arenaLayouts": {
-            "military-open-centre": "中央広場",
-            "military-corridor-network": "回廊網",
-            "military-scattered-cover": "点在する遮蔽物",
-            "military-central-structure": "中央構造物",
-            "industrial-open-centre": "中央広場",
-            "industrial-cluster-split": "工業区画",
-            "industrial-corridor": "回廊網",
-            "industrial-rust-scrap": "錆びた鉄くず",
-            "contaminated-open-lab": "開放研究所",
-            "contaminated-split-lab": "分割研究所",
-            "contaminated-scattered-tanks": "点在するタンク",
-            "contaminated-central-structure": "中央封鎖区画",
-            "urban-open-road": "開けた道路",
-            "urban-rubble-lane": "瓦礫の路地",
-            "urban-ruined-block": "崩壊した街区",
-            "urban-roadblock-loop": "道路封鎖ループ",
-            "bunker-open-bay": "開放区画",
-            "bunker-split-hall": "分割ホール",
-            "bunker-core-structure": "中枢構造物",
-            "bunker-perimeter-defence": "外周防衛線"
         },
         "announcements": {
             "bossEntered": "{{name}}が出現",
@@ -1701,9 +1683,6 @@
                 }
             }
         },
-        "campaign": {
-            "levelName": "ステージ{{level}} — {{name}}"
-        },
         "arenas": {
             "military": {
                 "name": "軍事拠点",
@@ -1775,6 +1754,73 @@
         "fullscreenButton": {
             "enter": "全画面表示に入る",
             "exit": "全画面表示を終了する"
+        },
+        "siege": {
+            "title": "包囲",
+            "difficulty": {
+                "easy": "簡単だ",
+                "medium": "中間",
+                "difficult": "難しい",
+                "impossible": "できない"
+            },
+            "locked": "鍵を閉じる",
+            "unlocked": "解鎖された",
+            "levels": "レベル",
+            "level": "レベル {{number}}",
+            "levelNotCleared": "許可されていない",
+            "back": "戻る",
+            "mainMenu": "メインメニュー",
+            "troops": "軍隊",
+            "survivors": "残存部隊: {{count}}",
+            "score": "スコア",
+            "bestScore": "個人的なベスト",
+            "lost": "敗北",
+            "won": "レベルクリア",
+            "stars": "{{count}}星",
+            "best": "ベスト: {{count}}部隊",
+            "playAgain": "再び演奏する",
+            "continue": "別のレベルを選択",
+            "paused": "休憩",
+            "preparingTitle": "戦場の準備",
+            "preparingDescription": "{{level}}用のロードシーンと防御.",
+            "canvasLabel": "包囲戦ゲーム：レベル {{level}}。どの方向にも自由に移動できます。",
+            "loading": "包囲レベルを充電する...",
+            "loadError": "包囲レベルが加えられませんでした: {{error}}",
+            "engineError": "包囲戦を開始できませんでした：{{error}}",
+            "retry": "もう一度やってみよう",
+            "progressSaveError": "進歩は保存できない: {{error}}"
+        },
+        "account": {
+            "title": "プレイヤーのアカウント",
+            "checking": "プレイヤーの口座をチェックする...",
+            "signedInAs": "{{username}}としてサインしました.",
+            "recordsTitle": "リーダーボードの記録",
+            "rank": "ランク",
+            "highScore": "高いスコア",
+            "unranked": "ランク付けされていない",
+            "noScore": "まだスコアはない",
+            "signIn": "サインインする",
+            "signOut": "署名する",
+            "signingOut": "署名する...",
+            "createAccount": "アカウントを作成する",
+            "username": "ユーザー名",
+            "password": "パスワード",
+            "working": "待って...",
+            "requestFailed": "口座申請は完了できませんでした.もう一度お試しください.",
+            "invalidCredentials": "ユーザー名やパスワードは間違っています.",
+            "usernameConflict": "そのユーザー名は既に取られています もう1つ試してみてください",
+            "invalidInput": "ユーザー名とパスワードを確認して また試してみてください",
+            "tooManyRequests": "待って もう一度やってみてください",
+            "serviceUnavailable": "アカウントサービスは一時的に利用できません. 後で再試してください.",
+            "statusCheckFailed": "口座の状況を確認できませんでした 更新して再試してください",
+            "usernameChecking": "ユーザ名可用性をチェック",
+            "usernameAvailable": "ユーザー名が利用可能",
+            "usernameUnavailable": "ユーザー名は利用できません",
+            "usernameError": "ユーザ名可用性を確認できませんでした",
+            "usernameTakenHint": "ユーザー名が取られて もう1つ試してみてください",
+            "showPassword": "パスワードを表示する",
+            "hidePassword": "パスワードを隠す",
+            "randomizeAvatar": "ランダムなアバター"
         }
     },
     "ui": {

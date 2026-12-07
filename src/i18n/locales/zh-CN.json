@@ -6,27 +6,16 @@
             "close": "关闭",
             "copy": "复制",
             "copied": "已复制！",
-            "continue": "继续",
-            "confirm": "确认",
             "edit": "编辑",
             "retry": "重试",
             "remove": "移除",
-            "save": "保存",
             "saving": "正在保存…",
-            "search": "搜索",
             "activate": "启用",
             "deactivate": "停用",
             "returnToForm": "返回表单",
-            "returnToApplication": "返回申请",
             "submitApplication": "提交申请",
             "closeDialog": "关闭对话框",
             "startNew": "开始新申请",
-            "track": "追踪此申请",
-            "chooseDifferent": "选择其他申请",
-            "viewDetails": "查看详情",
-            "add": "添加",
-            "show": "显示",
-            "hide": "隐藏",
             "pending": "设为待审核",
             "approve": "批准",
             "reject": "拒绝",
@@ -71,8 +60,7 @@
             "about": "关于 565",
             "applications": "申请列表",
             "applicationsDashboard": "申请管理面板",
-            "backToApplication": "返回申请页面",
-            "stateMigration": "565州迁州申请"
+            "backToApplication": "返回申请页面"
         }
     },
     "pages": {
@@ -104,16 +92,7 @@
                     "description": "参加565州的生存挑战，看看你能坚持多久。",
                     "action": "进入游戏"
                 }
-            },
-            "footerBrand": "565州",
-            "footerPortal": "迁服门户",
-            "footerTagline": "友善的伙伴，愉快的时光，一个温暖的家。"
-        },
-        "notFound": {
-            "title": "找不到页面",
-            "description": "此门户页面不存在。",
-            "componentTitle": "404 页面未找到",
-            "componentDescription": "你是否忘记将该页面添加到路由配置中？"
+            }
         },
         "tracker": {
             "eyebrow": "565州 / 申请追踪",
@@ -121,10 +100,6 @@
             "description": "查看你的迁州申请的实时状态、玩家详情和评分明细。"
         },
         "leadership": {
-            "checkingSession": "正在验证领导团队会话",
-            "state565": "565州",
-            "settingsShort": "设置与配置",
-            "migrationReview": "迁州申请审核",
             "settingsAndConfig": "联盟与档位配置",
             "settingsDescription": "配置目标联盟和迁州评分档位。",
             "settingsNavLabel": "设置导航",
@@ -133,7 +108,6 @@
             "tierThresholds": "档位评分阈值",
             "portalSettings": "领导团队 / 设置",
             "returnDashboard": "返回申请管理面板",
-            "leadershipAuthorized": "领导团队已获授权",
             "sessionExpired": "领导团队会话已过期。",
             "sessionSignInAgain": "请重新登录以继续。",
             "signIn": "登录",
@@ -148,7 +122,54 @@
             "tokenLabel": "领导团队访问令牌或 UUID",
             "verifying": "正在验证…",
             "authenticate": "验证身份",
-            "loginPrivacy": "仅限领导团队访问。会话会自动过期，也可由州管理人员撤销。"
+            "loginPrivacy": "仅限领导团队访问。会话会自动过期，也可由州管理人员撤销。",
+            "map": {
+                "title": "互动联盟地图",
+                "zoomIn": "放大",
+                "zoomOut": "缩小",
+                "fit": "适应地图",
+                "export": "导出 JSON",
+                "import": "导入 JSON",
+                "alliances": "联盟",
+                "regionCount": "{{count}} 个地区",
+                "noAssignedRegions": "该联盟尚未分配任何地区。",
+                "moreDetail": "更多详情 →",
+                "levelCity": "等级 {{level}} · {{city}}",
+                "zoomPercent": "{{percent}}%",
+                "level": "水平",
+                "alliance": "联盟",
+                "region": "地区",
+                "unassigned": "未分配",
+                "cities": "城市",
+                "regionName": "区域 {{number}}",
+                "loadingSavedMap": "正在加载已保存的地图…",
+                "savedMapLoadFailed": "无法加载已保存的地图。",
+                "savedMapSaveFailed": "无法保存地图更改。",
+                "savingMap": "正在保存地图…",
+                "mapSaved": "地图已保存",
+                "captureBuffs": {
+                    "total": "最终总增益",
+                    "foodProductionSpeed": "食物生产速度 +{{percent}}%",
+                    "zentYieldsBonus": "Zent产量加成 +{{percent}}%",
+                    "constructionSpeed": "建造速度 +{{percent}}%",
+                    "troopAtk": "部队攻击力 +{{percent}}%"
+                },
+                "assignmentModes": {
+                    "label": "地图分配模式",
+                    "initial": "初始",
+                    "final": "最终",
+                    "both": "两者"
+                },
+                "cityTypes": {
+                    "small-town": "小镇",
+                    "midsize-town": "中型城市",
+                    "big-town": "大城市",
+                    "big-city": "大城市",
+                    "mega-city": "大城市",
+                    "trade-hub": "贸易中心",
+                    "capital": "首都"
+                }
+            }
         },
         "about565": {
             "state": "565州",
@@ -217,6 +238,9 @@
                 "peopleTitle": "玩家比排名重要",
                 "peopleDescription": "我们渴望胜利，但绝不会以牺牲社区为代价。任何活动或排名，都不值得让玩家在本应享受的游戏中感到痛苦。"
             }
+        },
+        "confirmation": {
+            "breadcrumb": "确认"
         }
     },
     "wizard": {
@@ -263,8 +287,7 @@
             "reviewDescription": "提交给领导团队前，请确认所有申请信息",
             "back": "上一步",
             "continue": "继续",
-            "skip": "跳过此步骤",
-            "confirm": "确认"
+            "skip": "跳过此步骤"
         },
         "character": {
             "continue": "继续填写战斗属性",
@@ -334,8 +357,6 @@
             "type": "迁州类型",
             "typeQuestion": "个人迁州还是团队迁州？",
             "typeDescription": "选择独自申请，还是代表一群一起迁州的玩家提交申请。",
-            "individual": "个人",
-            "group": "团队",
             "representative": "团队代表",
             "representativeHint": "负责联系或协调整个团队的主要联系人的游戏内名称。",
             "representativePlaceholder": "输入团队代表的游戏内名称",
@@ -357,17 +378,7 @@
                 "translating": "正在使用此设备翻译…",
                 "downloading": "正在下载翻译模型…",
                 "alreadyInLanguage": "内容已经是{{language}}。",
-                "languagePair": "检测为{{source}} · 已翻译为{{target}}。",
-                "errors": {
-                    "unsupportedBrowser": "此浏览器不支持设备端翻译，原文未作更改。",
-                    "textTooShort": "请输入更多内容，以便检测语言。",
-                    "detectionFailed": "无法检测语言，请重试。",
-                    "lowConfidence": "无法确定文本的语言。请补充更多内容后重试。",
-                    "unsupportedPair": "此语言组合不支持设备端翻译。",
-                    "translatorInitFailed": "无法初始化翻译模型，请重试。",
-                    "modelDownloadFailed": "无法下载翻译模型。请检查网络连接后重试。",
-                    "translationFailed": "翻译失败，原文未作更改。请重试。"
-                }
+                "languagePair": "检测为{{source}} · 已翻译为{{target}}。"
             },
             "loadError": "无法加载当前可选的联盟。请重试后再继续。",
             "anyAlliance": "任意联盟",
@@ -415,9 +426,6 @@
             "troop": "部队战力",
             "hero": "英雄战力",
             "vehicle": "改装车辆战力",
-            "base": "基础值：",
-            "techBonus": "科技与车辆加成：",
-            "eliteBonus": "精英科技加成：",
             "estimatedScore": "预计迁州评分：",
             "tier": "档位",
             "passesRequired": "需要 {{passes}} 张迁州通行证",
@@ -617,7 +625,6 @@
             "attention": "部分信息需要你确认",
             "checkNumbers": "无法清晰识别所有数字。请检查下方的数值。",
             "question": "我应该上传哪种截图？",
-            "guideIntro": "请上传游戏内的“玩家详情”界面。你可以查看示例，确保系统能够正确识别你的属性。",
             "viewExample": "查看示例",
             "exampleAlt": "玩家详情截图参考示例",
             "correctScreenshot": "请上传正确的战力详情截图",
@@ -675,12 +682,10 @@
             "detected": "已识别 · 请核实"
         },
         "returning": {
-            "title": "欢迎回来！",
             "welcome": "欢迎回来！",
             "found": "找到已保存的申请",
             "foundDescription": "我们找到了 {{count}} 份现有迁州{{applicationNoun}}。你想查看并追踪现有申请，还是提交新的申请？",
             "unnamed": "未命名玩家",
-            "individual": "个人",
             "pending": "待审核",
             "approved": "已批准",
             "rejected": "已拒绝",
@@ -734,8 +739,6 @@
                 "advanced": "高级",
                 "elite": "精英"
             },
-            "powerBase": "基础值：",
-            "powerTechBonus": "科技与车辆加成：",
             "note": "⚠️ 注意：此评分是根据游戏标准战力公式自动估算的，仅供迁州规划参考。正式迁州窗口开放后，最终通行证要求将以游戏内公布的信息为准。",
             "tooltipSimple": "迁州评分：{{score}}（{{tier}}）",
             "passes": "{{passes}} 张迁州通行证",
@@ -776,8 +779,6 @@
             "highestPower": "最高战力",
             "none": "无",
             "breakdown": "战力明细",
-            "power": "战力",
-            "kills": "击杀数",
             "structure": "建筑",
             "tech": "科技",
             "troop": "部队",
@@ -786,7 +787,6 @@
             "f1": "F1竞技场",
             "roster": "团队名单",
             "savedCount": "已保存的申请（{{count}}）",
-            "additionalCount": "另外 {{count}} 名成员",
             "additionalMember_one": "另外 {{count}} 名成员",
             "additionalMember_other": "另外 {{count}} 名成员",
             "noAdditional": "此申请未附加其他团队成员。",
@@ -805,7 +805,6 @@
             "workspace": "领导团队 / 申请",
             "title": "迁州申请",
             "subtitle": "审核申请并管理565州的目标联盟。",
-            "refresh": "刷新",
             "overviewFailed": "无法加载概览统计数据。",
             "overviewTitle": "申请总数",
             "all": "所有申请",
@@ -828,6 +827,7 @@
             "addDestination": "添加目标联盟",
             "tag": "标签",
             "allianceName": "联盟名称",
+            "allianceColor": "联盟颜色",
             "displayOrderLabel": "显示顺序",
             "saveAlliance": "保存联盟",
             "tierNameRequired": "必须填写档位名称。",
@@ -882,7 +882,6 @@
             "statusFailed": "更新状态失败。",
             "review": "申请审核",
             "application": "申请",
-            "loadingDetails": "正在加载申请…",
             "detailsFailed": "无法加载申请详情。",
             "decision": "申请审核决定",
             "currentStatus": "当前状态：{{status}}",
@@ -893,7 +892,6 @@
             "noPreference": "未设置偏好",
             "tiersBreakdown": "玩家档位分布",
             "reason": "迁州原因",
-            "reference": "角色编号",
             "comments": "补充说明",
             "profile": "申请人玩家资料",
             "rosterCount": "团队名单（{{count}} 人）",
@@ -922,8 +920,6 @@
             "statusFilter": "状态筛选",
             "ascending": "升序",
             "descending": "降序",
-            "tierPlayerCount_one": "{{count}} 名{{tier}}档位玩家",
-            "tierPlayerCount_other": "{{count}} 名{{tier}}档位玩家",
             "paginationSummary": "显示第 {{start}}–{{end}} 项，共 {{total}} 项",
             "pageSummary": "第 {{page}} 页，共 {{totalPages}} 页",
             "settingsTitle": "门户设置（联盟与档位阈值）",
@@ -944,7 +940,6 @@
             "taglineEmphasis": "内心混乱。",
             "survival": "生存模式",
             "campaign": "战役模式",
-            "devLevel": "开始测试关卡",
             "howToPlay": "玩法说明",
             "fieldGuides": "战场指南",
             "leaderboard": "排行榜",
@@ -953,7 +948,6 @@
             "communityTail": "共同创作",
             "backToMenu": "返回菜单",
             "backToPauseMenu": "返回暂停菜单",
-            "carousel": "轮播",
             "stagesReached": "已到达关卡",
             "statPoints": "属性点",
             "area": "区域 {{number}}",
@@ -1016,7 +1010,14 @@
             "closeCampaign": "关闭战役选择",
             "closeLeaderboard": "关闭排行榜",
             "closeGuides": "关闭指南",
-            "closeSettings": "关闭设置"
+            "closeSettings": "关闭设置",
+            "survivalDescription": "幸存下波浪.",
+            "campaignDescription": "完成任务.",
+            "siege": "包围",
+            "siegeDescription": "捍卫自己的领土.",
+            "guides": "导游",
+            "secondaryNavigation": "游戏菜单",
+            "closeAccount": "关闭玩家账户"
         },
         "settings": {
             "title": "设置",
@@ -1284,27 +1285,27 @@
             "retry": "重试",
             "empty": "还没有提交对局记录。来取得第一个高分吧。",
             "player": "玩家",
-            "cleared": "通关",
             "score": "得分",
-            "kills": "击杀",
             "time": "用时",
-            "reached": "到达 {{wave}}",
             "title": "排行榜",
-            "entries": "{{count}} 条记录",
-            "range": "第 {{start}}–{{end}} 条，共 {{total}} 条",
             "previous": "上一页",
-            "next": "下一页"
+            "next": "下一页",
+            "survival": "幸存下来",
+            "siegeImpossible": "包围是不可能的",
+            "siegeImpossibleSubmissionFailed": "您不能提交您的包围不可能的分数,请在稍后再次尝试.",
+            "siegeImpossibleSignIn": "在开始\"不可能\"之前登录,将其分数提交到排名榜上.",
+            "topThree": "最前三名球员",
+            "you": "你",
+            "yourRank": "你的等级",
+            "topPercentile": "上一个{{percentile}}%",
+            "pointsToPass": "再得 {{points}} 分即可超过第 #{{rank}} 名",
+            "onTop": "你在顶部!",
+            "pointsToReachTop": "再得 {{points}} 分即可进入前 {{topN}} 名",
+            "pointsLabel": "{{score}} 分"
         },
         "submission": {
-            "title": "提交本局成绩",
             "name": "排行榜名称",
-            "enterName": "输入名称以提交成绩。",
-            "submitting": "正在提交…",
-            "retry": "重新提交",
-            "submitted": "成绩已提交",
-            "submit": "提交成绩",
-            "success": "成绩已提交。本局现在有资格进入历史排行榜。",
-            "failed": "成绩提交失败。请检查网络连接后重试。"
+            "enterName": "输入名称以提交成绩。"
         },
         "results": {
             "practice": "练习对局",
@@ -1347,7 +1348,10 @@
             "wavesCleared": "通关波次",
             "zombiesEliminated": "击杀僵尸",
             "timeSurvived": "生存时间",
-            "playAgain": "再玩一次"
+            "playAgain": "再玩一次",
+            "newHighScore": "新的高分!",
+            "newHighScoreRecorded": "新的高分记录!",
+            "personalBest": "个人最好的"
         },
         "guides": {
             "closeDetails": "关闭指南详情",
@@ -1380,7 +1384,6 @@
             "identifiedCount": "已识别 {{count}}/{{total}} 项",
             "arenaRenderables": "{{name}}可见物件",
             "viewArenaObjects": "查看{{name}}中的物件",
-            "layout": "{{name}}布局",
             "zone": "区域 {{number}}",
             "waves": "第 {{start}}–{{end}} 波",
             "arenaObjects": "此环境中可能出现的物件。每局的物件状态和位置可能不同。",
@@ -1433,7 +1436,8 @@
             "campaignPointsSaveFailed": "无法保存战役属性点：{{error}}",
             "campaignPointsSaveFailedSimple": "无法保存战役属性点。",
             "fullscreenHoldEscape": "按住 Esc 退出全屏。",
-            "fullscreenPauseShortcut": "按 {{key}} 可在全屏模式下暂停游戏。"
+            "fullscreenPauseShortcut": "按 {{key}} 可在全屏模式下暂停游戏。",
+            "scoreSubmissionFailed": "你的新高分数无法保存,请稍后再试一次."
         },
         "canvas": {
             "ariaLabel": "565 僵尸生存。使用设置的移动按键或触控操作来移动。用鼠标或瞄准摇杆瞄准，武器会自动朝选定方向射击。拾取炸弹后，按设置的炸弹键或触控按钮使用。最多拾取五座炮塔，然后在竞技场空地右键或双击放置。",
@@ -1443,28 +1447,6 @@
             "thresholdUpdateFailed": "无法更新阈值。",
             "unavailable": "性能诊断不可用。",
             "exportFailed": "无法导出诊断信息。"
-        },
-        "arenaLayouts": {
-            "military-open-centre": "开阔中心",
-            "military-corridor-network": "走廊网络",
-            "military-scattered-cover": "分散掩体",
-            "military-central-structure": "中央建筑",
-            "industrial-open-centre": "开阔中心",
-            "industrial-cluster-split": "工业集群",
-            "industrial-corridor": "走廊网格",
-            "industrial-rust-scrap": "锈蚀废料",
-            "contaminated-open-lab": "开放实验室",
-            "contaminated-split-lab": "分隔实验室",
-            "contaminated-scattered-tanks": "分散储罐",
-            "contaminated-central-structure": "中央隔离区",
-            "urban-open-road": "开阔道路",
-            "urban-rubble-lane": "废墟小巷",
-            "urban-ruined-block": "废弃街区",
-            "urban-roadblock-loop": "路障环道",
-            "bunker-open-bay": "开放舱室",
-            "bunker-split-hall": "分隔大厅",
-            "bunker-core-structure": "核心建筑",
-            "bunker-perimeter-defence": "外围防御"
         },
         "announcements": {
             "bossEntered": "{{name}}已登场",
@@ -1701,9 +1683,6 @@
                 }
             }
         },
-        "campaign": {
-            "levelName": "第 {{level}} 关 — {{name}}"
-        },
         "arenas": {
             "military": {
                 "name": "军事哨站",
@@ -1775,6 +1754,73 @@
         "fullscreenButton": {
             "enter": "进入全屏",
             "exit": "退出全屏"
+        },
+        "siege": {
+            "title": "包围",
+            "difficulty": {
+                "easy": "简单的",
+                "medium": "平均值",
+                "difficult": "困难",
+                "impossible": "这是不可能的."
+            },
+            "locked": "锁定",
+            "unlocked": "没有锁定",
+            "levels": "水平",
+            "level": "级别 {{number}}",
+            "levelNotCleared": "没有清除",
+            "back": "返回",
+            "mainMenu": "主要菜单",
+            "troops": "军队",
+            "survivors": "剩余 {{count}} 名部队",
+            "score": "评分",
+            "bestScore": "个人最好的",
+            "lost": "失败",
+            "won": "清除级别",
+            "stars": "{{count}} 颗星",
+            "best": "最佳：{{count}} 名部队",
+            "playAgain": "再一次玩.",
+            "continue": "选择另一个级别",
+            "paused": "暂停",
+            "preparingTitle": "准备战场",
+            "preparingDescription": "为 {{level}}的装载场景和防御.",
+            "canvasLabel": "攻城战游戏：{{level}}。可向任意方向自由移动。",
+            "loading": "装载包围级别...",
+            "loadError": "包围水平无法加载: {{error}}",
+            "engineError": "无法开始攻城战：{{error}}",
+            "retry": "再试一次",
+            "progressSaveError": "无法保存进度：{{error}}"
+        },
+        "account": {
+            "title": "玩家账户",
+            "checking": "查看玩家的账户...",
+            "signedInAs": "已签署为 {{username}}.",
+            "recordsTitle": "排名表记录",
+            "rank": "级别",
+            "highScore": "高分",
+            "unranked": "没有排列",
+            "noScore": "没有得分.",
+            "signIn": "登录",
+            "signOut": "报名",
+            "signingOut": "签署了...",
+            "createAccount": "创建帐户",
+            "username": "用户名",
+            "password": "密码",
+            "working": "请等待...",
+            "requestFailed": "账户请求无法填写,请再试一次.",
+            "invalidCredentials": "用户名或密码是错误的.",
+            "usernameConflict": "那个用户名已经被取了,尝试另一个.",
+            "invalidInput": "检查您的用户名和密码,然后再试一次.",
+            "tooManyRequests": "请等一会儿,再试一次.",
+            "serviceUnavailable": "帐户服务暂时无法使用,请稍后再尝试.",
+            "statusCheckFailed": "我们无法检查你的账户状态,请刷新,再试一次.",
+            "usernameChecking": "检查用户名可用性",
+            "usernameAvailable": "用户名可用",
+            "usernameUnavailable": "使用者名不可",
+            "usernameError": "无法检查用户名可用性",
+            "usernameTakenHint": "用户名已被取消,尝试另一个.",
+            "showPassword": "显示密码",
+            "hidePassword": "隐藏密码",
+            "randomizeAvatar": "随机化器"
         }
     },
     "ui": {
