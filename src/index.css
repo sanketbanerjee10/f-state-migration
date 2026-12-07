@@ -3740,6 +3740,23 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 @media (max-width: 680px) {
+  .language-selector-name,
+  .language-selector-chevron {
+    display: none;
+  }
+
+  .language-selector-trigger {
+    justify-content: center;
+  }
+
+  .map-image-download {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+
   .map-public-legend {
     left: 0;
     bottom: env(safe-area-inset-bottom, 0px);
@@ -3795,6 +3812,18 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   .map-editor-readonly .map-alliance-summary {
     top: 54px;
     left: 8px;
+  }
+
+  .map-editor-readonly .map-view-mode-controls {
+    left: 8px;
+    max-width: calc(100vw - 120px);
+    overflow-x: auto;
+    transform: none;
+  }
+
+  .map-editor-readonly .map-view-mode-controls button {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .map-alliance-summary {
