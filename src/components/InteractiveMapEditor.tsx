@@ -39,8 +39,12 @@ import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
 import {
   getMapAssignments,
+  getCachedPublicMapAssignments,
+  getMapAssignmentsQueryOptions,
   MAP_ASSIGNMENTS_QUERY_KEY,
+  PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY,
   replaceMapAssignments,
+  writePublicMapAssignmentsCache,
   groupRegionsByAlliance,
   isUnassignedInBothStages,
   type MapAssignmentStage,
@@ -342,8 +346,10 @@ export function InteractiveMapEditor({
     alliancesQuery.data?.find((alliance) => alliance.tag === tag)?.color ?? fallback,
   [alliancesQuery.data]);
   const mapAssignmentsQuery = useQuery({
-    queryKey: MAP_ASSIGNMENTS_QUERY_KEY,
-    queryFn: ({ signal }) => getMapAssignments(signal),
+    ...getMapAssignmentsQueryOptions(readOnly),
+    queryFn: ({ signal }) => readOnly
+      ? getCachedPublicMapAssignments(signal)
+      : getMapAssignments(signal),
   });
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = externalCanvasRef ?? internalCanvasRef;
@@ -388,6 +394,8 @@ export function InteractiveMapEditor({
     mutationFn: replaceMapAssignments,
     onSuccess: (response) => {
       queryClient.setQueryData(MAP_ASSIGNMENTS_QUERY_KEY, response);
+      queryClient.setQueryData(PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY, response);
+      writePublicMapAssignmentsCache(response);
       setAssignmentSets({
         initial: new Map(response.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
         final: new Map(response.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
@@ -1181,6 +1189,14 @@ export function InteractiveMapEditor({
                 </button>
               </div>
               <p>{selectedRegion.name}</p>
+              {selectedRegionCity && (
+                <p data-testid="map-selected-city-coordinates">
+                  {t('pages.leadership.map.coordinates', {
+                    x: selectedRegionCity.x.toFixed(1),
+                    y: selectedRegionCity.y.toFixed(1),
+                  })}
+                </p>
+              )}
               <p>
                 {mapMode === 'both'
                   ? `${t('pages.leadership.map.assignmentModes.initial')}: ${initialSelectedAllianceTag ?? t('pages.leadership.map.unassigned')} · ${t('pages.leadership.map.assignmentModes.final')}: ${finalSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}`

@@ -135,6 +135,7 @@
                 "moreDetail": "More Detail →",
                 "finalModeNote": "Only final regions are listed; buffs use final assignments.",
                 "levelCity": "Lvl {{level}} - {{city}}",
+                "coordinates": "Coordinates: X {{x}}, Y {{y}}",
                 "captureBuffs": {
                     "total": "Final Total Buff",
                     "foodProductionSpeed": "Food Production Speed +{{percent}}%",

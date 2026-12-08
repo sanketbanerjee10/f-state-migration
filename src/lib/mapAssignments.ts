@@ -64,6 +64,67 @@ export interface MapAllianceRegionGroup {
 }
 
 export const MAP_ASSIGNMENTS_QUERY_KEY = ['map', 'assignments'] as const;
+export const PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY = ['map', 'assignments', 'public'] as const;
+export const PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS = 60 * 60 * 1000;
+const PUBLIC_MAP_ASSIGNMENTS_STORAGE_KEY = 'state565_public_map_assignments';
+
+interface CachedPublicMapAssignments {
+  cachedAt: number;
+  assignments: MapAssignmentsResponse;
+}
+
+function getMapAssignmentsQueryKey(isPublicMap: boolean) {
+  return isPublicMap ? PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY : MAP_ASSIGNMENTS_QUERY_KEY;
+}
+
+export function getMapAssignmentsQueryOptions(isPublicMap: boolean) {
+  return {
+    queryKey: getMapAssignmentsQueryKey(isPublicMap),
+    staleTime: isPublicMap ? PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS : undefined,
+    gcTime: isPublicMap ? PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS : undefined,
+  };
+}
+
+function readPublicMapAssignmentsCache(): CachedPublicMapAssignments | null {
+  try {
+    const raw = localStorage.getItem(PUBLIC_MAP_ASSIGNMENTS_STORAGE_KEY);
+    if (!raw) return null;
+
+    const cached: unknown = JSON.parse(raw);
+    if (typeof cached !== 'object' || cached === null || Array.isArray(cached)) return null;
+
+    const entry = cached as Record<string, unknown>;
+    const age = Date.now() - Number(entry.cachedAt);
+    if (!Number.isFinite(age) || age < 0 || age >= PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS) {
+      return null;
+    }
+
+    return {
+      cachedAt: Number(entry.cachedAt),
+      assignments: parseMapAssignmentsResponse(entry.assignments),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function writePublicMapAssignmentsCache(assignments: MapAssignmentsResponse): void {
+  try {
+    const cached: CachedPublicMapAssignments = { cachedAt: Date.now(), assignments };
+    localStorage.setItem(PUBLIC_MAP_ASSIGNMENTS_STORAGE_KEY, JSON.stringify(cached));
+  } catch {
+    // Keep map loading available when browser storage is unavailable.
+  }
+}
+
+export async function getCachedPublicMapAssignments(signal?: AbortSignal): Promise<MapAssignmentsResponse> {
+  const cached = readPublicMapAssignmentsCache();
+  if (cached) return cached.assignments;
+
+  const assignments = await getMapAssignments(signal);
+  writePublicMapAssignmentsCache(assignments);
+  return assignments;
+}
 
 export function groupRegionsByAlliance(
   regions: Pick<Region, 'id' | 'name' | 'allianceId'>[],

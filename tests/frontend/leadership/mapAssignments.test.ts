@@ -1,9 +1,89 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  getCachedPublicMapAssignments,
+  getMapAssignments,
+  getMapAssignmentsQueryOptions,
   groupRegionsByAlliance,
   isUnassignedInBothStages,
+  MAP_ASSIGNMENTS_QUERY_KEY,
   parseMapAssignmentsResponse,
+  PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS,
+  PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY,
+  writePublicMapAssignmentsCache,
 } from '../../../src/lib/mapAssignments';
+
+const savedAssignments = {
+  initialAssignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
+  finalAssignments: [{ regionId: 'region-1', allianceTag: 'TUTU' }],
+};
+
+beforeEach(() => {
+  const values = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+    removeItem: (key: string) => values.delete(key),
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+describe('getMapAssignmentsQueryOptions', () => {
+  it('caches the public map for one hour without adding that cache to leadership', () => {
+    expect(getMapAssignmentsQueryOptions(true)).toEqual({
+      queryKey: PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY,
+      staleTime: 60 * 60 * 1000,
+      gcTime: 60 * 60 * 1000,
+    });
+    expect(getMapAssignmentsQueryOptions(false)).toEqual({
+      queryKey: MAP_ASSIGNMENTS_QUERY_KEY,
+      staleTime: undefined,
+      gcTime: undefined,
+    });
+    expect(PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS).toBe(60 * 60 * 1000);
+  });
+});
+
+describe('getCachedPublicMapAssignments', () => {
+  it('uses persisted assignments after reload and leaves leadership fetches uncached', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(JSON.stringify(savedAssignments), {
+      headers: { 'content-type': 'application/json' },
+    })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(getCachedPublicMapAssignments()).resolves.toEqual(savedAssignments);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    fetchMock.mockClear();
+    await expect(getCachedPublicMapAssignments()).resolves.toEqual(savedAssignments);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await getMapAssignments();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('fetches again when the persisted entry reaches one hour old', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-01-01T00:00:00.000Z'));
+    writePublicMapAssignmentsCache(savedAssignments);
+    vi.setSystemTime(Date.now() + PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS);
+
+    const latestAssignments = {
+      initialAssignments: [],
+      finalAssignments: [{ regionId: 'region-1', allianceTag: 'WOLF' }],
+    };
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(JSON.stringify(latestAssignments), {
+      headers: { 'content-type': 'application/json' },
+    })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(getCachedPublicMapAssignments()).resolves.toEqual(latestAssignments);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe('parseMapAssignmentsResponse', () => {
   it('reads both saved stages', () => {
