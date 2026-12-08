@@ -163,6 +163,10 @@
                 "downloadImage": "Haritayı PNG olarak indir",
                 "downloadImageFailed": "Harita görseli indirilemedi.",
                 "downloadImageSuccess": "Harita görseli başarıyla indirildi.",
+                "shareMap": "Haritayı paylaş",
+                "shareMapDescription": "Geçerli harita görünümünü paylaşmak için bu bağlantıyı kopyalayın.",
+                "shareLinkCopied": "Bağlantı panoya kopyalandı.",
+                "shareLinkCopyFailed": "Bağlantı kopyalanamadı. Bağlantıyı seçip elle kopyalayabilirsiniz.",
                 "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
                 "cityTypes": {
                     "small-town": "Küçük Kasaba",

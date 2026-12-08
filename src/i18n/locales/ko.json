@@ -163,6 +163,10 @@
                 "downloadImage": "지도를 PNG로 다운로드",
                 "downloadImageFailed": "지도 이미지를 다운로드할 수 없습니다.",
                 "downloadImageSuccess": "지도 이미지를 다운로드했습니다.",
+                "shareMap": "지도 공유",
+                "shareMapDescription": "이 링크를 복사해 현재 지도 화면을 공유하세요.",
+                "shareLinkCopied": "링크가 클립보드에 복사되었습니다.",
+                "shareLinkCopyFailed": "링크를 복사할 수 없습니다. 링크를 선택해 직접 복사할 수 있습니다.",
                 "finalModeNote": "최종 지역만 표시되며, 버프는 최종 배정을 기준으로 합니다.",
                 "cityTypes": {
                     "small-town": "작은 도시",

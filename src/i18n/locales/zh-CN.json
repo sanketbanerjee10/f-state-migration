@@ -163,6 +163,10 @@
                 "downloadImage": "下载 PNG 格式地图",
                 "downloadImageFailed": "无法下载地图图片。",
                 "downloadImageSuccess": "地图图片已成功下载。",
+                "shareMap": "分享地图",
+                "shareMapDescription": "复制此链接即可分享当前地图视图。",
+                "shareLinkCopied": "链接已复制到剪贴板。",
+                "shareLinkCopyFailed": "无法复制链接。你可以选中链接并手动复制。",
                 "finalModeNote": "仅显示最终区域；增益按最终分配计算。",
                 "cityTypes": {
                     "small-town": "小镇",

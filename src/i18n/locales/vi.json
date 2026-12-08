@@ -163,6 +163,10 @@
                 "downloadImage": "Tải bản đồ dưới dạng PNG",
                 "downloadImageFailed": "Không thể tải hình ảnh bản đồ.",
                 "downloadImageSuccess": "Đã tải hình ảnh bản đồ thành công.",
+                "shareMap": "Chia sẻ bản đồ",
+                "shareMapDescription": "Sao chép liên kết này để chia sẻ chế độ xem bản đồ hiện tại.",
+                "shareLinkCopied": "Đã sao chép liên kết vào bảng nhớ tạm.",
+                "shareLinkCopyFailed": "Không thể sao chép liên kết. Bạn có thể chọn và sao chép thủ công.",
                 "finalModeNote": "Chỉ hiển thị các khu vực cuối cùng; buff được tính theo phân công cuối cùng.",
                 "cityTypes": {
                     "small-town": "Thị trấn nhỏ",

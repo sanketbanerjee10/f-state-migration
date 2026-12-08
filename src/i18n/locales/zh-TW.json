@@ -166,6 +166,10 @@
                 "downloadImage": "下載 PNG 格式地圖",
                 "downloadImageFailed": "無法下載地圖圖片。",
                 "downloadImageSuccess": "地圖圖片已成功下載。",
+                "shareMap": "分享地圖",
+                "shareMapDescription": "複製此連結即可分享目前的地圖檢視。",
+                "shareLinkCopied": "連結已複製到剪貼簿。",
+                "shareLinkCopyFailed": "無法複製連結。你可以選取連結並手動複製。",
                 "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
                 "cityTypes": {
                     "small-town": "小鎮",

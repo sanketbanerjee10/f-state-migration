@@ -163,6 +163,10 @@
                 "downloadImage": "Unduh peta sebagai PNG",
                 "downloadImageFailed": "Gambar peta tidak dapat diunduh.",
                 "downloadImageSuccess": "Gambar peta berhasil diunduh.",
+                "shareMap": "Bagikan peta",
+                "shareMapDescription": "Salin tautan ini untuk membagikan tampilan peta saat ini.",
+                "shareLinkCopied": "Tautan disalin ke papan klip.",
+                "shareLinkCopyFailed": "Tautan tidak dapat disalin. Anda dapat memilih dan menyalinnya secara manual.",
                 "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
                 "cityTypes": {
                     "small-town": "Kota Kecil",

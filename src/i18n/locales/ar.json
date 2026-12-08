@@ -155,6 +155,10 @@
                 "downloadImage": "تنزيل الخريطة بصيغة PNG",
                 "downloadImageFailed": "تعذّر تنزيل صورة الخريطة.",
                 "downloadImageSuccess": "تم تنزيل صورة الخريطة بنجاح.",
+                "shareMap": "مشاركة الخريطة",
+                "shareMapDescription": "انسخ هذا الرابط لمشاركة عرض الخريطة الحالي.",
+                "shareLinkCopied": "تم نسخ الرابط إلى الحافظة.",
+                "shareLinkCopyFailed": "تعذّر نسخ الرابط. يمكنك تحديده ونسخه يدويًا.",
                 "finalModeNote": "تُعرض المناطق النهائية فقط؛ وتُحتسب التعزيزات وفق التعيينات النهائية.",
                 "cityTypes": {
                     "small-town": "بلدة",

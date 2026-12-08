@@ -163,6 +163,10 @@
                 "downloadImage": "Baixar mapa como PNG",
                 "downloadImageFailed": "Não foi possível baixar a imagem do mapa.",
                 "downloadImageSuccess": "Imagem do mapa baixada com sucesso.",
+                "shareMap": "Compartilhar mapa",
+                "shareMapDescription": "Copie este link para compartilhar a visualização atual do mapa.",
+                "shareLinkCopied": "Link copiado para a área de transferência.",
+                "shareLinkCopyFailed": "Não foi possível copiar o link. Você pode selecioná-lo e copiá-lo manualmente.",
                 "finalModeNote": "Apenas as regiões finais são exibidas; os bônus usam as atribuições finais.",
                 "cityTypes": {
                     "small-town": "Cidade pequena",

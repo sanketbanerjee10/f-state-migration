@@ -163,6 +163,10 @@
                 "downloadImage": "地図をPNGでダウンロード",
                 "downloadImageFailed": "地図画像をダウンロードできませんでした。",
                 "downloadImageSuccess": "地図画像をダウンロードしました。",
+                "shareMap": "地図を共有",
+                "shareMapDescription": "このリンクをコピーして、現在の地図表示を共有できます。",
+                "shareLinkCopied": "リンクをクリップボードにコピーしました。",
+                "shareLinkCopyFailed": "リンクをコピーできませんでした。リンクを選択して手動でコピーできます。",
                 "finalModeNote": "最終地域のみ表示されます。バフは最終割り当てに基づきます。",
                 "cityTypes": {
                     "small-town": "小さな町",

@@ -155,6 +155,10 @@
                 "downloadImage": "Karte als PNG herunterladen",
                 "downloadImageFailed": "Das Kartenbild konnte nicht heruntergeladen werden.",
                 "downloadImageSuccess": "Kartenbild erfolgreich heruntergeladen.",
+                "shareMap": "Karte teilen",
+                "shareMapDescription": "Kopiere diesen Link, um die aktuelle Kartenansicht zu teilen.",
+                "shareLinkCopied": "Link in die Zwischenablage kopiert.",
+                "shareLinkCopyFailed": "Der Link konnte nicht kopiert werden. Du kannst ihn markieren und manuell kopieren.",
                 "finalModeNote": "Es werden nur finale Regionen angezeigt; Boni basieren auf den finalen Zuweisungen.",
                 "cityTypes": {
                     "small-town": "Kleinstadt",
