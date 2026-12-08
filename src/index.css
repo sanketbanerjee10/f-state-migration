@@ -3552,9 +3552,13 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   min-height: 0;
   overflow: hidden;
   background:
-    linear-gradient(45deg, rgba(255,255,255,.018) 25%, transparent 25%) 0 0/16px 16px,
-    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.018) 75%) 0 0/16px 16px,
-    #0b1118;
+    linear-gradient(30deg, #0e151c 12%, transparent 12.5%, transparent 87%, #0e151c 87.5%, #0e151c),
+    linear-gradient(150deg, #0e151c 12%, transparent 12.5%, transparent 87%, #0e151c 87.5%, #0e151c),
+    linear-gradient(30deg, #0e151c 12%, transparent 12.5%, transparent 87%, #0e151c 87.5%, #0e151c),
+    linear-gradient(150deg, #0e151c 12%, transparent 12.5%, transparent 87%, #0e151c 87.5%, #0e151c);
+  background-size: 40px 70px;
+  background-position: 0 0, 0 0, 20px 35px, 20px 35px;
+  background-color: #0b1118;
 }
 
 .map-canvas-stage canvas {
