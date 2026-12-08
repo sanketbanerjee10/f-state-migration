@@ -14,6 +14,8 @@ export function InteractiveMapPage() {
   const { session, loading } = useLeadershipSession();
   const [, setLocation] = useLocation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const legendRef = useRef<HTMLElement>(null);
+  const exportCanvasRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
 
   useEffect(() => {
     if (!loading && !session) setLocation('/leadership');
@@ -34,11 +36,11 @@ export function InteractiveMapPage() {
           <ArrowLeft size={16} />
         </Link>
         <div className="interactive-map-header-actions">
-          <MapImageDownloadButton canvasRef={canvasRef} />
+          <MapImageDownloadButton canvasRef={canvasRef} legendRef={legendRef} exportCanvasRef={exportCanvasRef} />
           <LanguageSelector />
         </div>
       </header>
-      <InteractiveMapEditor canvasRef={canvasRef} />
+      <InteractiveMapEditor canvasRef={canvasRef} legendRef={legendRef} exportCanvasRef={exportCanvasRef} />
     </main>
   );
 }
