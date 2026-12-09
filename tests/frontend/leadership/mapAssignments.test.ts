@@ -83,6 +83,24 @@ describe('getCachedPublicMapAssignments', () => {
     await expect(getCachedPublicMapAssignments()).resolves.toEqual(latestAssignments);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it('returns the persisted map when the backend fails', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-01-01T00:00:00.000Z'));
+    writePublicMapAssignmentsCache(savedAssignments);
+    vi.setSystemTime(Date.now() + PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS);
+
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('backend unavailable'))));
+
+    await expect(getCachedPublicMapAssignments()).resolves.toEqual(savedAssignments);
+  });
+
+  it('returns the persisted map for leadership loading when the backend fails', async () => {
+    writePublicMapAssignmentsCache(savedAssignments);
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('backend unavailable'))));
+
+    await expect(getMapAssignments()).resolves.toEqual(savedAssignments);
+  });
 });
 
 describe('parseMapAssignmentsResponse', () => {

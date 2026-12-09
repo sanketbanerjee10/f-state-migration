@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Crosshair,
   Download,
+  Search,
   Upload,
   X,
   ZoomIn,
@@ -94,6 +95,16 @@ function getRegionLevel(region: Region, cities: City[]): number | undefined {
   return region.level ?? getRegionPrimaryCity(region, cities)?.level;
 }
 
+function getCityRegion(regionId: string | null, cityId: string, regions: Region[], cities: City[]): Region | undefined {
+  if (regionId) {
+    const region = regions.find((item) => item.id === regionId);
+    if (region) return region;
+  }
+  return regions.find((region) =>
+    region.cityId === cityId ||
+    (!region.cityId && getRegionPrimaryCity(region, cities)?.id === cityId));
+}
+
 type CityCaptureBuffType = 'foodProductionSpeed' | 'zentYieldsBonus' | 'constructionSpeed' | 'troopAtk';
 
 const CITY_CAPTURE_BUFFS: Partial<Record<number, { type: CityCaptureBuffType; percent: number }>> = {
@@ -161,6 +172,9 @@ function drawCityMarking(
   label: string,
   showLabel: boolean,
   zoom: number,
+  allianceTagLabel?: string,
+  viewScale = zoom,
+  allianceTagFontSize = 12,
 ): void {
   if (city.type === 'trade-hub') {
     drawTradeHubMarking(ctx, city, label, showLabel);
@@ -268,6 +282,24 @@ function drawCityMarking(
     ctx.strokeText(level, city.x, badgeCenterY + 2);
     ctx.fillStyle = '#ffffff';
     ctx.fillText(level, city.x, badgeCenterY + 2);
+
+    if (allianceTagLabel) {
+      const tagScale = 1 / viewScale;
+      const scaledTagFontSize = allianceTagFontSize * tagScale;
+      ctx.font = `700 ${scaledTagFontSize}px Inter, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const tagHeight = scaledTagFontSize * 1.5;
+      const markerBottom = pointsDown ? tipY + badgeHeight : tipY;
+      const tagTop = markerBottom + 4 * tagScale;
+
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#263747';
+      ctx.lineWidth = 2.5 * tagScale;
+      ctx.strokeText(allianceTagLabel, city.x, tagTop + tagHeight / 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(allianceTagLabel, city.x, tagTop + tagHeight / 2);
+    }
   }
   ctx.restore();
 }
@@ -375,6 +407,8 @@ export function InteractiveMapEditor({
   const [isAllianceDetailsOpen, setIsAllianceDetailsOpen] = useState(false);
   const [isAllianceSummaryExpanded, setIsAllianceSummaryExpanded] = useState(false);
   const allianceSummaryContentId = useId();
+  const zoomSliderId = useId();
+  const [isZoomSliderOpen, setIsZoomSliderOpen] = useState(false);
   const hasInitializedViewingAlliance = useRef(false);
   const [hover, setHover] = useState<Selection>(null);
   const [zoom, setZoom] = useState(readOnly ? 1.75 : 1);
@@ -389,6 +423,7 @@ export function InteractiveMapEditor({
   const activePointersRef = useRef(new Map<number, Point>());
   const pointerStartPositionsRef = useRef(new Map<number, Point>());
   const pinchRef = useRef<PinchState | null>(null);
+  const zoomSliderCollapseTimeoutRef = useRef<number | null>(null);
 
   const mapSaveMutation = useMutation({
     mutationFn: replaceMapAssignments,
@@ -439,6 +474,26 @@ export function InteractiveMapEditor({
     const clampedZoom = clampMapZoom(nextZoom);
     setZoom(clampedZoom);
     setPan((current) => constrainPan(current, clampedZoom));
+  };
+
+  const toggleZoomSlider = () => {
+    if (zoomSliderCollapseTimeoutRef.current !== null) {
+      window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
+      zoomSliderCollapseTimeoutRef.current = null;
+    }
+    setIsZoomSliderOpen((open) => !open);
+  };
+
+  const handleZoomSliderChange = (nextZoom: number) => {
+    changeZoom(nextZoom);
+    setIsZoomSliderOpen(true);
+    if (zoomSliderCollapseTimeoutRef.current !== null) {
+      window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
+    }
+    zoomSliderCollapseTimeoutRef.current = window.setTimeout(() => {
+      setIsZoomSliderOpen(false);
+      zoomSliderCollapseTimeoutRef.current = null;
+    }, 2500);
   };
 
   const screenToMap = useCallback((clientX: number, clientY: number): Point => {
@@ -607,8 +662,32 @@ export function InteractiveMapEditor({
       }
     }
 
+    const allianceTagFontSize = window.matchMedia('(max-width: 680px)').matches ? 9 : 12;
     for (const city of data.cities) {
-      drawCityMarking(ctx, city, t(cityTypeKey(city.type)), showCityLabels, viewZoom);
+      const region = getCityRegion(city.regionId, city.id, data.regions, data.cities);
+      let allianceTagLabel: string | undefined;
+      if (region && city.level !== undefined) {
+        const initialTag = assignmentSets.initial.get(region.id) ?? null;
+        const finalTag = assignmentSets.final.get(region.id) ?? null;
+        if (mapMode === 'initial') {
+          allianceTagLabel = initialTag ?? undefined;
+        } else if (mapMode === 'final') {
+          allianceTagLabel = finalTag ?? undefined;
+        } else if (initialTag || finalTag) {
+          allianceTagLabel = Array.from(new Set([initialTag, finalTag].filter((tag): tag is string => tag !== null)))
+            .join(' / ');
+        }
+      }
+      drawCityMarking(
+        ctx,
+        city,
+        t(cityTypeKey(city.type)),
+        showCityLabels,
+        viewZoom,
+        allianceTagLabel,
+        view.scale,
+        allianceTagFontSize,
+      );
     }
   }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, selection, t, viewingAllianceTag, zoom]);
 
@@ -635,6 +714,12 @@ export function InteractiveMapEditor({
   useEffect(() => {
     redraw();
   }, [redraw]);
+
+  useEffect(() => () => {
+    if (zoomSliderCollapseTimeoutRef.current !== null) {
+      window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     if (!viewingAllianceTag || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1135,6 +1220,33 @@ export function InteractiveMapEditor({
               </button>
             ))}
           </nav>
+          <div className={`map-zoom-slider-control${isZoomSliderOpen ? ' is-open' : ''}`}>
+            <button
+              type="button"
+              className="map-zoom-toggle"
+              aria-label={t('pages.leadership.map.zoomIn')}
+              aria-expanded={isZoomSliderOpen}
+              aria-controls={zoomSliderId}
+              onClick={toggleZoomSlider}
+            >
+              {isZoomSliderOpen
+                ? <ZoomIn size={16} aria-hidden="true" />
+                : <Search size={16} aria-hidden="true" />}
+            </button>
+            <div id={zoomSliderId} className="map-zoom-slider-track">
+              <input
+                type="range"
+                min={MIN_MAP_ZOOM}
+                max={MAX_MAP_ZOOM}
+                step="0.01"
+                value={zoom}
+                aria-label={`${t('pages.leadership.map.zoomOut')} / ${t('pages.leadership.map.zoomIn')}`}
+                aria-valuetext={`${Math.round(zoom * 100)}%`}
+                onChange={(event) => handleZoomSliderChange(Number(event.currentTarget.value))}
+              />
+              <ZoomOut size={16} aria-hidden="true" />
+            </div>
+          </div>
           {readOnly && (
             <aside ref={legendRef} className="map-public-legend" aria-label={t('pages.leadership.map.alliances')}>
               {alliancesQuery.isLoading && (
@@ -1188,7 +1300,6 @@ export function InteractiveMapEditor({
                   <X size={14} />
                 </button>
               </div>
-              <p>{selectedRegion.name}</p>
               {selectedRegionCity && (
                 <p data-testid="map-selected-city-coordinates">
                   {t('pages.leadership.map.coordinates', {
@@ -1197,13 +1308,22 @@ export function InteractiveMapEditor({
                   })}
                 </p>
               )}
-              <p>
-                {mapMode === 'both'
-                  ? `${t('pages.leadership.map.assignmentModes.initial')}: ${initialSelectedAllianceTag ?? t('pages.leadership.map.unassigned')} · ${t('pages.leadership.map.assignmentModes.final')}: ${finalSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}`
-                  : `${t('pages.leadership.map.alliance')}: ${selectedRegion.allianceId === null
+              {mapMode === 'both' ? (
+                <>
+                  <p>
+                    {t('pages.leadership.map.assignmentModes.initial')}: {initialSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}
+                  </p>
+                  <p>
+                    {t('pages.leadership.map.assignmentModes.final')}: {finalSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}
+                  </p>
+                </>
+              ) : (
+                <p>
+                  {t('pages.leadership.map.alliance')}: {selectedRegion.allianceId === null
                     ? t('pages.leadership.map.unassigned')
-                    : `${selectedRegion.allianceId} ${selectedAlliance?.name ?? selectedRegion.allianceId}`}`}
-              </p>
+                    : `${selectedRegion.allianceId} ${selectedAlliance?.name ?? selectedRegion.allianceId}`}
+                </p>
+              )}
             </section>
           )}
           {viewingAllianceTag && (

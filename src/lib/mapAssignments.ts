@@ -85,7 +85,9 @@ export function getMapAssignmentsQueryOptions(isPublicMap: boolean) {
   };
 }
 
-function readPublicMapAssignmentsCache(): CachedPublicMapAssignments | null {
+function readPublicMapAssignmentsCache(
+  allowExpired = false,
+): CachedPublicMapAssignments | null {
   try {
     const raw = localStorage.getItem(PUBLIC_MAP_ASSIGNMENTS_STORAGE_KEY);
     if (!raw) return null;
@@ -95,7 +97,10 @@ function readPublicMapAssignmentsCache(): CachedPublicMapAssignments | null {
 
     const entry = cached as Record<string, unknown>;
     const age = Date.now() - Number(entry.cachedAt);
-    if (!Number.isFinite(age) || age < 0 || age >= PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS) {
+    if (!Number.isFinite(age) || age < 0) {
+      return null;
+    }
+    if (!allowExpired && age >= PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS) {
       return null;
     }
 
@@ -121,9 +126,15 @@ export async function getCachedPublicMapAssignments(signal?: AbortSignal): Promi
   const cached = readPublicMapAssignmentsCache();
   if (cached) return cached.assignments;
 
-  const assignments = await getMapAssignments(signal);
-  writePublicMapAssignmentsCache(assignments);
-  return assignments;
+  const staleCached = readPublicMapAssignmentsCache(true);
+  try {
+    const assignments = await getMapAssignments(signal);
+    writePublicMapAssignmentsCache(assignments);
+    return assignments;
+  } catch (error) {
+    if (staleCached && !signal?.aborted) return staleCached.assignments;
+    throw error;
+  }
 }
 
 export function groupRegionsByAlliance(
@@ -165,7 +176,12 @@ export function getMapAssignments(signal?: AbortSignal): Promise<MapAssignmentsR
     method: 'GET',
     responseType: 'json',
     signal,
-  }).then(parseMapAssignmentsResponse);
+  }).then(parseMapAssignmentsResponse).catch((error: unknown) => {
+    if (signal?.aborted) throw error;
+    const cached = readPublicMapAssignmentsCache(true);
+    if (cached) return cached.assignments;
+    throw error;
+  });
 }
 
 export function replaceMapAssignments(
