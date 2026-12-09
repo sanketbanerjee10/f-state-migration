@@ -60,6 +60,7 @@ type AssignmentPopup = { regionId: string; x: number; y: number; mapPoint: Point
 
 const MIN_MAP_ZOOM = 0.75;
 const MAX_MAP_ZOOM = 3;
+const MAP_ZOOM_BUTTON_STEP = 0.05;
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 const MAP_LEGEND_QUERY_PARAM = 'legend';
 
@@ -412,6 +413,7 @@ export function InteractiveMapEditor({
   const hasInitializedViewingAlliance = useRef(false);
   const [hover, setHover] = useState<Selection>(null);
   const [zoom, setZoom] = useState(readOnly ? 1.75 : 1);
+  const zoomRef = useRef(zoom);
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
   const [drag, setDrag] = useState<DragState>(null);
   const [cursorPosition, setCursorPosition] = useState<Point | null>(null);
@@ -424,6 +426,10 @@ export function InteractiveMapEditor({
   const pointerStartPositionsRef = useRef(new Map<number, Point>());
   const pinchRef = useRef<PinchState | null>(null);
   const zoomSliderCollapseTimeoutRef = useRef<number | null>(null);
+  const zoomHoldTimeoutRef = useRef<number | null>(null);
+  const zoomHoldIntervalRef = useRef<number | null>(null);
+  const zoomHoldActiveRef = useRef(false);
+  const zoomButtonDidRepeatRef = useRef(false);
 
   const mapSaveMutation = useMutation({
     mutationFn: replaceMapAssignments,
@@ -472,24 +478,70 @@ export function InteractiveMapEditor({
 
   const changeZoom = (nextZoom: number) => {
     const clampedZoom = clampMapZoom(nextZoom);
+    zoomRef.current = clampedZoom;
     setZoom(clampedZoom);
     setPan((current) => constrainPan(current, clampedZoom));
   };
 
-  const toggleZoomSlider = () => {
+  const clearZoomSliderCollapseTimeout = () => {
     if (zoomSliderCollapseTimeoutRef.current !== null) {
       window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
       zoomSliderCollapseTimeoutRef.current = null;
     }
-    setIsZoomSliderOpen((open) => !open);
+  };
+
+  const openZoomSlider = () => {
+    clearZoomSliderCollapseTimeout();
+    setIsZoomSliderOpen(true);
+  };
+
+  const adjustZoom = (direction: 1 | -1) => {
+    changeZoom(zoomRef.current + direction * MAP_ZOOM_BUTTON_STEP);
+  };
+
+  const clearZoomHoldTimers = () => {
+    zoomHoldActiveRef.current = false;
+    if (zoomHoldTimeoutRef.current !== null) {
+      window.clearTimeout(zoomHoldTimeoutRef.current);
+      zoomHoldTimeoutRef.current = null;
+    }
+    if (zoomHoldIntervalRef.current !== null) {
+      window.clearInterval(zoomHoldIntervalRef.current);
+      zoomHoldIntervalRef.current = null;
+    }
+  };
+
+  const startZoomButtonHold = (direction: 1 | -1, event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    clearZoomSliderCollapseTimeout();
+    setIsZoomSliderOpen(true);
+    zoomHoldActiveRef.current = true;
+    zoomButtonDidRepeatRef.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    zoomHoldTimeoutRef.current = window.setTimeout(() => {
+      if (!zoomHoldActiveRef.current) return;
+      zoomButtonDidRepeatRef.current = true;
+      adjustZoom(direction);
+      zoomHoldIntervalRef.current = window.setInterval(() => {
+        if (zoomHoldActiveRef.current) adjustZoom(direction);
+      }, 90);
+    }, 350);
+  };
+
+  const handleZoomButtonClick = (direction: 1 | -1) => {
+    if (zoomButtonDidRepeatRef.current) {
+      zoomButtonDidRepeatRef.current = false;
+      return;
+    }
+    clearZoomSliderCollapseTimeout();
+    setIsZoomSliderOpen(true);
+    adjustZoom(direction);
   };
 
   const handleZoomSliderChange = (nextZoom: number) => {
     changeZoom(nextZoom);
     setIsZoomSliderOpen(true);
-    if (zoomSliderCollapseTimeoutRef.current !== null) {
-      window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
-    }
+    clearZoomSliderCollapseTimeout();
     zoomSliderCollapseTimeoutRef.current = window.setTimeout(() => {
       setIsZoomSliderOpen(false);
       zoomSliderCollapseTimeoutRef.current = null;
@@ -716,9 +768,8 @@ export function InteractiveMapEditor({
   }, [redraw]);
 
   useEffect(() => () => {
-    if (zoomSliderCollapseTimeoutRef.current !== null) {
-      window.clearTimeout(zoomSliderCollapseTimeoutRef.current);
-    }
+    clearZoomSliderCollapseTimeout();
+    clearZoomHoldTimers();
   }, []);
 
   useEffect(() => {
@@ -771,6 +822,7 @@ export function InteractiveMapEditor({
   }, [assignmentPopup, dismissAssignment]);
 
   const fitMap = () => {
+    zoomRef.current = 1;
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
@@ -830,6 +882,7 @@ export function InteractiveMapEditor({
         const nextScale = Math.min(rect.width / data.mapWidth, rect.height / data.mapHeight) * nextZoom;
         const midpointX = midpoint.x - rect.left;
         const midpointY = midpoint.y - rect.top;
+        zoomRef.current = nextZoom;
         setZoom(nextZoom);
         setPan(constrainPan({
           x: midpointX - (rect.width - data.mapWidth * nextScale) / 2 - pinch.anchorMapPoint.x * nextScale,
@@ -907,6 +960,7 @@ export function InteractiveMapEditor({
       x: mouseX - (rect.width - data.mapWidth * nextScale) / 2 - mapX * nextScale,
       y: mouseY - (rect.height - data.mapHeight * nextScale) / 2 - mapY * nextScale,
     }, nextZoom));
+    zoomRef.current = nextZoom;
     setZoom(nextZoom);
   }, [constrainPan, data.mapWidth, data.mapHeight, getView, zoom]);
 
@@ -1104,6 +1158,7 @@ export function InteractiveMapEditor({
         setAssignmentSets((current) => ({ ...current, [activeAssignmentStage]: nextAssignments }));
         setSelection(null);
         setAssignmentPopup(null);
+        zoomRef.current = 1;
         setZoom(1);
         setPan({ x: 0, y: 0 });
         persistAssignments(activeAssignmentStage, assignmentsForRegions(parsed.regions));
@@ -1119,8 +1174,8 @@ export function InteractiveMapEditor({
     <div className={`map-editor${readOnly ? ' map-editor-readonly' : ''}`} data-testid="interactive-map-editor">
       {!readOnly && (
         <div className="map-toolbar">
-          <button onClick={() => changeZoom(zoom * 1.15)} title={t('pages.leadership.map.zoomIn')}><ZoomIn size={16} /></button>
-          <button onClick={() => changeZoom(zoom * 0.85)} title={t('pages.leadership.map.zoomOut')}><ZoomOut size={16} /></button>
+          <button onClick={() => adjustZoom(1)} title={t('pages.leadership.map.zoomIn')}><ZoomIn size={16} /></button>
+          <button onClick={() => adjustZoom(-1)} title={t('pages.leadership.map.zoomOut')}><ZoomOut size={16} /></button>
           <button onClick={fitMap} title={t('pages.leadership.map.fit')}><Crosshair size={16} /></button>
           <span className="map-toolbar-divider" />
           <button onClick={exportMap} title={t('pages.leadership.map.export')}><Download size={16} /></button>
@@ -1227,7 +1282,21 @@ export function InteractiveMapEditor({
               aria-label={t('pages.leadership.map.zoomIn')}
               aria-expanded={isZoomSliderOpen}
               aria-controls={zoomSliderId}
-              onClick={toggleZoomSlider}
+              onClick={() => {
+                if (isZoomSliderOpen) {
+                  handleZoomButtonClick(1);
+                } else {
+                  openZoomSlider();
+                }
+              }}
+              onPointerDown={isZoomSliderOpen
+                ? (event) => startZoomButtonHold(1, event)
+                : undefined}
+              onPointerUp={clearZoomHoldTimers}
+              onPointerCancel={() => {
+                clearZoomHoldTimers();
+                zoomButtonDidRepeatRef.current = false;
+              }}
             >
               {isZoomSliderOpen
                 ? <ZoomIn size={16} aria-hidden="true" />
@@ -1244,7 +1313,20 @@ export function InteractiveMapEditor({
                 aria-valuetext={`${Math.round(zoom * 100)}%`}
                 onChange={(event) => handleZoomSliderChange(Number(event.currentTarget.value))}
               />
-              <ZoomOut size={16} aria-hidden="true" />
+              <button
+                type="button"
+                className="map-zoom-step"
+                aria-label={t('pages.leadership.map.zoomOut')}
+                onClick={() => handleZoomButtonClick(-1)}
+                onPointerDown={(event) => startZoomButtonHold(-1, event)}
+                onPointerUp={clearZoomHoldTimers}
+                onPointerCancel={() => {
+                  clearZoomHoldTimers();
+                  zoomButtonDidRepeatRef.current = false;
+                }}
+              >
+                <ZoomOut size={16} aria-hidden="true" />
+              </button>
             </div>
           </div>
           {readOnly && (

@@ -3646,13 +3646,13 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-zoom-slider-control.is-open {
-  height: 190px;
+  height: 220px;
   border-radius: 6px;
 }
 
 .map-zoom-slider-control input[type="range"] {
   width: 18px;
-  height: 128px;
+  height: 148px;
   flex: 0 0 auto;
   margin: 0;
   accent-color: #78b3ef;
@@ -3686,7 +3686,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-zoom-slider-control.is-open .map-zoom-slider-track {
-  height: 150px;
+  height: 182px;
   visibility: visible;
   opacity: 1;
   transition:
@@ -3708,11 +3708,35 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   color: #dce8f4;
   background: transparent;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
 }
 
 .map-zoom-toggle:focus-visible {
   outline: 2px solid #78b3ef;
   outline-offset: -3px;
+}
+
+.map-zoom-step {
+  width: 30px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  color: #dce8f4;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-zoom-step:focus-visible {
+  outline: 2px solid #78b3ef;
+  outline-offset: -2px;
 }
 
 .map-zoom-slider-track svg {
@@ -3992,17 +4016,16 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   }
 
   .map-zoom-slider-control.is-open {
-    height: 168px;
+    height: 224px;
   }
 
   .map-zoom-slider-control.is-open .map-zoom-slider-track {
-    height: 136px;
-    padding-bottom: 10px;
+    height: 194px;
   }
 
   .map-zoom-slider-control input[type="range"] {
     width: 16px;
-    height: 104px;
+    height: 160px;
   }
 
   .map-zoom-toggle {
