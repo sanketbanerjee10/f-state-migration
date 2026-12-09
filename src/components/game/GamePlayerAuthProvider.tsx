@@ -8,16 +8,21 @@ import {
   retryPendingGameScore,
 } from '@/lib/gameScoreTracker';
 import {
+  getGamePlayerAccountSession,
   getGamePlayerSession,
   getGamePlayerLeaderboardRecords,
   loginGamePlayer,
+  loginGamePlayerAccount,
   logoutGamePlayer,
   registerGamePlayer,
+  registerGamePlayerAccount,
   saveGamePlayerCampaignProgress,
   saveGamePlayerAvatar,
   saveGamePlayerDiscoveries,
   saveGamePlayerSiegeProgress,
   type GameLeaderboardEntry,
+  type GamePlayerAccountSession,
+  type GamePlayerSession,
   type GamePlayerProgress,
   type GamePlayerLeaderboardRecords,
   type GameScoreSubmission,
@@ -173,7 +178,19 @@ function hasHigherLocalPlayerScore(
   );
 }
 
-export function GamePlayerAuthProvider({ children }: { readonly children: ReactNode }) {
+function isFullGamePlayerSession(
+  session: GamePlayerSession | GamePlayerAccountSession | { authenticated: false },
+): session is GamePlayerSession {
+  return 'progress' in session && 'leaderboardRecords' in session;
+}
+
+export function GamePlayerAuthProvider({
+  children,
+  includeGameData = true,
+}: {
+  readonly children: ReactNode;
+  readonly includeGameData?: boolean;
+}) {
   const [account, setAccount] = useState<GamePlayerAccountState>({
     status: 'loading',
     username: null,
@@ -293,19 +310,28 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
 
   useEffect(() => {
     let active = true;
-    getGamePlayerSession().then(async (session) => {
+    const loadSession = includeGameData ? getGamePlayerSession() : getGamePlayerAccountSession();
+    loadSession.then(async (session) => {
       if (!active) return;
       if (session.authenticated) {
-        await hydratePlayerProgress(session.username, session.progress);
-        if (!active) return;
+        if (includeGameData && isFullGamePlayerSession(session)) {
+          await hydratePlayerProgress(session.username, session.progress);
+          if (!active) return;
+        }
         setAccount({
           status: 'authenticated',
           username: session.username,
           avatar: session.avatar,
           sessionError: false,
         });
-        applyLeaderboardRecords(session.username, session.leaderboardRecords);
-        void loadBestScore(session.username);
+        if (includeGameData && isFullGamePlayerSession(session)) {
+          applyLeaderboardRecords(session.username, session.leaderboardRecords);
+          void loadBestScore(session.username);
+        } else {
+          setPlayerProgress(null);
+          setLeaderboardRecords(null);
+          setBestScore({ status: 'ready', score: null, error: null });
+        }
       } else {
         setPlayerProgress(null);
         setLeaderboardRecords(null);
@@ -325,10 +351,10 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     return () => {
       active = false;
     };
-  }, [applyLeaderboardRecords, hydratePlayerProgress, loadBestScore]);
+  }, [applyLeaderboardRecords, hydratePlayerProgress, includeGameData, loadBestScore]);
 
   useEffect(() => {
-    if (account.status !== 'authenticated' || bestScore.status !== 'ready') return;
+    if (!includeGameData || account.status !== 'authenticated' || bestScore.status !== 'ready') return;
 
     const retryPending = () => {
       if (!navigator.onLine) return;
@@ -339,10 +365,10 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     retryPending();
     window.addEventListener('online', retryPending);
     return () => window.removeEventListener('online', retryPending);
-  }, [account, bestScore.status]);
+  }, [account, bestScore.status, includeGameData]);
 
   useEffect(() => {
-    if (account.status !== 'authenticated' || !navigator.onLine) return;
+    if (!includeGameData || account.status !== 'authenticated' || !navigator.onLine) return;
     const pending = readPendingProgress(account.username);
     const retryPending = async () => {
       const current = readPendingProgress(account.username);
@@ -375,7 +401,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     if (Object.keys(pending).length > 0) void retryPending();
     window.addEventListener('online', retryPending);
     return () => window.removeEventListener('online', retryPending);
-  }, [account]);
+  }, [account, includeGameData]);
 
   const value = useMemo<GamePlayerAuthContextValue>(() => ({
     account,
@@ -383,28 +409,48 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     leaderboardRecords,
     playerProgress,
     async createAccount(username, password, avatar) {
-      const session = await registerGamePlayer({ username, password }, avatar);
-      await hydratePlayerProgress(session.username, session.progress, false);
+      const session = includeGameData
+        ? await registerGamePlayer({ username, password }, avatar)
+        : await registerGamePlayerAccount({ username, password }, avatar);
+      if (includeGameData && isFullGamePlayerSession(session)) {
+        await hydratePlayerProgress(session.username, session.progress, false);
+      }
       setAccount({
         status: 'authenticated',
         username: session.username,
         avatar: session.avatar,
         sessionError: false,
       });
-      applyLeaderboardRecords(session.username, session.leaderboardRecords);
-      await loadBestScore(session.username);
+      if (includeGameData && isFullGamePlayerSession(session)) {
+        applyLeaderboardRecords(session.username, session.leaderboardRecords);
+        await loadBestScore(session.username);
+      } else {
+        setPlayerProgress(null);
+        setLeaderboardRecords(null);
+        setBestScore({ status: 'ready', score: null, error: null });
+      }
     },
     async signIn(username, password) {
-      const session = await loginGamePlayer({ username, password });
-      await hydratePlayerProgress(session.username, session.progress, false);
+      const session = includeGameData
+        ? await loginGamePlayer({ username, password })
+        : await loginGamePlayerAccount({ username, password });
+      if (includeGameData && isFullGamePlayerSession(session)) {
+        await hydratePlayerProgress(session.username, session.progress, false);
+      }
       setAccount({
         status: 'authenticated',
         username: session.username,
         avatar: session.avatar,
         sessionError: false,
       });
-      applyLeaderboardRecords(session.username, session.leaderboardRecords);
-      await loadBestScore(session.username);
+      if (includeGameData && isFullGamePlayerSession(session)) {
+        applyLeaderboardRecords(session.username, session.leaderboardRecords);
+        await loadBestScore(session.username);
+      } else {
+        setPlayerProgress(null);
+        setLeaderboardRecords(null);
+        setBestScore({ status: 'ready', score: null, error: null });
+      }
     },
     async updateAvatar(avatar) {
       const session = await saveGamePlayerAvatar(avatar);
@@ -418,7 +464,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     },
     async signOut() {
       await logoutGamePlayer();
-      if (account.status === 'authenticated') {
+      if (includeGameData && account.status === 'authenticated') {
         forgetGamePlayerBestScoreCache(account.username);
       }
       setAccount({ status: 'guest', username: null, avatar: null, sessionError: false });
@@ -550,6 +596,7 @@ export function GamePlayerAuthProvider({ children }: { readonly children: ReactN
     applyLeaderboardRecords,
     bestScore,
     hydratePlayerProgress,
+    includeGameData,
     leaderboardRecords,
     loadBestScore,
     playerProgress,

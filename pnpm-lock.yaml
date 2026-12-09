@@ -17,6 +17,9 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.118.0
         version: 2.118.0
+      '@uiw/react-color-wheel':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/runtime@7.29.10)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       canvas-confetti:
         specifier: ^1.9.4
         version: 1.9.4
@@ -1812,6 +1815,25 @@ packages:
 
   '@types/webxr@0.5.24':
     resolution: {integrity: sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==}
+
+  '@uiw/color-convert@2.10.6':
+    resolution: {integrity: sha512-yCZAe83tzZBzqLUhHLzsrMlfcGvSVMd2KgqeJCtbXInC21YBmOOvwCakjj7ikwFwECEkK0WfmdmhbO77DLMmEw==}
+    peerDependencies:
+      '@babel/runtime': '>=7.19.0'
+
+  '@uiw/react-color-wheel@2.10.6':
+    resolution: {integrity: sha512-x5E3DDLqkvfYwx8tJIfPLHJDBhpTpG50SeBxgABkK8rFywOdgWrZH40Xkxl6Brtt9MQ52owLtsildZ3ZmYEW6w==}
+    peerDependencies:
+      '@babel/runtime': '>=7.19.0'
+      react: '>=16.9.0'
+      react-dom: '>=16.9.0'
+
+  '@uiw/react-drag-event-interactive@2.10.6':
+    resolution: {integrity: sha512-sF/+f4o2PlL23RMpFz1Q5PdBg68NrcDIok+L+zemqDGFa3omsijlizn2BND63+NpsABRBySxO5ysUXUqk4FxIA==}
+    peerDependencies:
+      '@babel/runtime': '>=7.19.0'
+      react: '>=16.9.0'
+      react-dom: '>=16.9.0'
 
   '@vitejs/plugin-react@5.2.0':
     resolution: {integrity: sha512-YmKkfhOAi3wsB1PhJq5Scj3GXMn3WvtQ/JC0xoopuHoXSdmtdStOpFrYaT1kie2YgFBcIe64ROzMYRjCrYOdYw==}
@@ -4244,6 +4266,24 @@ snapshots:
       meshoptimizer: 1.1.1
 
   '@types/webxr@0.5.24': {}
+
+  '@uiw/color-convert@2.10.6(@babel/runtime@7.29.10)':
+    dependencies:
+      '@babel/runtime': 7.29.10
+
+  '@uiw/react-color-wheel@2.10.6(@babel/runtime@7.29.10)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      '@uiw/color-convert': 2.10.6(@babel/runtime@7.29.10)
+      '@uiw/react-drag-event-interactive': 2.10.6(@babel/runtime@7.29.10)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
+
+  '@uiw/react-drag-event-interactive@2.10.6(@babel/runtime@7.29.10)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
 
   '@vitejs/plugin-react@5.2.0(vite@7.3.7(@types/node@25.9.9)(jiti@2.7.0)(lightningcss@1.32.0))':
     dependencies:

@@ -136,6 +136,12 @@ async function click(testId: string) {
   await act(async () => button.click());
 }
 
+async function clickDocument(testId: string) {
+  const button = document.body.querySelector<HTMLButtonElement>(`[data-testid="${testId}"]`);
+  if (!button) throw new Error(`Missing button: ${testId}`);
+  await act(async () => button.click());
+}
+
 function SessionProbe({ onSession }: { onSession: (value: ReturnType<typeof useLeadershipSession>) => void }) {
   const session = useLeadershipSession();
   onSession(session);
@@ -269,6 +275,12 @@ describe('Leadership dashboard and session flows', () => {
     await mount(createElement(LeadershipDashboard));
     await settle();
     await click('logout');
+    expect(document.body.querySelector('[role="alertdialog"]')).not.toBeNull();
+    expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(
+      '/api/admin/auth/logout',
+      expect.anything(),
+    );
+    await clickDocument('confirm-logout');
     await settle();
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
@@ -277,6 +289,25 @@ describe('Leadership dashboard and session flows', () => {
     );
     expect(mockRouter.navigations).toContain('/leadership');
     expect(container?.querySelector('[data-testid="leadership-dashboard"]')).toBeNull();
+  });
+
+  it('does not log out when the logout confirmation is cancelled', async () => {
+    vi.mocked(fetch).mockImplementation(async (input) => {
+      if (String(input).includes('/auth/session')) return response({ authenticated: true });
+      if (String(input).includes('/auth/logout')) return response({});
+      throw new Error(`Unexpected request: ${String(input)}`);
+    });
+
+    await mount(createElement(LeadershipDashboard));
+    await settle();
+    await click('logout');
+    await clickDocument('cancel-logout');
+
+    expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(
+      '/api/admin/auth/logout',
+      expect.anything(),
+    );
+    expect(mockRouter.navigations).not.toContain('/leadership');
   });
 
   it('LEAD-08 removes a fragment token before exchanging it and authenticates on success', async () => {

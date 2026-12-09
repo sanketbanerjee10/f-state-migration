@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { InteractiveMapEditor } from '../components/InteractiveMapEditor';
+import { InteractiveMapEditor } from '../components/interactive-map/InteractiveMapEditor';
 import { LanguageSelector } from '../components/LanguageSelector';
 import { MapImageDownloadButton } from '../components/MapImageDownloadButton';
 import { MapShareButton } from '../components/MapShareButton';

@@ -7,6 +7,7 @@ import { PageLoader } from '../components/PageLoader';
 import { AllianceManagementSection } from '../components/dashboard/AllianceManagementSection';
 import { TierThresholdsSection } from '../components/dashboard/TierThresholdsSection';
 import { PageHeader } from '../components/PageHeader';
+import { LogoutConfirmation } from '../components/LogoutConfirmation';
 
 export function LeadershipSettings() {
   const { t } = useTranslation();
@@ -56,14 +57,18 @@ export function LeadershipSettings() {
         title={t('pages.leadership.settingsAndConfig')}
         description={t('pages.leadership.settingsDescription')}
         actions={
-          <button
+          <LogoutConfirmation
+            confirmLabel={t('pages.leadership.signOut')}
+            onConfirm={() => { void handleLogout(); }}
+          >
+            <button
               className="button button-quiet"
               type="button"
-              onClick={handleLogout}
               data-testid="logout"
             >
               <LogOut size={15} /> {t('pages.leadership.signOut')}
-          </button>
+            </button>
+          </LogoutConfirmation>
         }
       />
 

@@ -7,10 +7,16 @@ export function MapImageDownloadButton({
   canvasRef,
   legendRef,
   exportCanvasRef,
+  buttonLabel,
+  className,
+  onDownloaded,
 }: {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   legendRef: RefObject<HTMLElement | null>;
   exportCanvasRef: RefObject<(() => HTMLCanvasElement | null) | null>;
+  buttonLabel?: string;
+  className?: string;
+  onDownloaded?: () => void;
 }) {
   const { t } = useTranslation();
   const downloadImage = () => {
@@ -109,6 +115,7 @@ export function MapImageDownloadButton({
         anchor.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 0);
         toast.success(t('pages.leadership.map.downloadImageSuccess'));
+        onDownloaded?.();
       }, 'image/png');
     } catch {
       toast.error(t('pages.leadership.map.downloadImageFailed'));
@@ -118,12 +125,15 @@ export function MapImageDownloadButton({
   return (
     <button
       type="button"
-      className="button button-secondary language-selector-companion map-image-download"
+      className={className
+        ? `button button-secondary ${className}`
+        : 'button button-secondary language-selector-companion map-image-download'}
       aria-label={t('pages.leadership.map.downloadImage')}
       title={t('pages.leadership.map.downloadImage')}
       onClick={downloadImage}
     >
       <Download size={16} aria-hidden="true" />
+      {buttonLabel && <span>{buttonLabel}</span>}
     </button>
   );
 }

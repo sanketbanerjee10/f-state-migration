@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { LogOut, Map, Settings, X } from 'lucide-react';
 import { PageHeader } from '../PageHeader';
+import { LogoutConfirmation } from '../LogoutConfirmation';
 
 interface DashboardHeaderProps {
   userEmail?: string;
@@ -44,7 +45,7 @@ export function DashboardHeader({
           ) : (
             <>
               <Link
-                href="/leadership/map"
+                href="/map/editor"
                 className="button button-quiet"
                 data-testid="nav-map"
                 title={t('pages.leadership.map.title')}
@@ -65,14 +66,18 @@ export function DashboardHeader({
           )
         }
         actions={
-          <button
-            className="button button-quiet"
-            type="button"
-            onClick={onLogout}
-            data-testid="logout"
+          <LogoutConfirmation
+            confirmLabel={t('pages.leadership.signOut')}
+            onConfirm={onLogout}
           >
-            <LogOut size={15} /> {t('pages.leadership.signOut')}
-          </button>
+            <button
+              className="button button-quiet"
+              type="button"
+              data-testid="logout"
+            >
+              <LogOut size={15} /> {t('pages.leadership.signOut')}
+            </button>
+          </LogoutConfirmation>
         }
       />
 

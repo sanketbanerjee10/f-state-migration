@@ -1,0 +1,53 @@
+import type { ReactElement } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
+interface LogoutConfirmationProps {
+  children: ReactElement;
+  confirmLabel: string;
+  onConfirm: () => void;
+}
+
+export function LogoutConfirmation({
+  children,
+  confirmLabel,
+  onConfirm,
+}: LogoutConfirmationProps) {
+  const { t } = useTranslation();
+
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t('common.confirmations.signOutTitle')}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t('common.confirmations.signOutDescription')}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel className="button button-secondary" data-testid="cancel-logout">
+            {t('common.actions.cancel')}
+          </AlertDialogCancel>
+          <AlertDialogAction
+            className="button button-primary"
+            data-testid="confirm-logout"
+            onClick={onConfirm}
+          >
+            {confirmLabel}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}

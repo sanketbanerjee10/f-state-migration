@@ -40,6 +40,12 @@ export interface GamePlayerSession {
   leaderboardRecords: GamePlayerLeaderboardRecords;
 }
 
+export interface GamePlayerAccountSession {
+  authenticated: true;
+  username: string;
+  avatar: GamePlayerAvatar;
+}
+
 export interface GamePlayerProgress {
   campaign: LevelCampaignProgress;
   siege: SiegeProgress;
@@ -217,6 +223,17 @@ export async function registerGamePlayer(
   });
 }
 
+export async function registerGamePlayerAccount(
+  credentials: GamePlayerCredentials,
+  avatar: GamePlayerAvatar,
+): Promise<GamePlayerAccountSession> {
+  return customFetch<GamePlayerAccountSession>('/api/game/account/register?scope=account', {
+    method: 'POST',
+    skipAuthToken: true,
+    body: JSON.stringify({ ...credentials, avatar }),
+  });
+}
+
 export async function checkGamePlayerUsernameAvailability(
   username: string,
   options?: CustomFetchOptions,
@@ -242,6 +259,16 @@ export async function loginGamePlayer(
   });
 }
 
+export async function loginGamePlayerAccount(
+  credentials: GamePlayerCredentials,
+): Promise<GamePlayerAccountSession> {
+  return customFetch<GamePlayerAccountSession>('/api/game/account/login?scope=account', {
+    method: 'POST',
+    skipAuthToken: true,
+    body: JSON.stringify(credentials),
+  });
+}
+
 export async function getGamePlayerSession(
   options?: CustomFetchOptions,
 ): Promise<GamePlayerSession | { authenticated: false }> {
@@ -250,6 +277,19 @@ export async function getGamePlayerSession(
     method: 'GET',
     skipAuthToken: true,
   });
+}
+
+export async function getGamePlayerAccountSession(
+  options?: CustomFetchOptions,
+): Promise<GamePlayerAccountSession | { authenticated: false }> {
+  return customFetch<GamePlayerAccountSession | { authenticated: false }>(
+    '/api/game/account/session?scope=account',
+    {
+      ...options,
+      method: 'GET',
+      skipAuthToken: true,
+    },
+  );
 }
 
 export async function saveGamePlayerAvatar(

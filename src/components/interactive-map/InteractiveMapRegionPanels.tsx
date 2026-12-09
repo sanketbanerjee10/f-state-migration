@@ -1,0 +1,161 @@
+import { ChevronDown, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { City } from '@/lib/interactiveMapData';
+import type { MapViewMode } from '@/lib/mapAssignments';
+
+interface SelectedRegionPanelProps {
+  regionName: string;
+  city?: City;
+  viewingAllianceTag: string | null;
+  mapMode: MapViewMode;
+  initialAllianceName: string;
+  finalAllianceName: string;
+  currentAllianceName: string;
+  onClose: () => void;
+}
+
+export function SelectedRegionPanel({
+  regionName,
+  city,
+  viewingAllianceTag,
+  mapMode,
+  initialAllianceName,
+  finalAllianceName,
+  currentAllianceName,
+  onClose,
+}: SelectedRegionPanelProps) {
+  const { t } = useTranslation();
+
+  return (
+    <section
+      className={`map-selected-region${viewingAllianceTag ? ' map-selected-region-with-alliance' : ''}`}
+      aria-live="polite"
+      data-testid="map-selected-region"
+    >
+      <div className="map-selected-region-heading">
+        <h2>{regionName}</h2>
+        <button
+          type="button"
+          className="map-assignment-close"
+          aria-label={t('common.actions.close')}
+          onClick={onClose}
+        >
+          <X size={14} />
+        </button>
+      </div>
+      {city && (
+        <p data-testid="map-selected-city-coordinates">
+          {t('pages.leadership.map.coordinates', {
+            x: city.x.toFixed(1),
+            y: city.y.toFixed(1),
+          })}
+        </p>
+      )}
+      {mapMode === 'both' ? (
+        <>
+          <p>{t('pages.leadership.map.assignmentModes.initial')}: {initialAllianceName}</p>
+          <p>{t('pages.leadership.map.assignmentModes.final')}: {finalAllianceName}</p>
+        </>
+      ) : (
+        <p>{t('pages.leadership.map.alliance')}: {currentAllianceName}</p>
+      )}
+    </section>
+  );
+}
+
+interface AllianceSummaryPanelProps {
+  tag: string | null;
+  label: string;
+  color: string;
+  isMobile: boolean;
+  expanded: boolean;
+  contentId: string;
+  levels: [number, number][];
+  regionCount: number;
+  onToggleExpanded: () => void;
+  onOpenDetails: () => void;
+  onClose: () => void;
+}
+
+export function AllianceSummaryPanel({
+  tag,
+  label,
+  color,
+  isMobile,
+  expanded,
+  contentId,
+  levels,
+  regionCount,
+  onToggleExpanded,
+  onOpenDetails,
+  onClose,
+}: AllianceSummaryPanelProps) {
+  const { t } = useTranslation();
+  if (!tag) return null;
+
+  return (
+    <section
+      className={`map-alliance-summary${isMobile && !expanded ? ' map-alliance-summary-collapsed' : ''}`}
+      aria-live="polite"
+      data-testid="map-alliance-summary"
+      style={{ borderLeftColor: color }}
+    >
+      <div className="map-alliance-summary-heading">
+        {isMobile ? (
+          <button
+            type="button"
+            className="map-alliance-summary-toggle"
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            onClick={onToggleExpanded}
+          >
+            <span className="map-color-dot" style={{ background: color }} />
+            <h2>{label}</h2>
+            <ChevronDown className="map-alliance-summary-chevron" size={15} aria-hidden="true" />
+          </button>
+        ) : (
+          <div className="map-alliance-summary-toggle">
+            <span className="map-color-dot" style={{ background: color }} />
+            <h2>{label}</h2>
+          </div>
+        )}
+        <button
+          type="button"
+          className="map-assignment-close"
+          aria-label={t('common.actions.close')}
+          onClick={onClose}
+        >
+          <X size={14} />
+        </button>
+      </div>
+      <div
+        className="map-alliance-summary-accordion"
+        id={contentId}
+        aria-hidden={isMobile && !expanded}
+        inert={isMobile && !expanded}
+      >
+        <div className="map-alliance-summary-accordion-inner">
+          {levels.length ? (
+            <div className="map-alliance-levels">
+              {levels.map(([level, count]) => (
+                <div className="map-alliance-level" key={level}>
+                  <span>{t('pages.leadership.map.level')} {level}</span>
+                  <strong>{count}</strong>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="map-alliance-summary-empty">
+              {t('pages.leadership.map.noAssignedRegions')}
+            </p>
+          )}
+          {regionCount > 0 && (
+            <button type="button" className="map-alliance-more-detail" onClick={onOpenDetails}>
+              {t('pages.leadership.map.moreDetail')}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

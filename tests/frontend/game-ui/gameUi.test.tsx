@@ -1099,6 +1099,39 @@ describe('game UI scenarios', () => {
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
+  it('uses account-only auth on the map without requesting game records, progress, or best score', async () => {
+    const fetchMock = vi.fn((url: string) => Promise.resolve(new Response(
+      JSON.stringify(url === '/api/game/account/session?scope=account'
+        ? { authenticated: false }
+        : {
+          authenticated: true,
+          username: 'MapPlayer',
+          avatar: testAvatar,
+        }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    )));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await render(
+      <GamePlayerAuthProvider includeGameData={false}>
+        <SignInControl />
+      </GamePlayerAuthProvider>,
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith(
+      '/api/game/account/session?scope=account',
+      expect.anything(),
+    ));
+    await clickButton('Sign in NewPlayer');
+
+    await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
+      '/api/game/account/login?scope=account',
+    ));
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/game/account/session?scope=account',
+      '/api/game/account/login?scope=account',
+    ]);
+  });
+
   it('does not serialize the pause-menu click event into the URL when returning to the main menu', async () => {
     await mountGame();
     await clickButton('Start survival');

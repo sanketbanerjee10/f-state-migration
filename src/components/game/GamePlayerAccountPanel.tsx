@@ -4,6 +4,7 @@ import { Check, ChevronLeft, CircleHelp, Eye, EyeOff, LoaderCircle, X } from 'lu
 import { toast } from 'sonner';
 import { ApiError } from '@/lib/api-client/custom-fetch';
 import { checkGamePlayerUsernameAvailability } from '@/lib/gameApi';
+import { LogoutConfirmation } from '@/components/LogoutConfirmation';
 import {
   createDefaultGamePlayerAvatar,
   getGamePlayerAvatarBackground,
@@ -226,14 +227,18 @@ export function GamePlayerAccountPanel({
               </div>
             </section>
           )}
-          <button
-            className="game-menu-primary"
-            type="button"
-            onClick={() => void logout()}
-            disabled={isPending}
+          <LogoutConfirmation
+            confirmLabel={t('game.account.signOut')}
+            onConfirm={() => { void logout(); }}
           >
-            {isPending ? t('game.account.signingOut') : t('game.account.signOut')}
-          </button>
+            <button
+              className="game-menu-primary"
+              type="button"
+              disabled={isPending}
+            >
+              {isPending ? t('game.account.signingOut') : t('game.account.signOut')}
+            </button>
+          </LogoutConfirmation>
         </div>
       ) : (
         <>

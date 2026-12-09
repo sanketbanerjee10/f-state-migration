@@ -2,39 +2,21 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
-  type ChangeEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import {
-  ChevronDown,
-  Crosshair,
-  Download,
-  Search,
-  Upload,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { toast } from 'sonner';
 import {
   createInitialMap,
-  parseMapData,
   type City,
   type MapExport,
   type Point,
   type Region,
-  validateMapData,
 } from '@/lib/interactiveMapData';
 import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -53,16 +35,56 @@ import {
   type RegionAllianceAssignment,
 } from '@/lib/mapAssignments';
 import { constrainMapPan } from '@/lib/mapViewport';
+import { InteractiveMapSidebar } from './InteractiveMapSidebar';
+import { InteractiveMapViewControls } from './InteractiveMapViewControls';
+import {
+  AllianceSummaryPanel,
+  SelectedRegionPanel,
+} from './InteractiveMapRegionPanels';
+import {
+  InteractiveMapAllianceDialog,
+  InteractiveMapAllianceDeleteConfirmation,
+  InteractiveMapAllianceDetailsDialog,
+} from './InteractiveMapAllianceDialogs';
+import { InteractiveMapAssignmentPopup } from './InteractiveMapAssignmentPopup';
+import type {
+  PersonalMapAllianceInput,
+  PersonalMapAssignment,
+  PersonalMapAssignmentStage,
+  PersonalMapData,
+} from '@/lib/personalMapApi';
+import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
+import {
+  normalizePersonalAllianceName,
+  normalizePersonalAllianceTag,
+  validatePersonalAllianceDrafts,
+} from '@/lib/personalMapValidation';
+import { getPersonalMapAllianceTag } from '@/lib/personalMapApi';
 
 type Selection = { id: string } | null;
 type DragState = { startX: number; startY: number; panX: number; panY: number } | null;
 type AssignmentPopup = { regionId: string; x: number; y: number; mapPoint: Point } | null;
+export type PersonalMapSaveState = 'idle' | 'saving' | 'saved' | 'error';
+
+export interface PersonalMapToolbarSaveAction {
+  state: PersonalMapSaveState;
+  disabled: boolean;
+  save: () => void;
+}
 
 const MIN_MAP_ZOOM = 0.75;
 const MAX_MAP_ZOOM = 3;
 const MAP_ZOOM_BUTTON_STEP = 0.05;
+const AUTO_SAVE_INDICATOR_MINIMUM_MS = 2_000;
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 const MAP_LEGEND_QUERY_PARAM = 'legend';
+
+async function keepAutoSaveIndicatorVisible(startedAt: number): Promise<void> {
+  const remaining = AUTO_SAVE_INDICATOR_MINIMUM_MS - (Date.now() - startedAt);
+  if (remaining > 0) {
+    await new Promise<void>((resolve) => window.setTimeout(resolve, remaining));
+  }
+}
 
 interface PinchState {
   startDistance: number;
@@ -72,15 +94,6 @@ interface PinchState {
 
 function clampMapZoom(zoom: number): number {
   return Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, zoom));
-}
-
-const cloneMap = (data: MapExport): MapExport => JSON.parse(JSON.stringify(data)) as MapExport;
-
-function assignmentsForRegions(regions: MapExport['regions']): RegionAllianceAssignment[] {
-  return regions.map((region) => ({
-    regionId: region.id,
-    allianceTag: region.allianceId,
-  }));
 }
 
 function getRegionPrimaryCity(region: Region, cities: City[]): City | undefined {
@@ -360,35 +373,99 @@ function darkenAllianceColor(color: string): string {
   return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
 }
 
+export interface InteractiveMapEditorProps {
+  readOnly?: boolean;
+  canvasRef?: RefObject<HTMLCanvasElement | null>;
+  legendRef?: RefObject<HTMLElement | null>;
+  exportCanvasRef?: RefObject<(() => HTMLCanvasElement | null) | null>;
+  personalMap?: PersonalMapData;
+  localOnly?: boolean;
+  localDraftDirty?: boolean;
+  onSavePersonalAssignments?: (
+    stage: PersonalMapAssignmentStage,
+    assignments: PersonalMapAssignment[],
+  ) => Promise<void>;
+  onSaveActionChange?: (action: PersonalMapToolbarSaveAction | null) => void;
+  onSaveLocalDraft?: () => Promise<void>;
+  onLocalDraftChange?: () => void;
+  onAddPersonalAlliance?: (alliance: PersonalMapAllianceInput) => Promise<void>;
+  onUpdatePersonalAlliance?: (
+    allianceId: string,
+    alliance: PersonalMapAllianceInput,
+  ) => Promise<void>;
+  onDeletePersonalAlliance?: (allianceId: string) => Promise<void>;
+}
+
 export function InteractiveMapEditor({
   readOnly = false,
   canvasRef: externalCanvasRef,
   legendRef,
   exportCanvasRef,
-}: {
-  readOnly?: boolean;
-  canvasRef?: RefObject<HTMLCanvasElement | null>;
-  legendRef?: RefObject<HTMLElement | null>;
-  exportCanvasRef?: RefObject<(() => HTMLCanvasElement | null) | null>;
-}) {
+  personalMap,
+  localOnly = false,
+  localDraftDirty = false,
+  onSavePersonalAssignments,
+  onSaveActionChange,
+  onSaveLocalDraft,
+  onLocalDraftChange,
+  onAddPersonalAlliance,
+  onUpdatePersonalAlliance,
+  onDeletePersonalAlliance,
+}: InteractiveMapEditorProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const queryClient = useQueryClient();
-  const alliancesQuery = useCachedActiveAlliances();
+  const isPersonalMap = personalMap !== undefined;
+  const alliancesQuery = useCachedActiveAlliances(!isPersonalMap);
+  const allianceData = useMemo(() => personalMap
+    ? personalMap.alliances.map((alliance, index) => ({
+      id: index + 1,
+      tag: alliance.id,
+      name: `${alliance.tag} · ${alliance.name}`,
+      color: alliance.color,
+    }))
+    : alliancesQuery.data, [alliancesQuery.data, personalMap?.alliances]);
+  const isAllianceLoading = !isPersonalMap && alliancesQuery.isLoading;
+  const isAllianceError = !isPersonalMap && alliancesQuery.isError;
   const getAllianceColor = useCallback((tag: string, fallback = '#718096') =>
-    alliancesQuery.data?.find((alliance) => alliance.tag === tag)?.color ?? fallback,
-  [alliancesQuery.data]);
+    allianceData?.find((alliance) => alliance.tag === tag)?.color ?? fallback,
+  [allianceData]);
   const mapAssignmentsQuery = useQuery({
     ...getMapAssignmentsQueryOptions(readOnly),
     queryFn: ({ signal }) => readOnly
       ? getCachedPublicMapAssignments(signal)
       : getMapAssignments(signal),
+    enabled: !isPersonalMap,
   });
+  const mapAssignmentsData = personalMap
+    ? {
+      initialAssignments: personalMap.initialAssignments.map(({ regionId, allianceId }) => ({
+        regionId,
+        allianceTag: allianceId,
+      })),
+      finalAssignments: personalMap.finalAssignments.map(({ regionId, allianceId }) => ({
+        regionId,
+        allianceTag: allianceId,
+      })),
+    }
+    : mapAssignmentsQuery.data;
+  const mapAssignmentsLoaded = isPersonalMap || mapAssignmentsQuery.isSuccess;
+  const mapAssignmentsLoading = !isPersonalMap && mapAssignmentsQuery.isLoading;
+  const mapAssignmentsError = !isPersonalMap && mapAssignmentsQuery.isError && !mapAssignmentsQuery.data;
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = externalCanvasRef ?? internalCanvasRef;
   const stageRef = useRef<HTMLDivElement>(null);
-  const importRef = useRef<HTMLInputElement>(null);
-  const [data, setData] = useState<MapExport>(() => createInitialMap());
+  const [data, setData] = useState<MapExport>(() => {
+    const map = createInitialMap();
+    return personalMap
+      ? {
+        ...map,
+        alliances: personalMap.alliances.map(({ id, color }) => ({ id, color })),
+        regions: map.regions.map((region) => ({ ...region, allianceId: null })),
+        cities: map.cities.map((city) => ({ ...city, allianceId: null })),
+      }
+      : map;
+  });
   const [mapMode, setMapMode] = useState<MapViewMode>(() => {
     const requestedMode = new URLSearchParams(window.location.search).get(MAP_MODE_QUERY_PARAM);
     return requestedMode === 'initial' || requestedMode === 'final' || requestedMode === 'both'
@@ -417,8 +494,25 @@ export function InteractiveMapEditor({
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
   const [drag, setDrag] = useState<DragState>(null);
   const [cursorPosition, setCursorPosition] = useState<Point | null>(null);
-  const [mapSaveState, setMapSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [mapSaveState, setMapSaveState] = useState<PersonalMapSaveState>('idle');
   const [mapSaveError, setMapSaveError] = useState<string | null>(null);
+  const [dirtyStages, setDirtyStages] = useState<Set<MapAssignmentStage>>(() => new Set());
+  const dirtyStagesRef = useRef(new Set<MapAssignmentStage>());
+  const assignmentSetsRef = useRef(assignmentSets);
+  const localDraftDirtyRef = useRef(localDraftDirty);
+  const assignmentVersionsRef = useRef<Record<MapAssignmentStage, number>>({ initial: 0, final: 0 });
+  const savePromiseRef = useRef<Promise<void> | null>(null);
+  const saveQueueRef = useRef(new SerializedSaveQueue());
+  const [allianceDialog, setAllianceDialog] = useState<{
+    allianceId: string | null;
+    tag: string;
+    name: string;
+    color: string;
+  } | null>(null);
+  const [allianceDialogError, setAllianceDialogError] = useState<string | null>(null);
+  const [allianceDialogBusy, setAllianceDialogBusy] = useState(false);
+  const [isAllianceDeleteConfirmationOpen, setIsAllianceDeleteConfirmationOpen] = useState(false);
+  const [allianceActionError, setAllianceActionError] = useState<string | null>(null);
   const mapAssignmentsLoadedRef = useRef(false);
   const cursorPositionRef = useRef<Point | null>(null);
   const cursorUpdateFrameRef = useRef<number | null>(null);
@@ -431,6 +525,10 @@ export function InteractiveMapEditor({
   const zoomHoldActiveRef = useRef(false);
   const zoomButtonDidRepeatRef = useRef(false);
 
+  useEffect(() => {
+    localDraftDirtyRef.current = localDraftDirty;
+  }, [localDraftDirty]);
+
   const mapSaveMutation = useMutation({
     mutationFn: replaceMapAssignments,
     onSuccess: (response) => {
@@ -441,6 +539,10 @@ export function InteractiveMapEditor({
         initial: new Map(response.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
         final: new Map(response.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
       });
+      assignmentSetsRef.current = {
+        initial: new Map(response.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+        final: new Map(response.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+      };
       setMapSaveError(null);
       setMapSaveState('saved');
     },
@@ -449,6 +551,97 @@ export function InteractiveMapEditor({
       setMapSaveState('error');
     },
   });
+  const saveDirtyPersonalAssignments = useCallback(async (isAutoSave = false) => {
+    const hasLocalDraftChanges = localOnly && localDraftDirtyRef.current;
+    if (!isPersonalMap || (dirtyStagesRef.current.size === 0 && !hasLocalDraftChanges)) return;
+    if (savePromiseRef.current) return savePromiseRef.current;
+
+    const task = (async () => {
+      const startedAt = Date.now();
+      setMapSaveState('saving');
+      setMapSaveError(null);
+      try {
+        while (dirtyStagesRef.current.size > 0) {
+          const stage = dirtyStagesRef.current.values().next().value as MapAssignmentStage | undefined;
+          if (!stage) break;
+          if (!onSavePersonalAssignments) {
+            throw new Error(t('personalMap.saveUnavailable'));
+          }
+          const version = assignmentVersionsRef.current[stage];
+          const assignments = [...assignmentSetsRef.current[stage]].flatMap(([regionId, allianceId]) =>
+            allianceId ? [{ regionId, allianceId }] : []);
+          await saveQueueRef.current.enqueue(() => onSavePersonalAssignments(stage, assignments));
+          if (assignmentVersionsRef.current[stage] === version) {
+            dirtyStagesRef.current.delete(stage);
+          }
+          setDirtyStages(new Set(dirtyStagesRef.current));
+        }
+        if (localOnly) {
+          if (!onSaveLocalDraft) throw new Error(t('personalMap.saveUnavailable'));
+          await onSaveLocalDraft();
+          localDraftDirtyRef.current = false;
+        }
+        if (isAutoSave) await keepAutoSaveIndicatorVisible(startedAt);
+        setMapSaveState(
+          dirtyStagesRef.current.size === 0 && !(localOnly && localDraftDirtyRef.current)
+            ? 'saved'
+            : 'idle',
+        );
+      } catch (error) {
+        const message = error instanceof Error ? error.message : t('pages.leadership.map.savedMapSaveFailed');
+        setMapSaveError(message);
+        toast.error(t('personalMap.autoSaveFailed'), { description: message });
+        if (isAutoSave) await keepAutoSaveIndicatorVisible(startedAt);
+        setMapSaveState('error');
+      }
+    })();
+
+    savePromiseRef.current = task;
+    try {
+      await task;
+    } finally {
+      if (savePromiseRef.current === task) savePromiseRef.current = null;
+    }
+  }, [isPersonalMap, localOnly, onSaveLocalDraft, onSavePersonalAssignments, t]);
+
+  useEffect(() => {
+    if (!isPersonalMap) return;
+    const intervalId = window.setInterval(() => {
+      if (dirtyStagesRef.current.size > 0 || (localOnly && localDraftDirtyRef.current)) {
+        void saveDirtyPersonalAssignments(true);
+      }
+    }, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, [isPersonalMap, localOnly, saveDirtyPersonalAssignments]);
+
+  useEffect(() => {
+    if (dirtyStages.size === 0 && !(localOnly && localDraftDirty)) return;
+    const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    return () => window.removeEventListener('beforeunload', warnBeforeUnload);
+  }, [dirtyStages, localDraftDirty, localOnly]);
+
+  useEffect(() => {
+    if (localOnly && localDraftDirty) setMapSaveState('idle');
+  }, [localDraftDirty, localOnly]);
+
+  useEffect(() => {
+    if (!personalMap) return;
+    const alliances = personalMap.alliances.map(({ id, color }) => ({ id, color }));
+    setData((current) => {
+      if (
+        current.alliances.length === alliances.length
+        && current.alliances.every((alliance, index) =>
+          alliance.id === alliances[index]?.id && alliance.color === alliances[index]?.color)
+      ) {
+        return current;
+      }
+      return { ...current, alliances };
+    });
+  }, [personalMap?.alliances]);
 
   const getView = useCallback(() => {
     const canvas = canvasRef.current;
@@ -636,7 +829,9 @@ export function InteractiveMapEditor({
       const isAllianceHighlighted = (mapMode === 'both'
         ? initialAllianceTag === viewingAllianceTag || finalAllianceTag === viewingAllianceTag
         : allianceTag === viewingAllianceTag) && viewingAllianceTag !== null;
-      const isUnassignedLevelHighlighted = allianceTag === null &&
+      const isUnassignedLevelHighlighted = (mapMode === 'both'
+        ? isUnassignedInBothStages(region.id, assignmentSets.initial, assignmentSets.final)
+        : allianceTag === null) &&
         highlightedUnassignedLevel !== null &&
         getRegionLevel(region, data.cities) === highlightedUnassignedLevel;
       ctx.beginPath();
@@ -675,6 +870,22 @@ export function InteractiveMapEditor({
           ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
           ctx.lineWidth = 5 / view.scale;
           ctx.shadowColor = highlightColor;
+          ctx.shadowBlur = 28;
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (isUnassignedLevelHighlighted) {
+          ctx.save();
+          ctx.beginPath();
+          region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+          ctx.closePath();
+          ctx.fillStyle = '#00aeff';
+          ctx.globalAlpha = allianceGlowPulse * 0.22;
+          ctx.fill();
+          ctx.globalAlpha = allianceGlowPulse;
+          ctx.strokeStyle = isSelected ? '#7dd3fc' : '#ffffff';
+          ctx.lineWidth = 5 / view.scale;
+          ctx.shadowColor = '#00aaff';
           ctx.shadowBlur = 28;
           ctx.stroke();
           ctx.restore();
@@ -719,8 +930,14 @@ export function InteractiveMapEditor({
       const region = getCityRegion(city.regionId, city.id, data.regions, data.cities);
       let allianceTagLabel: string | undefined;
       if (region && city.level !== undefined) {
-        const initialTag = assignmentSets.initial.get(region.id) ?? null;
-        const finalTag = assignmentSets.final.get(region.id) ?? null;
+        const initialTag = getPersonalMapAllianceTag(
+          assignmentSets.initial.get(region.id) ?? null,
+          personalMap?.alliances ?? [],
+        );
+        const finalTag = getPersonalMapAllianceTag(
+          assignmentSets.final.get(region.id) ?? null,
+          personalMap?.alliances ?? [],
+        );
         if (mapMode === 'initial') {
           allianceTagLabel = initialTag ?? undefined;
         } else if (mapMode === 'final') {
@@ -741,7 +958,7 @@ export function InteractiveMapEditor({
         allianceTagFontSize,
       );
     }
-  }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, selection, t, viewingAllianceTag, zoom]);
+  }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, personalMap?.alliances, selection, t, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -773,7 +990,10 @@ export function InteractiveMapEditor({
   }, []);
 
   useEffect(() => {
-    if (!viewingAllianceTag || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      (!viewingAllianceTag && highlightedUnassignedLevel === null)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return;
     let frameId = 0;
     const animate = () => {
       redraw();
@@ -781,7 +1001,7 @@ export function InteractiveMapEditor({
     };
     frameId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [redraw, viewingAllianceTag]);
+  }, [highlightedUnassignedLevel, redraw, viewingAllianceTag]);
 
   useEffect(() => {
     const observer = new ResizeObserver(() => {
@@ -793,13 +1013,15 @@ export function InteractiveMapEditor({
   }, [constrainPan, redraw, zoom]);
 
   useEffect(() => {
-    if (!mapAssignmentsQuery.isSuccess || mapAssignmentsLoadedRef.current) return;
+    if (!mapAssignmentsLoaded || !mapAssignmentsData || mapAssignmentsLoadedRef.current) return;
     mapAssignmentsLoadedRef.current = true;
-    setAssignmentSets({
-      initial: new Map(mapAssignmentsQuery.data.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
-      final: new Map(mapAssignmentsQuery.data.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
-    });
-  }, [mapAssignmentsQuery.data, mapAssignmentsQuery.isSuccess]);
+    const nextSets = {
+      initial: new Map(mapAssignmentsData.initialAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+      final: new Map(mapAssignmentsData.finalAssignments.map(({ regionId, allianceTag }) => [regionId, allianceTag])),
+    };
+    assignmentSetsRef.current = nextSets;
+    setAssignmentSets(nextSets);
+  }, [mapAssignmentsData, mapAssignmentsLoaded]);
 
   useEffect(() => () => {
     if (cursorUpdateFrameRef.current !== null) {
@@ -821,12 +1043,6 @@ export function InteractiveMapEditor({
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [assignmentPopup, dismissAssignment]);
 
-  const fitMap = () => {
-    zoomRef.current = 1;
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  };
-
   const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     updateCursorPosition(event.clientX, event.clientY, event.currentTarget);
 
@@ -846,7 +1062,7 @@ export function InteractiveMapEditor({
       const mapPoint = screenToMap(event.clientX, event.clientY);
       const region = hitTest(mapPoint);
       setSelection(region);
-      if (region && mapAssignmentsQuery.isSuccess && stageRef.current) {
+      if (region && mapAssignmentsLoaded && stageRef.current) {
         const bounds = stageRef.current.getBoundingClientRect();
         const popupWidth = Math.min(256, bounds.width - 16);
         const popupHeight = Math.min(360, bounds.height - 16);
@@ -996,11 +1212,31 @@ export function InteractiveMapEditor({
     ? getRegionLevel(selectedRegion, data.cities)
     : undefined;
   const selectedAlliance = selectedRegion?.allianceId
-    ? alliancesQuery.data?.find((alliance) => alliance.tag === selectedRegion.allianceId)
+    ? allianceData?.find((alliance) => alliance.tag === selectedRegion.allianceId)
     : undefined;
+  const selectedRegionName = selectedRegionCity && selectedRegionLevel !== undefined
+    ? t('pages.leadership.map.levelCity', {
+      level: selectedRegionLevel,
+      city: selectedRegionCity.name,
+    })
+    : selectedRegionCity?.name ?? (selectedRegion ? regionDisplayName(selectedRegion.name, t) : '');
+  const currentAllianceName = selectedRegion?.allianceId === null
+    ? t('pages.leadership.map.unassigned')
+    : isPersonalMap
+      ? selectedAlliance?.name ?? t('pages.leadership.map.unassigned')
+      : `${selectedRegion?.allianceId} ${selectedAlliance?.name ?? selectedRegion?.allianceId}`;
   const viewingAlliance = viewingAllianceTag
-    ? alliancesQuery.data?.find((alliance) => alliance.tag === viewingAllianceTag)
+    ? allianceData?.find((alliance) => alliance.tag === viewingAllianceTag)
     : undefined;
+  const viewingAllianceLabel = viewingAlliance
+    ? isPersonalMap ? viewingAlliance.name : `${viewingAlliance.tag} ${viewingAlliance.name}`
+    : isPersonalMap ? '' : viewingAllianceTag;
+  const getAssignmentDisplayName = (allianceId: string | null) => {
+    if (!allianceId) return t('pages.leadership.map.unassigned');
+    const alliance = allianceData?.find((item) => item.tag === allianceId);
+    if (isPersonalMap) return alliance?.name ?? t('pages.leadership.map.unassigned');
+    return alliance ? `${alliance.tag} ${alliance.name}` : allianceId;
+  };
   const viewingAllianceRegions = viewingAllianceTag
     ? data.regions
       .filter((region) => assignmentSets.final.get(region.id) === viewingAllianceTag)
@@ -1029,6 +1265,21 @@ export function InteractiveMapEditor({
   }
   const viewingAllianceBuffTotalEntries = Object.entries(viewingAllianceBuffTotals)
     .filter(([, percent]) => percent > 0) as [CityCaptureBuffType, number][];
+  const viewingAllianceRegionDetails = viewingAllianceRegions.map((region) => {
+    const primaryCity = getRegionPrimaryCity(region, data.cities);
+    const level = getRegionLevel(region, data.cities);
+    const cityLabel = level !== undefined && primaryCity
+      ? t('pages.leadership.map.levelCity', { level, city: primaryCity.name })
+      : null;
+    const buff = level === undefined ? undefined : CITY_CAPTURE_BUFFS[level];
+    return {
+      id: region.id,
+      label: cityLabel ?? regionDisplayName(region.name, t),
+      buff: buff
+        ? t(`pages.leadership.map.captureBuffs.${buff.type}`, { percent: buff.percent })
+        : undefined,
+    };
+  });
   const selectViewingAlliance = (tag: string) => {
     setViewingAllianceTag(tag);
     setIsAllianceDetailsOpen(false);
@@ -1045,7 +1296,7 @@ export function InteractiveMapEditor({
       ...region,
       allianceId: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
     }));
-  const legendGroups = groupRegionsByAlliance(legendRegions, alliancesQuery.data ?? []);
+  const legendGroups = groupRegionsByAlliance(legendRegions, allianceData ?? []);
   useEffect(() => {
     if (hasInitializedViewingAlliance.current) return;
     const firstAlliance = legendGroups[0];
@@ -1053,21 +1304,35 @@ export function InteractiveMapEditor({
 
     hasInitializedViewingAlliance.current = true;
     const requestedLegend = new URLSearchParams(window.location.search).get(MAP_LEGEND_QUERY_PARAM);
-    if (!requestedLegend || !legendGroups.some((group) => (group.tag ?? group.id) === requestedLegend)) {
+    const requestedAlliance = requestedLegend
+      ? legendGroups.find((group) => {
+        const allianceKey = group.tag ?? group.id;
+        return allianceKey === requestedLegend || (
+          isPersonalMap &&
+          getPersonalMapAllianceTag(allianceKey, personalMap?.alliances ?? []) === requestedLegend
+        );
+      })
+      : undefined;
+    if (requestedAlliance) {
+      setViewingAllianceTag(requestedAlliance.tag ?? requestedAlliance.id);
+    } else {
       setViewingAllianceTag(firstAlliance.tag ?? firstAlliance.id);
     }
-  }, [legendGroups]);
+  }, [isPersonalMap, legendGroups, personalMap?.alliances]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
     url.searchParams.set(MAP_MODE_QUERY_PARAM, mapMode);
-    if (viewingAllianceTag) {
-      url.searchParams.set(MAP_LEGEND_QUERY_PARAM, viewingAllianceTag);
+    const legendQueryValue = isPersonalMap
+      ? personalMap?.alliances.find((alliance) => alliance.id === viewingAllianceTag)?.tag
+      : viewingAllianceTag;
+    if (legendQueryValue) {
+      url.searchParams.set(MAP_LEGEND_QUERY_PARAM, legendQueryValue);
     } else {
       url.searchParams.delete(MAP_LEGEND_QUERY_PARAM);
     }
     window.history.replaceState(window.history.state, '', url);
-  }, [mapMode, viewingAllianceTag]);
+  }, [isPersonalMap, mapMode, personalMap?.alliances, viewingAllianceTag]);
 
   const unassignedRegionsByLevel = Array.from({ length: 6 }, (_, index) => {
     const level = index + 1;
@@ -1104,148 +1369,225 @@ export function InteractiveMapEditor({
   };
 
   const assignAlliance = (regionId: string, allianceId: string | null) => {
-    const nextAssignments = new Map(assignmentSets[activeAssignmentStage]);
+    const stage = activeAssignmentStage;
+    const nextAssignments = new Map(assignmentSetsRef.current[stage]);
     nextAssignments.set(regionId, allianceId);
-    setAssignmentSets((current) => ({ ...current, [activeAssignmentStage]: nextAssignments }));
+    const nextSets = { ...assignmentSetsRef.current, [stage]: nextAssignments };
+    assignmentSetsRef.current = nextSets;
+    setAssignmentSets(nextSets);
     if (allianceId && !data.alliances.some((alliance) => alliance.id === allianceId)) {
       setData((current) => ({
         ...current,
         alliances: [...current.alliances, { id: allianceId, color: getAllianceColor(allianceId) }],
       }));
     }
-    persistAssignments(activeAssignmentStage, data.regions.map((region) => ({
-      regionId: region.id,
-      allianceTag: nextAssignments.get(region.id) ?? null,
-    })));
+    if (isPersonalMap) {
+      dirtyStagesRef.current.add(stage);
+      assignmentVersionsRef.current[stage] += 1;
+      setDirtyStages(new Set(dirtyStagesRef.current));
+      setMapSaveState('idle');
+      setMapSaveError(null);
+      if (localOnly) {
+        localDraftDirtyRef.current = true;
+        onLocalDraftChange?.();
+        if (onSavePersonalAssignments) {
+          const assignments = [...nextAssignments].flatMap(([assignedRegionId, assignedAllianceId]) =>
+            assignedAllianceId ? [{ regionId: assignedRegionId, allianceId: assignedAllianceId }] : []);
+          void onSavePersonalAssignments(stage, assignments).catch((error: unknown) => {
+            const message = error instanceof Error ? error.message : t('pages.leadership.map.savedMapSaveFailed');
+            setMapSaveError(message);
+            setMapSaveState('error');
+            toast.error(t('personalMap.autoSaveFailed'), { description: message });
+          });
+        }
+      }
+    } else {
+      persistAssignments(stage, data.regions.map((region) => ({
+        regionId: region.id,
+        allianceTag: nextAssignments.get(region.id) ?? null,
+      })));
+    }
     dismissAssignment();
   };
 
-  const exportMap = () => {
-    const payload = cloneMap({
-      ...data,
-      alliances: data.alliances.map((alliance) => ({
-        ...alliance,
-        color: getAllianceColor(alliance.id, alliance.color),
-      })),
-      regions: data.regions.map((region) => ({
-        ...region,
-        allianceId: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
-      })),
-    });
-    const errors = validateMapData(payload);
-    if (errors.length) {
-      window.alert(errors.join('\n'));
+  const saveAlliance = async () => {
+    if (!allianceDialog) return;
+    const tag = normalizePersonalAllianceTag(allianceDialog.tag);
+    const name = normalizePersonalAllianceName(allianceDialog.name);
+    const allianceInput = {
+      tag,
+      name: name || tag,
+      color: allianceDialog.color.toUpperCase(),
+    };
+    const validationError = validatePersonalAllianceDrafts([{
+      ...allianceInput,
+      name,
+    }]);
+    const duplicateName = personalMap?.alliances.some((alliance) =>
+      alliance.id !== allianceDialog.allianceId
+      && normalizePersonalAllianceName(alliance.name).toLowerCase()
+        === allianceInput.name.toLowerCase());
+    const duplicateTag = personalMap?.alliances.some((alliance) =>
+      alliance.id !== allianceDialog.allianceId
+      && normalizePersonalAllianceTag(alliance.tag) === allianceInput.tag);
+    if (validationError || duplicateName || duplicateTag) {
+      setAllianceDialogError(t(`personalMap.validation.${duplicateTag ? 'duplicate_tag' : duplicateName ? 'duplicate_name' : validationError}`));
       return;
     }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'state-565-map.json';
-    anchor.click();
-    URL.revokeObjectURL(url);
+    setAllianceDialogBusy(true);
+    setAllianceDialogError(null);
+    try {
+      if (allianceDialog.allianceId) {
+        if (!onUpdatePersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
+        await onUpdatePersonalAlliance(allianceDialog.allianceId, allianceInput);
+      } else {
+        if (!onAddPersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
+        await onAddPersonalAlliance(allianceInput);
+      }
+      if (localOnly) localDraftDirtyRef.current = true;
+      setAllianceDialog(null);
+      setAllianceActionError(null);
+    } catch (error) {
+      setAllianceDialogError(error instanceof Error ? error.message : t('personalMap.allianceSaveFailed'));
+    } finally {
+      setAllianceDialogBusy(false);
+    }
   };
 
-  const importMap = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = parseMapData(JSON.parse(String(reader.result)));
-        setData(parsed);
-        const nextAssignments = new Map(parsed.regions.map((region) => [region.id, region.allianceId]));
-        setAssignmentSets((current) => ({ ...current, [activeAssignmentStage]: nextAssignments }));
-        setSelection(null);
-        setAssignmentPopup(null);
-        zoomRef.current = 1;
-        setZoom(1);
-        setPan({ x: 0, y: 0 });
-        persistAssignments(activeAssignmentStage, assignmentsForRegions(parsed.regions));
-      } catch (error) {
-        window.alert(error instanceof Error ? error.message : String(error));
+  const assignedRegionCount = allianceDialog?.allianceId
+    ? new Set(
+      (['initial', 'final'] as const).flatMap((stage) =>
+        [...assignmentSets[stage]]
+          .filter(([, allianceId]) => allianceId === allianceDialog.allianceId)
+          .map(([regionId]) => regionId)),
+    ).size
+    : 0;
+
+  const deleteAlliance = async () => {
+    const allianceId = allianceDialog?.allianceId;
+    if (!allianceId) return;
+    setAllianceDialogBusy(true);
+    setAllianceDialogError(null);
+    try {
+      if (!onDeletePersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
+      const nextSets = { ...assignmentSetsRef.current };
+      let assignmentsChanged = false;
+      for (const stage of ['initial', 'final'] as const) {
+        const assignments = new Map(nextSets[stage]);
+        let stageChanged = false;
+        for (const [regionId, assignedAllianceId] of assignments) {
+          if (assignedAllianceId === allianceId) {
+            assignments.set(regionId, null);
+            stageChanged = true;
+          }
+        }
+        if (stageChanged) {
+          nextSets[stage] = assignments;
+          assignmentsChanged = true;
+          dirtyStagesRef.current.add(stage);
+          assignmentVersionsRef.current[stage] += 1;
+        }
       }
-    };
-    reader.readAsText(file);
-    event.target.value = '';
+      if (assignmentsChanged) {
+        assignmentSetsRef.current = nextSets;
+        setAssignmentSets(nextSets);
+        setDirtyStages(new Set(dirtyStagesRef.current));
+        if (localOnly) {
+          localDraftDirtyRef.current = true;
+          onLocalDraftChange?.();
+        }
+        await saveDirtyPersonalAssignments();
+        if (dirtyStagesRef.current.size > 0 || (localOnly && localDraftDirtyRef.current)) {
+          throw new Error(t('personalMap.deleteAllianceUnassignFailed'));
+        }
+      }
+      await onDeletePersonalAlliance(allianceId);
+      if (localOnly) localDraftDirtyRef.current = true;
+      if (viewingAllianceTag === allianceId) {
+        setViewingAllianceTag(null);
+        setIsAllianceDetailsOpen(false);
+      }
+      setIsAllianceDeleteConfirmationOpen(false);
+      setAllianceDialog(null);
+      setAllianceActionError(null);
+    } catch (error) {
+      setAllianceDialogError(error instanceof Error ? error.message : t('personalMap.allianceDeleteFailed'));
+    } finally {
+      setAllianceDialogBusy(false);
+    }
   };
+
+  const isSaving = mapSaveMutation.isPending || mapSaveState === 'saving';
+  const saveActionHandlerRef = useRef<() => Promise<void>>(saveDirtyPersonalAssignments);
+  saveActionHandlerRef.current = saveDirtyPersonalAssignments;
+  const handleToolbarSave = useCallback(() => {
+    void saveActionHandlerRef.current();
+  }, []);
+
+  useEffect(() => {
+    if (readOnly || !isPersonalMap) {
+      onSaveActionChange?.(null);
+      return;
+    }
+    onSaveActionChange?.({
+      state: mapSaveState,
+      disabled: isSaving || (dirtyStages.size === 0 && !(localOnly && localDraftDirty)),
+      save: handleToolbarSave,
+    });
+  }, [
+    dirtyStages,
+    isPersonalMap,
+    isSaving,
+    localDraftDirty,
+    localOnly,
+    mapSaveState,
+    onSaveActionChange,
+    readOnly,
+    handleToolbarSave,
+  ]);
+  useEffect(() => {
+    return () => onSaveActionChange?.(null);
+  }, [onSaveActionChange]);
 
   return (
     <div className={`map-editor${readOnly ? ' map-editor-readonly' : ''}`} data-testid="interactive-map-editor">
-      {!readOnly && (
-        <div className="map-toolbar">
-          <button onClick={() => adjustZoom(1)} title={t('pages.leadership.map.zoomIn')}><ZoomIn size={16} /></button>
-          <button onClick={() => adjustZoom(-1)} title={t('pages.leadership.map.zoomOut')}><ZoomOut size={16} /></button>
-          <button onClick={fitMap} title={t('pages.leadership.map.fit')}><Crosshair size={16} /></button>
-          <span className="map-toolbar-divider" />
-          <button onClick={exportMap} title={t('pages.leadership.map.export')}><Download size={16} /></button>
-          <button
-            disabled={mapSaveMutation.isPending || !mapAssignmentsQuery.isSuccess}
-            onClick={() => importRef.current?.click()}
-            title={t('pages.leadership.map.import')}
-          >
-            <Upload size={16} />
-          </button>
-          <input ref={importRef} type="file" accept="application/json" hidden onChange={importMap} />
-        </div>
-      )}
-
       <div className={`map-workspace${readOnly ? ' map-workspace-readonly' : ''}`}>
         {!readOnly && (
-          <aside className="map-sidebar map-sidebar-left">
-            <section>
-              <h3>{t('pages.leadership.map.alliances')}</h3>
-              {(alliancesQuery.data ?? []).map((alliance) => (
-                <button
-                  type="button"
-                  className={`map-list-row map-alliance-row${viewingAllianceTag === alliance.tag ? ' selected' : ''}`}
-                  key={alliance.id}
-                  aria-label={`${alliance.tag} ${alliance.name}`}
-                  aria-pressed={viewingAllianceTag === alliance.tag}
-                  onClick={() => selectViewingAlliance(alliance.tag)}
-                >
-                  <span className="map-color-dot" style={{
-                    background: alliance.color,
-                  }} />
-                  <span className="map-alliance-details">
-                    <span className="map-alliance-tag">{alliance.tag}</span>
-                    <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
-                  </span>
-                  <span className="map-region-count">
-                    {legendGroups.find((group) => group.tag === alliance.tag)?.regions.length ?? 0}
-                  </span>
-                </button>
-              ))}
-              {alliancesQuery.isLoading && (
-                <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
-              )}
-              {alliancesQuery.isError && !alliancesQuery.data && (
-                <div className="map-assignment-message map-assignment-error">
-                  <p>{t('components.dashboard.alliancesFailed')}</p>
-                  <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
-                    {t('common.actions.retry')}
-                  </button>
-                </div>
-              )}
-            </section>
-            <section>
-              <h3>{t('pages.leadership.map.unassigned')} {t('pages.leadership.map.cities')}</h3>
-              {unassignedRegionsByLevel.map(({ level, count }) => (
-                <button
-                  type="button"
-                  className={`map-level-unassigned-row${highlightedUnassignedLevel === level ? ' selected' : ''}`}
-                  key={level}
-                  aria-pressed={highlightedUnassignedLevel === level}
-                  onClick={() => setHighlightedUnassignedLevel((current) => current === level ? null : level)}
-                >
-                  <span>
-                    {t('pages.leadership.map.level')} {level} {t('pages.leadership.map.cities')}
-                  </span>
-                  <span className="map-region-count">{count}</span>
-                </button>
-              ))}
-            </section>
-          </aside>
+          <InteractiveMapSidebar
+            alliances={allianceData ?? []}
+            isPersonalMap={isPersonalMap}
+            allianceLimitReached={(personalMap?.alliances.length ?? 0) >= 10}
+            viewingAllianceTag={viewingAllianceTag}
+            allianceRegionCounts={new Map(legendGroups.map((group) => [
+              group.tag ?? group.id,
+              group.regions.length,
+            ]))}
+            isSaving={isSaving}
+            isAllianceLoading={isAllianceLoading}
+            isAllianceError={isAllianceError}
+            hasAllianceData={Boolean(allianceData)}
+            allianceActionError={allianceActionError}
+            unassignedRegionsByLevel={unassignedRegionsByLevel}
+            highlightedUnassignedLevel={highlightedUnassignedLevel}
+            onSelectAlliance={selectViewingAlliance}
+            onAddAlliance={() => {
+              setAllianceDialogError(null);
+              setAllianceDialog({ allianceId: null, tag: '', name: '', color: '#718096' });
+            }}
+            onEditAlliance={(alliance) => {
+              setAllianceDialogError(null);
+              const personalAlliance = personalMap?.alliances.find((item) => item.id === alliance.tag);
+              setAllianceDialog({
+                allianceId: alliance.tag,
+                tag: personalAlliance?.tag ?? alliance.tag,
+                name: personalAlliance?.name ?? alliance.name.replace(/^[^·]+·\s*/, ''),
+                color: alliance.color,
+              });
+            }}
+            onToggleUnassignedLevel={(level) =>
+              setHighlightedUnassignedLevel((current) => current === level ? null : level)}
+            onRetryAlliances={() => { void alliancesQuery.refetch(); }}
+          />
         )}
 
         <div className="map-canvas-stage" ref={stageRef}>
@@ -1259,82 +1601,33 @@ export function InteractiveMapEditor({
             onPointerCancel={handlePointerCancel}
             data-testid="interactive-map-canvas"
           />
-          <nav className="map-view-mode-controls" aria-label={t('pages.leadership.map.assignmentModes.label')}>
-            {(['initial', 'final', 'both'] as const).map((mode) => (
-              <button
-                type="button"
-                key={mode}
-                className={mapMode === mode ? 'selected' : ''}
-                aria-pressed={mapMode === mode}
-                onClick={() => {
-                  setMapMode(mode);
-                  setAssignmentPopup(null);
-                }}
-              >
-                {t(`pages.leadership.map.assignmentModes.${mode}`)}
-              </button>
-            ))}
-          </nav>
-          <div className={`map-zoom-slider-control${isZoomSliderOpen ? ' is-open' : ''}`}>
-            <button
-              type="button"
-              className="map-zoom-toggle"
-              aria-label={t('pages.leadership.map.zoomIn')}
-              aria-expanded={isZoomSliderOpen}
-              aria-controls={zoomSliderId}
-              onClick={() => {
-                if (isZoomSliderOpen) {
-                  handleZoomButtonClick(1);
-                } else {
-                  openZoomSlider();
-                }
-              }}
-              onPointerDown={isZoomSliderOpen
-                ? (event) => startZoomButtonHold(1, event)
-                : undefined}
-              onPointerUp={clearZoomHoldTimers}
-              onPointerCancel={() => {
-                clearZoomHoldTimers();
-                zoomButtonDidRepeatRef.current = false;
-              }}
-            >
-              {isZoomSliderOpen
-                ? <ZoomIn size={16} aria-hidden="true" />
-                : <Search size={16} aria-hidden="true" />}
-            </button>
-            <div id={zoomSliderId} className="map-zoom-slider-track">
-              <input
-                type="range"
-                min={MIN_MAP_ZOOM}
-                max={MAX_MAP_ZOOM}
-                step="0.01"
-                value={zoom}
-                aria-label={`${t('pages.leadership.map.zoomOut')} / ${t('pages.leadership.map.zoomIn')}`}
-                aria-valuetext={`${Math.round(zoom * 100)}%`}
-                onChange={(event) => handleZoomSliderChange(Number(event.currentTarget.value))}
-              />
-              <button
-                type="button"
-                className="map-zoom-step"
-                aria-label={t('pages.leadership.map.zoomOut')}
-                onClick={() => handleZoomButtonClick(-1)}
-                onPointerDown={(event) => startZoomButtonHold(-1, event)}
-                onPointerUp={clearZoomHoldTimers}
-                onPointerCancel={() => {
-                  clearZoomHoldTimers();
-                  zoomButtonDidRepeatRef.current = false;
-                }}
-              >
-                <ZoomOut size={16} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+          <InteractiveMapViewControls
+            mapMode={mapMode}
+            zoom={zoom}
+            minZoom={MIN_MAP_ZOOM}
+            maxZoom={MAX_MAP_ZOOM}
+            zoomSliderId={zoomSliderId}
+            isZoomSliderOpen={isZoomSliderOpen}
+            onMapModeChange={(mode) => {
+              setMapMode(mode);
+              setAssignmentPopup(null);
+            }}
+            onZoomSliderChange={handleZoomSliderChange}
+            onOpenZoomSlider={openZoomSlider}
+            onZoomButtonClick={handleZoomButtonClick}
+            onStartZoomButtonHold={startZoomButtonHold}
+            onClearZoomHold={clearZoomHoldTimers}
+            onCancelZoomHold={() => {
+              clearZoomHoldTimers();
+              zoomButtonDidRepeatRef.current = false;
+            }}
+          />
           {readOnly && (
             <aside ref={legendRef} className="map-public-legend" aria-label={t('pages.leadership.map.alliances')}>
-              {alliancesQuery.isLoading && (
+              {isAllianceLoading && (
                 <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
               )}
-              {alliancesQuery.isError && !alliancesQuery.data && (
+              {isAllianceError && !allianceData && (
                 <div className="map-assignment-message map-assignment-error">
                   <p>{t('components.dashboard.alliancesFailed')}</p>
                   <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
@@ -1359,132 +1652,40 @@ export function InteractiveMapEditor({
             </aside>
           )}
           {readOnly && selectedRegion && (
-            <section
-              className={`map-selected-region${viewingAllianceTag ? ' map-selected-region-with-alliance' : ''}`}
-              aria-live="polite"
-              data-testid="map-selected-region"
-            >
-              <div className="map-selected-region-heading">
-                <h2>
-                  {selectedRegionCity && selectedRegionLevel !== undefined
-                    ? t('pages.leadership.map.levelCity', {
-                      level: selectedRegionLevel,
-                      city: selectedRegionCity.name,
-                    })
-                    : selectedRegionCity?.name ?? regionDisplayName(selectedRegion.name, t)}
-                </h2>
-                <button
-                  type="button"
-                  className="map-assignment-close"
-                  aria-label={t('common.actions.close')}
-                  onClick={() => setSelection(null)}
-                >
-                  <X size={14} />
-                </button>
-              </div>
-              {selectedRegionCity && (
-                <p data-testid="map-selected-city-coordinates">
-                  {t('pages.leadership.map.coordinates', {
-                    x: selectedRegionCity.x.toFixed(1),
-                    y: selectedRegionCity.y.toFixed(1),
-                  })}
-                </p>
-              )}
-              {mapMode === 'both' ? (
-                <>
-                  <p>
-                    {t('pages.leadership.map.assignmentModes.initial')}: {initialSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}
-                  </p>
-                  <p>
-                    {t('pages.leadership.map.assignmentModes.final')}: {finalSelectedAllianceTag ?? t('pages.leadership.map.unassigned')}
-                  </p>
-                </>
-              ) : (
-                <p>
-                  {t('pages.leadership.map.alliance')}: {selectedRegion.allianceId === null
-                    ? t('pages.leadership.map.unassigned')
-                    : `${selectedRegion.allianceId} ${selectedAlliance?.name ?? selectedRegion.allianceId}`}
-                </p>
-              )}
-            </section>
+            <SelectedRegionPanel
+              regionName={selectedRegionName}
+              city={selectedRegionCity}
+              viewingAllianceTag={viewingAllianceTag}
+              mapMode={mapMode}
+              initialAllianceName={getAssignmentDisplayName(initialSelectedAllianceTag)}
+              finalAllianceName={getAssignmentDisplayName(finalSelectedAllianceTag)}
+              currentAllianceName={currentAllianceName}
+              onClose={() => setSelection(null)}
+            />
           )}
-          {viewingAllianceTag && (
-            <section
-              className={`map-alliance-summary${isMobile && !isAllianceSummaryExpanded ? ' map-alliance-summary-collapsed' : ''}`}
-              aria-live="polite"
-              data-testid="map-alliance-summary"
-              style={{ borderLeftColor: viewingAlliance?.color ?? '#718096' }}
-            >
-              <div className="map-alliance-summary-heading">
-                {isMobile ? (
-                  <button
-                    type="button"
-                    className="map-alliance-summary-toggle"
-                    aria-expanded={isAllianceSummaryExpanded}
-                    aria-controls={allianceSummaryContentId}
-                    onClick={() => setIsAllianceSummaryExpanded((expanded) => !expanded)}
-                  >
-                    <span className="map-color-dot" style={{ background: viewingAlliance?.color ?? '#718096' }} />
-                    <h2>{viewingAlliance ? `${viewingAlliance.tag} ${viewingAlliance.name}` : viewingAllianceTag}</h2>
-                    <ChevronDown className="map-alliance-summary-chevron" size={15} aria-hidden="true" />
-                  </button>
-                ) : (
-                  <div className="map-alliance-summary-toggle">
-                    <span className="map-color-dot" style={{ background: viewingAlliance?.color ?? '#718096' }} />
-                    <h2>{viewingAlliance ? `${viewingAlliance.tag} ${viewingAlliance.name}` : viewingAllianceTag}</h2>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  className="map-assignment-close"
-                  aria-label={t('common.actions.close')}
-                  onClick={() => {
-                    setViewingAllianceTag(null);
-                    setIsAllianceDetailsOpen(false);
-                    setIsAllianceSummaryExpanded(false);
-                  }}
-                >
-                  <X size={14} />
-                </button>
-              </div>
-              <div
-                className="map-alliance-summary-accordion"
-                id={allianceSummaryContentId}
-                aria-hidden={isMobile && !isAllianceSummaryExpanded}
-                inert={isMobile && !isAllianceSummaryExpanded}
-              >
-                <div className="map-alliance-summary-accordion-inner">
-                  {viewingAllianceLevels.length ? (
-                    <div className="map-alliance-levels">
-                      {viewingAllianceLevels.map(([level, count]) => (
-                        <div className="map-alliance-level" key={level}>
-                          <span>{t('pages.leadership.map.level')} {level}</span>
-                          <strong>{count}</strong>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="map-alliance-summary-empty">
-                      {t('pages.leadership.map.noAssignedRegions')}
-                    </p>
-                  )}
-                  <button
-                    type="button"
-                    className="map-alliance-more-detail"
-                    onClick={() => setIsAllianceDetailsOpen(true)}
-                  >
-                    {t('pages.leadership.map.moreDetail')}
-                  </button>
-                </div>
-              </div>
-            </section>
-          )}
-          {mapAssignmentsQuery.isLoading && (
+          <AllianceSummaryPanel
+            tag={viewingAllianceTag}
+            label={viewingAllianceLabel ?? ''}
+            color={viewingAlliance?.color ?? '#718096'}
+            isMobile={isMobile}
+            expanded={isAllianceSummaryExpanded}
+            contentId={allianceSummaryContentId}
+            levels={viewingAllianceLevels}
+            regionCount={viewingAllianceRegions.length}
+            onToggleExpanded={() => setIsAllianceSummaryExpanded((expanded) => !expanded)}
+            onOpenDetails={() => setIsAllianceDetailsOpen(true)}
+            onClose={() => {
+              setViewingAllianceTag(null);
+              setIsAllianceDetailsOpen(false);
+              setIsAllianceSummaryExpanded(false);
+            }}
+          />
+          {mapAssignmentsLoading && (
             <div className="map-data-notice" role="status">
               {t('pages.leadership.map.loadingSavedMap')}
             </div>
           )}
-          {mapAssignmentsQuery.isError && !mapAssignmentsQuery.data && (
+          {mapAssignmentsError && (
             <div className="map-data-notice map-data-error" role="alert">
               <p>{t('pages.leadership.map.savedMapLoadFailed')}</p>
               <button type="button" onClick={() => { void mapAssignmentsQuery.refetch(); }}>
@@ -1506,91 +1707,26 @@ export function InteractiveMapEditor({
             </div>
           )}
           {!readOnly && assignmentPopup && popupRegion && (
-            <section
-              className="map-assignment-popup"
-              data-testid="map-assignment-popup"
-              style={{ left: assignmentPopup.x, top: assignmentPopup.y }}
-              aria-label={t('pages.leadership.map.alliance')}
-              role="dialog"
-            >
-              <div className="map-assignment-popup-header">
-                <strong>
-                  {popupRegion.level !== undefined ? `${popupRegion.level} ` : ''}
-                  {regionDisplayName(popupRegion.name, t)} ({assignmentPopup.mapPoint.x.toFixed(1)}, {assignmentPopup.mapPoint.y.toFixed(1)})
-                </strong>
-                <button
-                  type="button"
-                  className="map-assignment-close"
-                  aria-label={t('common.actions.close')}
-                  onClick={dismissAssignment}
-                >
-                  <X size={14} />
-                </button>
-              </div>
-              {alliancesQuery.isLoading ? (
-                <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
-              ) : alliancesQuery.isError && !alliancesQuery.data ? (
-                <div className="map-assignment-message map-assignment-error">
-                  <p>{t('components.dashboard.alliancesFailed')}</p>
-                  <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
-                    {t('common.actions.retry')}
-                  </button>
-                </div>
-              ) : alliancesQuery.data?.length ? (
-                <>
-                  {mapMode === 'both' && (
-                    <div
-                      className="map-assignment-stage-controls"
-                      role="group"
-                      aria-label={t('pages.leadership.map.assignmentModes.label')}
-                    >
-                      {(['initial', 'final'] as const).map((stage) => (
-                        <button
-                          type="button"
-                          key={stage}
-                          className={assignmentStage === stage ? 'selected' : ''}
-                          aria-pressed={assignmentStage === stage}
-                          onClick={() => setAssignmentStage(stage)}
-                        >
-                          {t(`pages.leadership.map.assignmentModes.${stage}`)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  <div className="map-assignment-options">
-                    <button
-                      type="button"
-                      className={popupRegionAlliance === null ? 'selected' : ''}
-                      disabled={mapSaveMutation.isPending}
-                      onClick={() => assignAlliance(popupRegion.id, null)}
-                    >
-                      {t('pages.leadership.map.unassigned')}
-                    </button>
-                    {alliancesQuery.data.map((alliance) => (
-                      <button
-                        type="button"
-                        key={alliance.id}
-                        className={popupRegionAlliance === alliance.tag ? 'selected' : ''}
-                        disabled={mapSaveMutation.isPending}
-                        onClick={() => assignAlliance(popupRegion.id, alliance.tag)}
-                      >
-                        <span
-                          className="map-color-dot"
-                          style={{
-                            background: alliance.color,
-                          }}
-                        />
-                        {alliance.tag} {alliance.name}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <p className="map-assignment-message">{t('components.dashboard.noAlliances')}</p>
-              )}
-            </section>
+            <InteractiveMapAssignmentPopup
+              position={assignmentPopup}
+              region={popupRegion}
+              regionLabel={`${popupRegion.level !== undefined ? `${popupRegion.level} ` : ''}${regionDisplayName(popupRegion.name, t)}`}
+              allianceId={popupRegionAlliance}
+              alliances={allianceData ?? []}
+              isAllianceLoading={isAllianceLoading}
+              isAllianceError={isAllianceError}
+              hasAllianceData={Boolean(allianceData)}
+              mapMode={mapMode}
+              assignmentStage={assignmentStage}
+              isSaving={isSaving}
+              isPersonalMap={isPersonalMap}
+              onStageChange={setAssignmentStage}
+              onAssign={assignAlliance}
+              onDismiss={dismissAssignment}
+              onRetryAlliances={() => { void alliancesQuery.refetch(); }}
+            />
           )}
-          {!readOnly && mapSaveState !== 'idle' && (
+          {!readOnly && mapSaveState !== 'idle' && !(localOnly && mapSaveState === 'saved') && (
             <div className={`map-persistence-status map-persistence-${mapSaveState}`} aria-live="polite">
               {mapSaveState === 'saving' && t('pages.leadership.map.savingMap')}
               {mapSaveState === 'saved' && t('pages.leadership.map.mapSaved')}
@@ -1599,11 +1735,14 @@ export function InteractiveMapEditor({
                   <span title={mapSaveError ?? undefined}>{t('pages.leadership.map.savedMapSaveFailed')}</span>
                   <button
                     type="button"
-                    disabled={mapSaveMutation.isPending}
-                    onClick={() => persistAssignments(activeAssignmentStage, data.regions.map((region) => ({
-                      regionId: region.id,
-                      allianceTag: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
-                    })))}
+                    disabled={isSaving}
+                    onClick={() => {
+                      if (isPersonalMap) void saveDirtyPersonalAssignments();
+                      else persistAssignments(activeAssignmentStage, data.regions.map((region) => ({
+                        regionId: region.id,
+                        allianceTag: assignmentSets[activeAssignmentStage].get(region.id) ?? null,
+                      })));
+                    }}
                   >
                     {t('common.actions.retry')}
                   </button>
@@ -1618,67 +1757,61 @@ export function InteractiveMapEditor({
         </div>
 
       </div>
-      <Dialog
+      <InteractiveMapAllianceDialog
+        open={Boolean(allianceDialog)}
+        isEditing={Boolean(allianceDialog?.allianceId)}
+        tag={allianceDialog?.tag ?? ''}
+        name={allianceDialog?.name ?? ''}
+        color={allianceDialog?.color ?? '#718096'}
+        existingColors={personalMap?.alliances
+          .filter((alliance) => alliance.id !== allianceDialog?.allianceId)
+          .map((alliance) => alliance.color) ?? []}
+        error={allianceDialogError}
+        busy={allianceDialogBusy}
+        onDelete={() => {
+          setAllianceDialogError(null);
+          setIsAllianceDeleteConfirmationOpen(true);
+        }}
+        onTagChange={(tag) => {
+          if (allianceDialog) setAllianceDialog({ ...allianceDialog, tag });
+        }}
+        onOpenChange={(open) => {
+          if (!open && !allianceDialogBusy) {
+            setAllianceDialog(null);
+            setAllianceDialogError(null);
+          }
+        }}
+        onNameChange={(name) => {
+          if (allianceDialog) setAllianceDialog({ ...allianceDialog, name });
+          setAllianceDialogError(null);
+        }}
+        onColorChange={(color) => {
+          if (allianceDialog) setAllianceDialog({ ...allianceDialog, color });
+          setAllianceDialogError(null);
+        }}
+        onSave={() => { void saveAlliance(); }}
+      />
+      <InteractiveMapAllianceDeleteConfirmation
+        open={isAllianceDeleteConfirmationOpen}
+        allianceName={allianceDialog?.name ?? ''}
+        assignedRegionCount={assignedRegionCount}
+        error={allianceDialogError}
+        busy={allianceDialogBusy}
+        onOpenChange={(open) => {
+          if (!allianceDialogBusy) {
+            setIsAllianceDeleteConfirmationOpen(open);
+            if (!open) setAllianceDialogError(null);
+          }
+        }}
+        onConfirm={() => { void deleteAlliance(); }}
+      />
+      <InteractiveMapAllianceDetailsDialog
         open={isAllianceDetailsOpen && Boolean(viewingAllianceTag)}
+        title={viewingAllianceLabel ?? ''}
+        regions={viewingAllianceRegionDetails}
+        buffTotals={viewingAllianceBuffTotalEntries.map(([type, percent]) => ({ type, percent }))}
         onOpenChange={setIsAllianceDetailsOpen}
-      >
-        {viewingAllianceTag && (
-          <DialogContent className="map-alliance-details-dialog">
-            <DialogHeader>
-              <DialogTitle>
-                {viewingAlliance
-                  ? `${viewingAlliance.tag} ${viewingAlliance.name}`
-                  : viewingAllianceTag}
-              </DialogTitle>
-              <DialogDescription>
-                {t('pages.leadership.map.regionCount', { count: viewingAllianceRegions.length })}
-              </DialogDescription>
-              <DialogDescription>
-                {t('pages.leadership.map.finalModeNote')}
-              </DialogDescription>
-            </DialogHeader>
-            {viewingAllianceRegions.length ? (
-              <ul className="map-alliance-region-list">
-                {viewingAllianceRegions.map((region) => {
-                  const primaryCity = getRegionPrimaryCity(region, data.cities);
-                  const level = getRegionLevel(region, data.cities);
-                  const regionName = regionDisplayName(region.name, t);
-                  const cityLabel = level !== undefined && primaryCity
-                    ? t('pages.leadership.map.levelCity', { level, city: primaryCity.name })
-                    : null;
-                  const buff = level === undefined ? undefined : CITY_CAPTURE_BUFFS[level];
-                  return (
-                    <li key={region.id}>
-                      <span>{cityLabel ?? regionName}</span>
-                      {buff && (
-                        <span className="map-alliance-region-buff">
-                          {t(`pages.leadership.map.captureBuffs.${buff.type}`, { percent: buff.percent })}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="map-alliance-region-empty">
-                {t('pages.leadership.map.noAssignedRegions')}
-              </p>
-            )}
-            {viewingAllianceBuffTotalEntries.length > 0 && (
-              <section className="map-alliance-buff-totals" aria-label={t('pages.leadership.map.captureBuffs.total')}>
-                <h3>{t('pages.leadership.map.captureBuffs.total')}</h3>
-                <ul>
-                  {viewingAllianceBuffTotalEntries.map(([type, percent]) => (
-                    <li key={type}>
-                      {t(`pages.leadership.map.captureBuffs.${type}`, { percent })}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </DialogContent>
-        )}
-      </Dialog>
+      />
     </div>
   );
 }

@@ -1,0 +1,136 @@
+import { ArrowLeft, Check, LoaderCircle, LogOut, Save, Share2, X } from 'lucide-react';
+import { Link } from 'wouter';
+import { useTranslation } from 'react-i18next';
+import { LanguageSelector } from '@/components/LanguageSelector';
+import { LogoutConfirmation } from '@/components/LogoutConfirmation';
+import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
+import {
+  getGamePlayerAvatarBackground,
+  renderGamePlayerAvatar,
+  type GamePlayerAvatar,
+} from '@/lib/gamePlayerAvatar';
+import type { PersonalMapToolbarSaveAction } from './InteractiveMapEditor';
+
+interface PersonalMapPageHeaderProps {
+  username?: string;
+  avatar?: GamePlayerAvatar;
+  saveAction: PersonalMapToolbarSaveAction | null;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
+  legendRef: React.RefObject<HTMLElement | null>;
+  exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
+  onShare: () => void;
+  onSignOut: () => void;
+}
+
+export function PersonalMapPageHeader({
+  username,
+  avatar,
+  saveAction,
+  canvasRef,
+  legendRef,
+  exportCanvasRef,
+  onShare,
+  onSignOut,
+}: PersonalMapPageHeaderProps) {
+  const { t } = useTranslation();
+  const saveActionLabel = saveAction?.state === 'saving'
+    ? t('pages.leadership.map.savingMap')
+    : saveAction?.state === 'saved'
+      ? t('pages.leadership.map.mapSaved')
+      : saveAction?.state === 'error'
+        ? t('pages.leadership.map.savedMapSaveFailed')
+        : t('personalMap.save');
+
+  return (
+    <header className="interactive-map-header">
+      <div className="personal-map-header-leading">
+        <Link
+          href="/"
+          className="button button-secondary interactive-map-back"
+          aria-label={t('common.actions.back')}
+          title={t('common.actions.back')}
+        >
+          <ArrowLeft size={16} />
+        </Link>
+        {username && avatar && (
+          <div className="personal-map-header-profile">
+            <img
+              className="personal-map-header-avatar"
+              src={renderGamePlayerAvatar(avatar)}
+              alt=""
+              aria-hidden="true"
+              style={{ backgroundColor: getGamePlayerAvatarBackground(avatar) }}
+            />
+            <span className="personal-map-account-name">{username}</span>
+          </div>
+        )}
+      </div>
+      <h1 className="personal-map-page-title">{t('personalMap.title')}</h1>
+      <div className="interactive-map-header-actions">
+        <MapImageDownloadButton
+          canvasRef={canvasRef}
+          legendRef={legendRef}
+          exportCanvasRef={exportCanvasRef}
+        />
+        {saveAction && (
+          <button
+            type="button"
+            className="button button-secondary personal-map-header-action personal-map-toolbar-save"
+            data-save-state={saveAction.state}
+            disabled={saveAction.disabled}
+            onClick={saveAction.save}
+            aria-label={saveActionLabel}
+            title={saveActionLabel}
+          >
+            {saveAction.state === 'saving' ? (
+              <LoaderCircle size={20} className="map-save-icon-syncing" aria-hidden="true" />
+            ) : saveAction.state === 'saved' ? (
+              <Check size={20} aria-hidden="true" />
+            ) : saveAction.state === 'error' ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Save size={20} aria-hidden="true" />
+            )}
+          </button>
+        )}
+        {username ? (
+          <>
+            <button
+              type="button"
+              className="button button-secondary personal-map-header-action"
+              onClick={onShare}
+              aria-label={t('personalMap.share')}
+              title={t('personalMap.share')}
+            >
+              <Share2 size={16} aria-hidden="true" />
+              <span>{t('personalMap.share')}</span>
+            </button>
+            <LogoutConfirmation
+              confirmLabel={t('game.account.signOut')}
+              onConfirm={onSignOut}
+            >
+              <button
+                type="button"
+                className="button button-quiet personal-map-sign-out"
+                aria-label={t('game.account.signOut')}
+                title={t('game.account.signOut')}
+              >
+                <LogOut size={16} aria-hidden="true" />
+              </button>
+            </LogoutConfirmation>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="button button-secondary personal-map-header-action"
+            onClick={onShare}
+          >
+            <Share2 size={16} aria-hidden="true" />
+            <span>{t('personalMap.share')}</span>
+          </button>
+        )}
+        <LanguageSelector />
+      </div>
+    </header>
+  );
+}
