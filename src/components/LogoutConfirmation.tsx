@@ -36,8 +36,8 @@ export function LogoutConfirmation({
             {t('common.confirmations.signOutDescription')}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel className="button button-secondary" data-testid="cancel-logout">
+        <AlertDialogFooter className="flex-row gap-2 sm:space-x-0">
+          <AlertDialogCancel className="button button-secondary mt-0" data-testid="cancel-logout">
             {t('common.actions.cancel')}
           </AlertDialogCancel>
           <AlertDialogAction
