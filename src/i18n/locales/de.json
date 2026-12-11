@@ -20,7 +20,8 @@
             "approve": "Genehmigen",
             "reject": "Ablehnen",
             "approved": "✓ Genehmigt",
-            "rejected": "✕ Abgelehnt"
+            "rejected": "✕ Abgelehnt",
+            "save": "Speichern"
         },
         "status": {
             "loading": "Wird geladen",
@@ -61,6 +62,10 @@
             "applications": "Bewerbungen",
             "applicationsDashboard": "Bewerbungsübersicht",
             "backToApplication": "Zurück zur Bewerbung"
+        },
+        "confirmations": {
+            "signOutTitle": "Abmelden?",
+            "signOutDescription": "Möchtest du dich wirklich abmelden?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Ein Minispiel spielen",
                     "description": "Stell dich der Überlebensherausforderung von Staat 565 und finde heraus, wie lange du durchhältst.",
                     "action": "Zum Spiel"
+                },
+                "map": {
+                    "eyebrow": "STAAT 565 ENTDECKEN",
+                    "title": "Die Karte erkunden",
+                    "description": "Sieh dir die Allianzkarte an und erfahre, wie der Staat organisiert ist.",
+                    "action": "Karte öffnen"
                 }
             }
         },
@@ -168,7 +179,8 @@
                     "mega-city": "Megastadt",
                     "trade-hub": "Handelszentrum",
                     "capital": "Kapital"
-                }
+                },
+                "coordinates": "Koordinaten: X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Prüfzugriff",
             "tokenPlaceholder": "Geheime UUID oder Zugriffscode einfügen",
@@ -1840,5 +1852,90 @@
         "spinnerLoading": "Wird geladen",
         "carousel": "Karussell",
         "slide": "Folie"
+    },
+    "personalMap": {
+        "title": "Spielkarte",
+        "signInTitle": "Bei deinem Kartenkonto anmelden",
+        "mapAccountTitle": "Kartenkonto",
+        "sessionCheckFailed": "Deine Kontositzung konnte nicht geprüft werden. Versuche es erneut.",
+        "allianceName": "Allianzname",
+        "allianceNameOptional": "Allianzname (optional)",
+        "allianceTag": "Allianzkürzel",
+        "allianceColor": "Allianzfarbe",
+        "chooseColor": "Allianzfarbe wählen",
+        "customColor": "Eigene Hex-Farbe",
+        "randomizeColor": "Allianzfarbe zufällig auswählen",
+        "addAlliance": "Allianz hinzufügen",
+        "removeAlliance": "{{name}} entfernen",
+        "save": "Speichern",
+        "alreadySaved": "Deine Karte ist bereits gespeichert.",
+        "autoSavingMap": "Karte wird automatisch gespeichert…",
+        "allianceLimit": "Eine Karte kann höchstens 10 Allianzen enthalten.",
+        "editAlliance": "{{name}} bearbeiten",
+        "addAllianceTitle": "Allianz hinzufügen",
+        "editAllianceTitle": "Allianz bearbeiten",
+        "allianceEditDescription": "Wähle den Allianznamen und die Kartenfarbe.",
+        "deleteAllianceWarningTitle": "Gefahrenbereich",
+        "deleteAllianceWarning": "Beim Löschen dieser Allianz wird sie von der Karte entfernt und ihre Regionen werden freigegeben.",
+        "deleteAllianceConfirmTitle": "{{name}} löschen?",
+        "deleteAllianceConfirm": "Diese Allianz ist {{regionCount}} Regionen zugeordnet. Beim Löschen wird sie zuerst aus diesen Regionen entfernt und anschließend gelöscht.",
+        "deleteAllianceUnassignFailed": "Die Regionen der Allianz konnten nicht freigegeben werden. Behebe den Kartenfehler und versuche es erneut.",
+        "saveUnavailable": "Das Speichern der Karte ist nicht verfügbar. Deine Änderungen bleiben auf dieser Seite.",
+        "autoSaveFailed": "Die Karte konnte nicht gespeichert werden. Deine Änderungen können erneut versucht werden.",
+        "allianceSaveUnavailable": "Änderungen an Allianzen sind nicht verfügbar.",
+        "allianceSaveFailed": "Die Allianz konnte nicht gespeichert werden.",
+        "allianceDeleteFailed": "Die Allianz konnte nicht gelöscht werden.",
+        "cloudLoadFailed": "Die Karte deines Kontos konnte nicht geladen werden. Dein lokaler Entwurf bleibt verfügbar.",
+        "mapSyncConflictTitle": "Wähle die Karte, die behalten werden soll",
+        "mapSyncConflictDescription": "Auf diesem Gerät und in deinem Konto gibt es jeweils eine gespeicherte Karte. Wähle die Kontokarte, um die Gerätkarte zu verwerfen, oder verwende die Gerätkarte, um die Kontokarte zu ersetzen.",
+        "useAccountMap": "Lokale Karte verwerfen und Kontokarte verwenden",
+        "useLocalMap": "Kontokarte durch lokale Karte ersetzen",
+        "mapSyncingTitle": "Deine lokale Karte wird in deinem Konto gespeichert",
+        "mapSyncingDescription": "Deine Kartendaten werden synchronisiert. Lass diese Seite offen, bis der Vorgang abgeschlossen ist.",
+        "mapSyncFailedTitle": "Kartensynchronisierung nicht abgeschlossen",
+        "mapSyncFailedDescription": "Deine lokale Karte ist weiterhin auf diesem Gerät gespeichert. Versuche die Synchronisierung erneut.",
+        "mapSyncPending": "Löse den Konflikt zwischen lokaler Karte und Kontokarte, bevor du einen Freigabelink erstellst.",
+        "retryMapSync": "Synchronisierung erneut versuchen",
+        "accountEyebrow": "DEINE KARTE, DEINE WAHL",
+        "accountWelcomeTitle": "Mach die Karte zu deiner.",
+        "accountWelcomeCopy": "Bearbeite und speichere eine Karte auf diesem Gerät ohne Konto. Melde dich an, wenn du sie teilen möchtest.",
+        "accountBenefitLocal": "Der Karteneditor ist für alle geöffnet",
+        "accountBenefitShare": "Für dich ist ein privater Kartenlink bereit",
+        "accountBenefitPrivate": "Die Freigabe bleibt aus, bis du sie aktivierst",
+        "createAccountTitle": "Kartenkonto erstellen",
+        "createAccountDescription": "Deine Karte und dein privater Freigabelink werden automatisch erstellt. Die Freigabe bleibt aus, bis du sie aktivierst.",
+        "accountUsernameHint": "Verwende 3–32 Buchstaben, Zahlen, Unterstriche oder Bindestriche.",
+        "checkingAccount": "Konto wird geprüft",
+        "share": "Teilen",
+        "shareTitle": "Teile deine Karte",
+        "or": "ODER",
+        "shareDraftDescription": "Dein Entwurf ist auf diesem Gerät gespeichert. Nach der Anmeldung wird er in dein Konto verschoben und ein privater Link bereitgestellt.",
+        "privateStatus": "Privat · nur du kannst auf diese Karte zugreifen",
+        "sharedStatus": "Geteilt · jeder mit dem Link kann diese Karte ansehen",
+        "shareLink": "Link zum Teilen der Karte",
+        "copyLink": "Link kopieren",
+        "enableSharing": "Freigabe aktivieren",
+        "disableSharing": "Freigabe deaktivieren",
+        "copyFailed": "Der Freigabelink konnte nicht kopiert werden. Markiere ihn und kopiere ihn manuell.",
+        "revokeLink": "Link widerrufen",
+        "replaceLink": "Link ersetzen",
+        "shareFailed": "Der Freigabelink konnte nicht aktualisiert werden. Deine Karte bleibt in deinem Konto gespeichert.",
+        "sharedMapTitle": "Geteilte Karte",
+        "sharedMapNotFoundTitle": "Dieser Kartenlink ist nicht verfügbar",
+        "sharedMapNotFoundDescription": "Der Link ist möglicherweise ungültig, abgelaufen oder widerrufen.",
+        "sharedMapUnavailableStatus": "Freigabelink nicht verfügbar",
+        "sharedMapUnavailableCaption": "Unter diesem Link wurde keine Karte gefunden",
+        "openEditor": "Karteneditor öffnen",
+        "validation": {
+            "required_tag": "Gib für jede Allianz ein Kürzel ein.",
+            "too_long_tag": "Allianzkürzel dürfen höchstens 4 Zeichen lang sein.",
+            "required": "Gib für jede Allianz einen Namen ein.",
+            "too_long": "Allianznamen dürfen höchstens 12 Zeichen lang sein.",
+            "invalid_color": "Wähle eine gültige Allianzfarbe.",
+            "duplicate_name": "Allianznamen müssen eindeutig sein.",
+            "duplicate_tag": "Allianzkürzel müssen eindeutig sein.",
+            "minimum": "Füge mindestens eine Allianz hinzu.",
+            "maximum": "Eine Karte kann höchstens 10 Allianzen enthalten."
+        }
     }
 }

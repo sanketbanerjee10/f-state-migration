@@ -1,6 +1,8 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { DismissibleToast } from '@/components/DismissibleToast';
 import { GamePlayerAuthProvider, useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import {
   InteractiveMapEditor,
@@ -9,12 +11,12 @@ import {
 import { PersonalMapAccountDialog } from '@/components/interactive-map/PersonalMapAccountDialog';
 import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
 import { PersonalMapShareDialog } from '@/components/interactive-map/PersonalMapShareDialog';
+import { PersonalMapSyncDialog } from '@/components/interactive-map/PersonalMapSyncDialog';
 import {
   createPersonalMap,
-  createPersonalMapShare,
   deletePersonalMapAlliance,
   getPersonalMap,
-  revokePersonalMapShare,
+  createPersonalMapRegistrationData,
   savePersonalMapAssignments,
   updatePersonalMapAlliance,
   addPersonalMapAlliance,
@@ -28,12 +30,13 @@ import {
   clearLocalPersonalMap,
   createEmptyLocalPersonalMap,
   getLocalMapUploadOwner,
+  hasLocalPersonalMapData,
   markLocalMapUploadPending,
   readLocalPersonalMap,
   updateLocalAssignmentStage,
   writeLocalPersonalMap,
 } from '@/lib/localPersonalMapStore';
-import { normalizePersonalAllianceName } from '@/lib/personalMapValidation';
+import { normalizePersonalAllianceTag } from '@/lib/personalMapValidation';
 
 const PERSONAL_MAP_QUERY_KEY = ['personal-map'] as const;
 
@@ -59,20 +62,31 @@ function PersonalMapPageContent() {
   const queryClient = useQueryClient();
   const { account, signOut } = useGamePlayerAuth();
   const [localState, setLocalState] = useState(getLocalMapState);
+  const [localErrorDismissed, setLocalErrorDismissed] = useState(false);
+  const [cloudErrorDismissed, setCloudErrorDismissed] = useState(false);
   const localMapRef = useRef(localState.map);
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
   const localDraftDirtyRef = useRef(false);
   const [saveAction, setSaveAction] = useState<PersonalMapToolbarSaveAction | null>(null);
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
+  const [accountDialogInitialMode, setAccountDialogInitialMode] = useState<'sign-in' | 'sign-up'>('sign-up');
+  const [mapSyncMode, setMapSyncMode] = useState<'conflict' | 'syncing' | 'error' | null>(null);
+  const [mapSyncBusy, setMapSyncBusy] = useState(false);
+  const [mapSyncBusyAction, setMapSyncBusyAction] = useState<
+    'account' | 'local' | 'retry' | 'automatic' | null
+  >(null);
+  const [mapSyncError, setMapSyncError] = useState<string | null>(null);
   const [shareDialogOpen, setShareDialogOpen] = useState(false);
   const [shareAfterAuth, setShareAfterAuth] = useState(false);
+  const [shareLinkAfterAuth, setShareLinkAfterAuth] = useState(false);
   const [shareBusy, setShareBusy] = useState(false);
-  const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [shareError, setShareError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
   const exportCanvasRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
+  const mapSyncHandledUsernameRef = useRef<string | null>(null);
+  const mapSyncRetryModeRef = useRef<'create-only' | 'local-wins'>('create-only');
   const mapQueryKey = [...PERSONAL_MAP_QUERY_KEY, account.status === 'authenticated' ? account.username : null];
   const mapQuery = useQuery({
     queryKey: mapQueryKey,
@@ -81,11 +95,21 @@ function PersonalMapPageContent() {
     retry: false,
     staleTime: 0,
   });
+  useEffect(() => {
+    setLocalErrorDismissed(false);
+  }, [localState.error]);
+  useEffect(() => {
+    if (!mapQuery.isError) setCloudErrorDismissed(false);
+  }, [mapQuery.isError]);
   const accountMap = account.status === 'authenticated' && mapQuery.data?.exists
     ? mapQuery.data
     : null;
   const activeMap = accountMap ?? localState.map;
   const localOnly = accountMap === null;
+  const localMapHasData = hasLocalPersonalMapData(localState.map);
+  const shareUrl = accountMap?.shareToken
+    ? `${window.location.origin}/map/shared/${encodeURIComponent(accountMap.shareToken)}`
+    : null;
 
   const markLocalDraftDirty = useCallback(() => {
     localDraftDirtyRef.current = true;
@@ -97,7 +121,7 @@ function PersonalMapPageContent() {
         action
         && current
         && action.state === current.state
-        && action.disabled === current.disabled
+        && action.autoSaving === current.autoSaving
       ) {
         return current;
       }
@@ -188,39 +212,55 @@ function PersonalMapPageContent() {
       await deleteLocalAlliance(id);
       return;
     }
+    const accountAlliance = accountMap?.alliances.find((alliance) => alliance.id === id);
+    const localAlliance = accountAlliance
+      ? localMapRef.current.alliances.find((alliance) =>
+        normalizePersonalAllianceTag(alliance.tag) === normalizePersonalAllianceTag(accountAlliance.tag))
+      : undefined;
+    if (localAlliance) {
+      await deleteLocalAlliance(localAlliance.id);
+      await saveLocalDraft();
+    }
     updateMapCache(await deletePersonalMapAlliance(id));
-  }, [deleteLocalAlliance, localOnly, updateMapCache]);
+  }, [accountMap, deleteLocalAlliance, localOnly, saveLocalDraft, updateMapCache]);
 
-  const ensureAccountMap = async (): Promise<PersonalMapData> => {
+  const ensureAccountMap = useCallback(async (
+    forceLocalDraft = false,
+    onlyCreateWhenMissing = false,
+  ): Promise<PersonalMapData> => {
     if (account.status !== 'authenticated') {
       throw new Error(t('personalMap.signInRequiredToShare'));
     }
-    if (localDraftDirtyRef.current) await saveLocalDraft();
+    const localDraftWasDirty = localDraftDirtyRef.current;
+    if (localDraftWasDirty) await saveLocalDraft();
     const draft = localMapRef.current;
-    const pendingUpload = getLocalMapUploadOwner() === account.username;
     const existing = await getPersonalMap();
-    if (existing.exists && !pendingUpload) return existing;
-    if (draft.alliances.length === 0) {
-      throw new Error(t('personalMap.addAllianceBeforeSharing'));
+    if (existing.exists && onlyCreateWhenMissing) {
+      updateMapCache(existing);
+      return existing;
     }
-
+    const shouldTransferLocalDraft =
+      forceLocalDraft
+      || localDraftWasDirty
+      || getLocalMapUploadOwner() === account.username
+      || (!existing.exists && hasLocalPersonalMapData(draft));
+    if (existing.exists && !shouldTransferLocalDraft) return existing;
     if (!existing.exists) markLocalMapUploadPending(account.username);
     let map = existing.exists
       ? existing
       : await createPersonalMap(draft.alliances.map(({ tag, name, color }) => ({ tag, name, color })));
-    if (pendingUpload) {
-      const desiredNames = new Set(draft.alliances.map((alliance) =>
-        normalizePersonalAllianceName(alliance.name).toLowerCase()));
+    if (shouldTransferLocalDraft) {
+      const desiredTags = new Set(draft.alliances.map((alliance) =>
+        normalizePersonalAllianceTag(alliance.tag)));
       for (const alliance of map.alliances) {
-        if (!desiredNames.has(normalizePersonalAllianceName(alliance.name).toLowerCase())) {
+        if (!desiredTags.has(normalizePersonalAllianceTag(alliance.tag))) {
           map = await deletePersonalMapAlliance(alliance.id);
         }
       }
     }
     for (const alliance of draft.alliances) {
       const current = map.alliances.find((item) =>
-        normalizePersonalAllianceName(item.name).toLowerCase()
-          === normalizePersonalAllianceName(alliance.name).toLowerCase());
+        normalizePersonalAllianceTag(item.tag) === normalizePersonalAllianceTag(alliance.tag));
       if (!current) {
         map = await addPersonalMapAlliance({ tag: alliance.tag, name: alliance.name, color: alliance.color });
       } else if (current.name !== alliance.name || current.color !== alliance.color) {
@@ -231,8 +271,8 @@ function PersonalMapPageContent() {
         });
       }
     }
-    const allianceIdsByName = new Map(map.alliances.map((alliance) => [
-      normalizePersonalAllianceName(alliance.name).toLowerCase(),
+    const allianceIdsByTag = new Map(map.alliances.map((alliance) => [
+      normalizePersonalAllianceTag(alliance.tag),
       alliance.id,
     ]));
     for (const stage of ['initial', 'final'] as const) {
@@ -240,7 +280,7 @@ function PersonalMapPageContent() {
       const assignments = sourceAssignments.flatMap(({ regionId, allianceId }) => {
         const accountAllianceId = draft.alliances.find((alliance) => alliance.id === allianceId);
         const mappedAllianceId = accountAllianceId
-          ? allianceIdsByName.get(normalizePersonalAllianceName(accountAllianceId.name).toLowerCase())
+          ? allianceIdsByTag.get(normalizePersonalAllianceTag(accountAllianceId.tag))
           : undefined;
         return mappedAllianceId ? [{ regionId, allianceId: mappedAllianceId }] : [];
       });
@@ -255,18 +295,130 @@ function PersonalMapPageContent() {
     localDraftDirtyRef.current = false;
     setLocalDraftDirty(false);
     return map;
+  }, [account, saveLocalDraft, t, updateMapCache]);
+
+  const reportMapSyncFailure = useCallback((error: unknown) => {
+    const message = error instanceof Error ? error.message : t('personalMap.mapSyncFailedDescription');
+    setMapSyncError(message);
+    toast.error(t('personalMap.mapSyncFailedTitle'), { description: message });
+  }, [t]);
+
+  useEffect(() => {
+    if (account.status !== 'authenticated') {
+      mapSyncHandledUsernameRef.current = null;
+    }
+  }, [account.status]);
+
+  useEffect(() => {
+    if (
+      account.status !== 'authenticated'
+      || !mapQuery.isSuccess
+      || !mapQuery.data
+      || !localMapHasData
+      || mapSyncHandledUsernameRef.current === account.username
+    ) {
+      return;
+    }
+
+    mapSyncHandledUsernameRef.current = account.username;
+    setMapSyncError(null);
+    if (mapQuery.data.exists) {
+      setMapSyncMode('conflict');
+      return;
+    }
+
+    mapSyncRetryModeRef.current = 'create-only';
+    setMapSyncMode('syncing');
+    setMapSyncBusy(true);
+    setMapSyncBusyAction('automatic');
+    void ensureAccountMap(true, true)
+      .then(() => {
+        setMapSyncMode(hasLocalPersonalMapData(localMapRef.current) ? 'conflict' : null);
+      })
+      .catch((error: unknown) => {
+        reportMapSyncFailure(error);
+        setMapSyncMode('error');
+      })
+      .finally(() => {
+        setMapSyncBusy(false);
+        setMapSyncBusyAction(null);
+      });
+  }, [
+    account,
+    ensureAccountMap,
+    localMapHasData,
+    mapQuery.data,
+    mapQuery.isSuccess,
+    reportMapSyncFailure,
+    t,
+  ]);
+
+  const useAccountMap = () => {
+    clearLocalPersonalMap();
+    clearLocalMapUploadPending();
+    const emptyDraft = createEmptyLocalPersonalMap();
+    localMapRef.current = emptyDraft;
+    setLocalState({ map: emptyDraft, error: null });
+    localDraftDirtyRef.current = false;
+    setLocalDraftDirty(false);
+    setMapSyncError(null);
+    setMapSyncMode(null);
   };
 
-  const generateShareLink = async () => {
+  const useLocalMap = async () => {
+    setMapSyncBusy(true);
+    setMapSyncBusyAction('local');
+    setMapSyncError(null);
+    mapSyncRetryModeRef.current = 'local-wins';
+    try {
+      await ensureAccountMap(true);
+      setMapSyncMode(null);
+    } catch (error) {
+      reportMapSyncFailure(error);
+    } finally {
+      setMapSyncBusy(false);
+      setMapSyncBusyAction(null);
+    }
+  };
+
+  const retryMapSync = async () => {
+    setMapSyncBusy(true);
+    setMapSyncBusyAction('retry');
+    setMapSyncError(null);
+    try {
+      await ensureAccountMap(
+        true,
+        mapSyncRetryModeRef.current === 'create-only',
+      );
+      setMapSyncMode(hasLocalPersonalMapData(localMapRef.current) ? 'conflict' : null);
+    } catch (error) {
+      reportMapSyncFailure(error);
+      setMapSyncMode('error');
+    } finally {
+      setMapSyncBusy(false);
+      setMapSyncBusyAction(null);
+    }
+  };
+
+  const handleMapSyncDialogOpenChange = (open: boolean) => {
+    if (!open && (mapSyncMode === 'conflict' || mapSyncBusy)) return;
+    if (!open) {
+      setMapSyncMode(null);
+      setMapSyncError(null);
+    }
+  };
+
+  const prepareShare = async () => {
+    if (account.status !== 'authenticated') return;
+    if (localMapHasData) {
+      setShareError(t('personalMap.mapSyncPending'));
+      return;
+    }
     setShareBusy(true);
     setShareError(null);
     setCopied(false);
     try {
       await ensureAccountMap();
-      const share = await createPersonalMapShare();
-      setShareUrl(share.url);
-      const current = queryClient.getQueryData<PersonalMapData>(mapQueryKey);
-      if (current?.exists) updateMapCache({ ...current, shared: true });
     } catch (error) {
       setShareError(error instanceof Error ? error.message : t('personalMap.shareFailed'));
     } finally {
@@ -274,36 +426,64 @@ function PersonalMapPageContent() {
     }
   };
 
-  const revokeShareLink = async () => {
-    setShareBusy(true);
-    setShareError(null);
-    try {
-      await revokePersonalMapShare();
-      setShareUrl(null);
-      const current = queryClient.getQueryData<PersonalMapData>(mapQueryKey);
-      if (current?.exists) updateMapCache({ ...current, shared: false });
-    } catch (error) {
-      setShareError(error instanceof Error ? error.message : t('personalMap.shareFailed'));
-    } finally {
-      setShareBusy(false);
+  useEffect(() => {
+    if (!shareLinkAfterAuth || account.status !== 'authenticated') return;
+    if (
+      !mapQuery.isSuccess
+      || (
+        localMapHasData
+        && (
+          mapSyncMode !== null
+          || mapSyncHandledUsernameRef.current === account.username
+        )
+      )
+    ) {
+      return;
     }
-  };
+    setShareLinkAfterAuth(false);
+    void prepareShare();
+  }, [
+    account,
+    localMapHasData,
+    mapQuery.isSuccess,
+    mapSyncMode,
+    prepareShare,
+    shareLinkAfterAuth,
+  ]);
 
   const handleShare = () => {
     setShareError(null);
+    setCopied(false);
     setShareDialogOpen(true);
+    if (account.status === 'authenticated') void prepareShare();
   };
 
   const handleSignUpFromShare = () => {
     setShareDialogOpen(false);
     setShareAfterAuth(true);
+    setAccountDialogInitialMode('sign-up');
     setAccountDialogOpen(true);
   };
 
-  const handleAccountAuthenticated = () => {
+  const handleSignIn = () => {
+    setAccountDialogInitialMode('sign-in');
+    setAccountDialogOpen(true);
+  };
+
+  const handleAccountAuthenticated = (createdAccount: boolean) => {
+    if (createdAccount && localMapHasData) {
+      clearLocalPersonalMap();
+      clearLocalMapUploadPending();
+      const emptyDraft = createEmptyLocalPersonalMap();
+      localMapRef.current = emptyDraft;
+      setLocalState({ map: emptyDraft, error: null });
+      localDraftDirtyRef.current = false;
+      setLocalDraftDirty(false);
+    }
     if (shareAfterAuth) {
       setShareAfterAuth(false);
       setShareDialogOpen(true);
+      setShareLinkAfterAuth(true);
     }
   };
   const handleAccountDialogOpenChange = (open: boolean) => {
@@ -322,7 +502,6 @@ function PersonalMapPageContent() {
     }
   };
 
-  const shared = accountMap?.shared ?? false;
   return (
     <main className="interactive-map-page personal-map-page" data-testid="personal-map-page">
       <PersonalMapPageHeader
@@ -333,19 +512,33 @@ function PersonalMapPageContent() {
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
         onShare={handleShare}
+        onSignIn={handleSignIn}
         onSignOut={() => { void signOut(); }}
       />
 
-      {localOnly && localState.error && (
-        <div className="personal-map-local-badge is-error" role="status">
-          {localState.error}
-        </div>
+      {localOnly && localState.error && !localErrorDismissed && (
+        <DismissibleToast
+          message={localState.error}
+          onDismiss={() => setLocalErrorDismissed(true)}
+        />
       )}
-      {account.status === 'authenticated' && mapQuery.isError && (
-        <div className="personal-map-cloud-error" role="status">
-          {t('personalMap.cloudLoadFailed')}
-          <button type="button" onClick={() => void mapQuery.refetch()}>{t('common.actions.retry')}</button>
-        </div>
+      {account.status === 'authenticated' && mapQuery.isError && !cloudErrorDismissed && (
+        <DismissibleToast
+          message={t('personalMap.cloudLoadFailed')}
+          onDismiss={() => setCloudErrorDismissed(true)}
+          action={(
+            <button
+              type="button"
+              className="dismissible-toast-action"
+              onClick={() => {
+                setCloudErrorDismissed(false);
+                void mapQuery.refetch();
+              }}
+            >
+              {t('common.actions.retry')}
+            </button>
+          )}
+        />
       )}
 
       <InteractiveMapEditor
@@ -369,21 +562,32 @@ function PersonalMapPageContent() {
         open={accountDialogOpen}
         onOpenChange={handleAccountDialogOpenChange}
         onAuthenticated={handleAccountAuthenticated}
+        initialMode={accountDialogInitialMode}
+        initialMap={localMapHasData
+          ? createPersonalMapRegistrationData(localState.map)
+          : undefined}
+      />
+      <PersonalMapSyncDialog
+        open={mapSyncMode !== null}
+        mode={mapSyncMode ?? 'syncing'}
+        busy={mapSyncBusy}
+        busyAction={mapSyncBusyAction}
+        error={mapSyncError}
+        onOpenChange={handleMapSyncDialogOpenChange}
+        onUseAccountMap={useAccountMap}
+        onUseLocalMap={() => { void useLocalMap(); }}
+        onRetry={() => { void retryMapSync(); }}
       />
       <PersonalMapShareDialog
         open={shareDialogOpen}
         onOpenChange={setShareDialogOpen}
         guestMode={account.status !== 'authenticated'}
-        localOnly={localOnly}
-        shared={shared}
         shareUrl={shareUrl}
         shareError={shareError}
         shareBusy={shareBusy}
         copied={copied}
-        mapPending={mapQuery.isPending}
+        mapPending={mapQuery.isPending || (!accountMap && !mapQuery.isError)}
         onCopyLink={() => { void copyShareUrl(); }}
-        onCreateLink={() => { void generateShareLink(); }}
-        onRevokeLink={() => { void revokeShareLink(); }}
         onSignUp={handleSignUpFromShare}
         canvasRef={canvasRef}
         legendRef={legendRef}

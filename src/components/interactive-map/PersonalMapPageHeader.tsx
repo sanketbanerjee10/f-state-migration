@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, LoaderCircle, LogOut, Save, Share2, X } from 'lucide-react';
+import { ArrowLeft, Check, LoaderCircle, LogOut, Save, Share2, UserRound, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -19,6 +19,7 @@ interface PersonalMapPageHeaderProps {
   legendRef: React.RefObject<HTMLElement | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare: () => void;
+  onSignIn: () => void;
   onSignOut: () => void;
 }
 
@@ -30,11 +31,14 @@ export function PersonalMapPageHeader({
   legendRef,
   exportCanvasRef,
   onShare,
+  onSignIn,
   onSignOut,
 }: PersonalMapPageHeaderProps) {
   const { t } = useTranslation();
   const saveActionLabel = saveAction?.state === 'saving'
-    ? t('pages.leadership.map.savingMap')
+    ? saveAction.autoSaving
+      ? t('personalMap.autoSavingMap')
+      : t('pages.leadership.map.savingMap')
     : saveAction?.state === 'saved'
       ? t('pages.leadership.map.mapSaved')
       : saveAction?.state === 'error'
@@ -46,7 +50,7 @@ export function PersonalMapPageHeader({
       <div className="personal-map-header-leading">
         <Link
           href="/"
-          className="button button-secondary interactive-map-back"
+          className="button button-secondary language-selector-companion interactive-map-back"
           aria-label={t('common.actions.back')}
           title={t('common.actions.back')}
         >
@@ -64,6 +68,16 @@ export function PersonalMapPageHeader({
             <span className="personal-map-account-name">{username}</span>
           </div>
         )}
+        {!username && (
+          <button
+            type="button"
+            className="button button-secondary personal-map-header-action"
+            onClick={onSignIn}
+          >
+            <UserRound size={16} aria-hidden="true" />
+            <span>{t('game.account.signIn')}</span>
+          </button>
+        )}
       </div>
       <h1 className="personal-map-page-title">{t('personalMap.title')}</h1>
       <div className="interactive-map-header-actions">
@@ -75,21 +89,20 @@ export function PersonalMapPageHeader({
         {saveAction && (
           <button
             type="button"
-            className="button button-secondary personal-map-header-action personal-map-toolbar-save"
+            className="button button-secondary language-selector-companion map-image-download personal-map-toolbar-save"
             data-save-state={saveAction.state}
-            disabled={saveAction.disabled}
             onClick={saveAction.save}
             aria-label={saveActionLabel}
             title={saveActionLabel}
           >
             {saveAction.state === 'saving' ? (
-              <LoaderCircle size={20} className="map-save-icon-syncing" aria-hidden="true" />
+              <LoaderCircle size={16} className="map-save-icon-syncing" aria-hidden="true" />
             ) : saveAction.state === 'saved' ? (
-              <Check size={20} aria-hidden="true" />
+              <Check size={16} aria-hidden="true" />
             ) : saveAction.state === 'error' ? (
-              <X size={20} aria-hidden="true" />
+              <X size={16} aria-hidden="true" />
             ) : (
-              <Save size={20} aria-hidden="true" />
+              <Save size={16} aria-hidden="true" />
             )}
           </button>
         )}
@@ -97,13 +110,12 @@ export function PersonalMapPageHeader({
           <>
             <button
               type="button"
-              className="button button-secondary personal-map-header-action"
+              className="button button-secondary language-selector-companion map-image-download"
               onClick={onShare}
               aria-label={t('personalMap.share')}
               title={t('personalMap.share')}
             >
               <Share2 size={16} aria-hidden="true" />
-              <span>{t('personalMap.share')}</span>
             </button>
             <LogoutConfirmation
               confirmLabel={t('game.account.signOut')}
@@ -111,7 +123,7 @@ export function PersonalMapPageHeader({
             >
               <button
                 type="button"
-                className="button button-quiet personal-map-sign-out"
+                className="button button-secondary language-selector-companion map-image-download personal-map-sign-out"
                 aria-label={t('game.account.signOut')}
                 title={t('game.account.signOut')}
               >
@@ -122,11 +134,12 @@ export function PersonalMapPageHeader({
         ) : (
           <button
             type="button"
-            className="button button-secondary personal-map-header-action"
+            className="button button-secondary language-selector-companion map-image-download"
             onClick={onShare}
+            aria-label={t('personalMap.share')}
+            title={t('personalMap.share')}
           >
             <Share2 size={16} aria-hidden="true" />
-            <span>{t('personalMap.share')}</span>
           </button>
         )}
         <LanguageSelector />

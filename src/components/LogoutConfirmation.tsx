@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertDialog,
@@ -24,11 +24,12 @@ export function LogoutConfirmation({
   onConfirm,
 }: LogoutConfirmationProps) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   return (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent onOverlayClick={() => setOpen(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('common.confirmations.signOutTitle')}</AlertDialogTitle>
           <AlertDialogDescription>

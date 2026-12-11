@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, Check, Eye, EyeOff, LoaderCircle, LockKeyhole, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, LoaderCircle, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import { GamePlayerAvatarPicker } from '@/components/game/GamePlayerAvatarPicker';
@@ -9,10 +9,10 @@ import {
   createDefaultGamePlayerAvatar,
   type GamePlayerAvatar,
 } from '@/lib/gamePlayerAvatar';
+import type { PersonalMapRegistrationData } from '@/lib/personalMapApi';
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
@@ -20,7 +20,9 @@ import {
 interface PersonalMapAccountDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onAuthenticated: () => void;
+  onAuthenticated: (createdAccount: boolean) => void;
+  initialMode?: AccountMode;
+  initialMap?: PersonalMapRegistrationData;
 }
 
 type AccountMode = 'sign-in' | 'sign-up';
@@ -30,10 +32,12 @@ export function PersonalMapAccountDialog({
   open,
   onOpenChange,
   onAuthenticated,
+  initialMode = 'sign-up',
+  initialMap,
 }: PersonalMapAccountDialogProps) {
   const { t } = useTranslation();
   const { account, signIn, createAccount } = useGamePlayerAuth();
-  const [mode, setMode] = useState<AccountMode>('sign-up');
+  const [mode, setMode] = useState<AccountMode>(initialMode);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -47,6 +51,10 @@ export function PersonalMapAccountDialog({
     status: UsernameStatus;
   }>({ username: '', status: 'idle' });
   const normalizedUsername = username.trim().toLowerCase();
+
+  useEffect(() => {
+    if (open) setMode(initialMode);
+  }, [initialMode, open]);
 
   useEffect(() => {
     if (
@@ -97,17 +105,18 @@ export function PersonalMapAccountDialog({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const createdAccount = mode === 'sign-up';
     setPending(true);
     setError(null);
     try {
-      if (mode === 'sign-up') {
-        await createAccount(username.trim(), password, avatarDraft);
+      if (createdAccount) {
+        await createAccount(username.trim(), password, avatarDraft, initialMap);
       } else {
         await signIn(username.trim(), password);
       }
       setPassword('');
       onOpenChange(false);
-      onAuthenticated();
+      onAuthenticated(createdAccount);
     } catch (requestError) {
       setError(requestErrorMessage(requestError));
     } finally {
@@ -117,28 +126,17 @@ export function PersonalMapAccountDialog({
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !pending && onOpenChange(nextOpen)}>
-      <DialogContent className="map-account-dialog">
-        <aside className="map-account-welcome">
-          <p className="map-account-eyebrow">{t('personalMap.accountEyebrow')}</p>
-          <h2>{t('personalMap.accountWelcomeTitle')}</h2>
-          <p className="map-account-welcome-copy">{t('personalMap.accountWelcomeCopy')}</p>
-          <ul>
-            <li><Check size={15} aria-hidden="true" />{t('personalMap.accountBenefitShare')}</li>
-            <li><LockKeyhole size={15} aria-hidden="true" />{t('personalMap.accountBenefitPrivate')}</li>
-          </ul>
-        </aside>
+      <DialogContent
+        showCloseButton={!pending}
+        className="map-account-dialog"
+      >
         <section className="map-account-form-panel">
           <DialogHeader className="map-account-form-heading">
             <DialogTitle>
               {mode === 'sign-up' ? t('personalMap.createAccountTitle') : t('personalMap.signInTitle')}
             </DialogTitle>
-            <DialogDescription>
-              {mode === 'sign-up'
-                ? t('personalMap.createAccountDescription')
-                : t('personalMap.signInDescription')}
-            </DialogDescription>
           </DialogHeader>
-          <div className="map-account-mode-switch" role="group" aria-label={t('game.account.title')}>
+          <div className="map-account-mode-switch" role="group" aria-label={t('personalMap.mapAccountTitle')}>
             <button type="button" className={mode === 'sign-in' ? 'active' : ''} onClick={() => {
               setMode('sign-in');
               setError(null);

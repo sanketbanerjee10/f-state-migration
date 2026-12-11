@@ -58,7 +58,7 @@ function App() {
   return (
     <>
       {(location === '/apply' || location.startsWith('/apply/')) && <ReturningUserModal />}
-      <Toaster position="top-right" />
+      <Toaster position="bottom-left" closeButton />
       <Suspense
         fallback={<PageLoader />}
       >

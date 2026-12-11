@@ -20,7 +20,8 @@
             "approve": "Approuver",
             "reject": "Rejeter",
             "approved": "✓ Approuvée",
-            "rejected": "✕ Rejetée"
+            "rejected": "✕ Rejetée",
+            "save": "Enregistrer"
         },
         "status": {
             "loading": "Chargement",
@@ -61,6 +62,10 @@
             "applications": "Demandes",
             "applicationsDashboard": "Tableau de bord des demandes",
             "backToApplication": "Retour à la demande"
+        },
+        "confirmations": {
+            "signOutDescription": "Voulez-vous vraiment vous déconnecter ?",
+            "signOutTitle": "Se déconnecter ?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Jouer à un mini-jeu",
                     "description": "Relevez le défi de survie de l’État 565 et découvrez combien de temps vous tiendrez.",
                     "action": "Accéder au jeu"
+                },
+                "map": {
+                    "action": "Ouvrir la carte",
+                    "description": "Consultez la carte de l'alliance et découvrez comment l'État est organisé.",
+                    "eyebrow": "EXPLOREZ L’ÉTAT 565",
+                    "title": "Explorez la carte"
                 }
             }
         },
@@ -168,7 +179,8 @@
                     "mega-city": "Mégapole",
                     "trade-hub": "Centre d’échanges",
                     "capital": "Fonds propres"
-                }
+                },
+                "coordinates": "Coordonnées : X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Accéder à l’examen",
             "tokenPlaceholder": "Collez votre UUID secret ou votre jeton",
@@ -1840,5 +1852,90 @@
         "spinnerLoading": "Chargement",
         "carousel": "carrousel",
         "slide": "diapositive"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "Votre éditeur de carte est accessible à tous",
+        "accountBenefitPrivate": "Le partage reste désactivé jusqu'à ce que vous l'activiez",
+        "accountBenefitShare": "Un lien vers une carte privée est prêt pour vous",
+        "accountEyebrow": "VOTRE CARTE, VOTRE CHOIX",
+        "accountUsernameHint": "Utilisez 3 à 32 lettres, chiffres, traits de soulignement ou traits d'union.",
+        "accountWelcomeCopy": "Modifiez et enregistrez une carte sur cet appareil sans compte. Connectez-vous lorsque vous souhaitez la partager.",
+        "accountWelcomeTitle": "Personnalisez votre carte.",
+        "addAlliance": "Ajouter une alliance",
+        "addAllianceTitle": "Ajouter une alliance",
+        "allianceColor": "Couleur de l’alliance",
+        "allianceDeleteFailed": "L’alliance n’a pas pu être supprimée.",
+        "allianceEditDescription": "Choisissez le nom de l’alliance et la couleur de la carte.",
+        "allianceLimit": "Une carte peut comporter au maximum 10 alliances.",
+        "allianceName": "Nom de l’alliance",
+        "allianceNameOptional": "Nom de l’alliance (facultatif)",
+        "allianceSaveFailed": "L’alliance n’a pas pu être enregistrée.",
+        "allianceSaveUnavailable": "Les modifications apportées à l’alliance ne sont pas disponibles.",
+        "allianceTag": "Tag d’alliance",
+        "alreadySaved": "Votre carte est déjà enregistrée.",
+        "autoSaveFailed": "La carte n’a pas pu être enregistrée. Vos modifications sont toujours disponibles pour un nouvel essai.",
+        "autoSavingMap": "Enregistrement automatique de la carte…",
+        "checkingAccount": "Vérification du compte",
+        "chooseColor": "Choisir la couleur de l'alliance",
+        "cloudLoadFailed": "La carte de votre compte n’a pas pu être chargée. Votre brouillon local est toujours disponible.",
+        "copyFailed": "Impossible de copier le lien de partage. Sélectionnez-le et copiez-le manuellement.",
+        "copyLink": "Copier le lien",
+        "createAccountDescription": "Votre carte et votre lien de partage privé sont créés automatiquement. Le partage reste désactivé jusqu’à ce que vous l’activiez.",
+        "createAccountTitle": "Créez votre compte de carte",
+        "customColor": "Couleur hexadécimale personnalisée",
+        "deleteAllianceConfirm": "Cette alliance est affectée à {{regionCount}} régions. Sa suppression entraînera d’abord sa désaffectation de ces régions, puis la suppression de l’alliance.",
+        "deleteAllianceConfirmTitle": "Supprimer {{name}} ?",
+        "deleteAllianceUnassignFailed": "Les régions de l’alliance n’ont pas pu être désaffectées. Résolvez l’erreur d’enregistrement de la carte et réessayez.",
+        "deleteAllianceWarning": "La suppression de cette alliance la retire de la carte et annule l’attribution de ses régions.",
+        "deleteAllianceWarningTitle": "Zone dangereuse",
+        "disableSharing": "Désactiver le partage",
+        "editAlliance": "Modifier {{name}}",
+        "editAllianceTitle": "Modifier l’alliance",
+        "enableSharing": "Activer le partage",
+        "mapAccountTitle": "Associer le compte",
+        "mapSyncConflictDescription": "Une carte est enregistrée sur cet appareil et une autre sur votre compte. Choisissez la carte du compte pour supprimer la carte de cet appareil, ou appliquez la carte de cet appareil pour remplacer la carte du compte.",
+        "mapSyncConflictTitle": "Choisissez la carte à conserver",
+        "mapSyncFailedDescription": "Votre carte locale est toujours enregistrée sur cet appareil. Essayez de synchroniser à nouveau.",
+        "mapSyncFailedTitle": "La synchronisation de la carte n'est pas terminée",
+        "mapSyncPending": "Résolvez la synchronisation de la carte locale et de la carte du compte avant de préparer un lien de partage.",
+        "mapSyncingDescription": "Vos données cartographiques sont en cours de synchronisation. Laissez cette page ouverte jusqu’à la fin de la synchronisation.",
+        "mapSyncingTitle": "Enregistrement de votre carte locale sur votre compte",
+        "openEditor": "Ouvrir l'éditeur de carte",
+        "or": "OU",
+        "privateStatus": "Privé · Seul(e) vous pouvez accéder à cette carte",
+        "randomizeColor": "Attribuer une couleur aléatoire à l’alliance",
+        "removeAlliance": "Supprimer {{name}}",
+        "replaceLink": "Remplacer le lien",
+        "retryMapSync": "Réessayer la synchronisation",
+        "revokeLink": "Révoquer le lien",
+        "save": "Enregistrer",
+        "saveUnavailable": "L'enregistrement de la carte n'est pas disponible. Vos modifications sont toujours sur cette page.",
+        "sessionCheckFailed": "La session de votre compte n'a pas pu être vérifiée. Veuillez réessayer.",
+        "share": "Partager",
+        "shareDraftDescription": "Votre brouillon est enregistré sur cet appareil. En vous connectant, vous le déplacerez vers votre compte, où un lien privé vous attendra déjà.",
+        "shareFailed": "Le lien de partage n'a pas pu être mis à jour. Votre carte est toujours enregistrée dans votre compte.",
+        "shareLink": "Lien de partage de la carte",
+        "shareTitle": "Partager votre carte",
+        "sharedMapNotFoundDescription": "Le lien peut être invalide, expiré ou révoqué.",
+        "sharedMapNotFoundTitle": "Ce lien vers la carte n'est pas disponible",
+        "sharedMapTitle": "Carte partagée",
+        "sharedMapUnavailableCaption": "Aucune carte trouvée à ce lien",
+        "sharedMapUnavailableStatus": "Lien de partage indisponible",
+        "sharedStatus": "Partagée · Toute personne disposant du lien peut consulter cette carte",
+        "signInTitle": "Connectez-vous à votre compte de carte",
+        "title": "Carte du jeu",
+        "useAccountMap": "Supprimer la carte locale et utiliser la carte du compte",
+        "useLocalMap": "Remplacer la carte du compte par la carte locale",
+        "validation": {
+            "duplicate_name": "Les noms d'alliance doivent être uniques.",
+            "duplicate_tag": "Les tags d'alliance doivent être uniques.",
+            "invalid_color": "Choisissez une couleur d’alliance valide.",
+            "maximum": "Une carte peut comporter au maximum 10 alliances.",
+            "minimum": "Ajoutez au moins une alliance.",
+            "required": "Saisissez un nom pour chaque alliance.",
+            "required_tag": "Saisissez un tag pour chaque alliance.",
+            "too_long": "Les noms d'alliance doivent comporter 12 caractères ou moins.",
+            "too_long_tag": "Les tags d'alliance doivent comporter 4 caractères ou moins."
+        }
     }
 }

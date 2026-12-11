@@ -20,7 +20,8 @@
             "approve": "Aprobar",
             "reject": "Rechazar",
             "approved": "✓ Aprobada",
-            "rejected": "✕ Rechazada"
+            "rejected": "✕ Rechazada",
+            "save": "Guardar"
         },
         "status": {
             "loading": "Cargando",
@@ -61,6 +62,10 @@
             "applications": "Solicitudes",
             "applicationsDashboard": "Panel de solicitudes",
             "backToApplication": "Volver a la solicitud"
+        },
+        "confirmations": {
+            "signOutDescription": "¿Seguro que quieres cerrar sesión?",
+            "signOutTitle": "¿Cerrar sesión?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Juega a un minijuego",
                     "description": "Acepta el desafío de supervivencia del Estado 565 y descubre cuánto tiempo puedes resistir.",
                     "action": "Entrar al juego"
+                },
+                "map": {
+                    "action": "Abrir el mapa",
+                    "description": "Consulta el mapa de la alianza y observa cómo está organizado el estado.",
+                    "eyebrow": "EXPLORA EL ESTADO 565",
+                    "title": "Explora el mapa"
                 }
             }
         },
@@ -168,7 +179,8 @@
                     "mega-city": "Mega ciudad",
                     "trade-hub": "Polo comercial",
                     "capital": "Aporte"
-                }
+                },
+                "coordinates": "Coordenadas: X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Acceder a la revisión",
             "tokenPlaceholder": "Pega tu UUID secreto o token",
@@ -1840,5 +1852,90 @@
         "spinnerLoading": "Cargando",
         "carousel": "carrusel",
         "slide": "diapositiva"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "Tu editor de mapas está abierto a todo el mundo",
+        "accountBenefitPrivate": "La opción para compartir permanecerá desactivada hasta que la habilites",
+        "accountBenefitShare": "Ya tienes listo un enlace a un mapa privado",
+        "accountEyebrow": "TU MAPA, TU ELECCIÓN",
+        "accountUsernameHint": "Utiliza entre 3 y 32 letras, números, guiones bajos o guiones.",
+        "accountWelcomeCopy": "Edita y guarda un mapa en este dispositivo sin una cuenta. Inicie sesión cuando quiera compartirlo.",
+        "accountWelcomeTitle": "Haz que tu mapa sea tuyo.",
+        "addAlliance": "Añadir alianza",
+        "addAllianceTitle": "Añadir alianza",
+        "allianceColor": "Color de la alianza",
+        "allianceDeleteFailed": "No se ha podido eliminar la alianza.",
+        "allianceEditDescription": "Elige el nombre de la alianza y el color del mapa.",
+        "allianceLimit": "Un mapa puede tener un máximo de 10 alianzas.",
+        "allianceName": "Nombre de la alianza",
+        "allianceNameOptional": "Nombre de la alianza (opcional)",
+        "allianceSaveFailed": "No se ha podido guardar la alianza.",
+        "allianceSaveUnavailable": "Los cambios en la alianza no están disponibles.",
+        "allianceTag": "Etiqueta de la alianza",
+        "alreadySaved": "Tu mapa ya está guardado.",
+        "autoSaveFailed": "No se ha podido guardar el mapa. Tus cambios siguen estando disponibles para volver a intentarlo.",
+        "autoSavingMap": "Guardando el mapa automáticamente...",
+        "checkingAccount": "Cuenta corriente",
+        "chooseColor": "Elegir el color de la alianza",
+        "cloudLoadFailed": "No se ha podido cargar el mapa de tu cuenta. Tu borrador local sigue estando disponible.",
+        "copyFailed": "No se ha podido copiar el enlace para compartir. Selecciónalo y cópialo manualmente.",
+        "copyLink": "Copiar enlace",
+        "createAccountDescription": "Tu mapa y tu enlace de uso compartido privado se crean automáticamente. El uso compartido permanece desactivado hasta que lo habilites.",
+        "createAccountTitle": "Crea tu cuenta de mapas",
+        "customColor": "Color hexadecimal personalizado",
+        "deleteAllianceConfirm": "Esta alianza está asignada a {{regionCount}} regiones. Al eliminarla, primero se anulará su asignación a esas regiones y, a continuación, se eliminará la alianza.",
+        "deleteAllianceConfirmTitle": "¿Eliminar {{name}}?",
+        "deleteAllianceUnassignFailed": "No se han podido anular las asignaciones de las regiones de la alianza. Soluciona el error al guardar el mapa e inténtalo de nuevo.",
+        "deleteAllianceWarning": "Al eliminar esta alianza, se elimina del mapa y se anulan las asignaciones de sus regiones.",
+        "deleteAllianceWarningTitle": "Zona de peligro",
+        "disableSharing": "Deshabilitar el uso compartido",
+        "editAlliance": "Editar {{name}}",
+        "editAllianceTitle": "Editar alianza",
+        "enableSharing": "Habilitar el uso compartido",
+        "mapAccountTitle": "Vincular cuenta",
+        "mapSyncConflictDescription": "Hay un mapa guardado en este dispositivo y otro en su cuenta. Elija el mapa de la cuenta para descartar el mapa de este dispositivo o aplique el mapa de este dispositivo para sustituir el mapa de la cuenta.",
+        "mapSyncConflictTitle": "Elige qué mapa conservar",
+        "mapSyncFailedDescription": "Tu mapa local sigue guardado en este dispositivo. Intenta sincronizarlo de nuevo.",
+        "mapSyncFailedTitle": "La sincronización del mapa no ha finalizado",
+        "mapSyncPending": "Resuelva la sincronización del mapa local y de la cuenta antes de preparar un enlace para compartir.",
+        "mapSyncingDescription": "Se están sincronizando los datos de su mapa. Mantenga esta página abierta hasta que finalice.",
+        "mapSyncingTitle": "Guardando tu mapa local en tu cuenta",
+        "openEditor": "Abrir el editor de mapas",
+        "or": "O BIEN",
+        "privateStatus": "Privado · Solo tú puedes acceder a este mapa",
+        "randomizeColor": "Aleatorizar el color de la alianza",
+        "removeAlliance": "Eliminar {{name}}",
+        "replaceLink": "Reemplazar enlace",
+        "retryMapSync": "Volver a intentar la sincronización",
+        "revokeLink": "Revocar enlace",
+        "save": "Guardar",
+        "saveUnavailable": "No se puede guardar el mapa. Tus cambios siguen estando en esta página.",
+        "sessionCheckFailed": "No se ha podido comprobar la sesión de tu cuenta. Inténtalo de nuevo.",
+        "share": "Compartir",
+        "shareDraftDescription": "Tu borrador se ha guardado en este dispositivo. Al iniciar sesión, se moverá a tu cuenta, donde ya habrá un enlace privado esperándote.",
+        "shareFailed": "No se ha podido actualizar el enlace para compartir. Tu mapa sigue guardado en tu cuenta.",
+        "shareLink": "Enlace para compartir el mapa",
+        "shareTitle": "Compartir tu mapa",
+        "sharedMapNotFoundDescription": "Es posible que el enlace no sea válido, haya caducado o se haya revocado.",
+        "sharedMapNotFoundTitle": "Este enlace al mapa no está disponible",
+        "sharedMapTitle": "Mapa compartido",
+        "sharedMapUnavailableCaption": "No se ha encontrado ningún mapa en este enlace",
+        "sharedMapUnavailableStatus": "Enlace para compartir no disponible",
+        "sharedStatus": "Compartido · Cualquier persona con el enlace puede ver este mapa",
+        "signInTitle": "Inicia sesión en tu cuenta de mapas",
+        "title": "Mapa del juego",
+        "useAccountMap": "Descartar el mapa local y usar el mapa de la cuenta",
+        "useLocalMap": "Sustituir el mapa de la cuenta por el mapa local",
+        "validation": {
+            "duplicate_name": "Los nombres de las alianzas deben ser únicos.",
+            "duplicate_tag": "Las etiquetas de la alianza deben ser únicas.",
+            "invalid_color": "Elige un color de alianza válido.",
+            "maximum": "Un mapa puede tener un máximo de 10 alianzas.",
+            "minimum": "Añade al menos una alianza.",
+            "required": "Introduce un nombre para cada alianza.",
+            "required_tag": "Introduce una etiqueta para cada alianza.",
+            "too_long": "Los nombres de las alianzas deben tener 12 caracteres o menos.",
+            "too_long_tag": "Las etiquetas de las alianzas deben tener 4 caracteres o menos."
+        }
     }
 }

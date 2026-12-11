@@ -20,7 +20,8 @@
             "approve": "موافقة",
             "reject": "رفض",
             "approved": "✓ تمت الموافقة",
-            "rejected": "✕ مرفوض"
+            "rejected": "✕ مرفوض",
+            "save": "حفظ"
         },
         "status": {
             "loading": "جارٍ التحميل",
@@ -61,6 +62,10 @@
             "applications": "الطلبات",
             "applicationsDashboard": "لوحة الطلبات",
             "backToApplication": "العودة إلى الطلب"
+        },
+        "confirmations": {
+            "signOutTitle": "تسجيل الخروج؟",
+            "signOutDescription": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "العب لعبة صغيرة",
                     "description": "خض تحدي البقاء في الولاية 565 واكتشف المدة التي يمكنك الصمود فيها.",
                     "action": "ابدأ اللعب"
+                },
+                "map": {
+                    "eyebrow": "استكشف الولاية 565",
+                    "title": "استكشف الخريطة",
+                    "description": "اعرض خريطة التحالف وتعرّف على تنظيم الولاية.",
+                    "action": "افتح الخريطة"
                 }
             }
         },
@@ -168,7 +179,8 @@
                     "mega-city": "إحدى المدن الكبرى",
                     "trade-hub": "مركز التجارة",
                     "capital": "رأس المال"
-                }
+                },
+                "coordinates": "الإحداثيات: س {{x}}، ص {{y}}"
             },
             "reviewAccess": "التحقق من صلاحية الوصول",
             "tokenPlaceholder": "ألصق UUID أو رمز الوصول السري",
@@ -1840,5 +1852,90 @@
         "spinnerLoading": "جارٍ التحميل",
         "carousel": "عرض دوّار",
         "slide": "شريحة"
+    },
+    "personalMap": {
+        "title": "خريطة اللعبة",
+        "signInTitle": "سجّل الدخول إلى حساب خريطتك",
+        "mapAccountTitle": "حساب الخريطة",
+        "sessionCheckFailed": "تعذّر التحقق من جلسة حسابك. حاول مرة أخرى.",
+        "allianceName": "اسم التحالف",
+        "allianceNameOptional": "اسم التحالف (اختياري)",
+        "allianceTag": "اختصار التحالف",
+        "allianceColor": "لون التحالف",
+        "chooseColor": "اختر لون التحالف",
+        "customColor": "لون hex مخصص",
+        "randomizeColor": "اختيار لون التحالف عشوائيًا",
+        "addAlliance": "إضافة تحالف",
+        "removeAlliance": "إزالة {{name}}",
+        "save": "حفظ",
+        "alreadySaved": "خريطتك محفوظة بالفعل.",
+        "autoSavingMap": "جارٍ الحفظ التلقائي للخريطة…",
+        "allianceLimit": "يمكن أن تضم الخريطة 10 تحالفات كحد أقصى.",
+        "editAlliance": "تعديل {{name}}",
+        "addAllianceTitle": "إضافة تحالف",
+        "editAllianceTitle": "تعديل التحالف",
+        "allianceEditDescription": "اختر اسم التحالف ولون الخريطة.",
+        "deleteAllianceWarningTitle": "منطقة الخطر",
+        "deleteAllianceWarning": "حذف هذا التحالف يزيله من الخريطة ويلغي تعيين مناطقّه.",
+        "deleteAllianceConfirmTitle": "حذف {{name}}؟",
+        "deleteAllianceConfirm": "هذا التحالف معيّن لـ {{regionCount}} منطقة. سيؤدي الحذف أولًا إلى إلغاء تعيينه من تلك المناطق، ثم حذف التحالف.",
+        "deleteAllianceUnassignFailed": "تعذّر إلغاء تعيين مناطق التحالف. عالج خطأ حفظ الخريطة وحاول مرة أخرى.",
+        "saveUnavailable": "الحفظ غير متاح الآن. تبقى تغييراتك على هذه الصفحة.",
+        "autoSaveFailed": "تعذّر حفظ الخريطة. ما زالت تغييراتك متاحة للمحاولة مجددًا.",
+        "allianceSaveUnavailable": "تغييرات التحالف غير متاحة.",
+        "allianceSaveFailed": "تعذّر حفظ التحالف.",
+        "allianceDeleteFailed": "تعذّر حذف التحالف.",
+        "cloudLoadFailed": "تعذّر تحميل خريطة حسابك. ما زالت مسودتك المحلية متاحة.",
+        "mapSyncConflictTitle": "اختر الخريطة التي تريد الاحتفاظ بها",
+        "mapSyncConflictDescription": "توجد خريطة محفوظة على هذا الجهاز وأخرى في حسابك. اختر خريطة الحساب لحذف خريطة الجهاز، أو طبّق خريطة الجهاز لاستبدال خريطة الحساب.",
+        "useAccountMap": "احذف الخريطة المحلية واستخدم خريطة الحساب",
+        "useLocalMap": "استبدل خريطة الحساب بالخريطة المحلية",
+        "mapSyncingTitle": "جارٍ حفظ خريطتك المحلية في حسابك",
+        "mapSyncingDescription": "تتم مزامنة بيانات خريطتك. أبقِ هذه الصفحة مفتوحة حتى تكتمل العملية.",
+        "mapSyncFailedTitle": "لم تكتمل مزامنة الخريطة",
+        "mapSyncFailedDescription": "ما زالت خريطتك المحلية محفوظة على هذا الجهاز. حاول المزامنة مرة أخرى.",
+        "mapSyncPending": "عالج تعارض خريطة الجهاز والحساب قبل إنشاء رابط المشاركة.",
+        "retryMapSync": "إعادة المزامنة",
+        "accountEyebrow": "خريطتك، على طريقتك",
+        "accountWelcomeTitle": "اجعل الخريطة خاصّة بك.",
+        "accountWelcomeCopy": "عدّل واحفظ خريطة على هذا الجهاز دون حساب. سجّل الدخول عندما تكون مستعدًا لمشاركتها.",
+        "accountBenefitLocal": "محرّر الخريطة متاح للجميع",
+        "accountBenefitShare": "رابط خريطة خاص جاهز لك",
+        "accountBenefitPrivate": "المشاركة متوقفة حتى تفعّلها",
+        "createAccountTitle": "أنشئ حساب خريطتك",
+        "createAccountDescription": "يتم إنشاء خريطتك ورابط مشاركتها الخاص تلقائيًا. تبقى المشاركة متوقفة حتى تفعّلها.",
+        "accountUsernameHint": "استخدم من 3 إلى 32 حرفًا أو رقمًا أو شرطة سفلية أو شرطة.",
+        "checkingAccount": "جارٍ التحقق من الحساب",
+        "share": "مشاركة",
+        "shareTitle": "شارك خريطتك",
+        "or": "أو",
+        "shareDraftDescription": "مسودتك محفوظة على هذا الجهاز. عند تسجيل الدخول ستُنقل إلى حسابك، وسيكون رابط خاص جاهزًا.",
+        "privateStatus": "خاص · أنت وحدك يمكنك الوصول إلى هذه الخريطة",
+        "sharedStatus": "تمت المشاركة · يمكن لأي شخص يملك الرابط عرض الخريطة",
+        "shareLink": "رابط مشاركة الخريطة",
+        "copyLink": "نسخ الرابط",
+        "enableSharing": "تفعيل المشاركة",
+        "disableSharing": "تعطيل المشاركة",
+        "copyFailed": "تعذّر نسخ رابط المشاركة. حدده وانسخه يدويًا.",
+        "revokeLink": "إلغاء الرابط",
+        "replaceLink": "استبدال الرابط",
+        "shareFailed": "تعذّر تحديث رابط المشاركة. ما زالت خريطتك محفوظة في حسابك.",
+        "sharedMapTitle": "الخريطة المشتركة",
+        "sharedMapNotFoundTitle": "رابط هذه الخريطة غير متاح",
+        "sharedMapNotFoundDescription": "قد يكون الرابط غير صالح أو منتهيًا أو ملغى.",
+        "sharedMapUnavailableStatus": "رابط المشاركة غير متاح",
+        "sharedMapUnavailableCaption": "لا توجد خريطة عند هذا الرابط",
+        "openEditor": "فتح محرّر الخريطة",
+        "validation": {
+            "required_tag": "أدخل اختصارًا لكل تحالف.",
+            "too_long_tag": "يجب ألا يتجاوز اختصار التحالف 4 أحرف.",
+            "required": "أدخل اسمًا لكل تحالف.",
+            "too_long": "يجب ألا يتجاوز اسم التحالف 12 حرفًا.",
+            "invalid_color": "اختر لون تحالف صالحًا.",
+            "duplicate_name": "يجب أن تكون أسماء التحالفات فريدة.",
+            "duplicate_tag": "يجب أن تكون اختصارات التحالفات فريدة.",
+            "minimum": "أضف تحالفًا واحدًا على الأقل.",
+            "maximum": "يمكن أن تضم الخريطة 10 تحالفات كحد أقصى."
+        }
     }
 }

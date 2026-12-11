@@ -1,4 +1,4 @@
-import { Pencil, Plus } from 'lucide-react';
+import { Pencil, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export interface InteractiveMapAlliance {
@@ -14,6 +14,8 @@ interface UnassignedLevel {
 }
 
 interface InteractiveMapSidebarProps {
+  isMobileOpen: boolean;
+  onCloseMobile: () => void;
   alliances: InteractiveMapAlliance[];
   isPersonalMap: boolean;
   allianceLimitReached: boolean;
@@ -34,6 +36,8 @@ interface InteractiveMapSidebarProps {
 }
 
 export function InteractiveMapSidebar({
+  isMobileOpen,
+  onCloseMobile,
   alliances,
   isPersonalMap,
   allianceLimitReached,
@@ -55,8 +59,22 @@ export function InteractiveMapSidebar({
   const { t } = useTranslation();
 
   return (
-    <aside className="map-sidebar map-sidebar-left">
+    <aside
+      id="map-sidebar"
+      className={`map-sidebar map-sidebar-left${isMobileOpen ? ' is-mobile-open' : ''}`}
+      aria-label={t('pages.leadership.map.alliances')}
+    >
       <section>
+        <div className="map-mobile-sidebar-close-row">
+          <button
+            type="button"
+            className="map-mobile-sidebar-close dialog-close"
+            aria-label={t('common.actions.close')}
+            onClick={onCloseMobile}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
         <h3>
           {t('pages.leadership.map.alliances')}
           {isPersonalMap && (

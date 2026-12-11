@@ -1,9 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createPersonalMapRegistrationData,
   getPersonalMapAllianceTag,
   parsePersonalMapResponse,
   parseSharedPersonalMapResponse,
 } from '@/lib/personalMapApi';
+
+describe('createPersonalMapRegistrationData', () => {
+  it('converts local alliance IDs to tags for account creation', () => {
+    expect(createPersonalMapRegistrationData({
+      exists: true,
+      alliances: [{ id: 'local-id', tag: 'NORTH', name: 'North', color: '#123456' }],
+      initialAssignments: [{ regionId: 'region-001', allianceId: 'local-id' }],
+      finalAssignments: [],
+      shareToken: null,
+    })).toEqual({
+      alliances: [{ tag: 'NORTH', name: 'North', color: '#123456' }],
+      initialAssignments: [{ regionId: 'region-001', allianceTag: 'NORTH' }],
+      finalAssignments: [],
+    });
+  });
+});
 
 describe('getPersonalMapAllianceTag', () => {
   const alliances = [{ id: 'alliance-id', tag: 'NORTH' }];
@@ -23,7 +40,6 @@ describe('parsePersonalMapResponse', () => {
     expect(parsePersonalMapResponse({ exists: false })).toEqual({ exists: false });
     expect(parsePersonalMapResponse({
       exists: true,
-      shared: false,
       alliances: [{ id: 'alliance-id', name: 'North', color: '#123ABC' }],
       initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
       finalAssignments: [],
@@ -37,7 +53,6 @@ describe('parsePersonalMapResponse', () => {
   it('rejects malformed assignments instead of accepting incomplete data', () => {
     expect(() => parsePersonalMapResponse({
       exists: true,
-      shared: false,
       alliances: [],
       initialAssignments: [{ regionId: 'region-a' }],
       finalAssignments: [],
@@ -55,5 +70,14 @@ describe('parsePersonalMapResponse', () => {
       initialAssignments: [],
       finalAssignments: [],
     });
+  });
+
+  it('rejects owner share tokens in public map responses', () => {
+    expect(() => parseSharedPersonalMapResponse({
+      alliances: [],
+      initialAssignments: [],
+      finalAssignments: [],
+      shareToken: 'owner-only-token',
+    })).toThrow('shared personal map response is invalid');
   });
 });

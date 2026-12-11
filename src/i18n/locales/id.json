@@ -20,7 +20,8 @@
             "approve": "Setujui",
             "reject": "Tolak",
             "approved": "✓ Disetujui",
-            "rejected": "✕ Ditolak"
+            "rejected": "✕ Ditolak",
+            "save": "Simpan"
         },
         "status": {
             "loading": "Memuat",
@@ -61,6 +62,10 @@
             "applications": "Pengajuan",
             "applicationsDashboard": "Dasbor Pengajuan",
             "backToApplication": "Kembali ke Pengajuan"
+        },
+        "confirmations": {
+            "signOutDescription": "Anda yakin ingin keluar?",
+            "signOutTitle": "Keluar?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Mainkan permainan singkat",
                     "description": "Ikuti tantangan bertahan hidup di Negara Bagian 565 dan lihat berapa lama Anda bisa bertahan.",
                     "action": "Mulai bermain"
+                },
+                "map": {
+                    "action": "Buka peta",
+                    "description": "Lihat peta aliansi dan lihat bagaimana negara bagian ini diatur.",
+                    "eyebrow": "JELAJAHI NEGARA BAGIAN 565",
+                    "title": "Jelajahi peta"
                 }
             }
         },
@@ -176,7 +187,8 @@
                     "mega-city": "Kota Mega",
                     "trade-hub": "Pusat Perdagangan",
                     "capital": "Ibu Kota"
-                }
+                },
+                "coordinates": "Koordinat: X {{x}}, Y {{y}}"
             }
         },
         "about565": {
@@ -1844,5 +1856,90 @@
         "spinnerLoading": "Memuat",
         "carousel": "karusel",
         "slide": "salindia"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "Editor peta Anda terbuka untuk semua orang",
+        "accountBenefitPrivate": "Berbagi tetap dinonaktifkan sampai Anda mengaktifkannya",
+        "accountBenefitShare": "Tautan peta pribadi sudah siap untuk Anda",
+        "accountEyebrow": "PETA ANDA, PILIHAN ANDA",
+        "accountUsernameHint": "Gunakan 3–32 huruf, angka, garis bawah, atau tanda hubung.",
+        "accountWelcomeCopy": "Edit dan simpan peta di perangkat ini tanpa akun. Masuk saat Anda siap untuk membagikannya.",
+        "accountWelcomeTitle": "Jadikan peta Anda milik Anda.",
+        "addAlliance": "Tambahkan aliansi",
+        "addAllianceTitle": "Tambahkan aliansi",
+        "allianceColor": "Warna aliansi",
+        "allianceDeleteFailed": "Aliansi tidak dapat dihapus.",
+        "allianceEditDescription": "Pilih nama aliansi dan warna peta.",
+        "allianceLimit": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
+        "allianceName": "Nama aliansi",
+        "allianceNameOptional": "Nama aliansi (opsional)",
+        "allianceSaveFailed": "Aliansi tidak dapat disimpan.",
+        "allianceSaveUnavailable": "Perubahan aliansi tidak tersedia.",
+        "allianceTag": "Tag aliansi",
+        "alreadySaved": "Peta Anda sudah disimpan.",
+        "autoSaveFailed": "Peta tidak dapat disimpan. Perubahan Anda masih tersedia untuk dicoba lagi.",
+        "autoSavingMap": "Menyimpan peta secara otomatis…",
+        "checkingAccount": "Rekening giro",
+        "chooseColor": "Pilih warna aliansi",
+        "cloudLoadFailed": "Peta akun Anda tidak dapat dimuat. Draf lokal Anda masih tersedia.",
+        "copyFailed": "Tidak dapat menyalin tautan berbagi. Pilih dan salin secara manual.",
+        "copyLink": "Salin tautan",
+        "createAccountDescription": "Peta dan tautan berbagi pribadi Anda dibuat secara otomatis. Berbagi tetap dinonaktifkan sampai Anda mengaktifkannya.",
+        "createAccountTitle": "Buat akun peta Anda",
+        "customColor": "Warna heksadesimal kustom",
+        "deleteAllianceConfirm": "Aliansi ini ditetapkan ke {{regionCount}} wilayah. Menghapusnya akan terlebih dahulu membatalkan penetapannya dari wilayah-wilayah tersebut, lalu menghapus aliansi tersebut.",
+        "deleteAllianceConfirmTitle": "Hapus {{name}}?",
+        "deleteAllianceUnassignFailed": "Penugasan wilayah aliansi tidak dapat dibatalkan. Atasi kesalahan penyimpanan peta dan coba lagi.",
+        "deleteAllianceWarning": "Menghapus aliansi ini akan menyingkirkannya dari peta dan membatalkan penetapan wilayahnya.",
+        "deleteAllianceWarningTitle": "Zona bahaya",
+        "disableSharing": "Nonaktifkan berbagi",
+        "editAlliance": "Edit {{name}}",
+        "editAllianceTitle": "Edit aliansi",
+        "enableSharing": "Aktifkan berbagi",
+        "mapAccountTitle": "Peta akun",
+        "mapSyncConflictDescription": "Ada peta yang disimpan di perangkat ini dan peta lain di akun Anda. Pilih peta akun untuk membuang peta perangkat ini, atau terapkan peta perangkat ini untuk menggantikan peta akun.",
+        "mapSyncConflictTitle": "Pilih peta mana yang akan disimpan",
+        "mapSyncFailedDescription": "Peta lokal Anda masih disimpan di perangkat ini. Coba sinkronkan lagi.",
+        "mapSyncFailedTitle": "Sinkronisasi peta tidak selesai",
+        "mapSyncPending": "Selesaikan sinkronisasi peta lokal dan akun sebelum menyiapkan tautan berbagi.",
+        "mapSyncingDescription": "Data peta Anda sedang disinkronkan. Biarkan halaman ini terbuka sampai proses selesai.",
+        "mapSyncingTitle": "Menyimpan peta lokal Anda ke akun Anda",
+        "openEditor": "Buka editor peta",
+        "or": "ATAU",
+        "privateStatus": "Privat · hanya Anda yang dapat mengakses peta ini",
+        "randomizeColor": "Acak warna aliansi",
+        "removeAlliance": "Hapus {{name}}",
+        "replaceLink": "Ganti tautan",
+        "retryMapSync": "Coba sinkronkan lagi",
+        "revokeLink": "Batalkan tautan",
+        "save": "Simpan",
+        "saveUnavailable": "Penyimpanan peta tidak tersedia. Perubahan Anda masih ada di halaman ini.",
+        "sessionCheckFailed": "Sesi akun Anda tidak dapat diperiksa. Coba lagi.",
+        "share": "Bagikan",
+        "shareDraftDescription": "Draf Anda disimpan di perangkat ini. Dengan masuk, draf akan dipindahkan ke akun Anda, di mana tautan pribadi sudah tersedia.",
+        "shareFailed": "Tautan berbagi tidak dapat diperbarui. Peta Anda masih tersimpan di akun Anda.",
+        "shareLink": "Tautan berbagi peta",
+        "shareTitle": "Bagikan peta Anda",
+        "sharedMapNotFoundDescription": "Tautan mungkin tidak valid, kedaluwarsa, atau dicabut.",
+        "sharedMapNotFoundTitle": "Tautan peta ini tidak tersedia",
+        "sharedMapTitle": "Peta yang dibagikan",
+        "sharedMapUnavailableCaption": "Tidak ada peta yang ditemukan di tautan ini",
+        "sharedMapUnavailableStatus": "Tautan berbagi tidak tersedia",
+        "sharedStatus": "Dibagikan · siapa pun yang memiliki tautan dapat melihat peta ini",
+        "signInTitle": "Masuk ke akun peta Anda",
+        "title": "Peta Game",
+        "useAccountMap": "Buang peta lokal dan gunakan peta akun",
+        "useLocalMap": "Ganti peta akun dengan peta lokal",
+        "validation": {
+            "duplicate_name": "Nama aliansi harus unik.",
+            "duplicate_tag": "Tag aliansi harus unik.",
+            "invalid_color": "Pilih warna aliansi yang valid.",
+            "maximum": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
+            "minimum": "Tambahkan setidaknya satu aliansi.",
+            "required": "Masukkan nama untuk setiap aliansi.",
+            "required_tag": "Masukkan tag untuk setiap aliansi.",
+            "too_long": "Nama aliansi harus terdiri dari 12 karakter atau kurang.",
+            "too_long_tag": "Tag aliansi harus terdiri dari 4 karakter atau kurang."
+        }
     }
 }

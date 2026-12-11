@@ -10,6 +10,10 @@ export interface RegionAllianceAssignment {
 export type MapAssignmentStage = 'initial' | 'final';
 export type MapViewMode = MapAssignmentStage | 'both';
 
+export function getAllianceDetailsAssignmentStage(mapMode: MapViewMode): MapAssignmentStage {
+  return mapMode === 'initial' ? 'initial' : 'final';
+}
+
 export function isUnassignedInBothStages(
   regionId: string,
   initialAssignments: ReadonlyMap<string, string | null>,

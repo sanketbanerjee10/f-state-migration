@@ -20,7 +20,8 @@
             "approve": "承認",
             "reject": "却下",
             "approved": "✓ 承認済み",
-            "rejected": "✕ 却下"
+            "rejected": "✕ 却下",
+            "save": "保存"
         },
         "status": {
             "loading": "読み込み中",
@@ -61,6 +62,10 @@
             "applications": "申請一覧",
             "applicationsDashboard": "申請ダッシュボード",
             "backToApplication": "申請に戻る"
+        },
+        "confirmations": {
+            "signOutDescription": "本当にサインアウトしてもよろしいですか？",
+            "signOutTitle": "サインアウトしますか？"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "ミニゲームで遊ぶ",
                     "description": "州565のサバイバルに挑戦して、どれだけ長く生き残れるか試してみましょう。",
                     "action": "ゲームを始める"
+                },
+                "map": {
+                    "action": "地図を開く",
+                    "description": "同盟マップを見て、州がどのように組織されているかを確認しましょう。",
+                    "eyebrow": "州565を探索する",
+                    "title": "マップを探索する"
                 }
             }
         },
@@ -176,7 +187,8 @@
                     "mega-city": "メガシティ",
                     "trade-hub": "貿易枢纽",
                     "capital": "資本"
-                }
+                },
+                "coordinates": "座標：X {{x}}、Y {{y}}"
             }
         },
         "about565": {
@@ -1850,5 +1862,90 @@
         "spinnerLoading": "読み込み中",
         "carousel": "カルーセル",
         "slide": "スライド"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "マップエディターは誰でも利用できます",
+        "accountBenefitPrivate": "共有は、有効にするまでオフのままになります",
+        "accountBenefitShare": "プライベートマップのリンクが準備できました",
+        "accountEyebrow": "あなたの地図、あなたの選択",
+        "accountUsernameHint": "3～32文字の英字、数字、アンダースコア、またはハイフンを使用してください。",
+        "accountWelcomeCopy": "アカウントなしで、このデバイス上でマップを編集して保存します。共有する準備ができたらサインインしてください。",
+        "accountWelcomeTitle": "自分だけの地図を作りましょう。",
+        "addAlliance": "アライアンスを追加",
+        "addAllianceTitle": "同盟を追加",
+        "allianceColor": "同盟の色",
+        "allianceDeleteFailed": "同盟を削除できませんでした。",
+        "allianceEditDescription": "同盟名とマップの色を選択してください。",
+        "allianceLimit": "1つのマップに存在する同盟は最大10までです。",
+        "allianceName": "同盟名",
+        "allianceNameOptional": "同盟名（任意）",
+        "allianceSaveFailed": "同盟を保存できませんでした。",
+        "allianceSaveUnavailable": "同盟の変更はできません。",
+        "allianceTag": "同盟タグ",
+        "alreadySaved": "マップは既に保存されています。",
+        "autoSaveFailed": "マップを保存できませんでした。変更内容は引き続き再試行できます。",
+        "autoSavingMap": "マップを自動保存しています…",
+        "checkingAccount": "当座預金口座",
+        "chooseColor": "同盟の色を選択",
+        "cloudLoadFailed": "アカウントマップを読み込めませんでした。ローカルの下書きはまだ利用可能です。",
+        "copyFailed": "共有リンクをコピーできませんでした。手動で選択してコピーしてください。",
+        "copyLink": "リンクをコピー",
+        "createAccountDescription": "マップと非公開の共有リンクは自動的に作成されます。共有は、有効にするまでオフのままになります。",
+        "createAccountTitle": "マップアカウントを作成する",
+        "customColor": "カスタム16進色",
+        "deleteAllianceConfirm": "この同盟は{{regionCount}}地域に割り当てられています。これを削除すると、まずこれらの地域から割り当てが解除され、次に同盟が削除されます。",
+        "deleteAllianceConfirmTitle": "{{name}}を削除しますか？",
+        "deleteAllianceUnassignFailed": "同盟の地域の割り当てを解除できませんでした。マップの保存エラーを解決して、もう一度お試しください。",
+        "deleteAllianceWarning": "この同盟を削除すると、マップから削除され、その地域の割り当てが解除されます。",
+        "deleteAllianceWarningTitle": "危険ゾーン",
+        "disableSharing": "共有を無効にする",
+        "editAlliance": "{{name}}を編集",
+        "editAllianceTitle": "同盟を編集",
+        "enableSharing": "共有を有効にする",
+        "mapAccountTitle": "マップアカウント",
+        "mapSyncConflictDescription": "このデバイスに保存されているマップと、アカウントに保存されている別のマップがあります。アカウントのマップを選択してこのデバイスのマップを破棄するか、このデバイスのマップを適用してアカウントのマップを置き換えます。",
+        "mapSyncConflictTitle": "保持するマップを選択してください",
+        "mapSyncFailedDescription": "ローカルマップはこのデバイスにまだ保存されています。もう一度同期してみてください。",
+        "mapSyncFailedTitle": "マップの同期が完了しませんでした",
+        "mapSyncPending": "共有リンクを作成する前に、ローカルマップとアカウントマップの同期を解決してください。",
+        "mapSyncingDescription": "マップデータを同期しています。同期が完了するまで、このページを開いたままにしてください。",
+        "mapSyncingTitle": "ローカルマップをアカウントに保存しています",
+        "openEditor": "マップエディターを開く",
+        "or": "または",
+        "privateStatus": "非公開 · このマップにアクセスできるのはあなただけです",
+        "randomizeColor": "同盟の色をランダム化する",
+        "removeAlliance": "{{name}}を削除",
+        "replaceLink": "リンクを置き換える",
+        "retryMapSync": "同期を再試行",
+        "revokeLink": "リンクを無効にする",
+        "save": "保存",
+        "saveUnavailable": "マップの保存はできません。変更内容はまだこのページにあります。",
+        "sessionCheckFailed": "アカウントのセッションを確認できませんでした。もう一度お試しください。",
+        "share": "共有",
+        "shareDraftDescription": "下書きはこのデバイスに保存されています。サインインすると、ドラフトがアカウントに移動し、すでにプライベートリンクが用意されています。",
+        "shareFailed": "共有リンクを更新できませんでした。マップは引き続きアカウントに保存されています。",
+        "shareLink": "マップ共有リンク",
+        "shareTitle": "マップを共有する",
+        "sharedMapNotFoundDescription": "リンクが無効、期限切れ、または取り消されている可能性があります。",
+        "sharedMapNotFoundTitle": "このマップリンクは利用できません",
+        "sharedMapTitle": "共有マップ",
+        "sharedMapUnavailableCaption": "このリンクにマップが見つかりません",
+        "sharedMapUnavailableStatus": "共有リンクが利用できません",
+        "sharedStatus": "共有済み · このリンクを知っている人は誰でもこの地図を表示できます",
+        "signInTitle": "マップアカウントにサインインする",
+        "title": "ゲームマップ",
+        "useAccountMap": "ローカルマップを破棄してアカウントマップを使用する",
+        "useLocalMap": "アカウントマップをローカルマップに置き換える",
+        "validation": {
+            "duplicate_name": "同盟名は固有のものでなければなりません。",
+            "duplicate_tag": "同盟タグは固有のものでなければなりません。",
+            "invalid_color": "有効な同盟の色を選択してください。",
+            "maximum": "マップには最大10の同盟を含めることができます。",
+            "minimum": "少なくとも1つの同盟を追加してください。",
+            "required": "各同盟に名前を入力してください。",
+            "required_tag": "各同盟のタグを入力してください。",
+            "too_long": "同盟名は12文字以下でなければなりません。",
+            "too_long_tag": "同盟タグは4文字以下でなければなりません。"
+        }
     }
 }

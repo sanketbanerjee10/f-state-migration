@@ -281,8 +281,20 @@ export function About565() {
             {t('pages.about565.application')}
           </Link>
           <span>·</span>
+          <Link href="/apply" className="about-inline-link">
+            Migration
+          </Link>
+          <span>·</span>
+          <Link href="/about" className="about-inline-link">
+            About us
+          </Link>
+          <span>·</span>
           <Link href="/game" className="about-inline-link">
-            Mini game
+            Play the game
+          </Link>
+          <span>·</span>
+          <Link href="/map" className="about-inline-link">
+            Map editor
           </Link>
         </div>
 

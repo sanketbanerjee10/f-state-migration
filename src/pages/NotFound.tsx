@@ -4,6 +4,7 @@ import {
   Compass,
   Gamepad2,
   Info,
+  Map,
   MapPin,
   Radio,
   Sparkles,
@@ -81,6 +82,14 @@ export default function NotFound() {
             <span className="not-found-destination-copy">
               <strong>Play the game</strong>
               <span>Take a break from the search</span>
+            </span>
+            <ArrowRight className="not-found-destination-arrow" size={16} />
+          </Link>
+          <Link href="/map" className="not-found-destination">
+            <span className="not-found-destination-icon"><Map size={18} /></span>
+            <span className="not-found-destination-copy">
+              <strong>Map editor</strong>
+              <span>Explore and create migration maps</span>
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>

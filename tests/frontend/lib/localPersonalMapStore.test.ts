@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   clearLocalPersonalMap,
   createEmptyLocalPersonalMap,
+  hasLocalPersonalMapData,
   readLocalPersonalMap,
   updateLocalAssignmentStage,
   writeLocalPersonalMap,
@@ -20,6 +21,16 @@ class MemoryStorage implements Storage {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('local personal map storage', () => {
+  it('distinguishes an empty draft from a map with saved data', () => {
+    const emptyMap = createEmptyLocalPersonalMap();
+
+    expect(hasLocalPersonalMapData(emptyMap)).toBe(false);
+    expect(hasLocalPersonalMapData({
+      ...emptyMap,
+      initialAssignments: [{ regionId: 'region-001', allianceId: 'local-a' }],
+    })).toBe(true);
+  });
+
   it('round-trips both assignment stages and can clear the local draft', () => {
     vi.stubGlobal('window', { localStorage: new MemoryStorage() });
     const map = {

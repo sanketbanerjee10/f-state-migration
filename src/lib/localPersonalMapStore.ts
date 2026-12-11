@@ -14,8 +14,14 @@ export function createEmptyLocalPersonalMap(): PersonalMapData {
     alliances: [],
     initialAssignments: [],
     finalAssignments: [],
-    shared: false,
+    shareToken: null,
   };
+}
+
+export function hasLocalPersonalMapData(map: PersonalMapData): boolean {
+  return map.alliances.length > 0
+    || map.initialAssignments.length > 0
+    || map.finalAssignments.length > 0;
 }
 
 export function readLocalPersonalMap(): PersonalMapData {
@@ -32,14 +38,11 @@ export function readLocalPersonalMap(): PersonalMapData {
   if (!parsed.exists) {
     throw new Error('The saved map on this device is invalid. Clear the saved draft to continue.');
   }
-  return { ...parsed, shared: false };
+  return parsed;
 }
 
 export function writeLocalPersonalMap(map: PersonalMapData): void {
-  window.localStorage.setItem(LOCAL_PERSONAL_MAP_STORAGE_KEY, JSON.stringify({
-    ...map,
-    shared: false,
-  }));
+  window.localStorage.setItem(LOCAL_PERSONAL_MAP_STORAGE_KEY, JSON.stringify(map));
 }
 
 export function clearLocalPersonalMap(): void {

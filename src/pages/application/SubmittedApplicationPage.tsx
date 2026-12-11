@@ -34,12 +34,20 @@ function SubmittedApplicationLayout({ children }: { children: React.ReactNode })
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
           <span>{t('wizard.layout.applicationPortal')}</span>
           <span>·</span>
+          <Link href="/apply" style={{ color: '#94c4f2', textDecoration: 'none' }}>
+            Migration
+          </Link>
+          <span>·</span>
           <Link href="/about" style={{ color: '#94c4f2', textDecoration: 'none' }}>
             {t('common.navigation.about')}
           </Link>
           <span>·</span>
           <Link href="/game" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Mini game
+            Play the game
+          </Link>
+          <span>·</span>
+          <Link href="/map" style={{ color: '#94c4f2', textDecoration: 'none' }}>
+            Map editor
           </Link>
         </div>
         <div style={{ textAlign: 'center' }}>{t('wizard.layout.credit')}</div>

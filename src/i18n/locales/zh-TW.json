@@ -20,7 +20,8 @@
             "approve": "核准",
             "reject": "拒絕",
             "approved": "✓ 已核准",
-            "rejected": "✕ 已拒絕"
+            "rejected": "✕ 已拒絕",
+            "save": "儲存"
         },
         "status": {
             "loading": "載入中",
@@ -61,6 +62,10 @@
             "applications": "申請列表",
             "applicationsDashboard": "申請管理面板",
             "backToApplication": "返回申請頁面"
+        },
+        "confirmations": {
+            "signOutDescription": "確定要登出嗎？",
+            "signOutTitle": "登出？"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "玩個小遊戲",
                     "description": "參加565州的生存挑戰，看看你能撐多久。",
                     "action": "進入遊戲"
+                },
+                "map": {
+                    "action": "開啟地圖",
+                    "description": "查看聯盟地圖，了解州內的配置。",
+                    "eyebrow": "探索565州",
+                    "title": "探索地圖"
                 }
             }
         },
@@ -179,7 +190,8 @@
                     "mega-city": "特大城市",
                     "trade-hub": "貿易中心",
                     "capital": "首都"
-                }
+                },
+                "coordinates": "座標：X {{x}}，Y {{y}}"
             }
         },
         "about565": {
@@ -1850,5 +1862,90 @@
         "spinnerLoading": "載入中",
         "carousel": "輪播",
         "slide": "投影片"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "所有人都能使用你的地圖編輯器",
+        "accountBenefitPrivate": "開啟分享前，地圖會保持私人",
+        "accountBenefitShare": "你的專屬地圖分享連結已備妥",
+        "accountEyebrow": "你的地圖，由你決定",
+        "accountUsernameHint": "使用3–32個字母、數字、底線或連字號。",
+        "accountWelcomeCopy": "無需帳戶，即可在此裝置編輯並儲存地圖。準備好分享時再登入。",
+        "accountWelcomeTitle": "打造專屬地圖。",
+        "addAlliance": "新增聯盟",
+        "addAllianceTitle": "新增聯盟",
+        "allianceColor": "聯盟顏色",
+        "allianceDeleteFailed": "無法刪除聯盟。",
+        "allianceEditDescription": "選擇聯盟名稱和地圖顏色。",
+        "allianceLimit": "地圖最多可有10個聯盟。",
+        "allianceName": "聯盟名稱",
+        "allianceNameOptional": "聯盟名稱（選填）",
+        "allianceSaveFailed": "無法儲存聯盟。",
+        "allianceSaveUnavailable": "目前無法變更聯盟。",
+        "allianceTag": "聯盟標籤",
+        "alreadySaved": "地圖已儲存。",
+        "autoSaveFailed": "無法儲存地圖。變更仍在，可重新嘗試。",
+        "autoSavingMap": "正在自動儲存地圖…",
+        "checkingAccount": "正在檢查帳戶",
+        "chooseColor": "選擇聯盟顏色",
+        "cloudLoadFailed": "無法載入帳戶地圖，本機草稿仍可使用。",
+        "copyFailed": "無法複製分享連結，請手動選取並複製。",
+        "copyLink": "複製連結",
+        "createAccountDescription": "系統會自動建立地圖和專屬分享連結。開啟分享前，地圖會保持私人。",
+        "createAccountTitle": "建立地圖帳戶",
+        "customColor": "自訂十六進位色碼",
+        "deleteAllianceConfirm": "此聯盟已指派至{{regionCount}}個區域。刪除時會先取消這些區域的指派，再刪除聯盟。",
+        "deleteAllianceConfirmTitle": "刪除{{name}}？",
+        "deleteAllianceUnassignFailed": "無法取消這些區域的聯盟指派。請先解決地圖儲存錯誤，再重試。",
+        "deleteAllianceWarning": "刪除聯盟會將其從地圖移除，並取消其區域指派。",
+        "deleteAllianceWarningTitle": "危險操作",
+        "disableSharing": "關閉分享",
+        "editAlliance": "編輯{{name}}",
+        "editAllianceTitle": "編輯聯盟",
+        "enableSharing": "開啟分享",
+        "mapAccountTitle": "地圖帳戶",
+        "mapSyncConflictDescription": "此裝置和帳戶中各有一張地圖。選擇帳戶地圖會捨棄此裝置的地圖；套用此裝置的地圖則會取代帳戶地圖。",
+        "mapSyncConflictTitle": "選擇要保留的地圖",
+        "mapSyncFailedDescription": "此裝置上的地圖仍已儲存，請重新同步。",
+        "mapSyncFailedTitle": "地圖同步未完成",
+        "mapSyncPending": "請先解決本機地圖與帳戶地圖的同步問題，再建立分享連結。",
+        "mapSyncingDescription": "正在同步地圖資料。請保持此頁面開啟，直到同步完成。",
+        "mapSyncingTitle": "正在將本機地圖儲存至帳戶",
+        "openEditor": "開啟地圖編輯器",
+        "or": "或",
+        "privateStatus": "私人 · 只有你能存取此地圖",
+        "randomizeColor": "隨機設定聯盟顏色",
+        "removeAlliance": "移除{{name}}",
+        "replaceLink": "取代連結",
+        "retryMapSync": "重新同步",
+        "revokeLink": "撤銷連結",
+        "save": "儲存",
+        "saveUnavailable": "目前無法儲存地圖。變更仍保留在此頁面。",
+        "sessionCheckFailed": "無法檢查帳戶工作階段，請重試。",
+        "share": "分享",
+        "shareDraftDescription": "草稿已儲存在此裝置。登入後會移至帳戶，並自動備妥專屬連結。",
+        "shareFailed": "無法更新分享連結，地圖仍儲存在帳戶中。",
+        "shareLink": "地圖分享連結",
+        "shareTitle": "分享地圖",
+        "sharedMapNotFoundDescription": "此地圖連結無法使用",
+        "sharedMapNotFoundTitle": "連結可能無效、已過期或已撤銷。",
+        "sharedMapTitle": "分享地圖",
+        "sharedMapUnavailableCaption": "此連結找不到地圖",
+        "sharedMapUnavailableStatus": "分享連結無法使用",
+        "sharedStatus": "已分享 · 任何擁有連結的人都能檢視此地圖",
+        "signInTitle": "登入地圖帳戶",
+        "title": "遊戲地圖",
+        "useAccountMap": "捨棄本機地圖並使用帳戶地圖",
+        "useLocalMap": "以本機地圖取代帳戶地圖",
+        "validation": {
+            "duplicate_name": "聯盟名稱不得重複。",
+            "duplicate_tag": "聯盟標籤不得重複。",
+            "invalid_color": "請選擇有效的聯盟顏色。",
+            "maximum": "地圖最多可有10個聯盟。",
+            "minimum": "請至少新增一個聯盟。",
+            "required": "請輸入每個聯盟的名稱。",
+            "required_tag": "請輸入每個聯盟的標籤。",
+            "too_long": "聯盟名稱不得超過12個字元。",
+            "too_long_tag": "聯盟標籤不得超過4個字元。"
+        }
     }
 }

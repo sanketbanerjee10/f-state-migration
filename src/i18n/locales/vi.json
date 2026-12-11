@@ -20,7 +20,8 @@
             "approve": "Phê duyệt",
             "reject": "Từ chối",
             "approved": "✓ Đã phê duyệt",
-            "rejected": "✕ Bị từ chối"
+            "rejected": "✕ Bị từ chối",
+            "save": "Lưu"
         },
         "status": {
             "loading": "Đang tải",
@@ -61,6 +62,10 @@
             "applications": "Đơn đăng ký",
             "applicationsDashboard": "Bảng điều khiển đơn đăng ký",
             "backToApplication": "Quay lại đơn đăng ký"
+        },
+        "confirmations": {
+            "signOutDescription": "Bạn có chắc muốn đăng xuất không?",
+            "signOutTitle": "Đăng xuất?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Chơi trò chơi nhỏ",
                     "description": "Hãy tham gia thử thách sinh tồn tại Bang 565 và xem bạn có thể trụ được bao lâu.",
                     "action": "Vào trò chơi"
+                },
+                "map": {
+                    "action": "Mở bản đồ",
+                    "description": "Xem bản đồ liên minh và cách Bang được tổ chức.",
+                    "eyebrow": "KHÁM PHÁ BANG 565",
+                    "title": "Khám phá bản đồ"
                 }
             }
         },
@@ -176,7 +187,8 @@
                     "mega-city": "Siêu đô thị",
                     "trade-hub": "Trung tâm thương mại",
                     "capital": "Thủ đô"
-                }
+                },
+                "coordinates": "Tọa độ: X {{x}}, Y {{y}}"
             }
         },
         "about565": {
@@ -1850,5 +1862,90 @@
         "spinnerLoading": "Đang tải",
         "carousel": "băng chuyền",
         "slide": "trang chiếu"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "Mọi người đều có thể mở trình chỉnh sửa bản đồ của bạn",
+        "accountBenefitPrivate": "Chia sẻ sẽ tắt cho đến khi bạn bật",
+        "accountBenefitShare": "Đã sẵn sàng liên kết riêng tư đến bản đồ",
+        "accountEyebrow": "BẢN ĐỒ CỦA BẠN, BẠN QUYẾT ĐỊNH",
+        "accountUsernameHint": "Dùng 3–32 chữ cái, chữ số, dấu gạch dưới hoặc gạch nối.",
+        "accountWelcomeCopy": "Chỉnh sửa và lưu bản đồ trên thiết bị này mà không cần tài khoản. Đăng nhập khi bạn muốn chia sẻ.",
+        "accountWelcomeTitle": "Tạo bản đồ theo ý bạn.",
+        "addAlliance": "Thêm liên minh",
+        "addAllianceTitle": "Thêm liên minh",
+        "allianceColor": "Màu liên minh",
+        "allianceDeleteFailed": "Không thể xóa liên minh.",
+        "allianceEditDescription": "Chọn tên liên minh và màu trên bản đồ.",
+        "allianceLimit": "Mỗi bản đồ có tối đa 10 liên minh.",
+        "allianceName": "Tên liên minh",
+        "allianceNameOptional": "Tên liên minh (không bắt buộc)",
+        "allianceSaveFailed": "Không thể lưu liên minh.",
+        "allianceSaveUnavailable": "Không thể thay đổi liên minh.",
+        "allianceTag": "Thẻ liên minh",
+        "alreadySaved": "Bản đồ đã được lưu.",
+        "autoSaveFailed": "Không thể lưu bản đồ. Bạn vẫn có thể thử lưu lại các thay đổi.",
+        "autoSavingMap": "Đang tự động lưu bản đồ…",
+        "checkingAccount": "Đang kiểm tra tài khoản",
+        "chooseColor": "Chọn màu liên minh",
+        "cloudLoadFailed": "Không thể tải bản đồ từ tài khoản. Bản nháp trên thiết bị vẫn còn.",
+        "copyFailed": "Không thể sao chép liên kết chia sẻ. Hãy chọn và sao chép thủ công.",
+        "copyLink": "Sao chép liên kết",
+        "createAccountDescription": "Bản đồ và liên kết riêng tư được tạo tự động. Chia sẻ sẽ tắt cho đến khi bạn bật.",
+        "createAccountTitle": "Tạo tài khoản bản đồ",
+        "customColor": "Màu HEX tùy chỉnh",
+        "deleteAllianceConfirm": "Liên minh này được gán cho {{regionCount}} khu vực. Khi xóa, liên minh sẽ được gỡ khỏi các khu vực đó trước rồi mới bị xóa.",
+        "deleteAllianceConfirmTitle": "Xóa {{name}}?",
+        "deleteAllianceUnassignFailed": "Không thể gỡ liên minh khỏi các khu vực. Khắc phục lỗi lưu bản đồ rồi thử lại.",
+        "deleteAllianceWarning": "Xóa liên minh này sẽ gỡ liên minh khỏi bản đồ và bỏ gán các khu vực.",
+        "deleteAllianceWarningTitle": "Khu vực nguy hiểm",
+        "disableSharing": "Tắt chia sẻ",
+        "editAlliance": "Sửa {{name}}",
+        "editAllianceTitle": "Sửa liên minh",
+        "enableSharing": "Bật chia sẻ",
+        "mapAccountTitle": "Tài khoản bản đồ",
+        "mapSyncConflictDescription": "Có một bản đồ lưu trên thiết bị này và một bản đồ khác trong tài khoản. Chọn bản đồ tài khoản để bỏ bản đồ trên thiết bị, hoặc dùng bản đồ trên thiết bị thay thế bản đồ tài khoản.",
+        "mapSyncConflictTitle": "Chọn bản đồ muốn giữ",
+        "mapSyncFailedDescription": "Bản đồ trên thiết bị vẫn được lưu. Hãy thử đồng bộ lại.",
+        "mapSyncFailedTitle": "Đồng bộ bản đồ chưa hoàn tất",
+        "mapSyncPending": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và tài khoản trước khi tạo liên kết chia sẻ.",
+        "mapSyncingDescription": "Đang đồng bộ dữ liệu bản đồ. Giữ trang này mở đến khi hoàn tất.",
+        "mapSyncingTitle": "Đang lưu bản đồ trên thiết bị vào tài khoản",
+        "openEditor": "Mở trình chỉnh sửa bản đồ",
+        "or": "HOẶC",
+        "privateStatus": "Riêng tư · chỉ bạn mới có thể truy cập bản đồ này",
+        "randomizeColor": "Chọn ngẫu nhiên màu liên minh",
+        "removeAlliance": "Xóa {{name}}",
+        "replaceLink": "Thay liên kết",
+        "retryMapSync": "Thử đồng bộ lại",
+        "revokeLink": "Thu hồi liên kết",
+        "save": "Lưu",
+        "saveUnavailable": "Không thể lưu bản đồ. Các thay đổi vẫn còn trên trang này.",
+        "sessionCheckFailed": "Không thể kiểm tra phiên tài khoản. Hãy thử lại.",
+        "share": "Chia sẻ",
+        "shareDraftDescription": "Bản nháp được lưu trên thiết bị này. Đăng nhập sẽ chuyển bản nháp vào tài khoản, nơi đã có sẵn liên kết riêng tư.",
+        "shareFailed": "Không thể cập nhật liên kết chia sẻ. Bản đồ vẫn được lưu trong tài khoản.",
+        "shareLink": "Liên kết chia sẻ bản đồ",
+        "shareTitle": "Chia sẻ bản đồ",
+        "sharedMapNotFoundDescription": "Không thể truy cập liên kết bản đồ này",
+        "sharedMapNotFoundTitle": "Liên kết có thể không hợp lệ, đã hết hạn hoặc bị thu hồi.",
+        "sharedMapTitle": "Bản đồ được chia sẻ",
+        "sharedMapUnavailableCaption": "Không tìm thấy bản đồ tại liên kết này",
+        "sharedMapUnavailableStatus": "Liên kết chia sẻ không khả dụng",
+        "sharedStatus": "Đã chia sẻ · bất kỳ ai có liên kết đều xem được bản đồ này",
+        "signInTitle": "Đăng nhập vào tài khoản bản đồ",
+        "title": "Bản đồ trò chơi",
+        "useAccountMap": "Bỏ bản đồ trên thiết bị và dùng bản đồ tài khoản",
+        "useLocalMap": "Thay bản đồ tài khoản bằng bản đồ trên thiết bị",
+        "validation": {
+            "duplicate_name": "Tên liên minh phải là duy nhất.",
+            "duplicate_tag": "Thẻ liên minh phải là duy nhất.",
+            "invalid_color": "Hãy chọn màu liên minh hợp lệ.",
+            "maximum": "Mỗi bản đồ có tối đa 10 liên minh.",
+            "minimum": "Thêm ít nhất một liên minh.",
+            "required": "Nhập tên cho mọi liên minh.",
+            "required_tag": "Nhập thẻ cho mọi liên minh.",
+            "too_long": "Tên liên minh tối đa 12 ký tự.",
+            "too_long_tag": "Thẻ liên minh tối đa 4 ký tự."
+        }
     }
 }

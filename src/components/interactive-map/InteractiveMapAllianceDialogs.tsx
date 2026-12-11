@@ -19,6 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import type { MapAssignmentStage } from '@/lib/mapAssignments';
 
 export interface InteractiveMapAllianceDialogProps {
   open: boolean;
@@ -67,39 +68,43 @@ export function InteractiveMapAllianceDialog({
               {t('personalMap.allianceEditDescription')}
             </DialogDescription>
           </DialogHeader>
-          <label className="personal-map-field">
-            <span>{t('personalMap.allianceTag')}</span>
-            <input
-              type="text"
-              maxLength={4}
-              required
-              value={tag}
-              onChange={(event) => onTagChange(event.currentTarget.value)}
-              disabled={busy}
-            />
-          </label>
-          <label className="personal-map-field">
-            <span>{t('personalMap.allianceNameOptional')}</span>
-            <input
-              type="text"
-              maxLength={12}
-              value={name}
-              onChange={(event) => onNameChange(event.currentTarget.value)}
-              disabled={busy}
-            />
-          </label>
-          <div className="personal-map-field">
-            <span>{t('personalMap.allianceColor')}</span>
-            <AllianceColorWheel
-              color={color}
-              existingColors={existingColors}
-              disabled={busy}
-              randomizeOnMount={!isEditing}
-              onChange={onColorChange}
-            />
+          <div
+            className={`personal-map-alliance-dialog__fields${isEditing ? ' personal-map-alliance-dialog__fields--editing' : ''}`}
+          >
+            <label className="personal-map-field">
+              <span>{t('personalMap.allianceTag')}</span>
+              <input
+                type="text"
+                maxLength={4}
+                required
+                value={tag}
+                onChange={(event) => onTagChange(event.currentTarget.value)}
+                disabled={busy}
+              />
+            </label>
+            <label className="personal-map-field">
+              <span>{t('personalMap.allianceNameOptional')}</span>
+              <input
+                type="text"
+                maxLength={12}
+                value={name}
+                onChange={(event) => onNameChange(event.currentTarget.value)}
+                disabled={busy}
+              />
+            </label>
+            <div className="personal-map-field">
+              <span>{t('personalMap.allianceColor')}</span>
+              <AllianceColorWheel
+                color={color}
+                existingColors={existingColors}
+                disabled={busy}
+                randomizeOnMount={!isEditing}
+                onChange={onColorChange}
+              />
+            </div>
           </div>
           {error && <p className="personal-map-form-error" role="alert">{error}</p>}
-          <DialogFooter>
+          <DialogFooter className="personal-map-alliance-dialog__footer">
             <button
               type="button"
               className="button button-secondary"
@@ -165,7 +170,12 @@ export function InteractiveMapAllianceDeleteConfirmation({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="personal-map-dialog personal-map-delete-confirm">
+      <AlertDialogContent
+        className="personal-map-dialog personal-map-delete-confirm"
+        onOverlayClick={() => {
+          if (!busy) onOpenChange(false);
+        }}
+      >
         <AlertDialogHeader className="personal-map-delete-confirm__header">
           <AlertDialogTitle className="personal-map-delete-confirm__title">
             {t('personalMap.deleteAllianceConfirmTitle', { name: allianceName })}
@@ -198,6 +208,7 @@ export function InteractiveMapAllianceDeleteConfirmation({
 export interface InteractiveMapAllianceDetailsDialogProps {
   open: boolean;
   title: string;
+  stage: MapAssignmentStage;
   regions: { id: string; label: string; buff?: string }[];
   buffTotals: { type: string; percent: number }[];
   onOpenChange: (open: boolean) => void;
@@ -206,6 +217,7 @@ export interface InteractiveMapAllianceDetailsDialogProps {
 export function InteractiveMapAllianceDetailsDialog({
   open,
   title,
+  stage,
   regions,
   buffTotals,
   onOpenChange,
@@ -221,9 +233,11 @@ export function InteractiveMapAllianceDetailsDialog({
             <DialogDescription className="map-alliance-details-dialog__description">
               {t('pages.leadership.map.regionCount', { count: regions.length })}
             </DialogDescription>
-            <DialogDescription className="map-alliance-details-dialog__description">
-              {t('pages.leadership.map.finalModeNote')}
-            </DialogDescription>
+            {stage === 'final' && (
+              <DialogDescription className="map-alliance-details-dialog__description">
+                {t('pages.leadership.map.finalModeNote')}
+              </DialogDescription>
+            )}
           </DialogHeader>
           {regions.length ? (
             <ul className="map-alliance-region-list">

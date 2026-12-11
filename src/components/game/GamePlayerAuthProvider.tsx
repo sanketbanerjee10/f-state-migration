@@ -33,6 +33,7 @@ import {
   writeGamePlayerRecordsCache,
 } from '@/lib/gamePlayerRecordsCache';
 import type { GamePlayerAvatar } from '@/lib/gamePlayerAvatar';
+import type { PersonalMapRegistrationData } from '@/lib/personalMapApi';
 import {
   createDefaultLevelCampaignProgress,
   LEVEL_CAMPAIGN_STORAGE_KEY,
@@ -71,7 +72,12 @@ interface GamePlayerAuthContextValue {
   bestScore: GamePlayerBestScoreState;
   leaderboardRecords: GamePlayerLeaderboardRecords | null;
   playerProgress: GamePlayerProgress | null;
-  createAccount: (username: string, password: string, avatar: GamePlayerAvatar) => Promise<void>;
+  createAccount: (
+    username: string,
+    password: string,
+    avatar: GamePlayerAvatar,
+    personalMap?: PersonalMapRegistrationData,
+  ) => Promise<void>;
   signIn: (username: string, password: string) => Promise<void>;
   updateAvatar: (avatar: GamePlayerAvatar) => Promise<void>;
   signOut: () => Promise<void>;
@@ -408,10 +414,10 @@ export function GamePlayerAuthProvider({
     bestScore,
     leaderboardRecords,
     playerProgress,
-    async createAccount(username, password, avatar) {
+    async createAccount(username, password, avatar, personalMap) {
       const session = includeGameData
         ? await registerGamePlayer({ username, password }, avatar)
-        : await registerGamePlayerAccount({ username, password }, avatar);
+        : await registerGamePlayerAccount({ username, password }, avatar, personalMap);
       if (includeGameData && isFullGamePlayerSession(session)) {
         await hydratePlayerProgress(session.username, session.progress, false);
       }

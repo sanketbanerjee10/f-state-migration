@@ -6,6 +6,7 @@ import type { ZombieType } from '@/game/core/GameState';
 import type { SiegeProgress } from '@/game/siege/SiegeProgress';
 import { customFetch, type CustomFetchOptions } from './api-client/custom-fetch';
 import type { GamePlayerAvatar } from './gamePlayerAvatar';
+import type { PersonalMapRegistrationData } from './personalMapApi';
 
 export interface GameScoreSubmission {
   gameMode: GameMode;
@@ -226,11 +227,12 @@ export async function registerGamePlayer(
 export async function registerGamePlayerAccount(
   credentials: GamePlayerCredentials,
   avatar: GamePlayerAvatar,
+  personalMap?: PersonalMapRegistrationData,
 ): Promise<GamePlayerAccountSession> {
   return customFetch<GamePlayerAccountSession>('/api/game/account/register?scope=account', {
     method: 'POST',
     skipAuthToken: true,
-    body: JSON.stringify({ ...credentials, avatar }),
+    body: JSON.stringify({ ...credentials, avatar, ...(personalMap ? { personalMap } : {}) }),
   });
 }
 

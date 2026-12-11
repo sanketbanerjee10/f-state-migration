@@ -20,7 +20,8 @@
             "approve": "Onayla",
             "reject": "Reddet",
             "approved": "✓ Onaylandı",
-            "rejected": "✕ Reddedildi"
+            "rejected": "✕ Reddedildi",
+            "save": "Kaydet"
         },
         "status": {
             "loading": "Yükleniyor",
@@ -61,6 +62,10 @@
             "applications": "Başvurular",
             "applicationsDashboard": "Başvuru Paneli",
             "backToApplication": "Başvuruya Dön"
+        },
+        "confirmations": {
+            "signOutDescription": "Çıkış yapmak istediğinizden emin misiniz?",
+            "signOutTitle": "Çıkış yapılsın mı?"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "Mini oyun oynayın",
                     "description": "565. Eyalet'te hayatta kalma mücadelesine katılın ve ne kadar dayanabileceğinizi görün.",
                     "action": "Oynamaya başla"
+                },
+                "map": {
+                    "action": "Haritayı aç",
+                    "description": "İttifak haritasını ve eyaletin düzenini görün.",
+                    "eyebrow": "565. EYALETİ KEŞFEDİN",
+                    "title": "Haritayı keşfet"
                 }
             }
         },
@@ -176,7 +187,8 @@
                     "mega-city": "Mega Kent",
                     "trade-hub": "Ticaret Merkezi",
                     "capital": "Başkent"
-                }
+                },
+                "coordinates": "Koordinatlar: X {{x}}, Y {{y}}"
             }
         },
         "about565": {
@@ -1850,5 +1862,90 @@
         "spinnerLoading": "Yükleniyor",
         "carousel": "karusel",
         "slide": "slayt"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "Harita düzenleyiciniz herkese açık",
+        "accountBenefitPrivate": "Paylaşım siz açana kadar kapalı kalır",
+        "accountBenefitShare": "Haritanız için özel bağlantı hazır",
+        "accountEyebrow": "HARİTANIZ, SEÇİM SİZİN",
+        "accountUsernameHint": "3–32 harf, rakam, alt çizgi veya kısa çizgi kullanın.",
+        "accountWelcomeCopy": "Hesap oluşturmadan bu cihazda harita düzenleyip kaydedin. Paylaşmaya hazır olduğunuzda giriş yapın.",
+        "accountWelcomeTitle": "Haritanızı kendinize göre düzenleyin.",
+        "addAlliance": "İttifak ekle",
+        "addAllianceTitle": "İttifak ekle",
+        "allianceColor": "İttifak rengi",
+        "allianceDeleteFailed": "İttifak silinemedi.",
+        "allianceEditDescription": "İttifak adını ve harita rengini seçin.",
+        "allianceLimit": "Haritada en fazla 10 ittifak olabilir.",
+        "allianceName": "İttifak adı",
+        "allianceNameOptional": "İttifak adı (isteğe bağlı)",
+        "allianceSaveFailed": "İttifak kaydedilemedi.",
+        "allianceSaveUnavailable": "İttifak değişiklikleri kullanılamıyor.",
+        "allianceTag": "İttifak etiketi",
+        "alreadySaved": "Haritanız zaten kaydedildi.",
+        "autoSaveFailed": "Harita kaydedilemedi. Değişikliklerinizi yeniden deneyebilirsiniz.",
+        "autoSavingMap": "Harita otomatik kaydediliyor…",
+        "checkingAccount": "Hesap kontrol ediliyor",
+        "chooseColor": "İttifak rengi seçin",
+        "cloudLoadFailed": "Hesap haritası yüklenemedi. Yerel taslağınız kullanılabilir durumda.",
+        "copyFailed": "Paylaşım bağlantısı kopyalanamadı. Bağlantıyı seçip elle kopyalayın.",
+        "copyLink": "Bağlantıyı kopyala",
+        "createAccountDescription": "Haritanız ve özel paylaşım bağlantınız otomatik oluşturulur. Siz açana kadar paylaşım kapalı kalır.",
+        "createAccountTitle": "Harita hesabı oluştur",
+        "customColor": "Özel HEX rengi",
+        "deleteAllianceConfirm": "Bu ittifak {{regionCount}} bölgeye atanmış. Silindiğinde önce bu bölgelerden kaldırılır, ardından ittifak silinir.",
+        "deleteAllianceConfirmTitle": "{{name}} silinsin mi?",
+        "deleteAllianceUnassignFailed": "İttifakın bölgelerdeki ataması kaldırılamadı. Harita kaydetme hatasını giderip yeniden deneyin.",
+        "deleteAllianceWarning": "Bu ittifakı silmek haritadan kaldırır ve bölgelerdeki atamasını siler.",
+        "deleteAllianceWarningTitle": "Tehlikeli bölge",
+        "disableSharing": "Paylaşımı kapat",
+        "editAlliance": "{{name}} düzenle",
+        "editAllianceTitle": "İttifakı düzenle",
+        "enableSharing": "Paylaşımı aç",
+        "mapAccountTitle": "Harita hesabı",
+        "mapSyncConflictDescription": "Bu cihazda ve hesabınızda ayrı haritalar kayıtlı. Cihazdaki haritayı silmek için hesap haritasını seçin veya hesap haritasının yerine cihazdaki haritayı kullanın.",
+        "mapSyncConflictTitle": "Hangi haritanın kalacağını seçin",
+        "mapSyncFailedDescription": "Yerel haritanız bu cihazda kayıtlı. Yeniden eşitlemeyi deneyin.",
+        "mapSyncFailedTitle": "Harita eşitlenemedi",
+        "mapSyncPending": "Paylaşım bağlantısı oluşturmadan önce yerel ve hesap haritası eşitlemesini çözün.",
+        "mapSyncingDescription": "Harita verileriniz eşitleniyor. İşlem bitene kadar bu sayfayı açık tutun.",
+        "mapSyncingTitle": "Yerel haritanız hesabınıza kaydediliyor",
+        "openEditor": "Harita düzenleyicisini aç",
+        "or": "VEYA",
+        "privateStatus": "Özel · bu haritaya yalnızca siz erişebilirsiniz",
+        "randomizeColor": "İttifak rengini rastgele seç",
+        "removeAlliance": "{{name}} kaldır",
+        "replaceLink": "Bağlantıyı değiştir",
+        "retryMapSync": "Yeniden eşitle",
+        "revokeLink": "Bağlantıyı iptal et",
+        "save": "Kaydet",
+        "saveUnavailable": "Harita kaydedilemiyor. Değişiklikleriniz bu sayfada duruyor.",
+        "sessionCheckFailed": "Hesap oturumunuz doğrulanamadı. Yeniden deneyin.",
+        "share": "Paylaş",
+        "shareDraftDescription": "Taslağınız bu cihaza kaydedildi. Giriş yaptığınızda hesabınıza taşınır ve özel bağlantınız hazır olur.",
+        "shareFailed": "Paylaşım bağlantısı güncellenemedi. Haritanız hesabınızda kayıtlı.",
+        "shareLink": "Harita paylaşım bağlantısı",
+        "shareTitle": "Haritanızı paylaşın",
+        "sharedMapNotFoundDescription": "Bu harita bağlantısı kullanılamıyor",
+        "sharedMapNotFoundTitle": "Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.",
+        "sharedMapTitle": "Paylaşılan harita",
+        "sharedMapUnavailableCaption": "Bu bağlantıda harita bulunamadı",
+        "sharedMapUnavailableStatus": "Paylaşım bağlantısı kullanılamıyor",
+        "sharedStatus": "Paylaşılıyor · bağlantıya sahip herkes haritayı görebilir",
+        "signInTitle": "Harita hesabınızda oturum açın",
+        "title": "Oyun haritası",
+        "useAccountMap": "Yerel haritayı sil ve hesap haritasını kullan",
+        "useLocalMap": "Hesap haritasını yerel haritayla değiştir",
+        "validation": {
+            "duplicate_name": "İttifak adları benzersiz olmalıdır.",
+            "duplicate_tag": "İttifak etiketleri benzersiz olmalıdır.",
+            "invalid_color": "Geçerli bir ittifak rengi seçin.",
+            "maximum": "Haritada en fazla 10 ittifak olabilir.",
+            "minimum": "En az bir ittifak ekleyin.",
+            "required": "Her ittifak için bir ad girin.",
+            "required_tag": "Her ittifak için bir etiket girin.",
+            "too_long": "İttifak adları en fazla 12 karakter olabilir.",
+            "too_long_tag": "İttifak etiketleri en fazla 4 karakter olabilir."
+        }
     }
 }

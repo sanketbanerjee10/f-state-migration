@@ -20,7 +20,8 @@
             "approve": "批准",
             "reject": "拒绝",
             "approved": "✓ 已批准",
-            "rejected": "✕ 已拒绝"
+            "rejected": "✕ 已拒绝",
+            "save": "保存"
         },
         "status": {
             "loading": "正在加载",
@@ -61,6 +62,10 @@
             "applications": "申请列表",
             "applicationsDashboard": "申请管理面板",
             "backToApplication": "返回申请页面"
+        },
+        "confirmations": {
+            "signOutDescription": "确定要退出登录吗？",
+            "signOutTitle": "退出登录？"
         }
     },
     "pages": {
@@ -91,6 +96,12 @@
                     "title": "玩个小游戏",
                     "description": "参加565州的生存挑战，看看你能坚持多久。",
                     "action": "进入游戏"
+                },
+                "map": {
+                    "action": "打开地图",
+                    "description": "查看联盟地图，了解州内的布局。",
+                    "eyebrow": "探索565州",
+                    "title": "探索地图"
                 }
             }
         },
@@ -176,7 +187,8 @@
                     "mega-city": "大城市",
                     "trade-hub": "贸易中心",
                     "capital": "首都"
-                }
+                },
+                "coordinates": "坐标：X {{x}}，Y {{y}}"
             }
         },
         "about565": {
@@ -1850,5 +1862,90 @@
         "spinnerLoading": "正在加载",
         "carousel": "轮播",
         "slide": "幻灯片"
+    },
+    "personalMap": {
+        "accountBenefitLocal": "所有人都可以使用你的地图编辑器",
+        "accountBenefitPrivate": "开启分享前，地图会保持私密",
+        "accountBenefitShare": "你的专属地图分享链接已就绪",
+        "accountEyebrow": "你的地图，由你做主",
+        "accountUsernameHint": "使用3–32个字母、数字、下划线或连字符。",
+        "accountWelcomeCopy": "无需账号，即可在此设备上编辑并保存地图。准备好分享时再登录。",
+        "accountWelcomeTitle": "打造专属地图。",
+        "addAlliance": "添加联盟",
+        "addAllianceTitle": "添加联盟",
+        "allianceColor": "联盟颜色",
+        "allianceDeleteFailed": "无法删除联盟。",
+        "allianceEditDescription": "选择联盟名称和地图颜色。",
+        "allianceLimit": "地图最多可添加10个联盟。",
+        "allianceName": "联盟名称",
+        "allianceNameOptional": "联盟名称（可选）",
+        "allianceSaveFailed": "无法保存联盟。",
+        "allianceSaveUnavailable": "暂时无法更改联盟。",
+        "allianceTag": "联盟标签",
+        "alreadySaved": "地图已保存。",
+        "autoSaveFailed": "无法保存地图。更改仍在，可重试保存。",
+        "autoSavingMap": "正在自动保存地图…",
+        "checkingAccount": "正在检查账号",
+        "chooseColor": "选择联盟颜色",
+        "cloudLoadFailed": "无法加载账号地图，本地草稿仍可使用。",
+        "copyFailed": "无法复制分享链接，请手动选择并复制。",
+        "copyLink": "复制链接",
+        "createAccountDescription": "系统会自动创建地图和专属分享链接。开启分享前，地图会保持私密。",
+        "createAccountTitle": "创建地图账号",
+        "customColor": "自定义十六进制颜色",
+        "deleteAllianceConfirm": "此联盟分配给了{{regionCount}}个区域。删除时会先取消这些区域的分配，再删除联盟。",
+        "deleteAllianceConfirmTitle": "删除{{name}}？",
+        "deleteAllianceUnassignFailed": "无法取消这些区域的联盟分配。请先解决地图保存错误，然后重试。",
+        "deleteAllianceWarning": "删除联盟会将其从地图中移除，并取消其区域分配。",
+        "deleteAllianceWarningTitle": "危险操作",
+        "disableSharing": "关闭分享",
+        "editAlliance": "编辑{{name}}",
+        "editAllianceTitle": "编辑联盟",
+        "enableSharing": "开启分享",
+        "mapAccountTitle": "地图账号",
+        "mapSyncConflictDescription": "此设备和账号中各有一张地图。选择账号地图会丢弃此设备上的地图；应用此设备上的地图则会替换账号地图。",
+        "mapSyncConflictTitle": "选择要保留的地图",
+        "mapSyncFailedDescription": "此设备上的地图仍已保存，请重试同步。",
+        "mapSyncFailedTitle": "地图同步未完成",
+        "mapSyncPending": "请先解决本地地图与账号地图的同步问题，再生成分享链接。",
+        "mapSyncingDescription": "正在同步地图数据。请保持此页面打开，直到同步完成。",
+        "mapSyncingTitle": "正在将本地地图保存到账号",
+        "openEditor": "打开地图编辑器",
+        "or": "或",
+        "privateStatus": "私密 · 仅你可访问此地图",
+        "randomizeColor": "随机设置联盟颜色",
+        "removeAlliance": "移除{{name}}",
+        "replaceLink": "替换链接",
+        "retryMapSync": "重试同步",
+        "revokeLink": "撤销链接",
+        "save": "保存",
+        "saveUnavailable": "暂时无法保存地图。更改仍保留在此页面。",
+        "sessionCheckFailed": "无法检查账号会话，请重试。",
+        "share": "分享",
+        "shareDraftDescription": "草稿保存在此设备上。登录后会将其转移到账号，并自动保留专属链接。",
+        "shareFailed": "无法更新分享链接，地图仍保存在账号中。",
+        "shareLink": "地图分享链接",
+        "shareTitle": "分享地图",
+        "sharedMapNotFoundDescription": "此地图链接不可用",
+        "sharedMapNotFoundTitle": "链接可能无效、已过期或已撤销。",
+        "sharedMapTitle": "共享地图",
+        "sharedMapUnavailableCaption": "此链接中没有地图",
+        "sharedMapUnavailableStatus": "分享链接不可用",
+        "sharedStatus": "已分享 · 任何拥有链接的人都可以查看此地图",
+        "signInTitle": "登录地图账号",
+        "title": "游戏地图",
+        "useAccountMap": "丢弃本地地图并使用账号地图",
+        "useLocalMap": "用本地地图替换账号地图",
+        "validation": {
+            "duplicate_name": "联盟名称不能重复。",
+            "duplicate_tag": "联盟标签不能重复。",
+            "invalid_color": "请选择有效的联盟颜色。",
+            "maximum": "地图最多可添加10个联盟。",
+            "minimum": "请至少添加一个联盟。",
+            "required": "请填写每个联盟的名称。",
+            "required_tag": "请填写每个联盟的标签。",
+            "too_long": "联盟名称最多12个字符。",
+            "too_long_tag": "联盟标签最多4个字符。"
+        }
     }
 }

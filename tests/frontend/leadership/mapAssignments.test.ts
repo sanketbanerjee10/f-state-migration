@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  getAllianceDetailsAssignmentStage,
   getCachedPublicMapAssignments,
   getMapAssignments,
   getMapAssignmentsQueryOptions,
@@ -44,6 +45,14 @@ describe('getMapAssignmentsQueryOptions', () => {
       gcTime: undefined,
     });
     expect(PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS).toBe(60 * 60 * 1000);
+  });
+});
+
+describe('getAllianceDetailsAssignmentStage', () => {
+  it('uses the selected initial stage and final assignments for final or both views', () => {
+    expect(getAllianceDetailsAssignmentStage('initial')).toBe('initial');
+    expect(getAllianceDetailsAssignmentStage('final')).toBe('final');
+    expect(getAllianceDetailsAssignmentStage('both')).toBe('final');
   });
 });
 
