@@ -5227,6 +5227,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   grid-template-columns: minmax(0, 1fr);
 }
 
+.shared-personal-map-page .map-editor-readonly .map-alliance-summary {
+  top: 54px;
+}
+
 .map-editor-readonly canvas.map-canvas-grab {
   cursor: grab;
 }
@@ -5373,7 +5377,6 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   }
 
   .map-editor-readonly .map-alliance-summary {
-    top: 54px;
     left: 8px;
   }
 
