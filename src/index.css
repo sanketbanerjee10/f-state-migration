@@ -4107,6 +4107,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #0b1118;
 }
@@ -4155,6 +4156,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .interactive-map-page .map-editor {
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   min-height: 0;
   border: 0;
   border-radius: 0;
@@ -4163,6 +4165,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .interactive-map-page .map-workspace {
   position: relative;
   height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
   margin-top: 48px;
 }
 
@@ -5494,10 +5497,6 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
   .map-mobile-sidebar-close {
     display: grid;
-  }
-
-  .interactive-map-page .map-workspace {
-    height: calc(100vh - 48px);
   }
 
   .interactive-map-page .map-sidebar-left {
