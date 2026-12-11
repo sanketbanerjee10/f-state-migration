@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { LogoutConfirmation } from '@/components/LogoutConfirmation';
 import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
+import { TourHelpButton } from './tutorial/TourHelpButton';
 import {
   getGamePlayerAvatarBackground,
   renderGamePlayerAvatar,
@@ -19,6 +20,7 @@ interface PersonalMapPageHeaderProps {
   legendRef: React.RefObject<HTMLElement | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare: () => void;
+  onStartTour?: () => void;
   onSignIn: () => void;
   onSignOut: () => void;
 }
@@ -31,6 +33,7 @@ export function PersonalMapPageHeader({
   legendRef,
   exportCanvasRef,
   onShare,
+  onStartTour,
   onSignIn,
   onSignOut,
 }: PersonalMapPageHeaderProps) {
@@ -81,6 +84,7 @@ export function PersonalMapPageHeader({
       </div>
       <h1 className="personal-map-page-title">{t('personalMap.title')}</h1>
       <div className="interactive-map-header-actions">
+        {onStartTour && <TourHelpButton onStart={onStartTour} />}
         <MapImageDownloadButton
           canvasRef={canvasRef}
           legendRef={legendRef}
@@ -90,6 +94,7 @@ export function PersonalMapPageHeader({
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download personal-map-toolbar-save"
+            data-tour="save"
             data-save-state={saveAction.state}
             onClick={saveAction.save}
             aria-label={saveActionLabel}
@@ -111,6 +116,7 @@ export function PersonalMapPageHeader({
             <button
               type="button"
               className="button button-secondary language-selector-companion map-image-download"
+              data-tour="share"
               onClick={onShare}
               aria-label={t('personalMap.share')}
               title={t('personalMap.share')}
@@ -135,6 +141,7 @@ export function PersonalMapPageHeader({
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download"
+            data-tour="share"
             onClick={onShare}
             aria-label={t('personalMap.share')}
             title={t('personalMap.share')}

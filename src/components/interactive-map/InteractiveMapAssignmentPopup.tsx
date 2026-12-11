@@ -53,6 +53,8 @@ export function InteractiveMapAssignmentPopup({
     <section
       className="map-assignment-popup"
       data-testid="map-assignment-popup"
+      data-tour="assignment-popup"
+      data-tour-nonblocking="true"
       style={{ left: position.x, top: position.y }}
       aria-label={t('pages.leadership.map.alliance')}
       role="dialog"

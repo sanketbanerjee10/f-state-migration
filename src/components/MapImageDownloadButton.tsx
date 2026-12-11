@@ -128,6 +128,7 @@ export function MapImageDownloadButton({
       className={className
         ? `button button-secondary ${className}`
         : 'button button-secondary language-selector-companion map-image-download'}
+      data-tour="download"
       aria-label={t('pages.leadership.map.downloadImage')}
       title={t('pages.leadership.map.downloadImage')}
       onClick={downloadImage}

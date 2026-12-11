@@ -6,12 +6,14 @@ import { DismissibleToast } from '@/components/DismissibleToast';
 import { GamePlayerAuthProvider, useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import {
   InteractiveMapEditor,
+  type PersonalMapTutorialBridge,
   type PersonalMapToolbarSaveAction,
 } from '@/components/interactive-map/InteractiveMapEditor';
 import { PersonalMapAccountDialog } from '@/components/interactive-map/PersonalMapAccountDialog';
 import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
 import { PersonalMapShareDialog } from '@/components/interactive-map/PersonalMapShareDialog';
 import { PersonalMapSyncDialog } from '@/components/interactive-map/PersonalMapSyncDialog';
+import { useTourController } from '@/components/interactive-map/tutorial/useTourController';
 import {
   createPersonalMap,
   deletePersonalMapAlliance,
@@ -68,6 +70,8 @@ function PersonalMapPageContent() {
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
   const localDraftDirtyRef = useRef(false);
   const [saveAction, setSaveAction] = useState<PersonalMapToolbarSaveAction | null>(null);
+  const [tutorialBridge, setTutorialBridge] = useState<PersonalMapTutorialBridge | null>(null);
+  const [mapEditorReady, setMapEditorReady] = useState(false);
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
   const [accountDialogInitialMode, setAccountDialogInitialMode] = useState<'sign-in' | 'sign-up'>('sign-up');
   const [mapSyncMode, setMapSyncMode] = useState<'conflict' | 'syncing' | 'error' | null>(null);
@@ -110,6 +114,15 @@ function PersonalMapPageContent() {
   const shareUrl = accountMap?.shareToken
     ? `${window.location.origin}/map/shared/${encodeURIComponent(accountMap.shareToken)}`
     : null;
+  const tutorial = useTourController({
+    isAuthenticated: account.status === 'authenticated',
+    hasAlliances: activeMap.alliances.length > 0,
+    editorReady: mapEditorReady
+      && account.status !== 'loading'
+      && !localState.error
+      && !(account.status === 'authenticated' && mapQuery.isError),
+    bridge: tutorialBridge,
+  });
 
   const markLocalDraftDirty = useCallback(() => {
     localDraftDirtyRef.current = true;
@@ -512,6 +525,7 @@ function PersonalMapPageContent() {
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
         onShare={handleShare}
+        onStartTour={tutorial.startTour}
         onSignIn={handleSignIn}
         onSignOut={() => { void signOut(); }}
       />
@@ -553,6 +567,8 @@ function PersonalMapPageContent() {
         onAddPersonalAlliance={addAlliance}
         onUpdatePersonalAlliance={editAlliance}
         onDeletePersonalAlliance={removeAlliance}
+        onTutorialBridgeChange={setTutorialBridge}
+        onTutorialReadyChange={setMapEditorReady}
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
@@ -596,6 +612,8 @@ function PersonalMapPageContent() {
       <div className="sr-only" aria-live="polite">
         {account.status === 'loading' ? t('personalMap.checkingAccount') : ''}
       </div>
+      {tutorial.prompt}
+      {tutorial.overlay}
     </main>
   );
 }

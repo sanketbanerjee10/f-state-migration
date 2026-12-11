@@ -153,6 +153,73 @@
             "maximum": "A map can have at most 10 alliances."
         }
     },
+    "mapTutorial": {
+        "help": {
+          "label": "Map tutorial",
+          "tooltip": "Take the map tour"
+        },
+        "prompt": {
+          "title": "Take a quick tour?",
+          "body": "See how to view the map, assign regions to alliances, and save or share your plan. It takes about a minute.",
+          "start": "Start tour",
+          "skip": "Skip tour"
+        },
+        "controls": {
+          "next": "Next",
+          "back": "Back",
+          "skipTour": "Skip tour",
+          "skipStep": "Skip this step",
+          "finish": "Finish",
+          "close": "Close tour",
+          "progress": "{{current}} of {{total}}",
+          "dialogLabel": "Map tutorial",
+          "stepAnnouncement": "Step {{current}} of {{total}}: {{title}}"
+        },
+        "steps": {
+          "welcome": {
+            "title": "Plan your alliance map",
+            "body": "The regions and cities are already on the map. Here you choose which alliance holds each region. You don't draw or move anything."
+          },
+          "navigate": {
+            "title": "Move around the map",
+            "bodyDesktop": "Drag empty space to pan and use the mouse wheel to zoom. The zoom control sets an exact level from {{min}}% to {{max}}%. Map coordinates appear while your pointer is over the map.",
+            "bodyTouch": "Drag empty space to pan and use the zoom control to zoom from {{min}}% to {{max}}%."
+          },
+          "modes": {
+            "title": "Initial, Final, or Both",
+            "body": "Initial and Final are two separate sets of assignments. Both shows them together: filled color is Final and hatching is Initial. Both is only a view, so when you assign a region you pick which set to change."
+          },
+          "alliances": {
+            "title": "Alliances",
+            "body": "Select an alliance to highlight its regions and see a summary by level. Select it again to clear the highlight. More Detail lists its regions in full.",
+            "bodyEmpty": "Alliances you add appear here. Once you have one, select it to highlight its regions and see a summary by level."
+          },
+          "assign": {
+            "title": "Assign a region",
+            "bodyWaiting": "Click any region on the map to open its assignment menu. You can skip this step if you'd rather not change anything.",
+            "bodyNoAlliances": "Click a region to open its assignment menu. You'll need at least one alliance to assign it. The later steps show how to add one.",
+            "bodyPopup": "In Both view, first choose whether to change Initial or Final. Then pick an alliance, or Unassigned to clear the region. Your choice changes your real map."
+          },
+          "unassigned": {
+            "title": "Find what's left",
+            "body": "These rows count unassigned regions by level. Select a level to highlight those regions, and select it again to clear. In Both view this means unassigned in both sets; in Initial or Final view, in that set."
+          },
+          "manage": {
+            "title": "Manage alliances",
+            "body": "Add up to {{max}} alliances. Each needs a short tag (up to {{tagMax}} characters) and a color. A name is optional (up to {{nameMax}} characters).",
+            "bodyEdit": "Use the pencil on a row to edit it.",
+            "bodyDelete": "Deleting an alliance clears all of its assignments in both Initial and Final."
+          },
+          "saveShare": {
+            "title": "Save, download, share",
+            "saveGuest": "Your changes are kept in this browser and saved automatically. Save does it right now.",
+            "saveOwner": "Your changes save to your account. Save does it right now.",
+            "download": "Download exports the map as a PNG image.",
+            "shareGuest": "Sharing a link needs an account. It creates a read-only page that others can view but not edit.",
+            "shareOwner": "Share creates a read-only link. Viewers can look around and zoom but can't edit your map."
+          }
+        }
+    },
     "pages": {
         "welcome": {
             "heroEyebrow": "A NEW CHAPTER STARTS HERE",

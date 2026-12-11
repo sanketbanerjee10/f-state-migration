@@ -37,6 +37,7 @@ import {
   type RegionAllianceAssignment,
 } from '@/lib/mapAssignments';
 import { constrainMapPan } from '@/lib/mapViewport';
+import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapViewControls } from './InteractiveMapViewControls';
 import {
@@ -57,6 +58,7 @@ import type {
 } from '@/lib/personalMapApi';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
 import {
+  MAX_PERSONAL_MAP_ALLIANCES,
   normalizePersonalAllianceName,
   normalizePersonalAllianceTag,
   validatePersonalAllianceDrafts,
@@ -74,8 +76,12 @@ export interface PersonalMapToolbarSaveAction {
   save: () => void;
 }
 
-const MIN_MAP_ZOOM = 0.75;
-const MAX_MAP_ZOOM = 3;
+export interface PersonalMapTutorialBridge {
+  isCompact: boolean;
+  isSidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
+}
+
 const MAP_ZOOM_BUTTON_STEP = 0.05;
 const AUTO_SAVE_INDICATOR_MINIMUM_MS = 5_000;
 const SAVE_RESULT_INDICATOR_MS = 3_000;
@@ -397,6 +403,8 @@ export interface InteractiveMapEditorProps {
     alliance: PersonalMapAllianceInput,
   ) => Promise<void>;
   onDeletePersonalAlliance?: (allianceId: string) => Promise<void>;
+  onTutorialBridgeChange?: (bridge: PersonalMapTutorialBridge | null) => void;
+  onTutorialReadyChange?: (ready: boolean) => void;
 }
 
 export function InteractiveMapEditor({
@@ -414,6 +422,8 @@ export function InteractiveMapEditor({
   onAddPersonalAlliance,
   onUpdatePersonalAlliance,
   onDeletePersonalAlliance,
+  onTutorialBridgeChange,
+  onTutorialReadyChange,
 }: InteractiveMapEditorProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
@@ -487,6 +497,8 @@ export function InteractiveMapEditor({
   const [assignmentPopup, setAssignmentPopup] = useState<AssignmentPopup>(null);
   const [highlightedUnassignedLevel, setHighlightedUnassignedLevel] = useState<number | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isCompactSidebarLayout, setIsCompactSidebarLayout] = useState(false);
+  const mobileSidebarTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [viewingAllianceTag, setViewingAllianceTag] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get(MAP_LEGEND_QUERY_PARAM));
   const [isAllianceDetailsOpen, setIsAllianceDetailsOpen] = useState(false);
@@ -533,6 +545,42 @@ export function InteractiveMapEditor({
   const zoomHoldIntervalRef = useRef<number | null>(null);
   const zoomHoldActiveRef = useRef(false);
   const zoomButtonDidRepeatRef = useRef(false);
+
+  useEffect(() => {
+    const updateCompactLayout = () => {
+      const trigger = mobileSidebarTriggerRef.current;
+      setIsCompactSidebarLayout(
+        trigger !== null && window.getComputedStyle(trigger).display !== 'none',
+      );
+    };
+    updateCompactLayout();
+    window.addEventListener('resize', updateCompactLayout);
+    return () => window.removeEventListener('resize', updateCompactLayout);
+  }, []);
+
+  useEffect(() => {
+    onTutorialBridgeChange?.({
+      isCompact: isCompactSidebarLayout,
+      isSidebarOpen: isMobileSidebarOpen,
+      setSidebarOpen: setIsMobileSidebarOpen,
+    });
+  }, [isCompactSidebarLayout, isMobileSidebarOpen, onTutorialBridgeChange]);
+
+  useEffect(() => () => onTutorialBridgeChange?.(null), [onTutorialBridgeChange]);
+
+  useEffect(() => {
+    onTutorialReadyChange?.(
+      !readOnly && mapAssignmentsLoaded && !mapAssignmentsLoading && !mapAssignmentsError,
+    );
+  }, [
+    mapAssignmentsError,
+    mapAssignmentsLoaded,
+    mapAssignmentsLoading,
+    onTutorialReadyChange,
+    readOnly,
+  ]);
+
+  useEffect(() => () => onTutorialReadyChange?.(false), [onTutorialReadyChange]);
 
   useEffect(() => {
     localDraftDirtyRef.current = localDraftDirty;
@@ -1619,7 +1667,7 @@ export function InteractiveMapEditor({
             onCloseMobile={() => setIsMobileSidebarOpen(false)}
             alliances={allianceData ?? []}
             isPersonalMap={isPersonalMap}
-            allianceLimitReached={(personalMap?.alliances.length ?? 0) >= 10}
+            allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}
             viewingAllianceTag={viewingAllianceTag}
             allianceRegionCounts={new Map(legendGroups.map((group) => [
               group.tag ?? group.id,
@@ -1659,7 +1707,7 @@ export function InteractiveMapEditor({
           />
         )}
 
-        <div className="map-canvas-stage" ref={stageRef}>
+        <div className="map-canvas-stage" ref={stageRef} data-tour="map-canvas">
           {!readOnly && (
             <>
               {isMobileSidebarOpen && (
@@ -1671,8 +1719,10 @@ export function InteractiveMapEditor({
                 />
               )}
               <button
+                ref={mobileSidebarTriggerRef}
                 type="button"
                 className="map-mobile-sidebar-trigger"
+                data-tour="sidebar-toggle"
                 aria-controls="map-sidebar"
                 aria-expanded={isMobileSidebarOpen}
                 onClick={() => setIsMobileSidebarOpen((open) => !open)}
