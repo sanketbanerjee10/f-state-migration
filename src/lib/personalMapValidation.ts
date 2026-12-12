@@ -1,5 +1,9 @@
 import type { PersonalMapAllianceInput } from './personalMapApi';
 
+export const MAX_PERSONAL_MAP_ALLIANCES = 10;
+export const MAX_PERSONAL_ALLIANCE_TAG_LENGTH = 4;
+export const MAX_PERSONAL_ALLIANCE_NAME_LENGTH = 12;
+
 export type AllianceDraftError =
   | 'required_tag'
   | 'required'
@@ -26,16 +30,16 @@ export function validatePersonalAllianceDrafts(
   alliances: readonly PersonalMapAllianceInput[],
 ): AllianceDraftError | null {
   if (alliances.length < 1) return 'minimum';
-  if (alliances.length > 10) return 'maximum';
+  if (alliances.length > MAX_PERSONAL_MAP_ALLIANCES) return 'maximum';
 
   const names = new Set<string>();
   const tags = new Set<string>();
   for (const alliance of alliances) {
     const tag = normalizePersonalAllianceTag(alliance.tag);
     if (!tag) return 'required_tag';
-    if (tag.length > 4) return 'too_long_tag';
+    if (tag.length > MAX_PERSONAL_ALLIANCE_TAG_LENGTH) return 'too_long_tag';
     const name = normalizePersonalAllianceName(alliance.name);
-    if (name.length > 12) return 'too_long';
+    if (name.length > MAX_PERSONAL_ALLIANCE_NAME_LENGTH) return 'too_long';
     if (!/^#[0-9a-f]{6}$/i.test(alliance.color)) return 'invalid_color';
     const canonicalName = name.toLowerCase();
     if (canonicalName && names.has(canonicalName)) return 'duplicate_name';

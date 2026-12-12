@@ -1857,6 +1857,100 @@
         "carousel": "karusel",
         "slide": "salindia"
     },
+    "mapTutorial": {
+        "help": { "label": "Panduan peta", "tooltip": "Bantuan fitur peta" },
+        "picker": {
+            "title": "Apa yang ingin Anda ketahui?",
+            "description": "Pilih fitur untuk tutorial singkat atau ikuti panduan peta lengkap.",
+            "featuredLabel": "PANDUAN LENGKAP", "startTour": "Mulai panduan",
+            "categories": { "mapBasics": "Dasar peta", "alliances": "Aliansi", "regionManagement": "Pengelolaan wilayah", "sharingExport": "Berbagi & ekspor" }
+        },
+        "topics": {
+            "full": { "title": "Panduan peta lengkap", "description": "Jelajahi peta dan fitur utamanya." },
+            "navigate": { "title": "Menjelajahi peta", "description": "Pelajari cara menggeser dan memperbesar peta." },
+            "modes": { "title": "Bandingkan Initial dan Final", "description": "Pelajari tampilan Initial, Final, dan Keduanya." },
+            "alliances": { "title": "Melihat wilayah aliansi", "description": "Pilih aliansi untuk melihat wilayah dan ringkasannya." },
+            "addAlliance": { "title": "Menambahkan aliansi", "description": "Pelajari cara menambahkan aliansi.", "unavailable": "Jumlah aliansi sudah mencapai batas." },
+            "assign": { "title": "Menetapkan wilayah", "description": "Pilih aliansi untuk wilayah di peta.", "unavailable": "Tambahkan aliansi terlebih dahulu untuk menetapkan wilayah." },
+            "unassigned": { "title": "Mencari wilayah tanpa aliansi", "description": "Gunakan ringkasan level untuk menemukan wilayah tanpa aliansi." },
+            "manage": { "title": "Mengelola aliansi", "description": "Pelajari cara mengedit atau menghapus aliansi." },
+            "saveShare": { "title": "Menyimpan, mengunduh, atau berbagi", "description": "Simpan perubahan, unduh PNG, atau bagikan tautan." }
+        },
+        "prompt": {
+            "title": "Ikuti panduan singkat?",
+            "body": "Pelajari cara melihat peta, menetapkan wilayah ke aliansi, serta menyimpan atau membagikan rencana. Panduan ini memerlukan sekitar satu menit.",
+            "start": "Mulai panduan", "skip": "Lewati panduan"
+        },
+        "controls": {
+            "next": "Berikutnya", "back": "Kembali", "skipTour": "Lewati panduan", "skipStep": "Lewati langkah ini", "finish": "Selesai",
+            "progress": "{{current}} dari {{total}}", "dialogLabel": "Panduan peta",
+            "stepAnnouncement": "Langkah {{current}} dari {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Rencanakan peta aliansi",
+                "body": "Wilayah dan kota sudah ada di peta. Pelajari cara menambahkan aliansi, menetapkan wilayah, membandingkan Initial dan Final, serta menyimpan atau membagikan rencana."
+            },
+            "navigate": {
+                "title": "Menjelajahi peta",
+                "bodyDesktop": "Seret area kosong untuk menggeser peta. Gunakan roda mouse untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%. Arahkan kursor ke peta untuk melihat koordinat.",
+                "bodyTouch": "Seret area kosong untuk menggeser peta. Cubit dengan dua jari untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%."
+            },
+            "modes": {
+                "title": "Initial, Final, atau Keduanya",
+                "body": "Initial dan Final adalah kumpulan penetapan yang terpisah. Tampilan Keduanya menampilkan dua kumpulan: warna penuh untuk Final dan garis-garis untuk Initial. Keduanya hanya mode tampilan. Saat menetapkan wilayah, pilih kumpulan yang ingin diubah."
+            },
+            "alliances": {
+                "title": "Aliansi",
+                "body": "Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level. Pilih lagi untuk menghapus sorotan. «Detail lainnya» menampilkan semua wilayahnya.",
+                "bodyEmpty": "Aliansi yang ditambahkan akan muncul di sini. Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level."
+            },
+            "assign": {
+                "title": "Menetapkan wilayah",
+                "bodyWaiting": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan, atau lewati langkah ini agar tidak mengubah apa pun.",
+                "bodyNoAlliances": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan. Anda perlu menambahkan aliansi terlebih dahulu. Anda dapat kembali ke langkah Tambahkan aliansi.",
+                "bodyPopup": "Dalam tampilan Keduanya, pilih Initial atau Final terlebih dahulu. Lalu pilih aliansi atau «Tanpa aliansi» untuk menghapus penetapan. Pilihan Anda akan memperbarui peta."
+            },
+            "unassigned": {
+                "title": "Mencari wilayah tanpa aliansi",
+                "body": "Baris ini menghitung wilayah tanpa aliansi berdasarkan level. Pilih level untuk menyorot wilayahnya, lalu pilih lagi untuk menghapus sorotan. Dalam tampilan Keduanya, hanya wilayah tanpa aliansi di kedua kumpulan yang dihitung. Dalam tampilan Initial atau Final, hanya kumpulan terpilih yang dihitung."
+            },
+            "manage": {
+                "title": "Mengelola aliansi",
+                "body": "Tambahkan hingga {{max}} aliansi di sini. Setiap aliansi memerlukan tag singkat maksimal {{tagMax}} karakter dan warna. Nama bersifat opsional, maksimal {{nameMax}} karakter.",
+                "bodyEdit": "Pilih ikon pensil untuk mengedit aliansi.",
+                "bodyDelete": "Menghapus aliansi akan menghapus semua penetapannya di Initial dan Final."
+            },
+            "addAlliance": {
+                "title": "Menambahkan aliansi",
+                "body": "Formulir Tambahkan aliansi terbuka. Ikuti panduan dan masukkan detail, lalu pilih Simpan atau Batal. Tutorial tidak akan mengisi atau mengirim formulir untuk Anda."
+            },
+            "saveShare": {
+                "title": "Menyimpan, mengunduh, atau berbagi",
+                "saveGuest": "Perubahan tersimpan otomatis di browser ini. Pilih Simpan untuk menyimpannya sekarang.",
+                "saveOwner": "Perubahan tersimpan di akun Anda. Pilih Simpan untuk menyimpannya sekarang.",
+                "download": "Pilih Unduh untuk mengekspor peta sebagai gambar PNG.",
+                "downloadViaShare": "Buka Bagikan lalu pilih Unduh untuk mengekspor gambar PNG.",
+                "shareGuest": "Anda memerlukan akun untuk membagikan tautan. Tautan membuat halaman hanya-baca yang dapat dilihat, tetapi tidak diedit orang lain.",
+                "shareOwner": "Bagikan membuat tautan hanya-baca. Pengunjung dapat menggeser dan memperbesar peta, tetapi tidak dapat mengeditnya."
+            },
+            "restartTutorial": {
+                "title": "Ulangi panduan",
+                "body": "Pilih Bantuan di bagian atas, lalu pilih tutorial fitur atau ikuti lagi panduan peta lengkap."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Panduan formulir aliansi",
+            "progress": "Panduan formulir: {{current}} dari {{total}}",
+            "back": "Kembali", "next": "Berikutnya", "done": "Selesai",
+            "steps": {
+                "tag": { "title": "Pilih tag singkat", "body": "Masukkan tag aliansi. Tag wajib diisi dan maksimal {{tagMax}} karakter." },
+                "name": { "title": "Tambahkan nama aliansi", "body": "Nama aliansi bersifat opsional dan maksimal {{nameMax}} karakter." },
+                "color": { "title": "Pilih warna", "body": "Pilih warna untuk membedakan aliansi dan wilayahnya di peta." },
+                "save": { "title": "Simpan jika siap", "body": "Pilih Simpan untuk menambahkan aliansi ke peta. Ini perubahan nyata; tutorial tidak akan menyimpannya untuk Anda. Pilih Batal untuk menutup formulir tanpa menambahkan aliansi." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "Editor peta Anda terbuka untuk semua orang",
         "accountBenefitPrivate": "Berbagi tetap dinonaktifkan sampai Anda mengaktifkannya",
@@ -1870,6 +1964,7 @@
         "allianceColor": "Warna aliansi",
         "allianceDeleteFailed": "Aliansi tidak dapat dihapus.",
         "allianceEditDescription": "Pilih nama aliansi dan warna peta.",
+        "allianceAddDescription": "Masukkan tag wajib, pilih warna, dan tambahkan nama jika perlu.",
         "allianceLimit": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
         "allianceName": "Nama aliansi",
         "allianceNameOptional": "Nama aliansi (opsional)",

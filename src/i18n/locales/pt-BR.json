@@ -1863,6 +1863,100 @@
         "carousel": "Carrossel",
         "slide": "Imagem"
     },
+    "mapTutorial": {
+        "help": { "label": "Ajuda do mapa", "tooltip": "Ajuda com os recursos do mapa" },
+        "picker": {
+            "title": "Com o que você precisa de ajuda?",
+            "description": "Escolha um recurso para ver um tutorial rápido ou faça o tour completo pelo mapa.",
+            "featuredLabel": "GUIA COMPLETO", "startTour": "Iniciar tour",
+            "categories": { "mapBasics": "Noções básicas", "alliances": "Alianças", "regionManagement": "Gestão de regiões", "sharingExport": "Compartilhar e exportar" }
+        },
+        "topics": {
+            "full": { "title": "Tour completo pelo mapa", "description": "Explore o mapa e seus principais recursos." },
+            "navigate": { "title": "Navegar pelo mapa", "description": "Aprenda a mover e ampliar o mapa." },
+            "modes": { "title": "Comparar Inicial e Final", "description": "Conheça as visualizações Inicial, Final e Ambas." },
+            "alliances": { "title": "Ver regiões da aliança", "description": "Selecione uma aliança para ver suas regiões e o resumo." },
+            "addAlliance": { "title": "Adicionar aliança", "description": "Aprenda a adicionar uma aliança.", "unavailable": "Você atingiu o limite de alianças." },
+            "assign": { "title": "Atribuir região", "description": "Selecione uma aliança para uma região do mapa.", "unavailable": "Adicione uma aliança antes de atribuir uma região." },
+            "unassigned": { "title": "Encontrar regiões sem aliança", "description": "Use o resumo por nível para localizar regiões sem aliança." },
+            "manage": { "title": "Gerenciar alianças", "description": "Aprenda a editar ou excluir uma aliança." },
+            "saveShare": { "title": "Salvar, baixar ou compartilhar", "description": "Salve as alterações, baixe um PNG ou compartilhe um link." }
+        },
+        "prompt": {
+            "title": "Quer fazer um tour rápido?",
+            "body": "Aprenda a visualizar o mapa, atribuir regiões às alianças e salvar ou compartilhar seu plano. Leva cerca de um minuto.",
+            "start": "Iniciar tour", "skip": "Pular tour"
+        },
+        "controls": {
+            "next": "Avançar", "back": "Voltar", "skipTour": "Pular tour", "skipStep": "Pular esta etapa", "finish": "Concluir",
+            "progress": "{{current}} de {{total}}", "dialogLabel": "Ajuda do mapa",
+            "stepAnnouncement": "Etapa {{current}} de {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Planeje seu mapa de alianças",
+                "body": "As regiões e cidades já estão no mapa. Aprenda a adicionar alianças, atribuir regiões, comparar Inicial e Final e salvar ou compartilhar seu plano."
+            },
+            "navigate": {
+                "title": "Navegar pelo mapa",
+                "bodyDesktop": "Arraste uma área vazia para mover o mapa. Use a roda do mouse para ampliar ou ajuste o zoom de {{min}}% a {{max}}% no controle. Passe o cursor sobre o mapa para ver as coordenadas.",
+                "bodyTouch": "Arraste uma área vazia para mover o mapa. Faça o gesto de pinça com dois dedos para ampliar ou ajuste o zoom de {{min}}% a {{max}}% no controle."
+            },
+            "modes": {
+                "title": "Inicial, Final ou Ambas",
+                "body": "Inicial e Final são conjuntos separados de atribuições. A visualização Ambas mostra os dois: cores sólidas representam Final e listras representam Inicial. Ambas é apenas uma visualização. Ao atribuir uma região, escolha qual conjunto alterar."
+            },
+            "alliances": {
+                "title": "Alianças",
+                "body": "Selecione uma aliança para destacar suas regiões e ver um resumo por nível. Selecione novamente para remover o destaque. «Mais detalhes» lista todas as regiões.",
+                "bodyEmpty": "As alianças adicionadas aparecerão aqui. Selecione uma para destacar suas regiões e ver o resumo por nível."
+            },
+            "assign": {
+                "title": "Atribuir região",
+                "bodyWaiting": "Uma região de exemplo está destacada. Selecione qualquer região para abrir o menu de atribuição ou pule esta etapa para não fazer alterações.",
+                "bodyNoAlliances": "Uma região de exemplo está destacada. Selecione qualquer região para abrir o menu. É preciso ter uma aliança para atribuir uma região. Você pode voltar primeiro à etapa de adicionar aliança.",
+                "bodyPopup": "Na visualização Ambas, selecione Inicial ou Final primeiro. Depois, selecione uma aliança ou «Sem aliança» para limpar a atribuição. O mapa será atualizado."
+            },
+            "unassigned": {
+                "title": "Encontrar regiões sem aliança",
+                "body": "Estas linhas contam regiões sem aliança por nível. Selecione um nível para destacar as regiões e selecione-o novamente para remover o destaque. Em Ambas, só entram na contagem regiões sem aliança nos dois conjuntos. Em Inicial ou Final, conta apenas o conjunto selecionado."
+            },
+            "manage": {
+                "title": "Gerenciar alianças",
+                "body": "Adicione até {{max}} alianças aqui. Cada uma precisa de uma tag curta, com até {{tagMax}} caracteres, e uma cor. O nome é opcional e pode ter até {{nameMax}} caracteres.",
+                "bodyEdit": "Selecione o ícone de lápis para editar uma aliança.",
+                "bodyDelete": "Excluir uma aliança remove todas as suas atribuições em Inicial e Final."
+            },
+            "addAlliance": {
+                "title": "Adicionar aliança",
+                "body": "O formulário de adição está aberto. Siga o guia, preencha os dados e selecione Salvar ou Cancelar. O tutorial não preencherá nem enviará o formulário."
+            },
+            "saveShare": {
+                "title": "Salvar, baixar ou compartilhar",
+                "saveGuest": "As alterações são salvas automaticamente neste navegador. Selecione Salvar para salvá-las agora.",
+                "saveOwner": "As alterações são salvas na sua conta. Selecione Salvar para salvá-las agora.",
+                "download": "Selecione Baixar para exportar o mapa como imagem PNG.",
+                "downloadViaShare": "Abra Compartilhar e selecione Baixar para exportar uma imagem PNG.",
+                "shareGuest": "É preciso ter uma conta para compartilhar um link. Ele cria uma página somente para leitura, que outras pessoas podem ver, mas não editar.",
+                "shareOwner": "Compartilhar cria um link somente para leitura. As pessoas podem navegar e ampliar o mapa, mas não editá-lo."
+            },
+            "restartTutorial": {
+                "title": "Fazer este tour novamente",
+                "body": "Selecione Ajuda no cabeçalho e escolha um tutorial de recurso ou faça novamente o tour completo."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Guia do formulário de aliança",
+            "progress": "Guia do formulário: {{current}} de {{total}}",
+            "back": "Voltar", "next": "Avançar", "done": "Concluir",
+            "steps": {
+                "tag": { "title": "Escolha uma tag curta", "body": "Digite a tag da aliança. Ela é obrigatória e pode ter até {{tagMax}} caracteres." },
+                "name": { "title": "Adicione o nome da aliança", "body": "O nome da aliança é opcional e pode ter até {{nameMax}} caracteres." },
+                "color": { "title": "Escolha uma cor", "body": "Escolha uma cor para identificar esta aliança e suas regiões no mapa." },
+                "save": { "title": "Salve quando estiver pronto", "body": "Selecione Salvar para adicionar a aliança ao mapa. Essa alteração é real e o tutorial não a salvará por você. Selecione Cancelar para fechar o formulário sem adicionar a aliança." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "O editor do mapa fica aberto para todos",
         "accountBenefitPrivate": "O compartilhamento fica desativado até você ativá-lo",
@@ -1876,6 +1970,7 @@
         "allianceColor": "Cor da aliança",
         "allianceDeleteFailed": "Não foi possível excluir a aliança.",
         "allianceEditDescription": "Escolha o nome da aliança e a cor no mapa.",
+        "allianceAddDescription": "Informe uma tag obrigatória, escolha uma cor e, se quiser, adicione um nome.",
         "allianceLimit": "O mapa pode ter no máximo 10 alianças.",
         "allianceName": "Nome da aliança",
         "allianceNameOptional": "Nome da aliança (opcional)",

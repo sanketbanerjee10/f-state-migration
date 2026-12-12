@@ -40,6 +40,7 @@ export function InteractiveMapViewControls({
     <>
       <nav
         className={`map-view-mode-controls map-view-mode-controls-${mapMode}`}
+        data-tour="map-modes"
         aria-label={t('pages.leadership.map.assignmentModes.label')}
       >
         {(['initial', 'final', 'both'] as const).map((mode) => (
@@ -54,7 +55,10 @@ export function InteractiveMapViewControls({
           </button>
         ))}
       </nav>
-      <div className={`map-zoom-slider-control${isZoomSliderOpen ? ' is-open' : ''}`}>
+      <div
+        className={`map-zoom-slider-control${isZoomSliderOpen ? ' is-open' : ''}`}
+        data-tour="map-zoom"
+      >
         <button
           type="button"
           className="map-zoom-toggle"

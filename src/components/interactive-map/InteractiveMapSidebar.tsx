@@ -64,7 +64,7 @@ export function InteractiveMapSidebar({
       className={`map-sidebar map-sidebar-left${isMobileOpen ? ' is-mobile-open' : ''}`}
       aria-label={t('pages.leadership.map.alliances')}
     >
-      <section>
+      <section data-tour="alliance-list">
         <div className="map-mobile-sidebar-close-row">
           <button
             type="button"
@@ -81,6 +81,7 @@ export function InteractiveMapSidebar({
             <button
               type="button"
               className="map-alliance-add"
+              data-tour="alliance-add"
               disabled={isSaving || allianceLimitReached}
               onClick={onAddAlliance}
               title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
@@ -115,6 +116,7 @@ export function InteractiveMapSidebar({
                   <button
                     type="button"
                     className="personal-map-icon-button"
+                    data-tour="alliance-edit"
                     aria-label={t('personalMap.editAlliance', { name: alliance.name })}
                     title={t('common.actions.edit')}
                     disabled={isSaving}
@@ -143,20 +145,22 @@ export function InteractiveMapSidebar({
       </section>
       <section>
         <h3>{t('pages.leadership.map.unassigned')} {t('pages.leadership.map.cities')}</h3>
-        {unassignedRegionsByLevel.map(({ level, count }) => (
-          <button
-            type="button"
-            className={`map-level-unassigned-row${highlightedUnassignedLevel === level ? ' selected' : ''}`}
-            key={level}
-            aria-pressed={highlightedUnassignedLevel === level}
-            onClick={() => onToggleUnassignedLevel(level)}
-          >
-            <span>
-              {t('pages.leadership.map.level')} {level} {t('pages.leadership.map.cities')}
-            </span>
-            <span className="map-region-count">{count}</span>
-          </button>
-        ))}
+        <div data-tour="unassigned-levels">
+          {unassignedRegionsByLevel.map(({ level, count }) => (
+            <button
+              type="button"
+              className={`map-level-unassigned-row${highlightedUnassignedLevel === level ? ' selected' : ''}`}
+              key={level}
+              aria-pressed={highlightedUnassignedLevel === level}
+              onClick={() => onToggleUnassignedLevel(level)}
+            >
+              <span>
+                {t('pages.leadership.map.level')} {level} {t('pages.leadership.map.cities')}
+              </span>
+              <span className="map-region-count">{count}</span>
+            </button>
+          ))}
+        </div>
       </section>
     </aside>
   );

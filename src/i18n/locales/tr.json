@@ -1863,6 +1863,44 @@
         "carousel": "karusel",
         "slide": "slayt"
     },
+    "mapTutorial": {
+        "help": { "label": "Harita yardımı", "tooltip": "Harita özellikleri hakkında yardım" },
+        "picker": { "title": "Hangi konuda yardıma ihtiyacınız var?", "description": "Kısa bir eğitim için özellik seçin veya haritanın tamamını keşfedin.", "featuredLabel": "TAM KILAVUZ", "startTour": "Turu başlat", "categories": { "mapBasics": "Harita temelleri", "alliances": "İttifaklar", "regionManagement": "Bölge yönetimi", "sharingExport": "Paylaşım ve dışa aktarma" } },
+        "topics": {
+            "full": { "title": "Haritanın tamamını keşfet", "description": "Haritayı ve temel özelliklerini inceleyin." },
+            "navigate": { "title": "Haritada gezinme", "description": "Haritayı kaydırmayı ve yakınlaştırmayı öğrenin." },
+            "modes": { "title": "Initial ve Final'ı karşılaştır", "description": "Initial, Final ve Both görünümlerini öğrenin." },
+            "alliances": { "title": "İttifak bölgelerini görüntüle", "description": "Bölgelerini ve özetini görmek için ittifak seçin." },
+            "addAlliance": { "title": "İttifak ekle", "description": "İttifak eklemeyi öğrenin.", "unavailable": "İttifak sınırına ulaştınız." },
+            "assign": { "title": "Bölge ata", "description": "Haritadaki bir bölge için ittifak seçin.", "unavailable": "Bölge atamak için önce ittifak ekleyin." },
+            "unassigned": { "title": "Atanmamış bölgeleri bul", "description": "İttifaksız bölgeleri bulmak için seviye özetini kullanın." },
+            "manage": { "title": "İttifakları yönet", "description": "İttifak düzenlemeyi veya silmeyi öğrenin." },
+            "saveShare": { "title": "Kaydet, indir veya paylaş", "description": "Değişiklikleri kaydedin, PNG indirin veya bağlantı paylaşın." }
+        },
+        "prompt": { "title": "Kısa bir tura ne dersiniz?", "body": "Haritayı görüntülemeyi, bölge atamayı ve planınızı kaydedip paylaşmayı öğrenin. Yaklaşık bir dakika sürer.", "start": "Turu başlat", "skip": "Turu geç" },
+        "controls": { "next": "İleri", "back": "Geri", "skipTour": "Turu geç", "skipStep": "Bu adımı geç", "finish": "Bitir", "progress": "{{total}} adımın {{current}}. adımı", "dialogLabel": "Harita yardımı", "stepAnnouncement": "{{total}} adımın {{current}}. adımı: {{title}}" },
+        "steps": {
+            "welcome": { "title": "İttifak haritanızı planlayın", "body": "Bölgeler ve şehirler haritada hazır. İttifak eklemeyi, bölge atamayı, Initial ve Final'ı karşılaştırmayı, planınızı kaydedip paylaşmayı öğrenin." },
+            "navigate": { "title": "Haritada gezinme", "bodyDesktop": "Haritayı taşımak için boş bir alanı sürükleyin. Yakınlaştırmak için fare tekerleğini kullanın veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçin. Koordinatları görmek için imleci haritanın üzerine getirin.", "bodyTouch": "Haritayı taşımak için boş bir alanı sürükleyin. İki parmağınızı yaklaştırıp uzaklaştırarak veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçerek yakınlaştırın." },
+            "modes": { "title": "Initial, Final veya Both", "body": "Initial ve Final ayrı atama kümeleridir. Both görünümü ikisini birlikte gösterir: düz renkler Final'ı, çizgiler Initial'ı belirtir. Both yalnızca görüntüleme modudur. Bölge atarken değiştirmek istediğiniz kümeyi seçin." },
+            "alliances": { "title": "İttifaklar", "body": "Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin. Vurguyu kaldırmak için yeniden seçin. Tüm bölgelerini «Daha fazla ayrıntı» bölümünde görebilirsiniz.", "bodyEmpty": "Eklediğiniz ittifaklar burada görünür. Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin." },
+            "assign": { "title": "Bölge ata", "bodyWaiting": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin veya değişiklik yapmamak için bu adımı geçin.", "bodyNoAlliances": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin. Bölge atamak için ittifak gerekir. Önce ittifak ekleme adımına dönebilirsiniz.", "bodyPopup": "Both görünümünde önce Initial veya Final'ı seçin. Ardından bir ittifak ya da atamayı kaldırmak için «Atanmamış» seçin. Harita güncellenir." },
+            "unassigned": { "title": "Atanmamış bölgeleri bul", "body": "Bu satırlarda seviyelere göre atanmamış bölge sayısı gösterilir. Bölgeleri vurgulamak için seviye seçin, vurguyu kaldırmak için yeniden seçin. Both görünümünde yalnızca iki kümede de atanmamış bölgeler sayılır. Initial veya Final görünümünde yalnızca seçili küme sayılır." },
+            "manage": { "title": "İttifakları yönet", "body": "Buraya en fazla {{max}} ittifak ekleyebilirsiniz. Her biri en fazla {{tagMax}} karakterli kısa bir etiket ve renk gerektirir. İsim isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir.", "bodyEdit": "İttifakı düzenlemek için kalem simgesini seçin.", "bodyDelete": "İttifakı silmek, Initial ve Final'daki tüm atamalarını kaldırır." },
+            "addAlliance": { "title": "İttifak ekle", "body": "İttifak ekleme formu açık. Kılavuzu izleyip bilgileri girin, ardından Kaydet veya İptal'i seçin. Eğitim formu sizin yerinize doldurup göndermez." },
+            "saveShare": { "title": "Kaydet, indir veya paylaş", "saveGuest": "Değişiklikler bu tarayıcıya otomatik kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.", "saveOwner": "Değişiklikler hesabınıza kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.", "download": "Haritayı PNG olarak dışa aktarmak için İndir'i seçin.", "downloadViaShare": "PNG indirmek için Paylaş'ı açıp İndir'i seçin.", "shareGuest": "Bağlantı paylaşmak için hesap gerekir. Başkalarının görüntüleyebileceği ancak düzenleyemeyeceği bir sayfa oluşturulur.", "shareOwner": "Paylaş, salt okunur bir bağlantı oluşturur. Ziyaretçiler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez." },
+            "restartTutorial": { "title": "Turu yeniden başlat", "body": "Üst bölümden Yardım'ı seçin, ardından özellik eğitimini veya haritanın tam turunu başlatın." }
+        },
+        "addAllianceGuide": {
+            "label": "İttifak formu kılavuzu", "progress": "Form kılavuzu: {{total}} adımın {{current}}. adımı", "back": "Geri", "next": "İleri", "done": "Bitti",
+            "steps": {
+                "tag": { "title": "Kısa etiket seçin", "body": "İttifak etiketi girin. Zorunludur ve en fazla {{tagMax}} karakter olabilir." },
+                "name": { "title": "İttifaka isim ekleyin", "body": "İttifak ismi isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir." },
+                "color": { "title": "Renk seçin", "body": "İttifakı ve bölgelerini haritada tanımak için bir renk seçin." },
+                "save": { "title": "Hazır olduğunuzda kaydedin", "body": "İttifakı haritaya eklemek için Kaydet'i seçin. Bu gerçek bir değişikliktir; eğitim sizin yerinize kaydetmez. İttifak eklemeden formu kapatmak için İptal'i seçin." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "Harita düzenleyiciniz herkese açık",
         "accountBenefitPrivate": "Paylaşım siz açana kadar kapalı kalır",
@@ -1876,6 +1914,7 @@
         "allianceColor": "İttifak rengi",
         "allianceDeleteFailed": "İttifak silinemedi.",
         "allianceEditDescription": "İttifak adını ve harita rengini seçin.",
+        "allianceAddDescription": "Zorunlu bir etiket girin, renk seçin ve isterseniz ad ekleyin.",
         "allianceLimit": "Haritada en fazla 10 ittifak olabilir.",
         "allianceName": "İttifak adı",
         "allianceNameOptional": "İttifak adı (isteğe bağlı)",

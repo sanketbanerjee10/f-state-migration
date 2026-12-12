@@ -1863,6 +1863,44 @@
         "carousel": "băng chuyền",
         "slide": "trang chiếu"
     },
+    "mapTutorial": {
+        "help": { "label": "Trợ giúp bản đồ", "tooltip": "Trợ giúp về các tính năng bản đồ" },
+        "picker": { "title": "Bạn cần trợ giúp gì?", "description": "Chọn một tính năng để xem hướng dẫn nhanh hoặc khám phá toàn bộ bản đồ.", "featuredLabel": "HƯỚNG DẪN ĐẦY ĐỦ", "startTour": "Bắt đầu hướng dẫn", "categories": { "mapBasics": "Cơ bản về bản đồ", "alliances": "Liên minh", "regionManagement": "Quản lý khu vực", "sharingExport": "Chia sẻ và xuất" } },
+        "topics": {
+            "full": { "title": "Khám phá toàn bộ bản đồ", "description": "Tìm hiểu bản đồ và các tính năng chính." },
+            "navigate": { "title": "Di chuyển trên bản đồ", "description": "Tìm hiểu cách di chuyển và thu phóng bản đồ." },
+            "modes": { "title": "So sánh Initial và Final", "description": "Tìm hiểu chế độ xem Initial, Final và Cả hai." },
+            "alliances": { "title": "Xem khu vực liên minh", "description": "Chọn liên minh để xem các khu vực và thông tin tổng quan." },
+            "addAlliance": { "title": "Thêm liên minh", "description": "Tìm hiểu cách thêm liên minh.", "unavailable": "Bạn đã đạt giới hạn liên minh." },
+            "assign": { "title": "Gán khu vực", "description": "Chọn liên minh cho một khu vực trên bản đồ.", "unavailable": "Hãy thêm liên minh trước khi gán khu vực." },
+            "unassigned": { "title": "Tìm khu vực chưa gán", "description": "Dùng thông tin tổng quan theo cấp để tìm khu vực chưa có liên minh." },
+            "manage": { "title": "Quản lý liên minh", "description": "Tìm hiểu cách sửa hoặc xóa liên minh." },
+            "saveShare": { "title": "Lưu, tải xuống hoặc chia sẻ", "description": "Lưu thay đổi, tải PNG hoặc chia sẻ liên kết." }
+        },
+        "prompt": { "title": "Xem hướng dẫn nhanh?", "body": "Tìm hiểu cách xem bản đồ, gán khu vực cho liên minh và lưu hoặc chia sẻ kế hoạch. Chỉ mất khoảng một phút.", "start": "Bắt đầu hướng dẫn", "skip": "Bỏ qua hướng dẫn" },
+        "controls": { "next": "Tiếp", "back": "Quay lại", "skipTour": "Bỏ qua hướng dẫn", "skipStep": "Bỏ qua bước này", "finish": "Hoàn tất", "progress": "{{current}} / {{total}}", "dialogLabel": "Trợ giúp bản đồ", "stepAnnouncement": "Bước {{current}} / {{total}}: {{title}}" },
+        "steps": {
+            "welcome": { "title": "Lập kế hoạch bản đồ liên minh", "body": "Các khu vực và thành phố đã có trên bản đồ. Tìm hiểu cách thêm liên minh, gán khu vực, so sánh Initial và Final, rồi lưu hoặc chia sẻ kế hoạch." },
+            "navigate": { "title": "Di chuyển trên bản đồ", "bodyDesktop": "Kéo vùng trống để di chuyển bản đồ. Dùng con lăn chuột để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng. Di chuột trên bản đồ để xem tọa độ.", "bodyTouch": "Kéo vùng trống để di chuyển bản đồ. Chụm hai ngón tay để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng." },
+            "modes": { "title": "Initial, Final hoặc Cả hai", "body": "Initial và Final là hai bộ gán riêng biệt. Chế độ Cả hai hiển thị đồng thời: màu đặc là Final, sọc là Initial. Cả hai chỉ dùng để xem. Khi gán khu vực, hãy chọn bộ cần thay đổi." },
+            "alliances": { "title": "Liên minh", "body": "Chọn liên minh để làm nổi bật khu vực và xem tổng quan theo cấp. Chọn lại để bỏ làm nổi bật. «Chi tiết khác» liệt kê toàn bộ khu vực.", "bodyEmpty": "Liên minh bạn thêm sẽ xuất hiện ở đây. Chọn một liên minh để làm nổi bật khu vực và xem tổng quan theo cấp." },
+            "assign": { "title": "Gán khu vực", "bodyWaiting": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán hoặc bỏ qua bước này để không thay đổi gì.", "bodyNoAlliances": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán. Bạn cần có liên minh để gán khu vực. Có thể quay lại bước Thêm liên minh trước.", "bodyPopup": "Ở chế độ Cả hai, trước tiên chọn Initial hoặc Final. Sau đó chọn liên minh hoặc «Chưa gán» để xóa liên kết. Bản đồ sẽ cập nhật theo lựa chọn của bạn." },
+            "unassigned": { "title": "Tìm khu vực chưa gán", "body": "Các hàng này đếm khu vực chưa gán theo cấp. Chọn một cấp để làm nổi bật khu vực, chọn lại để bỏ làm nổi bật. Ở chế độ Cả hai, chỉ tính khu vực chưa gán trong cả hai bộ. Ở chế độ Initial hoặc Final, chỉ tính bộ đang chọn." },
+            "manage": { "title": "Quản lý liên minh", "body": "Bạn có thể thêm tối đa {{max}} liên minh tại đây. Mỗi liên minh cần thẻ ngắn tối đa {{tagMax}} ký tự và một màu. Tên là tùy chọn, tối đa {{nameMax}} ký tự.", "bodyEdit": "Chọn biểu tượng bút chì để sửa liên minh.", "bodyDelete": "Xóa liên minh sẽ gỡ mọi khu vực đã gán cho liên minh đó trong cả Initial và Final." },
+            "addAlliance": { "title": "Thêm liên minh", "body": "Biểu mẫu Thêm liên minh đang mở. Làm theo hướng dẫn, nhập thông tin rồi chọn Lưu hoặc Hủy. Hướng dẫn sẽ không điền hay gửi biểu mẫu thay bạn." },
+            "saveShare": { "title": "Lưu, tải xuống hoặc chia sẻ", "saveGuest": "Thay đổi được tự động lưu trong trình duyệt này. Chọn Lưu để lưu ngay.", "saveOwner": "Thay đổi được lưu vào tài khoản. Chọn Lưu để lưu ngay.", "download": "Chọn Tải xuống để xuất bản đồ thành ảnh PNG.", "downloadViaShare": "Mở Chia sẻ rồi chọn Tải xuống để xuất ảnh PNG.", "shareGuest": "Bạn cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ xem; người khác có thể xem nhưng không chỉnh sửa.", "shareOwner": "Chia sẻ tạo liên kết chỉ xem. Người xem có thể di chuyển và thu phóng bản đồ nhưng không thể chỉnh sửa." },
+            "restartTutorial": { "title": "Xem lại hướng dẫn", "body": "Chọn Trợ giúp ở đầu trang, sau đó chọn hướng dẫn tính năng hoặc xem lại toàn bộ bản đồ." }
+        },
+        "addAllianceGuide": {
+            "label": "Hướng dẫn biểu mẫu liên minh", "progress": "Hướng dẫn biểu mẫu: {{current}} / {{total}}", "back": "Quay lại", "next": "Tiếp", "done": "Xong",
+            "steps": {
+                "tag": { "title": "Chọn thẻ ngắn", "body": "Nhập thẻ liên minh. Đây là mục bắt buộc, tối đa {{tagMax}} ký tự." },
+                "name": { "title": "Thêm tên liên minh", "body": "Tên liên minh không bắt buộc, tối đa {{nameMax}} ký tự." },
+                "color": { "title": "Chọn màu", "body": "Chọn màu để nhận biết liên minh và khu vực trên bản đồ." },
+                "save": { "title": "Lưu khi đã sẵn sàng", "body": "Chọn Lưu để thêm liên minh vào bản đồ. Đây là thay đổi thật và hướng dẫn sẽ không lưu thay bạn. Chọn Hủy để đóng biểu mẫu mà không thêm liên minh." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "Mọi người đều có thể mở trình chỉnh sửa bản đồ của bạn",
         "accountBenefitPrivate": "Chia sẻ sẽ tắt cho đến khi bạn bật",
@@ -1876,6 +1914,7 @@
         "allianceColor": "Màu liên minh",
         "allianceDeleteFailed": "Không thể xóa liên minh.",
         "allianceEditDescription": "Chọn tên liên minh và màu trên bản đồ.",
+        "allianceAddDescription": "Nhập thẻ bắt buộc, chọn màu và thêm tên nếu muốn.",
         "allianceLimit": "Mỗi bản đồ có tối đa 10 liên minh.",
         "allianceName": "Tên liên minh",
         "allianceNameOptional": "Tên liên minh (không bắt buộc)",

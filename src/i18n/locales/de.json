@@ -1853,6 +1853,101 @@
         "carousel": "Karussell",
         "slide": "Folie"
     },
+    "mapTutorial": {
+        "help": { "label": "Kartenhilfe", "tooltip": "Hilfe zu Kartenfunktionen" },
+        "picker": {
+            "title": "Wobei brauchst du Hilfe?",
+            "description": "Wähle eine Funktion für eine kurze Anleitung oder starte die vollständige Kartentour.",
+            "featuredLabel": "VOLLSTÄNDIGER LEITFADEN",
+            "startTour": "Tour starten",
+            "categories": { "mapBasics": "Karten-Grundlagen", "alliances": "Allianzen", "regionManagement": "Gebietsverwaltung", "sharingExport": "Teilen und Exportieren" }
+        },
+        "topics": {
+            "full": { "title": "Vollständige Kartentour", "description": "Entdecke die Karte und ihre wichtigsten Funktionen." },
+            "navigate": { "title": "Auf der Karte bewegen", "description": "Lerne, die Karte zu verschieben und zu zoomen." },
+            "modes": { "title": "Initial und Final vergleichen", "description": "Lerne die Ansichten Initial, Final und Beide kennen." },
+            "alliances": { "title": "Allianzgebiete ansehen", "description": "Wähle eine Allianz, um ihre Gebiete und eine Übersicht zu sehen." },
+            "addAlliance": { "title": "Allianz hinzufügen", "description": "So fügst du eine Allianz hinzu.", "unavailable": "Du hast die maximale Anzahl an Allianzen erreicht." },
+            "assign": { "title": "Gebiet zuweisen", "description": "Wähle eine Allianz für ein Gebiet auf der Karte.", "unavailable": "Füge zuerst eine Allianz hinzu, um ein Gebiet zuzuweisen." },
+            "unassigned": { "title": "Nicht zugewiesene Gebiete finden", "description": "Finde Gebiete ohne Allianz über die Levelübersicht." },
+            "manage": { "title": "Allianzen verwalten", "description": "Lerne, eine Allianz zu bearbeiten oder zu löschen." },
+            "saveShare": { "title": "Speichern, herunterladen oder teilen", "description": "Speichere Änderungen, lade ein PNG herunter oder teile einen Link." }
+        },
+        "prompt": {
+            "title": "Lust auf eine kurze Tour?",
+            "body": "Lerne, die Karte anzusehen, Gebiete Allianzen zuzuweisen und deinen Plan zu speichern oder zu teilen. Die Tour dauert etwa eine Minute.",
+            "start": "Tour starten", "skip": "Tour überspringen"
+        },
+        "controls": {
+            "next": "Weiter", "back": "Zurück", "skipTour": "Tour überspringen", "skipStep": "Schritt überspringen", "finish": "Fertig",
+            "progress": "{{current}} von {{total}}", "dialogLabel": "Kartenhilfe",
+            "stepAnnouncement": "Schritt {{current}} von {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Plane deine Allianzkarte",
+                "body": "Gebiete und Städte sind bereits auf der Karte. Lerne, Allianzen hinzuzufügen, Gebiete zuzuweisen, Initial und Final zu vergleichen und deinen Plan zu speichern oder zu teilen."
+            },
+            "navigate": {
+                "title": "Auf der Karte bewegen",
+                "bodyDesktop": "Ziehe auf einer freien Fläche, um die Karte zu verschieben. Nutze das Mausrad zum Zoomen oder stelle mit der Zoomsteuerung einen Wert von {{min}}% bis {{max}}% ein. Bewege den Mauszeiger über die Karte, um Koordinaten zu sehen.",
+                "bodyTouch": "Ziehe auf einer freien Fläche, um die Karte zu verschieben. Ziehe zwei Finger zum Zoomen auseinander oder zusammen oder stelle mit der Zoomsteuerung einen Wert von {{min}}% bis {{max}}% ein."
+            },
+            "modes": {
+                "title": "Initial, Final oder Beide",
+                "body": "Initial und Final sind getrennte Zuweisungen. In der Ansicht Beide werden sie zusammen angezeigt: Flächenfarben stehen für Final, Streifen für Initial. Beide ist nur eine Anzeige. Wähle beim Zuweisen eines Gebiets, welche Gruppe du ändern möchtest."
+            },
+            "alliances": {
+                "title": "Allianzen",
+                "body": "Wähle eine Allianz, um ihre Gebiete hervorzuheben und eine Übersicht nach Level zu sehen. Wähle sie erneut, um die Markierung aufzuheben. Unter „Mehr Details“ findest du alle Gebiete.",
+                "bodyEmpty": "Hier erscheinen deine hinzugefügten Allianzen. Wähle eine Allianz, um ihre Gebiete hervorzuheben und eine Übersicht nach Level zu sehen."
+            },
+            "assign": {
+                "title": "Gebiet zuweisen",
+                "bodyWaiting": "Ein Beispielgebiet ist hervorgehoben. Wähle ein beliebiges Gebiet, um das Zuweisungsmenü zu öffnen, oder überspringe diesen Schritt, wenn du nichts ändern möchtest.",
+                "bodyNoAlliances": "Ein Beispielgebiet ist hervorgehoben. Wähle ein beliebiges Gebiet, um das Zuweisungsmenü zu öffnen. Zum Zuweisen brauchst du eine Allianz. Du kannst zuerst zum Schritt „Allianz hinzufügen“ zurückgehen.",
+                "bodyPopup": "Wähle in der Ansicht Beide zuerst Initial oder Final. Wähle dann eine Allianz oder „Nicht zugewiesen“, um die Zuweisung aufzuheben. Deine Auswahl aktualisiert die Karte."
+            },
+            "unassigned": {
+                "title": "Nicht zugewiesene Gebiete finden",
+                "body": "Diese Zeilen zählen nicht zugewiesene Gebiete nach Level. Wähle ein Level, um die Gebiete hervorzuheben. Wähle es erneut, um die Markierung aufzuheben. In der Ansicht Beide zählen nur Gebiete, die in beiden Gruppen nicht zugewiesen sind. In der Ansicht Initial oder Final zählt nur die gewählte Gruppe."
+            },
+            "manage": {
+                "title": "Allianzen verwalten",
+                "body": "Hier kannst du bis zu {{max}} Allianzen hinzufügen. Jede benötigt ein kurzes Kürzel mit höchstens {{tagMax}} Zeichen und eine Farbe. Ein Name ist optional und darf bis zu {{nameMax}} Zeichen lang sein.",
+                "bodyEdit": "Wähle das Stiftsymbol, um eine Allianz zu bearbeiten.",
+                "bodyDelete": "Beim Löschen einer Allianz werden alle ihre Zuweisungen in Initial und Final aufgehoben."
+            },
+            "addAlliance": {
+                "title": "Allianz hinzufügen",
+                "body": "Das Formular zum Hinzufügen einer Allianz ist geöffnet. Folge der Anleitung, gib deine Angaben ein und wähle dann „Speichern“ oder „Abbrechen“. Die Anleitung füllt das Formular nicht aus und sendet es nicht für dich ab."
+            },
+            "saveShare": {
+                "title": "Speichern, herunterladen oder teilen",
+                "saveGuest": "Änderungen werden automatisch in diesem Browser gespeichert. Wähle „Speichern“, um sie jetzt zu sichern.",
+                "saveOwner": "Änderungen werden in deinem Konto gespeichert. Wähle „Speichern“, um sie jetzt zu sichern.",
+                "download": "Wähle „Herunterladen“, um die Karte als PNG zu exportieren.",
+                "downloadViaShare": "Öffne „Teilen“ und wähle „Herunterladen“, um ein PNG zu exportieren.",
+                "shareGuest": "Zum Teilen eines Links brauchst du ein Konto. Der Link öffnet eine schreibgeschützte Seite, die andere ansehen, aber nicht bearbeiten können.",
+                "shareOwner": "Über „Teilen“ erstellst du einen schreibgeschützten Link. Besucher können die Karte verschieben und zoomen, aber nicht bearbeiten."
+            },
+            "restartTutorial": {
+                "title": "Tour erneut ansehen",
+                "body": "Wähle oben in der Kopfzeile „Hilfe“ und dann eine Funktionsanleitung oder erneut die vollständige Kartentour."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Anleitung zum Allianzformular",
+            "progress": "Formularhilfe: {{current}} von {{total}}",
+            "back": "Zurück", "next": "Weiter", "done": "Fertig",
+            "steps": {
+                "tag": { "title": "Kurzes Kürzel wählen", "body": "Gib ein Allianz-Kürzel ein. Es ist erforderlich und darf höchstens {{tagMax}} Zeichen lang sein." },
+                "name": { "title": "Allianzname hinzufügen", "body": "Ein Allianzname ist optional und darf höchstens {{nameMax}} Zeichen lang sein." },
+                "color": { "title": "Farbe wählen", "body": "Wähle eine Farbe, damit diese Allianz und ihre Gebiete auf der Karte erkennbar sind." },
+                "save": { "title": "Speichern, wenn du bereit bist", "body": "Wähle „Speichern“, um die Allianz zu deiner Karte hinzuzufügen. Das ist eine echte Änderung; die Anleitung speichert sie nicht für dich. Wähle „Abbrechen“, um das Formular ohne Hinzufügen zu schließen." }
+            }
+        }
+    },
     "personalMap": {
         "title": "Spielkarte",
         "signInTitle": "Bei deinem Kartenkonto anmelden",
@@ -1875,6 +1970,7 @@
         "addAllianceTitle": "Allianz hinzufügen",
         "editAllianceTitle": "Allianz bearbeiten",
         "allianceEditDescription": "Wähle den Allianznamen und die Kartenfarbe.",
+        "allianceAddDescription": "Gib ein erforderliches Kürzel ein, wähle eine Farbe und füge optional einen Namen hinzu.",
         "deleteAllianceWarningTitle": "Gefahrenbereich",
         "deleteAllianceWarning": "Beim Löschen dieser Allianz wird sie von der Karte entfernt und ihre Regionen werden freigegeben.",
         "deleteAllianceConfirmTitle": "{{name}} löschen?",

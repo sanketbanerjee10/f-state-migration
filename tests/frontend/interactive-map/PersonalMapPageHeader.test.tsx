@@ -22,7 +22,11 @@ vi.mock('@/components/LanguageSelector', () => ({ LanguageSelector: () => null }
 vi.mock('@/components/LogoutConfirmation', () => ({
   LogoutConfirmation: ({ children }: React.PropsWithChildren) => <>{children}</>,
 }));
-vi.mock('@/components/MapImageDownloadButton', () => ({ MapImageDownloadButton: () => null }));
+vi.mock('@/components/MapImageDownloadButton', () => ({
+  MapImageDownloadButton: ({ className }: { className?: string }) => (
+    <button type="button" className={className} data-tour="download" />
+  ),
+}));
 
 describe('personal map page header save button', () => {
   let root: Root | null = null;
@@ -89,5 +93,35 @@ describe('personal map page header save button', () => {
 
     act(() => button?.click());
     expect(signIn).toHaveBeenCalledOnce();
+  });
+
+  it('marks the header download action for mobile hiding and keeps Share available', () => {
+    const onShare = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={onShare}
+          onSignIn={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector(
+      '.map-image-download.personal-map-header-download[data-tour="download"]',
+    ))
+      .not.toBeNull();
+    const share = container.querySelector<HTMLButtonElement>('[data-tour="share"]');
+    expect(share).not.toBeNull();
+    act(() => share?.click());
+    expect(onShare).toHaveBeenCalledOnce();
   });
 });

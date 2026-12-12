@@ -388,7 +388,6 @@ export function GameCanvas({
                 name: t(`game.enemies.${enemyType}.name`),
               }), {
                 description: t('game.notifications.firstEncounter'),
-                duration: 3000,
                 className: 'game-discovery-toast',
               });
             },
@@ -407,7 +406,6 @@ export function GameCanvas({
                 name: t(`game.bosses.${bossType}`),
               }), {
                 description: t('game.notifications.firstEncounter'),
-                duration: 3000,
                 className: 'game-discovery-toast',
               });
             },

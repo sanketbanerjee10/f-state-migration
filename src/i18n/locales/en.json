@@ -90,6 +90,7 @@
         "addAllianceTitle": "Add alliance",
         "editAllianceTitle": "Edit alliance",
         "allianceEditDescription": "Choose the alliance name and map color.",
+        "allianceAddDescription": "Enter a required tag, choose a color, and optionally add a name.",
         "deleteAllianceWarningTitle": "Danger zone",
         "deleteAllianceWarning": "Deleting this alliance removes it from the map and unassigns its regions.",
         "deleteAllianceConfirmTitle": "Delete {{name}}?",
@@ -151,6 +152,158 @@
             "duplicate_tag": "Alliance tags must be unique.",
             "minimum": "Add at least one alliance.",
             "maximum": "A map can have at most 10 alliances."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+          "label": "Map tutorial",
+          "tooltip": "Get help with map features"
+        },
+        "picker": {
+          "title": "What do you need help with?",
+          "description": "Select a feature for a short tutorial, or take the full map tour.",
+          "featuredLabel": "COMPLETE GUIDE",
+          "startTour": "Start tour",
+          "categories": {
+            "mapBasics": "Map Basics",
+            "alliances": "Alliances",
+            "regionManagement": "Region Management",
+            "sharingExport": "Sharing & Export"
+          }
+        },
+        "topics": {
+          "full": {
+            "title": "Take the full map tour",
+            "description": "Explore the map and its main features."
+          },
+          "navigate": {
+            "title": "Move around the map",
+            "description": "Learn to move and zoom the map."
+          },
+          "modes": {
+            "title": "Compare Initial and Final",
+            "description": "Learn about the Initial, Final, and Both views."
+          },
+          "alliances": {
+            "title": "View alliance regions",
+            "description": "Select an alliance to view its regions and summary."
+          },
+          "addAlliance": {
+            "title": "Add an alliance",
+            "description": "Learn how to add an alliance.",
+            "unavailable": "You have reached the alliance limit."
+          },
+          "assign": {
+            "title": "Assign a region",
+            "description": "Select an alliance for a region on the map.",
+            "unavailable": "Add an alliance first to assign a region."
+          },
+          "unassigned": {
+            "title": "Find unassigned regions",
+            "description": "Use the level summary to find regions without an alliance."
+          },
+          "manage": {
+            "title": "Manage alliances",
+            "description": "Learn how to edit or delete an alliance."
+          },
+          "saveShare": {
+            "title": "Save, download, or share",
+            "description": "Save changes, download a PNG, or share a link."
+          }
+        },
+        "prompt": {
+          "title": "Take a quick tour?",
+          "body": "Learn to view the map, assign regions to alliances, and save or share your plan. It takes about a minute.",
+          "start": "Start tour",
+          "skip": "Skip tour"
+        },
+        "controls": {
+          "next": "Next",
+          "back": "Back",
+          "skipTour": "Skip tour",
+          "skipStep": "Skip this step",
+          "finish": "Finish",
+          "progress": "{{current}} of {{total}}",
+          "dialogLabel": "Map tutorial",
+          "stepAnnouncement": "Step {{current}} of {{total}}: {{title}}"
+        },
+        "steps": {
+          "welcome": {
+            "title": "Plan your alliance map",
+            "body": "Regions and cities are already on the map. Learn how to add alliances, assign regions, compare Initial and Final, and save or share your plan."
+          },
+          "navigate": {
+            "title": "Move around the map",
+            "bodyDesktop": "Drag empty space to move the map. Use the mouse wheel to zoom, or use the zoom control to set an exact level from {{min}}% to {{max}}%. Move your pointer over the map to see coordinates.",
+            "bodyTouch": "Drag empty space to move the map. Pinch with two fingers to zoom, or use the zoom control to set a level from {{min}}% to {{max}}%."
+          },
+          "modes": {
+            "title": "Initial, Final, or Both",
+            "body": "Initial and Final are separate sets of assignments. The Both view shows them together: solid colors represent Final, while stripes represent Initial. Both is only a viewing mode. When assigning a region, choose which set to change."
+          },
+          "alliances": {
+            "title": "Alliances",
+            "body": "Select an alliance to highlight its regions and view a summary by level. Select it again to clear the highlight. More Detail lists all its regions.",
+            "bodyEmpty": "Alliances you add appear here. Select an alliance to highlight its regions and view a summary by level."
+          },
+          "assign": {
+            "title": "Assign a region",
+            "bodyWaiting": "An example region is highlighted. Select any region to open its assignment menu, or skip this step to avoid making changes.",
+            "bodyNoAlliances": "An example region is highlighted. Select any region to open its assignment menu. You need an alliance to assign a region. You can go back to the Add alliance step first.",
+            "bodyPopup": "In Both view, first select Initial or Final. Then select an alliance, or Unassigned to clear the region. Your choice updates the map."
+          },
+          "unassigned": {
+            "title": "Find unassigned regions",
+            "body": "These rows count unassigned regions by level. Select a level to highlight those regions. Select it again to clear the highlight. In Both view, only regions unassigned in both sets are counted. In Initial or Final view, only the selected set is counted."
+          },
+          "manage": {
+            "title": "Manage alliances",
+            "body": "Add up to {{max}} alliances here. Each requires a short tag of up to {{tagMax}} characters and a color. A name is optional and can contain up to {{nameMax}} characters.",
+            "bodyEdit": "Select the pencil icon to edit an alliance.",
+            "bodyDelete": "Deleting an alliance clears all its assignments in both Initial and Final."
+          },
+          "addAlliance": {
+            "title": "Add an alliance",
+            "body": "The Add alliance form is open. Follow the guide and enter your details, then select Save or Cancel. The tutorial will not fill in or submit the form for you."
+          },
+          "saveShare": {
+            "title": "Save, download, or share",
+            "saveGuest": "Changes are saved automatically in this browser. Select Save to save them now.",
+            "saveOwner": "Changes are saved to your account. Select Save to save them now.",
+            "download": "Select Download to export the map as a PNG image.",
+            "downloadViaShare": "Open Share and select Download to export a PNG image.",
+            "shareGuest": "Sharing a link requires an account. It creates a read-only page that others can view but not edit.",
+            "shareOwner": "Share creates a read-only link. Viewers can move around and zoom the map but cannot edit it."
+          },
+          "restartTutorial": {
+            "title": "Take this tour again",
+            "body": "Select Help in the header, then choose a feature tutorial or take the full map tour again."
+          }
+        },
+        "addAllianceGuide": {
+          "label": "Add alliance form guide",
+          "progress": "Form guide: {{current}} of {{total}}",
+          "back": "Back",
+          "next": "Next",
+          "done": "Done",
+          "steps": {
+            "tag": {
+              "title": "Choose a short tag",
+              "body": "Enter an alliance tag. It is required and can contain up to {{tagMax}} characters."
+            },
+            "name": {
+              "title": "Add an alliance name",
+              "body": "An alliance name is optional and can contain up to {{nameMax}} characters."
+            },
+            "color": {
+              "title": "Choose a color",
+              "body": "Select a color to identify this alliance and its regions on the map."
+            },
+            "save": {
+              "title": "Save when ready",
+              "body": "Select Save to add this alliance to your map. This is a real change, and the tutorial will not save it for you. Select Cancel to close the form without adding the alliance."
+            }
+          }
         }
     },
     "pages": {

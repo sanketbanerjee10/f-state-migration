@@ -22,3 +22,43 @@ export function constrainMapPan(
   };
   return constrainedPan.x === pan.x && constrainedPan.y === pan.y ? pan : constrainedPan;
 }
+
+export interface PinchMapViewInput {
+  startZoom: number;
+  startDistance: number;
+  distance: number;
+  anchorMapPoint: Point;
+  midpointX: number;
+  midpointY: number;
+  viewportWidth: number;
+  viewportHeight: number;
+  mapWidth: number;
+  mapHeight: number;
+  minZoom: number;
+  maxZoom: number;
+}
+
+export function calculatePinchMapView({
+  startZoom,
+  startDistance,
+  distance,
+  anchorMapPoint,
+  midpointX,
+  midpointY,
+  viewportWidth,
+  viewportHeight,
+  mapWidth,
+  mapHeight,
+  minZoom,
+  maxZoom,
+}: PinchMapViewInput): { zoom: number; pan: Point } {
+  const zoom = Math.max(minZoom, Math.min(maxZoom, startZoom * distance / startDistance));
+  const scale = Math.min(viewportWidth / mapWidth, viewportHeight / mapHeight) * zoom;
+  return {
+    zoom,
+    pan: {
+      x: midpointX - (viewportWidth - mapWidth * scale) / 2 - anchorMapPoint.x * scale,
+      y: midpointY - (viewportHeight - mapHeight * scale) / 2 - anchorMapPoint.y * scale,
+    },
+  };
+}
