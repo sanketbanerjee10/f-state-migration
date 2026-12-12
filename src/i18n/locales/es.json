@@ -1853,6 +1853,100 @@
         "carousel": "carrusel",
         "slide": "diapositiva"
     },
+    "mapTutorial": {
+        "help": { "label": "Ayuda del mapa", "tooltip": "Ayuda sobre las funciones del mapa" },
+        "picker": {
+            "title": "¿Con qué necesitas ayuda?",
+            "description": "Elige una función para ver un tutorial breve o haz el recorrido completo del mapa.",
+            "featuredLabel": "GUÍA COMPLETA", "startTour": "Iniciar recorrido",
+            "categories": { "mapBasics": "Conceptos básicos", "alliances": "Alianzas", "regionManagement": "Gestión de regiones", "sharingExport": "Compartir y exportar" }
+        },
+        "topics": {
+            "full": { "title": "Recorrido completo del mapa", "description": "Explora el mapa y sus funciones principales." },
+            "navigate": { "title": "Moverse por el mapa", "description": "Aprende a mover y ampliar el mapa." },
+            "modes": { "title": "Comparar Inicial y Final", "description": "Conoce las vistas Inicial, Final y Ambas." },
+            "alliances": { "title": "Ver regiones de una alianza", "description": "Elige una alianza para ver sus regiones y su resumen." },
+            "addAlliance": { "title": "Añadir una alianza", "description": "Aprende a añadir una alianza.", "unavailable": "Has alcanzado el límite de alianzas." },
+            "assign": { "title": "Asignar una región", "description": "Elige una alianza para una región del mapa.", "unavailable": "Añade primero una alianza para poder asignar una región." },
+            "unassigned": { "title": "Buscar regiones sin asignar", "description": "Usa el resumen por nivel para encontrar regiones sin alianza." },
+            "manage": { "title": "Gestionar alianzas", "description": "Aprende a editar o eliminar una alianza." },
+            "saveShare": { "title": "Guardar, descargar o compartir", "description": "Guarda los cambios, descarga un PNG o comparte un enlace." }
+        },
+        "prompt": {
+            "title": "¿Quieres un recorrido rápido?",
+            "body": "Aprende a ver el mapa, asignar regiones a alianzas y guardar o compartir tu plan. Dura aproximadamente un minuto.",
+            "start": "Iniciar recorrido", "skip": "Omitir recorrido"
+        },
+        "controls": {
+            "next": "Siguiente", "back": "Anterior", "skipTour": "Omitir recorrido", "skipStep": "Omitir este paso", "finish": "Finalizar",
+            "progress": "{{current}} de {{total}}", "dialogLabel": "Ayuda del mapa",
+            "stepAnnouncement": "Paso {{current}} de {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Planifica tu mapa de alianzas",
+                "body": "El mapa ya incluye regiones y ciudades. Aprende a añadir alianzas, asignar regiones, comparar Inicial y Final, y guardar o compartir tu plan."
+            },
+            "navigate": {
+                "title": "Moverse por el mapa",
+                "bodyDesktop": "Arrastra un espacio vacío para mover el mapa. Usa la rueda del ratón para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom. Pasa el cursor por el mapa para ver las coordenadas.",
+                "bodyTouch": "Arrastra un espacio vacío para mover el mapa. Pellizca con dos dedos para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom."
+            },
+            "modes": {
+                "title": "Inicial, Final o Ambas",
+                "body": "Inicial y Final son conjuntos de asignaciones distintos. La vista Ambas los muestra juntos: los colores sólidos representan Final y las franjas, Inicial. Ambas es solo una vista. Al asignar una región, elige qué conjunto quieres cambiar."
+            },
+            "alliances": {
+                "title": "Alianzas",
+                "body": "Elige una alianza para resaltar sus regiones y ver un resumen por nivel. Vuelve a elegirla para quitar el resaltado. «Más detalles» muestra todas sus regiones.",
+                "bodyEmpty": "Las alianzas que añadas aparecerán aquí. Elige una para resaltar sus regiones y ver un resumen por nivel."
+            },
+            "assign": {
+                "title": "Asignar una región",
+                "bodyWaiting": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación u omite este paso para no hacer cambios.",
+                "bodyNoAlliances": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación. Necesitas una alianza para asignar regiones. Puedes volver primero al paso «Añadir una alianza».",
+                "bodyPopup": "En la vista Ambas, elige primero Inicial o Final. Después, elige una alianza o «Sin asignar» para quitar la asignación. La elección actualizará el mapa."
+            },
+            "unassigned": {
+                "title": "Buscar regiones sin asignar",
+                "body": "Estas filas cuentan las regiones sin asignar por nivel. Elige un nivel para resaltarlas y vuelve a elegirlo para quitar el resaltado. En la vista Ambas solo se cuentan las regiones sin asignar en los dos conjuntos. En Inicial o Final solo se cuenta el conjunto seleccionado."
+            },
+            "manage": {
+                "title": "Gestionar alianzas",
+                "body": "Aquí puedes añadir hasta {{max}} alianzas. Cada una requiere una etiqueta breve de hasta {{tagMax}} caracteres y un color. El nombre es opcional y admite hasta {{nameMax}} caracteres.",
+                "bodyEdit": "Elige el icono del lápiz para editar una alianza.",
+                "bodyDelete": "Al eliminar una alianza, se quitan todas sus asignaciones de Inicial y Final."
+            },
+            "addAlliance": {
+                "title": "Añadir una alianza",
+                "body": "El formulario para añadir una alianza está abierto. Sigue la guía, introduce los datos y elige «Guardar» o «Cancelar». El tutorial no rellenará ni enviará el formulario."
+            },
+            "saveShare": {
+                "title": "Guardar, descargar o compartir",
+                "saveGuest": "Los cambios se guardan automáticamente en este navegador. Elige «Guardar» para guardarlos ahora.",
+                "saveOwner": "Los cambios se guardan en tu cuenta. Elige «Guardar» para guardarlos ahora.",
+                "download": "Elige «Descargar» para exportar el mapa como imagen PNG.",
+                "downloadViaShare": "Abre «Compartir» y elige «Descargar» para exportar una imagen PNG.",
+                "shareGuest": "Para compartir un enlace necesitas una cuenta. El enlace crea una página de solo lectura que otros pueden ver, pero no editar.",
+                "shareOwner": "«Compartir» crea un enlace de solo lectura. Los visitantes pueden desplazarse y ampliar el mapa, pero no editarlo."
+            },
+            "restartTutorial": {
+                "title": "Repetir el recorrido",
+                "body": "Elige «Ayuda» en la cabecera y selecciona un tutorial de función o vuelve a hacer el recorrido completo."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Guía del formulario de alianzas",
+            "progress": "Guía del formulario: {{current}} de {{total}}",
+            "back": "Anterior", "next": "Siguiente", "done": "Listo",
+            "steps": {
+                "tag": { "title": "Elige una etiqueta breve", "body": "Introduce la etiqueta de la alianza. Es obligatoria y admite hasta {{tagMax}} caracteres." },
+                "name": { "title": "Añade un nombre a la alianza", "body": "El nombre de la alianza es opcional y admite hasta {{nameMax}} caracteres." },
+                "color": { "title": "Elige un color", "body": "Elige un color para identificar esta alianza y sus regiones en el mapa." },
+                "save": { "title": "Guarda cuando quieras", "body": "Elige «Guardar» para añadir la alianza al mapa. Es un cambio real; el tutorial no lo guardará por ti. Elige «Cancelar» para cerrar el formulario sin añadirla." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "Tu editor de mapas está abierto a todo el mundo",
         "accountBenefitPrivate": "La opción para compartir permanecerá desactivada hasta que la habilites",
@@ -1866,6 +1960,7 @@
         "allianceColor": "Color de la alianza",
         "allianceDeleteFailed": "No se ha podido eliminar la alianza.",
         "allianceEditDescription": "Elige el nombre de la alianza y el color del mapa.",
+        "allianceAddDescription": "Introduce una etiqueta obligatoria, elige un color y añade un nombre opcional si quieres.",
         "allianceLimit": "Un mapa puede tener un máximo de 10 alianzas.",
         "allianceName": "Nombre de la alianza",
         "allianceNameOptional": "Nombre de la alianza (opcional)",

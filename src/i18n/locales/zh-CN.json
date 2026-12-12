@@ -1863,6 +1863,44 @@
         "carousel": "轮播",
         "slide": "幻灯片"
     },
+    "mapTutorial": {
+        "help": { "label": "地图帮助", "tooltip": "地图功能帮助" },
+        "picker": { "title": "需要什么帮助？", "description": "选择一项功能查看简短教程，或完整了解地图操作。", "featuredLabel": "完整指南", "startTour": "开始导览", "categories": { "mapBasics": "地图基础", "alliances": "联盟", "regionManagement": "区域管理", "sharingExport": "分享与导出" } },
+        "topics": {
+            "full": { "title": "完整地图导览", "description": "了解地图及其主要功能。" },
+            "navigate": { "title": "移动地图", "description": "学习移动和缩放地图。" },
+            "modes": { "title": "比较 Initial 和 Final", "description": "了解 Initial、Final 和 Both 视图。" },
+            "alliances": { "title": "查看联盟区域", "description": "选择联盟以查看其区域和摘要。" },
+            "addAlliance": { "title": "添加联盟", "description": "了解如何添加联盟。", "unavailable": "联盟数量已达上限。" },
+            "assign": { "title": "分配区域", "description": "为地图上的区域选择联盟。", "unavailable": "请先添加联盟，再分配区域。" },
+            "unassigned": { "title": "查找未分配区域", "description": "通过等级摘要查找尚未加入联盟的区域。" },
+            "manage": { "title": "管理联盟", "description": "了解如何编辑或删除联盟。" },
+            "saveShare": { "title": "保存、下载或分享", "description": "保存更改、下载 PNG 或分享链接。" }
+        },
+        "prompt": { "title": "快速了解地图？", "body": "学习查看地图、为联盟分配区域，以及保存或分享计划。整个过程约需一分钟。", "start": "开始导览", "skip": "跳过导览" },
+        "controls": { "next": "下一步", "back": "上一步", "skipTour": "跳过导览", "skipStep": "跳过此步骤", "finish": "完成", "progress": "第 {{current}} 项，共 {{total}} 项", "dialogLabel": "地图帮助", "stepAnnouncement": "第 {{current}} 步，共 {{total}} 步：{{title}}" },
+        "steps": {
+            "welcome": { "title": "规划联盟地图", "body": "地图上已标出区域和城市。学习添加联盟、分配区域、比较 Initial 和 Final，以及保存或分享计划。" },
+            "navigate": { "title": "移动地图", "bodyDesktop": "拖动空白处可移动地图。使用鼠标滚轮缩放，或通过缩放控件将级别设为 {{min}}% 至 {{max}}%。将鼠标悬停在地图上可查看坐标。", "bodyTouch": "拖动空白处可移动地图。双指捏合可缩放，也可通过缩放控件将级别设为 {{min}}% 至 {{max}}%。" },
+            "modes": { "title": "Initial、Final 或 Both", "body": "Initial 和 Final 是两组独立的分配。Both 视图会同时显示两组：纯色表示 Final，条纹表示 Initial。Both 仅用于查看。分配区域时，请选择要修改的组。" },
+            "alliances": { "title": "联盟", "body": "选择联盟可突出显示其区域并查看各等级摘要。再次选择可取消突出显示。“更多详情”会列出其所有区域。", "bodyEmpty": "添加的联盟会显示在这里。选择联盟可突出显示其区域并查看各等级摘要。" },
+            "assign": { "title": "分配区域", "bodyWaiting": "示例区域已突出显示。选择任意区域可打开分配菜单；若不想更改内容，可跳过此步骤。", "bodyNoAlliances": "示例区域已突出显示。选择任意区域可打开分配菜单。分配区域前需要先添加联盟。你可以先返回“添加联盟”步骤。", "bodyPopup": "在 Both 视图中，请先选择 Initial 或 Final。然后选择联盟，或选择“未分配”以清除分配。地图会随选择更新。" },
+            "unassigned": { "title": "查找未分配区域", "body": "这些行按等级统计未分配区域。选择等级可突出显示对应区域，再次选择可取消突出显示。在 Both 视图中，只统计两组中都未分配的区域。在 Initial 或 Final 视图中，只统计所选组。" },
+            "manage": { "title": "管理联盟", "body": "你最多可在此添加 {{max}} 个联盟。每个联盟都需要一个不超过 {{tagMax}} 个字符的短标签和一种颜色。名称为可选项，最多 {{nameMax}} 个字符。", "bodyEdit": "选择铅笔图标可编辑联盟。", "bodyDelete": "删除联盟会清除其在 Initial 和 Final 中的所有区域分配。" },
+            "addAlliance": { "title": "添加联盟", "body": "“添加联盟”表单已打开。按照指南填写信息，然后选择“保存”或“取消”。教程不会代你填写或提交表单。" },
+            "saveShare": { "title": "保存、下载或分享", "saveGuest": "更改会自动保存在此浏览器中。选择“保存”可立即保存。", "saveOwner": "更改会保存到你的账户。选择“保存”可立即保存。", "download": "选择“下载”可将地图导出为 PNG 图片。", "downloadViaShare": "打开“分享”并选择“下载”可导出 PNG 图片。", "shareGuest": "分享链接需要账户。生成的页面仅供查看，其他人可以查看但不能编辑。", "shareOwner": "“分享”会创建只读链接。访问者可以移动和缩放地图，但不能编辑。" },
+            "restartTutorial": { "title": "再次查看导览", "body": "选择页眉中的“帮助”，然后选择功能教程或再次开始完整地图导览。" }
+        },
+        "addAllianceGuide": {
+            "label": "添加联盟表单指南", "progress": "表单指南：第 {{current}} 项，共 {{total}} 项", "back": "上一步", "next": "下一步", "done": "完成",
+            "steps": {
+                "tag": { "title": "选择短标签", "body": "输入联盟标签。此项必填，最多 {{tagMax}} 个字符。" },
+                "name": { "title": "添加联盟名称", "body": "联盟名称为可选项，最多 {{nameMax}} 个字符。" },
+                "color": { "title": "选择颜色", "body": "选择一种颜色，在地图上标识此联盟及其区域。" },
+                "save": { "title": "准备好后保存", "body": "选择“保存”可将联盟添加到地图。这会实际修改地图，教程不会代你保存。选择“取消”可关闭表单且不添加联盟。" }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "所有人都可以使用你的地图编辑器",
         "accountBenefitPrivate": "开启分享前，地图会保持私密",
@@ -1876,6 +1914,7 @@
         "allianceColor": "联盟颜色",
         "allianceDeleteFailed": "无法删除联盟。",
         "allianceEditDescription": "选择联盟名称和地图颜色。",
+        "allianceAddDescription": "输入必填标签，选择颜色，也可以添加名称。",
         "allianceLimit": "地图最多可添加10个联盟。",
         "allianceName": "联盟名称",
         "allianceNameOptional": "联盟名称（可选）",

@@ -1853,6 +1853,100 @@
         "carousel": "carrousel",
         "slide": "diapositive"
     },
+    "mapTutorial": {
+        "help": { "label": "Aide sur la carte", "tooltip": "Découvrir les fonctions de la carte" },
+        "picker": {
+            "title": "De quoi avez-vous besoin ?",
+            "description": "Choisissez une fonction pour un tutoriel rapide ou suivez la visite complète de la carte.",
+            "featuredLabel": "GUIDE COMPLET", "startTour": "Commencer la visite",
+            "categories": { "mapBasics": "Bases de la carte", "alliances": "Alliances", "regionManagement": "Gestion des régions", "sharingExport": "Partage et export" }
+        },
+        "topics": {
+            "full": { "title": "Visite complète de la carte", "description": "Découvrez la carte et ses principales fonctions." },
+            "navigate": { "title": "Se déplacer sur la carte", "description": "Apprenez à déplacer et zoomer sur la carte." },
+            "modes": { "title": "Comparer Initial et Final", "description": "Découvrez les vues Initial, Final et les deux." },
+            "alliances": { "title": "Voir les régions d'une alliance", "description": "Choisissez une alliance pour afficher ses régions et son résumé." },
+            "addAlliance": { "title": "Ajouter une alliance", "description": "Apprenez à ajouter une alliance.", "unavailable": "Vous avez atteint la limite d'alliances." },
+            "assign": { "title": "Attribuer une région", "description": "Choisissez une alliance pour une région de la carte.", "unavailable": "Ajoutez d'abord une alliance pour attribuer une région." },
+            "unassigned": { "title": "Trouver les régions sans alliance", "description": "Repérez les régions sans alliance grâce au résumé par niveau." },
+            "manage": { "title": "Gérer les alliances", "description": "Apprenez à modifier ou supprimer une alliance." },
+            "saveShare": { "title": "Enregistrer, télécharger ou partager", "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien." }
+        },
+        "prompt": {
+            "title": "Faire une visite rapide ?",
+            "body": "Apprenez à consulter la carte, attribuer des régions aux alliances et enregistrer ou partager votre plan. Cela prend environ une minute.",
+            "start": "Commencer la visite", "skip": "Ignorer la visite"
+        },
+        "controls": {
+            "next": "Suivant", "back": "Retour", "skipTour": "Ignorer la visite", "skipStep": "Ignorer cette étape", "finish": "Terminer",
+            "progress": "{{current}} sur {{total}}", "dialogLabel": "Aide sur la carte",
+            "stepAnnouncement": "Étape {{current}} sur {{total}} : {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Préparez votre carte des alliances",
+                "body": "Les régions et les villes figurent déjà sur la carte. Apprenez à ajouter des alliances, attribuer des régions, comparer Initial et Final, puis enregistrer ou partager votre plan."
+            },
+            "navigate": {
+                "title": "Se déplacer sur la carte",
+                "bodyDesktop": "Faites glisser une zone vide pour déplacer la carte. Utilisez la molette pour zoomer ou réglez précisément le zoom de {{min}} % à {{max}} %. Survolez la carte pour voir les coordonnées.",
+                "bodyTouch": "Faites glisser une zone vide pour déplacer la carte. Pincez avec deux doigts pour zoomer ou réglez le zoom de {{min}} % à {{max}} %."
+            },
+            "modes": {
+                "title": "Initial, Final ou les deux",
+                "body": "Initial et Final sont deux ensembles d'attributions distincts. La vue « les deux » les affiche ensemble : les couleurs pleines indiquent Final et les rayures, Initial. Cette vue sert uniquement à consulter. Pour attribuer une région, choisissez l'ensemble à modifier."
+            },
+            "alliances": {
+                "title": "Alliances",
+                "body": "Choisissez une alliance pour mettre ses régions en évidence et consulter le résumé par niveau. Choisissez-la à nouveau pour retirer la mise en évidence. « Plus de détails » affiche toutes ses régions.",
+                "bodyEmpty": "Les alliances ajoutées apparaîtront ici. Choisissez-en une pour mettre ses régions en évidence et afficher le résumé par niveau."
+            },
+            "assign": {
+                "title": "Attribuer une région",
+                "bodyWaiting": "Une région exemple est mise en évidence. Choisissez n'importe quelle région pour ouvrir le menu d'attribution, ou ignorez cette étape pour ne rien modifier.",
+                "bodyNoAlliances": "Une région exemple est mise en évidence. Choisissez une région pour ouvrir le menu d'attribution. Une alliance est nécessaire. Vous pouvez d'abord revenir à l'étape « Ajouter une alliance ».",
+                "bodyPopup": "Dans la vue « les deux », choisissez d'abord Initial ou Final. Sélectionnez ensuite une alliance ou « Sans alliance » pour retirer l'attribution. La carte sera mise à jour."
+            },
+            "unassigned": {
+                "title": "Trouver les régions sans alliance",
+                "body": "Ces lignes comptent les régions sans alliance par niveau. Choisissez un niveau pour les mettre en évidence, puis choisissez-le à nouveau pour effacer la sélection. Dans la vue « les deux », seules les régions sans alliance dans les deux ensembles sont comptées. En vue Initial ou Final, seul l'ensemble choisi est compté."
+            },
+            "manage": {
+                "title": "Gérer les alliances",
+                "body": "Vous pouvez ajouter jusqu'à {{max}} alliances ici. Chacune nécessite un tag de {{tagMax}} caractères maximum et une couleur. Le nom est facultatif et limité à {{nameMax}} caractères.",
+                "bodyEdit": "Choisissez le crayon pour modifier une alliance.",
+                "bodyDelete": "Supprimer une alliance retire toutes ses attributions dans Initial et Final."
+            },
+            "addAlliance": {
+                "title": "Ajouter une alliance",
+                "body": "Le formulaire d'ajout est ouvert. Suivez le guide, renseignez les champs, puis choisissez « Enregistrer » ou « Annuler ». Le tutoriel ne remplira ni n'enverra le formulaire à votre place."
+            },
+            "saveShare": {
+                "title": "Enregistrer, télécharger ou partager",
+                "saveGuest": "Les modifications sont enregistrées automatiquement dans ce navigateur. Choisissez « Enregistrer » pour les sauvegarder maintenant.",
+                "saveOwner": "Les modifications sont enregistrées dans votre compte. Choisissez « Enregistrer » pour les sauvegarder maintenant.",
+                "download": "Choisissez « Télécharger » pour exporter la carte au format PNG.",
+                "downloadViaShare": "Ouvrez « Partager », puis choisissez « Télécharger » pour exporter un PNG.",
+                "shareGuest": "Un compte est nécessaire pour partager un lien. La page créée est en lecture seule : les autres peuvent la consulter, mais pas la modifier.",
+                "shareOwner": "« Partager » crée un lien en lecture seule. Les visiteurs peuvent se déplacer et zoomer sur la carte, mais pas la modifier."
+            },
+            "restartTutorial": {
+                "title": "Refaire la visite",
+                "body": "Choisissez « Aide » dans l'en-tête, puis un tutoriel ou la visite complète de la carte."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Guide du formulaire d'alliance",
+            "progress": "Guide du formulaire : {{current}} sur {{total}}",
+            "back": "Retour", "next": "Suivant", "done": "Terminé",
+            "steps": {
+                "tag": { "title": "Choisir un tag court", "body": "Saisissez le tag de l'alliance. Il est obligatoire et limité à {{tagMax}} caractères." },
+                "name": { "title": "Nommer l'alliance", "body": "Le nom de l'alliance est facultatif et limité à {{nameMax}} caractères." },
+                "color": { "title": "Choisir une couleur", "body": "Choisissez une couleur pour identifier cette alliance et ses régions sur la carte." },
+                "save": { "title": "Enregistrer quand vous êtes prêt", "body": "Choisissez « Enregistrer » pour ajouter l'alliance à la carte. Cette modification est réelle : le tutoriel ne l'enregistrera pas à votre place. Choisissez « Annuler » pour fermer le formulaire sans ajouter l'alliance." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "Votre éditeur de carte est accessible à tous",
         "accountBenefitPrivate": "Le partage reste désactivé jusqu'à ce que vous l'activiez",
@@ -1866,6 +1960,7 @@
         "allianceColor": "Couleur de l’alliance",
         "allianceDeleteFailed": "L’alliance n’a pas pu être supprimée.",
         "allianceEditDescription": "Choisissez le nom de l’alliance et la couleur de la carte.",
+        "allianceAddDescription": "Saisissez un tag obligatoire, choisissez une couleur et ajoutez éventuellement un nom.",
         "allianceLimit": "Une carte peut comporter au maximum 10 alliances.",
         "allianceName": "Nom de l’alliance",
         "allianceNameOptional": "Nom de l’alliance (facultatif)",

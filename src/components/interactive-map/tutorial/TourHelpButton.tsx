@@ -2,10 +2,10 @@ import { CircleHelp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface TourHelpButtonProps {
-  onStart: () => void;
+  onOpenHelp: () => void;
 }
 
-export function TourHelpButton({ onStart }: TourHelpButtonProps) {
+export function TourHelpButton({ onOpenHelp }: TourHelpButtonProps) {
   const { t } = useTranslation();
   return (
     <button
@@ -14,7 +14,7 @@ export function TourHelpButton({ onStart }: TourHelpButtonProps) {
       data-tour="tour-help"
       aria-label={t('mapTutorial.help.label')}
       title={t('mapTutorial.help.tooltip')}
-      onClick={onStart}
+      onClick={onOpenHelp}
     >
       <CircleHelp size={16} aria-hidden="true" />
     </button>

@@ -38,7 +38,10 @@ import {
   updateLocalAssignmentStage,
   writeLocalPersonalMap,
 } from '@/lib/localPersonalMapStore';
-import { normalizePersonalAllianceTag } from '@/lib/personalMapValidation';
+import {
+  MAX_PERSONAL_MAP_ALLIANCES,
+  normalizePersonalAllianceTag,
+} from '@/lib/personalMapValidation';
 
 const PERSONAL_MAP_QUERY_KEY = ['personal-map'] as const;
 
@@ -64,8 +67,6 @@ function PersonalMapPageContent() {
   const queryClient = useQueryClient();
   const { account, signOut } = useGamePlayerAuth();
   const [localState, setLocalState] = useState(getLocalMapState);
-  const [localErrorDismissed, setLocalErrorDismissed] = useState(false);
-  const [cloudErrorDismissed, setCloudErrorDismissed] = useState(false);
   const localMapRef = useRef(localState.map);
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
   const localDraftDirtyRef = useRef(false);
@@ -99,12 +100,6 @@ function PersonalMapPageContent() {
     retry: false,
     staleTime: 0,
   });
-  useEffect(() => {
-    setLocalErrorDismissed(false);
-  }, [localState.error]);
-  useEffect(() => {
-    if (!mapQuery.isError) setCloudErrorDismissed(false);
-  }, [mapQuery.isError]);
   const accountMap = account.status === 'authenticated' && mapQuery.data?.exists
     ? mapQuery.data
     : null;
@@ -117,6 +112,7 @@ function PersonalMapPageContent() {
   const tutorial = useTourController({
     isAuthenticated: account.status === 'authenticated',
     hasAlliances: activeMap.alliances.length > 0,
+    canAddAlliance: activeMap.alliances.length < MAX_PERSONAL_MAP_ALLIANCES,
     editorReady: mapEditorReady
       && account.status !== 'loading'
       && !localState.error
@@ -525,27 +521,22 @@ function PersonalMapPageContent() {
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
         onShare={handleShare}
-        onStartTour={tutorial.startTour}
+        onOpenTutorials={tutorial.openHelp}
         onSignIn={handleSignIn}
         onSignOut={() => { void signOut(); }}
       />
 
-      {localOnly && localState.error && !localErrorDismissed && (
-        <DismissibleToast
-          message={localState.error}
-          onDismiss={() => setLocalErrorDismissed(true)}
-        />
+      {localOnly && localState.error && (
+        <DismissibleToast message={localState.error} />
       )}
-      {account.status === 'authenticated' && mapQuery.isError && !cloudErrorDismissed && (
+      {account.status === 'authenticated' && mapQuery.isError && (
         <DismissibleToast
           message={t('personalMap.cloudLoadFailed')}
-          onDismiss={() => setCloudErrorDismissed(true)}
           action={(
             <button
               type="button"
               className="dismissible-toast-action"
               onClick={() => {
-                setCloudErrorDismissed(false);
                 void mapQuery.refetch();
               }}
             >
@@ -569,6 +560,8 @@ function PersonalMapPageContent() {
         onDeletePersonalAlliance={removeAlliance}
         onTutorialBridgeChange={setTutorialBridge}
         onTutorialReadyChange={setMapEditorReady}
+        tutorialAddAllianceGuide={tutorial.showAddAllianceGuide}
+        tutorialHighlightAssignmentRegion={tutorial.highlightAssignmentRegion}
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
@@ -612,6 +605,7 @@ function PersonalMapPageContent() {
       <div className="sr-only" aria-live="polite">
         {account.status === 'loading' ? t('personalMap.checkingAccount') : ''}
       </div>
+      {tutorial.picker}
       {tutorial.prompt}
       {tutorial.overlay}
     </main>

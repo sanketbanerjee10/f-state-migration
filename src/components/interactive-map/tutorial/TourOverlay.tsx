@@ -7,7 +7,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { X } from 'lucide-react';
 import type { TourStepId, TourPlacement } from './tourSteps';
 import { TOUR_TARGETS } from './tourTargets';
 import type { TargetRect } from './useTargetRect';
@@ -25,7 +24,6 @@ interface TourOverlayProps {
   primaryLabel: string;
   backLabel: string;
   skipLabel: string;
-  closeLabel: string;
   focusToken: number;
   onBack: () => void;
   onPrimary: () => void;
@@ -98,8 +96,20 @@ function placeCard(
     right: item.right,
     bottom: item.bottom,
   }));
-  const exclusions = [...protectedRects, ...targetRects];
-  const clamped = candidates.map(({ left, top }) => ({
+  const exclusions = [
+    ...protectedRects,
+    ...targetRects.filter((_, index) =>
+      placement !== 'inside' || targets[index].hook !== 'map-canvas'),
+  ];
+  const avoidanceCandidates = placement === 'inside'
+    ? protectedRects.flatMap((rect) => [
+      { left: target.left + gap, top: rect.top - height - gap },
+      { left: target.right - width - gap, top: rect.top - height - gap },
+      { left: rect.right + gap, top: target.bottom - height - gap },
+      { left: rect.left - width - gap, top: target.bottom - height - gap },
+    ])
+    : [];
+  const clamped = [...avoidanceCandidates, ...candidates].map(({ left, top }) => ({
     left: Math.max(margin, Math.min(left, viewport.width - bounds.right - margin)),
     top: Math.max(margin, Math.min(top, viewport.height - bounds.bottom - margin)),
   }));
@@ -127,7 +137,6 @@ export function TourOverlay({
   primaryLabel,
   backLabel,
   skipLabel,
-  closeLabel,
   focusToken,
   onBack,
   onPrimary,
@@ -222,14 +231,13 @@ export function TourOverlay({
         <p className="map-tour-progress">{progress}</p>
         <h2 id={headingId} ref={headingRef} tabIndex={-1}>{title}</h2>
         <div id={bodyId} className="map-tour-body">{body}</div>
-        <div className="map-tour-actions">
-          {canGoBack && <button type="button" className="map-tour-secondary" onClick={onBack}>{backLabel}</button>}
-          <button type="button" className="map-tour-primary" onClick={onPrimary}>{primaryLabel}</button>
-          <button type="button" className="map-tour-close" onClick={onSkip} aria-label={closeLabel}>
-            <X size={16} aria-hidden="true" />
-          </button>
+        <div className="map-tour-footer">
+          <button type="button" className="map-tour-skip" onClick={onSkip}>{skipLabel}</button>
+          <div className="map-tour-actions">
+            {canGoBack && <button type="button" className="map-tour-secondary" onClick={onBack}>{backLabel}</button>}
+            <button type="button" className="map-tour-primary" onClick={onPrimary}>{primaryLabel}</button>
+          </div>
         </div>
-        <button type="button" className="map-tour-skip" onClick={onSkip}>{skipLabel}</button>
       </section>
       <span className="sr-only" aria-live="polite" data-tour-ui="true">{announcement}</span>
     </div>,

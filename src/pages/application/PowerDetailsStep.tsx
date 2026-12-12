@@ -210,7 +210,7 @@ export function PowerDetailsStep() {
 
   return (
     <>
-      <DismissibleToast message={scoreErrorToast} onDismiss={() => setScoreErrorToast('')} />
+      <DismissibleToast message={scoreErrorToast} />
       <StepLayout
         navigationProps={{
           onContinue: handleContinue,

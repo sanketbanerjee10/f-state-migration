@@ -14,9 +14,16 @@ import {
   tourReducer,
   type TourDirection,
 } from './tourReducer';
-import { getTourStepsForMode, TOUR_STEPS, type TourStepId } from './tourSteps';
+import {
+  getTourStepsForMode,
+  getTourStepsForTopic,
+  TOUR_STEPS,
+  type TourStepId,
+  type TourTopicId,
+} from './tourSteps';
 import { TOUR_TARGETS, type TourTargetHook } from './tourTargets';
 import { TourOverlay } from './TourOverlay';
+import { TourPicker } from './TourPicker';
 import { TourPrompt } from './TourPrompt';
 import { useTargetRect } from './useTargetRect';
 import { readTourStatus, writeTourStatus } from './tourStorage';
@@ -24,6 +31,7 @@ import { readTourStatus, writeTourStatus } from './tourStorage';
 interface UseTourControllerOptions {
   isAuthenticated: boolean;
   hasAlliances: boolean;
+  canAddAlliance: boolean;
   editorReady: boolean;
   bridge: PersonalMapTutorialBridge | null;
 }
@@ -37,6 +45,7 @@ function hasBlockingDialog(): boolean {
 export function useTourController({
   isAuthenticated,
   hasAlliances,
+  canAddAlliance,
   editorReady,
   bridge,
 }: UseTourControllerOptions) {
@@ -45,6 +54,7 @@ export function useTourController({
   const [hasDialog, setHasDialog] = useState(false);
   const [focusToken, setFocusToken] = useState(0);
   const [promptWasShown, setPromptWasShown] = useState(false);
+  const [isPickerOpen, setPickerOpen] = useState(false);
   const bridgeRef = useRef(bridge);
   const sidebarRestoreRef = useRef<{ wasOpen: boolean; lastSetValue: boolean } | null>(null);
   const preparedSidebarStepRef = useRef<TourStepId | null>(null);
@@ -70,6 +80,7 @@ export function useTourController({
     if (!step) return [];
     const hooks = step.targets.map(({ hook }) => hook);
     if (step.id === 'assign') hooks.push(TOUR_TARGETS.assignmentPopup);
+    if (step.id === 'navigate') hooks.push(TOUR_TARGETS.modes);
     return [...new Set(hooks)];
   }, [step]);
   const allTargetRects = useTargetRect(targetHooks, state.status === 'running');
@@ -83,6 +94,15 @@ export function useTourController({
   }).filter((target, index, targets) =>
     target.hook !== TOUR_TARGETS.allianceEdit
     || targets.findIndex((item) => item.hook === target.hook) === index);
+  const spotlightTargetRects = visibleTargetRects.map((target) => {
+    if (currentStepId !== 'navigate' || target.hook !== TOUR_TARGETS.canvas) return target;
+
+    const viewModes = allTargetRects.find(({ hook }) => hook === TOUR_TARGETS.modes);
+    if (!viewModes || viewModes.bottom + 16 >= target.bottom) return target;
+
+    const top = Math.max(target.top, viewModes.bottom + 16);
+    return { ...target, top, height: target.bottom - top };
+  });
 
   const requiredHooks: TourTargetHook[] = currentStepId === 'assign'
     ? [phaseB ? TOUR_TARGETS.assignmentPopup : TOUR_TARGETS.canvas]
@@ -91,16 +111,33 @@ export function useTourController({
     && requiredHooks.every((hook) => visibleTargetRects.some((target) => target.hook === hook));
   const promptEligible = readTourStatus() === null;
 
-  const startTour = useCallback(() => {
+  const startTour = useCallback((requestedSteps?: readonly TourStepId[]) => {
     const nextMode = resolveTourMode(isAuthenticated);
+    const availableSteps = getTourStepsForMode(nextMode).map(({ id }) => id);
+    const steps = (requestedSteps ?? availableSteps).filter((id) =>
+      availableSteps.includes(id) && (id !== 'addAlliance' || canAddAlliance));
     dispatch({
       type: 'START',
-      steps: getTourStepsForMode(nextMode).map(({ id }) => id),
+      steps,
     });
     setPromptWasShown(true);
     setFocusToken((value) => value + 1);
     phaseBWasOpenRef.current = false;
-  }, [isAuthenticated]);
+  }, [canAddAlliance, isAuthenticated]);
+
+  const openHelp = useCallback(() => {
+    setPromptWasShown(true);
+    setPickerOpen(true);
+    if (stateRef.current.status === 'prompting' || stateRef.current.status === 'running') {
+      dispatch({ type: 'CLOSE' });
+    }
+  }, []);
+
+  const startTopic = useCallback((topicId: TourTopicId) => {
+    const nextMode = resolveTourMode(isAuthenticated);
+    setPickerOpen(false);
+    startTour(getTourStepsForTopic(topicId, nextMode));
+  }, [isAuthenticated, startTour]);
 
   const returnFocusToHelp = useCallback(() => {
     window.requestAnimationFrame(() => {
@@ -152,9 +189,35 @@ export function useTourController({
     if (hasDialog && state.status === 'running') {
       dispatch({ type: 'DIALOG_OPENED' });
     } else if (!hasDialog && state.status === 'paused') {
+      const resumeAddAlliance = state.resumeStepId === 'addAlliance';
       dispatch({ type: 'DIALOG_CLOSED' });
+      if (resumeAddAlliance && state.stepIndex === state.steps.length - 1) {
+        writeTourStatus('completed');
+        dispatch({ type: 'FINISH' });
+        returnFocusToHelp();
+      } else if (resumeAddAlliance) {
+        dispatch({ type: 'NEXT' });
+      }
     }
-  }, [hasDialog, state.status]);
+  }, [hasDialog, returnFocusToHelp, state.resumeStepId, state.stepIndex, state.steps.length, state.status]);
+
+  useEffect(() => {
+    if (state.status === 'running' && currentStepId === 'addAlliance' && !canAddAlliance) {
+      dispatch({ type: 'STEP_UNAVAILABLE', direction: state.direction });
+    }
+  }, [canAddAlliance, currentStepId, state.direction, state.status]);
+
+  useEffect(() => {
+    if (
+      state.status === 'running'
+      && currentStepId === 'addAlliance'
+      && canAddAlliance
+      && bridge
+      && !bridge.isAllianceAddDialogOpen
+    ) {
+      bridge.openAddAllianceDialog();
+    }
+  }, [bridge, canAddAlliance, currentStepId, state.status]);
 
   useEffect(() => {
     if (state.status !== 'idle' || !editorReady || hasDialog || !promptEligible || promptWasShown) {
@@ -205,9 +268,15 @@ export function useTourController({
       phaseBWasOpenRef.current = true;
     } else if (phaseBWasOpenRef.current && state.status === 'running') {
       phaseBWasOpenRef.current = false;
-      dispatch({ type: 'NEXT' });
+      if (state.stepIndex === state.steps.length - 1) {
+        writeTourStatus('completed');
+        dispatch({ type: 'FINISH' });
+        returnFocusToHelp();
+      } else {
+        dispatch({ type: 'NEXT' });
+      }
     }
-  }, [currentStepId, phaseB, state.status]);
+  }, [currentStepId, phaseB, returnFocusToHelp, state.stepIndex, state.steps.length, state.status]);
 
   useEffect(() => {
     if (!stepReady || visibleTargetRects.length === 0 || !currentStepId) return;
@@ -250,7 +319,12 @@ export function useTourController({
   }, [restoreSidebar]);
 
   const isPromptOpen = state.status === 'prompting' && !hasDialog;
-  const isOverlayOpen = state.status === 'running' && stepReady && !hasDialog;
+  const isOverlayOpen = state.status === 'running'
+    && currentStepId !== 'addAlliance'
+    && stepReady
+    && !hasDialog;
+  const showAddAllianceGuide = (state.status === 'running' || state.status === 'paused')
+    && (currentStepId === 'addAlliance' || state.resumeStepId === 'addAlliance');
   const isLastStep = state.stepIndex === state.steps.length - 1;
   const body: Record<TourStepId, string> | null = currentStepId
     ? {
@@ -261,6 +335,7 @@ export function useTourController({
       ),
       modes: t('mapTutorial.steps.modes.body'),
       alliances: t(`mapTutorial.steps.alliances.${variant === 'empty' ? 'bodyEmpty' : 'body'}`),
+      addAlliance: '',
       assign: t(`mapTutorial.steps.assign.${phaseB ? 'bodyPopup' : variant === 'noAlliances' ? 'bodyNoAlliances' : 'bodyWaiting'}`),
       unassigned: t('mapTutorial.steps.unassigned.body'),
       manage: t('mapTutorial.steps.manage.body', {
@@ -269,6 +344,7 @@ export function useTourController({
         nameMax: MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
       }),
       saveShare: '',
+      restartTutorial: t('mapTutorial.steps.restartTutorial.body'),
     }
     : null;
 
@@ -292,6 +368,10 @@ export function useTourController({
           )}
           {allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.download) && (
             <p>{t('mapTutorial.steps.saveShare.download')}</p>
+          )}
+          {!allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.download)
+            && allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.share) && (
+              <p>{t('mapTutorial.steps.saveShare.downloadViaShare')}</p>
           )}
           {allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.share) && (
             <p>{t(mode === 'editor-owner'
@@ -325,14 +405,28 @@ export function useTourController({
 
   return {
     startTour,
+    openHelp,
+    picker: (
+      <TourPicker
+        open={isPickerOpen}
+        hasAlliances={hasAlliances}
+        canAddAlliance={canAddAlliance}
+        onOpenChange={setPickerOpen}
+        onSelect={startTopic}
+      />
+    ),
     prompt: (
       <TourPrompt
         open={isPromptOpen}
-        onStart={startTour}
+        onStart={() => startTour()}
         onSkip={() => dismissTour('SKIP')}
       />
     ),
-    overlay: currentStepId && step ? (
+    showAddAllianceGuide,
+    highlightAssignmentRegion: state.status === 'running'
+      && currentStepId === 'assign'
+      && !phaseB,
+    overlay: currentStepId && currentStepId !== 'addAlliance' && step ? (
       <TourOverlay
         open={isOverlayOpen}
         stepId={currentStepId}
@@ -340,13 +434,12 @@ export function useTourController({
         body={bodyContent}
         progress={progress}
         announcement={announcement}
-        targets={visibleTargetRects}
+        targets={spotlightTargetRects}
         placement={step.placement}
         canGoBack={state.stepIndex > 0}
         primaryLabel={primaryLabel}
         backLabel={t('mapTutorial.controls.back')}
         skipLabel={t('mapTutorial.controls.skipTour')}
-        closeLabel={t('mapTutorial.controls.close')}
         focusToken={focusToken}
         onBack={() => dispatch({ type: 'BACK' })}
         onPrimary={primaryAction}

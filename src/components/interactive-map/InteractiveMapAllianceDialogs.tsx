@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
 import { AllianceColorWheel } from '@/components/AllianceColorWheel';
@@ -20,6 +21,12 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { MapAssignmentStage } from '@/lib/mapAssignments';
+import {
+  MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
+  MAX_PERSONAL_ALLIANCE_TAG_LENGTH,
+} from '@/lib/personalMapValidation';
+
+const ALLIANCE_WALKTHROUGH_STEPS = ['tag', 'name', 'color', 'save'] as const;
 
 export interface InteractiveMapAllianceDialogProps {
   open: boolean;
@@ -36,6 +43,7 @@ export interface InteractiveMapAllianceDialogProps {
   onNameChange: (name: string) => void;
   onColorChange: (color: string) => void;
   onSave: () => void;
+  tutorialWalkthrough?: boolean;
 }
 
 export function InteractiveMapAllianceDialog({
@@ -53,46 +61,137 @@ export function InteractiveMapAllianceDialog({
   onNameChange,
   onColorChange,
   onSave,
+  tutorialWalkthrough = false,
 }: InteractiveMapAllianceDialogProps) {
   const { t } = useTranslation();
+  const [walkthroughVisible, setWalkthroughVisible] = useState(false);
+  const [walkthroughStep, setWalkthroughStep] = useState(0);
+  const showWalkthrough = tutorialWalkthrough && walkthroughVisible;
+
+  useEffect(() => {
+    if (open && tutorialWalkthrough) {
+      setWalkthroughVisible(true);
+      setWalkthroughStep(0);
+    } else {
+      setWalkthroughVisible(false);
+      setWalkthroughStep(0);
+    }
+  }, [open, tutorialWalkthrough]);
+
+  useEffect(() => {
+    if (!showWalkthrough) return;
+    const field = document.querySelector<HTMLElement>(
+      `[data-tour-walkthrough="alliance-add"] [data-tour-alliance-field="${ALLIANCE_WALKTHROUGH_STEPS[walkthroughStep]}"]`,
+    );
+    if (!field || typeof field.scrollIntoView !== 'function') return;
+    field.scrollIntoView({
+      block: 'nearest',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }, [showWalkthrough, walkthroughStep]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {open && (
-        <DialogContent className="personal-map-dialog personal-map-alliance-dialog">
+        <DialogContent
+          className="personal-map-dialog personal-map-alliance-dialog"
+          data-tour-walkthrough={tutorialWalkthrough ? 'alliance-add' : undefined}
+        >
           <DialogHeader>
             <DialogTitle className="personal-map-alliance-dialog__title">
               {isEditing ? t('personalMap.editAllianceTitle') : t('personalMap.addAllianceTitle')}
             </DialogTitle>
             <DialogDescription className="personal-map-alliance-dialog__description">
-              {t('personalMap.allianceEditDescription')}
+              {t(isEditing
+                ? 'personalMap.allianceEditDescription'
+                : 'personalMap.allianceAddDescription')}
             </DialogDescription>
           </DialogHeader>
+          {showWalkthrough && (
+            <section
+              className="personal-map-alliance-walkthrough"
+              aria-live="polite"
+              aria-label={t('mapTutorial.addAllianceGuide.label')}
+            >
+              <p className="personal-map-alliance-walkthrough__progress">
+                {t('mapTutorial.addAllianceGuide.progress', {
+                  current: walkthroughStep + 1,
+                  total: ALLIANCE_WALKTHROUGH_STEPS.length,
+                })}
+              </p>
+              <h3>
+                {t(`mapTutorial.addAllianceGuide.steps.${ALLIANCE_WALKTHROUGH_STEPS[walkthroughStep]}.title`)}
+              </h3>
+              <p>
+                {t(`mapTutorial.addAllianceGuide.steps.${ALLIANCE_WALKTHROUGH_STEPS[walkthroughStep]}.body`, {
+                  tagMax: MAX_PERSONAL_ALLIANCE_TAG_LENGTH,
+                  nameMax: MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
+                })}
+              </p>
+              <div className="personal-map-alliance-walkthrough__actions">
+                {walkthroughStep > 0 && (
+                  <button
+                    type="button"
+                    className="button button-secondary"
+                    onClick={() => setWalkthroughStep((step) => step - 1)}
+                  >
+                    {t('mapTutorial.addAllianceGuide.back')}
+                  </button>
+                )}
+                {walkthroughStep < ALLIANCE_WALKTHROUGH_STEPS.length - 1 ? (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={() => setWalkthroughStep((step) => step + 1)}
+                  >
+                    {t('mapTutorial.addAllianceGuide.next')}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={() => setWalkthroughVisible(false)}
+                  >
+                    {t('mapTutorial.addAllianceGuide.done')}
+                  </button>
+                )}
+              </div>
+            </section>
+          )}
           <div
             className={`personal-map-alliance-dialog__fields${isEditing ? ' personal-map-alliance-dialog__fields--editing' : ''}`}
           >
-            <label className="personal-map-field">
+            <label
+              className={`personal-map-field${showWalkthrough && walkthroughStep === 0 ? ' is-tour-highlighted' : ''}`}
+              data-tour-alliance-field="tag"
+            >
               <span>{t('personalMap.allianceTag')}</span>
               <input
                 type="text"
-                maxLength={4}
+                maxLength={MAX_PERSONAL_ALLIANCE_TAG_LENGTH}
                 required
                 value={tag}
                 onChange={(event) => onTagChange(event.currentTarget.value)}
                 disabled={busy}
               />
             </label>
-            <label className="personal-map-field">
+            <label
+              className={`personal-map-field${showWalkthrough && walkthroughStep === 1 ? ' is-tour-highlighted' : ''}`}
+              data-tour-alliance-field="name"
+            >
               <span>{t('personalMap.allianceNameOptional')}</span>
               <input
                 type="text"
-                maxLength={12}
+                maxLength={MAX_PERSONAL_ALLIANCE_NAME_LENGTH}
                 value={name}
                 onChange={(event) => onNameChange(event.currentTarget.value)}
                 disabled={busy}
               />
             </label>
-            <div className="personal-map-field">
+            <div
+              className={`personal-map-field${showWalkthrough && walkthroughStep === 2 ? ' is-tour-highlighted' : ''}`}
+              data-tour-alliance-field="color"
+            >
               <span>{t('personalMap.allianceColor')}</span>
               <AllianceColorWheel
                 color={color}
@@ -116,6 +215,8 @@ export function InteractiveMapAllianceDialog({
             <button
               type="button"
               className="button button-primary"
+              data-tour-alliance-field="save"
+              data-tour-highlighted={showWalkthrough && walkthroughStep === 3 ? 'true' : undefined}
               onClick={onSave}
               disabled={busy}
             >

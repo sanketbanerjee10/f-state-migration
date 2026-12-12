@@ -1863,6 +1863,44 @@
         "carousel": "캐러셀",
         "slide": "슬라이드"
     },
+    "mapTutorial": {
+        "help": { "label": "지도 안내", "tooltip": "지도 기능 도움말" },
+        "picker": { "title": "무엇을 도와드릴까요?", "description": "기능을 선택해 짧은 안내를 보거나 지도 전체 둘러보기를 시작하세요.", "featuredLabel": "전체 가이드", "startTour": "둘러보기 시작", "categories": { "mapBasics": "지도 기본", "alliances": "연맹", "regionManagement": "지역 관리", "sharingExport": "공유 및 내보내기" } },
+        "topics": {
+            "full": { "title": "지도 전체 둘러보기", "description": "지도와 주요 기능을 살펴봅니다." },
+            "navigate": { "title": "지도 이동하기", "description": "지도를 이동하고 확대하는 방법을 알아봅니다." },
+            "modes": { "title": "Initial과 Final 비교", "description": "Initial, Final, 둘 다 보기 모드를 알아봅니다." },
+            "alliances": { "title": "연맹 지역 보기", "description": "연맹을 선택해 지역과 요약을 확인합니다." },
+            "addAlliance": { "title": "연맹 추가하기", "description": "연맹 추가 방법을 알아봅니다.", "unavailable": "연맹 수 한도에 도달했습니다." },
+            "assign": { "title": "지역 배정하기", "description": "지도에서 지역에 배정할 연맹을 선택합니다.", "unavailable": "지역을 배정하려면 먼저 연맹을 추가하세요." },
+            "unassigned": { "title": "미배정 지역 찾기", "description": "레벨별 요약에서 연맹이 없는 지역을 찾습니다." },
+            "manage": { "title": "연맹 관리하기", "description": "연맹을 수정하거나 삭제하는 방법을 알아봅니다." },
+            "saveShare": { "title": "저장, 다운로드 또는 공유", "description": "변경 사항을 저장하거나 PNG를 다운로드하고 링크를 공유합니다." }
+        },
+        "prompt": { "title": "빠르게 둘러볼까요?", "body": "지도 보기, 연맹에 지역 배정하기, 계획 저장 및 공유 방법을 알아보세요. 약 1분이면 됩니다.", "start": "둘러보기 시작", "skip": "둘러보기 건너뛰기" },
+        "controls": { "next": "다음", "back": "뒤로", "skipTour": "둘러보기 건너뛰기", "skipStep": "이 단계 건너뛰기", "finish": "완료", "progress": "{{total}}개 중 {{current}}", "dialogLabel": "지도 안내", "stepAnnouncement": "{{total}}개 중 {{current}}단계: {{title}}" },
+        "steps": {
+            "welcome": { "title": "연맹 지도 계획하기", "body": "지역과 도시는 이미 지도에 표시되어 있습니다. 연맹 추가, 지역 배정, Initial과 Final 비교, 계획 저장 및 공유 방법을 알아봅니다." },
+            "navigate": { "title": "지도 이동하기", "bodyDesktop": "빈 공간을 끌어 지도를 이동하세요. 마우스 휠로 확대하거나 확대/축소 컨트롤에서 {{min}}%~{{max}}%로 설정하세요. 지도 위에 포인터를 두면 좌표가 표시됩니다.", "bodyTouch": "빈 공간을 끌어 지도를 이동하세요. 두 손가락으로 핀치해 확대하거나 확대/축소 컨트롤에서 {{min}}%~{{max}}%로 설정하세요." },
+            "modes": { "title": "Initial, Final 또는 둘 다", "body": "Initial과 Final은 별도의 배정 목록입니다. 둘 다 보기에서는 함께 표시되며 단색은 Final, 줄무늬는 Initial을 나타냅니다. 둘 다 보기는 보기 전용입니다. 지역을 배정할 때 변경할 목록을 선택하세요." },
+            "alliances": { "title": "연맹", "body": "연맹을 선택하면 지역이 강조되고 레벨별 요약이 표시됩니다. 다시 선택하면 강조가 해제됩니다. '자세히'에서 모든 지역을 확인할 수 있습니다.", "bodyEmpty": "추가한 연맹이 여기에 표시됩니다. 연맹을 선택하면 지역이 강조되고 레벨별 요약을 볼 수 있습니다." },
+            "assign": { "title": "지역 배정하기", "bodyWaiting": "예시 지역이 강조되어 있습니다. 지역을 선택해 배정 메뉴를 열거나 변경하지 않으려면 이 단계를 건너뛰세요.", "bodyNoAlliances": "예시 지역이 강조되어 있습니다. 지역을 선택해 배정 메뉴를 여세요. 지역을 배정하려면 연맹이 필요합니다. 먼저 연맹 추가 단계로 돌아갈 수 있습니다.", "bodyPopup": "둘 다 보기에서는 먼저 Initial 또는 Final을 선택하세요. 그런 다음 연맹 또는 배정을 해제할 '미배정'을 선택하세요. 선택하면 지도가 업데이트됩니다." },
+            "unassigned": { "title": "미배정 지역 찾기", "body": "각 행에는 레벨별 미배정 지역 수가 표시됩니다. 레벨을 선택해 지역을 강조하고 다시 선택해 해제하세요. 둘 다 보기에서는 두 목록 모두 미배정인 지역만 집계합니다. Initial 또는 Final 보기에서는 선택한 목록만 집계합니다." },
+            "manage": { "title": "연맹 관리하기", "body": "여기에서 연맹을 최대 {{max}}개 추가할 수 있습니다. 각 연맹에는 {{tagMax}}자 이하의 짧은 태그와 색상이 필요합니다. 이름은 선택 사항이며 {{nameMax}}자까지 입력할 수 있습니다.", "bodyEdit": "연필 아이콘을 선택해 연맹을 수정하세요.", "bodyDelete": "연맹을 삭제하면 Initial과 Final의 모든 배정이 해제됩니다." },
+            "addAlliance": { "title": "연맹 추가하기", "body": "연맹 추가 양식이 열려 있습니다. 안내에 따라 정보를 입력하고 저장 또는 취소를 선택하세요. 안내가 양식을 대신 작성하거나 제출하지는 않습니다." },
+            "saveShare": { "title": "저장, 다운로드 또는 공유", "saveGuest": "변경 사항은 이 브라우저에 자동 저장됩니다. 지금 저장하려면 저장을 선택하세요.", "saveOwner": "변경 사항은 계정에 저장됩니다. 지금 저장하려면 저장을 선택하세요.", "download": "다운로드를 선택해 지도를 PNG 이미지로 내보내세요.", "downloadViaShare": "공유를 열고 다운로드를 선택해 PNG 이미지를 내보내세요.", "shareGuest": "링크를 공유하려면 계정이 필요합니다. 다른 사용자는 볼 수 있지만 수정할 수 없는 페이지가 만들어집니다.", "shareOwner": "공유하면 읽기 전용 링크가 생성됩니다. 방문자는 지도를 이동하고 확대할 수 있지만 수정할 수는 없습니다." },
+            "restartTutorial": { "title": "가이드 다시 보기", "body": "헤더에서 도움말을 선택한 다음 기능 안내를 선택하거나 지도 전체 둘러보기를 다시 시작하세요." }
+        },
+        "addAllianceGuide": {
+            "label": "연맹 양식 안내", "progress": "양식 안내: {{total}}개 중 {{current}}", "back": "뒤로", "next": "다음", "done": "완료",
+            "steps": {
+                "tag": { "title": "짧은 태그 선택", "body": "연맹 태그를 입력하세요. 필수 항목이며 {{tagMax}}자까지 입력할 수 있습니다." },
+                "name": { "title": "연맹 이름 추가", "body": "연맹 이름은 선택 사항이며 {{nameMax}}자까지 입력할 수 있습니다." },
+                "color": { "title": "색상 선택", "body": "지도에서 연맹과 지역을 구분할 색상을 선택하세요." },
+                "save": { "title": "준비되면 저장", "body": "저장을 선택하면 연맹이 지도에 추가됩니다. 실제 변경 사항이며 안내가 대신 저장하지 않습니다. 연맹을 추가하지 않고 양식을 닫으려면 취소를 선택하세요." }
+            }
+        }
+    },
     "personalMap": {
         "accountBenefitLocal": "지도 편집기는 누구나 볼 수 있습니다",
         "accountBenefitPrivate": "공유는 직접 켜기 전까지 꺼져 있습니다",
@@ -1876,6 +1914,7 @@
         "allianceColor": "동맹 색상",
         "allianceDeleteFailed": "동맹을 삭제할 수 없습니다.",
         "allianceEditDescription": "동맹 이름과 지도 색상을 선택하세요.",
+        "allianceAddDescription": "필수 태그를 입력하고 색상을 선택한 뒤, 원하면 이름을 추가하세요.",
         "allianceLimit": "지도에는 동맹을 최대 10개까지 추가할 수 있습니다.",
         "allianceName": "동맹 이름",
         "allianceNameOptional": "동맹 이름 (선택 사항)",

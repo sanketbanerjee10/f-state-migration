@@ -20,7 +20,7 @@ interface PersonalMapPageHeaderProps {
   legendRef: React.RefObject<HTMLElement | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare: () => void;
-  onStartTour?: () => void;
+  onOpenTutorials?: () => void;
   onSignIn: () => void;
   onSignOut: () => void;
 }
@@ -33,7 +33,7 @@ export function PersonalMapPageHeader({
   legendRef,
   exportCanvasRef,
   onShare,
-  onStartTour,
+  onOpenTutorials,
   onSignIn,
   onSignOut,
 }: PersonalMapPageHeaderProps) {
@@ -74,7 +74,7 @@ export function PersonalMapPageHeader({
         {!username && (
           <button
             type="button"
-            className="button button-secondary personal-map-header-action"
+            className="button button-secondary language-selector-companion personal-map-header-action"
             onClick={onSignIn}
           >
             <UserRound size={16} aria-hidden="true" />
@@ -84,11 +84,12 @@ export function PersonalMapPageHeader({
       </div>
       <h1 className="personal-map-page-title">{t('personalMap.title')}</h1>
       <div className="interactive-map-header-actions">
-        {onStartTour && <TourHelpButton onStart={onStartTour} />}
+        {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
         <MapImageDownloadButton
           canvasRef={canvasRef}
           legendRef={legendRef}
           exportCanvasRef={exportCanvasRef}
+          className="map-image-download personal-map-header-download"
         />
         {saveAction && (
           <button

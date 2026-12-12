@@ -36,7 +36,7 @@ import {
   type MapViewMode,
   type RegionAllianceAssignment,
 } from '@/lib/mapAssignments';
-import { constrainMapPan } from '@/lib/mapViewport';
+import { calculatePinchMapView, constrainMapPan } from '@/lib/mapViewport';
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapViewControls } from './InteractiveMapViewControls';
@@ -80,6 +80,8 @@ export interface PersonalMapTutorialBridge {
   isCompact: boolean;
   isSidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
+  isAllianceAddDialogOpen: boolean;
+  openAddAllianceDialog: () => void;
 }
 
 const MAP_ZOOM_BUTTON_STEP = 0.05;
@@ -405,6 +407,8 @@ export interface InteractiveMapEditorProps {
   onDeletePersonalAlliance?: (allianceId: string) => Promise<void>;
   onTutorialBridgeChange?: (bridge: PersonalMapTutorialBridge | null) => void;
   onTutorialReadyChange?: (ready: boolean) => void;
+  tutorialAddAllianceGuide?: boolean;
+  tutorialHighlightAssignmentRegion?: boolean;
 }
 
 export function InteractiveMapEditor({
@@ -424,6 +428,8 @@ export function InteractiveMapEditor({
   onDeletePersonalAlliance,
   onTutorialBridgeChange,
   onTutorialReadyChange,
+  tutorialAddAllianceGuide = false,
+  tutorialHighlightAssignmentRegion = false,
 }: InteractiveMapEditorProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
@@ -540,11 +546,18 @@ export function InteractiveMapEditor({
   const activePointersRef = useRef(new Map<number, Point>());
   const pointerStartPositionsRef = useRef(new Map<number, Point>());
   const pinchRef = useRef<PinchState | null>(null);
+  const pinchGestureRef = useRef(false);
   const zoomSliderCollapseTimeoutRef = useRef<number | null>(null);
   const zoomHoldTimeoutRef = useRef<number | null>(null);
   const zoomHoldIntervalRef = useRef<number | null>(null);
   const zoomHoldActiveRef = useRef(false);
   const zoomButtonDidRepeatRef = useRef(false);
+
+  const openAddAllianceDialog = useCallback(() => {
+    setAssignmentPopup(null);
+    setAllianceDialogError(null);
+    setAllianceDialog({ allianceId: null, tag: '', name: '', color: '#718096' });
+  }, []);
 
   useEffect(() => {
     const updateCompactLayout = () => {
@@ -563,8 +576,16 @@ export function InteractiveMapEditor({
       isCompact: isCompactSidebarLayout,
       isSidebarOpen: isMobileSidebarOpen,
       setSidebarOpen: setIsMobileSidebarOpen,
+      isAllianceAddDialogOpen: allianceDialog?.allianceId === null,
+      openAddAllianceDialog,
     });
-  }, [isCompactSidebarLayout, isMobileSidebarOpen, onTutorialBridgeChange]);
+  }, [
+    allianceDialog?.allianceId,
+    isCompactSidebarLayout,
+    isMobileSidebarOpen,
+    onTutorialBridgeChange,
+    openAddAllianceDialog,
+  ]);
 
   useEffect(() => () => onTutorialBridgeChange?.(null), [onTutorialBridgeChange]);
 
@@ -882,6 +903,30 @@ export function InteractiveMapEditor({
         )) / 2,
       }
       : getView();
+    let tutorialRegionId: string | null = null;
+    if (!isExport && tutorialHighlightAssignmentRegion) {
+      const screenCenter = { x: bounds.width / 2, y: bounds.height / 2 };
+      let closestDistance = Number.POSITIVE_INFINITY;
+      for (const region of data.regions) {
+        if (region.visible === false || region.points.length === 0) continue;
+        const screenPoints = region.points.map((point) => ({
+          x: view.offsetX + point.x * view.scale,
+          y: view.offsetY + point.y * view.scale,
+        }));
+        const left = Math.min(...screenPoints.map(({ x }) => x));
+        const right = Math.max(...screenPoints.map(({ x }) => x));
+        const top = Math.min(...screenPoints.map(({ y }) => y));
+        const bottom = Math.max(...screenPoints.map(({ y }) => y));
+        if (right < 0 || bottom < 0 || left > bounds.width || top > bounds.height) continue;
+        const centerX = (left + right) / 2;
+        const centerY = (top + bottom) / 2;
+        const distance = (centerX - screenCenter.x) ** 2 + (centerY - screenCenter.y) ** 2;
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          tutorialRegionId = region.id;
+        }
+      }
+    }
     // Temporarily hide city names next to level markers.
     const showCityLabels = false;
     ctx.translate(view.offsetX, view.offsetY);
@@ -1007,6 +1052,17 @@ export function InteractiveMapEditor({
           ctx.stroke();
         }
       }
+      if (tutorialRegionId === region.id) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 230, 109, 0.2)';
+        ctx.fill();
+        ctx.strokeStyle = '#ffe66d';
+        ctx.lineWidth = 4 / view.scale;
+        ctx.shadowColor = '#ffe66d';
+        ctx.shadowBlur = 12 / view.scale;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     const allianceTagFontSize = window.matchMedia('(max-width: 680px)').matches ? 9 : 12;
@@ -1042,7 +1098,7 @@ export function InteractiveMapEditor({
         allianceTagFontSize,
       );
     }
-  }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, personalMap?.alliances, selection, t, viewingAllianceTag, zoom]);
+  }, [assignmentSets, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, personalMap?.alliances, selection, t, tutorialHighlightAssignmentRegion, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -1136,67 +1192,85 @@ export function InteractiveMapEditor({
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [isMobileSidebarOpen]);
 
+  const openAssignmentAt = (clientX: number, clientY: number) => {
+    const mapPoint = screenToMap(clientX, clientY);
+    const region = hitTest(mapPoint);
+    setSelection(region);
+    if (region && mapAssignmentsLoaded && stageRef.current) {
+      const bounds = stageRef.current.getBoundingClientRect();
+      const popupWidth = Math.min(256, bounds.width - 16);
+      const popupHeight = Math.min(360, bounds.height - 16);
+      setAssignmentPopup({
+        regionId: region.id,
+        mapPoint,
+        x: Math.max(8, Math.min(clientX - bounds.left + 12, bounds.width - popupWidth - 8)),
+        y: Math.max(8, Math.min(clientY - bounds.top + 12, bounds.height - popupHeight - 8)),
+      });
+    } else {
+      setAssignmentPopup(null);
+    }
+  };
+
   const handlePointerDown = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     updateCursorPosition(event.clientX, event.clientY, event.currentTarget);
-
-    if (readOnly) {
-      activePointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      pointerStartPositionsRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    activePointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    pointerStartPositionsRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (activePointersRef.current.size >= 2) {
       if (activePointersRef.current.size === 2) {
         const [first, second] = [...activePointersRef.current.values()];
         const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
         pinchRef.current = {
           startDistance: Math.max(1, Math.hypot(second.x - first.x, second.y - first.y)),
-          startZoom: zoom,
+          startZoom: zoomRef.current,
           anchorMapPoint: screenToMap(midpoint.x, midpoint.y),
         };
+        pinchGestureRef.current = true;
+        if (!readOnly) {
+          setAssignmentPopup(null);
+          setSelection(null);
+        }
       }
+      setDrag(null);
     } else {
-      const mapPoint = screenToMap(event.clientX, event.clientY);
-      const region = hitTest(mapPoint);
-      setSelection(region);
-      if (region && mapAssignmentsLoaded && stageRef.current) {
-        const bounds = stageRef.current.getBoundingClientRect();
-        const popupWidth = Math.min(256, bounds.width - 16);
-        const popupHeight = Math.min(360, bounds.height - 16);
-        setAssignmentPopup({
-          regionId: region.id,
-          mapPoint,
-          x: Math.max(8, Math.min(event.clientX - bounds.left + 12, bounds.width - popupWidth - 8)),
-          y: Math.max(8, Math.min(event.clientY - bounds.top + 12, bounds.height - popupHeight - 8)),
-        });
-      } else {
-        setAssignmentPopup(null);
+      if (!readOnly && event.pointerType !== 'touch') {
+        openAssignmentAt(event.clientX, event.clientY);
       }
+      setDrag({ startX: event.clientX, startY: event.clientY, panX: pan.x, panY: pan.y });
     }
-    setDrag({ startX: event.clientX, startY: event.clientY, panX: pan.x, panY: pan.y });
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     updateCursorPosition(event.clientX, event.clientY, event.currentTarget);
 
-    if (readOnly && activePointersRef.current.has(event.pointerId)) {
+    if (activePointersRef.current.has(event.pointerId)) {
       activePointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       const points = [...activePointersRef.current.values()];
       const pinch = pinchRef.current;
-      if (points.length >= 2 && pinch) {
+      if (pinchGestureRef.current && points.length >= 2 && pinch) {
         const [first, second] = points;
         const distance = Math.hypot(second.x - first.x, second.y - first.y);
         const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
         const canvas = canvasRef.current;
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
-        const nextZoom = clampMapZoom(pinch.startZoom * distance / pinch.startDistance);
-        const nextScale = Math.min(rect.width / data.mapWidth, rect.height / data.mapHeight) * nextZoom;
-        const midpointX = midpoint.x - rect.left;
-        const midpointY = midpoint.y - rect.top;
-        zoomRef.current = nextZoom;
-        setZoom(nextZoom);
-        setPan(constrainPan({
-          x: midpointX - (rect.width - data.mapWidth * nextScale) / 2 - pinch.anchorMapPoint.x * nextScale,
-          y: midpointY - (rect.height - data.mapHeight * nextScale) / 2 - pinch.anchorMapPoint.y * nextScale,
-        }, nextZoom));
+        const nextView = calculatePinchMapView({
+          startZoom: pinch.startZoom,
+          startDistance: pinch.startDistance,
+          distance,
+          anchorMapPoint: pinch.anchorMapPoint,
+          midpointX: midpoint.x - rect.left,
+          midpointY: midpoint.y - rect.top,
+          viewportWidth: rect.width,
+          viewportHeight: rect.height,
+          mapWidth: data.mapWidth,
+          mapHeight: data.mapHeight,
+          minZoom: MIN_MAP_ZOOM,
+          maxZoom: MAX_MAP_ZOOM,
+        });
+        zoomRef.current = nextView.zoom;
+        setZoom(nextView.zoom);
+        setPan(constrainPan(nextView.pan, nextView.zoom));
         return;
       }
     }
@@ -1227,30 +1301,37 @@ export function InteractiveMapEditor({
   };
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (readOnly) {
-      const pointerStart = pointerStartPositionsRef.current.get(event.pointerId);
-      if (pointerStart &&
-        Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) <= 5 &&
-        event.button === 0) {
+    const pointerStart = pointerStartPositionsRef.current.get(event.pointerId);
+    const wasPinch = pinchGestureRef.current;
+    const isTap = pointerStart
+      && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) <= 5
+      && (event.pointerType === 'touch' || event.button === 0);
+    if (isTap && !wasPinch) {
+      if (readOnly) {
         setSelection(hitTest(screenToMap(event.clientX, event.clientY)));
+      } else if (event.pointerType === 'touch') {
+        openAssignmentAt(event.clientX, event.clientY);
       }
-      pointerStartPositionsRef.current.delete(event.pointerId);
-      activePointersRef.current.delete(event.pointerId);
-      pinchRef.current = null;
-      const remainingPointer = activePointersRef.current.values().next().value as Point | undefined;
-      setDrag(remainingPointer
-        ? { startX: remainingPointer.x, startY: remainingPointer.y, panX: pan.x, panY: pan.y }
-        : null);
-      return;
     }
-    setDrag(null);
+    pointerStartPositionsRef.current.delete(event.pointerId);
+    activePointersRef.current.delete(event.pointerId);
+    pinchRef.current = null;
+    const remainingPointer = activePointersRef.current.values().next().value as Point | undefined;
+    if (!remainingPointer) pinchGestureRef.current = false;
+    setDrag(remainingPointer
+      ? { startX: remainingPointer.x, startY: remainingPointer.y, panX: pan.x, panY: pan.y }
+      : null);
   };
 
   const handlePointerCancel = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     pointerStartPositionsRef.current.delete(event.pointerId);
     activePointersRef.current.delete(event.pointerId);
     pinchRef.current = null;
-    setDrag(null);
+    const remainingPointer = activePointersRef.current.values().next().value as Point | undefined;
+    if (!remainingPointer) pinchGestureRef.current = false;
+    setDrag(remainingPointer
+      ? { startX: remainingPointer.x, startY: remainingPointer.y, panX: pan.x, panY: pan.y }
+      : null);
   };
 
   const handleWheel = useCallback((event: WheelEvent) => {
@@ -1684,10 +1765,7 @@ export function InteractiveMapEditor({
               selectViewingAlliance(tag);
               setIsMobileSidebarOpen(false);
             }}
-            onAddAlliance={() => {
-              setAllianceDialogError(null);
-              setAllianceDialog({ allianceId: null, tag: '', name: '', color: '#718096' });
-            }}
+            onAddAlliance={openAddAllianceDialog}
             onEditAlliance={(alliance) => {
               setAllianceDialogError(null);
               const personalAlliance = personalMap?.alliances.find((item) => item.id === alliance.tag);
@@ -1939,6 +2017,7 @@ export function InteractiveMapEditor({
           setAllianceDialogError(null);
         }}
         onSave={() => { void saveAlliance(); }}
+        tutorialWalkthrough={tutorialAddAllianceGuide && allianceDialog?.allianceId === null}
       />
       <InteractiveMapAllianceDeleteConfirmation
         open={isAllianceDeleteConfirmationOpen}
