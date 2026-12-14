@@ -20,6 +20,7 @@ import {
   getPersonalMap,
   createPersonalMapRegistrationData,
   savePersonalMapAssignments,
+  updatePersonalMapShareSlug,
   updatePersonalMapAlliance,
   addPersonalMapAlliance,
   type PersonalMapAllianceInput,
@@ -107,7 +108,7 @@ function PersonalMapPageContent() {
   const localOnly = accountMap === null;
   const localMapHasData = hasLocalPersonalMapData(localState.map);
   const shareUrl = accountMap?.shareToken
-    ? `${window.location.origin}/map/shared/${encodeURIComponent(accountMap.shareToken)}`
+    ? `${window.location.origin}/map/shared/${encodeURIComponent(accountMap.shareSlug || accountMap.shareToken)}`
     : null;
   const tutorial = useTourController({
     isAuthenticated: account.status === 'authenticated',
@@ -511,6 +512,12 @@ function PersonalMapPageContent() {
     }
   };
 
+  const saveShareSlug = async (slug: string) => {
+    const updatedMap = await updatePersonalMapShareSlug(slug);
+    updateMapCache(updatedMap);
+    setCopied(false);
+  };
+
   return (
     <main className="interactive-map-page personal-map-page" data-testid="personal-map-page">
       <PersonalMapPageHeader
@@ -592,11 +599,13 @@ function PersonalMapPageContent() {
         onOpenChange={setShareDialogOpen}
         guestMode={account.status !== 'authenticated'}
         shareUrl={shareUrl}
+        shareSlug={accountMap?.shareSlug ?? null}
         shareError={shareError}
         shareBusy={shareBusy}
         copied={copied}
         mapPending={mapQuery.isPending || (!accountMap && !mapQuery.isError)}
         onCopyLink={() => { void copyShareUrl(); }}
+        onSaveShareSlug={saveShareSlug}
         onSignUp={handleSignUpFromShare}
         canvasRef={canvasRef}
         legendRef={legendRef}

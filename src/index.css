@@ -1728,43 +1728,248 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .personal-map-share-link {
   display: flex;
+  min-height: 48px;
   min-width: 0;
-}
-
-.personal-map-share-link input {
-  min-width: 0;
-  min-height: 38px;
-  flex: 1;
-  padding: 8px 10px;
+  overflow: hidden;
   border: 1px solid rgba(166, 194, 222, 0.2);
-  border-right: 0;
-  border-radius: 6px 0 0 6px;
-  outline: none;
-  color: #cbd8e5;
+  border-radius: 6px;
   background: #0c141c;
+}
+
+.personal-map-share-link-section {
+  min-width: 0;
+}
+
+.personal-map-share-link-header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.personal-map-share-link-heading-copy {
+  min-width: 0;
+}
+
+.personal-map-share-link-heading {
+  min-width: 0;
+  margin: 0;
+  color: #dce7f2;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.personal-map-share-link-subheading {
+  margin: 2px 0 0;
+  color: #aebdcb;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.personal-map-share-link-value {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  min-height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 5px 10px;
+  color: #cbd8e5;
   font: inherit;
+  font-size: 14px;
+}
+
+.personal-map-share-link-value span,
+.personal-map-share-link-value strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.personal-map-share-link-value span {
+  color: #9fb0c0;
   font-size: 12px;
+  line-height: 1.2;
 }
 
-.personal-map-share-link input:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.personal-map-share-link input:focus-visible {
-  border-color: #5795d8;
+.personal-map-share-link-value strong {
+  color: #e3edf6;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.25;
 }
 
 .personal-map-share-link .button {
   width: 42px;
   min-width: 42px;
-  min-height: 38px;
+  min-height: 48px;
   padding: 8px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid rgba(166, 194, 222, 0.2);
+}
+
+.personal-map-share-edit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 0;
+  border: 0;
+  color: #aebdcb;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.personal-map-share-edit-button:hover {
+  color: #dce8f4;
+}
+
+.personal-map-share-edit-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.personal-map-share-edit-button:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
+}
+
+.personal-map-share-slug-editor {
+  display: grid;
+  gap: 5px;
+}
+
+.personal-map-share-slug-control {
+  display: flex;
+  min-height: 48px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(166, 194, 222, 0.2);
+  border-radius: 6px;
+  background: #0c141c;
+}
+
+.personal-map-share-slug-field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  min-height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 9px;
+}
+
+.personal-map-share-slug-field:focus-within {
+  box-shadow: inset 0 0 0 1px #5795d8;
+}
+
+.personal-map-share-slug-field span {
+  overflow: hidden;
+  color: #8295a8;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.personal-map-share-slug-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #e3edf6;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.personal-map-share-slug-confirm {
+  display: flex;
+  width: 42px;
+  min-width: 42px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 0;
+  border-left: 1px solid rgba(166, 194, 222, 0.2);
+  border-radius: 0;
+  color: #8998a7;
+  background: rgba(15, 23, 32, 0.96);
+  cursor: pointer;
+}
+
+.personal-map-share-slug-confirm:disabled {
+  cursor: not-allowed;
+}
+
+.personal-map-share-slug-confirm:not(:disabled) {
+  border-left-color: rgba(101, 190, 133, 0.45);
+  color: #e6fff0;
+  background: #267548;
+}
+
+.personal-map-share-slug-confirm:not(:disabled):hover {
+  background: #318b58;
+}
+
+.personal-map-share-slug-confirm:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: -2px;
+}
+
+.personal-map-dialog .personal-map-share-slug-feedback {
+  display: flex;
+  min-height: 16px;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  padding-top: 2px;
+  color: #afbdca;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.personal-map-share-slug-feedback.is-available {
+  color: #8bd1a9;
+}
+
+.personal-map-share-slug-feedback.is-taken,
+.personal-map-share-slug-feedback.is-invalid,
+.personal-map-share-slug-feedback.is-network,
+.personal-map-share-slug-feedback.is-save-error {
+  color: #efa1a1;
+}
+
+.personal-map-share-slug-retry {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.personal-map-share-slug-retry:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
 }
 
 .personal-map-share-link-note {
-  margin: -4px 0 0;
+  margin: 2px 0 0;
   color: #aebdcb;
   font-size: 12px;
 }
@@ -1866,6 +2071,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   .personal-map-share-dialog {
     gap: 14px;
     padding: 20px;
+  }
+
+  .personal-map-dialog .personal-map-share-slug-feedback {
+    min-height: 30px;
   }
 
   .personal-map-dialog {

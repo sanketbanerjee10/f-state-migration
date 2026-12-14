@@ -26,6 +26,7 @@ export interface PersonalMapData {
   initialAssignments: PersonalMapAssignment[];
   finalAssignments: PersonalMapAssignment[];
   shareToken: string | null;
+  shareSlug?: string | null;
 }
 
 export interface PersonalMapRegistrationData {
@@ -49,7 +50,7 @@ export function createPersonalMapRegistrationData(map: PersonalMapData): Persona
   };
 }
 
-export type SharedPersonalMapData = Omit<PersonalMapData, 'shareToken'>;
+export type SharedPersonalMapData = Omit<PersonalMapData, 'shareToken' | 'shareSlug'>;
 
 export interface NoPersonalMap {
   exists: false;
@@ -112,6 +113,11 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
       && value.shareToken !== null
       && typeof value.shareToken !== 'string'
     )
+    || (
+      value.shareSlug !== undefined
+      && value.shareSlug !== null
+      && typeof value.shareSlug !== 'string'
+    )
   ) {
     throw new Error('The personal map response is invalid.');
   }
@@ -121,11 +127,12 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
     initialAssignments: parsePersonalMapAssignments(value.initialAssignments),
     finalAssignments: parsePersonalMapAssignments(value.finalAssignments),
     shareToken: typeof value.shareToken === 'string' ? value.shareToken : null,
+    shareSlug: typeof value.shareSlug === 'string' ? value.shareSlug : null,
   };
 }
 
 export function parseSharedPersonalMapResponse(value: unknown): SharedPersonalMapData {
-  if (!isRecord(value) || 'shareToken' in value) {
+  if (!isRecord(value) || 'shareToken' in value || 'shareSlug' in value) {
     throw new Error('The shared personal map response is invalid.');
   }
   const parsed = parsePersonalMapResponse({
@@ -134,7 +141,7 @@ export function parseSharedPersonalMapResponse(value: unknown): SharedPersonalMa
     shareToken: null,
   });
   if (!parsed.exists) throw new Error('The shared personal map response is invalid.');
-  const { shareToken: _shareToken, ...map } = parsed;
+  const { shareToken: _shareToken, shareSlug: _shareSlug, ...map } = parsed;
   return map;
 }
 
@@ -194,6 +201,27 @@ export function updatePersonalMapAlliance(
 export function deletePersonalMapAlliance(allianceId: string): Promise<PersonalMapData> {
   return requestPersonalMap(`/api/map/alliances/${encodeURIComponent(allianceId)}`, {
     method: 'DELETE',
+  });
+}
+
+export async function isPersonalMapShareSlugAvailable(
+  slug: string,
+  signal?: AbortSignal,
+): Promise<boolean> {
+  const value = await customFetch<unknown>(
+    `/api/map/slug/availability/${encodeURIComponent(slug)}`,
+    { method: 'GET', responseType: 'json', signal },
+  );
+  if (!isRecord(value) || typeof value.available !== 'boolean') {
+    throw new Error('The share URL availability response is invalid.');
+  }
+  return value.available;
+}
+
+export function updatePersonalMapShareSlug(slug: string): Promise<PersonalMapData> {
+  return requestPersonalMap('/api/map/slug', {
+    method: 'PUT',
+    body: JSON.stringify({ slug }),
   });
 }
 
