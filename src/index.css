@@ -2431,6 +2431,103 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   min-width: 0;
 }
 
+.personal-map-share-password-prompt {
+  display: grid;
+  gap: 10px;
+}
+
+.personal-map-share-password-form {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.personal-map-share-password-prompt-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b7d5f3;
+}
+
+.personal-map-share-password-prompt-heading h3 {
+  margin: 0;
+  color: #dce7f2;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.personal-map-share-password-prompt > p {
+  margin: 0;
+  color: #aebdcb;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.personal-map-share-password-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.personal-map-share-password-prompt .personal-map-share-password-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.personal-map-share-password-actions .button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.personal-map-share-password-prompt .personal-map-share-password-actions .button {
+  width: 100%;
+}
+
+.personal-map-share-password-yes:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.personal-map-share-password-form label {
+  color: #dce7f2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.personal-map-share-password-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(166, 194, 222, 0.24);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e3edf6;
+  background: #0c141c;
+  font: inherit;
+  font-size: 13px;
+}
+
+.personal-map-share-password-form input:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
+}
+
+.personal-map-share-password-hint {
+  margin: -4px 0 0;
+  color: #9fb0c0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.personal-map-share-password-remove:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .personal-map-share-link-header {
   display: flex;
   min-width: 0;
@@ -2440,8 +2537,126 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   margin-bottom: 7px;
 }
 
+.personal-map-share-link-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.personal-map-share-password-status {
+  box-sizing: border-box;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-self: center;
+  place-items: center;
+  border: 1px solid rgba(220, 100, 100, 0.3);
+  border-radius: 8px;
+  color: #f0a2a2;
+  background: rgba(165, 55, 62, 0.2);
+  cursor: help;
+}
+
+.personal-map-share-password-status.is-protected {
+  border-color: rgba(104, 201, 154, 0.36);
+  color: #9cddb7;
+  background: rgba(53, 133, 91, 0.22);
+}
+
+.personal-map-share-password-editor {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.personal-map-share-password-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.personal-map-share-password-edit-toggle {
+  border: 0;
+  padding: 3px 0;
+  color: #9fc2e5;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.personal-map-share-password-edit-toggle:hover {
+  color: #d3e6f8;
+}
+
+.personal-map-share-password-edit-toggle:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
+}
+
+.personal-map-share-password-remove {
+  border: 0;
+  padding: 3px 0;
+  color: #e58b8b;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.personal-map-share-password-remove:hover {
+  color: #ffb0b0;
+}
+
+.personal-map-share-password-remove:focus-visible {
+  outline: 2px solid #e58b8b;
+  outline-offset: 2px;
+}
+
+.personal-map-share-password-editor .personal-map-share-password-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.personal-map-share-password-editor .personal-map-share-password-form .button {
+  justify-self: end;
+}
+
+.personal-map-share-dialog .personal-map-share-password-editor .personal-map-share-password-form .personal-map-share-password-yes {
+  width: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.personal-map-share-password-status.is-unprotected {
+  border-color: rgba(220, 100, 100, 0.3);
+  color: #f0a2a2;
+  background: rgba(165, 55, 62, 0.2);
+}
+
+.personal-map-share-password-status svg {
+  display: block;
+}
+
 .personal-map-share-link-heading-copy {
+  display: flex;
   min-width: 0;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.personal-map-share-link-heading-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .personal-map-share-link-heading {
@@ -2660,9 +2875,16 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .personal-map-share-link-note {
+  display: grid;
+  min-height: 64px;
+  place-items: center;
   margin: 2px 0 0;
-  color: #aebdcb;
-  font-size: 12px;
+}
+
+.personal-map-share-spinner {
+  width: 28px;
+  height: 28px;
+  color: #9bcdf3;
 }
 
 @media (max-width: 520px) {
@@ -6169,6 +6391,96 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   height: 100dvh;
   overflow: hidden;
   background: #0b1118;
+}
+
+.shared-map-password-page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 24px;
+  color: #e7eef6;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(37, 69, 98, 0.32), transparent 58%),
+    #0b1118;
+}
+
+.shared-map-password-card {
+  display: grid;
+  width: min(100%, 410px);
+  gap: 14px;
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid rgba(166, 194, 222, 0.2);
+  border-radius: 12px;
+  background: rgba(17, 28, 39, 0.96);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+.shared-map-password-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(104, 160, 211, 0.28);
+  border-radius: 12px;
+  color: #a9c9e8;
+  background: rgba(66, 113, 157, 0.17);
+}
+
+.shared-map-password-card h1 {
+  margin: 0;
+  color: #e7eef6;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.shared-map-password-card > p {
+  margin: -6px 0 2px;
+  color: #aebdcb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shared-map-password-card form {
+  display: grid;
+  gap: 10px;
+}
+
+.shared-map-password-card label {
+  color: #dce7f2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.shared-map-password-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgba(166, 194, 222, 0.24);
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: #e3edf6;
+  background: #0c141c;
+  font: inherit;
+  font-size: 14px;
+}
+
+.shared-map-password-card input:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
+}
+
+.shared-map-password-card .button {
+  min-height: 42px;
+  margin-top: 2px;
+}
+
+.shared-map-password-card .personal-map-form-error {
+  margin: 0;
+  font-size: 12px;
 }
 
 .public-map-language {

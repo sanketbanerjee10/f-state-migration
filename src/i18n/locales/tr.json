@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "Kaydet, indir veya paylaş",
                 "description": "Değişiklikleri kaydedin, PNG indirin veya bağlantı paylaşın."
+            },
+            "mapManagement": {
+                "title": "Harita değiştirin veya oluşturun",
+                "description": "Hesabınızdan bir harita seçin veya yenisini oluşturun."
+            },
+            "importAlliances": {
+                "title": "İttifakları içe aktar",
+                "description": "Başka bir haritadan seçilen ittifakları bu haritaya kopyalayın.",
+                "unavailable": "İttifakları içe aktarmak için önce başka bir harita oluşturun."
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "Turu yeniden başlat",
                 "body": "Üst bölümden Yardım'ı seçin, ardından özellik eğitimini veya haritanın tam turunu başlatın."
+            },
+            "mapManagement": {
+                "title": "Haritalarınız",
+                "body": "Hesabınızdaki haritalar arasında geçiş yapmak için harita seçiciyi kullanın. Kendi ittifakları ve atamaları olan ayrı bir harita başlatmak için Harita oluştur'u seçin."
+            },
+            "importAlliances": {
+                "title": "Başka bir haritadan ittifakları içe aktarın",
+                "body": "İttifak listesinden İttifakları içe aktar'ı seçin, bir kaynak harita belirleyin ve kopyalanacak ittifakları seçin. Bu haritada zaten bulunan ittifaklar kullanılamaz; içe aktarmadan önce istediklerinizin seçimini kaldırabilirsiniz. Aktarılan ittifakların etiketleri, adları ve renkleri korunur; bölge atamaları kopyalanmaz."
+            },
+            "saveChanges": {
+                "title": "Değişiklikleri kaydet",
+                "owner": "Değişiklikler hesabınıza kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.",
+                "guest": "Değişiklikler bu tarayıcıya otomatik kaydedilir. Şimdi kaydetmek için Kaydet'i seçin."
+            },
+            "downloadMap": {
+                "title": "Haritayı indir",
+                "body": "Haritayı PNG olarak dışa aktarmak için İndir'i seçin.",
+                "bodyViaShare": "Küçük ekranlarda, PNG dışa aktarmak için Paylaş'ı açıp İndir'i seçin."
+            },
+            "shareMap": {
+                "title": "Haritayı paylaş",
+                "guest": "Bağlantı paylaşmak için hesap gerekir. Bu bağlantı, başkalarının görüntüleyebileceği ancak düzenleyemeyeceği salt okunur bir sayfa oluşturur.",
+                "owner": "Bağlantı son ekini özelleştirmek için Paylaş'ı açıp URL'yi düzenle'yi seçin. 3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir. Bağlantıyı kopyalamadan önce kullanılabilir bir son eki kaydedin. Görüntüleyenler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez."
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "Her ittifak için bir etiket girin.",
             "too_long": "İttifak adları en fazla 12 karakter olabilir.",
             "too_long_tag": "İttifak etiketleri en fazla 4 karakter olabilir."
-        }
+        },
+        "defaultMapName": "Haritam",
+        "selectMap": "Harita seç",
+        "noMaps": "Henüz harita yok",
+        "createMap": "Harita oluştur",
+        "createMapTitle": "Harita oluştur",
+        "createMapDescription": "Hesabınızda yeni bir harita oluşturun. Her haritanın kendi ittifakları ve atamaları olur.",
+        "mapName": "Harita adı",
+        "createMapFailed": "Harita oluşturulamadı. Lütfen tekrar deneyin.",
+        "mapNotSelected": "Değişiklikleri kaydetmeden önce bir harita seçin.",
+        "importAlliances": "İttifakları içe aktar",
+        "importAlliancesTitle": "İttifakı içe aktar",
+        "importAlliancesDescription": "Bir harita seçin, ardından içe aktarılacak ittifakları seçin.",
+        "importAlliancesSourceMap": "Haritanız",
+        "importAlliancesChooseMap": "Harita seçin",
+        "importAlliancesChooseMapHint": "İttifaklarını görmek için yukarıdan haritalarınızdan birini seçin.",
+        "importAlliancesLoading": "İttifaklar yükleniyor…",
+        "importAlliancesLoadFailed": "Bu haritadaki ittifaklar yüklenemedi.",
+        "importAlliancesNoSourceMaps": "İçe aktarılacak başka harita yok.",
+        "importAlliancesEmpty": "Bu haritada ittifak yok.",
+        "importAlliancesListLabel": "İçe aktarılacak ittifaklar",
+        "importAlliancesCapacity": "Bu haritaya en fazla {{count}} ittifak daha ekleyebilirsiniz.",
+        "importAlliancesAlreadyExists": "Bu haritada zaten var",
+        "importAlliancesButton": "Seçilenleri içe aktar ({{count}})",
+        "importAlliancesSuccess": "İçe aktarma tamamlandı: bu haritaya {{count}} {{unit}} eklendi.",
+        "importAlliancesFailed": "İttifak içe aktarılamadı.",
+        "importAlliancesPartialFailed": "{{total}} ittifaktan {{imported}} tanesi içe aktarıldı. Kalanlar eklenemedi: {{error}}",
+        "mapSyncDeviceHeading": "Bu cihazdaki harita",
+        "mapSyncDeviceBadge": "Bu cihaz",
+        "mapSyncDeviceTitle": "Cihazınızda kayıtlı harita",
+        "mapSyncDeviceDescription": "Değişiklikler bu tarayıcıya/cihaza kaydedildi.",
+        "mapSyncDeviceConsequence": "Bu sürümü tutarsanız hesabınızdaki haritanın üzerine yazılır.",
+        "mapSyncKeepDevice": "Bu cihazdaki haritayı tut",
+        "mapSyncAccountHeading": "Hesap haritası",
+        "mapSyncAccountBadge": "Buluta kaydedildi",
+        "mapSyncAccountTitle": "Hesabınıza kayıtlı harita",
+        "mapSyncAccountDescription": "Tüm cihazlarınızdan erişilebilir.",
+        "mapSyncAccountConsequence": "Bu sürümü tutarsanız bu cihazdaki harita silinir.",
+        "mapSyncKeepAccount": "Hesap haritasını tut",
+        "mapSyncDiscardWarning": "Tutmadığınız sürüm kalıcı olarak silinecek.",
+        "mapSyncBeforeCreate": "Yeni bir harita oluşturmadan önce yerel ve hesap haritası eşitleme sorununu çözün.",
+        "shareLinkExplanation": "Bu bağlantıya sahip olan herkes haritanızı görüntüleyebilir.",
+        "sharePasswordPrompt": "Şifre eklemek ister misiniz?",
+        "sharePasswordYes": "Evet",
+        "sharePasswordNo": "Hayır",
+        "sharePasswordLabel": "Harita şifresi",
+        "sharePasswordPlaceholder": "Şifre girin",
+        "sharePasswordRequirements": "4–32 karakter kullanın.",
+        "sharePasswordSave": "Şifre belirle",
+        "sharePasswordSet": "Şifre korumalı",
+        "sharePasswordNotSet": "Şifre yok",
+        "sharePasswordSaveFailed": "Harita şifresi kaydedilemedi. Lütfen tekrar deneyin.",
+        "sharePasswordRemoveFailed": "Harita şifresi kaldırılamadı. Lütfen tekrar deneyin.",
+        "sharePasswordAdd": "Şifre ekle",
+        "sharePasswordChange": "Şifreyi değiştir",
+        "sharePasswordCancel": "Şifre değişikliğini iptal et",
+        "sharePasswordUpdate": "Şifreyi güncelle",
+        "sharePasswordRemove": "Şifreyi kaldır",
+        "sharePasswordRemoveTitle": "Şifre koruması kaldırılsın mı?",
+        "sharePasswordRemoveDescription": "Paylaşılan bağlantıya sahip olan herkes bu haritayı şifre girmeden görüntüleyebilir.",
+        "sharePasswordRemoveConfirm": "Şifreyi kaldır",
+        "editShareUrl": "URL'Yİ DÜZENLE",
+        "cancelShareUrlEdit": "BAĞLANTIYA DÖN",
+        "confirmShareUrl": "Paylaşım URL'sini kaydet",
+        "shareSlugChecking": "Kullanılabilirlik kontrol ediliyor…",
+        "shareSlugTaken": "Bu URL zaten alınmış. Başka bir tane deneyin.",
+        "shareSlugInvalid": "3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir.",
+        "shareSlugNetworkError": "Kullanılabilirlik kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+        "shareSlugSaveError": "Bu URL kaydedilemedi. Lütfen tekrar deneyin.",
+        "sharedMapPasswordTitle": "Bu harita şifre korumalı",
+        "sharedMapPasswordDescription": "Haritayı görüntülemek için sahibinin verdiği şifreyi girin.",
+        "sharedMapUnlock": "Haritanın kilidini aç",
+        "sharedMapPasswordIncorrect": "Şifre yanlış. Tekrar deneyin.",
+        "sharedMapUnlockFailed": "Haritanın kilidi açılamadı. Lütfen tekrar deneyin."
     }
 }

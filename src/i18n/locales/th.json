@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "บันทึก ดาวน์โหลด หรือแชร์",
                 "description": "บันทึกการเปลี่ยนแปลง ดาวน์โหลด PNG หรือแชร์ลิงก์"
+            },
+            "mapManagement": {
+                "title": "สลับหรือสร้างแผนที่",
+                "description": "เลือกแผนที่จากบัญชีหรือสร้างแผนที่ใหม่"
+            },
+            "importAlliances": {
+                "title": "นำเข้าพันธมิตร",
+                "description": "คัดลอกพันธมิตรที่เลือกจากแผนที่อื่นมายังแผนที่นี้",
+                "unavailable": "สร้างแผนที่อื่นก่อนจึงจะนำเข้าพันธมิตรได้"
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "ดูคู่มืออีกครั้ง",
                 "body": "เลือกความช่วยเหลือที่ส่วนหัว แล้วเลือกคู่มือฟีเจอร์หรือดูคู่มือแผนที่ทั้งหมดอีกครั้ง"
+            },
+            "mapManagement": {
+                "title": "แผนที่ของคุณ",
+                "body": "ใช้ตัวเลือกแผนที่เพื่อสลับระหว่างแผนที่ในบัญชี เลือกสร้างแผนที่เพื่อเริ่มแผนที่แยกที่มีพันธมิตรและการมอบหมายของตัวเอง"
+            },
+            "importAlliances": {
+                "title": "นำเข้าพันธมิตรจากแผนที่อื่น",
+                "body": "เลือกนำเข้าพันธมิตรในรายการพันธมิตร เลือกแผนที่ต้นทาง แล้วเลือกพันธมิตรที่จะคัดลอก พันธมิตรที่มีอยู่ในแผนที่นี้จะเลือกไม่ได้ และคุณสามารถยกเลิกการเลือกก่อนนำเข้าได้ พันธมิตรที่นำเข้าจะคงแท็ก ชื่อ และสีไว้ แต่จะไม่คัดลอกการกำหนดภูมิภาค"
+            },
+            "saveChanges": {
+                "title": "บันทึกการเปลี่ยนแปลง",
+                "owner": "การเปลี่ยนแปลงจะบันทึกไว้ในบัญชี เลือกบันทึกเพื่อบันทึกตอนนี้",
+                "guest": "การเปลี่ยนแปลงจะบันทึกโดยอัตโนมัติในเบราว์เซอร์นี้ เลือกบันทึกเพื่อบันทึกตอนนี้"
+            },
+            "downloadMap": {
+                "title": "ดาวน์โหลดแผนที่",
+                "body": "เลือกดาวน์โหลดเพื่อส่งออกแผนที่เป็นภาพ PNG",
+                "bodyViaShare": "ในหน้าจอขนาดเล็ก ให้เปิดแชร์แล้วเลือกดาวน์โหลดเพื่อส่งออกภาพ PNG"
+            },
+            "shareMap": {
+                "title": "แชร์แผนที่",
+                "guest": "ต้องมีบัญชีจึงจะแชร์ลิงก์ได้ ลิงก์นี้จะเปิดหน้าอ่านอย่างเดียวที่ผู้อื่นดูได้แต่แก้ไขไม่ได้",
+                "owner": "เปิดแชร์แล้วเลือกแก้ไข URL เพื่อปรับแต่งส่วนท้ายลิงก์ ใช้ตัวพิมพ์เล็กหรือเลข 3–30 ตัว โดยใช้ขีดกลางเดี่ยวได้เฉพาะตรงกลาง จากนั้นบันทึกส่วนท้ายที่ยังว่างก่อนคัดลอกลิงก์ ผู้ชมเลื่อนและซูมแผนที่ได้ แต่แก้ไขไม่ได้"
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "กรอกแท็กพันธมิตรทุกรายการ",
             "too_long": "ชื่อพันธมิตรต้องมีไม่เกิน 12 ตัวอักษร",
             "too_long_tag": "แท็กพันธมิตรต้องมีไม่เกิน 4 ตัวอักษร"
-        }
+        },
+        "defaultMapName": "แผนที่ของฉัน",
+        "selectMap": "เลือกแผนที่",
+        "noMaps": "ยังไม่มีแผนที่",
+        "createMap": "สร้างแผนที่",
+        "createMapTitle": "สร้างแผนที่ใหม่",
+        "createMapDescription": "สร้างแผนที่อีกแผนที่ในบัญชีของคุณ แต่ละแผนที่จะมีพันธมิตรและการมอบหมายของตัวเอง",
+        "mapName": "ชื่อแผนที่",
+        "createMapFailed": "สร้างแผนที่ไม่สำเร็จ โปรดลองอีกครั้ง",
+        "mapNotSelected": "เลือกแผนที่ก่อนบันทึกการเปลี่ยนแปลง",
+        "importAlliances": "นำเข้าพันธมิตร",
+        "importAlliancesTitle": "นำเข้าพันธมิตร",
+        "importAlliancesDescription": "เลือกแผนที่ แล้วเลือกพันธมิตรที่ต้องการนำเข้า",
+        "importAlliancesSourceMap": "แผนที่ของคุณ",
+        "importAlliancesChooseMap": "เลือกแผนที่",
+        "importAlliancesChooseMapHint": "เลือกแผนที่ด้านบนเพื่อดูพันธมิตร",
+        "importAlliancesLoading": "กำลังโหลดพันธมิตร…",
+        "importAlliancesLoadFailed": "โหลดพันธมิตรจากแผนที่นั้นไม่สำเร็จ",
+        "importAlliancesNoSourceMaps": "ไม่มีแผนที่อื่นให้นำเข้า",
+        "importAlliancesEmpty": "แผนที่นี้ไม่มีพันธมิตร",
+        "importAlliancesListLabel": "พันธมิตรที่จะนำเข้า",
+        "importAlliancesCapacity": "คุณเพิ่มพันธมิตรในแผนที่นี้ได้อีก {{count}} แห่ง",
+        "importAlliancesAlreadyExists": "อยู่ในแผนที่นี้แล้ว",
+        "importAlliancesButton": "นำเข้าที่เลือก ({{count}})",
+        "importAlliancesSuccess": "นำเข้าเสร็จแล้ว: เพิ่ม {{count}} {{unit}} ในแผนที่นี้",
+        "importAlliancesFailed": "นำเข้าพันธมิตรไม่สำเร็จ",
+        "importAlliancesPartialFailed": "นำเข้าแล้ว {{imported}} จาก {{total}} พันธมิตร ที่เหลือไม่ได้เพิ่ม: {{error}}",
+        "mapSyncDeviceHeading": "แผนที่ในอุปกรณ์นี้",
+        "mapSyncDeviceBadge": "อุปกรณ์นี้",
+        "mapSyncDeviceTitle": "แผนที่ที่บันทึกไว้ในเครื่อง",
+        "mapSyncDeviceDescription": "บันทึกการเปลี่ยนแปลงในเบราว์เซอร์หรืออุปกรณ์นี้",
+        "mapSyncDeviceConsequence": "หากเก็บเวอร์ชันนี้ แผนที่ที่บันทึกไว้ในบัญชีจะถูกเขียนทับ",
+        "mapSyncKeepDevice": "เก็บแผนที่ในอุปกรณ์นี้",
+        "mapSyncAccountHeading": "แผนที่ในบัญชี",
+        "mapSyncAccountBadge": "บันทึกบนคลาวด์แล้ว",
+        "mapSyncAccountTitle": "แผนที่ที่บันทึกไว้ในบัญชี",
+        "mapSyncAccountDescription": "ใช้ได้ในทุกอุปกรณ์ของคุณ",
+        "mapSyncAccountConsequence": "หากเก็บเวอร์ชันนี้ แผนที่ที่บันทึกไว้ในอุปกรณ์นี้จะถูกลบ",
+        "mapSyncKeepAccount": "เก็บแผนที่ในบัญชี",
+        "mapSyncDiscardWarning": "เวอร์ชันที่ไม่ได้เลือกจะถูกลบถาวร",
+        "mapSyncBeforeCreate": "แก้ไขการซิงค์แผนที่ในเครื่องกับบัญชีก่อนสร้างแผนที่อื่น",
+        "shareLinkExplanation": "ทุกคนที่มีลิงก์นี้สามารถดูแผนที่ของคุณได้",
+        "sharePasswordPrompt": "ต้องการเพิ่มรหัสผ่านหรือไม่",
+        "sharePasswordYes": "ใช่",
+        "sharePasswordNo": "ไม่",
+        "sharePasswordLabel": "รหัสผ่านแผนที่",
+        "sharePasswordPlaceholder": "ป้อนรหัสผ่าน",
+        "sharePasswordRequirements": "ใช้ 4–32 อักขระ",
+        "sharePasswordSave": "ตั้งรหัสผ่าน",
+        "sharePasswordSet": "ป้องกันด้วยรหัสผ่าน",
+        "sharePasswordNotSet": "ไม่มีรหัสผ่าน",
+        "sharePasswordSaveFailed": "บันทึกรหัสผ่านแผนที่ไม่สำเร็จ โปรดลองอีกครั้ง",
+        "sharePasswordRemoveFailed": "นำรหัสผ่านแผนที่ออกไม่สำเร็จ โปรดลองอีกครั้ง",
+        "sharePasswordAdd": "เพิ่มรหัสผ่าน",
+        "sharePasswordChange": "เปลี่ยนรหัสผ่าน",
+        "sharePasswordCancel": "ยกเลิกการเปลี่ยนรหัสผ่าน",
+        "sharePasswordUpdate": "อัปเดตรหัสผ่าน",
+        "sharePasswordRemove": "นำรหัสผ่านออก",
+        "sharePasswordRemoveTitle": "นำการป้องกันด้วยรหัสผ่านออกหรือไม่",
+        "sharePasswordRemoveDescription": "ทุกคนที่มีลิงก์แชร์จะดูแผนที่นี้ได้โดยไม่ต้องป้อนรหัสผ่าน",
+        "sharePasswordRemoveConfirm": "นำรหัสผ่านออก",
+        "editShareUrl": "แก้ไข URL",
+        "cancelShareUrlEdit": "กลับไปที่ลิงก์",
+        "confirmShareUrl": "บันทึก URL แชร์",
+        "shareSlugChecking": "กำลังตรวจสอบว่าพร้อมใช้งาน…",
+        "shareSlugTaken": "URL นี้ถูกใช้แล้ว โปรดลอง URL อื่น",
+        "shareSlugInvalid": "ใช้ตัวพิมพ์เล็กหรือเลข 3–30 ตัว และใช้ขีดกลางเดี่ยวได้เฉพาะตรงกลาง",
+        "shareSlugNetworkError": "ตรวจสอบความพร้อมใช้งานไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+        "shareSlugSaveError": "บันทึก URL นี้ไม่สำเร็จ โปรดลองอีกครั้ง",
+        "sharedMapPasswordTitle": "แผนที่นี้มีการป้องกันด้วยรหัสผ่าน",
+        "sharedMapPasswordDescription": "ป้อนรหัสผ่านที่เจ้าของแผนที่ให้ไว้เพื่อดูแผนที่นี้",
+        "sharedMapUnlock": "ปลดล็อกแผนที่",
+        "sharedMapPasswordIncorrect": "รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง",
+        "sharedMapUnlockFailed": "ปลดล็อกแผนที่ไม่สำเร็จ โปรดลองอีกครั้ง"
     }
 }

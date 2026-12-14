@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "저장, 다운로드 또는 공유",
                 "description": "변경 사항을 저장하거나 PNG를 다운로드하고 링크를 공유합니다."
+            },
+            "mapManagement": {
+                "title": "지도 전환 또는 만들기",
+                "description": "계정에서 지도를 선택하거나 새 지도를 만드세요."
+            },
+            "importAlliances": {
+                "title": "동맹 가져오기",
+                "description": "다른 지도에서 선택한 동맹을 현재 지도로 복사합니다.",
+                "unavailable": "동맹을 가져오려면 먼저 다른 지도를 만드세요."
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "가이드 다시 보기",
                 "body": "헤더에서 도움말을 선택한 다음 기능 안내를 선택하거나 지도 전체 둘러보기를 다시 시작하세요."
+            },
+            "mapManagement": {
+                "title": "지도",
+                "body": "지도 선택기로 계정의 지도를 전환하세요. 별도의 동맹과 배정이 있는 지도를 새로 만들려면 지도 만들기를 선택하세요."
+            },
+            "importAlliances": {
+                "title": "다른 지도에서 동맹 가져오기",
+                "body": "동맹 목록에서 동맹 가져오기를 선택하고 원본 지도를 고른 다음 복사할 동맹을 선택하세요. 이미 이 지도에 있는 동맹은 선택할 수 없으며, 가져오기 전에 선택을 해제할 수 있습니다. 가져온 동맹의 태그, 이름, 색상은 유지되지만 지역 배정은 복사되지 않습니다."
+            },
+            "saveChanges": {
+                "title": "변경 사항 저장",
+                "owner": "변경 사항은 계정에 저장됩니다. 지금 저장하려면 저장을 선택하세요.",
+                "guest": "변경 사항은 이 브라우저에 자동 저장됩니다. 지금 저장하려면 저장을 선택하세요."
+            },
+            "downloadMap": {
+                "title": "지도 다운로드",
+                "body": "다운로드를 선택해 지도를 PNG 이미지로 내보내세요.",
+                "bodyViaShare": "화면이 작은 경우 공유를 열고 다운로드를 선택해 PNG 이미지로 내보내세요."
+            },
+            "shareMap": {
+                "title": "지도 공유",
+                "guest": "링크를 공유하려면 계정이 필요합니다. 공유 링크는 다른 사람이 지도를 볼 수만 있고 편집할 수 없는 읽기 전용 페이지를 만듭니다.",
+                "owner": "공유를 열고 URL 편집을 선택해 링크 주소를 맞춤 설정하세요. 3~30자의 영문 소문자 또는 숫자를 사용하고, 중간에 하이픈은 하나씩만 넣으세요. 사용 가능한 주소를 저장한 뒤 링크를 복사하세요. 보는 사람은 지도를 이동하고 확대/축소할 수 있지만 편집할 수는 없습니다."
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "모든 동맹의 태그를 입력하세요.",
             "too_long": "동맹 이름은 12자 이하여야 합니다.",
             "too_long_tag": "동맹 태그는 4자 이하여야 합니다."
-        }
+        },
+        "defaultMapName": "내 지도",
+        "selectMap": "지도 선택",
+        "noMaps": "아직 지도가 없습니다",
+        "createMap": "지도 만들기",
+        "createMapTitle": "지도 만들기",
+        "createMapDescription": "계정에 별도의 지도를 만듭니다. 지도마다 동맹과 배정이 따로 관리됩니다.",
+        "mapName": "지도 이름",
+        "createMapFailed": "지도를 만들지 못했습니다. 다시 시도해 주세요.",
+        "mapNotSelected": "변경 사항을 저장하기 전에 지도를 선택하세요.",
+        "importAlliances": "동맹 가져오기",
+        "importAlliancesTitle": "동맹 가져오기",
+        "importAlliancesDescription": "지도를 선택한 다음 가져올 동맹을 선택하세요.",
+        "importAlliancesSourceMap": "내 지도",
+        "importAlliancesChooseMap": "지도 선택",
+        "importAlliancesChooseMapHint": "위에서 지도를 선택하면 해당 지도의 동맹이 표시됩니다.",
+        "importAlliancesLoading": "동맹 불러오는 중…",
+        "importAlliancesLoadFailed": "해당 지도에서 동맹을 불러오지 못했습니다.",
+        "importAlliancesNoSourceMaps": "가져올 수 있는 다른 지도가 없습니다.",
+        "importAlliancesEmpty": "이 지도에는 동맹이 없습니다.",
+        "importAlliancesListLabel": "가져올 동맹",
+        "importAlliancesCapacity": "이 지도에 동맹을 {{count}}개 더 추가할 수 있습니다.",
+        "importAlliancesAlreadyExists": "이미 이 지도에 있음",
+        "importAlliancesButton": "선택 항목 가져오기 ({{count}})",
+        "importAlliancesSuccess": "가져오기 완료: 이 지도에 {{count}}{{unit}} 추가됨.",
+        "importAlliancesFailed": "동맹을 가져오지 못했습니다.",
+        "importAlliancesPartialFailed": "동맹 {{total}}개 중 {{imported}}개를 가져왔습니다. 나머지는 추가되지 않았습니다: {{error}}",
+        "mapSyncDeviceHeading": "이 기기의 지도",
+        "mapSyncDeviceBadge": "이 기기",
+        "mapSyncDeviceTitle": "기기에 저장된 지도",
+        "mapSyncDeviceDescription": "변경 사항은 이 브라우저/기기에 저장됩니다.",
+        "mapSyncDeviceConsequence": "이 버전을 유지하면 계정에 저장된 지도를 덮어씁니다.",
+        "mapSyncKeepDevice": "이 기기의 지도 유지",
+        "mapSyncAccountHeading": "계정 지도",
+        "mapSyncAccountBadge": "클라우드에 저장됨",
+        "mapSyncAccountTitle": "계정에 저장된 지도",
+        "mapSyncAccountDescription": "모든 기기에서 사용할 수 있습니다.",
+        "mapSyncAccountConsequence": "이 버전을 유지하면 이 기기에 저장된 지도가 삭제됩니다.",
+        "mapSyncKeepAccount": "계정 지도 유지",
+        "mapSyncDiscardWarning": "유지하지 않는 버전은 영구 삭제됩니다.",
+        "mapSyncBeforeCreate": "다른 지도를 만들기 전에 기기와 계정 간 지도 동기화 문제를 해결하세요.",
+        "shareLinkExplanation": "이 링크가 있는 사람은 누구나 지도를 볼 수 있습니다.",
+        "sharePasswordPrompt": "비밀번호를 설정할까요?",
+        "sharePasswordYes": "예",
+        "sharePasswordNo": "아니요",
+        "sharePasswordLabel": "지도 비밀번호",
+        "sharePasswordPlaceholder": "비밀번호 입력",
+        "sharePasswordRequirements": "4~32자로 입력하세요.",
+        "sharePasswordSave": "비밀번호 설정",
+        "sharePasswordSet": "비밀번호로 보호됨",
+        "sharePasswordNotSet": "비밀번호 없음",
+        "sharePasswordSaveFailed": "지도 비밀번호를 저장하지 못했습니다. 다시 시도해 주세요.",
+        "sharePasswordRemoveFailed": "지도 비밀번호를 삭제하지 못했습니다. 다시 시도해 주세요.",
+        "sharePasswordAdd": "비밀번호 추가",
+        "sharePasswordChange": "비밀번호 변경",
+        "sharePasswordCancel": "비밀번호 변경 취소",
+        "sharePasswordUpdate": "비밀번호 업데이트",
+        "sharePasswordRemove": "비밀번호 삭제",
+        "sharePasswordRemoveTitle": "비밀번호 보호를 해제할까요?",
+        "sharePasswordRemoveDescription": "공유 링크가 있는 사람은 비밀번호 없이 이 지도를 볼 수 있습니다.",
+        "sharePasswordRemoveConfirm": "비밀번호 삭제",
+        "editShareUrl": "공유 URL 편집",
+        "cancelShareUrlEdit": "링크로 돌아가기",
+        "confirmShareUrl": "공유 URL 저장",
+        "shareSlugChecking": "사용 가능 여부 확인 중…",
+        "shareSlugTaken": "이 URL은 이미 사용 중입니다. 다른 URL을 입력하세요.",
+        "shareSlugInvalid": "3~30자의 영문 소문자 또는 숫자를 사용하고, 중간에 하이픈은 하나씩만 넣으세요.",
+        "shareSlugNetworkError": "사용 가능 여부를 확인하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+        "shareSlugSaveError": "이 URL을 저장하지 못했습니다. 다시 시도해 주세요.",
+        "sharedMapPasswordTitle": "이 지도는 비밀번호로 보호됩니다",
+        "sharedMapPasswordDescription": "지도를 보려면 소유자가 알려 준 비밀번호를 입력하세요.",
+        "sharedMapUnlock": "지도 잠금 해제",
+        "sharedMapPasswordIncorrect": "비밀번호가 올바르지 않습니다. 다시 시도하세요.",
+        "sharedMapUnlockFailed": "지도의 잠금을 해제하지 못했습니다. 다시 시도해 주세요."
     }
 }

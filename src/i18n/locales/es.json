@@ -1904,6 +1904,15 @@
             "saveShare": {
                 "title": "Guardar, descargar o compartir",
                 "description": "Guarda los cambios, descarga un PNG o comparte un enlace."
+            },
+            "mapManagement": {
+                "title": "Cambiar o crear mapas",
+                "description": "Elige un mapa de tu cuenta o crea otro."
+            },
+            "importAlliances": {
+                "title": "Importar alianzas",
+                "description": "Copia alianzas seleccionadas desde otro mapa.",
+                "unavailable": "Crea otro mapa para importar sus alianzas."
             }
         },
         "prompt": {
@@ -1972,6 +1981,29 @@
             "restartTutorial": {
                 "title": "Repetir el recorrido",
                 "body": "Elige «Ayuda» en la cabecera y selecciona un tutorial de función o vuelve a hacer el recorrido completo."
+            },
+            "mapManagement": {
+                "title": "Tus mapas",
+                "body": "Usa el selector para cambiar de mapa. Selecciona Crear mapa para iniciar uno independiente con sus propias alianzas y asignaciones."
+            },
+            "importAlliances": {
+                "title": "Importar alianzas",
+                "body": "Selecciona Importar alianzas, elige un mapa origen y marca las alianzas que quieras copiar. Las alianzas ya presentes no están disponibles y puedes desmarcarlas antes de importar. Se conservan sus etiquetas, nombres y colores; las asignaciones no."
+            },
+            "saveChanges": {
+                "title": "Guardar cambios",
+                "owner": "Los cambios se guardan en tu cuenta. Selecciona Guardar.",
+                "guest": "Los cambios se guardan automáticamente en este navegador."
+            },
+            "downloadMap": {
+                "title": "Descargar mapa",
+                "body": "Selecciona Descargar para exportar el mapa como PNG.",
+                "bodyViaShare": "En pantallas pequeñas, abre Compartir y selecciona Descargar."
+            },
+            "shareMap": {
+                "title": "Compartir mapa",
+                "guest": "Compartir requiere una cuenta y crea una página de solo lectura.",
+                "owner": "Abre Compartir y selecciona Editar enlace para personalizarlo. Usa 3–30 letras minúsculas o números, con guiones simples internos, y guarda un enlace disponible. Los visitantes pueden navegar y ampliar, pero no editar."
             }
         },
         "addAllianceGuide": {
@@ -2069,6 +2101,79 @@
             "required_tag": "Introduce una etiqueta para cada alianza.",
             "too_long": "Los nombres de las alianzas deben tener 12 caracteres o menos.",
             "too_long_tag": "Las etiquetas de las alianzas deben tener 4 caracteres o menos."
-        }
+        },
+        "defaultMapName": "Mi mapa",
+        "selectMap": "Seleccionar mapa",
+        "noMaps": "Aún no hay mapas",
+        "createMap": "Crear mapa",
+        "createMapTitle": "Crear un mapa",
+        "createMapDescription": "Crea otro mapa en tu cuenta. Cada mapa tiene sus propios aliados y asignaciones.",
+        "mapName": "Nombre del mapa",
+        "createMapFailed": "No se pudo crear el mapa. Inténtalo de nuevo.",
+        "mapNotSelected": "Selecciona un mapa antes de guardar.",
+        "importAlliances": "Importar alianzas",
+        "importAlliancesTitle": "Importar alianza",
+        "importAlliancesDescription": "Elige un mapa y selecciona las alianzas que quieres importar.",
+        "importAlliancesSourceMap": "Tus mapas",
+        "importAlliancesChooseMap": "Elegir mapa",
+        "importAlliancesChooseMapHint": "Selecciona uno de tus mapas para ver sus alianzas.",
+        "importAlliancesLoading": "Cargando alianzas…",
+        "importAlliancesLoadFailed": "No se pudieron cargar las alianzas de ese mapa.",
+        "importAlliancesNoSourceMaps": "No hay otros mapas desde los que importar.",
+        "importAlliancesEmpty": "Este mapa no contiene alianzas.",
+        "importAlliancesListLabel": "Alianzas por importar",
+        "importAlliancesCapacity": "Puedes añadir hasta {{count}} alianzas más.",
+        "importAlliancesAlreadyExists": "Ya está en este mapa",
+        "importAlliancesButton": "Importar seleccionadas ({{count}})",
+        "importAlliancesSuccess": "Importación completa: se añadieron {{count}} {{unit}}.",
+        "importAlliancesFailed": "No se pudo importar la alianza.",
+        "importAlliancesPartialFailed": "Se importaron {{imported}} de {{total}} alianzas. Las restantes no se añadieron: {{error}}",
+        "mapSyncDeviceHeading": "Mapa en este dispositivo",
+        "mapSyncDeviceBadge": "Este dispositivo",
+        "mapSyncDeviceTitle": "Tu mapa guardado localmente",
+        "mapSyncDeviceDescription": "Cambios guardados en este navegador o dispositivo.",
+        "mapSyncDeviceConsequence": "Esta versión reemplazará el mapa de tu cuenta.",
+        "mapSyncKeepDevice": "Conservar mapa del dispositivo",
+        "mapSyncAccountHeading": "Mapa de la cuenta",
+        "mapSyncAccountBadge": "Guardado en la nube",
+        "mapSyncAccountTitle": "Mapa guardado de tu cuenta",
+        "mapSyncAccountDescription": "Disponible en todos tus dispositivos.",
+        "mapSyncAccountConsequence": "Esta versión eliminará el mapa guardado en este dispositivo.",
+        "mapSyncKeepAccount": "Conservar mapa de la cuenta",
+        "mapSyncDiscardWarning": "La versión que no elijas se eliminará definitivamente.",
+        "mapSyncBeforeCreate": "Resuelve la sincronización antes de crear otro mapa.",
+        "shareLinkExplanation": "Cualquiera con este enlace puede ver tu mapa.",
+        "sharePasswordPrompt": "¿Quieres añadir una contraseña?",
+        "sharePasswordYes": "Sí",
+        "sharePasswordNo": "No",
+        "sharePasswordLabel": "Contraseña del mapa",
+        "sharePasswordPlaceholder": "Introduce una contraseña",
+        "sharePasswordRequirements": "Usa entre 4 y 32 caracteres.",
+        "sharePasswordSave": "Establecer contraseña",
+        "sharePasswordSet": "Protegido por contraseña",
+        "sharePasswordNotSet": "Sin contraseña",
+        "sharePasswordSaveFailed": "No se pudo guardar la contraseña del mapa.",
+        "sharePasswordRemoveFailed": "No se pudo quitar la contraseña del mapa.",
+        "sharePasswordAdd": "Añadir contraseña",
+        "sharePasswordChange": "Cambiar contraseña",
+        "sharePasswordCancel": "Cancelar cambio",
+        "sharePasswordUpdate": "Actualizar contraseña",
+        "sharePasswordRemove": "Quitar contraseña",
+        "sharePasswordRemoveTitle": "¿Quitar la protección?",
+        "sharePasswordRemoveDescription": "Cualquiera con el enlace podrá ver el mapa sin contraseña.",
+        "sharePasswordRemoveConfirm": "Quitar contraseña",
+        "editShareUrl": "EDITAR ENLACE",
+        "cancelShareUrlEdit": "VOLVER AL ENLACE",
+        "confirmShareUrl": "Guardar enlace",
+        "shareSlugChecking": "Comprobando disponibilidad…",
+        "shareSlugTaken": "Este enlace ya está en uso. Prueba otro.",
+        "shareSlugInvalid": "Usa 3–30 letras minúsculas o números, con guiones simples internos.",
+        "shareSlugNetworkError": "No se pudo comprobar la disponibilidad.",
+        "shareSlugSaveError": "No se pudo guardar este enlace.",
+        "sharedMapPasswordTitle": "Este mapa está protegido",
+        "sharedMapPasswordDescription": "Introduce la contraseña facilitada por el propietario.",
+        "sharedMapUnlock": "Abrir mapa",
+        "sharedMapPasswordIncorrect": "La contraseña no es correcta.",
+        "sharedMapUnlockFailed": "No se pudo abrir el mapa."
     }
 }

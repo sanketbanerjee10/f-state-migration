@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "Lưu, tải xuống hoặc chia sẻ",
                 "description": "Lưu thay đổi, tải PNG hoặc chia sẻ liên kết."
+            },
+            "mapManagement": {
+                "title": "Chuyển đổi hoặc tạo bản đồ",
+                "description": "Chọn bản đồ trong tài khoản hoặc tạo bản đồ khác."
+            },
+            "importAlliances": {
+                "title": "Nhập liên minh",
+                "description": "Sao chép các liên minh đã chọn từ bản đồ khác vào đây.",
+                "unavailable": "Hãy tạo bản đồ khác trước khi nhập liên minh."
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "Xem lại hướng dẫn",
                 "body": "Chọn Trợ giúp ở đầu trang, sau đó chọn hướng dẫn tính năng hoặc xem lại toàn bộ bản đồ."
+            },
+            "mapManagement": {
+                "title": "Bản đồ của bạn",
+                "body": "Dùng bộ chọn bản đồ để chuyển giữa các bản đồ trong tài khoản. Chọn Tạo bản đồ để bắt đầu một bản đồ riêng với các liên minh và phân công riêng."
+            },
+            "importAlliances": {
+                "title": "Nhập liên minh từ bản đồ khác",
+                "body": "Trong danh sách liên minh, chọn Nhập liên minh, chọn bản đồ nguồn rồi chọn liên minh cần sao chép. Liên minh đã có trên bản đồ này sẽ không khả dụng; bạn có thể bỏ chọn trước khi nhập. Liên minh được nhập vẫn giữ thẻ, tên và màu; phân công khu vực sẽ không được sao chép."
+            },
+            "saveChanges": {
+                "title": "Lưu thay đổi",
+                "owner": "Thay đổi được lưu vào tài khoản. Chọn Lưu để lưu ngay.",
+                "guest": "Thay đổi được tự động lưu trong trình duyệt này. Chọn Lưu để lưu ngay."
+            },
+            "downloadMap": {
+                "title": "Tải bản đồ xuống",
+                "body": "Chọn Tải xuống để xuất bản đồ thành ảnh PNG.",
+                "bodyViaShare": "Trên màn hình nhỏ, mở Chia sẻ rồi chọn Tải xuống để xuất ảnh PNG."
+            },
+            "shareMap": {
+                "title": "Chia sẻ bản đồ",
+                "guest": "Cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ đọc để người khác xem nhưng không chỉnh sửa.",
+                "owner": "Mở Chia sẻ và chọn Sửa URL để tùy chỉnh phần cuối liên kết. Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa. Lưu phần cuối còn khả dụng trước khi sao chép liên kết. Người xem có thể di chuyển và phóng to bản đồ nhưng không thể chỉnh sửa."
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "Nhập thẻ cho mọi liên minh.",
             "too_long": "Tên liên minh tối đa 12 ký tự.",
             "too_long_tag": "Thẻ liên minh tối đa 4 ký tự."
-        }
+        },
+        "defaultMapName": "Bản đồ của tôi",
+        "selectMap": "Chọn bản đồ",
+        "noMaps": "Chưa có bản đồ nào",
+        "createMap": "Tạo bản đồ",
+        "createMapTitle": "Tạo bản đồ",
+        "createMapDescription": "Tạo thêm bản đồ trong tài khoản của bạn. Mỗi bản đồ có các liên minh và phân công riêng.",
+        "mapName": "Tên bản đồ",
+        "createMapFailed": "Không thể tạo bản đồ. Vui lòng thử lại.",
+        "mapNotSelected": "Vui lòng chọn bản đồ trước khi lưu thay đổi.",
+        "importAlliances": "Nhập liên minh",
+        "importAlliancesTitle": "Nhập liên minh",
+        "importAlliancesDescription": "Chọn bản đồ, sau đó chọn các liên minh cần nhập.",
+        "importAlliancesSourceMap": "Bản đồ của bạn",
+        "importAlliancesChooseMap": "Chọn bản đồ",
+        "importAlliancesChooseMapHint": "Chọn một bản đồ ở trên để xem các liên minh trong đó.",
+        "importAlliancesLoading": "Đang tải liên minh…",
+        "importAlliancesLoadFailed": "Không thể tải liên minh từ bản đồ đó.",
+        "importAlliancesNoSourceMaps": "Không có bản đồ nào khác để nhập.",
+        "importAlliancesEmpty": "Bản đồ này không có liên minh nào.",
+        "importAlliancesListLabel": "Các liên minh cần nhập",
+        "importAlliancesCapacity": "Bạn có thể thêm tối đa {{count}} liên minh vào bản đồ này.",
+        "importAlliancesAlreadyExists": "Đã có trên bản đồ này",
+        "importAlliancesButton": "Nhập mục đã chọn ({{count}})",
+        "importAlliancesSuccess": "Đã nhập xong: thêm {{count}} {{unit}} vào bản đồ này.",
+        "importAlliancesFailed": "Không thể nhập liên minh.",
+        "importAlliancesPartialFailed": "Đã nhập {{imported}}/{{total}} liên minh. Không thể thêm số còn lại: {{error}}",
+        "mapSyncDeviceHeading": "Bản đồ trên thiết bị này",
+        "mapSyncDeviceBadge": "Thiết bị này",
+        "mapSyncDeviceTitle": "Bản đồ đã lưu trên thiết bị",
+        "mapSyncDeviceDescription": "Các thay đổi được lưu trong trình duyệt/thiết bị này.",
+        "mapSyncDeviceConsequence": "Giữ phiên bản này sẽ ghi đè bản đồ đã lưu trong tài khoản.",
+        "mapSyncKeepDevice": "Giữ bản đồ trên thiết bị này",
+        "mapSyncAccountHeading": "Bản đồ trong tài khoản",
+        "mapSyncAccountBadge": "Đã lưu trên đám mây",
+        "mapSyncAccountTitle": "Bản đồ đã lưu trong tài khoản",
+        "mapSyncAccountDescription": "Có thể dùng trên mọi thiết bị của bạn.",
+        "mapSyncAccountConsequence": "Giữ phiên bản này sẽ xóa bản đồ đã lưu trên thiết bị.",
+        "mapSyncKeepAccount": "Giữ bản đồ trong tài khoản",
+        "mapSyncDiscardWarning": "Phiên bản không được giữ sẽ bị xóa vĩnh viễn.",
+        "mapSyncBeforeCreate": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và trong tài khoản trước khi tạo bản đồ khác.",
+        "shareLinkExplanation": "Bất kỳ ai có liên kết này đều có thể xem bản đồ của bạn.",
+        "sharePasswordPrompt": "Bạn có muốn thêm mật khẩu không?",
+        "sharePasswordYes": "Có",
+        "sharePasswordNo": "Không",
+        "sharePasswordLabel": "Mật khẩu bản đồ",
+        "sharePasswordPlaceholder": "Nhập mật khẩu",
+        "sharePasswordRequirements": "Dùng từ 4–32 ký tự.",
+        "sharePasswordSave": "Đặt mật khẩu",
+        "sharePasswordSet": "Đã đặt mật khẩu",
+        "sharePasswordNotSet": "Chưa đặt mật khẩu",
+        "sharePasswordSaveFailed": "Không thể lưu mật khẩu bản đồ. Vui lòng thử lại.",
+        "sharePasswordRemoveFailed": "Không thể xóa mật khẩu bản đồ. Vui lòng thử lại.",
+        "sharePasswordAdd": "Thêm mật khẩu",
+        "sharePasswordChange": "Đổi mật khẩu",
+        "sharePasswordCancel": "Hủy đổi mật khẩu",
+        "sharePasswordUpdate": "Cập nhật mật khẩu",
+        "sharePasswordRemove": "Xóa mật khẩu",
+        "sharePasswordRemoveTitle": "Xóa bảo vệ bằng mật khẩu?",
+        "sharePasswordRemoveDescription": "Bất kỳ ai có liên kết chia sẻ đều có thể xem bản đồ này mà không cần nhập mật khẩu.",
+        "sharePasswordRemoveConfirm": "Xóa mật khẩu",
+        "editShareUrl": "SỬA URL",
+        "cancelShareUrlEdit": "QUAY LẠI LIÊN KẾT",
+        "confirmShareUrl": "Lưu URL chia sẻ",
+        "shareSlugChecking": "Đang kiểm tra tính khả dụng…",
+        "shareSlugTaken": "URL này đã được dùng. Hãy thử URL khác.",
+        "shareSlugInvalid": "Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa.",
+        "shareSlugNetworkError": "Không thể kiểm tra tính khả dụng. Hãy kiểm tra kết nối rồi thử lại.",
+        "shareSlugSaveError": "Không thể lưu URL này. Vui lòng thử lại.",
+        "sharedMapPasswordTitle": "Bản đồ này được bảo vệ bằng mật khẩu",
+        "sharedMapPasswordDescription": "Nhập mật khẩu do chủ bản đồ cung cấp để xem bản đồ này.",
+        "sharedMapUnlock": "Mở khóa bản đồ",
+        "sharedMapPasswordIncorrect": "Mật khẩu không đúng. Hãy thử lại.",
+        "sharedMapUnlockFailed": "Không thể mở khóa bản đồ. Vui lòng thử lại."
     }
 }

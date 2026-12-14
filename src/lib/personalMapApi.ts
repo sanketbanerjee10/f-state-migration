@@ -1,5 +1,8 @@
 import { customFetch } from '@/lib/api-client/custom-fetch';
 
+export const MIN_PERSONAL_MAP_SHARE_PASSWORD_LENGTH = 4;
+export const MAX_PERSONAL_MAP_SHARE_PASSWORD_LENGTH = 32;
+
 export interface PersonalMapAlliance {
   id: string;
   tag: string;
@@ -26,6 +29,7 @@ export interface PersonalMapSummary {
   createdAt: string;
   updatedAt: string;
   shareSlug: string | null;
+  passwordProtected: boolean;
 }
 
 export interface PersonalMapData {
@@ -39,6 +43,7 @@ export interface PersonalMapData {
   finalAssignments: PersonalMapAssignment[];
   shareToken: string | null;
   shareSlug?: string | null;
+  passwordProtected: boolean;
 }
 
 export interface PersonalMapRegistrationData {
@@ -64,7 +69,10 @@ export function createPersonalMapRegistrationData(map: PersonalMapData): Persona
   };
 }
 
-export type SharedPersonalMapData = Omit<PersonalMapData, 'shareToken' | 'shareSlug'>;
+export type SharedPersonalMapData = Omit<
+  PersonalMapData,
+  'shareToken' | 'shareSlug' | 'passwordProtected'
+>;
 
 export interface NoPersonalMap {
   exists: false;
@@ -132,6 +140,7 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
     || !isOptionalString(value.updatedAt)
     || !isOptionalString(value.shareToken)
     || !isOptionalString(value.shareSlug)
+    || (value.passwordProtected !== undefined && typeof value.passwordProtected !== 'boolean')
   ) {
     throw new Error('The personal map response is invalid.');
   }
@@ -145,6 +154,7 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
     initialAssignments: parsePersonalMapAssignments(value.initialAssignments),
     finalAssignments: parsePersonalMapAssignments(value.finalAssignments),
     shareToken: typeof value.shareToken === 'string' ? value.shareToken : null,
+    passwordProtected: value.passwordProtected === true,
     ...(value.shareSlug !== undefined
       ? { shareSlug: typeof value.shareSlug === 'string' ? value.shareSlug : null }
       : {}),
@@ -152,16 +162,27 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
 }
 
 export function parseSharedPersonalMapResponse(value: unknown): SharedPersonalMapData {
-  if (!isRecord(value) || 'shareToken' in value || 'shareSlug' in value) {
+  if (
+    !isRecord(value)
+    || 'shareToken' in value
+    || 'shareSlug' in value
+    || 'passwordProtected' in value
+  ) {
     throw new Error('The shared personal map response is invalid.');
   }
   const parsed = parsePersonalMapResponse({
     ...value,
     exists: true,
     shareToken: null,
+    passwordProtected: false,
   });
   if (!parsed.exists) throw new Error('The shared personal map response is invalid.');
-  const { shareToken: _shareToken, shareSlug: _shareSlug, ...map } = parsed;
+  const {
+    shareToken: _shareToken,
+    shareSlug: _shareSlug,
+    passwordProtected: _passwordProtected,
+    ...map
+  } = parsed;
   return map;
 }
 
@@ -177,6 +198,7 @@ export function parsePersonalMapListResponse(value: unknown): PersonalMapSummary
       || typeof item.createdAt !== 'string'
       || typeof item.updatedAt !== 'string'
       || !isOptionalString(item.shareSlug)
+      || typeof item.passwordProtected !== 'boolean'
     ) {
       throw new Error('The personal map list contains invalid map data.');
     }
@@ -186,6 +208,7 @@ export function parsePersonalMapListResponse(value: unknown): PersonalMapSummary
       createdAt: item.createdAt,
       updatedAt: item.updatedAt,
       shareSlug: typeof item.shareSlug === 'string' ? item.shareSlug : null,
+      passwordProtected: item.passwordProtected,
     };
   });
 }
@@ -286,6 +309,44 @@ export function updatePersonalMapShareSlug(mapId: string, slug: string): Promise
     method: 'PUT',
     body: JSON.stringify({ slug }),
   });
+}
+
+async function requestSharePasswordState(path: string, options: RequestInit): Promise<boolean> {
+  const value = await customFetch<unknown>(path, {
+    ...options,
+    responseType: 'json',
+  });
+  if (!isRecord(value) || typeof value.passwordProtected !== 'boolean') {
+    throw new Error('The personal map password response is invalid.');
+  }
+  return value.passwordProtected;
+}
+
+export function setPersonalMapSharePassword(mapId: string, password: string): Promise<boolean> {
+  return requestSharePasswordState(`/api/map/${encodeURIComponent(mapId)}/password`, {
+    method: 'PUT',
+    body: JSON.stringify({ password }),
+  });
+}
+
+export function removePersonalMapSharePassword(mapId: string): Promise<boolean> {
+  return requestSharePasswordState(`/api/map/${encodeURIComponent(mapId)}/password`, {
+    method: 'DELETE',
+  });
+}
+
+export async function unlockSharedPersonalMap(reference: string, password: string): Promise<void> {
+  const value = await customFetch<unknown>(
+    `/api/map/shared/${encodeURIComponent(reference)}/unlock`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ password }),
+      responseType: 'json',
+    },
+  );
+  if (!isRecord(value) || value.unlocked !== true) {
+    throw new Error('The shared map unlock response is invalid.');
+  }
 }
 
 export async function rotatePersonalMapShareToken(mapId: string): Promise<string> {

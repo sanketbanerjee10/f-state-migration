@@ -1904,6 +1904,15 @@
             "saveShare": {
                 "title": "Enregistrer, télécharger ou partager",
                 "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien."
+            },
+            "mapManagement": {
+                "title": "Changer ou créer une carte",
+                "description": "Choisissez une carte de votre compte ou créez-en une autre."
+            },
+            "importAlliances": {
+                "title": "Importer des alliances",
+                "description": "Copiez des alliances sélectionnées depuis une autre carte.",
+                "unavailable": "Créez d’abord une autre carte pour importer ses alliances."
             }
         },
         "prompt": {
@@ -1972,6 +1981,29 @@
             "restartTutorial": {
                 "title": "Refaire la visite",
                 "body": "Choisissez « Aide » dans l'en-tête, puis un tutoriel ou la visite complète de la carte."
+            },
+            "mapManagement": {
+                "title": "Vos cartes",
+                "body": "Utilisez le sélecteur pour changer de carte. Sélectionnez Créer une carte pour commencer une carte indépendante avec ses propres alliances et affectations."
+            },
+            "importAlliances": {
+                "title": "Importer des alliances",
+                "body": "Sélectionnez Importer des alliances, choisissez une carte source, puis les alliances à copier. Celles déjà présentes sont indisponibles. Vous pouvez les décocher avant l’import. Les codes, noms et couleurs sont conservés ; les affectations ne le sont pas."
+            },
+            "saveChanges": {
+                "title": "Enregistrer les changements",
+                "owner": "Les changements sont enregistrés dans votre compte. Sélectionnez Enregistrer.",
+                "guest": "Les changements sont enregistrés automatiquement dans ce navigateur."
+            },
+            "downloadMap": {
+                "title": "Télécharger une carte",
+                "body": "Sélectionnez Télécharger pour exporter la carte en PNG.",
+                "bodyViaShare": "Sur petit écran, ouvrez Partager puis Télécharger."
+            },
+            "shareMap": {
+                "title": "Partager une carte",
+                "guest": "Le partage nécessite un compte et crée une page en lecture seule.",
+                "owner": "Ouvrez Partager puis Modifier le lien pour personnaliser l’adresse. Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes, puis enregistrez une adresse disponible. Les visiteurs peuvent naviguer mais pas modifier."
             }
         },
         "addAllianceGuide": {
@@ -2069,6 +2101,79 @@
             "required_tag": "Saisissez un tag pour chaque alliance.",
             "too_long": "Les noms d'alliance doivent comporter 12 caractères ou moins.",
             "too_long_tag": "Les tags d'alliance doivent comporter 4 caractères ou moins."
-        }
+        },
+        "defaultMapName": "Ma carte",
+        "selectMap": "Sélectionner une carte",
+        "noMaps": "Aucune carte",
+        "createMap": "Créer une carte",
+        "createMapTitle": "Créer une carte",
+        "createMapDescription": "Créez une autre carte dans votre compte. Chaque carte possède ses alliances et affectations.",
+        "mapName": "Nom de la carte",
+        "createMapFailed": "Impossible de créer la carte. Réessayez.",
+        "mapNotSelected": "Sélectionnez une carte avant d’enregistrer.",
+        "importAlliances": "Importer des alliances",
+        "importAlliancesTitle": "Importer une alliance",
+        "importAlliancesDescription": "Choisissez une carte, puis les alliances à importer.",
+        "importAlliancesSourceMap": "Vos cartes",
+        "importAlliancesChooseMap": "Choisir une carte",
+        "importAlliancesChooseMapHint": "Sélectionnez une carte pour voir ses alliances.",
+        "importAlliancesLoading": "Chargement des alliances…",
+        "importAlliancesLoadFailed": "Impossible de charger les alliances de cette carte.",
+        "importAlliancesNoSourceMaps": "Aucune autre carte depuis laquelle importer.",
+        "importAlliancesEmpty": "Cette carte ne contient aucune alliance.",
+        "importAlliancesListLabel": "Alliances à importer",
+        "importAlliancesCapacity": "Vous pouvez ajouter jusqu’à {{count}} alliances.",
+        "importAlliancesAlreadyExists": "Déjà sur cette carte",
+        "importAlliancesButton": "Importer la sélection ({{count}})",
+        "importAlliancesSuccess": "Import terminé : {{count}} {{unit}} ajoutée(s).",
+        "importAlliancesFailed": "Impossible d’importer l’alliance.",
+        "importAlliancesPartialFailed": "{{imported}} alliances sur {{total}} importées. Les autres n’ont pas été ajoutées : {{error}}",
+        "mapSyncDeviceHeading": "Carte sur cet appareil",
+        "mapSyncDeviceBadge": "Cet appareil",
+        "mapSyncDeviceTitle": "Votre carte locale",
+        "mapSyncDeviceDescription": "Modifications enregistrées dans ce navigateur/appareil.",
+        "mapSyncDeviceConsequence": "Cette version remplacera la carte enregistrée dans votre compte.",
+        "mapSyncKeepDevice": "Conserver la carte de l’appareil",
+        "mapSyncAccountHeading": "Carte du compte",
+        "mapSyncAccountBadge": "Enregistrée dans le cloud",
+        "mapSyncAccountTitle": "Carte enregistrée du compte",
+        "mapSyncAccountDescription": "Disponible sur tous vos appareils.",
+        "mapSyncAccountConsequence": "Cette version supprimera la carte enregistrée sur cet appareil.",
+        "mapSyncKeepAccount": "Conserver la carte du compte",
+        "mapSyncDiscardWarning": "La version non conservée sera supprimée définitivement.",
+        "mapSyncBeforeCreate": "Résolvez la synchronisation avant de créer une autre carte.",
+        "shareLinkExplanation": "Toute personne disposant de ce lien peut voir votre carte.",
+        "sharePasswordPrompt": "Ajouter un mot de passe ?",
+        "sharePasswordYes": "Oui",
+        "sharePasswordNo": "Non",
+        "sharePasswordLabel": "Mot de passe de la carte",
+        "sharePasswordPlaceholder": "Saisissez un mot de passe",
+        "sharePasswordRequirements": "Utilisez 4 à 32 caractères.",
+        "sharePasswordSave": "Définir le mot de passe",
+        "sharePasswordSet": "Protégée par mot de passe",
+        "sharePasswordNotSet": "Sans mot de passe",
+        "sharePasswordSaveFailed": "Impossible d’enregistrer le mot de passe.",
+        "sharePasswordRemoveFailed": "Impossible de supprimer le mot de passe.",
+        "sharePasswordAdd": "Ajouter un mot de passe",
+        "sharePasswordChange": "Changer le mot de passe",
+        "sharePasswordCancel": "Annuler la modification",
+        "sharePasswordUpdate": "Mettre à jour",
+        "sharePasswordRemove": "Supprimer le mot de passe",
+        "sharePasswordRemoveTitle": "Supprimer la protection ?",
+        "sharePasswordRemoveDescription": "Toute personne ayant le lien pourra voir la carte sans mot de passe.",
+        "sharePasswordRemoveConfirm": "Supprimer le mot de passe",
+        "editShareUrl": "MODIFIER LE LIEN",
+        "cancelShareUrlEdit": "RETOUR AU LIEN",
+        "confirmShareUrl": "Enregistrer le lien",
+        "shareSlugChecking": "Vérification…",
+        "shareSlugTaken": "Ce lien est déjà utilisé. Essayez-en un autre.",
+        "shareSlugInvalid": "Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes.",
+        "shareSlugNetworkError": "Impossible de vérifier la disponibilité.",
+        "shareSlugSaveError": "Impossible d’enregistrer ce lien.",
+        "sharedMapPasswordTitle": "Cette carte est protégée",
+        "sharedMapPasswordDescription": "Saisissez le mot de passe donné par le propriétaire.",
+        "sharedMapUnlock": "Déverrouiller",
+        "sharedMapPasswordIncorrect": "Mot de passe incorrect.",
+        "sharedMapUnlockFailed": "Impossible de déverrouiller la carte."
     }
 }

@@ -15,6 +15,7 @@ export function createEmptyLocalPersonalMap(): PersonalMapData {
     initialAssignments: [],
     finalAssignments: [],
     shareToken: null,
+    passwordProtected: false,
   };
 }
 

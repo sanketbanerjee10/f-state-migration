@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { LockKeyhole } from 'lucide-react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,9 +19,21 @@ import { InteractiveMapEditor } from '@/components/interactive-map/InteractiveMa
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
 import { PageLoader } from '@/components/PageLoader';
-import { getSharedPersonalMap } from '@/lib/personalMapApi';
+import { ApiError } from '@/lib/api-client/custom-fetch';
+import {
+  getSharedPersonalMap,
+  MAX_PERSONAL_MAP_SHARE_PASSWORD_LENGTH,
+  unlockSharedPersonalMap,
+} from '@/lib/personalMapApi';
 
 const SHARED_MAP_QUERY_KEY = ['shared-personal-map'] as const;
+
+function getApiErrorCode(error: unknown): string | null {
+  if (!(error instanceof ApiError)) return null;
+  const { data } = error;
+  if (!data || typeof data !== 'object' || !('code' in data)) return null;
+  return typeof data.code === 'string' ? data.code : null;
+}
 
 export function SharedPersonalMapPage() {
   const { t } = useTranslation();
@@ -29,6 +42,9 @@ export function SharedPersonalMapPage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
   const exportCanvasRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
+  const [unlockPassword, setUnlockPassword] = useState('');
+  const [unlockError, setUnlockError] = useState<string | null>(null);
+  const [unlockBusy, setUnlockBusy] = useState(false);
   const query = useQuery({
     queryKey: [...SHARED_MAP_QUERY_KEY, token],
     queryFn: ({ signal }) => getSharedPersonalMap(token ?? '', signal),
@@ -55,7 +71,82 @@ export function SharedPersonalMapPage() {
     };
   }, []);
 
+  const submitUnlock = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!token || !unlockPassword || unlockBusy) return;
+    setUnlockBusy(true);
+    setUnlockError(null);
+    try {
+      await unlockSharedPersonalMap(token, unlockPassword);
+      setUnlockPassword('');
+      const result = await query.refetch();
+      if (result.isError) throw result.error;
+    } catch (error) {
+      if (getApiErrorCode(error) === 'invalid_password') {
+        setUnlockError(t('personalMap.sharedMapPasswordIncorrect'));
+      } else {
+        console.error('Unable to unlock the shared personal map.', error);
+        setUnlockError(t('personalMap.sharedMapUnlockFailed'));
+      }
+    } finally {
+      setUnlockBusy(false);
+    }
+  };
+
   if (query.isPending) return <PageLoader />;
+  const passwordRequired = query.isError
+    && getApiErrorCode(query.error) === 'map_password_required';
+  if (passwordRequired) {
+    return (
+      <main className="shared-map-password-page">
+        <Link
+          href="/map"
+          className="button button-secondary language-selector-companion interactive-map-back shared-map-back"
+          aria-label={t('common.actions.back')}
+          title={t('common.actions.back')}
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+        </Link>
+        <div className="public-map-language">
+          <LanguageSelector />
+        </div>
+        <section className="shared-map-password-card" aria-labelledby="shared-map-password-title">
+          <div className="shared-map-password-icon" aria-hidden="true">
+            <LockKeyhole size={24} />
+          </div>
+          <h1 id="shared-map-password-title">{t('personalMap.sharedMapPasswordTitle')}</h1>
+          <p>{t('personalMap.sharedMapPasswordDescription')}</p>
+          <form onSubmit={(event) => { void submitUnlock(event); }}>
+            <label htmlFor="shared-map-password">{t('personalMap.sharePasswordLabel')}</label>
+            <input
+              id="shared-map-password"
+              type="password"
+              autoComplete="current-password"
+              maxLength={MAX_PERSONAL_MAP_SHARE_PASSWORD_LENGTH}
+              required
+              value={unlockPassword}
+              onChange={(event) => {
+                setUnlockPassword(event.currentTarget.value);
+                setUnlockError(null);
+              }}
+              aria-invalid={Boolean(unlockError)}
+              aria-describedby={unlockError ? 'shared-map-password-error' : undefined}
+            />
+            {unlockError && (
+              <p id="shared-map-password-error" className="personal-map-form-error" role="alert">
+                {unlockError}
+              </p>
+            )}
+            <button type="submit" className="button button-primary" disabled={unlockBusy || !unlockPassword}>
+              {unlockBusy
+                ? t('common.actions.loading')
+                : t('personalMap.sharedMapUnlock')}
+            </button>
+          </form>
+        </section>
+      </main>
+    );
+  }
   if (query.isError || !query.data) {
     return (
       <main className="not-found-page shared-map-unavailable-page" data-testid="shared-map-unavailable-page">
@@ -161,7 +252,7 @@ export function SharedPersonalMapPage() {
       </div>
       <InteractiveMapEditor
         readOnly
-        personalMap={{ ...query.data, shareToken: null }}
+        personalMap={{ ...query.data, shareToken: null, passwordProtected: false }}
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}

@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "保存、下载或分享",
                 "description": "保存更改、下载 PNG 或分享链接。"
+            },
+            "mapManagement": {
+                "title": "切换或创建地图",
+                "description": "从账号中选择地图，或创建新地图。"
+            },
+            "importAlliances": {
+                "title": "导入同盟",
+                "description": "将其他地图中选定的同盟复制到此地图。",
+                "unavailable": "请先创建另一张地图，再导入同盟。"
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "再次查看导览",
                 "body": "选择页眉中的“帮助”，然后选择功能教程或再次开始完整地图导览。"
+            },
+            "mapManagement": {
+                "title": "你的地图",
+                "body": "使用地图选择器切换账号中的地图。选择“创建地图”即可创建一张同盟和分配独立管理的新地图。"
+            },
+            "importAlliances": {
+                "title": "从其他地图导入同盟",
+                "body": "在同盟列表中选择“导入同盟”，选定来源地图，再选择要复制的同盟。此地图中已有的同盟不可选；导入前也可以取消勾选。导入后会保留同盟的标签、名称和颜色，但不会复制区域分配。"
+            },
+            "saveChanges": {
+                "title": "保存更改",
+                "owner": "更改会保存到你的账号。选择“保存”可立即保存。",
+                "guest": "更改会自动保存到此浏览器。选择“保存”可立即保存。"
+            },
+            "downloadMap": {
+                "title": "下载地图",
+                "body": "选择“下载”将地图导出为 PNG 图片。",
+                "bodyViaShare": "在较小屏幕上，打开“分享”并选择“下载”，即可导出 PNG 图片。"
+            },
+            "shareMap": {
+                "title": "分享地图",
+                "guest": "分享链接需要账号。链接会创建只读页面，其他人可以查看地图但无法编辑。",
+                "owner": "打开“分享”并选择“编辑链接”来自定义链接后缀。请使用 3–30 个小写字母或数字，连字符只能单独出现在中间；保存可用后缀后再复制链接。查看者可以移动和缩放地图，但不能编辑。"
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "请填写每个联盟的标签。",
             "too_long": "联盟名称最多12个字符。",
             "too_long_tag": "联盟标签最多4个字符。"
-        }
+        },
+        "defaultMapName": "我的地图",
+        "selectMap": "选择地图",
+        "noMaps": "暂无地图",
+        "createMap": "创建地图",
+        "createMapTitle": "创建地图",
+        "createMapDescription": "在账号中创建另一张地图。每张地图都有独立的同盟和分配。",
+        "mapName": "地图名称",
+        "createMapFailed": "无法创建地图，请重试。",
+        "mapNotSelected": "保存更改前，请先选择地图。",
+        "importAlliances": "导入同盟",
+        "importAlliancesTitle": "导入同盟",
+        "importAlliancesDescription": "先选择地图，再选择要导入的同盟。",
+        "importAlliancesSourceMap": "你的地图",
+        "importAlliancesChooseMap": "选择地图",
+        "importAlliancesChooseMapHint": "选择上方的一张地图即可查看其中的同盟。",
+        "importAlliancesLoading": "正在加载同盟…",
+        "importAlliancesLoadFailed": "无法从该地图加载同盟。",
+        "importAlliancesNoSourceMaps": "没有可供导入的其他地图。",
+        "importAlliancesEmpty": "此地图中没有同盟。",
+        "importAlliancesListLabel": "要导入的同盟",
+        "importAlliancesCapacity": "此地图还可添加 {{count}} 个同盟。",
+        "importAlliancesAlreadyExists": "已在此地图中",
+        "importAlliancesButton": "导入所选项（{{count}}）",
+        "importAlliancesSuccess": "导入完成：已向此地图添加 {{count}}{{unit}}。",
+        "importAlliancesFailed": "无法导入该同盟。",
+        "importAlliancesPartialFailed": "已导入 {{total}} 个同盟中的 {{imported}} 个。其余同盟未添加：{{error}}",
+        "mapSyncDeviceHeading": "此设备上的地图",
+        "mapSyncDeviceBadge": "此设备",
+        "mapSyncDeviceTitle": "本地保存的地图",
+        "mapSyncDeviceDescription": "更改已保存到此浏览器/设备。",
+        "mapSyncDeviceConsequence": "保留此版本将覆盖账号中保存的地图。",
+        "mapSyncKeepDevice": "保留此设备上的地图",
+        "mapSyncAccountHeading": "账号地图",
+        "mapSyncAccountBadge": "已保存到云端",
+        "mapSyncAccountTitle": "账号中保存的地图",
+        "mapSyncAccountDescription": "可在你的所有设备上使用。",
+        "mapSyncAccountConsequence": "保留此版本将丢弃此设备上保存的地图。",
+        "mapSyncKeepAccount": "保留账号地图",
+        "mapSyncDiscardWarning": "未保留的版本将被永久丢弃。",
+        "mapSyncBeforeCreate": "创建另一张地图前，请先解决本地地图与账号地图的同步问题。",
+        "shareLinkExplanation": "任何拥有此链接的人都可以查看你的地图。",
+        "sharePasswordPrompt": "要设置密码吗？",
+        "sharePasswordYes": "是",
+        "sharePasswordNo": "否",
+        "sharePasswordLabel": "地图密码",
+        "sharePasswordPlaceholder": "输入密码",
+        "sharePasswordRequirements": "请输入 4–32 个字符。",
+        "sharePasswordSave": "设置密码",
+        "sharePasswordSet": "已设密码",
+        "sharePasswordNotSet": "未设密码",
+        "sharePasswordSaveFailed": "无法保存地图密码，请重试。",
+        "sharePasswordRemoveFailed": "无法移除地图密码，请重试。",
+        "sharePasswordAdd": "添加密码",
+        "sharePasswordChange": "更改密码",
+        "sharePasswordCancel": "取消更改密码",
+        "sharePasswordUpdate": "更新密码",
+        "sharePasswordRemove": "移除密码",
+        "sharePasswordRemoveTitle": "要移除密码保护吗？",
+        "sharePasswordRemoveDescription": "任何拥有分享链接的人都可以不输入密码查看此地图。",
+        "sharePasswordRemoveConfirm": "移除密码",
+        "editShareUrl": "编辑分享链接",
+        "cancelShareUrlEdit": "返回链接",
+        "confirmShareUrl": "保存分享链接",
+        "shareSlugChecking": "正在检查是否可用…",
+        "shareSlugTaken": "此链接已被占用，请尝试其他链接。",
+        "shareSlugInvalid": "请使用 3–30 个小写字母或数字，连字符只能单独出现在中间。",
+        "shareSlugNetworkError": "无法检查链接是否可用，请检查网络连接后重试。",
+        "shareSlugSaveError": "无法保存此链接，请重试。",
+        "sharedMapPasswordTitle": "此地图受密码保护",
+        "sharedMapPasswordDescription": "请输入地图所有者提供的密码以查看地图。",
+        "sharedMapUnlock": "解锁地图",
+        "sharedMapPasswordIncorrect": "密码错误，请重试。",
+        "sharedMapUnlockFailed": "无法解锁地图，请重试。"
     }
 }

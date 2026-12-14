@@ -29,6 +29,8 @@ import {
   getPersonalMap,
   createPersonalMapRegistrationData,
   savePersonalMapAssignments,
+  setPersonalMapSharePassword,
+  removePersonalMapSharePassword,
   updatePersonalMapShareSlug,
   updatePersonalMapAlliance,
   addPersonalMapAlliance,
@@ -233,6 +235,7 @@ function PersonalMapPageContent() {
         createdAt: map.createdAt ?? currentSummary?.createdAt ?? '',
         updatedAt: map.updatedAt ?? currentSummary?.updatedAt ?? '',
         shareSlug: map.shareSlug ?? null,
+        passwordProtected: map.passwordProtected,
       };
       return current
         ? current.some((item) => item.id === mapId)
@@ -651,6 +654,24 @@ function PersonalMapPageContent() {
     setCopied(false);
   };
 
+  const updatePasswordProtectedCache = (passwordProtected: boolean) => {
+    if (!accountMap?.id) return;
+    queryClient.setQueryData<PersonalMapData>(mapQueryKey, (current) =>
+      current ? { ...current, passwordProtected } : current);
+    queryClient.setQueryData<PersonalMapSummary[]>(mapListQueryKey, (current) =>
+      current?.map((map) => map.id === accountMap.id ? { ...map, passwordProtected } : map));
+  };
+  const saveSharePassword = async (password: string) => {
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    const passwordProtected = await setPersonalMapSharePassword(accountMap.id, password);
+    updatePasswordProtectedCache(passwordProtected);
+  };
+  const removeSharePassword = async () => {
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    const passwordProtected = await removePersonalMapSharePassword(accountMap.id);
+    updatePasswordProtectedCache(passwordProtected);
+  };
+
   const createMap = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const mapName = newMapName.trim();
@@ -849,6 +870,7 @@ function PersonalMapPageContent() {
         shareError={shareError}
         shareBusy={shareBusy}
         copied={copied}
+        passwordProtected={accountMap?.passwordProtected ?? false}
         mapId={accountMap?.id ?? null}
         mapPending={
           mapsQuery.isPending
@@ -857,6 +879,8 @@ function PersonalMapPageContent() {
         }
         onCopyLink={() => { void copyShareUrl(); }}
         onSaveShareSlug={saveShareSlug}
+        onSetSharePassword={saveSharePassword}
+        onRemoveSharePassword={removeSharePassword}
         onSignUp={handleSignUpFromShare}
         canvasRef={canvasRef}
         legendRef={legendRef}

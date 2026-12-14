@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createPersonalMapRegistrationData,
   getPersonalMapAllianceTag,
   parsePersonalMapListResponse,
   parsePersonalMapResponse,
   parseSharedPersonalMapResponse,
+  removePersonalMapSharePassword,
+  setPersonalMapSharePassword,
+  unlockSharedPersonalMap,
 } from '@/lib/personalMapApi';
 
 describe('createPersonalMapRegistrationData', () => {
@@ -15,6 +18,7 @@ describe('createPersonalMapRegistrationData', () => {
       initialAssignments: [{ regionId: 'region-001', allianceId: 'local-id' }],
       finalAssignments: [],
       shareToken: null,
+      passwordProtected: false,
     })).toEqual({
       mapName: 'My map',
       alliances: [{ tag: 'NORTH', name: 'North', color: '#123456' }],
@@ -45,10 +49,12 @@ describe('parsePersonalMapResponse', () => {
       alliances: [{ id: 'alliance-id', name: 'North', color: '#123ABC' }],
       initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
       finalAssignments: [],
+      passwordProtected: true,
     })).toMatchObject({
       exists: true,
       initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
       finalAssignments: [],
+      passwordProtected: true,
     });
 
   });
@@ -75,6 +81,44 @@ describe('parsePersonalMapResponse', () => {
     });
   });
 
+  describe('personal map password API', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('uses the owner password endpoints and shared unlock endpoint', async () => {
+      const fetchMock = vi.fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify({ passwordProtected: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }))
+        .mockResolvedValueOnce(new Response(JSON.stringify({ passwordProtected: false }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }))
+        .mockResolvedValueOnce(new Response(JSON.stringify({ unlocked: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }));
+      vi.stubGlobal('fetch', fetchMock);
+
+      await expect(setPersonalMapSharePassword('map-1', 'a sufficiently long password'))
+        .resolves.toBe(true);
+      await expect(removePersonalMapSharePassword('map-1')).resolves.toBe(false);
+      await expect(unlockSharedPersonalMap('a-share-reference', 'secret')).resolves.toBeUndefined();
+
+      const requests = fetchMock.mock.calls;
+      expect(requests.map(([url]) => url)).toEqual([
+        '/api/map/map-1/password',
+        '/api/map/map-1/password',
+        '/api/map/shared/a-share-reference/unlock',
+      ]);
+      expect(requests.map(([, options]) => options?.method)).toEqual(['PUT', 'DELETE', 'POST']);
+      expect(requests[0]?.[1]?.body).toBe(JSON.stringify({ password: 'a sufficiently long password' }));
+      expect(requests[2]?.[1]?.body).toBe(JSON.stringify({ password: 'secret' }));
+    });
+  });
+
   describe('parsePersonalMapListResponse', () => {
     it('parses map summaries for the account selector', () => {
       expect(parsePersonalMapListResponse({
@@ -84,6 +128,7 @@ describe('parsePersonalMapResponse', () => {
           createdAt: '2026-12-14T00:00:00.000Z',
           updatedAt: '2026-12-14T00:00:00.000Z',
           shareSlug: null,
+          passwordProtected: false,
         }],
       })).toEqual([{
         id: 'map-1',
@@ -91,6 +136,7 @@ describe('parsePersonalMapResponse', () => {
         createdAt: '2026-12-14T00:00:00.000Z',
         updatedAt: '2026-12-14T00:00:00.000Z',
         shareSlug: null,
+        passwordProtected: false,
       }]);
     });
 

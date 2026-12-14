@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "儲存、下載或分享",
                 "description": "儲存變更、下載 PNG 或分享連結。"
+            },
+            "mapManagement": {
+                "title": "切換或建立地圖",
+                "description": "從帳戶選擇地圖，或建立另一張地圖。"
+            },
+            "importAlliances": {
+                "title": "匯入聯盟",
+                "description": "將其他地圖中所選的聯盟複製到此地圖。",
+                "unavailable": "請先建立另一張地圖，才能匯入聯盟。"
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "再次觀看導覽",
                 "body": "選擇頁首的「說明」，再選擇功能教學或重新觀看完整地圖導覽。"
+            },
+            "mapManagement": {
+                "title": "你的地圖",
+                "body": "使用地圖選擇器切換帳戶中的地圖。選取「建立地圖」即可建立有獨立聯盟與指派的新地圖。"
+            },
+            "importAlliances": {
+                "title": "從其他地圖匯入聯盟",
+                "body": "在聯盟清單中選取「匯入聯盟」，選擇來源地圖，再挑選要複製的聯盟。此地圖已有的聯盟無法選取，也可在匯入前取消勾選。匯入的聯盟會保留標籤、名稱和顏色，但不會複製區域指派。"
+            },
+            "saveChanges": {
+                "title": "儲存變更",
+                "owner": "變更會儲存至帳戶。選取「儲存」即可立即儲存。",
+                "guest": "變更會自動儲存在此瀏覽器。選取「儲存」即可立即儲存。"
+            },
+            "downloadMap": {
+                "title": "下載地圖",
+                "body": "選取「下載」即可將地圖匯出為 PNG 圖片。",
+                "bodyViaShare": "在較小的螢幕上，開啟「分享」並選取「下載」即可匯出 PNG 圖片。"
+            },
+            "shareMap": {
+                "title": "分享地圖",
+                "guest": "分享連結需要帳戶。分享後會建立唯讀頁面，其他人可查看但無法編輯。",
+                "owner": "開啟「分享」並選取「編輯網址」以自訂連結代稱。使用 3–30 個小寫字母或數字，單一連字號只能出現在中間；儲存可用的代稱後再複製連結。檢視者可移動和縮放地圖，但無法編輯。"
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "請輸入每個聯盟的標籤。",
             "too_long": "聯盟名稱不得超過12個字元。",
             "too_long_tag": "聯盟標籤不得超過4個字元。"
-        }
+        },
+        "defaultMapName": "我的地圖",
+        "selectMap": "選擇地圖",
+        "noMaps": "目前沒有地圖",
+        "createMap": "建立地圖",
+        "createMapTitle": "建立地圖",
+        "createMapDescription": "在帳戶中建立另一張地圖。每張地圖都有自己的聯盟與指派。",
+        "mapName": "地圖名稱",
+        "createMapFailed": "無法建立地圖，請再試一次。",
+        "mapNotSelected": "儲存變更前請先選擇地圖。",
+        "importAlliances": "匯入聯盟",
+        "importAlliancesTitle": "匯入聯盟",
+        "importAlliancesDescription": "選擇地圖，再挑選要匯入的聯盟。",
+        "importAlliancesSourceMap": "你的地圖",
+        "importAlliancesChooseMap": "選擇地圖",
+        "importAlliancesChooseMapHint": "選取上方其中一張地圖以查看其聯盟。",
+        "importAlliancesLoading": "正在載入聯盟…",
+        "importAlliancesLoadFailed": "無法載入該地圖中的聯盟。",
+        "importAlliancesNoSourceMaps": "沒有其他地圖可供匯入。",
+        "importAlliancesEmpty": "此地圖沒有聯盟。",
+        "importAlliancesListLabel": "要匯入的聯盟",
+        "importAlliancesCapacity": "此地圖最多還能新增 {{count}} 個聯盟。",
+        "importAlliancesAlreadyExists": "已在此地圖中",
+        "importAlliancesButton": "匯入所選項目 ({{count}})",
+        "importAlliancesSuccess": "匯入完成：已將 {{count}} {{unit}} 新增至此地圖。",
+        "importAlliancesFailed": "無法匯入聯盟。",
+        "importAlliancesPartialFailed": "已匯入 {{total}} 個聯盟中的 {{imported}} 個。其餘未新增：{{error}}",
+        "mapSyncDeviceHeading": "此裝置上的地圖",
+        "mapSyncDeviceBadge": "此裝置",
+        "mapSyncDeviceTitle": "本機儲存的地圖",
+        "mapSyncDeviceDescription": "變更已儲存在此瀏覽器／裝置。",
+        "mapSyncDeviceConsequence": "保留此版本會覆寫帳戶中儲存的地圖。",
+        "mapSyncKeepDevice": "保留此裝置上的地圖",
+        "mapSyncAccountHeading": "帳戶地圖",
+        "mapSyncAccountBadge": "已儲存至雲端",
+        "mapSyncAccountTitle": "帳戶中儲存的地圖",
+        "mapSyncAccountDescription": "可在所有裝置上使用。",
+        "mapSyncAccountConsequence": "保留此版本會捨棄此裝置上儲存的地圖。",
+        "mapSyncKeepAccount": "保留帳戶地圖",
+        "mapSyncDiscardWarning": "未保留的版本將永久捨棄。",
+        "mapSyncBeforeCreate": "建立另一張地圖前，請先解決本機與帳戶地圖的同步問題。",
+        "shareLinkExplanation": "任何取得此連結的人都能查看你的地圖。",
+        "sharePasswordPrompt": "要新增密碼嗎？",
+        "sharePasswordYes": "是",
+        "sharePasswordNo": "否",
+        "sharePasswordLabel": "地圖密碼",
+        "sharePasswordPlaceholder": "輸入密碼",
+        "sharePasswordRequirements": "請使用 4–32 個字元。",
+        "sharePasswordSave": "設定密碼",
+        "sharePasswordSet": "已設密碼",
+        "sharePasswordNotSet": "未設密碼",
+        "sharePasswordSaveFailed": "無法儲存地圖密碼，請再試一次。",
+        "sharePasswordRemoveFailed": "無法移除地圖密碼，請再試一次。",
+        "sharePasswordAdd": "新增密碼",
+        "sharePasswordChange": "變更密碼",
+        "sharePasswordCancel": "取消變更密碼",
+        "sharePasswordUpdate": "更新密碼",
+        "sharePasswordRemove": "移除密碼",
+        "sharePasswordRemoveTitle": "要移除密碼保護嗎？",
+        "sharePasswordRemoveDescription": "任何取得分享連結的人都能在不輸入密碼的情況下查看此地圖。",
+        "sharePasswordRemoveConfirm": "移除密碼",
+        "editShareUrl": "編輯網址",
+        "cancelShareUrlEdit": "返回連結",
+        "confirmShareUrl": "儲存分享網址",
+        "shareSlugChecking": "正在檢查是否可用…",
+        "shareSlugTaken": "此網址已被使用，請換一個。",
+        "shareSlugInvalid": "請使用 3–30 個小寫字母或數字；單一連字號只能出現在中間。",
+        "shareSlugNetworkError": "無法檢查是否可用，請確認網路連線後再試。",
+        "shareSlugSaveError": "無法儲存此網址，請再試一次。",
+        "sharedMapPasswordTitle": "此地圖受密碼保護",
+        "sharedMapPasswordDescription": "輸入地圖擁有者提供的密碼以查看此地圖。",
+        "sharedMapUnlock": "解鎖地圖",
+        "sharedMapPasswordIncorrect": "密碼錯誤，請再試一次。",
+        "sharedMapUnlockFailed": "無法解鎖地圖，請再試一次。"
     }
 }

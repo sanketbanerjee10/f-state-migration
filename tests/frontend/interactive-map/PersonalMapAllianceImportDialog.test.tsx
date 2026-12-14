@@ -129,6 +129,7 @@ describe('personal map alliance import dialog', () => {
       initialAssignments: [],
       finalAssignments: [],
       shareToken: null,
+      passwordProtected: false,
     };
     vi.mocked(getPersonalMap).mockResolvedValue(sourceMapData);
     await act(async () => {

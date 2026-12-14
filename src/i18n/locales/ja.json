@@ -1914,6 +1914,15 @@
             "saveShare": {
                 "title": "保存・ダウンロード・共有",
                 "description": "変更を保存し、PNGをダウンロードするかリンクを共有します。"
+            },
+            "mapManagement": {
+                "title": "マップを切り替え・作成",
+                "description": "アカウントのマップを選択するか、新しいマップを作成します。"
+            },
+            "importAlliances": {
+                "title": "同盟をインポート",
+                "description": "別のマップから選択した同盟をこのマップにコピーします。",
+                "unavailable": "同盟をインポートするには、先に別のマップを作成してください。"
             }
         },
         "prompt": {
@@ -1982,6 +1991,29 @@
             "restartTutorial": {
                 "title": "ガイドをもう一度見る",
                 "body": "ヘッダーの「ヘルプ」を選び、機能別チュートリアルまたはマップ全体のガイドを選択します。"
+            },
+            "mapManagement": {
+                "title": "マップ",
+                "body": "マップセレクターでアカウント内のマップを切り替えます。「マップを作成」を選ぶと、同盟や割り当てを個別に管理できる新しいマップを作成できます。"
+            },
+            "importAlliances": {
+                "title": "別のマップから同盟をインポート",
+                "body": "同盟リストで「同盟をインポート」を選び、インポート元のマップを選択して、コピーする同盟を選びます。このマップにすでにある同盟は選択できません。インポート前に選択を解除することもできます。インポートした同盟のタグ、名前、色は引き継がれますが、地域の割り当てはコピーされません。"
+            },
+            "saveChanges": {
+                "title": "保存更改",
+                "owner": "更改はアカウントに保存されます。「保存」を選択すると、すぐに保存できます。",
+                "guest": "更改はこのブラウザーに自動保存されます。「保存」を選択すると、すぐに保存できます。"
+            },
+            "downloadMap": {
+                "title": "マップをダウンロード",
+                "body": "「ダウンロード」を選択して、マップをPNG画像として書き出します。",
+                "bodyViaShare": "画面が小さい場合は、「共有」を開いて「ダウンロード」を選択すると、PNG画像を書き出せます。"
+            },
+            "shareMap": {
+                "title": "マップを共有",
+                "guest": "リンクの共有にはアカウントが必要です。共有リンクは閲覧専用ページを作成するため、ほかの人はマップを見られますが編集はできません。",
+                "owner": "「共有」を開き、「URLを編集」を選んでリンクの末尾をカスタマイズします。3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。使用可能な末尾を保存してからリンクをコピーします。閲覧者はマップの移動や拡大縮小はできますが、編集はできません。"
             }
         },
         "addAllianceGuide": {
@@ -2079,6 +2111,79 @@
             "required_tag": "各同盟のタグを入力してください。",
             "too_long": "同盟名は12文字以下でなければなりません。",
             "too_long_tag": "同盟タグは4文字以下でなければなりません。"
-        }
+        },
+        "defaultMapName": "マイマップ",
+        "selectMap": "マップを選択",
+        "noMaps": "マップはまだありません",
+        "createMap": "マップを作成",
+        "createMapTitle": "マップを作成",
+        "createMapDescription": "アカウントに別のマップを作成します。マップごとに同盟と割り当てを管理できます。",
+        "mapName": "マップ名",
+        "createMapFailed": "マップを作成できませんでした。もう一度お試しください。",
+        "mapNotSelected": "変更を保存する前にマップを選択してください。",
+        "importAlliances": "同盟をインポート",
+        "importAlliancesTitle": "同盟をインポート",
+        "importAlliancesDescription": "マップを選択してから、インポートする同盟を選びます。",
+        "importAlliancesSourceMap": "自分のマップ",
+        "importAlliancesChooseMap": "マップを選択",
+        "importAlliancesChooseMapHint": "上のマップを選択すると、そこにある同盟が表示されます。",
+        "importAlliancesLoading": "同盟を読み込み中…",
+        "importAlliancesLoadFailed": "そのマップから同盟を読み込めませんでした。",
+        "importAlliancesNoSourceMaps": "インポート元にできる別のマップがありません。",
+        "importAlliancesEmpty": "このマップには同盟がありません。",
+        "importAlliancesListLabel": "インポートする同盟",
+        "importAlliancesCapacity": "このマップにはあと{{count}}件の同盟を追加できます。",
+        "importAlliancesAlreadyExists": "このマップに追加済み",
+        "importAlliancesButton": "選択項目をインポート（{{count}}）",
+        "importAlliancesSuccess": "インポート完了: {{count}}{{unit}}をこのマップに追加しました。",
+        "importAlliancesFailed": "同盟をインポートできませんでした。",
+        "importAlliancesPartialFailed": "{{total}}件中{{imported}}件の同盟をインポートしました。残りは追加されませんでした: {{error}}",
+        "mapSyncDeviceHeading": "このデバイスのマップ",
+        "mapSyncDeviceBadge": "このデバイス",
+        "mapSyncDeviceTitle": "端末に保存されたマップ",
+        "mapSyncDeviceDescription": "変更はこのブラウザー／デバイスに保存されます。",
+        "mapSyncDeviceConsequence": "このバージョンを保持すると、アカウントに保存されたマップが上書きされます。",
+        "mapSyncKeepDevice": "このデバイスのマップを保持",
+        "mapSyncAccountHeading": "アカウントのマップ",
+        "mapSyncAccountBadge": "クラウドに保存済み",
+        "mapSyncAccountTitle": "アカウントに保存されたマップ",
+        "mapSyncAccountDescription": "お使いのすべてのデバイスで利用できます。",
+        "mapSyncAccountConsequence": "このバージョンを保持すると、このデバイスに保存されたマップは破棄されます。",
+        "mapSyncKeepAccount": "アカウントのマップを保持",
+        "mapSyncDiscardWarning": "保持しないバージョンは完全に破棄されます。",
+        "mapSyncBeforeCreate": "別のマップを作成する前に、端末とアカウントのマップ同期を解決してください。",
+        "shareLinkExplanation": "このリンクを知っている人は誰でもマップを閲覧できます。",
+        "sharePasswordPrompt": "パスワードを設定しますか？",
+        "sharePasswordYes": "はい",
+        "sharePasswordNo": "いいえ",
+        "sharePasswordLabel": "マップのパスワード",
+        "sharePasswordPlaceholder": "パスワードを入力",
+        "sharePasswordRequirements": "4～32文字で入力してください。",
+        "sharePasswordSave": "パスワードを設定",
+        "sharePasswordSet": "パスワードで保護中",
+        "sharePasswordNotSet": "パスワードなし",
+        "sharePasswordSaveFailed": "マップのパスワードを保存できませんでした。もう一度お試しください。",
+        "sharePasswordRemoveFailed": "マップのパスワードを削除できませんでした。もう一度お試しください。",
+        "sharePasswordAdd": "パスワードを追加",
+        "sharePasswordChange": "パスワードを変更",
+        "sharePasswordCancel": "パスワード変更をキャンセル",
+        "sharePasswordUpdate": "パスワードを更新",
+        "sharePasswordRemove": "パスワードを削除",
+        "sharePasswordRemoveTitle": "パスワード保護を解除しますか？",
+        "sharePasswordRemoveDescription": "共有リンクを知っている人は、パスワードなしでこのマップを閲覧できるようになります。",
+        "sharePasswordRemoveConfirm": "パスワードを削除",
+        "editShareUrl": "共有URLを編集",
+        "cancelShareUrlEdit": "リンクに戻る",
+        "confirmShareUrl": "共有URLを保存",
+        "shareSlugChecking": "利用可能か確認中…",
+        "shareSlugTaken": "このURLはすでに使用されています。別のURLをお試しください。",
+        "shareSlugInvalid": "3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。",
+        "shareSlugNetworkError": "利用可能か確認できませんでした。接続を確認して再試行してください。",
+        "shareSlugSaveError": "このURLを保存できませんでした。もう一度お試しください。",
+        "sharedMapPasswordTitle": "このマップはパスワードで保護されています",
+        "sharedMapPasswordDescription": "マップの所有者から受け取ったパスワードを入力して閲覧してください。",
+        "sharedMapUnlock": "マップのロックを解除",
+        "sharedMapPasswordIncorrect": "パスワードが違います。もう一度お試しください。",
+        "sharedMapUnlockFailed": "マップのロックを解除できませんでした。もう一度お試しください。"
     }
 }

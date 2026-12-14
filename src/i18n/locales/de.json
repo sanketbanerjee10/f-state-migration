@@ -1879,9 +1879,18 @@
                 "title": "Initial und Final vergleichen",
                 "description": "Lerne die Ansichten Initial, Final und Beide kennen."
             },
+            "mapManagement": {
+                "title": "Karten wechseln oder erstellen",
+                "description": "Wähle eine Karte aus deinem Konto oder erstelle eine neue."
+            },
             "alliances": {
                 "title": "Allianzgebiete ansehen",
                 "description": "Wähle eine Allianz, um ihre Gebiete und eine Übersicht zu sehen."
+            },
+            "importAlliances": {
+                "title": "Allianzen importieren",
+                "description": "Kopiere ausgewählte Allianzen aus einer anderen Karte.",
+                "unavailable": "Erstelle zuerst eine weitere Karte, um Allianzen zu importieren."
             },
             "addAlliance": {
                 "title": "Allianz hinzufügen",
@@ -1935,10 +1944,18 @@
                 "title": "Initial, Final oder Beide",
                 "body": "Initial und Final sind getrennte Zuweisungen. In der Ansicht Beide werden sie zusammen angezeigt: Flächenfarben stehen für Final, Streifen für Initial. Beide ist nur eine Anzeige. Wähle beim Zuweisen eines Gebiets, welche Gruppe du ändern möchtest."
             },
+            "mapManagement": {
+                "title": "Deine Karten",
+                "body": "Wechsle mit der Kartenauswahl zwischen deinen Kontokarten. Wähle Karte erstellen, um eine eigene Karte mit eigenen Allianzen und Zuweisungen zu starten."
+            },
             "alliances": {
                 "title": "Allianzen",
                 "body": "Wähle eine Allianz, um ihre Gebiete hervorzuheben und eine Übersicht nach Level zu sehen. Wähle sie erneut, um die Markierung aufzuheben. Unter „Mehr Details“ findest du alle Gebiete.",
                 "bodyEmpty": "Hier erscheinen deine hinzugefügten Allianzen. Wähle eine Allianz, um ihre Gebiete hervorzuheben und eine Übersicht nach Level zu sehen."
+            },
+            "importAlliances": {
+                "title": "Allianzen aus einer anderen Karte importieren",
+                "body": "Wähle in der Allianzenliste Allianzen importieren, dann eine Quellkarte und die zu kopierenden Allianzen. Vorhandene Allianzen sind gesperrt; du kannst jede Auswahl vor dem Import aufheben. Tags, Namen und Farben werden übernommen, Regionszuweisungen nicht."
             },
             "assign": {
                 "title": "Gebiet zuweisen",
@@ -1959,6 +1976,21 @@
             "addAlliance": {
                 "title": "Allianz hinzufügen",
                 "body": "Das Formular zum Hinzufügen einer Allianz ist geöffnet. Folge der Anleitung, gib deine Angaben ein und wähle dann „Speichern“ oder „Abbrechen“. Die Anleitung füllt das Formular nicht aus und sendet es nicht für dich ab."
+            },
+            "saveChanges": {
+                "title": "Änderungen speichern",
+                "owner": "Änderungen werden in deinem Konto gespeichert. Wähle Speichern.",
+                "guest": "Änderungen werden automatisch in diesem Browser gespeichert. Wähle Speichern."
+            },
+            "downloadMap": {
+                "title": "Karte herunterladen",
+                "body": "Wähle Herunterladen, um die Karte als PNG zu exportieren.",
+                "bodyViaShare": "Auf kleinen Bildschirmen öffne Teilen und wähle Herunterladen."
+            },
+            "shareMap": {
+                "title": "Karte teilen",
+                "guest": "Zum Teilen ist ein Konto erforderlich. Die Seite ist schreibgeschützt.",
+                "owner": "Öffne Teilen und wähle URL bearbeiten, um den Link anzupassen. Verwende 3–30 Kleinbuchstaben oder Zahlen mit einzelnen Bindestrichen dazwischen und speichere einen freien Namen. Besucher können die Karte nur ansehen."
             },
             "saveShare": {
                 "title": "Speichern, herunterladen oder teilen",
@@ -2002,6 +2034,15 @@
     },
     "personalMap": {
         "title": "Spielkarte",
+        "defaultMapName": "Meine Karte",
+        "selectMap": "Karte auswählen",
+        "noMaps": "Noch keine Karten",
+        "createMap": "Karte erstellen",
+        "createMapTitle": "Karte erstellen",
+        "createMapDescription": "Erstelle eine weitere Karte in deinem Konto. Jede Karte hat eigene Allianzen und Zuweisungen.",
+        "mapName": "Kartenname",
+        "createMapFailed": "Die Karte konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "mapNotSelected": "Wähle eine Karte, bevor du Änderungen speicherst.",
         "signInTitle": "Bei deinem Kartenkonto anmelden",
         "mapAccountTitle": "Kartenkonto",
         "sessionCheckFailed": "Deine Kontositzung konnte nicht geprüft werden. Versuche es erneut.",
@@ -2022,6 +2063,23 @@
         "editAllianceTitle": "Allianz bearbeiten",
         "allianceEditDescription": "Wähle den Allianznamen und die Kartenfarbe.",
         "allianceAddDescription": "Gib ein erforderliches Kürzel ein, wähle eine Farbe und füge optional einen Namen hinzu.",
+        "importAlliances": "Allianzen importieren",
+        "importAlliancesTitle": "Allianz importieren",
+        "importAlliancesDescription": "Wähle eine Karte und dann die zu importierenden Allianzen.",
+        "importAlliancesSourceMap": "Deine Karten",
+        "importAlliancesChooseMap": "Karte auswählen",
+        "importAlliancesChooseMapHint": "Wähle oben eine Karte, um ihre Allianzen zu sehen.",
+        "importAlliancesLoading": "Allianzen werden geladen…",
+        "importAlliancesLoadFailed": "Allianzen konnten nicht geladen werden.",
+        "importAlliancesNoSourceMaps": "Es gibt keine weiteren Karten zum Importieren.",
+        "importAlliancesEmpty": "Diese Karte enthält keine Allianzen.",
+        "importAlliancesListLabel": "Zu importierende Allianzen",
+        "importAlliancesCapacity": "Du kannst bis zu {{count}} weitere Allianzen hinzufügen.",
+        "importAlliancesAlreadyExists": "Bereits auf dieser Karte",
+        "importAlliancesButton": "{{count}} ausgewählte importieren",
+        "importAlliancesSuccess": "Import abgeschlossen: {{count}} {{unit}} hinzugefügt.",
+        "importAlliancesFailed": "Die Allianz konnte nicht importiert werden.",
+        "importAlliancesPartialFailed": "{{imported}} von {{total}} Allianzen importiert. Die übrigen wurden nicht hinzugefügt: {{error}}",
         "deleteAllianceWarningTitle": "Gefahrenbereich",
         "deleteAllianceWarning": "Beim Löschen dieser Allianz wird sie von der Karte entfernt und ihre Regionen werden freigegeben.",
         "deleteAllianceConfirmTitle": "{{name}} löschen?",
@@ -2035,6 +2093,20 @@
         "cloudLoadFailed": "Die Karte deines Kontos konnte nicht geladen werden. Dein lokaler Entwurf bleibt verfügbar.",
         "mapSyncConflictTitle": "Wähle die Karte, die behalten werden soll",
         "mapSyncConflictDescription": "Auf diesem Gerät und in deinem Konto gibt es jeweils eine gespeicherte Karte. Wähle die Kontokarte, um die Gerätkarte zu verwerfen, oder verwende die Gerätkarte, um die Kontokarte zu ersetzen.",
+        "mapSyncDeviceHeading": "Karte auf diesem Gerät",
+        "mapSyncDeviceBadge": "Dieses Gerät",
+        "mapSyncDeviceTitle": "Lokal gespeicherte Karte",
+        "mapSyncDeviceDescription": "Änderungen in diesem Browser oder auf diesem Gerät.",
+        "mapSyncDeviceConsequence": "Diese Version überschreibt die Karte in deinem Konto.",
+        "mapSyncKeepDevice": "Gerätekarte behalten",
+        "mapSyncAccountHeading": "Kontokarte",
+        "mapSyncAccountBadge": "In der Cloud",
+        "mapSyncAccountTitle": "Gespeicherte Kontokarte",
+        "mapSyncAccountDescription": "Auf allen deinen Geräten verfügbar.",
+        "mapSyncAccountConsequence": "Diese Version verwirft die Karte auf diesem Gerät.",
+        "mapSyncKeepAccount": "Kontokarte behalten",
+        "mapSyncDiscardWarning": "Die verworfene Version wird endgültig gelöscht.",
+        "mapSyncBeforeCreate": "Löse den Synchronisierungskonflikt, bevor du eine weitere Karte erstellst.",
         "useAccountMap": "Lokale Karte verwerfen und Kontokarte verwenden",
         "useLocalMap": "Kontokarte durch lokale Karte ersetzen",
         "mapSyncingTitle": "Deine lokale Karte wird in deinem Konto gespeichert",
@@ -2051,10 +2123,43 @@
         "shareTitle": "Teile deine Karte",
         "or": "ODER",
         "shareLink": "Link zum Teilen der Karte",
+        "shareLinkExplanation": "Jeder mit diesem Link kann deine Karte ansehen.",
+        "sharePasswordPrompt": "Passwort hinzufügen?",
+        "sharePasswordYes": "Ja",
+        "sharePasswordNo": "Nein",
+        "sharePasswordLabel": "Kartenpasswort",
+        "sharePasswordPlaceholder": "Passwort eingeben",
+        "sharePasswordRequirements": "Verwende 4–32 Zeichen.",
+        "sharePasswordSave": "Passwort setzen",
+        "sharePasswordSet": "Passwortgeschützt",
+        "sharePasswordNotSet": "Kein Passwort",
+        "sharePasswordSaveFailed": "Das Kartenpasswort konnte nicht gespeichert werden.",
+        "sharePasswordRemoveFailed": "Das Kartenpasswort konnte nicht entfernt werden.",
+        "sharePasswordAdd": "Passwort hinzufügen",
+        "sharePasswordChange": "Passwort ändern",
+        "sharePasswordCancel": "Änderung abbrechen",
+        "sharePasswordUpdate": "Passwort aktualisieren",
+        "sharePasswordRemove": "Passwort entfernen",
+        "sharePasswordRemoveTitle": "Passwortschutz entfernen?",
+        "sharePasswordRemoveDescription": "Alle mit dem Link können die Karte ohne Passwort ansehen.",
+        "sharePasswordRemoveConfirm": "Passwort entfernen",
+        "editShareUrl": "LINK BEARBEITEN",
+        "cancelShareUrlEdit": "ZURÜCK ZUM LINK",
+        "confirmShareUrl": "Freigabelink speichern",
+        "shareSlugChecking": "Verfügbarkeit wird geprüft…",
+        "shareSlugTaken": "Dieser Link ist vergeben. Versuche einen anderen.",
+        "shareSlugInvalid": "Verwende 3–30 Kleinbuchstaben oder Zahlen; Bindestriche nur einzeln dazwischen.",
+        "shareSlugNetworkError": "Verfügbarkeit konnte nicht geprüft werden. Prüfe die Verbindung.",
+        "shareSlugSaveError": "Der Link konnte nicht gespeichert werden.",
         "copyLink": "Link kopieren",
         "copyFailed": "Der Freigabelink konnte nicht kopiert werden. Markiere ihn und kopiere ihn manuell.",
         "shareFailed": "Der Freigabelink konnte nicht aktualisiert werden. Deine Karte bleibt in deinem Konto gespeichert.",
         "sharedMapTitle": "Geteilte Karte",
+        "sharedMapPasswordTitle": "Diese Karte ist passwortgeschützt",
+        "sharedMapPasswordDescription": "Gib das vom Kartenbesitzer erhaltene Passwort ein.",
+        "sharedMapUnlock": "Karte öffnen",
+        "sharedMapPasswordIncorrect": "Das Passwort ist falsch.",
+        "sharedMapUnlockFailed": "Die Karte konnte nicht geöffnet werden.",
         "sharedMapNotFoundTitle": "Dieser Kartenlink ist nicht verfügbar",
         "sharedMapNotFoundDescription": "Der Link ist möglicherweise ungültig, abgelaufen oder widerrufen.",
         "sharedMapUnavailableStatus": "Freigabelink nicht verfügbar",

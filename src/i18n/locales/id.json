@@ -1908,6 +1908,15 @@
             "saveShare": {
                 "title": "Menyimpan, mengunduh, atau berbagi",
                 "description": "Simpan perubahan, unduh PNG, atau bagikan tautan."
+            },
+            "mapManagement": {
+                "title": "Ganti atau buat peta",
+                "description": "Pilih peta dari akun Anda atau buat yang baru."
+            },
+            "importAlliances": {
+                "title": "Impor aliansi",
+                "description": "Salin aliansi terpilih dari peta lain.",
+                "unavailable": "Buat peta lain terlebih dahulu untuk mengimpor aliansinya."
             }
         },
         "prompt": {
@@ -1976,6 +1985,29 @@
             "restartTutorial": {
                 "title": "Ulangi panduan",
                 "body": "Pilih Bantuan di bagian atas, lalu pilih tutorial fitur atau ikuti lagi panduan peta lengkap."
+            },
+            "mapManagement": {
+                "title": "Peta Anda",
+                "body": "Gunakan pemilih peta untuk berpindah antar peta. Pilih Buat peta untuk memulai peta terpisah dengan aliansi dan penetapan sendiri."
+            },
+            "importAlliances": {
+                "title": "Impor aliansi",
+                "body": "Pilih Impor aliansi, pilih peta sumber, lalu aliansi yang akan disalin. Aliansi yang sudah ada tidak dapat dipilih, dan Anda dapat melepas pilihan sebelum mengimpor. Tag, nama, dan warna tetap disimpan; penetapan wilayah tidak."
+            },
+            "saveChanges": {
+                "title": "Simpan perubahan",
+                "owner": "Perubahan disimpan ke akun Anda. Pilih Simpan.",
+                "guest": "Perubahan disimpan otomatis di browser ini."
+            },
+            "downloadMap": {
+                "title": "Unduh peta",
+                "body": "Pilih Unduh untuk mengekspor peta sebagai PNG.",
+                "bodyViaShare": "Di layar kecil, buka Bagikan lalu pilih Unduh."
+            },
+            "shareMap": {
+                "title": "Bagikan peta",
+                "guest": "Berbagi memerlukan akun dan membuat halaman hanya-baca.",
+                "owner": "Buka Bagikan lalu pilih Edit tautan untuk menyesuaikannya. Gunakan 3–30 huruf kecil atau angka, dengan satu tanda hubung internal, lalu simpan tautan yang tersedia. Pengunjung dapat melihat dan memperbesar, tetapi tidak mengedit."
             }
         },
         "addAllianceGuide": {
@@ -2073,6 +2105,79 @@
             "required_tag": "Masukkan tag untuk setiap aliansi.",
             "too_long": "Nama aliansi harus terdiri dari 12 karakter atau kurang.",
             "too_long_tag": "Tag aliansi harus terdiri dari 4 karakter atau kurang."
-        }
+        },
+        "defaultMapName": "Peta saya",
+        "selectMap": "Pilih peta",
+        "noMaps": "Belum ada peta",
+        "createMap": "Buat peta",
+        "createMapTitle": "Buat peta",
+        "createMapDescription": "Buat peta lain di akun Anda. Setiap peta memiliki aliansi dan penetapan wilayah sendiri.",
+        "mapName": "Nama peta",
+        "createMapFailed": "Peta tidak dapat dibuat. Silakan coba lagi.",
+        "mapNotSelected": "Pilih peta sebelum menyimpan perubahan.",
+        "importAlliances": "Impor aliansi",
+        "importAlliancesTitle": "Impor aliansi",
+        "importAlliancesDescription": "Pilih peta, lalu pilih aliansi yang akan diimpor.",
+        "importAlliancesSourceMap": "Peta Anda",
+        "importAlliancesChooseMap": "Pilih peta",
+        "importAlliancesChooseMapHint": "Pilih salah satu peta Anda untuk melihat aliansinya.",
+        "importAlliancesLoading": "Memuat aliansi…",
+        "importAlliancesLoadFailed": "Aliansi dari peta itu tidak dapat dimuat.",
+        "importAlliancesNoSourceMaps": "Tidak ada peta lain untuk diimpor.",
+        "importAlliancesEmpty": "Peta ini tidak berisi aliansi.",
+        "importAlliancesListLabel": "Aliansi yang akan diimpor",
+        "importAlliancesCapacity": "Anda dapat menambah hingga {{count}} aliansi lagi.",
+        "importAlliancesAlreadyExists": "Sudah ada di peta ini",
+        "importAlliancesButton": "Impor pilihan ({{count}})",
+        "importAlliancesSuccess": "Impor selesai: {{count}} {{unit}} ditambahkan.",
+        "importAlliancesFailed": "Aliansi tidak dapat diimpor.",
+        "importAlliancesPartialFailed": "Mengimpor {{imported}} dari {{total}} aliansi. Sisanya tidak ditambahkan: {{error}}",
+        "mapSyncDeviceHeading": "Peta di perangkat ini",
+        "mapSyncDeviceBadge": "Perangkat ini",
+        "mapSyncDeviceTitle": "Peta tersimpan lokal",
+        "mapSyncDeviceDescription": "Perubahan disimpan di browser/perangkat ini.",
+        "mapSyncDeviceConsequence": "Versi ini akan mengganti peta tersimpan di akun Anda.",
+        "mapSyncKeepDevice": "Pertahankan peta perangkat",
+        "mapSyncAccountHeading": "Peta akun",
+        "mapSyncAccountBadge": "Tersimpan di cloud",
+        "mapSyncAccountTitle": "Peta tersimpan akun Anda",
+        "mapSyncAccountDescription": "Tersedia di semua perangkat Anda.",
+        "mapSyncAccountConsequence": "Versi ini akan membuang peta yang tersimpan di perangkat ini.",
+        "mapSyncKeepAccount": "Pertahankan peta akun",
+        "mapSyncDiscardWarning": "Versi yang tidak dipilih akan dihapus permanen.",
+        "mapSyncBeforeCreate": "Selesaikan sinkronisasi sebelum membuat peta lain.",
+        "shareLinkExplanation": "Siapa pun dengan tautan ini dapat melihat peta Anda.",
+        "sharePasswordPrompt": "Tambahkan kata sandi?",
+        "sharePasswordYes": "Ya",
+        "sharePasswordNo": "Tidak",
+        "sharePasswordLabel": "Kata sandi peta",
+        "sharePasswordPlaceholder": "Masukkan kata sandi",
+        "sharePasswordRequirements": "Gunakan 4–32 karakter.",
+        "sharePasswordSave": "Tetapkan kata sandi",
+        "sharePasswordSet": "Dilindungi kata sandi",
+        "sharePasswordNotSet": "Tanpa kata sandi",
+        "sharePasswordSaveFailed": "Kata sandi peta tidak dapat disimpan.",
+        "sharePasswordRemoveFailed": "Kata sandi peta tidak dapat dihapus.",
+        "sharePasswordAdd": "Tambahkan kata sandi",
+        "sharePasswordChange": "Ubah kata sandi",
+        "sharePasswordCancel": "Batalkan perubahan",
+        "sharePasswordUpdate": "Perbarui kata sandi",
+        "sharePasswordRemove": "Hapus kata sandi",
+        "sharePasswordRemoveTitle": "Hapus perlindungan kata sandi?",
+        "sharePasswordRemoveDescription": "Siapa pun dengan tautan dapat melihat peta tanpa kata sandi.",
+        "sharePasswordRemoveConfirm": "Hapus kata sandi",
+        "editShareUrl": "EDIT TAUTAN",
+        "cancelShareUrlEdit": "KEMBALI KE TAUTAN",
+        "confirmShareUrl": "Simpan tautan",
+        "shareSlugChecking": "Memeriksa ketersediaan…",
+        "shareSlugTaken": "URL ini sudah digunakan. Coba yang lain.",
+        "shareSlugInvalid": "Gunakan 3–30 huruf kecil atau angka, dengan tanda hubung tunggal di tengah.",
+        "shareSlugNetworkError": "Ketersediaan tidak dapat diperiksa.",
+        "shareSlugSaveError": "URL tidak dapat disimpan.",
+        "sharedMapPasswordTitle": "Peta ini dilindungi kata sandi",
+        "sharedMapPasswordDescription": "Masukkan kata sandi dari pemilik peta.",
+        "sharedMapUnlock": "Buka peta",
+        "sharedMapPasswordIncorrect": "Kata sandi salah.",
+        "sharedMapUnlockFailed": "Peta tidak dapat dibuka."
     }
 }
