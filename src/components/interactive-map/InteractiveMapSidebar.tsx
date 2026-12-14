@@ -1,5 +1,6 @@
-import { Pencil, Plus, X } from 'lucide-react';
+import { Import, Pencil, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import type { PersonalMapSummary } from '@/lib/personalMapApi';
 
 export interface InteractiveMapAlliance {
   id: string | number;
@@ -16,6 +17,11 @@ interface UnassignedLevel {
 interface InteractiveMapSidebarProps {
   isMobileOpen: boolean;
   onCloseMobile: () => void;
+  personalMaps?: PersonalMapSummary[];
+  selectedMapId?: string | null;
+  mapsLoading?: boolean;
+  onMapChange?: (mapId: string) => void;
+  onCreateMap?: () => void;
   alliances: InteractiveMapAlliance[];
   isPersonalMap: boolean;
   allianceLimitReached: boolean;
@@ -30,6 +36,7 @@ interface InteractiveMapSidebarProps {
   highlightedUnassignedLevel: number | null;
   onSelectAlliance: (tag: string) => void;
   onAddAlliance: () => void;
+  onImportAlliances?: () => void;
   onEditAlliance: (alliance: InteractiveMapAlliance) => void;
   onToggleUnassignedLevel: (level: number) => void;
   onRetryAlliances: () => void;
@@ -38,6 +45,11 @@ interface InteractiveMapSidebarProps {
 export function InteractiveMapSidebar({
   isMobileOpen,
   onCloseMobile,
+  personalMaps = [],
+  selectedMapId = null,
+  mapsLoading = false,
+  onMapChange,
+  onCreateMap,
   alliances,
   isPersonalMap,
   allianceLimitReached,
@@ -52,6 +64,7 @@ export function InteractiveMapSidebar({
   highlightedUnassignedLevel,
   onSelectAlliance,
   onAddAlliance,
+  onImportAlliances,
   onEditAlliance,
   onToggleUnassignedLevel,
   onRetryAlliances,
@@ -64,31 +77,86 @@ export function InteractiveMapSidebar({
       className={`map-sidebar map-sidebar-left${isMobileOpen ? ' is-mobile-open' : ''}`}
       aria-label={t('pages.leadership.map.alliances')}
     >
-      <section data-tour="alliance-list">
-        <div className="map-mobile-sidebar-close-row">
+      <div className="map-mobile-sidebar-close-row">
+        <button
+          type="button"
+          className="map-mobile-sidebar-close dialog-close"
+          aria-label={t('common.actions.close')}
+          onClick={onCloseMobile}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+      {onMapChange && onCreateMap && (
+        <div className="personal-map-sidebar-map-controls">
+          <label className="sr-only" htmlFor="personal-map-sidebar-selector">
+            {t('personalMap.selectMap')}
+          </label>
+          <select
+            id="personal-map-sidebar-selector"
+            className="personal-map-map-selector"
+            data-tour="map-selector"
+            aria-label={t('personalMap.selectMap')}
+            value={selectedMapId ?? ''}
+            disabled={mapsLoading || personalMaps.length === 0}
+            onChange={(event) => {
+              const mapId = event.currentTarget.value;
+              onCloseMobile();
+              onMapChange(mapId);
+            }}
+          >
+            {personalMaps.length === 0
+              ? <option value="">{t('personalMap.noMaps')}</option>
+              : personalMaps.map((map) => (
+                <option key={map.id} value={map.id}>{map.mapName}</option>
+              ))}
+          </select>
           <button
             type="button"
-            className="map-mobile-sidebar-close dialog-close"
-            aria-label={t('common.actions.close')}
-            onClick={onCloseMobile}
+            className="button button-secondary language-selector-companion personal-map-create-map-button"
+            data-tour="map-create"
+            onClick={() => {
+              onCloseMobile();
+              onCreateMap();
+            }}
+            aria-label={t('personalMap.createMap')}
+            title={t('personalMap.createMap')}
           >
-            <X size={18} aria-hidden="true" />
+            <Plus size={16} aria-hidden="true" />
+            <span>{t('personalMap.createMap')}</span>
           </button>
         </div>
+      )}
+      <section data-tour="alliance-list">
         <h3>
           {t('pages.leadership.map.alliances')}
           {isPersonalMap && (
-            <button
-              type="button"
-              className="map-alliance-add"
-              data-tour="alliance-add"
-              disabled={isSaving || allianceLimitReached}
-              onClick={onAddAlliance}
-              title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
-            >
-              <Plus size={14} aria-hidden="true" />
-              {t('personalMap.addAlliance')}
-            </button>
+            <div className="map-alliance-heading-actions">
+              <button
+                type="button"
+                className="map-alliance-add"
+                data-tour="alliance-add"
+                disabled={isSaving || allianceLimitReached}
+                onClick={onAddAlliance}
+                title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
+                aria-label={t('personalMap.addAlliance')}
+              >
+                <Plus size={14} aria-hidden="true" />
+              </button>
+              {onImportAlliances && (
+                <button
+                  type="button"
+                  className="map-alliance-add map-alliance-import-action"
+                  data-tour="alliance-import"
+                  disabled={isSaving}
+                  onClick={onImportAlliances}
+                  title={t('personalMap.importAlliances')}
+                  aria-label={t('personalMap.importAlliances')}
+                >
+                  <Import size={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
           )}
         </h3>
         <div className="map-alliance-list">

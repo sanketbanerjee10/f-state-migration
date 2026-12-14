@@ -10,7 +10,11 @@ import {
   initialTourState,
   tourReducer,
 } from '@/components/interactive-map/tutorial/tourReducer';
-import { TOUR_STEPS, getTourStepsForMode } from '@/components/interactive-map/tutorial/tourSteps';
+import {
+  TOUR_STEPS,
+  getTourStepsForMode,
+  getTourStepsForTopic,
+} from '@/components/interactive-map/tutorial/tourSteps';
 import { isTourTargetAvailable } from '@/components/interactive-map/tutorial/tourTargets';
 import {
   readTourStatus,
@@ -54,13 +58,28 @@ describe('map tutorial steps and context', () => {
     expect(english.mapTutorial.steps.modes.body.toLowerCase()).toContain('stripes represent initial');
     expect(english.mapTutorial.addAllianceGuide.steps.name.title).toBe('Add an alliance name');
     expect(english.mapTutorial.steps.assign.bodyWaiting.toLowerCase()).toContain('select any region');
+    expect(english.mapTutorial.steps.shareMap.owner).toContain('Edit URL');
+    expect(english.mapTutorial.steps.shareMap.owner).toContain('available slug');
     expect(english.mapTutorial.steps.restartTutorial.body).toContain('Help');
-    const guestSteps = getTourStepsForMode('editor-guest').map(({ id }) => id);
-    expect(guestSteps).toHaveLength(10);
+    const guestSteps = getTourStepsForMode('editor-guest', false).map(({ id }) => id);
+    expect(guestSteps).toHaveLength(12);
     expect(guestSteps.indexOf('addAlliance')).toBe(guestSteps.indexOf('assign') - 1);
     expect(guestSteps[guestSteps.length - 1]).toBe('restartTutorial');
-    expect(getTourStepsForMode('editor-owner').map(({ id }) => id))
-      .toEqual(getTourStepsForMode('editor-guest').map(({ id }) => id));
+    const ownerStepsWithoutOtherMaps = getTourStepsForMode('editor-owner', false).map(({ id }) => id);
+    expect(ownerStepsWithoutOtherMaps).toContain('mapManagement');
+    expect(ownerStepsWithoutOtherMaps).not.toContain('importAlliances');
+    expect(getTourStepsForMode('editor-owner', true).map(({ id }) => id))
+      .toContain('importAlliances');
+    expect(getTourStepsForMode('editor-owner', true).map(({ id }) => id))
+      .toContain('mapManagement');
+    expect(getTourStepsForTopic('importAlliances', 'editor-owner', false)).toEqual([]);
+    expect(getTourStepsForTopic('importAlliances', 'editor-owner', true)).toEqual(['importAlliances']);
+    expect(getTourStepsForTopic('addAlliance', 'editor-owner')).toEqual(['manage', 'addAlliance']);
+    expect(getTourStepsForTopic('saveShare', 'editor-owner')).toEqual([
+      'saveChanges',
+      'downloadMap',
+      'shareMap',
+    ]);
     expect(getTourStepsForMode('viewer')).toEqual([]);
   });
 
@@ -71,10 +90,12 @@ describe('map tutorial steps and context', () => {
     expect(resolveTourVariant('navigate', guest)).toBe('desktop');
     expect(resolveTourVariant('alliances', guest)).toBe('empty');
     expect(resolveTourVariant('assign', guest)).toBe('noAlliances');
-    expect(resolveTourVariant('saveShare', guest)).toBe('guest');
+    expect(resolveTourVariant('saveChanges', guest)).toBe('guest');
+    expect(resolveTourVariant('downloadMap', guest)).toBe('guest');
+    expect(resolveTourVariant('shareMap', guest)).toBe('guest');
     expect(resolveTourVariant('navigate', { ...guest, isTouch: true })).toBe('touch');
     expect(resolveTourVariant('alliances', { ...guest, hasAlliances: true })).toBeUndefined();
-    expect(resolveTourVariant('saveShare', { ...guest, mode: 'editor-owner' })).toBe('owner');
+    expect(resolveTourVariant('shareMap', { ...guest, mode: 'editor-owner' })).toBe('owner');
   });
 });
 

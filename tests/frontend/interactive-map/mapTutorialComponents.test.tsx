@@ -51,6 +51,8 @@ describe('map tutorial UI', () => {
     mount(
       <TourPicker
         open
+        isAuthenticated
+        hasOtherMaps={false}
         hasAlliances={false}
         canAddAlliance={false}
         onOpenChange={vi.fn()}
@@ -66,6 +68,9 @@ describe('map tutorial UI', () => {
     expect(dialog?.textContent).toContain('mapTutorial.picker.categories.mapBasics');
     expect(dialog?.querySelector('[data-tour-topic="assign"]')).toHaveProperty('disabled', true);
     expect(dialog?.querySelector('[data-tour-topic="addAlliance"]')).toHaveProperty('disabled', true);
+    expect(dialog?.querySelector('[data-tour-topic="mapManagement"]')).not.toBeNull();
+    expect(dialog?.querySelector('[data-tour-topic="importAlliances"]')).toHaveProperty('disabled', true);
+    expect(dialog?.querySelector('[data-tour-topic="manage"]')).toBeNull();
 
     const content = dialog?.querySelector('.map-tour-picker-content');
     const featured = dialog?.querySelector<HTMLButtonElement>('[data-tour-topic="full"]');
@@ -85,6 +90,8 @@ describe('map tutorial UI', () => {
     mount(
       <TourPicker
         open
+        isAuthenticated
+        hasOtherMaps
         hasAlliances
         canAddAlliance
         onOpenChange={vi.fn()}
@@ -96,11 +103,12 @@ describe('map tutorial UI', () => {
       'full',
       'navigate',
       'modes',
+      'mapManagement',
       'alliances',
+      'importAlliances',
       'addAlliance',
       'assign',
       'unassigned',
-      'manage',
       'saveShare',
     ] as const;
 

@@ -49,12 +49,14 @@ import {
   InteractiveMapAllianceDeleteConfirmation,
   InteractiveMapAllianceDetailsDialog,
 } from './InteractiveMapAllianceDialogs';
+import { PersonalMapAllianceImportDialog } from './PersonalMapAllianceImportDialog';
 import { InteractiveMapAssignmentPopup } from './InteractiveMapAssignmentPopup';
 import type {
   PersonalMapAllianceInput,
   PersonalMapAssignment,
   PersonalMapAssignmentStage,
   PersonalMapData,
+  PersonalMapSummary,
 } from '@/lib/personalMapApi';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
 import {
@@ -390,6 +392,11 @@ export interface InteractiveMapEditorProps {
   legendRef?: RefObject<HTMLElement | null>;
   exportCanvasRef?: RefObject<(() => HTMLCanvasElement | null) | null>;
   personalMap?: PersonalMapData;
+  availablePersonalMaps?: PersonalMapSummary[];
+  selectedMapId?: string | null;
+  mapsLoading?: boolean;
+  onMapChange?: (mapId: string) => void;
+  onCreateMap?: () => void;
   localOnly?: boolean;
   localDraftDirty?: boolean;
   onSavePersonalAssignments?: (
@@ -417,6 +424,11 @@ export function InteractiveMapEditor({
   legendRef,
   exportCanvasRef,
   personalMap,
+  availablePersonalMaps = [],
+  selectedMapId,
+  mapsLoading = false,
+  onMapChange,
+  onCreateMap,
   localOnly = false,
   localDraftDirty = false,
   onSavePersonalAssignments,
@@ -538,6 +550,7 @@ export function InteractiveMapEditor({
   } | null>(null);
   const [allianceDialogError, setAllianceDialogError] = useState<string | null>(null);
   const [allianceDialogBusy, setAllianceDialogBusy] = useState(false);
+  const [allianceImportDialogOpen, setAllianceImportDialogOpen] = useState(false);
   const [isAllianceDeleteConfirmationOpen, setIsAllianceDeleteConfirmationOpen] = useState(false);
   const [allianceActionError, setAllianceActionError] = useState<string | null>(null);
   const mapAssignmentsLoadedRef = useRef(false);
@@ -1746,6 +1759,11 @@ export function InteractiveMapEditor({
           <InteractiveMapSidebar
             isMobileOpen={isMobileSidebarOpen}
             onCloseMobile={() => setIsMobileSidebarOpen(false)}
+            personalMaps={availablePersonalMaps}
+            selectedMapId={selectedMapId ?? personalMap?.id ?? null}
+            mapsLoading={mapsLoading}
+            onMapChange={onMapChange}
+            onCreateMap={onCreateMap}
             alliances={allianceData ?? []}
             isPersonalMap={isPersonalMap}
             allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}
@@ -1766,6 +1784,17 @@ export function InteractiveMapEditor({
               setIsMobileSidebarOpen(false);
             }}
             onAddAlliance={openAddAllianceDialog}
+            onImportAlliances={
+              isPersonalMap
+              && personalMap?.id
+              && onAddPersonalAlliance
+              && availablePersonalMaps.length > 1
+                ? () => {
+                  setIsMobileSidebarOpen(false);
+                  setAllianceImportDialogOpen(true);
+                }
+                : undefined
+            }
             onEditAlliance={(alliance) => {
               setAllianceDialogError(null);
               const personalAlliance = personalMap?.alliances.find((item) => item.id === alliance.tag);
@@ -2018,6 +2047,17 @@ export function InteractiveMapEditor({
         }}
         onSave={() => { void saveAlliance(); }}
         tutorialWalkthrough={tutorialAddAllianceGuide && allianceDialog?.allianceId === null}
+      />
+      <PersonalMapAllianceImportDialog
+        open={allianceImportDialogOpen}
+        onOpenChange={setAllianceImportDialogOpen}
+        personalMaps={availablePersonalMaps}
+        currentMapId={personalMap?.id ?? null}
+        currentAlliances={personalMap?.alliances ?? []}
+        onImportAlliance={async (alliance) => {
+          if (!onAddPersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
+          await onAddPersonalAlliance(alliance);
+        }}
       />
       <InteractiveMapAllianceDeleteConfirmation
         open={isAllianceDeleteConfirmationOpen}

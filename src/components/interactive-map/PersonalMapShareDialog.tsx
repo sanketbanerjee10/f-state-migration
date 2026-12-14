@@ -15,6 +15,7 @@ interface PersonalMapShareDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   guestMode: boolean;
+  mapId: string | null;
   shareUrl: string | null;
   shareSlug: string | null;
   shareError: string | null;
@@ -33,6 +34,7 @@ export function PersonalMapShareDialog({
   open,
   onOpenChange,
   guestMode,
+  mapId,
   shareUrl,
   shareSlug,
   shareError,
@@ -81,12 +83,16 @@ export function PersonalMapShareDialog({
       setSlugStatus('available');
       return;
     }
+    if (!mapId) {
+      setSlugStatus('network');
+      return;
+    }
 
     const controller = new AbortController();
     const requestId = ++slugRequestIdRef.current;
     const timer = window.setTimeout(() => {
       setSlugStatus('checking');
-      void isPersonalMapShareSlugAvailable(draftSlug, controller.signal)
+      void isPersonalMapShareSlugAvailable(mapId, draftSlug, controller.signal)
         .then((available) => {
           if (!controller.signal.aborted && slugRequestIdRef.current === requestId) {
             setSlugStatus(available ? 'available' : 'taken');
@@ -103,7 +109,7 @@ export function PersonalMapShareDialog({
       controller.abort();
       if (slugRequestIdRef.current === requestId) slugRequestIdRef.current += 1;
     };
-  }, [availabilityAttempt, draftSlug, editorOpen, isSlugValid, open, shareSlug]);
+  }, [availabilityAttempt, draftSlug, editorOpen, isSlugValid, mapId, open, shareSlug]);
 
   const saveSlug = async () => {
     if (!isSlugValid || (slugStatus !== 'available' && slugStatus !== 'save-error') || savingSlug) return;

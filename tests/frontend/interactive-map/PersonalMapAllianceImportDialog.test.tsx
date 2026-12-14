@@ -1,0 +1,151 @@
+// @vitest-environment jsdom
+
+import * as React from 'react';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PersonalMapAllianceImportDialog } from '@/components/interactive-map/PersonalMapAllianceImportDialog';
+import { getPersonalMap } from '@/lib/personalMapApi';
+import type { PersonalMapData } from '@/lib/personalMapApi';
+
+vi.mock('@/lib/personalMapApi', () => ({
+  getPersonalMap: vi.fn(),
+}));
+
+vi.mock('react-i18next', () => {
+  const t = (key: string) => key;
+  return { useTranslation: () => ({ t }) };
+});
+
+(globalThis as typeof globalThis & { React?: typeof React }).React = React;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+describe('personal map alliance import dialog', () => {
+  let root: Root | null = null;
+  let container: HTMLDivElement | null = null;
+
+  afterEach(() => {
+    if (root) act(() => root?.unmount());
+    container?.remove();
+    root = null;
+    container = null;
+    vi.clearAllMocks();
+  });
+
+  it('is a separate modal and only offers other account maps as sources', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapAllianceImportDialog
+          open
+          onOpenChange={vi.fn()}
+          personalMaps={[
+            {
+              id: 'current-map',
+              mapName: 'Current map',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+            {
+              id: 'source-map',
+              mapName: 'Source map',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+          ]}
+          currentMapId="current-map"
+          currentAlliances={[]}
+          onImportAlliance={vi.fn().mockResolvedValue(undefined)}
+        />,
+      );
+    });
+
+    const dialog = document.body.querySelector('[role="dialog"]');
+    const sourcePills = dialog?.querySelectorAll<HTMLButtonElement>('.personal-map-alliance-source-pill');
+    expect(dialog?.textContent).toContain('personalMap.importAlliancesTitle');
+    expect(sourcePills).toHaveLength(1);
+    expect(sourcePills?.[0]?.textContent).toBe('Source map');
+    expect(sourcePills?.[0]?.getAttribute('aria-pressed')).toBe('false');
+    expect(dialog?.querySelector('.personal-map-alliance-import-list')?.textContent)
+      .toContain('personalMap.importAlliancesChooseMap');
+    expect(dialog?.querySelector('.personal-map-alliance-import-empty-icon')).not.toBeNull();
+    expect(dialog?.querySelector('.personal-map-alliance-import-empty-hint')?.textContent)
+      .toContain('personalMap.importAlliancesChooseMapHint');
+  });
+
+  it('shows a loading state and reuses loaded source alliances from cache', async () => {
+    let resolveMap: ((map: PersonalMapData) => void) | undefined;
+    const mapRequest = new Promise<PersonalMapData>((resolve) => {
+      resolveMap = resolve;
+    });
+    vi.mocked(getPersonalMap).mockReturnValue(mapRequest);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapAllianceImportDialog
+          open
+          onOpenChange={vi.fn()}
+          personalMaps={[
+            {
+              id: 'source-map-a',
+              mapName: 'Source map A',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+            {
+              id: 'source-map-b',
+              mapName: 'Source map B',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+          ]}
+          currentMapId={null}
+          currentAlliances={[]}
+          onImportAlliance={vi.fn().mockResolvedValue(undefined)}
+        />,
+      );
+    });
+
+    const dialog = document.body.querySelector('[role="dialog"]');
+    const sourcePills = dialog?.querySelectorAll<HTMLButtonElement>('.personal-map-alliance-source-pill');
+    expect(sourcePills).toHaveLength(2);
+    act(() => sourcePills?.[0]?.click());
+    expect(dialog?.querySelector('.personal-map-alliance-import-skeleton')).not.toBeNull();
+
+    const sourceMapData: PersonalMapData = {
+      exists: true,
+      alliances: [{ id: 'alliance-a', tag: 'AAA', name: 'Alliance A', color: '#123456' }],
+      initialAssignments: [],
+      finalAssignments: [],
+      shareToken: null,
+    };
+    vi.mocked(getPersonalMap).mockResolvedValue(sourceMapData);
+    await act(async () => {
+      resolveMap?.(sourceMapData);
+      await mapRequest;
+    });
+
+    await act(async () => {
+      sourcePills?.[1]?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await act(async () => {
+      sourcePills?.[0]?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(getPersonalMap).toHaveBeenCalledTimes(2);
+    expect(dialog?.querySelectorAll('.personal-map-alliance-import-item')).toHaveLength(1);
+  });
+});

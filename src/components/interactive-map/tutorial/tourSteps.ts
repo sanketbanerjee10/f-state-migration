@@ -6,23 +6,28 @@ export type TourStepId =
   | 'welcome'
   | 'navigate'
   | 'modes'
+  | 'mapManagement'
   | 'alliances'
+  | 'importAlliances'
   | 'manage'
   | 'addAlliance'
   | 'assign'
   | 'unassigned'
-  | 'saveShare'
+  | 'saveChanges'
+  | 'downloadMap'
+  | 'shareMap'
   | 'restartTutorial';
 
 export type TourTopicId =
   | 'full'
   | 'navigate'
   | 'modes'
+  | 'mapManagement'
   | 'alliances'
+  | 'importAlliances'
   | 'addAlliance'
   | 'assign'
   | 'unassigned'
-  | 'manage'
   | 'saveShare';
 
 export interface TourTopicDef {
@@ -30,6 +35,8 @@ export interface TourTopicDef {
   steps: readonly TourStepId[] | null;
   requiresAlliances?: boolean;
   requiresAllianceSlot?: boolean;
+  requiresOwner?: boolean;
+  requiresOtherMaps?: boolean;
 }
 
 export type TourPlacement = 'top' | 'bottom' | 'left' | 'right' | 'auto' | 'inside';
@@ -45,6 +52,7 @@ export interface TourStepDef {
   targets: readonly TourTargetRef[];
   placement: TourPlacement;
   needsSidebarOnCompact?: boolean;
+  requiresOtherMaps?: boolean;
   gate?: { waitFor: TourTargetHook };
 }
 
@@ -60,11 +68,26 @@ export const TOUR_STEPS: readonly TourStepDef[] = [
   },
   { id: 'modes', modes: EDITOR_MODES, targets: [{ hook: 'map-modes' }], placement: 'auto' },
   {
+    id: 'mapManagement',
+    modes: ['editor-owner'],
+    targets: [{ hook: 'map-selector' }, { hook: 'map-create' }],
+    placement: 'auto',
+    needsSidebarOnCompact: true,
+  },
+  {
     id: 'alliances',
     modes: EDITOR_MODES,
     targets: [{ hook: 'alliance-list' }],
     placement: 'auto',
     needsSidebarOnCompact: true,
+  },
+  {
+    id: 'importAlliances',
+    modes: ['editor-owner'],
+    targets: [{ hook: 'alliance-import' }],
+    placement: 'auto',
+    needsSidebarOnCompact: true,
+    requiresOtherMaps: true,
   },
   {
     id: 'manage',
@@ -88,16 +111,17 @@ export const TOUR_STEPS: readonly TourStepDef[] = [
     placement: 'auto',
     needsSidebarOnCompact: true,
   },
+  { id: 'saveChanges', modes: EDITOR_MODES, targets: [{ hook: 'save' }], placement: 'auto' },
   {
-    id: 'saveShare',
+    id: 'downloadMap',
     modes: EDITOR_MODES,
     targets: [
       { hook: 'download', optional: true },
-      { hook: 'share' },
-      { hook: 'save', optional: true },
+      { hook: 'share', optional: true },
     ],
     placement: 'auto',
   },
+  { id: 'shareMap', modes: EDITOR_MODES, targets: [{ hook: 'share' }], placement: 'auto' },
   {
     id: 'restartTutorial',
     modes: EDITOR_MODES,
@@ -110,26 +134,37 @@ export const TOUR_TOPICS: readonly TourTopicDef[] = [
   { id: 'full', steps: null },
   { id: 'navigate', steps: ['navigate'] },
   { id: 'modes', steps: ['modes'] },
+  { id: 'mapManagement', steps: ['mapManagement'], requiresOwner: true },
   { id: 'alliances', steps: ['alliances'] },
   {
     id: 'addAlliance',
     steps: ['manage', 'addAlliance'],
     requiresAllianceSlot: true,
   },
+  {
+    id: 'importAlliances',
+    steps: ['importAlliances'],
+    requiresOwner: true,
+    requiresOtherMaps: true,
+  },
   { id: 'assign', steps: ['assign'], requiresAlliances: true },
   { id: 'unassigned', steps: ['unassigned'] },
-  { id: 'manage', steps: ['manage'] },
-  { id: 'saveShare', steps: ['saveShare'] },
+  { id: 'saveShare', steps: ['saveChanges', 'downloadMap', 'shareMap'] },
 ];
 
-export function getTourStepsForMode(mode: TourMode): TourStepDef[] {
-  return TOUR_STEPS.filter((step) => step.modes.includes(mode));
+export function getTourStepsForMode(mode: TourMode, hasOtherMaps = true): TourStepDef[] {
+  return TOUR_STEPS.filter((step) =>
+    step.modes.includes(mode) && (!step.requiresOtherMaps || hasOtherMaps));
 }
 
-export function getTourStepsForTopic(topicId: TourTopicId, mode: TourMode): TourStepId[] {
+export function getTourStepsForTopic(
+  topicId: TourTopicId,
+  mode: TourMode,
+  hasOtherMaps = true,
+): TourStepId[] {
   const topic = TOUR_TOPICS.find(({ id }) => id === topicId);
   if (!topic) throw new Error(`Unknown map tutorial topic: ${topicId}`);
 
-  const availableSteps = getTourStepsForMode(mode).map(({ id }) => id);
+  const availableSteps = getTourStepsForMode(mode, hasOtherMaps).map(({ id }) => id);
   return (topic.steps ?? availableSteps).filter((id) => availableSteps.includes(id));
 }

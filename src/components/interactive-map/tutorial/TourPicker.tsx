@@ -1,6 +1,7 @@
 import {
   PanelsTopLeft,
   Compass,
+  Copy,
   Download,
   Eye,
   Lock,
@@ -10,7 +11,6 @@ import {
   Move,
   Play,
   Search,
-  ShieldPlus,
   UserPlus,
   Users,
   type LucideIcon,
@@ -28,6 +28,8 @@ import { TOUR_TOPICS, type TourTopicId } from './tourSteps';
 
 interface TourPickerProps {
   open: boolean;
+  isAuthenticated: boolean;
+  hasOtherMaps: boolean;
   hasAlliances: boolean;
   canAddAlliance: boolean;
   onOpenChange: (open: boolean) => void;
@@ -54,6 +56,7 @@ const TOPIC_GROUPS: TopicGroupConfig[] = [
     topics: [
       { id: 'navigate', icon: Move },
       { id: 'modes', icon: PanelsTopLeft },
+      { id: 'mapManagement', icon: Map },
     ],
   },
   {
@@ -62,7 +65,7 @@ const TOPIC_GROUPS: TopicGroupConfig[] = [
     topics: [
       { id: 'alliances', icon: Eye },
       { id: 'addAlliance', icon: UserPlus },
-      { id: 'manage', icon: ShieldPlus },
+      { id: 'importAlliances', icon: Copy },
     ],
   },
   {
@@ -82,6 +85,8 @@ const TOPIC_GROUPS: TopicGroupConfig[] = [
 
 export function TourPicker({
   open,
+  isAuthenticated,
+  hasOtherMaps,
   hasAlliances,
   canAddAlliance,
   onOpenChange,
@@ -95,6 +100,8 @@ export function TourPicker({
     if (!topic) return false;
 
     return (
+      (topic.requiresOwner === true && !isAuthenticated) ||
+      (topic.requiresOtherMaps === true && !hasOtherMaps) ||
       (topic.requiresAllianceSlot === true && !canAddAlliance) ||
       (topic.requiresAlliances === true && !hasAlliances)
     );
@@ -124,24 +131,26 @@ export function TourPicker({
               data-tour-topic="full"
               onClick={() => onSelect('full')}
             >
-              <span className="map-tour-picker-featured-heading">
-                <span className="map-tour-picker-featured-art" aria-hidden="true">
-                  <Map />
-                  <span className="map-tour-picker-map-dot map-tour-picker-map-dot-one" />
-                  <span className="map-tour-picker-map-dot map-tour-picker-map-dot-two" />
-                  <span className="map-tour-picker-map-dot map-tour-picker-map-dot-three" />
-                </span>
-                <span className="map-tour-picker-featured-copy">
-                  <span className="map-tour-picker-eyebrow">
-                    {t('mapTutorial.picker.featuredLabel')}
+              <span className="map-tour-picker-featured-main">
+                <span className="map-tour-picker-featured-heading">
+                  <span className="map-tour-picker-featured-art" aria-hidden="true">
+                    <Map />
+                    <span className="map-tour-picker-map-dot map-tour-picker-map-dot-one" />
+                    <span className="map-tour-picker-map-dot map-tour-picker-map-dot-two" />
+                    <span className="map-tour-picker-map-dot map-tour-picker-map-dot-three" />
                   </span>
-                  <span className="map-tour-picker-featured-title">
-                    {t(`mapTutorial.topics.${fullTour.id}.title`)}
+                  <span className="map-tour-picker-featured-copy">
+                    <span className="map-tour-picker-eyebrow">
+                      {t('mapTutorial.picker.featuredLabel')}
+                    </span>
+                    <span className="map-tour-picker-featured-title">
+                      {t(`mapTutorial.topics.${fullTour.id}.title`)}
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="map-tour-picker-featured-description">
-                {t(`mapTutorial.topics.${fullTour.id}.description`)}
+                <span className="map-tour-picker-featured-description">
+                  {t(`mapTutorial.topics.${fullTour.id}.description`)}
+                </span>
               </span>
               <span className="map-tour-picker-featured-action">
                 <Play size={16} fill="currentColor" aria-hidden="true" />
@@ -171,7 +180,12 @@ export function TourPicker({
                   </div>
 
                   <div className="map-tour-picker-topic-grid">
-                    {group.topics.map(({ id, icon: TopicIcon }) => {
+                    {group.topics
+                      .filter(({ id }) => {
+                        const topic = TOUR_TOPICS.find((item) => item.id === id);
+                        return !(topic?.requiresOwner && !isAuthenticated);
+                      })
+                      .map(({ id, icon: TopicIcon }) => {
                       const unavailable = isUnavailable(id);
                       const descriptionKey = unavailable
                         ? `mapTutorial.topics.${id}.unavailable`
@@ -205,7 +219,7 @@ export function TourPicker({
                           )}
                         </button>
                       );
-                    })}
+                      })}
                   </div>
                 </section>
               );

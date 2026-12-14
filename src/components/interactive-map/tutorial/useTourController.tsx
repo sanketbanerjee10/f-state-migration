@@ -30,6 +30,7 @@ import { readTourStatus, writeTourStatus } from './tourStorage';
 
 interface UseTourControllerOptions {
   isAuthenticated: boolean;
+  hasOtherMaps: boolean;
   hasAlliances: boolean;
   canAddAlliance: boolean;
   editorReady: boolean;
@@ -44,6 +45,7 @@ function hasBlockingDialog(): boolean {
 
 export function useTourController({
   isAuthenticated,
+  hasOtherMaps,
   hasAlliances,
   canAddAlliance,
   editorReady,
@@ -90,6 +92,10 @@ export function useTourController({
     if (currentStepId === 'assign') {
       return hook === (phaseB ? TOUR_TARGETS.assignmentPopup : TOUR_TARGETS.canvas);
     }
+    if (currentStepId === 'downloadMap') {
+      const downloadTargetAvailable = allTargetRects.some((target) => target.hook === TOUR_TARGETS.download);
+      return hook === (downloadTargetAvailable ? TOUR_TARGETS.download : TOUR_TARGETS.share);
+    }
     return step?.targets.some((target) => target.hook === hook);
   }).filter((target, index, targets) =>
     target.hook !== TOUR_TARGETS.allianceEdit
@@ -106,14 +112,20 @@ export function useTourController({
 
   const requiredHooks: TourTargetHook[] = currentStepId === 'assign'
     ? [phaseB ? TOUR_TARGETS.assignmentPopup : TOUR_TARGETS.canvas]
-    : (step?.targets.filter(({ optional }) => !optional).map(({ hook }) => hook) ?? []);
+    : currentStepId === 'downloadMap'
+      ? [
+        allTargetRects.some((target) => target.hook === TOUR_TARGETS.download)
+          ? TOUR_TARGETS.download
+          : TOUR_TARGETS.share,
+      ]
+      : (step?.targets.filter(({ optional }) => !optional).map(({ hook }) => hook) ?? []);
   const stepReady = Boolean(step)
     && requiredHooks.every((hook) => visibleTargetRects.some((target) => target.hook === hook));
   const promptEligible = readTourStatus() === null;
 
   const startTour = useCallback((requestedSteps?: readonly TourStepId[]) => {
     const nextMode = resolveTourMode(isAuthenticated);
-    const availableSteps = getTourStepsForMode(nextMode).map(({ id }) => id);
+    const availableSteps = getTourStepsForMode(nextMode, hasOtherMaps).map(({ id }) => id);
     const steps = (requestedSteps ?? availableSteps).filter((id) =>
       availableSteps.includes(id) && (id !== 'addAlliance' || canAddAlliance));
     dispatch({
@@ -123,7 +135,7 @@ export function useTourController({
     setPromptWasShown(true);
     setFocusToken((value) => value + 1);
     phaseBWasOpenRef.current = false;
-  }, [canAddAlliance, isAuthenticated]);
+  }, [canAddAlliance, hasOtherMaps, isAuthenticated]);
 
   const openHelp = useCallback(() => {
     setPromptWasShown(true);
@@ -136,8 +148,8 @@ export function useTourController({
   const startTopic = useCallback((topicId: TourTopicId) => {
     const nextMode = resolveTourMode(isAuthenticated);
     setPickerOpen(false);
-    startTour(getTourStepsForTopic(topicId, nextMode));
-  }, [isAuthenticated, startTour]);
+    startTour(getTourStepsForTopic(topicId, nextMode, hasOtherMaps));
+  }, [hasOtherMaps, isAuthenticated, startTour]);
 
   const returnFocusToHelp = useCallback(() => {
     window.requestAnimationFrame(() => {
@@ -334,7 +346,9 @@ export function useTourController({
         { min: Math.round(MIN_MAP_ZOOM * 100), max: Math.round(MAX_MAP_ZOOM * 100) },
       ),
       modes: t('mapTutorial.steps.modes.body'),
+      mapManagement: t('mapTutorial.steps.mapManagement.body'),
       alliances: t(`mapTutorial.steps.alliances.${variant === 'empty' ? 'bodyEmpty' : 'body'}`),
+      importAlliances: t('mapTutorial.steps.importAlliances.body'),
       addAlliance: '',
       assign: t(`mapTutorial.steps.assign.${phaseB ? 'bodyPopup' : variant === 'noAlliances' ? 'bodyNoAlliances' : 'bodyWaiting'}`),
       unassigned: t('mapTutorial.steps.unassigned.body'),
@@ -343,7 +357,9 @@ export function useTourController({
         tagMax: MAX_PERSONAL_ALLIANCE_TAG_LENGTH,
         nameMax: MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
       }),
-      saveShare: '',
+      saveChanges: '',
+      downloadMap: '',
+      shareMap: '',
       restartTutorial: t('mapTutorial.steps.restartTutorial.body'),
     }
     : null;
@@ -358,28 +374,24 @@ export function useTourController({
         <p>{t('mapTutorial.steps.manage.bodyDelete')}</p>
       </>
     )
-    : currentStepId === 'saveShare'
+    : currentStepId === 'saveChanges'
       ? (
-        <>
-          {allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.save) && (
-            <p>{t(mode === 'editor-owner'
-              ? 'mapTutorial.steps.saveShare.saveOwner'
-              : 'mapTutorial.steps.saveShare.saveGuest')}</p>
-          )}
-          {allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.download) && (
-            <p>{t('mapTutorial.steps.saveShare.download')}</p>
-          )}
-          {!allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.download)
-            && allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.share) && (
-              <p>{t('mapTutorial.steps.saveShare.downloadViaShare')}</p>
-          )}
-          {allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.share) && (
-            <p>{t(mode === 'editor-owner'
-              ? 'mapTutorial.steps.saveShare.shareOwner'
-              : 'mapTutorial.steps.saveShare.shareGuest')}</p>
-          )}
-        </>
+        <p>{t(mode === 'editor-owner'
+          ? 'mapTutorial.steps.saveChanges.owner'
+          : 'mapTutorial.steps.saveChanges.guest')}</p>
       )
+      : currentStepId === 'downloadMap'
+        ? (
+          <p>{t(allTargetRects.some(({ hook }) => hook === TOUR_TARGETS.download)
+            ? 'mapTutorial.steps.downloadMap.body'
+            : 'mapTutorial.steps.downloadMap.bodyViaShare')}</p>
+        )
+        : currentStepId === 'shareMap'
+          ? (
+            <p>{t(mode === 'editor-owner'
+              ? 'mapTutorial.steps.shareMap.owner'
+              : 'mapTutorial.steps.shareMap.guest')}</p>
+          )
       : currentStepId
         ? body?.[currentStepId]
         : undefined;
@@ -409,6 +421,8 @@ export function useTourController({
     picker: (
       <TourPicker
         open={isPickerOpen}
+        isAuthenticated={isAuthenticated}
+        hasOtherMaps={hasOtherMaps}
         hasAlliances={hasAlliances}
         canAddAlliance={canAddAlliance}
         onOpenChange={setPickerOpen}

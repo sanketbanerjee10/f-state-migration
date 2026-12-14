@@ -24,6 +24,7 @@ interface HarnessProps {
   canAddAlliance?: boolean;
   isCompact?: boolean;
   isAuthenticated?: boolean;
+  hasOtherMaps?: boolean;
   showSave?: boolean;
   showDownload?: boolean;
   onCanvasClick?: () => void;
@@ -35,6 +36,7 @@ function TourHarness({
   canAddAlliance = true,
   isCompact = false,
   isAuthenticated = false,
+  hasOtherMaps = false,
   showSave = true,
   showDownload = true,
   onCanvasClick,
@@ -60,6 +62,7 @@ function TourHarness({
   };
   const tour = useTourController({
     isAuthenticated,
+    hasOtherMaps,
     hasAlliances,
     canAddAlliance,
     editorReady: ready,
@@ -85,6 +88,13 @@ function TourHarness({
       />
       <div data-tour="map-zoom" />
       <div data-tour="map-modes" />
+      {isAuthenticated && (
+        <>
+          <button data-tour="map-selector">Select map</button>
+          <button data-tour="map-create">Create map</button>
+          {hasOtherMaps && <button data-tour="alliance-import">Import alliances</button>}
+        </>
+      )}
       <section data-tour="alliance-list" />
       <div data-tour="unassigned-levels"><button>Level</button></div>
       <button data-tour="alliance-add">Add</button>
@@ -191,6 +201,7 @@ describe('map tutorial controller', () => {
     showSave = true,
     showDownload = true,
     canAddAlliance = true,
+    hasOtherMaps = false,
   ) {
     container = document.createElement('div');
     document.body.appendChild(container);
@@ -204,6 +215,7 @@ describe('map tutorial controller', () => {
           onCanvasClick={onCanvasClick}
           isCompact={isCompact}
           isAuthenticated={isAuthenticated}
+          hasOtherMaps={hasOtherMaps}
           showSave={showSave}
           showDownload={showDownload}
         />,
@@ -313,6 +325,32 @@ describe('map tutorial controller', () => {
       .toContain('mapTutorial.steps.modes.title');
   });
 
+  it('covers account map switching and importing alliances in owner tutorials', async () => {
+    await render(true, true, undefined, false, true, true, true, true, true);
+    click('[data-tour="tour-help"]');
+    await flushUI();
+    expect(document.body.querySelector('[data-tour-topic="mapManagement"]')).not.toBeNull();
+    expect(document.body.querySelector('[data-tour-topic="importAlliances"]')).not.toBeNull();
+
+    click('[data-tour-topic="mapManagement"]');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.mapManagement.title');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.mapManagement.body');
+    expect(document.body.querySelector('.map-tour-progress')?.textContent)
+      .toBe('mapTutorial.controls.progress:1|1');
+
+    click('[data-tour="tour-help"]');
+    await flushUI();
+    click('[data-tour-topic="importAlliances"]');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.importAlliances.title');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.importAlliances.body');
+  });
+
   it('completes the tour without dispatching map clicks or changing the URL', async () => {
     const mapClick = vi.fn();
     const originalSearch = window.location.search;
@@ -321,7 +359,7 @@ describe('map tutorial controller', () => {
     await flushUI();
 
     expect(document.body.querySelector('.map-tour-progress')?.textContent)
-      .toBe('mapTutorial.controls.progress:1|10');
+      .toBe('mapTutorial.controls.progress:1|12');
     const expectedTitles = [
       'mapTutorial.steps.navigate.title',
       'mapTutorial.steps.modes.title',
@@ -352,9 +390,21 @@ describe('map tutorial controller', () => {
     click('.map-tour-primary');
     await flushUI();
     expect(document.body.querySelector('.map-tour-body')?.textContent)
-      .toContain('mapTutorial.steps.saveShare.saveGuest');
+      .toContain('mapTutorial.steps.saveChanges.guest');
     expect(document.body.querySelector('.map-tour-primary')?.textContent)
       .toBe('mapTutorial.controls.next');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.title');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.body');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.shareMap.title');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.shareMap.guest');
     click('.map-tour-primary');
     await flushUI();
     expect(document.body.querySelector('.map-tour-card')?.textContent)
@@ -548,25 +598,43 @@ describe('map tutorial controller', () => {
       .toContain('mapTutorial.steps.welcome.title');
   });
 
-  it('uses owner copy and omits the Save paragraph when no Save control is rendered', async () => {
-    await render(true, true, undefined, false, true, false);
-    click('.map-tour-prompt .map-tour-primary');
+  it('splits saving, downloading, and sharing into three individual tutorial steps', async () => {
+    await render(true, true, undefined, false, true);
+    click('[data-tour="tour-help"]');
     await flushUI();
-    for (let index = 0; index < 4; index += 1) {
-      click('.map-tour-primary');
-      await flushUI();
-    }
+    click('[data-tour-topic="saveShare"]');
+    await flushUI();
+
+    expect(document.querySelector('.map-tour-progress')?.textContent)
+      .toBe('mapTutorial.controls.progress:1|3');
+    expect(document.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.saveChanges.title');
+    expect(document.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.saveChanges.owner');
+    expect(document.querySelectorAll('.map-tour-mask mask rect[fill="black"]'))
+      .toHaveLength(1);
+
     click('.map-tour-primary');
     await flushUI();
-    click('[data-testid="cancel-add-alliance"]');
-    await flushUI();
+    expect(document.querySelector('.map-tour-progress')?.textContent)
+      .toBe('mapTutorial.controls.progress:2|3');
+    expect(document.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.title');
+    expect(document.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.body');
+    expect(document.querySelectorAll('.map-tour-mask mask rect[fill="black"]'))
+      .toHaveLength(1);
+
     click('.map-tour-primary');
     await flushUI();
-    click('.map-tour-primary');
-    await flushUI();
-    const body = document.querySelector('.map-tour-body')?.textContent ?? '';
-    expect(body).toContain('mapTutorial.steps.saveShare.shareOwner');
-    expect(body).not.toContain('mapTutorial.steps.saveShare.saveOwner');
+    expect(document.querySelector('.map-tour-progress')?.textContent)
+      .toBe('mapTutorial.controls.progress:3|3');
+    expect(document.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.shareMap.title');
+    expect(document.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.shareMap.owner');
+    expect(document.querySelectorAll('.map-tour-mask mask rect[fill="black"]'))
+      .toHaveLength(1);
   });
 
   it('selects the touch navigation variant', async () => {
@@ -582,30 +650,20 @@ describe('map tutorial controller', () => {
     expect(body).toContain('mapTutorial.steps.navigate.bodyTouch');
   });
 
-  it('explains mobile PNG download through Share when the header control is hidden', async () => {
+  it('uses Share as the download target when the header Download control is hidden', async () => {
     await render(true, true, undefined, false, false, true, false);
-    click('.map-tour-prompt .map-tour-primary');
+    click('[data-tour="tour-help"]');
     await flushUI();
-    for (let index = 0; index < 4; index += 1) {
-      click('.map-tour-primary');
-      await flushUI();
-    }
-    click('.map-tour-primary');
-    await flushUI();
-    click('[data-testid="cancel-add-alliance"]');
-    await flushUI();
-    click('.map-tour-primary');
+    click('[data-tour-topic="saveShare"]');
     await flushUI();
     click('.map-tour-primary');
     await flushUI();
 
-    const card = document.querySelector('.map-tour-card');
-    const bodyParagraphs = Array.from(
-      document.querySelectorAll('.map-tour-body p'),
-      (paragraph) => paragraph.textContent,
-    );
-    expect(card?.textContent).toContain('mapTutorial.steps.saveShare.title');
-    expect(bodyParagraphs).toContain('mapTutorial.steps.saveShare.downloadViaShare');
-    expect(bodyParagraphs).not.toContain('mapTutorial.steps.saveShare.download');
+    expect(document.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.title');
+    expect(document.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.downloadMap.bodyViaShare');
+    expect(document.querySelectorAll('.map-tour-mask mask rect[fill="black"]'))
+      .toHaveLength(1);
   });
 });

@@ -138,9 +138,6 @@
                 "title": "Mapa interativo de alianças",
                 "zoomIn": "Ampliar",
                 "zoomOut": "Reduzir",
-                "fit": "Ajustar mapa",
-                "export": "Exportar JSON",
-                "import": "Importar JSON",
                 "alliances": "Alianças",
                 "regionCount": "{{count}} regiões",
                 "noAssignedRegions": "Nenhuma região está atribuída a esta aliança.",
@@ -634,8 +631,7 @@
         "dialogs": {
             "received": "Candidatura recebida",
             "receivedDescription": "Sua candidatura foi enviada à liderança para análise. Guarde esta referência.",
-            "reference": "Referência da candidatura:",
-            "dismiss": "Descartar mensagem"
+            "reference": "Referência da candidatura:"
         },
         "ocr": {
             "couldNotRead": "Não foi possível ler esta captura de tela",
@@ -1864,32 +1860,75 @@
         "slide": "Imagem"
     },
     "mapTutorial": {
-        "help": { "label": "Ajuda do mapa", "tooltip": "Ajuda com os recursos do mapa" },
+        "help": {
+            "label": "Ajuda do mapa",
+            "tooltip": "Ajuda com os recursos do mapa"
+        },
         "picker": {
             "title": "Com o que você precisa de ajuda?",
             "description": "Escolha um recurso para ver um tutorial rápido ou faça o tour completo pelo mapa.",
-            "featuredLabel": "GUIA COMPLETO", "startTour": "Iniciar tour",
-            "categories": { "mapBasics": "Noções básicas", "alliances": "Alianças", "regionManagement": "Gestão de regiões", "sharingExport": "Compartilhar e exportar" }
+            "featuredLabel": "GUIA COMPLETO",
+            "startTour": "Iniciar tour",
+            "categories": {
+                "mapBasics": "Noções básicas",
+                "alliances": "Alianças",
+                "regionManagement": "Gestão de regiões",
+                "sharingExport": "Compartilhar e exportar"
+            }
         },
         "topics": {
-            "full": { "title": "Tour completo pelo mapa", "description": "Explore o mapa e seus principais recursos." },
-            "navigate": { "title": "Navegar pelo mapa", "description": "Aprenda a mover e ampliar o mapa." },
-            "modes": { "title": "Comparar Inicial e Final", "description": "Conheça as visualizações Inicial, Final e Ambas." },
-            "alliances": { "title": "Ver regiões da aliança", "description": "Selecione uma aliança para ver suas regiões e o resumo." },
-            "addAlliance": { "title": "Adicionar aliança", "description": "Aprenda a adicionar uma aliança.", "unavailable": "Você atingiu o limite de alianças." },
-            "assign": { "title": "Atribuir região", "description": "Selecione uma aliança para uma região do mapa.", "unavailable": "Adicione uma aliança antes de atribuir uma região." },
-            "unassigned": { "title": "Encontrar regiões sem aliança", "description": "Use o resumo por nível para localizar regiões sem aliança." },
-            "manage": { "title": "Gerenciar alianças", "description": "Aprenda a editar ou excluir uma aliança." },
-            "saveShare": { "title": "Salvar, baixar ou compartilhar", "description": "Salve as alterações, baixe um PNG ou compartilhe um link." }
+            "full": {
+                "title": "Tour completo pelo mapa",
+                "description": "Explore o mapa e seus principais recursos."
+            },
+            "navigate": {
+                "title": "Navegar pelo mapa",
+                "description": "Aprenda a mover e ampliar o mapa."
+            },
+            "modes": {
+                "title": "Comparar Inicial e Final",
+                "description": "Conheça as visualizações Inicial, Final e Ambas."
+            },
+            "alliances": {
+                "title": "Ver regiões da aliança",
+                "description": "Selecione uma aliança para ver suas regiões e o resumo."
+            },
+            "addAlliance": {
+                "title": "Adicionar aliança",
+                "description": "Aprenda a adicionar uma aliança.",
+                "unavailable": "Você atingiu o limite de alianças."
+            },
+            "assign": {
+                "title": "Atribuir região",
+                "description": "Selecione uma aliança para uma região do mapa.",
+                "unavailable": "Adicione uma aliança antes de atribuir uma região."
+            },
+            "unassigned": {
+                "title": "Encontrar regiões sem aliança",
+                "description": "Use o resumo por nível para localizar regiões sem aliança."
+            },
+            "manage": {
+                "title": "Gerenciar alianças",
+                "description": "Aprenda a editar ou excluir uma aliança."
+            },
+            "saveShare": {
+                "title": "Salvar, baixar ou compartilhar",
+                "description": "Salve as alterações, baixe um PNG ou compartilhe um link."
+            }
         },
         "prompt": {
             "title": "Quer fazer um tour rápido?",
             "body": "Aprenda a visualizar o mapa, atribuir regiões às alianças e salvar ou compartilhar seu plano. Leva cerca de um minuto.",
-            "start": "Iniciar tour", "skip": "Pular tour"
+            "start": "Iniciar tour",
+            "skip": "Pular tour"
         },
         "controls": {
-            "next": "Avançar", "back": "Voltar", "skipTour": "Pular tour", "skipStep": "Pular esta etapa", "finish": "Concluir",
-            "progress": "{{current}} de {{total}}", "dialogLabel": "Ajuda do mapa",
+            "next": "Avançar",
+            "back": "Voltar",
+            "skipTour": "Pular tour",
+            "skipStep": "Pular esta etapa",
+            "finish": "Concluir",
+            "progress": "{{current}} de {{total}}",
             "stepAnnouncement": "Etapa {{current}} de {{total}}: {{title}}"
         },
         "steps": {
@@ -1948,23 +1987,32 @@
         "addAllianceGuide": {
             "label": "Guia do formulário de aliança",
             "progress": "Guia do formulário: {{current}} de {{total}}",
-            "back": "Voltar", "next": "Avançar", "done": "Concluir",
+            "back": "Voltar",
+            "next": "Avançar",
+            "done": "Concluir",
             "steps": {
-                "tag": { "title": "Escolha uma tag curta", "body": "Digite a tag da aliança. Ela é obrigatória e pode ter até {{tagMax}} caracteres." },
-                "name": { "title": "Adicione o nome da aliança", "body": "O nome da aliança é opcional e pode ter até {{nameMax}} caracteres." },
-                "color": { "title": "Escolha uma cor", "body": "Escolha uma cor para identificar esta aliança e suas regiões no mapa." },
-                "save": { "title": "Salve quando estiver pronto", "body": "Selecione Salvar para adicionar a aliança ao mapa. Essa alteração é real e o tutorial não a salvará por você. Selecione Cancelar para fechar o formulário sem adicionar a aliança." }
+                "tag": {
+                    "title": "Escolha uma tag curta",
+                    "body": "Digite a tag da aliança. Ela é obrigatória e pode ter até {{tagMax}} caracteres."
+                },
+                "name": {
+                    "title": "Adicione o nome da aliança",
+                    "body": "O nome da aliança é opcional e pode ter até {{nameMax}} caracteres."
+                },
+                "color": {
+                    "title": "Escolha uma cor",
+                    "body": "Escolha uma cor para identificar esta aliança e suas regiões no mapa."
+                },
+                "save": {
+                    "title": "Salve quando estiver pronto",
+                    "body": "Selecione Salvar para adicionar a aliança ao mapa. Essa alteração é real e o tutorial não a salvará por você. Selecione Cancelar para fechar o formulário sem adicionar a aliança."
+                }
             }
         }
     },
     "personalMap": {
-        "accountBenefitLocal": "O editor do mapa fica aberto para todos",
-        "accountBenefitPrivate": "O compartilhamento fica desativado até você ativá-lo",
-        "accountBenefitShare": "Um link privado para seu mapa está pronto",
-        "accountEyebrow": "SEU MAPA, SUA ESCOLHA",
         "accountUsernameHint": "Use de 3 a 32 letras, números, sublinhados ou hífens.",
         "accountWelcomeCopy": "Edite e salve um mapa neste dispositivo sem criar uma conta. Entre quando quiser compartilhá-lo.",
-        "accountWelcomeTitle": "Personalize seu mapa.",
         "addAlliance": "Adicionar aliança",
         "addAllianceTitle": "Adicionar aliança",
         "allianceColor": "Cor da aliança",
@@ -1985,7 +2033,6 @@
         "cloudLoadFailed": "Não foi possível carregar o mapa da conta. Seu rascunho local continua disponível.",
         "copyFailed": "Não foi possível copiar o link. Selecione e copie manualmente.",
         "copyLink": "Copiar link",
-        "createAccountDescription": "Seu mapa e um link privado são criados automaticamente. O compartilhamento fica desativado até você ativá-lo.",
         "createAccountTitle": "Criar conta do mapa",
         "customColor": "Cor hexadecimal personalizada",
         "deleteAllianceConfirm": "Esta aliança está atribuída a {{regionCount}} regiões. Ao excluí-la, ela será removida dessas regiões antes de ser excluída.",
@@ -1993,10 +2040,8 @@
         "deleteAllianceUnassignFailed": "Não foi possível remover a aliança das regiões. Resolva o erro ao salvar o mapa e tente novamente.",
         "deleteAllianceWarning": "Excluir esta aliança a remove do mapa e desatribui suas regiões.",
         "deleteAllianceWarningTitle": "Zona de perigo",
-        "disableSharing": "Desativar compartilhamento",
         "editAlliance": "Editar {{name}}",
         "editAllianceTitle": "Editar aliança",
-        "enableSharing": "Ativar compartilhamento",
         "mapAccountTitle": "Conta do mapa",
         "mapSyncConflictDescription": "Há um mapa salvo neste dispositivo e outro na sua conta. Escolha o mapa da conta para descartar o deste dispositivo ou aplique o mapa local para substituir o da conta.",
         "mapSyncConflictTitle": "Escolha qual mapa manter",
@@ -2005,19 +2050,13 @@
         "mapSyncPending": "Resolva a sincronização entre o mapa local e o da conta antes de criar um link.",
         "mapSyncingDescription": "Os dados do mapa estão sendo sincronizados. Mantenha esta página aberta até terminar.",
         "mapSyncingTitle": "Salvando o mapa local na sua conta",
-        "openEditor": "Abrir editor do mapa",
         "or": "OU",
-        "privateStatus": "Privado · só você pode acessar este mapa",
         "randomizeColor": "Sortear cor da aliança",
-        "removeAlliance": "Remover {{name}}",
-        "replaceLink": "Substituir link",
         "retryMapSync": "Tentar sincronizar novamente",
-        "revokeLink": "Revogar link",
         "save": "Salvar",
         "saveUnavailable": "Não é possível salvar o mapa. Suas alterações continuam nesta página.",
         "sessionCheckFailed": "Não foi possível verificar sua sessão. Tente novamente.",
         "share": "Compartilhar",
-        "shareDraftDescription": "Seu rascunho está salvo neste dispositivo. Ao entrar, ele será transferido para sua conta, onde um link privado já estará disponível.",
         "shareFailed": "Não foi possível atualizar o link. Seu mapa continua salvo na conta.",
         "shareLink": "Link para compartilhar o mapa",
         "shareTitle": "Compartilhar seu mapa",
@@ -2026,7 +2065,6 @@
         "sharedMapTitle": "Mapa compartilhado",
         "sharedMapUnavailableCaption": "Nenhum mapa encontrado neste link",
         "sharedMapUnavailableStatus": "Link de compartilhamento indisponível",
-        "sharedStatus": "Compartilhado · qualquer pessoa com o link pode ver este mapa",
         "signInTitle": "Entre na sua conta do mapa",
         "title": "Mapa do jogo",
         "useAccountMap": "Descartar mapa local e usar o da conta",

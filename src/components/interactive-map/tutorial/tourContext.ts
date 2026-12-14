@@ -33,6 +33,10 @@ export function resolveTourVariant(
   if (stepId === 'navigate') return context.isTouch ? 'touch' : 'desktop';
   if (stepId === 'alliances' && !context.hasAlliances) return 'empty';
   if (stepId === 'assign' && !context.hasAlliances) return 'noAlliances';
-  if (stepId === 'saveShare') return context.mode === 'editor-owner' ? 'owner' : 'guest';
+  if (
+    stepId === 'saveChanges'
+    || stepId === 'downloadMap'
+    || stepId === 'shareMap'
+  ) return context.mode === 'editor-owner' ? 'owner' : 'guest';
   return undefined;
 }

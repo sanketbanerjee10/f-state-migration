@@ -49,10 +49,11 @@ describe('personal map sync dialog', () => {
     const dialog = document.body.querySelector('[role="dialog"]') as HTMLDivElement;
     const buttons = [...dialog.querySelectorAll('button')];
     expect(dialog.textContent).toContain('personalMap.mapSyncConflictDescription');
-    expect(buttons.map((button) => button.textContent)).toContain('personalMap.useAccountMap');
-    expect(buttons.map((button) => button.textContent)).toContain('personalMap.useLocalMap');
+    expect(dialog.textContent).toContain('personalMap.or');
+    expect(buttons.map((button) => button.textContent)).toContain('personalMap.mapSyncKeepAccount');
+    expect(buttons.map((button) => button.textContent)).toContain('personalMap.mapSyncKeepDevice');
 
-    act(() => buttons.find((button) => button.textContent === 'personalMap.useLocalMap')?.click());
+    act(() => buttons.find((button) => button.textContent === 'personalMap.mapSyncKeepDevice')?.click());
     expect(onUseLocalMap).toHaveBeenCalledOnce();
     expect(onUseAccountMap).not.toHaveBeenCalled();
   });
@@ -80,9 +81,9 @@ describe('personal map sync dialog', () => {
 
     const dialog = document.body.querySelector('[role="dialog"]') as HTMLDivElement;
     const localButton = [...dialog.querySelectorAll('button')]
-      .find((button) => button.textContent?.includes('personalMap.useLocalMap'));
+      .find((button) => button.textContent?.includes('personalMap.mapSyncKeepDevice'));
     const accountButton = [...dialog.querySelectorAll('button')]
-      .find((button) => button.textContent?.includes('personalMap.useAccountMap'));
+      .find((button) => button.textContent?.includes('personalMap.mapSyncKeepAccount'));
 
     expect(localButton?.disabled).toBe(true);
     expect(localButton?.getAttribute('aria-busy')).toBe('true');

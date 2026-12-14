@@ -138,9 +138,6 @@
                 "title": "Peta Aliansi Interaktif",
                 "zoomIn": "Perbesar",
                 "zoomOut": "Perkecil",
-                "fit": "Sesuaikan peta",
-                "export": "Ekspor JSON",
-                "import": "Impor JSON",
                 "alliances": "Aliansi",
                 "regionCount": "{{count}} wilayah",
                 "noAssignedRegions": "Tidak ada wilayah yang ditetapkan untuk aliansi ini.",
@@ -634,8 +631,7 @@
         "dialogs": {
             "received": "Pengajuan diterima",
             "receivedDescription": "Pengajuan Anda telah dikirim untuk ditinjau pimpinan. Simpan nomor referensi ini.",
-            "reference": "Referensi pengajuan:",
-            "dismiss": "Tutup pesan"
+            "reference": "Referensi pengajuan:"
         },
         "ocr": {
             "couldNotRead": "Kami tidak dapat membaca tangkapan layar ini",
@@ -1858,32 +1854,75 @@
         "slide": "salindia"
     },
     "mapTutorial": {
-        "help": { "label": "Panduan peta", "tooltip": "Bantuan fitur peta" },
+        "help": {
+            "label": "Panduan peta",
+            "tooltip": "Bantuan fitur peta"
+        },
         "picker": {
             "title": "Apa yang ingin Anda ketahui?",
             "description": "Pilih fitur untuk tutorial singkat atau ikuti panduan peta lengkap.",
-            "featuredLabel": "PANDUAN LENGKAP", "startTour": "Mulai panduan",
-            "categories": { "mapBasics": "Dasar peta", "alliances": "Aliansi", "regionManagement": "Pengelolaan wilayah", "sharingExport": "Berbagi & ekspor" }
+            "featuredLabel": "PANDUAN LENGKAP",
+            "startTour": "Mulai panduan",
+            "categories": {
+                "mapBasics": "Dasar peta",
+                "alliances": "Aliansi",
+                "regionManagement": "Pengelolaan wilayah",
+                "sharingExport": "Berbagi & ekspor"
+            }
         },
         "topics": {
-            "full": { "title": "Panduan peta lengkap", "description": "Jelajahi peta dan fitur utamanya." },
-            "navigate": { "title": "Menjelajahi peta", "description": "Pelajari cara menggeser dan memperbesar peta." },
-            "modes": { "title": "Bandingkan Initial dan Final", "description": "Pelajari tampilan Initial, Final, dan Keduanya." },
-            "alliances": { "title": "Melihat wilayah aliansi", "description": "Pilih aliansi untuk melihat wilayah dan ringkasannya." },
-            "addAlliance": { "title": "Menambahkan aliansi", "description": "Pelajari cara menambahkan aliansi.", "unavailable": "Jumlah aliansi sudah mencapai batas." },
-            "assign": { "title": "Menetapkan wilayah", "description": "Pilih aliansi untuk wilayah di peta.", "unavailable": "Tambahkan aliansi terlebih dahulu untuk menetapkan wilayah." },
-            "unassigned": { "title": "Mencari wilayah tanpa aliansi", "description": "Gunakan ringkasan level untuk menemukan wilayah tanpa aliansi." },
-            "manage": { "title": "Mengelola aliansi", "description": "Pelajari cara mengedit atau menghapus aliansi." },
-            "saveShare": { "title": "Menyimpan, mengunduh, atau berbagi", "description": "Simpan perubahan, unduh PNG, atau bagikan tautan." }
+            "full": {
+                "title": "Panduan peta lengkap",
+                "description": "Jelajahi peta dan fitur utamanya."
+            },
+            "navigate": {
+                "title": "Menjelajahi peta",
+                "description": "Pelajari cara menggeser dan memperbesar peta."
+            },
+            "modes": {
+                "title": "Bandingkan Initial dan Final",
+                "description": "Pelajari tampilan Initial, Final, dan Keduanya."
+            },
+            "alliances": {
+                "title": "Melihat wilayah aliansi",
+                "description": "Pilih aliansi untuk melihat wilayah dan ringkasannya."
+            },
+            "addAlliance": {
+                "title": "Menambahkan aliansi",
+                "description": "Pelajari cara menambahkan aliansi.",
+                "unavailable": "Jumlah aliansi sudah mencapai batas."
+            },
+            "assign": {
+                "title": "Menetapkan wilayah",
+                "description": "Pilih aliansi untuk wilayah di peta.",
+                "unavailable": "Tambahkan aliansi terlebih dahulu untuk menetapkan wilayah."
+            },
+            "unassigned": {
+                "title": "Mencari wilayah tanpa aliansi",
+                "description": "Gunakan ringkasan level untuk menemukan wilayah tanpa aliansi."
+            },
+            "manage": {
+                "title": "Mengelola aliansi",
+                "description": "Pelajari cara mengedit atau menghapus aliansi."
+            },
+            "saveShare": {
+                "title": "Menyimpan, mengunduh, atau berbagi",
+                "description": "Simpan perubahan, unduh PNG, atau bagikan tautan."
+            }
         },
         "prompt": {
             "title": "Ikuti panduan singkat?",
             "body": "Pelajari cara melihat peta, menetapkan wilayah ke aliansi, serta menyimpan atau membagikan rencana. Panduan ini memerlukan sekitar satu menit.",
-            "start": "Mulai panduan", "skip": "Lewati panduan"
+            "start": "Mulai panduan",
+            "skip": "Lewati panduan"
         },
         "controls": {
-            "next": "Berikutnya", "back": "Kembali", "skipTour": "Lewati panduan", "skipStep": "Lewati langkah ini", "finish": "Selesai",
-            "progress": "{{current}} dari {{total}}", "dialogLabel": "Panduan peta",
+            "next": "Berikutnya",
+            "back": "Kembali",
+            "skipTour": "Lewati panduan",
+            "skipStep": "Lewati langkah ini",
+            "finish": "Selesai",
+            "progress": "{{current}} dari {{total}}",
             "stepAnnouncement": "Langkah {{current}} dari {{total}}: {{title}}"
         },
         "steps": {
@@ -1942,23 +1981,32 @@
         "addAllianceGuide": {
             "label": "Panduan formulir aliansi",
             "progress": "Panduan formulir: {{current}} dari {{total}}",
-            "back": "Kembali", "next": "Berikutnya", "done": "Selesai",
+            "back": "Kembali",
+            "next": "Berikutnya",
+            "done": "Selesai",
             "steps": {
-                "tag": { "title": "Pilih tag singkat", "body": "Masukkan tag aliansi. Tag wajib diisi dan maksimal {{tagMax}} karakter." },
-                "name": { "title": "Tambahkan nama aliansi", "body": "Nama aliansi bersifat opsional dan maksimal {{nameMax}} karakter." },
-                "color": { "title": "Pilih warna", "body": "Pilih warna untuk membedakan aliansi dan wilayahnya di peta." },
-                "save": { "title": "Simpan jika siap", "body": "Pilih Simpan untuk menambahkan aliansi ke peta. Ini perubahan nyata; tutorial tidak akan menyimpannya untuk Anda. Pilih Batal untuk menutup formulir tanpa menambahkan aliansi." }
+                "tag": {
+                    "title": "Pilih tag singkat",
+                    "body": "Masukkan tag aliansi. Tag wajib diisi dan maksimal {{tagMax}} karakter."
+                },
+                "name": {
+                    "title": "Tambahkan nama aliansi",
+                    "body": "Nama aliansi bersifat opsional dan maksimal {{nameMax}} karakter."
+                },
+                "color": {
+                    "title": "Pilih warna",
+                    "body": "Pilih warna untuk membedakan aliansi dan wilayahnya di peta."
+                },
+                "save": {
+                    "title": "Simpan jika siap",
+                    "body": "Pilih Simpan untuk menambahkan aliansi ke peta. Ini perubahan nyata; tutorial tidak akan menyimpannya untuk Anda. Pilih Batal untuk menutup formulir tanpa menambahkan aliansi."
+                }
             }
         }
     },
     "personalMap": {
-        "accountBenefitLocal": "Editor peta Anda terbuka untuk semua orang",
-        "accountBenefitPrivate": "Berbagi tetap dinonaktifkan sampai Anda mengaktifkannya",
-        "accountBenefitShare": "Tautan peta pribadi sudah siap untuk Anda",
-        "accountEyebrow": "PETA ANDA, PILIHAN ANDA",
         "accountUsernameHint": "Gunakan 3–32 huruf, angka, garis bawah, atau tanda hubung.",
         "accountWelcomeCopy": "Edit dan simpan peta di perangkat ini tanpa akun. Masuk saat Anda siap untuk membagikannya.",
-        "accountWelcomeTitle": "Jadikan peta Anda milik Anda.",
         "addAlliance": "Tambahkan aliansi",
         "addAllianceTitle": "Tambahkan aliansi",
         "allianceColor": "Warna aliansi",
@@ -1979,7 +2027,6 @@
         "cloudLoadFailed": "Peta akun Anda tidak dapat dimuat. Draf lokal Anda masih tersedia.",
         "copyFailed": "Tidak dapat menyalin tautan berbagi. Pilih dan salin secara manual.",
         "copyLink": "Salin tautan",
-        "createAccountDescription": "Peta dan tautan berbagi pribadi Anda dibuat secara otomatis. Berbagi tetap dinonaktifkan sampai Anda mengaktifkannya.",
         "createAccountTitle": "Buat akun peta Anda",
         "customColor": "Warna heksadesimal kustom",
         "deleteAllianceConfirm": "Aliansi ini ditetapkan ke {{regionCount}} wilayah. Menghapusnya akan terlebih dahulu membatalkan penetapannya dari wilayah-wilayah tersebut, lalu menghapus aliansi tersebut.",
@@ -1987,10 +2034,8 @@
         "deleteAllianceUnassignFailed": "Penugasan wilayah aliansi tidak dapat dibatalkan. Atasi kesalahan penyimpanan peta dan coba lagi.",
         "deleteAllianceWarning": "Menghapus aliansi ini akan menyingkirkannya dari peta dan membatalkan penetapan wilayahnya.",
         "deleteAllianceWarningTitle": "Zona bahaya",
-        "disableSharing": "Nonaktifkan berbagi",
         "editAlliance": "Edit {{name}}",
         "editAllianceTitle": "Edit aliansi",
-        "enableSharing": "Aktifkan berbagi",
         "mapAccountTitle": "Peta akun",
         "mapSyncConflictDescription": "Ada peta yang disimpan di perangkat ini dan peta lain di akun Anda. Pilih peta akun untuk membuang peta perangkat ini, atau terapkan peta perangkat ini untuk menggantikan peta akun.",
         "mapSyncConflictTitle": "Pilih peta mana yang akan disimpan",
@@ -1999,19 +2044,13 @@
         "mapSyncPending": "Selesaikan sinkronisasi peta lokal dan akun sebelum menyiapkan tautan berbagi.",
         "mapSyncingDescription": "Data peta Anda sedang disinkronkan. Biarkan halaman ini terbuka sampai proses selesai.",
         "mapSyncingTitle": "Menyimpan peta lokal Anda ke akun Anda",
-        "openEditor": "Buka editor peta",
         "or": "ATAU",
-        "privateStatus": "Privat · hanya Anda yang dapat mengakses peta ini",
         "randomizeColor": "Acak warna aliansi",
-        "removeAlliance": "Hapus {{name}}",
-        "replaceLink": "Ganti tautan",
         "retryMapSync": "Coba sinkronkan lagi",
-        "revokeLink": "Batalkan tautan",
         "save": "Simpan",
         "saveUnavailable": "Penyimpanan peta tidak tersedia. Perubahan Anda masih ada di halaman ini.",
         "sessionCheckFailed": "Sesi akun Anda tidak dapat diperiksa. Coba lagi.",
         "share": "Bagikan",
-        "shareDraftDescription": "Draf Anda disimpan di perangkat ini. Dengan masuk, draf akan dipindahkan ke akun Anda, di mana tautan pribadi sudah tersedia.",
         "shareFailed": "Tautan berbagi tidak dapat diperbarui. Peta Anda masih tersimpan di akun Anda.",
         "shareLink": "Tautan berbagi peta",
         "shareTitle": "Bagikan peta Anda",
@@ -2020,7 +2059,6 @@
         "sharedMapTitle": "Peta yang dibagikan",
         "sharedMapUnavailableCaption": "Tidak ada peta yang ditemukan di tautan ini",
         "sharedMapUnavailableStatus": "Tautan berbagi tidak tersedia",
-        "sharedStatus": "Dibagikan · siapa pun yang memiliki tautan dapat melihat peta ini",
         "signInTitle": "Masuk ke akun peta Anda",
         "title": "Peta Game",
         "useAccountMap": "Buang peta lokal dan gunakan peta akun",

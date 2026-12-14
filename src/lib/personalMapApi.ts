@@ -20,8 +20,20 @@ export interface PersonalMapAssignment {
   allianceId: string;
 }
 
+export interface PersonalMapSummary {
+  id: string;
+  mapName: string;
+  createdAt: string;
+  updatedAt: string;
+  shareSlug: string | null;
+}
+
 export interface PersonalMapData {
   exists: true;
+  id?: string;
+  mapName?: string;
+  createdAt?: string;
+  updatedAt?: string;
   alliances: PersonalMapAlliance[];
   initialAssignments: PersonalMapAssignment[];
   finalAssignments: PersonalMapAssignment[];
@@ -30,6 +42,7 @@ export interface PersonalMapData {
 }
 
 export interface PersonalMapRegistrationData {
+  mapName: string;
   alliances: PersonalMapAllianceInput[];
   initialAssignments: Array<{ regionId: string; allianceTag: string }>;
   finalAssignments: Array<{ regionId: string; allianceTag: string }>;
@@ -44,6 +57,7 @@ export function createPersonalMapRegistrationData(map: PersonalMapData): Persona
     });
 
   return {
+    mapName: map.mapName ?? 'My map',
     alliances: map.alliances.map(({ tag, name, color }) => ({ tag, name, color })),
     initialAssignments: toTagAssignments(map.initialAssignments),
     finalAssignments: toTagAssignments(map.finalAssignments),
@@ -65,6 +79,10 @@ export interface PersonalMapAllianceInput {
 }
 
 export type PersonalMapAssignmentStage = 'initial' | 'final';
+
+function isOptionalString(value: unknown): value is string | null | undefined {
+  return value === undefined || value === null || typeof value === 'string';
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -108,26 +126,28 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
   if (
     value.exists !== true
     || !Array.isArray(value.alliances)
-    || (
-      value.shareToken !== undefined
-      && value.shareToken !== null
-      && typeof value.shareToken !== 'string'
-    )
-    || (
-      value.shareSlug !== undefined
-      && value.shareSlug !== null
-      && typeof value.shareSlug !== 'string'
-    )
+    || !isOptionalString(value.id)
+    || !isOptionalString(value.mapName)
+    || !isOptionalString(value.createdAt)
+    || !isOptionalString(value.updatedAt)
+    || !isOptionalString(value.shareToken)
+    || !isOptionalString(value.shareSlug)
   ) {
     throw new Error('The personal map response is invalid.');
   }
   return {
     exists: true,
+    ...(typeof value.id === 'string' ? { id: value.id } : {}),
+    ...(typeof value.mapName === 'string' ? { mapName: value.mapName } : {}),
+    ...(typeof value.createdAt === 'string' ? { createdAt: value.createdAt } : {}),
+    ...(typeof value.updatedAt === 'string' ? { updatedAt: value.updatedAt } : {}),
     alliances: value.alliances.map(parsePersonalMapAlliance),
     initialAssignments: parsePersonalMapAssignments(value.initialAssignments),
     finalAssignments: parsePersonalMapAssignments(value.finalAssignments),
     shareToken: typeof value.shareToken === 'string' ? value.shareToken : null,
-    shareSlug: typeof value.shareSlug === 'string' ? value.shareSlug : null,
+    ...(value.shareSlug !== undefined
+      ? { shareSlug: typeof value.shareSlug === 'string' ? value.shareSlug : null }
+      : {}),
   };
 }
 
@@ -145,6 +165,31 @@ export function parseSharedPersonalMapResponse(value: unknown): SharedPersonalMa
   return map;
 }
 
+export function parsePersonalMapListResponse(value: unknown): PersonalMapSummary[] {
+  if (!isRecord(value) || !Array.isArray(value.maps)) {
+    throw new Error('The personal map list response is invalid.');
+  }
+  return value.maps.map((item) => {
+    if (
+      !isRecord(item)
+      || typeof item.id !== 'string'
+      || typeof item.mapName !== 'string'
+      || typeof item.createdAt !== 'string'
+      || typeof item.updatedAt !== 'string'
+      || !isOptionalString(item.shareSlug)
+    ) {
+      throw new Error('The personal map list contains invalid map data.');
+    }
+    return {
+      id: item.id,
+      mapName: item.mapName,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+      shareSlug: typeof item.shareSlug === 'string' ? item.shareSlug : null,
+    };
+  });
+}
+
 async function requestPersonalMap(path: string, options: RequestInit = {}): Promise<PersonalMapData> {
   const response = parsePersonalMapResponse(await customFetch<unknown>(path, {
     ...options,
@@ -154,62 +199,80 @@ async function requestPersonalMap(path: string, options: RequestInit = {}): Prom
   return response;
 }
 
-export async function getPersonalMap(signal?: AbortSignal): Promise<PersonalMapResponse> {
-  return parsePersonalMapResponse(await customFetch<unknown>('/api/map', {
+export async function getPersonalMaps(signal?: AbortSignal): Promise<PersonalMapSummary[]> {
+  return parsePersonalMapListResponse(await customFetch<unknown>('/api/map', {
     method: 'GET',
     responseType: 'json',
     signal,
   }));
 }
 
-export function createPersonalMap(alliances: PersonalMapAllianceInput): Promise<PersonalMapData>;
-export function createPersonalMap(alliances: PersonalMapAllianceInput[]): Promise<PersonalMapData>;
-export function createPersonalMap(alliances: PersonalMapAllianceInput | PersonalMapAllianceInput[]) {
+export async function getPersonalMap(mapId: string, signal?: AbortSignal): Promise<PersonalMapData> {
+  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}`, {
+    method: 'GET',
+    signal,
+  });
+}
+
+export function createPersonalMap(
+  mapName: string,
+  alliances: PersonalMapAllianceInput[] = [],
+): Promise<PersonalMapData> {
   return requestPersonalMap('/api/map', {
     method: 'POST',
-    body: JSON.stringify({ alliances: Array.isArray(alliances) ? alliances : [alliances] }),
+    body: JSON.stringify({ mapName, alliances }),
   });
 }
 
 export function savePersonalMapAssignments(
+  mapId: string,
   stage: PersonalMapAssignmentStage,
   assignments: PersonalMapAssignment[],
 ): Promise<PersonalMapData> {
-  return requestPersonalMap('/api/map/assignments', {
+  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}/assignments`, {
     method: 'PUT',
     body: JSON.stringify({ stage, assignments }),
   });
 }
 
-export function addPersonalMapAlliance(alliance: PersonalMapAllianceInput): Promise<PersonalMapData> {
-  return requestPersonalMap('/api/map/alliances', {
+export function addPersonalMapAlliance(
+  mapId: string,
+  alliance: PersonalMapAllianceInput,
+): Promise<PersonalMapData> {
+  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}/alliances`, {
     method: 'POST',
     body: JSON.stringify(alliance),
   });
 }
 
 export function updatePersonalMapAlliance(
+  mapId: string,
   allianceId: string,
   alliance: PersonalMapAllianceInput,
 ): Promise<PersonalMapData> {
-  return requestPersonalMap(`/api/map/alliances/${encodeURIComponent(allianceId)}`, {
+  return requestPersonalMap(
+    `/api/map/${encodeURIComponent(mapId)}/alliances/${encodeURIComponent(allianceId)}`,
+    {
     method: 'PATCH',
     body: JSON.stringify(alliance),
-  });
+    },
+  );
 }
 
-export function deletePersonalMapAlliance(allianceId: string): Promise<PersonalMapData> {
-  return requestPersonalMap(`/api/map/alliances/${encodeURIComponent(allianceId)}`, {
-    method: 'DELETE',
-  });
+export function deletePersonalMapAlliance(mapId: string, allianceId: string): Promise<PersonalMapData> {
+  return requestPersonalMap(
+    `/api/map/${encodeURIComponent(mapId)}/alliances/${encodeURIComponent(allianceId)}`,
+    { method: 'DELETE' },
+  );
 }
 
 export async function isPersonalMapShareSlugAvailable(
+  mapId: string,
   slug: string,
   signal?: AbortSignal,
 ): Promise<boolean> {
   const value = await customFetch<unknown>(
-    `/api/map/slug/availability/${encodeURIComponent(slug)}`,
+    `/api/map/${encodeURIComponent(mapId)}/slug/availability/${encodeURIComponent(slug)}`,
     { method: 'GET', responseType: 'json', signal },
   );
   if (!isRecord(value) || typeof value.available !== 'boolean') {
@@ -218,11 +281,23 @@ export async function isPersonalMapShareSlugAvailable(
   return value.available;
 }
 
-export function updatePersonalMapShareSlug(slug: string): Promise<PersonalMapData> {
-  return requestPersonalMap('/api/map/slug', {
+export function updatePersonalMapShareSlug(mapId: string, slug: string): Promise<PersonalMapData> {
+  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}/slug`, {
     method: 'PUT',
     body: JSON.stringify({ slug }),
   });
+}
+
+export async function rotatePersonalMapShareToken(mapId: string): Promise<string> {
+  const value = await customFetch<unknown>(`/api/map/${encodeURIComponent(mapId)}/share-token`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+    responseType: 'json',
+  });
+  if (!isRecord(value) || typeof value.shareToken !== 'string') {
+    throw new Error('The personal map share token response is invalid.');
+  }
+  return value.shareToken;
 }
 
 export async function getSharedPersonalMap(

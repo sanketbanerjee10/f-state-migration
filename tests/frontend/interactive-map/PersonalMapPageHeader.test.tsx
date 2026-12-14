@@ -18,7 +18,9 @@ vi.mock('wouter', () => ({
   ),
 }));
 
-vi.mock('@/components/LanguageSelector', () => ({ LanguageSelector: () => null }));
+vi.mock('@/components/LanguageSelector', () => ({
+  LanguageSelector: () => <button type="button" data-testid="language-selector" />,
+}));
 vi.mock('@/components/LogoutConfirmation', () => ({
   LogoutConfirmation: ({ children }: React.PropsWithChildren) => <>{children}</>,
 }));
@@ -123,5 +125,90 @@ describe('personal map page header save button', () => {
     expect(share).not.toBeNull();
     act(() => share?.click());
     expect(onShare).toHaveBeenCalledOnce();
+  });
+
+  it('lets account holders switch maps and open the create-map flow', () => {
+    const onMapChange = vi.fn();
+    const onCreateMap = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          username="player"
+          maps={[
+            {
+              id: 'map-1',
+              mapName: 'Spring campaign',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+            {
+              id: 'map-2',
+              mapName: 'Fall campaign',
+              createdAt: '2026-12-14T00:00:00.000Z',
+              updatedAt: '2026-12-14T00:00:00.000Z',
+              shareSlug: null,
+            },
+          ]}
+          selectedMapId="map-1"
+          onMapChange={onMapChange}
+          onCreateMap={onCreateMap}
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={vi.fn()}
+          onSignIn={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+    });
+
+    const selector = container.querySelector<HTMLSelectElement>('#personal-map-selector');
+    expect(selector?.value).toBe('map-1');
+    expect(selector?.options[0]?.textContent).toBe('Spring campaign');
+    act(() => {
+      if (selector) selector.value = 'map-2';
+      selector?.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(onMapChange).toHaveBeenCalledWith('map-2');
+
+    const createButton = container.querySelector<HTMLButtonElement>('.personal-map-create-map-button');
+    act(() => createButton?.click());
+    expect(onCreateMap).toHaveBeenCalledOnce();
+  });
+
+  it('places the language selector before the sign-out action', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          username="player"
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={vi.fn()}
+          onSignIn={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+    });
+
+    const actions = container.querySelector('.interactive-map-header-actions');
+    const languageSelector = container.querySelector('[data-testid="language-selector"]');
+    const signOut = container.querySelector('.personal-map-sign-out');
+    expect(actions).not.toBeNull();
+    expect(languageSelector).not.toBeNull();
+    expect(signOut).not.toBeNull();
+    const actionOrder = Array.from(actions?.children ?? []);
+    expect(actionOrder.indexOf(languageSelector!)).toBeLessThan(actionOrder.indexOf(signOut!));
   });
 });

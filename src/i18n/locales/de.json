@@ -130,9 +130,6 @@
                 "title": "Interaktive Allianzkarte",
                 "zoomIn": "Zoom in",
                 "zoomOut": "Herauszoomen",
-                "fit": "Karte anpassen",
-                "export": "Exportieren JSON",
-                "import": "JSON importieren",
                 "alliances": "Allianzen",
                 "regionCount": "{{count}} Regionen",
                 "noAssignedRegions": "Dieser Allianz sind keine Regionen zugewiesen.",
@@ -634,8 +631,7 @@
         "dialogs": {
             "received": "Bewerbung eingegangen",
             "receivedDescription": "Deine Bewerbung wurde zur Prüfung durch die Führung eingereicht. Bewahre diese Referenz für deine Unterlagen auf.",
-            "reference": "Bewerbungsreferenz:",
-            "dismiss": "Nachricht schließen"
+            "reference": "Bewerbungsreferenz:"
         },
         "ocr": {
             "couldNotRead": "Dieses Bildschirmfoto konnte nicht gelesen werden",
@@ -1854,33 +1850,75 @@
         "slide": "Folie"
     },
     "mapTutorial": {
-        "help": { "label": "Kartenhilfe", "tooltip": "Hilfe zu Kartenfunktionen" },
+        "help": {
+            "label": "Kartenhilfe",
+            "tooltip": "Hilfe zu Kartenfunktionen"
+        },
         "picker": {
             "title": "Wobei brauchst du Hilfe?",
             "description": "Wähle eine Funktion für eine kurze Anleitung oder starte die vollständige Kartentour.",
             "featuredLabel": "VOLLSTÄNDIGER LEITFADEN",
             "startTour": "Tour starten",
-            "categories": { "mapBasics": "Karten-Grundlagen", "alliances": "Allianzen", "regionManagement": "Gebietsverwaltung", "sharingExport": "Teilen und Exportieren" }
+            "categories": {
+                "mapBasics": "Karten-Grundlagen",
+                "alliances": "Allianzen",
+                "regionManagement": "Gebietsverwaltung",
+                "sharingExport": "Teilen und Exportieren"
+            }
         },
         "topics": {
-            "full": { "title": "Vollständige Kartentour", "description": "Entdecke die Karte und ihre wichtigsten Funktionen." },
-            "navigate": { "title": "Auf der Karte bewegen", "description": "Lerne, die Karte zu verschieben und zu zoomen." },
-            "modes": { "title": "Initial und Final vergleichen", "description": "Lerne die Ansichten Initial, Final und Beide kennen." },
-            "alliances": { "title": "Allianzgebiete ansehen", "description": "Wähle eine Allianz, um ihre Gebiete und eine Übersicht zu sehen." },
-            "addAlliance": { "title": "Allianz hinzufügen", "description": "So fügst du eine Allianz hinzu.", "unavailable": "Du hast die maximale Anzahl an Allianzen erreicht." },
-            "assign": { "title": "Gebiet zuweisen", "description": "Wähle eine Allianz für ein Gebiet auf der Karte.", "unavailable": "Füge zuerst eine Allianz hinzu, um ein Gebiet zuzuweisen." },
-            "unassigned": { "title": "Nicht zugewiesene Gebiete finden", "description": "Finde Gebiete ohne Allianz über die Levelübersicht." },
-            "manage": { "title": "Allianzen verwalten", "description": "Lerne, eine Allianz zu bearbeiten oder zu löschen." },
-            "saveShare": { "title": "Speichern, herunterladen oder teilen", "description": "Speichere Änderungen, lade ein PNG herunter oder teile einen Link." }
+            "full": {
+                "title": "Vollständige Kartentour",
+                "description": "Entdecke die Karte und ihre wichtigsten Funktionen."
+            },
+            "navigate": {
+                "title": "Auf der Karte bewegen",
+                "description": "Lerne, die Karte zu verschieben und zu zoomen."
+            },
+            "modes": {
+                "title": "Initial und Final vergleichen",
+                "description": "Lerne die Ansichten Initial, Final und Beide kennen."
+            },
+            "alliances": {
+                "title": "Allianzgebiete ansehen",
+                "description": "Wähle eine Allianz, um ihre Gebiete und eine Übersicht zu sehen."
+            },
+            "addAlliance": {
+                "title": "Allianz hinzufügen",
+                "description": "So fügst du eine Allianz hinzu.",
+                "unavailable": "Du hast die maximale Anzahl an Allianzen erreicht."
+            },
+            "assign": {
+                "title": "Gebiet zuweisen",
+                "description": "Wähle eine Allianz für ein Gebiet auf der Karte.",
+                "unavailable": "Füge zuerst eine Allianz hinzu, um ein Gebiet zuzuweisen."
+            },
+            "unassigned": {
+                "title": "Nicht zugewiesene Gebiete finden",
+                "description": "Finde Gebiete ohne Allianz über die Levelübersicht."
+            },
+            "manage": {
+                "title": "Allianzen verwalten",
+                "description": "Lerne, eine Allianz zu bearbeiten oder zu löschen."
+            },
+            "saveShare": {
+                "title": "Speichern, herunterladen oder teilen",
+                "description": "Speichere Änderungen, lade ein PNG herunter oder teile einen Link."
+            }
         },
         "prompt": {
             "title": "Lust auf eine kurze Tour?",
             "body": "Lerne, die Karte anzusehen, Gebiete Allianzen zuzuweisen und deinen Plan zu speichern oder zu teilen. Die Tour dauert etwa eine Minute.",
-            "start": "Tour starten", "skip": "Tour überspringen"
+            "start": "Tour starten",
+            "skip": "Tour überspringen"
         },
         "controls": {
-            "next": "Weiter", "back": "Zurück", "skipTour": "Tour überspringen", "skipStep": "Schritt überspringen", "finish": "Fertig",
-            "progress": "{{current}} von {{total}}", "dialogLabel": "Kartenhilfe",
+            "next": "Weiter",
+            "back": "Zurück",
+            "skipTour": "Tour überspringen",
+            "skipStep": "Schritt überspringen",
+            "finish": "Fertig",
+            "progress": "{{current}} von {{total}}",
             "stepAnnouncement": "Schritt {{current}} von {{total}}: {{title}}"
         },
         "steps": {
@@ -1939,12 +1977,26 @@
         "addAllianceGuide": {
             "label": "Anleitung zum Allianzformular",
             "progress": "Formularhilfe: {{current}} von {{total}}",
-            "back": "Zurück", "next": "Weiter", "done": "Fertig",
+            "back": "Zurück",
+            "next": "Weiter",
+            "done": "Fertig",
             "steps": {
-                "tag": { "title": "Kurzes Kürzel wählen", "body": "Gib ein Allianz-Kürzel ein. Es ist erforderlich und darf höchstens {{tagMax}} Zeichen lang sein." },
-                "name": { "title": "Allianzname hinzufügen", "body": "Ein Allianzname ist optional und darf höchstens {{nameMax}} Zeichen lang sein." },
-                "color": { "title": "Farbe wählen", "body": "Wähle eine Farbe, damit diese Allianz und ihre Gebiete auf der Karte erkennbar sind." },
-                "save": { "title": "Speichern, wenn du bereit bist", "body": "Wähle „Speichern“, um die Allianz zu deiner Karte hinzuzufügen. Das ist eine echte Änderung; die Anleitung speichert sie nicht für dich. Wähle „Abbrechen“, um das Formular ohne Hinzufügen zu schließen." }
+                "tag": {
+                    "title": "Kurzes Kürzel wählen",
+                    "body": "Gib ein Allianz-Kürzel ein. Es ist erforderlich und darf höchstens {{tagMax}} Zeichen lang sein."
+                },
+                "name": {
+                    "title": "Allianzname hinzufügen",
+                    "body": "Ein Allianzname ist optional und darf höchstens {{nameMax}} Zeichen lang sein."
+                },
+                "color": {
+                    "title": "Farbe wählen",
+                    "body": "Wähle eine Farbe, damit diese Allianz und ihre Gebiete auf der Karte erkennbar sind."
+                },
+                "save": {
+                    "title": "Speichern, wenn du bereit bist",
+                    "body": "Wähle „Speichern“, um die Allianz zu deiner Karte hinzuzufügen. Das ist eine echte Änderung; die Anleitung speichert sie nicht für dich. Wähle „Abbrechen“, um das Formular ohne Hinzufügen zu schließen."
+                }
             }
         }
     },
@@ -1961,7 +2013,6 @@
         "customColor": "Eigene Hex-Farbe",
         "randomizeColor": "Allianzfarbe zufällig auswählen",
         "addAlliance": "Allianz hinzufügen",
-        "removeAlliance": "{{name}} entfernen",
         "save": "Speichern",
         "alreadySaved": "Deine Karte ist bereits gespeichert.",
         "autoSavingMap": "Karte wird automatisch gespeichert…",
@@ -1992,36 +2043,22 @@
         "mapSyncFailedDescription": "Deine lokale Karte ist weiterhin auf diesem Gerät gespeichert. Versuche die Synchronisierung erneut.",
         "mapSyncPending": "Löse den Konflikt zwischen lokaler Karte und Kontokarte, bevor du einen Freigabelink erstellst.",
         "retryMapSync": "Synchronisierung erneut versuchen",
-        "accountEyebrow": "DEINE KARTE, DEINE WAHL",
-        "accountWelcomeTitle": "Mach die Karte zu deiner.",
         "accountWelcomeCopy": "Bearbeite und speichere eine Karte auf diesem Gerät ohne Konto. Melde dich an, wenn du sie teilen möchtest.",
-        "accountBenefitLocal": "Der Karteneditor ist für alle geöffnet",
-        "accountBenefitShare": "Für dich ist ein privater Kartenlink bereit",
-        "accountBenefitPrivate": "Die Freigabe bleibt aus, bis du sie aktivierst",
         "createAccountTitle": "Kartenkonto erstellen",
-        "createAccountDescription": "Deine Karte und dein privater Freigabelink werden automatisch erstellt. Die Freigabe bleibt aus, bis du sie aktivierst.",
         "accountUsernameHint": "Verwende 3–32 Buchstaben, Zahlen, Unterstriche oder Bindestriche.",
         "checkingAccount": "Konto wird geprüft",
         "share": "Teilen",
         "shareTitle": "Teile deine Karte",
         "or": "ODER",
-        "shareDraftDescription": "Dein Entwurf ist auf diesem Gerät gespeichert. Nach der Anmeldung wird er in dein Konto verschoben und ein privater Link bereitgestellt.",
-        "privateStatus": "Privat · nur du kannst auf diese Karte zugreifen",
-        "sharedStatus": "Geteilt · jeder mit dem Link kann diese Karte ansehen",
         "shareLink": "Link zum Teilen der Karte",
         "copyLink": "Link kopieren",
-        "enableSharing": "Freigabe aktivieren",
-        "disableSharing": "Freigabe deaktivieren",
         "copyFailed": "Der Freigabelink konnte nicht kopiert werden. Markiere ihn und kopiere ihn manuell.",
-        "revokeLink": "Link widerrufen",
-        "replaceLink": "Link ersetzen",
         "shareFailed": "Der Freigabelink konnte nicht aktualisiert werden. Deine Karte bleibt in deinem Konto gespeichert.",
         "sharedMapTitle": "Geteilte Karte",
         "sharedMapNotFoundTitle": "Dieser Kartenlink ist nicht verfügbar",
         "sharedMapNotFoundDescription": "Der Link ist möglicherweise ungültig, abgelaufen oder widerrufen.",
         "sharedMapUnavailableStatus": "Freigabelink nicht verfügbar",
         "sharedMapUnavailableCaption": "Unter diesem Link wurde keine Karte gefunden",
-        "openEditor": "Karteneditor öffnen",
         "validation": {
             "required_tag": "Gib für jede Allianz ein Kürzel ein.",
             "too_long_tag": "Allianzkürzel dürfen höchstens 4 Zeichen lang sein.",

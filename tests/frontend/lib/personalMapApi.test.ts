@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createPersonalMapRegistrationData,
   getPersonalMapAllianceTag,
+  parsePersonalMapListResponse,
   parsePersonalMapResponse,
   parseSharedPersonalMapResponse,
 } from '@/lib/personalMapApi';
@@ -15,6 +16,7 @@ describe('createPersonalMapRegistrationData', () => {
       finalAssignments: [],
       shareToken: null,
     })).toEqual({
+      mapName: 'My map',
       alliances: [{ tag: 'NORTH', name: 'North', color: '#123456' }],
       initialAssignments: [{ regionId: 'region-001', allianceTag: 'NORTH' }],
       finalAssignments: [],
@@ -48,6 +50,7 @@ describe('parsePersonalMapResponse', () => {
       initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
       finalAssignments: [],
     });
+
   });
 
   it('rejects malformed assignments instead of accepting incomplete data', () => {
@@ -69,6 +72,31 @@ describe('parsePersonalMapResponse', () => {
       alliances: [{ id: 'alliance-id', tag: 'NORTH', name: 'North', color: '#123ABC' }],
       initialAssignments: [],
       finalAssignments: [],
+    });
+  });
+
+  describe('parsePersonalMapListResponse', () => {
+    it('parses map summaries for the account selector', () => {
+      expect(parsePersonalMapListResponse({
+        maps: [{
+          id: 'map-1',
+          mapName: 'Spring campaign',
+          createdAt: '2026-12-14T00:00:00.000Z',
+          updatedAt: '2026-12-14T00:00:00.000Z',
+          shareSlug: null,
+        }],
+      })).toEqual([{
+        id: 'map-1',
+        mapName: 'Spring campaign',
+        createdAt: '2026-12-14T00:00:00.000Z',
+        updatedAt: '2026-12-14T00:00:00.000Z',
+        shareSlug: null,
+      }]);
+    });
+
+    it('rejects invalid map summaries', () => {
+      expect(() => parsePersonalMapListResponse({ maps: [{ id: 'map-1' }] }))
+        .toThrow('contains invalid map data');
     });
   });
 

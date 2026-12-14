@@ -130,9 +130,6 @@
                 "title": "Carte interactive de l’Alliance",
                 "zoomIn": "Zoom avant",
                 "zoomOut": "Zoom arrière",
-                "fit": "Ajuster la carte",
-                "export": "Exporter JSON",
-                "import": "Importer JSON",
                 "alliances": "Alliances",
                 "regionCount": "Régions {{count}}",
                 "noAssignedRegions": "Aucune région n’est attribuée à cette alliance.",
@@ -634,8 +631,7 @@
         "dialogs": {
             "received": "Demande received",
             "receivedDescription": "Votre demande a été transmise à la direction pour examen. Conservez cette référence dans vos dossiers.",
-            "reference": "Référence de la demande :",
-            "dismiss": "Fermer le message"
+            "reference": "Référence de la demande :"
         },
         "ocr": {
             "couldNotRead": "Impossible de lire cette capture d’écran",
@@ -1854,32 +1850,75 @@
         "slide": "diapositive"
     },
     "mapTutorial": {
-        "help": { "label": "Aide sur la carte", "tooltip": "Découvrir les fonctions de la carte" },
+        "help": {
+            "label": "Aide sur la carte",
+            "tooltip": "Découvrir les fonctions de la carte"
+        },
         "picker": {
             "title": "De quoi avez-vous besoin ?",
             "description": "Choisissez une fonction pour un tutoriel rapide ou suivez la visite complète de la carte.",
-            "featuredLabel": "GUIDE COMPLET", "startTour": "Commencer la visite",
-            "categories": { "mapBasics": "Bases de la carte", "alliances": "Alliances", "regionManagement": "Gestion des régions", "sharingExport": "Partage et export" }
+            "featuredLabel": "GUIDE COMPLET",
+            "startTour": "Commencer la visite",
+            "categories": {
+                "mapBasics": "Bases de la carte",
+                "alliances": "Alliances",
+                "regionManagement": "Gestion des régions",
+                "sharingExport": "Partage et export"
+            }
         },
         "topics": {
-            "full": { "title": "Visite complète de la carte", "description": "Découvrez la carte et ses principales fonctions." },
-            "navigate": { "title": "Se déplacer sur la carte", "description": "Apprenez à déplacer et zoomer sur la carte." },
-            "modes": { "title": "Comparer Initial et Final", "description": "Découvrez les vues Initial, Final et les deux." },
-            "alliances": { "title": "Voir les régions d'une alliance", "description": "Choisissez une alliance pour afficher ses régions et son résumé." },
-            "addAlliance": { "title": "Ajouter une alliance", "description": "Apprenez à ajouter une alliance.", "unavailable": "Vous avez atteint la limite d'alliances." },
-            "assign": { "title": "Attribuer une région", "description": "Choisissez une alliance pour une région de la carte.", "unavailable": "Ajoutez d'abord une alliance pour attribuer une région." },
-            "unassigned": { "title": "Trouver les régions sans alliance", "description": "Repérez les régions sans alliance grâce au résumé par niveau." },
-            "manage": { "title": "Gérer les alliances", "description": "Apprenez à modifier ou supprimer une alliance." },
-            "saveShare": { "title": "Enregistrer, télécharger ou partager", "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien." }
+            "full": {
+                "title": "Visite complète de la carte",
+                "description": "Découvrez la carte et ses principales fonctions."
+            },
+            "navigate": {
+                "title": "Se déplacer sur la carte",
+                "description": "Apprenez à déplacer et zoomer sur la carte."
+            },
+            "modes": {
+                "title": "Comparer Initial et Final",
+                "description": "Découvrez les vues Initial, Final et les deux."
+            },
+            "alliances": {
+                "title": "Voir les régions d'une alliance",
+                "description": "Choisissez une alliance pour afficher ses régions et son résumé."
+            },
+            "addAlliance": {
+                "title": "Ajouter une alliance",
+                "description": "Apprenez à ajouter une alliance.",
+                "unavailable": "Vous avez atteint la limite d'alliances."
+            },
+            "assign": {
+                "title": "Attribuer une région",
+                "description": "Choisissez une alliance pour une région de la carte.",
+                "unavailable": "Ajoutez d'abord une alliance pour attribuer une région."
+            },
+            "unassigned": {
+                "title": "Trouver les régions sans alliance",
+                "description": "Repérez les régions sans alliance grâce au résumé par niveau."
+            },
+            "manage": {
+                "title": "Gérer les alliances",
+                "description": "Apprenez à modifier ou supprimer une alliance."
+            },
+            "saveShare": {
+                "title": "Enregistrer, télécharger ou partager",
+                "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien."
+            }
         },
         "prompt": {
             "title": "Faire une visite rapide ?",
             "body": "Apprenez à consulter la carte, attribuer des régions aux alliances et enregistrer ou partager votre plan. Cela prend environ une minute.",
-            "start": "Commencer la visite", "skip": "Ignorer la visite"
+            "start": "Commencer la visite",
+            "skip": "Ignorer la visite"
         },
         "controls": {
-            "next": "Suivant", "back": "Retour", "skipTour": "Ignorer la visite", "skipStep": "Ignorer cette étape", "finish": "Terminer",
-            "progress": "{{current}} sur {{total}}", "dialogLabel": "Aide sur la carte",
+            "next": "Suivant",
+            "back": "Retour",
+            "skipTour": "Ignorer la visite",
+            "skipStep": "Ignorer cette étape",
+            "finish": "Terminer",
+            "progress": "{{current}} sur {{total}}",
             "stepAnnouncement": "Étape {{current}} sur {{total}} : {{title}}"
         },
         "steps": {
@@ -1938,23 +1977,32 @@
         "addAllianceGuide": {
             "label": "Guide du formulaire d'alliance",
             "progress": "Guide du formulaire : {{current}} sur {{total}}",
-            "back": "Retour", "next": "Suivant", "done": "Terminé",
+            "back": "Retour",
+            "next": "Suivant",
+            "done": "Terminé",
             "steps": {
-                "tag": { "title": "Choisir un tag court", "body": "Saisissez le tag de l'alliance. Il est obligatoire et limité à {{tagMax}} caractères." },
-                "name": { "title": "Nommer l'alliance", "body": "Le nom de l'alliance est facultatif et limité à {{nameMax}} caractères." },
-                "color": { "title": "Choisir une couleur", "body": "Choisissez une couleur pour identifier cette alliance et ses régions sur la carte." },
-                "save": { "title": "Enregistrer quand vous êtes prêt", "body": "Choisissez « Enregistrer » pour ajouter l'alliance à la carte. Cette modification est réelle : le tutoriel ne l'enregistrera pas à votre place. Choisissez « Annuler » pour fermer le formulaire sans ajouter l'alliance." }
+                "tag": {
+                    "title": "Choisir un tag court",
+                    "body": "Saisissez le tag de l'alliance. Il est obligatoire et limité à {{tagMax}} caractères."
+                },
+                "name": {
+                    "title": "Nommer l'alliance",
+                    "body": "Le nom de l'alliance est facultatif et limité à {{nameMax}} caractères."
+                },
+                "color": {
+                    "title": "Choisir une couleur",
+                    "body": "Choisissez une couleur pour identifier cette alliance et ses régions sur la carte."
+                },
+                "save": {
+                    "title": "Enregistrer quand vous êtes prêt",
+                    "body": "Choisissez « Enregistrer » pour ajouter l'alliance à la carte. Cette modification est réelle : le tutoriel ne l'enregistrera pas à votre place. Choisissez « Annuler » pour fermer le formulaire sans ajouter l'alliance."
+                }
             }
         }
     },
     "personalMap": {
-        "accountBenefitLocal": "Votre éditeur de carte est accessible à tous",
-        "accountBenefitPrivate": "Le partage reste désactivé jusqu'à ce que vous l'activiez",
-        "accountBenefitShare": "Un lien vers une carte privée est prêt pour vous",
-        "accountEyebrow": "VOTRE CARTE, VOTRE CHOIX",
         "accountUsernameHint": "Utilisez 3 à 32 lettres, chiffres, traits de soulignement ou traits d'union.",
         "accountWelcomeCopy": "Modifiez et enregistrez une carte sur cet appareil sans compte. Connectez-vous lorsque vous souhaitez la partager.",
-        "accountWelcomeTitle": "Personnalisez votre carte.",
         "addAlliance": "Ajouter une alliance",
         "addAllianceTitle": "Ajouter une alliance",
         "allianceColor": "Couleur de l’alliance",
@@ -1975,7 +2023,6 @@
         "cloudLoadFailed": "La carte de votre compte n’a pas pu être chargée. Votre brouillon local est toujours disponible.",
         "copyFailed": "Impossible de copier le lien de partage. Sélectionnez-le et copiez-le manuellement.",
         "copyLink": "Copier le lien",
-        "createAccountDescription": "Votre carte et votre lien de partage privé sont créés automatiquement. Le partage reste désactivé jusqu’à ce que vous l’activiez.",
         "createAccountTitle": "Créez votre compte de carte",
         "customColor": "Couleur hexadécimale personnalisée",
         "deleteAllianceConfirm": "Cette alliance est affectée à {{regionCount}} régions. Sa suppression entraînera d’abord sa désaffectation de ces régions, puis la suppression de l’alliance.",
@@ -1983,10 +2030,8 @@
         "deleteAllianceUnassignFailed": "Les régions de l’alliance n’ont pas pu être désaffectées. Résolvez l’erreur d’enregistrement de la carte et réessayez.",
         "deleteAllianceWarning": "La suppression de cette alliance la retire de la carte et annule l’attribution de ses régions.",
         "deleteAllianceWarningTitle": "Zone dangereuse",
-        "disableSharing": "Désactiver le partage",
         "editAlliance": "Modifier {{name}}",
         "editAllianceTitle": "Modifier l’alliance",
-        "enableSharing": "Activer le partage",
         "mapAccountTitle": "Associer le compte",
         "mapSyncConflictDescription": "Une carte est enregistrée sur cet appareil et une autre sur votre compte. Choisissez la carte du compte pour supprimer la carte de cet appareil, ou appliquez la carte de cet appareil pour remplacer la carte du compte.",
         "mapSyncConflictTitle": "Choisissez la carte à conserver",
@@ -1995,19 +2040,13 @@
         "mapSyncPending": "Résolvez la synchronisation de la carte locale et de la carte du compte avant de préparer un lien de partage.",
         "mapSyncingDescription": "Vos données cartographiques sont en cours de synchronisation. Laissez cette page ouverte jusqu’à la fin de la synchronisation.",
         "mapSyncingTitle": "Enregistrement de votre carte locale sur votre compte",
-        "openEditor": "Ouvrir l'éditeur de carte",
         "or": "OU",
-        "privateStatus": "Privé · Seul(e) vous pouvez accéder à cette carte",
         "randomizeColor": "Attribuer une couleur aléatoire à l’alliance",
-        "removeAlliance": "Supprimer {{name}}",
-        "replaceLink": "Remplacer le lien",
         "retryMapSync": "Réessayer la synchronisation",
-        "revokeLink": "Révoquer le lien",
         "save": "Enregistrer",
         "saveUnavailable": "L'enregistrement de la carte n'est pas disponible. Vos modifications sont toujours sur cette page.",
         "sessionCheckFailed": "La session de votre compte n'a pas pu être vérifiée. Veuillez réessayer.",
         "share": "Partager",
-        "shareDraftDescription": "Votre brouillon est enregistré sur cet appareil. En vous connectant, vous le déplacerez vers votre compte, où un lien privé vous attendra déjà.",
         "shareFailed": "Le lien de partage n'a pas pu être mis à jour. Votre carte est toujours enregistrée dans votre compte.",
         "shareLink": "Lien de partage de la carte",
         "shareTitle": "Partager votre carte",
@@ -2016,7 +2055,6 @@
         "sharedMapTitle": "Carte partagée",
         "sharedMapUnavailableCaption": "Aucune carte trouvée à ce lien",
         "sharedMapUnavailableStatus": "Lien de partage indisponible",
-        "sharedStatus": "Partagée · Toute personne disposant du lien peut consulter cette carte",
         "signInTitle": "Connectez-vous à votre compte de carte",
         "title": "Carte du jeu",
         "useAccountMap": "Supprimer la carte locale et utiliser la carte du compte",

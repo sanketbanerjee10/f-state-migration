@@ -39,6 +39,7 @@ describe('personal map share dialog', () => {
     guestMode = false,
     shareBusy = false,
     onSaveShareSlug = vi.fn().mockResolvedValue(undefined),
+    shareSlug: string | null = 'token',
   ) {
     container = document.createElement('div');
     document.body.appendChild(container);
@@ -49,8 +50,9 @@ describe('personal map share dialog', () => {
           open
           onOpenChange={vi.fn()}
           guestMode={guestMode}
+          mapId="map-1"
           shareUrl={shareUrl}
-          shareSlug="token"
+          shareSlug={shareSlug}
           shareError={null}
           shareBusy={shareBusy}
           copied={false}
@@ -68,7 +70,13 @@ describe('personal map share dialog', () => {
   }
 
   it('shows and allows copying the map link without a sharing toggle', () => {
-    const dialog = renderDialog();
+    const dialog = renderDialog(
+      'https://example.test/map/shared/c287d447-f970-47e7-943b-86a32fa1ae50',
+      false,
+      false,
+      undefined,
+      null,
+    );
 
     const choices = dialog.querySelector('.personal-map-share-choices');
     const link = dialog.querySelector('.personal-map-share-link');
@@ -77,7 +85,7 @@ describe('personal map share dialog', () => {
     expect(dialog.querySelector('.personal-map-share-link-heading-copy')?.textContent)
       .toContain('personalMap.shareLinkExplanation');
     expect(dialog.querySelector('.personal-map-share-link-value')?.textContent)
-      .toBe('https://example.test/map/shared/token');
+      .toBe('https://example.test/map/shared/c287d447-f970-47e7-943b-86a32fa1ae50');
     expect(dialog.querySelector('.personal-map-share-link .button')?.getAttribute('aria-label'))
       .toBe('personalMap.copyLink');
     expect(dialog.querySelector('.personal-map-share-link .button svg')).not.toBeNull();
@@ -157,7 +165,7 @@ describe('personal map share dialog', () => {
       await vi.advanceTimersByTimeAsync(350);
     });
 
-    expect(isSlugAvailable).toHaveBeenCalledWith('custom-map', expect.any(AbortSignal));
+    expect(isSlugAvailable).toHaveBeenCalledWith('map-1', 'custom-map', expect.any(AbortSignal));
     expect(dialog.querySelector<HTMLButtonElement>('.personal-map-share-slug-confirm')?.disabled).toBe(false);
     expect(dialog.querySelector('.personal-map-share-slug-confirm')?.getAttribute('aria-label'))
       .toBe('personalMap.confirmShareUrl');

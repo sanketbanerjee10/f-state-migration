@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, LoaderCircle, LogOut, Save, Share2, UserRound, X } from 'lucide-react';
+import { ArrowLeft, Check, LoaderCircle, LogOut, Plus, Save, Share2, UserRound, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -11,10 +11,17 @@ import {
   type GamePlayerAvatar,
 } from '@/lib/gamePlayerAvatar';
 import type { PersonalMapToolbarSaveAction } from './InteractiveMapEditor';
+import type { PersonalMapSummary } from '@/lib/personalMapApi';
 
 interface PersonalMapPageHeaderProps {
   username?: string;
   avatar?: GamePlayerAvatar;
+  maps?: PersonalMapSummary[];
+  selectedMapId?: string | null;
+  mapName?: string;
+  mapsLoading?: boolean;
+  onMapChange?: (mapId: string) => void;
+  onCreateMap?: () => void;
   saveAction: PersonalMapToolbarSaveAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   legendRef: React.RefObject<HTMLElement | null>;
@@ -28,6 +35,12 @@ interface PersonalMapPageHeaderProps {
 export function PersonalMapPageHeader({
   username,
   avatar,
+  maps = [],
+  selectedMapId = null,
+  mapName,
+  mapsLoading = false,
+  onMapChange,
+  onCreateMap,
   saveAction,
   canvasRef,
   legendRef,
@@ -71,6 +84,39 @@ export function PersonalMapPageHeader({
             <span className="personal-map-account-name">{username}</span>
           </div>
         )}
+        {username && onMapChange && onCreateMap && (
+          <div className="personal-map-header-map-controls">
+            <label className="sr-only" htmlFor="personal-map-selector">
+              {t('personalMap.selectMap')}
+            </label>
+            <select
+              id="personal-map-selector"
+              className="personal-map-map-selector"
+              data-tour="map-selector"
+              aria-label={t('personalMap.selectMap')}
+              value={selectedMapId ?? ''}
+              disabled={mapsLoading || maps.length === 0}
+              onChange={(event) => onMapChange(event.currentTarget.value)}
+            >
+              {maps.length === 0
+                ? <option value="">{t('personalMap.noMaps')}</option>
+                : maps.map((map) => (
+                  <option key={map.id} value={map.id}>{map.mapName}</option>
+                ))}
+            </select>
+            <button
+              type="button"
+              className="button button-secondary language-selector-companion personal-map-create-map-button"
+              data-tour="map-create"
+              onClick={onCreateMap}
+              aria-label={t('personalMap.createMap')}
+              title={t('personalMap.createMap')}
+            >
+              <Plus size={16} aria-hidden="true" />
+              <span>{t('personalMap.createMap')}</span>
+            </button>
+          </div>
+        )}
         {!username && (
           <button
             type="button"
@@ -82,7 +128,7 @@ export function PersonalMapPageHeader({
           </button>
         )}
       </div>
-      <h1 className="personal-map-page-title">{t('personalMap.title')}</h1>
+      <h1 className="personal-map-page-title">{mapName || t('personalMap.title')}</h1>
       <div className="interactive-map-header-actions">
         {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
         <MapImageDownloadButton
@@ -124,19 +170,6 @@ export function PersonalMapPageHeader({
             >
               <Share2 size={16} aria-hidden="true" />
             </button>
-            <LogoutConfirmation
-              confirmLabel={t('game.account.signOut')}
-              onConfirm={onSignOut}
-            >
-              <button
-                type="button"
-                className="button button-secondary language-selector-companion map-image-download personal-map-sign-out"
-                aria-label={t('game.account.signOut')}
-                title={t('game.account.signOut')}
-              >
-                <LogOut size={16} aria-hidden="true" />
-              </button>
-            </LogoutConfirmation>
           </>
         ) : (
           <button
@@ -151,6 +184,21 @@ export function PersonalMapPageHeader({
           </button>
         )}
         <LanguageSelector />
+        {username && (
+          <LogoutConfirmation
+            confirmLabel={t('game.account.signOut')}
+            onConfirm={onSignOut}
+          >
+            <button
+              type="button"
+              className="button button-secondary language-selector-companion map-image-download personal-map-sign-out"
+              aria-label={t('game.account.signOut')}
+              title={t('game.account.signOut')}
+            >
+              <LogOut size={16} aria-hidden="true" />
+            </button>
+          </LogoutConfirmation>
+        )}
       </div>
     </header>
   );
