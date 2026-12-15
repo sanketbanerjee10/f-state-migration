@@ -10,13 +10,35 @@ import {
   unlockSharedPersonalMap,
 } from '@/lib/personalMapApi';
 
+function mode(
+  kind: 'initial' | 'final',
+  assignments: unknown[] = [],
+) {
+  const isInitial = kind === 'initial';
+  return {
+    id: `${kind}-id`,
+    kind,
+    name: isInitial ? 'Initial' : 'Final',
+    patternId: isInitial ? 'pattern-01' : 'pattern-02',
+    startDate: null,
+    endDate: null,
+    order: isInitial ? 0 : 1,
+    assignmentsVersion: 0,
+    assignments,
+    createdAt: '2026-12-14T00:00:00.000Z',
+    updatedAt: '2026-12-14T00:00:00.000Z',
+  };
+}
+
 describe('createPersonalMapRegistrationData', () => {
   it('converts local alliance IDs to tags for account creation', () => {
     expect(createPersonalMapRegistrationData({
       exists: true,
       alliances: [{ id: 'local-id', tag: 'NORTH', name: 'North', color: '#123456' }],
-      initialAssignments: [{ regionId: 'region-001', allianceId: 'local-id' }],
-      finalAssignments: [],
+      modes: [
+        mode('initial', [{ regionId: 'region-001', allianceId: 'local-id' }]),
+        mode('final'),
+      ],
       shareToken: null,
       passwordProtected: false,
     })).toEqual({
@@ -42,18 +64,22 @@ describe('getPersonalMapAllianceTag', () => {
 });
 
 describe('parsePersonalMapResponse', () => {
-  it('accepts a map with stage-specific assignments and an empty-map response', () => {
+  it('accepts a map with mode assignments and an empty-map response', () => {
     expect(parsePersonalMapResponse({ exists: false })).toEqual({ exists: false });
     expect(parsePersonalMapResponse({
       exists: true,
       alliances: [{ id: 'alliance-id', name: 'North', color: '#123ABC' }],
-      initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
-      finalAssignments: [],
+      modes: [
+        mode('initial', [{ regionId: 'region-a', allianceId: 'alliance-id' }]),
+        mode('final'),
+      ],
       passwordProtected: true,
     })).toMatchObject({
       exists: true,
-      initialAssignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }],
-      finalAssignments: [],
+      modes: [
+        { kind: 'initial', assignments: [{ regionId: 'region-a', allianceId: 'alliance-id' }] },
+        { kind: 'final', assignments: [] },
+      ],
       passwordProtected: true,
     });
 
@@ -63,21 +89,21 @@ describe('parsePersonalMapResponse', () => {
     expect(() => parsePersonalMapResponse({
       exists: true,
       alliances: [],
-      initialAssignments: [{ regionId: 'region-a' }],
-      finalAssignments: [],
+      modes: [
+        mode('initial', [{ regionId: 'region-a' }]),
+        mode('final'),
+      ],
     })).toThrow('invalid assignments');
   });
 
   it('parses public share responses without owner-only fields', () => {
     expect(parseSharedPersonalMapResponse({
       alliances: [{ id: 'alliance-id', name: 'North', color: '#123ABC' }],
-      initialAssignments: [],
-      finalAssignments: [],
+      modes: [mode('initial'), mode('final')],
     })).toEqual({
       exists: true,
       alliances: [{ id: 'alliance-id', tag: 'NORTH', name: 'North', color: '#123ABC' }],
-      initialAssignments: [],
-      finalAssignments: [],
+      modes: [mode('initial'), mode('final')],
     });
   });
 
@@ -149,8 +175,7 @@ describe('parsePersonalMapResponse', () => {
   it('rejects owner share tokens in public map responses', () => {
     expect(() => parseSharedPersonalMapResponse({
       alliances: [],
-      initialAssignments: [],
-      finalAssignments: [],
+      modes: [mode('initial'), mode('final')],
       shareToken: 'owner-only-token',
     })).toThrow('shared personal map response is invalid');
   });

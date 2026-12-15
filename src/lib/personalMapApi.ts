@@ -23,6 +23,38 @@ export interface PersonalMapAssignment {
   allianceId: string;
 }
 
+export const PERSONAL_MAP_MODE_PATTERN_IDS = [
+  'pattern-01',
+  'pattern-02',
+  'pattern-03',
+  'pattern-04',
+  'pattern-05',
+  'pattern-06',
+  'pattern-07',
+  'pattern-08',
+  'pattern-09',
+  'pattern-10',
+] as const;
+
+export type PersonalMapModePatternId = typeof PERSONAL_MAP_MODE_PATTERN_IDS[number];
+export type PersonalMapModeKind = 'initial' | 'final' | 'custom';
+export const DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-01';
+export const DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-02';
+
+export interface PersonalMapMode {
+  id: string;
+  kind: PersonalMapModeKind;
+  name: string;
+  patternId: PersonalMapModePatternId;
+  startDate: string | null;
+  endDate: string | null;
+  order: number;
+  assignmentsVersion: number;
+  assignments: PersonalMapAssignment[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PersonalMapSummary {
   id: string;
   mapName: string;
@@ -39,8 +71,7 @@ export interface PersonalMapData {
   createdAt?: string;
   updatedAt?: string;
   alliances: PersonalMapAlliance[];
-  initialAssignments: PersonalMapAssignment[];
-  finalAssignments: PersonalMapAssignment[];
+  modes: PersonalMapMode[];
   shareToken: string | null;
   shareSlug?: string | null;
   passwordProtected: boolean;
@@ -55,6 +86,11 @@ export interface PersonalMapRegistrationData {
 
 export function createPersonalMapRegistrationData(map: PersonalMapData): PersonalMapRegistrationData {
   const tagByAllianceId = new Map(map.alliances.map(({ id, tag }) => [id, tag]));
+  const initialMode = map.modes.find(({ kind }) => kind === 'initial');
+  const finalMode = map.modes.find(({ kind }) => kind === 'final');
+  if (!initialMode || !finalMode) {
+    throw new Error('The saved personal map is missing its built-in modes.');
+  }
   const toTagAssignments = (assignments: PersonalMapAssignment[]) =>
     assignments.flatMap(({ regionId, allianceId }) => {
       const allianceTag = tagByAllianceId.get(allianceId);
@@ -64,8 +100,8 @@ export function createPersonalMapRegistrationData(map: PersonalMapData): Persona
   return {
     mapName: map.mapName ?? 'My map',
     alliances: map.alliances.map(({ tag, name, color }) => ({ tag, name, color })),
-    initialAssignments: toTagAssignments(map.initialAssignments),
-    finalAssignments: toTagAssignments(map.finalAssignments),
+    initialAssignments: toTagAssignments(initialMode.assignments),
+    finalAssignments: toTagAssignments(finalMode.assignments),
   };
 }
 
@@ -128,12 +164,79 @@ function parsePersonalMapAssignments(value: unknown): PersonalMapAssignment[] {
   });
 }
 
+function parsePersonalMapMode(value: unknown): PersonalMapMode {
+  if (
+    !isRecord(value)
+    || typeof value.id !== 'string'
+    || (value.kind !== 'initial' && value.kind !== 'final' && value.kind !== 'custom')
+    || typeof value.name !== 'string'
+    || !PERSONAL_MAP_MODE_PATTERN_IDS.includes(value.patternId as PersonalMapModePatternId)
+    || !isOptionalString(value.startDate)
+    || !isOptionalString(value.endDate)
+    || typeof value.order !== 'number'
+    || !Number.isInteger(value.order)
+    || typeof value.assignmentsVersion !== 'number'
+    || !Number.isSafeInteger(value.assignmentsVersion)
+    || value.assignmentsVersion < 0
+    || typeof value.createdAt !== 'string'
+    || typeof value.updatedAt !== 'string'
+  ) {
+    throw new Error('The saved personal map contains invalid mode data.');
+  }
+  const startDate = typeof value.startDate === 'string' ? value.startDate : null;
+  const endDate = typeof value.endDate === 'string' ? value.endDate : null;
+  const validDate = (date: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const parsed = new Date(`${date}T00:00:00.000Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  };
+  if (
+    (startDate !== null && !validDate(startDate))
+    || (endDate !== null && !validDate(endDate))
+    || (startDate !== null && endDate !== null && startDate > endDate)
+  ) {
+    throw new Error('The saved personal map contains invalid mode dates.');
+  }
+  return {
+    id: value.id,
+    kind: value.kind,
+    name: value.name,
+    patternId: value.patternId as PersonalMapModePatternId,
+    startDate,
+    endDate,
+    order: value.order,
+    assignmentsVersion: value.assignmentsVersion,
+    assignments: parsePersonalMapAssignments(value.assignments),
+    createdAt: value.createdAt,
+    updatedAt: value.updatedAt,
+  };
+}
+
+function parsePersonalMapModes(value: unknown): PersonalMapMode[] {
+  if (!Array.isArray(value) || value.length < 2 || value.length > 10) {
+    throw new Error('The personal map contains an invalid number of modes.');
+  }
+  const modes = value.map(parsePersonalMapMode).sort((left, right) => left.order - right.order);
+  if (
+    modes.filter(({ kind }) => kind === 'initial').length !== 1
+    || modes.filter(({ kind }) => kind === 'final').length !== 1
+    || modes.some((mode, index) => mode.order !== index)
+    || new Set(modes.map(({ id }) => id)).size !== modes.length
+    || new Set(modes.map(({ patternId }) => patternId)).size !== modes.length
+    || new Set(modes.map(({ name }) => name.normalize('NFKC').toLocaleLowerCase())).size !== modes.length
+  ) {
+    throw new Error('The personal map contains inconsistent modes.');
+  }
+  return modes;
+}
+
 export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
   if (!isRecord(value)) throw new Error('The personal map response is invalid.');
   if (value.exists === false) return { exists: false };
   if (
     value.exists !== true
     || !Array.isArray(value.alliances)
+    || !Array.isArray(value.modes)
     || !isOptionalString(value.id)
     || !isOptionalString(value.mapName)
     || !isOptionalString(value.createdAt)
@@ -151,8 +254,7 @@ export function parsePersonalMapResponse(value: unknown): PersonalMapResponse {
     ...(typeof value.createdAt === 'string' ? { createdAt: value.createdAt } : {}),
     ...(typeof value.updatedAt === 'string' ? { updatedAt: value.updatedAt } : {}),
     alliances: value.alliances.map(parsePersonalMapAlliance),
-    initialAssignments: parsePersonalMapAssignments(value.initialAssignments),
-    finalAssignments: parsePersonalMapAssignments(value.finalAssignments),
+    modes: parsePersonalMapModes(value.modes),
     shareToken: typeof value.shareToken === 'string' ? value.shareToken : null,
     passwordProtected: value.passwordProtected === true,
     ...(value.shareSlug !== undefined
@@ -247,15 +349,67 @@ export function createPersonalMap(
   });
 }
 
-export function savePersonalMapAssignments(
+async function requestPersonalMapMode(path: string, options: RequestInit = {}): Promise<PersonalMapMode> {
+  const value = await customFetch<unknown>(path, { ...options, responseType: 'json' });
+  return parsePersonalMapMode(value);
+}
+
+export function createPersonalMapMode(
   mapId: string,
-  stage: PersonalMapAssignmentStage,
-  assignments: PersonalMapAssignment[],
-): Promise<PersonalMapData> {
-  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}/assignments`, {
-    method: 'PUT',
-    body: JSON.stringify({ stage, assignments }),
+  mode: Pick<PersonalMapMode, 'name' | 'patternId' | 'startDate' | 'endDate'>,
+): Promise<PersonalMapMode> {
+  return requestPersonalMapMode(`/api/map/${encodeURIComponent(mapId)}/modes`, {
+    method: 'POST',
+    body: JSON.stringify(mode),
   });
+}
+
+export function updatePersonalMapMode(
+  mapId: string,
+  modeId: string,
+  update: Partial<Pick<PersonalMapMode, 'name' | 'patternId' | 'startDate' | 'endDate'>>,
+): Promise<PersonalMapMode> {
+  return requestPersonalMapMode(
+    `/api/map/${encodeURIComponent(mapId)}/modes/${encodeURIComponent(modeId)}`,
+    { method: 'PATCH', body: JSON.stringify(update) },
+  );
+}
+
+export async function reorderPersonalMapModes(mapId: string, modeIds: string[]): Promise<PersonalMapMode[]> {
+  const value = await customFetch<unknown>(`/api/map/${encodeURIComponent(mapId)}/modes/order`, {
+    method: 'PUT',
+    body: JSON.stringify({ modeIds }),
+    responseType: 'json',
+  });
+  if (!isRecord(value) || !Array.isArray(value.modes)) {
+    throw new Error('The saved personal map mode order response is invalid.');
+  }
+  return parsePersonalMapModes(value.modes);
+}
+
+export function savePersonalMapModeAssignments(
+  mapId: string,
+  modeId: string,
+  expectedVersion: number,
+  assignments: PersonalMapAssignment[],
+): Promise<PersonalMapMode> {
+  return requestPersonalMapMode(
+    `/api/map/${encodeURIComponent(mapId)}/modes/${encodeURIComponent(modeId)}/assignments`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({ expectedVersion, assignments }),
+    },
+  );
+}
+
+export async function deletePersonalMapMode(mapId: string, modeId: string): Promise<void> {
+  const value = await customFetch<unknown>(
+    `/api/map/${encodeURIComponent(mapId)}/modes/${encodeURIComponent(modeId)}`,
+    { method: 'DELETE', responseType: 'json' },
+  );
+  if (!isRecord(value) || value.deleted !== true) {
+    throw new Error('The personal map mode deletion response is invalid.');
+  }
 }
 
 export function addPersonalMapAlliance(

@@ -2,18 +2,45 @@ import type {
   PersonalMapAssignment,
   PersonalMapAssignmentStage,
   PersonalMapData,
+  PersonalMapMode,
 } from './personalMapApi';
-import { parsePersonalMapResponse } from './personalMapApi';
+import {
+  DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN,
+  DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN,
+  PERSONAL_MAP_MODE_PATTERN_IDS,
+  parsePersonalMapResponse,
+} from './personalMapApi';
 
 export const LOCAL_PERSONAL_MAP_STORAGE_KEY = 'state565.personalMapDraft.v1';
 const LOCAL_MAP_UPLOAD_OWNER_KEY = 'state565.personalMapDraftUploadOwner.v1';
 
 export function createEmptyLocalPersonalMap(): PersonalMapData {
+  const now = new Date().toISOString();
+  const createBuiltInMode = (
+    kind: 'initial' | 'final',
+    name: string,
+    patternId: PersonalMapMode['patternId'],
+    order: number,
+  ): PersonalMapMode => ({
+    id: crypto.randomUUID(),
+    kind,
+    name,
+    patternId,
+    startDate: null,
+    endDate: null,
+    order,
+    assignmentsVersion: 0,
+    assignments: [],
+    createdAt: now,
+    updatedAt: now,
+  });
   return {
     exists: true,
     alliances: [],
-    initialAssignments: [],
-    finalAssignments: [],
+    modes: [
+      createBuiltInMode('initial', 'Initial', DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN, 0),
+      createBuiltInMode('final', 'Final', DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN, 1),
+    ],
     shareToken: null,
     passwordProtected: false,
   };
@@ -21,8 +48,7 @@ export function createEmptyLocalPersonalMap(): PersonalMapData {
 
 export function hasLocalPersonalMapData(map: PersonalMapData): boolean {
   return map.alliances.length > 0
-    || map.initialAssignments.length > 0
-    || map.finalAssignments.length > 0;
+    || map.modes.some(({ assignments }) => assignments.length > 0);
 }
 
 export function readLocalPersonalMap(): PersonalMapData {
@@ -67,8 +93,155 @@ export function updateLocalAssignmentStage(
   stage: PersonalMapAssignmentStage,
   assignments: PersonalMapAssignment[],
 ): PersonalMapData {
+  const mode = map.modes.find((item) => item.kind === stage);
+  if (!mode) throw new Error(`The local personal map is missing its ${stage} mode.`);
+  return updateLocalModeAssignments(map, mode.id, assignments);
+}
+
+export function updateLocalModeAssignments(
+  map: PersonalMapData,
+  modeId: string,
+  assignments: PersonalMapAssignment[],
+): PersonalMapData {
+  if (!map.modes.some((mode) => mode.id === modeId)) {
+    throw new Error('The local personal map mode no longer exists.');
+  }
   return {
     ...map,
-    [stage === 'initial' ? 'initialAssignments' : 'finalAssignments']: assignments,
+    modes: map.modes.map((mode) => mode.id === modeId
+      ? {
+        ...mode,
+        assignments,
+        assignmentsVersion: mode.assignmentsVersion + 1,
+        updatedAt: new Date().toISOString(),
+      }
+      : mode),
+  };
+}
+
+export type LocalPersonalMapModeInput = Pick<
+  PersonalMapMode,
+  'name' | 'patternId' | 'startDate' | 'endDate'
+>;
+
+const MAX_LOCAL_PERSONAL_MAP_MODES = 10;
+
+function canonicalizeModeName(name: string): string {
+  return name.normalize('NFKC').trim().toUpperCase().toLowerCase().normalize('NFKC');
+}
+
+function validateLocalModeInput(
+  modes: PersonalMapMode[],
+  input: LocalPersonalMapModeInput,
+  excludedModeId?: string,
+): LocalPersonalMapModeInput {
+  const name = input.name.trim();
+  const normalizedName = canonicalizeModeName(name);
+  const excludedMode = modes.find((mode) => mode.id === excludedModeId);
+  if (!name || [...name].length > 16 || /[\u0000-\u001f\u007f]/u.test(name)) {
+    throw new Error('Mode names must contain 1-16 characters.');
+  }
+  if (
+    normalizedName === 'both'
+    && (!excludedMode || normalizedName !== canonicalizeModeName(excludedMode.name))
+  ) {
+    throw new Error('Both is a reserved mode name.');
+  }
+  if (modes.some((mode) =>
+    mode.id !== excludedModeId &&
+    canonicalizeModeName(mode.name) === normalizedName)) {
+    throw new Error('Each map mode must have a unique name.');
+  }
+  if (!PERSONAL_MAP_MODE_PATTERN_IDS.includes(input.patternId)) {
+    throw new Error('Choose a valid map mode pattern.');
+  }
+  if (modes.some((mode) => mode.id !== excludedModeId && mode.patternId === input.patternId)) {
+    throw new Error('Each map mode must use a different pattern.');
+  }
+  const isValidDate = (value: string | null) => {
+    if (value === null) return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year
+      && date.getUTCMonth() === month - 1
+      && date.getUTCDate() === day;
+  };
+  if (!isValidDate(input.startDate) || !isValidDate(input.endDate)) {
+    throw new Error('Enter valid mode dates.');
+  }
+  if (input.startDate && input.endDate && input.startDate > input.endDate) {
+    throw new Error('The mode end date must be on or after the start date.');
+  }
+  return { ...input, name };
+}
+
+export function createLocalPersonalMapMode(
+  map: PersonalMapData,
+  input: LocalPersonalMapModeInput,
+): { map: PersonalMapData; mode: PersonalMapMode } {
+  if (map.modes.length >= MAX_LOCAL_PERSONAL_MAP_MODES) {
+    throw new Error('A map can have at most 10 modes.');
+  }
+  const modeInput = validateLocalModeInput(map.modes, input);
+  const now = new Date().toISOString();
+  const mode: PersonalMapMode = {
+    id: crypto.randomUUID(),
+    kind: 'custom',
+    ...modeInput,
+    order: map.modes.length,
+    assignmentsVersion: 0,
+    assignments: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+  return { map: { ...map, modes: [...map.modes, mode] }, mode };
+}
+
+export function updateLocalPersonalMapMode(
+  map: PersonalMapData,
+  modeId: string,
+  input: LocalPersonalMapModeInput,
+): { map: PersonalMapData; mode: PersonalMapMode } {
+  const existing = map.modes.find((mode) => mode.id === modeId);
+  if (!existing) throw new Error('The local personal map mode no longer exists.');
+  const modeInput = validateLocalModeInput(map.modes, input, modeId);
+  const mode = { ...existing, ...modeInput, updatedAt: new Date().toISOString() };
+  return {
+    map: { ...map, modes: map.modes.map((item) => item.id === modeId ? mode : item) },
+    mode,
+  };
+}
+
+export function reorderLocalPersonalMapModes(
+  map: PersonalMapData,
+  modeIds: string[],
+): PersonalMapData {
+  if (
+    modeIds.length !== map.modes.length
+    || new Set(modeIds).size !== modeIds.length
+    || modeIds.some((id) => !map.modes.some((mode) => mode.id === id))
+  ) {
+    throw new Error('The requested map mode order is invalid.');
+  }
+  const modeById = new Map(map.modes.map((mode) => [mode.id, mode]));
+  return {
+    ...map,
+    modes: modeIds.map((id, order) => ({ ...modeById.get(id)!, order })),
+  };
+}
+
+export function deleteLocalPersonalMapMode(
+  map: PersonalMapData,
+  modeId: string,
+): PersonalMapData {
+  const mode = map.modes.find((item) => item.id === modeId);
+  if (!mode) throw new Error('The local personal map mode no longer exists.');
+  if (mode.kind !== 'custom') throw new Error('Built-in map modes cannot be deleted.');
+  return {
+    ...map,
+    modes: map.modes
+      .filter((item) => item.id !== modeId)
+      .map((item, order) => ({ ...item, order })),
   };
 }

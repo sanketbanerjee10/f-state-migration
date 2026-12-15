@@ -310,6 +310,7 @@ export interface InteractiveMapAllianceDetailsDialogProps {
   open: boolean;
   title: string;
   stage: MapAssignmentStage;
+  showFinalModeNote?: boolean;
   regions: { id: string; label: string; buff?: string }[];
   buffTotals: { type: string; percent: number }[];
   onOpenChange: (open: boolean) => void;
@@ -319,6 +320,7 @@ export function InteractiveMapAllianceDetailsDialog({
   open,
   title,
   stage,
+  showFinalModeNote = stage === 'final',
   regions,
   buffTotals,
   onOpenChange,
@@ -334,7 +336,7 @@ export function InteractiveMapAllianceDetailsDialog({
             <DialogDescription className="map-alliance-details-dialog__description">
               {t('pages.leadership.map.regionCount', { count: regions.length })}
             </DialogDescription>
-            {stage === 'final' && (
+            {showFinalModeNote && (
               <DialogDescription className="map-alliance-details-dialog__description">
                 {t('pages.leadership.map.finalModeNote')}
               </DialogDescription>

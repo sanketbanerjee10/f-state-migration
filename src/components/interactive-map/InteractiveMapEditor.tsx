@@ -41,6 +41,7 @@ import { calculatePinchMapView, constrainMapPan } from '@/lib/mapViewport';
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapViewControls } from './InteractiveMapViewControls';
+import { PersonalMapModeManagerDialog } from './PersonalMapModeManagerDialog';
 import {
   AllianceSummaryPanel,
   SelectedRegionPanel,
@@ -55,8 +56,9 @@ import { InteractiveMapAssignmentPopup } from './InteractiveMapAssignmentPopup';
 import type {
   PersonalMapAllianceInput,
   PersonalMapAssignment,
-  PersonalMapAssignmentStage,
   PersonalMapData,
+  PersonalMapMode,
+  PersonalMapModePatternId,
   PersonalMapSummary,
 } from '@/lib/personalMapApi';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
@@ -473,6 +475,96 @@ function drawAllianceSegment(
   ctx.restore();
 }
 
+function drawRegionPattern(
+  ctx: CanvasRenderingContext2D,
+  points: Point[],
+  patternId: PersonalMapModePatternId,
+  scale: number,
+): void {
+  const patternNumber = Number(patternId.slice(-2));
+  if (patternNumber === 1 || scale <= 0) return;
+  const minX = Math.min(...points.map(({ x }) => x));
+  const maxX = Math.max(...points.map(({ x }) => x));
+  const minY = Math.min(...points.map(({ y }) => y));
+  const maxY = Math.max(...points.map(({ y }) => y));
+  const step = 9 / scale;
+  const lineWidth = 1.2 / scale;
+
+  ctx.save();
+  ctx.beginPath();
+  points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+  ctx.closePath();
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(8, 18, 30, 0.62)';
+  ctx.fillStyle = 'rgba(8, 18, 30, 0.62)';
+  ctx.lineWidth = lineWidth;
+
+  const drawHorizontal = (dashed = false) => {
+    ctx.setLineDash(dashed ? [step * 0.55, step * 0.45] : []);
+    for (let y = minY + step / 2; y < maxY; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(minX, y);
+      ctx.lineTo(maxX, y);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  };
+  const drawVertical = (dashed = false) => {
+    ctx.setLineDash(dashed ? [step * 0.55, step * 0.45] : []);
+    for (let x = minX + step / 2; x < maxX; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, minY);
+      ctx.lineTo(x, maxY);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  };
+  const drawDiagonal = (reverse: boolean) => {
+    for (let offset = -maxY + minX; offset < maxX - minY; offset += step) {
+      ctx.beginPath();
+      if (reverse) {
+        ctx.moveTo(offset + minY, minY);
+        ctx.lineTo(offset + maxY, maxY);
+      } else {
+        ctx.moveTo(offset + minY, maxY);
+        ctx.lineTo(offset + maxY, minY);
+      }
+      ctx.stroke();
+    }
+  };
+
+  if (patternNumber === 2) drawDiagonal(false);
+  if (patternNumber === 3) drawHorizontal();
+  if (patternNumber === 4) drawVertical();
+  if (patternNumber === 5) {
+    drawHorizontal();
+    drawVertical();
+  }
+  if (patternNumber === 6) {
+    const radius = 1.5 / scale;
+    for (let y = minY + step / 2; y < maxY; y += step) {
+      for (let x = minX + step / 2; x < maxX; x += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  if (patternNumber === 7) drawDiagonal(true);
+  if (patternNumber === 8) {
+    for (let y = minY; y < maxY; y += step) {
+      for (let x = minX; x < maxX; x += step) {
+        if ((Math.floor((x - minX) / step) + Math.floor((y - minY) / step)) % 2 === 0) {
+          ctx.fillRect(x, y, step / 2, step / 2);
+        }
+      }
+    }
+  }
+  if (patternNumber === 9) drawHorizontal(true);
+  if (patternNumber === 10) drawVertical(true);
+  ctx.restore();
+}
+
 function darkenAllianceColor(color: string): string {
   const match = /^#([0-9a-f]{6})$/i.exec(color);
   if (!match) return color;
@@ -495,9 +587,19 @@ export interface InteractiveMapEditorProps {
   localOnly?: boolean;
   localDraftDirty?: boolean;
   onSavePersonalAssignments?: (
-    stage: PersonalMapAssignmentStage,
+    modeId: string,
     assignments: PersonalMapAssignment[],
-  ) => Promise<void>;
+    expectedVersion: number,
+  ) => Promise<PersonalMapMode>;
+  onCreatePersonalMapMode?: (
+    input: Pick<PersonalMapMode, 'name' | 'patternId' | 'startDate' | 'endDate'>,
+  ) => Promise<PersonalMapMode>;
+  onUpdatePersonalMapMode?: (
+    modeId: string,
+    input: Pick<PersonalMapMode, 'name' | 'patternId' | 'startDate' | 'endDate'>,
+  ) => Promise<PersonalMapMode>;
+  onReorderPersonalMapModes?: (modeIds: string[]) => Promise<void>;
+  onDeletePersonalMapMode?: (modeId: string) => Promise<void>;
   onSaveActionChange?: (action: PersonalMapToolbarSaveAction | null) => void;
   onSaveLocalDraft?: () => Promise<void>;
   onLocalDraftChange?: () => void;
@@ -527,6 +629,10 @@ export function InteractiveMapEditor({
   localOnly = false,
   localDraftDirty = false,
   onSavePersonalAssignments,
+  onCreatePersonalMapMode,
+  onUpdatePersonalMapMode,
+  onReorderPersonalMapModes,
+  onDeletePersonalMapMode,
   onSaveActionChange,
   onSaveLocalDraft,
   onLocalDraftChange,
@@ -566,18 +672,7 @@ export function InteractiveMapEditor({
       : getMapAssignments(signal),
     enabled: !isPersonalMap,
   });
-  const mapAssignmentsData = personalMap
-    ? {
-      initialAssignments: personalMap.initialAssignments.map(({ regionId, allianceId }) => ({
-        regionId,
-        allianceTags: [allianceId],
-      })),
-      finalAssignments: personalMap.finalAssignments.map(({ regionId, allianceId }) => ({
-        regionId,
-        allianceTags: [allianceId],
-      })),
-    }
-    : mapAssignmentsQuery.data;
+  const mapAssignmentsData = mapAssignmentsQuery.data;
   const mapAssignmentsLoaded = isPersonalMap || mapAssignmentsQuery.isSuccess;
   const mapAssignmentsLoading = !isPersonalMap && mapAssignmentsQuery.isLoading;
   const mapAssignmentsError = !isPersonalMap && mapAssignmentsQuery.isError && !mapAssignmentsQuery.data;
@@ -601,8 +696,14 @@ export function InteractiveMapEditor({
       ? requestedMode
       : 'both';
   });
+  const [selectedPersonalModeId, setSelectedPersonalModeId] = useState<string | null>(() => {
+    const requestedMode = new URLSearchParams(window.location.search).get(MAP_MODE_QUERY_PARAM);
+    return requestedMode && !['initial', 'final', 'both'].includes(requestedMode)
+      ? requestedMode
+      : null;
+  });
   const [assignmentStage, setAssignmentStage] = useState<MapAssignmentStage>('final');
-  const [assignmentSets, setAssignmentSets] = useState<Record<MapAssignmentStage, Map<string, string[]>>>({
+  const [assignmentSets, setAssignmentSets] = useState<Record<string, Map<string, string[]>>>({
     initial: new Map(),
     final: new Map(),
   });
@@ -629,11 +730,12 @@ export function InteractiveMapEditor({
   const [mapSaveState, setMapSaveState] = useState<PersonalMapSaveState>('idle');
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [mapSaveError, setMapSaveError] = useState<string | null>(null);
-  const [dirtyStages, setDirtyStages] = useState<Set<MapAssignmentStage>>(() => new Set());
-  const dirtyStagesRef = useRef(new Set<MapAssignmentStage>());
+  const [dirtyModes, setDirtyModes] = useState<Set<string>>(() => new Set());
+  const dirtyModesRef = useRef(new Set<string>());
   const assignmentSetsRef = useRef(assignmentSets);
   const localDraftDirtyRef = useRef(localDraftDirty);
-  const assignmentVersionsRef = useRef<Record<MapAssignmentStage, number>>({ initial: 0, final: 0 });
+  const assignmentVersionsRef = useRef<Record<string, number>>({ initial: 0, final: 0 });
+  const serverAssignmentVersionsRef = useRef<Record<string, number>>({ initial: 0, final: 0 });
   const assignmentAnimationsRef = useRef(new Map<string, AssignmentAnimation>());
   const savePromiseRef = useRef<Promise<void> | null>(null);
   const saveResultTimeoutRef = useRef<number | null>(null);
@@ -648,6 +750,7 @@ export function InteractiveMapEditor({
   const [allianceDialogBusy, setAllianceDialogBusy] = useState(false);
   const [allianceImportDialogOpen, setAllianceImportDialogOpen] = useState(false);
   const [isAllianceDeleteConfirmationOpen, setIsAllianceDeleteConfirmationOpen] = useState(false);
+  const [isModeManagerOpen, setIsModeManagerOpen] = useState(false);
   const [allianceActionError, setAllianceActionError] = useState<string | null>(null);
   const mapAssignmentsLoadedRef = useRef(false);
   const cursorPositionRef = useRef<Point | null>(null);
@@ -724,6 +827,16 @@ export function InteractiveMapEditor({
     localDraftDirtyRef.current = localDraftDirty;
   }, [localDraftDirty]);
 
+  useEffect(() => {
+    if (!personalMap) return;
+    for (const mode of personalMap.modes) {
+      serverAssignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+      if (assignmentVersionsRef.current[mode.id] === undefined) {
+        assignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+      }
+    }
+  }, [personalMap?.id, personalMap?.modes]);
+
   const showSaveResult = useCallback((state: 'saved' | 'error') => {
     if (saveResultTimeoutRef.current !== null) {
       window.clearTimeout(saveResultTimeoutRef.current);
@@ -766,7 +879,7 @@ export function InteractiveMapEditor({
   });
   const saveDirtyPersonalAssignments = useCallback(async (isAutoSave = false) => {
     const hasLocalDraftChanges = localOnly && localDraftDirtyRef.current;
-    if (!isPersonalMap || (dirtyStagesRef.current.size === 0 && !hasLocalDraftChanges)) return;
+    if (!isPersonalMap || (dirtyModesRef.current.size === 0 && !hasLocalDraftChanges)) return;
     if (savePromiseRef.current) return savePromiseRef.current;
 
     const task = (async () => {
@@ -779,20 +892,27 @@ export function InteractiveMapEditor({
       setMapSaveState('saving');
       setMapSaveError(null);
       try {
-        while (dirtyStagesRef.current.size > 0) {
-          const stage = dirtyStagesRef.current.values().next().value as MapAssignmentStage | undefined;
-          if (!stage) break;
+        while (dirtyModesRef.current.size > 0) {
+          const modeId = dirtyModesRef.current.values().next().value as string | undefined;
+          if (!modeId) break;
           if (!onSavePersonalAssignments) {
             throw new Error(t('personalMap.saveUnavailable'));
           }
-          const version = assignmentVersionsRef.current[stage];
-          const assignments = [...assignmentSetsRef.current[stage]].flatMap(([regionId, allianceIds]) =>
+          const version = assignmentVersionsRef.current[modeId];
+          const assignments = [...(assignmentSetsRef.current[modeId] ?? new Map())].flatMap(([regionId, allianceIds]) =>
             allianceIds.map((allianceId) => ({ regionId, allianceId })));
-          await saveQueueRef.current.enqueue(() => onSavePersonalAssignments(stage, assignments));
-          if (assignmentVersionsRef.current[stage] === version) {
-            dirtyStagesRef.current.delete(stage);
+          const savedMode = await saveQueueRef.current.enqueue(
+            () => onSavePersonalAssignments(
+              modeId,
+              assignments,
+              serverAssignmentVersionsRef.current[modeId],
+            ),
+          );
+          serverAssignmentVersionsRef.current[modeId] = savedMode.assignmentsVersion;
+          if (assignmentVersionsRef.current[modeId] === version) {
+            dirtyModesRef.current.delete(modeId);
           }
-          setDirtyStages(new Set(dirtyStagesRef.current));
+          setDirtyModes(new Set(dirtyModesRef.current));
         }
         if (localOnly) {
           if (!onSaveLocalDraft) throw new Error(t('personalMap.saveUnavailable'));
@@ -800,7 +920,7 @@ export function InteractiveMapEditor({
           localDraftDirtyRef.current = false;
         }
         if (isAutoSave) await keepAutoSaveIndicatorVisible(startedAt);
-        if (dirtyStagesRef.current.size === 0 && !(localOnly && localDraftDirtyRef.current)) {
+        if (dirtyModesRef.current.size === 0 && !(localOnly && localDraftDirtyRef.current)) {
           showSaveResult('saved');
         } else {
           setMapSaveState('idle');
@@ -826,7 +946,7 @@ export function InteractiveMapEditor({
   useEffect(() => {
     if (!isPersonalMap) return;
     const intervalId = window.setInterval(() => {
-      if (dirtyStagesRef.current.size > 0 || (localOnly && localDraftDirtyRef.current)) {
+      if (dirtyModesRef.current.size > 0 || (localOnly && localDraftDirtyRef.current)) {
         void saveDirtyPersonalAssignments(true);
       }
     }, 60_000);
@@ -834,14 +954,14 @@ export function InteractiveMapEditor({
   }, [isPersonalMap, localOnly, saveDirtyPersonalAssignments]);
 
   useEffect(() => {
-    if (dirtyStages.size === 0 && !(localOnly && localDraftDirty)) return;
+    if (dirtyModes.size === 0 && !(localOnly && localDraftDirty)) return;
     const warnBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = '';
     };
     window.addEventListener('beforeunload', warnBeforeUnload);
     return () => window.removeEventListener('beforeunload', warnBeforeUnload);
-  }, [dirtyStages, localDraftDirty, localOnly]);
+  }, [dirtyModes, localDraftDirty, localOnly]);
 
   useEffect(() => {
     if (localOnly && localDraftDirty) setMapSaveState('idle');
@@ -985,7 +1105,54 @@ export function InteractiveMapEditor({
       item.visible !== false && pointInPolygon(point, item.points));
     return region ? { id: region.id } : null;
   }, [data.regions]);
-  const activeAssignmentStage: MapAssignmentStage = mapMode === 'both' ? assignmentStage : mapMode;
+  const initialPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'initial');
+  const finalPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'final');
+  const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedPersonalModeId);
+  const orderedPersonalModes = useMemo(
+    () => personalMap ? [...personalMap.modes].sort((a, b) => a.order - b.order) : [],
+    [personalMap?.modes],
+  );
+  const isBothView = !selectedPersonalModeId && mapMode === 'both';
+  const activeAssignmentStage: MapAssignmentStage = isBothView
+    ? assignmentStage
+    : selectedPersonalMode
+      ? selectedPersonalMode.kind === 'initial' ? 'initial' : 'final'
+      : mapMode === 'initial' ? 'initial' : 'final';
+  const activePersonalModeKind = isBothView ? assignmentStage : activeAssignmentStage;
+  const activeAssignmentKey = personalMap
+    ? selectedPersonalMode?.id
+      ?? personalMap.modes.find(({ kind }) => kind === activePersonalModeKind)?.id
+      ?? activePersonalModeKind
+    : activePersonalModeKind;
+  const initialAssignmentKey = initialPersonalMode?.id ?? 'initial';
+  const finalAssignmentKey = finalPersonalMode?.id ?? 'final';
+  const initialAssignmentSet = assignmentSets[initialAssignmentKey] ?? assignmentSets.initial;
+  const finalAssignmentSet = assignmentSets[finalAssignmentKey] ?? assignmentSets.final;
+  const activeAssignmentSet = assignmentSets[activeAssignmentKey] ?? new Map<string, string[]>();
+
+  useEffect(() => {
+    if (!personalMap) {
+      if (selectedPersonalModeId) setSelectedPersonalModeId(null);
+      return;
+    }
+    if (selectedPersonalModeId) {
+      const mode = personalMap.modes.find(({ id }) => id === selectedPersonalModeId);
+      if (!mode) {
+        setSelectedPersonalModeId(null);
+        setMapMode('both');
+        setAssignmentPopup(null);
+      } else {
+        const nextMapMode = mode.kind === 'initial' ? 'initial' : 'final';
+        if (mapMode !== nextMapMode) setMapMode(nextMapMode);
+      }
+      return;
+    }
+    if (mapMode === 'initial' || mapMode === 'final') {
+      const mode = personalMap.modes.find(({ kind }) => kind === mapMode);
+      if (mode) setSelectedPersonalModeId(mode.id);
+      else setMapMode('both');
+    }
+  }, [mapMode, personalMap?.id, personalMap?.modes, selectedPersonalModeId]);
 
   const redraw = useCallback((targetCanvas?: HTMLCanvasElement, useDefaultView = false) => {
     const canvas = targetCanvas ?? canvasRef.current;
@@ -1058,7 +1225,7 @@ export function InteractiveMapEditor({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const allianceGlowPulse = prefersReducedMotion ? 0.9 : 0.42 + (Math.sin(Date.now() / 240) + 1) * 0.26;
     const getAssignmentAnimation = (
-      stage: MapAssignmentStage,
+      stage: string,
       regionId: string,
     ): AssignmentPaintAnimation | undefined => {
       if (isExport || prefersReducedMotion) return undefined;
@@ -1076,25 +1243,27 @@ export function InteractiveMapEditor({
     };
     for (const region of data.regions) {
       if (region.visible === false) continue;
-      const initialAllianceTags = assignmentSets.initial.get(region.id) ?? [];
-      const finalAllianceTags = assignmentSets.final.get(region.id) ?? [];
-      const allianceTags = mapMode === 'initial' ? initialAllianceTags : finalAllianceTags;
+      const initialAllianceTags = initialAssignmentSet.get(region.id) ?? [];
+      const finalAllianceTags = finalAssignmentSet.get(region.id) ?? [];
+      const allianceTags = isBothView
+        ? finalAllianceTags
+        : activeAssignmentSet.get(region.id) ?? [];
       const isSelected = selection?.id === region.id;
       const isHovered = hover?.id === region.id;
-      const isAllianceHighlighted = (mapMode === 'both'
+      const isAllianceHighlighted = (isBothView
         ? initialAllianceTags.includes(viewingAllianceTag ?? '') || finalAllianceTags.includes(viewingAllianceTag ?? '')
         : allianceTags.includes(viewingAllianceTag ?? '')) && viewingAllianceTag !== null;
-      const isUnassignedLevelHighlighted = (mapMode === 'both'
-        ? isUnassignedInBothStages(region.id, assignmentSets.initial, assignmentSets.final)
+      const isUnassignedLevelHighlighted = (isBothView
+        ? isUnassignedInBothStages(region.id, initialAssignmentSet, finalAssignmentSet)
         : allianceTags.length === 0) &&
         highlightedUnassignedLevel !== null &&
         getRegionLevel(region, data.cities) === highlightedUnassignedLevel;
-      const initialAssignmentAnimation = getAssignmentAnimation('initial', region.id);
-      const finalAssignmentAnimation = getAssignmentAnimation('final', region.id);
+      const initialAssignmentAnimation = getAssignmentAnimation(initialAssignmentKey, region.id);
+      const finalAssignmentAnimation = getAssignmentAnimation(finalAssignmentKey, region.id);
       ctx.beginPath();
       region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
       ctx.closePath();
-      if (mapMode === 'both') {
+      if (isBothView) {
         if (finalAllianceTags.length) {
           drawRegionAllianceSegments(
             ctx,
@@ -1179,7 +1348,7 @@ export function InteractiveMapEditor({
             (tag) => getAllianceColor(tag),
             view.scale,
             false,
-            getAssignmentAnimation(activeAssignmentStage, region.id),
+            getAssignmentAnimation(activeAssignmentKey, region.id),
           );
         } else {
           ctx.fillStyle = isUnassignedLevelHighlighted
@@ -1187,9 +1356,7 @@ export function InteractiveMapEditor({
             : '#6f829020';
           ctx.fill();
         }
-        const assignmentAnimation = mapMode === 'initial'
-          ? initialAssignmentAnimation
-          : finalAssignmentAnimation;
+        const assignmentAnimation = getAssignmentAnimation(activeAssignmentKey, region.id);
         if (!allianceTags.length && assignmentAnimation?.kind === 'removal') {
           drawRegionAllianceSegments(
             ctx,
@@ -1206,7 +1373,7 @@ export function InteractiveMapEditor({
         region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
         ctx.closePath();
       }
-      if (mapMode !== 'both') {
+      if (!isBothView) {
         if (isAllianceHighlighted) {
           ctx.save();
           ctx.fillStyle = getAllianceColor(viewingAllianceTag ?? '');
@@ -1233,6 +1400,9 @@ export function InteractiveMapEditor({
           ctx.stroke();
         }
       }
+      if (!isBothView && selectedPersonalMode && allianceTags.length) {
+        drawRegionPattern(ctx, region.points, selectedPersonalMode.patternId, view.scale);
+      }
       if (tutorialRegionId === region.id) {
         ctx.save();
         ctx.fillStyle = 'rgba(255, 230, 109, 0.2)';
@@ -1251,19 +1421,17 @@ export function InteractiveMapEditor({
       const region = getCityRegion(city.regionId, city.id, data.regions, data.cities);
       let allianceTagLabel: string | undefined;
       if (region && city.level !== undefined) {
-        const initialAllianceIds = assignmentSets.initial.get(region.id) ?? [];
-        const finalAllianceIds = assignmentSets.final.get(region.id) ?? [];
         const getAllianceLabels = (allianceIds: string[]) => allianceIds
           .map((allianceId) => getPersonalMapAllianceTag(allianceId, personalMap?.alliances ?? []))
           .filter((tag): tag is string => tag !== null);
-        const initialTags = getAllianceLabels(initialAllianceIds);
-        const finalTags = getAllianceLabels(finalAllianceIds);
-        if (mapMode === 'initial') {
-          allianceTagLabel = initialTags.join(' / ') || undefined;
-        } else if (mapMode === 'final') {
-          allianceTagLabel = finalTags.join(' / ') || undefined;
-        } else if (initialTags.length || finalTags.length) {
+        if (isBothView) {
+          const initialTags = getAllianceLabels(initialAssignmentSet.get(region.id) ?? []);
+          const finalTags = getAllianceLabels(finalAssignmentSet.get(region.id) ?? []);
+          if (initialTags.length || finalTags.length) {
           allianceTagLabel = Array.from(new Set([...initialTags, ...finalTags])).join(' / ');
+          }
+        } else {
+          allianceTagLabel = getAllianceLabels(activeAssignmentSet.get(region.id) ?? []).join(' / ') || undefined;
         }
       }
       drawCityMarking(
@@ -1277,7 +1445,7 @@ export function InteractiveMapEditor({
         allianceTagFontSize,
       );
     }
-  }, [assignmentSets, assignmentStage, data, getAllianceColor, getView, highlightedUnassignedLevel, hover, mapMode, personalMap?.alliances, selection, t, tutorialHighlightAssignmentRegion, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, assignmentSets, assignmentStage, data, finalAssignmentKey, finalAssignmentSet, getAllianceColor, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, isBothView, mapMode, personalMap?.alliances, selectedPersonalMode, selection, t, tutorialHighlightAssignmentRegion, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -1343,15 +1511,34 @@ export function InteractiveMapEditor({
   }, [constrainPan, redraw, zoom]);
 
   useEffect(() => {
+    if (personalMap) {
+      const nextSets: Record<string, Map<string, string[]>> = {
+        initial: new Map(),
+        final: new Map(),
+      };
+      for (const mode of personalMap.modes) {
+        const assignments = assignmentsToMap(mode.assignments.map(({ regionId, allianceId }) => ({
+          regionId,
+          allianceTags: [allianceId],
+        })));
+        nextSets[mode.id] = assignments;
+        if (mode.kind === 'initial' || mode.kind === 'final') {
+          nextSets[mode.kind] = assignments;
+        }
+      }
+      assignmentSetsRef.current = nextSets;
+      setAssignmentSets(nextSets);
+      return;
+    }
     if (!mapAssignmentsLoaded || !mapAssignmentsData || mapAssignmentsLoadedRef.current) return;
     mapAssignmentsLoadedRef.current = true;
-    const nextSets = {
+    const nextSets: Record<string, Map<string, string[]>> = {
       initial: assignmentsToMap(mapAssignmentsData.initialAssignments),
       final: assignmentsToMap(mapAssignmentsData.finalAssignments),
     };
     assignmentSetsRef.current = nextSets;
     setAssignmentSets(nextSets);
-  }, [mapAssignmentsData, mapAssignmentsLoaded]);
+  }, [mapAssignmentsData, mapAssignmentsLoaded, personalMap?.id, personalMap?.modes]);
 
   useEffect(() => () => {
     if (cursorUpdateFrameRef.current !== null) {
@@ -1558,19 +1745,19 @@ export function InteractiveMapEditor({
     ? data.regions.find((region) => region.id === selection.id)
     : undefined;
   const popupRegionAlliance = popupRegion
-    ? assignmentSets[activeAssignmentStage].get(popupRegion.id) ?? []
+    ? activeAssignmentSet.get(popupRegion.id) ?? []
     : [];
   const selectedRegion = selectedRegionData
     ? {
       ...selectedRegionData,
-      allianceId: assignmentSets[activeAssignmentStage].get(selectedRegionData.id)?.[0] ?? null,
+      allianceId: activeAssignmentSet.get(selectedRegionData.id)?.[0] ?? null,
     }
     : undefined;
   const initialSelectedAllianceTag = selectedRegionData
-    ? assignmentSets.initial.get(selectedRegionData.id) ?? []
+    ? initialAssignmentSet.get(selectedRegionData.id) ?? []
     : [];
   const finalSelectedAllianceTag = selectedRegionData
-    ? assignmentSets.final.get(selectedRegionData.id) ?? []
+    ? finalAssignmentSet.get(selectedRegionData.id) ?? []
     : [];
   const selectedRegionCity = selectedRegion
     ? getRegionPrimaryCity(selectedRegion, data.cities)
@@ -1593,7 +1780,7 @@ export function InteractiveMapEditor({
     }).join(', ');
   };
   const currentAllianceName = getAssignmentDisplayName(
-    selectedRegion ? assignmentSets[activeAssignmentStage].get(selectedRegion.id) ?? [] : [],
+    selectedRegion ? activeAssignmentSet.get(selectedRegion.id) ?? [] : [],
   );
   const viewingAlliance = viewingAllianceTag
     ? allianceData?.find((alliance) => alliance.tag === viewingAllianceTag)
@@ -1601,10 +1788,13 @@ export function InteractiveMapEditor({
   const viewingAllianceLabel = viewingAlliance
     ? isPersonalMap ? viewingAlliance.name : `${viewingAlliance.tag} ${viewingAlliance.name}`
     : isPersonalMap ? '' : viewingAllianceTag;
-  const viewingAllianceStage = getAllianceDetailsAssignmentStage(mapMode);
+  const viewingAllianceStage = getAllianceDetailsAssignmentStage(isBothView ? 'both' : activeAssignmentStage);
+  const viewingAllianceAssignmentSet = isBothView
+    ? finalAssignmentSet
+    : activeAssignmentSet;
   const viewingAllianceRegions = viewingAllianceTag
     ? data.regions
-      .filter((region) => (assignmentSets[viewingAllianceStage].get(region.id) ?? []).includes(viewingAllianceTag))
+      .filter((region) => (viewingAllianceAssignmentSet.get(region.id) ?? []).includes(viewingAllianceTag))
       .sort((first, second) =>
         (getRegionLevel(second, data.cities) ?? 0) - (getRegionLevel(first, data.cities) ?? 0))
     : [];
@@ -1651,14 +1841,14 @@ export function InteractiveMapEditor({
     setIsAllianceSummaryExpanded(false);
     setAssignmentPopup(null);
   };
-  const legendRegions = mapMode === 'both'
+  const legendRegions = isBothView
     ? data.regions.flatMap((region) => Array.from(new Set([
-      ...(assignmentSets.initial.get(region.id) ?? []),
-      ...(assignmentSets.final.get(region.id) ?? []),
+      ...(initialAssignmentSet.get(region.id) ?? []),
+      ...(finalAssignmentSet.get(region.id) ?? []),
     ]))
       .map((allianceId) => ({ ...region, allianceId })))
     : data.regions.flatMap((region) =>
-      (assignmentSets[activeAssignmentStage].get(region.id) ?? [])
+      (activeAssignmentSet.get(region.id) ?? [])
         .map((allianceId) => ({ ...region, allianceId })));
   const legendGroups = groupRegionsByAlliance(legendRegions, allianceData ?? []);
   useEffect(() => {
@@ -1686,7 +1876,10 @@ export function InteractiveMapEditor({
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    url.searchParams.set(MAP_MODE_QUERY_PARAM, mapMode);
+    url.searchParams.set(
+      MAP_MODE_QUERY_PARAM,
+      isPersonalMap && selectedPersonalModeId ? selectedPersonalModeId : mapMode,
+    );
     const legendQueryValue = isPersonalMap
       ? personalMap?.alliances.find((alliance) => alliance.id === viewingAllianceTag)?.tag
       : viewingAllianceTag;
@@ -1696,14 +1889,14 @@ export function InteractiveMapEditor({
       url.searchParams.delete(MAP_LEGEND_QUERY_PARAM);
     }
     window.history.replaceState(window.history.state, '', url);
-  }, [isPersonalMap, mapMode, personalMap?.alliances, viewingAllianceTag]);
+  }, [isPersonalMap, mapMode, personalMap?.alliances, selectedPersonalModeId, viewingAllianceTag]);
 
   const unassignedRegionsByLevel = Array.from({ length: 6 }, (_, index) => {
     const level = index + 1;
     const count = data.regions.filter((region) =>
-      (mapMode === 'both'
-        ? isUnassignedInBothStages(region.id, assignmentSets.initial, assignmentSets.final)
-        : (assignmentSets[activeAssignmentStage].get(region.id)?.length ?? 0) === 0) &&
+      (isBothView
+        ? isUnassignedInBothStages(region.id, initialAssignmentSet, finalAssignmentSet)
+        : (activeAssignmentSet.get(region.id)?.length ?? 0) === 0) &&
       getRegionLevel(region, data.cities) === level).length;
     return { level, count };
   });
@@ -1734,10 +1927,11 @@ export function InteractiveMapEditor({
 
   const assignAlliance = (regionId: string, allianceId: string | null) => {
     const stage = activeAssignmentStage;
-    const nextAssignments = new Map(assignmentSetsRef.current[stage]);
+    const assignmentKey = isPersonalMap ? activeAssignmentKey : stage;
+    const nextAssignments = new Map(assignmentSetsRef.current[assignmentKey] ?? new Map());
     const currentAllianceIds = nextAssignments.get(regionId) ?? [];
     const nextAllianceIds = toggleAllianceAssignment(currentAllianceIds, allianceId);
-    const animationKey = `${stage}:${regionId}`;
+    const animationKey = `${assignmentKey}:${regionId}`;
     const animationKind = nextAllianceIds.length > currentAllianceIds.length
       ? currentAllianceIds.length === 0 ? 'first' : 'additional'
       : nextAllianceIds.length < currentAllianceIds.length ? 'removal' : null;
@@ -1756,7 +1950,7 @@ export function InteractiveMapEditor({
       assignmentAnimationsRef.current.delete(animationKey);
     }
     nextAssignments.set(regionId, nextAllianceIds);
-    const nextSets = { ...assignmentSetsRef.current, [stage]: nextAssignments };
+    const nextSets = { ...assignmentSetsRef.current, [assignmentKey]: nextAssignments };
     assignmentSetsRef.current = nextSets;
     setAssignmentSets(nextSets);
     if (allianceId && !data.alliances.some((alliance) => alliance.id === allianceId)) {
@@ -1766,9 +1960,9 @@ export function InteractiveMapEditor({
       }));
     }
     if (isPersonalMap) {
-      dirtyStagesRef.current.add(stage);
-      assignmentVersionsRef.current[stage] += 1;
-      setDirtyStages(new Set(dirtyStagesRef.current));
+      dirtyModesRef.current.add(assignmentKey);
+      assignmentVersionsRef.current[assignmentKey] = (assignmentVersionsRef.current[assignmentKey] ?? 0) + 1;
+      setDirtyModes(new Set(dirtyModesRef.current));
       setMapSaveState('idle');
       setMapSaveError(null);
       if (localOnly) {
@@ -1780,7 +1974,18 @@ export function InteractiveMapEditor({
               regionId: assignedRegionId,
               allianceId: assignedAllianceId,
             })));
-          void onSavePersonalAssignments(stage, assignments).catch(() => {
+          const version = assignmentVersionsRef.current[assignmentKey];
+          void saveQueueRef.current.enqueue(() => onSavePersonalAssignments(
+            assignmentKey,
+            assignments,
+            serverAssignmentVersionsRef.current[assignmentKey],
+          )).then((savedMode) => {
+            serverAssignmentVersionsRef.current[assignmentKey] = savedMode.assignmentsVersion;
+            if (assignmentVersionsRef.current[assignmentKey] === version) {
+              dirtyModesRef.current.delete(assignmentKey);
+              setDirtyModes(new Set(dirtyModesRef.current));
+            }
+          }).catch(() => {
             setMapSaveError(t('pages.leadership.map.savedMapSaveFailed'));
             showSaveResult('error');
             toast.error(t('personalMap.autoSaveFailed'));
@@ -1841,8 +2046,9 @@ export function InteractiveMapEditor({
 
   const assignedRegionCount = allianceDialog?.allianceId
     ? new Set(
-      (['initial', 'final'] as const).flatMap((stage) =>
-        [...assignmentSets[stage]]
+      (personalMap ? personalMap.modes.map((mode) => mode.id) : ['initial', 'final'])
+        .flatMap((modeId) =>
+        [...(assignmentSets[modeId] ?? new Map())]
           .filter(([, allianceIds]) => allianceIds.includes(allianceDialog.allianceId!))
           .map(([regionId]) => regionId)),
     ).size
@@ -1858,8 +2064,11 @@ export function InteractiveMapEditor({
       const clearAssignedAlliance = (markDirty: boolean) => {
         const nextSets = { ...assignmentSetsRef.current };
         let assignmentsChanged = false;
-        for (const stage of ['initial', 'final'] as const) {
-          const assignments = new Map(nextSets[stage]);
+        const modeIds = personalMap
+          ? personalMap.modes.map((mode) => mode.id)
+          : ['initial', 'final'];
+        for (const modeId of modeIds) {
+          const assignments = new Map(nextSets[modeId] ?? new Map());
           let stageChanged = false;
           for (const [regionId, assignedAllianceIds] of assignments) {
             if (assignedAllianceIds.includes(allianceId)) {
@@ -1868,16 +2077,16 @@ export function InteractiveMapEditor({
             }
           }
           if (stageChanged) {
-            nextSets[stage] = assignments;
-            if (markDirty) dirtyStagesRef.current.add(stage);
-            assignmentVersionsRef.current[stage] += 1;
+            nextSets[modeId] = assignments;
+            if (markDirty) dirtyModesRef.current.add(modeId);
+            assignmentVersionsRef.current[modeId] = (assignmentVersionsRef.current[modeId] ?? 0) + 1;
             assignmentsChanged = true;
           }
         }
         if (assignmentsChanged) {
           assignmentSetsRef.current = nextSets;
           setAssignmentSets(nextSets);
-          if (markDirty) setDirtyStages(new Set(dirtyStagesRef.current));
+          if (markDirty) setDirtyModes(new Set(dirtyModesRef.current));
         }
         return assignmentsChanged;
       };
@@ -1887,7 +2096,7 @@ export function InteractiveMapEditor({
           localDraftDirtyRef.current = true;
           onLocalDraftChange?.();
           await saveDirtyPersonalAssignments();
-          if (dirtyStagesRef.current.size > 0 || localDraftDirtyRef.current) {
+          if (dirtyModesRef.current.size > 0 || localDraftDirtyRef.current) {
             throw new Error(t('personalMap.deleteAllianceUnassignFailed'));
           }
         }
@@ -1913,13 +2122,26 @@ export function InteractiveMapEditor({
     }
   };
 
+  const deletePersonalMode = async (modeId: string) => {
+    if (dirtyModesRef.current.has(modeId)) {
+      await saveDirtyPersonalAssignments();
+      if (dirtyModesRef.current.has(modeId)) {
+        throw new Error(t('personalMap.modeManager.unsavedAssignmentsError'));
+      }
+    }
+    if (!onDeletePersonalMapMode) {
+      throw new Error(t('personalMap.modeManager.actionUnavailable'));
+    }
+    await onDeletePersonalMapMode(modeId);
+  };
+
   const isSaving = mapSaveMutation.isPending || mapSaveState === 'saving';
   const saveActionHandlerRef = useRef<() => Promise<void>>(saveDirtyPersonalAssignments);
   saveActionHandlerRef.current = saveDirtyPersonalAssignments;
   const handleToolbarSave = useCallback(() => {
     if (
       !savePromiseRef.current
-      && dirtyStagesRef.current.size === 0
+      && dirtyModesRef.current.size === 0
       && !(localOnly && localDraftDirtyRef.current)
     ) {
       toast.info(t('personalMap.alreadySaved'));
@@ -2036,12 +2258,25 @@ export function InteractiveMapEditor({
           />
           <InteractiveMapViewControls
             mapMode={mapMode}
+            personalModes={isPersonalMap ? orderedPersonalModes : undefined}
+            selectedPersonalModeId={selectedPersonalModeId}
+            onPersonalModeChange={(modeId) => {
+              const mode = personalMap?.modes.find(({ id }) => id === modeId);
+              if (!mode) return;
+              setSelectedPersonalModeId(modeId);
+              setMapMode(mode.kind === 'initial' ? 'initial' : 'final');
+              setAssignmentPopup(null);
+            }}
+            onManageModes={!readOnly && isPersonalMap
+              ? () => setIsModeManagerOpen(true)
+              : undefined}
             zoom={zoom}
             minZoom={MIN_MAP_ZOOM}
             maxZoom={MAX_MAP_ZOOM}
             zoomSliderId={zoomSliderId}
             isZoomSliderOpen={isZoomSliderOpen}
             onMapModeChange={(mode) => {
+              setSelectedPersonalModeId(null);
               setMapMode(mode);
               setAssignmentPopup(null);
             }}
@@ -2198,6 +2433,47 @@ export function InteractiveMapEditor({
         </div>
 
       </div>
+      {isPersonalMap && !readOnly && (
+        <PersonalMapModeManagerDialog
+          open={isModeManagerOpen}
+          modes={personalMap.modes}
+          onOpenChange={setIsModeManagerOpen}
+          onCreateMode={(input) => {
+            if (!onCreatePersonalMapMode) {
+              return Promise.reject(new Error(t('personalMap.modeManager.actionUnavailable')));
+            }
+            return onCreatePersonalMapMode(input);
+          }}
+          onUpdateMode={(modeId, input) => {
+            if (!onUpdatePersonalMapMode) {
+              return Promise.reject(new Error(t('personalMap.modeManager.actionUnavailable')));
+            }
+            return onUpdatePersonalMapMode(modeId, input);
+          }}
+          onReorderModes={async (modeIds) => {
+            if (!onReorderPersonalMapModes) {
+              throw new Error(t('personalMap.modeManager.actionUnavailable'));
+            }
+            await onReorderPersonalMapModes(modeIds);
+          }}
+          onDeleteMode={deletePersonalMode}
+          onModeCreated={(mode) => {
+            const nextSets = { ...assignmentSetsRef.current, [mode.id]: new Map<string, string[]>() };
+            assignmentSetsRef.current = nextSets;
+            setAssignmentSets(nextSets);
+            assignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+            serverAssignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+            setSelectedPersonalModeId(mode.id);
+            setMapMode('final');
+          }}
+          onModeDeleted={(modeId) => {
+            if (selectedPersonalModeId === modeId) {
+              setSelectedPersonalModeId(null);
+              setMapMode('both');
+            }
+          }}
+        />
+      )}
       <InteractiveMapAllianceDialog
         open={Boolean(allianceDialog)}
         isEditing={Boolean(allianceDialog?.allianceId)}
@@ -2262,6 +2538,9 @@ export function InteractiveMapEditor({
         open={isAllianceDetailsOpen && Boolean(viewingAllianceTag)}
         title={viewingAllianceLabel ?? ''}
         stage={viewingAllianceStage}
+        showFinalModeNote={isPersonalMap
+          ? isBothView || selectedPersonalMode?.kind === 'final'
+          : viewingAllianceStage === 'final'}
         regions={viewingAllianceRegionDetails}
         buffTotals={viewingAllianceBuffTotalEntries.map(([type, percent]) => ({ type, percent }))}
         onOpenChange={setIsAllianceDetailsOpen}

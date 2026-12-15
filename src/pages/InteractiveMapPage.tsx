@@ -28,27 +28,35 @@ import {
   getPersonalMaps,
   getPersonalMap,
   createPersonalMapRegistrationData,
-  savePersonalMapAssignments,
+  createPersonalMapMode,
+  deletePersonalMapMode,
+  reorderPersonalMapModes,
+  savePersonalMapModeAssignments,
   setPersonalMapSharePassword,
   removePersonalMapSharePassword,
   updatePersonalMapShareSlug,
   updatePersonalMapAlliance,
   addPersonalMapAlliance,
+  updatePersonalMapMode,
   type PersonalMapAllianceInput,
   type PersonalMapAssignment,
-  type PersonalMapAssignmentStage,
   type PersonalMapData,
+  type PersonalMapMode,
   type PersonalMapSummary,
 } from '@/lib/personalMapApi';
 import {
   clearLocalMapUploadPending,
   clearLocalPersonalMap,
+  createLocalPersonalMapMode,
+  deleteLocalPersonalMapMode,
   createEmptyLocalPersonalMap,
   getLocalMapUploadOwner,
   hasLocalPersonalMapData,
   markLocalMapUploadPending,
   readLocalPersonalMap,
-  updateLocalAssignmentStage,
+  updateLocalModeAssignments,
+  updateLocalPersonalMapMode,
+  reorderLocalPersonalMapModes,
   writeLocalPersonalMap,
 } from '@/lib/localPersonalMapStore';
 import {
@@ -57,6 +65,27 @@ import {
 } from '@/lib/personalMapValidation';
 
 const PERSONAL_MAP_QUERY_KEY = ['personal-map'] as const;
+type PersonalMapModeMetadata = Pick<
+  PersonalMapMode,
+  'name' | 'patternId' | 'startDate' | 'endDate'
+>;
+
+function preserveLatestModeAssignments(
+  modes: PersonalMapMode[],
+  currentModes: PersonalMapMode[],
+): PersonalMapMode[] {
+  const currentById = new Map(currentModes.map((mode) => [mode.id, mode]));
+  return modes.map((mode) => {
+    const current = currentById.get(mode.id);
+    return current && current.assignmentsVersion > mode.assignmentsVersion
+      ? {
+        ...mode,
+        assignments: current.assignments,
+        assignmentsVersion: current.assignmentsVersion,
+      }
+      : mode;
+  });
+}
 
 function getStoredPersonalMapId(username: string): string | null {
   try {
@@ -269,10 +298,13 @@ function PersonalMapPageContent() {
   }, []);
 
   const saveLocalAssignments = useCallback(async (
-    stage: PersonalMapAssignmentStage,
+    modeId: string,
     assignments: PersonalMapAssignment[],
-  ) => {
-    commitLocalMap((current) => updateLocalAssignmentStage(current, stage, assignments));
+  ): Promise<PersonalMapMode> => {
+    commitLocalMap((current) => updateLocalModeAssignments(current, modeId, assignments));
+    const savedMode = localMapRef.current.modes.find(({ id }) => id === modeId);
+    if (!savedMode) throw new Error('The local personal map mode no longer exists.');
+    return savedMode;
   }, [commitLocalMap]);
   const addLocalAlliance = useCallback(async (alliance: PersonalMapAllianceInput) => {
     commitLocalMap((current) => ({
@@ -290,22 +322,143 @@ function PersonalMapPageContent() {
     commitLocalMap((current) => ({
       ...current,
       alliances: current.alliances.filter((item) => item.id !== id),
-      initialAssignments: current.initialAssignments.filter((item) => item.allianceId !== id),
-      finalAssignments: current.finalAssignments.filter((item) => item.allianceId !== id),
+      modes: current.modes.map((mode) => {
+        const assignments = mode.assignments.filter((item) => item.allianceId !== id);
+        return assignments.length === mode.assignments.length
+          ? mode
+          : {
+            ...mode,
+            assignments,
+            assignmentsVersion: mode.assignmentsVersion + 1,
+            updatedAt: new Date().toISOString(),
+          };
+      }),
     }));
   }, [commitLocalMap]);
 
   const saveAssignments = useCallback(async (
-    stage: PersonalMapAssignmentStage,
+    modeId: string,
     assignments: PersonalMapAssignment[],
-  ) => {
+    expectedVersion: number,
+  ): Promise<PersonalMapMode> => {
     if (localOnly) {
-      await saveLocalAssignments(stage, assignments);
+      return saveLocalAssignments(modeId, assignments);
+    }
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    const mode = accountMap.modes.find(({ id }) => id === modeId);
+    if (!mode) throw new Error('The personal map mode no longer exists.');
+    const savedMode = await savePersonalMapModeAssignments(
+      accountMap.id,
+      mode.id,
+      expectedVersion,
+      assignments,
+    );
+    const cachedMap = accountUsername
+      ? queryClient.getQueryData<PersonalMapData>([...PERSONAL_MAP_QUERY_KEY, accountUsername, accountMap.id])
+      : undefined;
+    const currentMap = cachedMap ?? accountMap;
+    updateMapCache({
+      ...currentMap,
+      modes: currentMap.modes.map((item) => item.id === savedMode.id ? savedMode : item),
+    });
+    return savedMode;
+  }, [accountMap, accountUsername, localOnly, queryClient, saveLocalAssignments, t, updateMapCache]);
+
+  const createMapMode = useCallback(async (input: PersonalMapModeMetadata) => {
+    if (localOnly) {
+      let createdMode: PersonalMapMode | null = null;
+      commitLocalMap((current) => {
+        const result = createLocalPersonalMapMode(current, input);
+        createdMode = result.mode;
+        return result.map;
+      });
+      await saveLocalDraft();
+      if (!createdMode) throw new Error(t('personalMap.modeManager.saveFailed'));
+      return createdMode;
+    }
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    const mode = await createPersonalMapMode(accountMap.id, input);
+    const cachedMap = accountUsername
+      ? queryClient.getQueryData<PersonalMapData>([...PERSONAL_MAP_QUERY_KEY, accountUsername, accountMap.id])
+      : undefined;
+    const currentMap = cachedMap ?? accountMap;
+    updateMapCache({ ...currentMap, modes: [...currentMap.modes, mode] });
+    return mode;
+  }, [accountMap, accountUsername, commitLocalMap, localOnly, queryClient, saveLocalDraft, t, updateMapCache]);
+
+  const editMapMode = useCallback(async (modeId: string, input: PersonalMapModeMetadata) => {
+    if (localOnly) {
+      let updatedMode: PersonalMapMode | null = null;
+      commitLocalMap((current) => {
+        const result = updateLocalPersonalMapMode(current, modeId, input);
+        updatedMode = result.mode;
+        return result.map;
+      });
+      await saveLocalDraft();
+      if (!updatedMode) throw new Error(t('personalMap.modeManager.saveFailed'));
+      return updatedMode;
+    }
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    const mode = await updatePersonalMapMode(accountMap.id, modeId, input);
+    const cachedMap = accountUsername
+      ? queryClient.getQueryData<PersonalMapData>([...PERSONAL_MAP_QUERY_KEY, accountUsername, accountMap.id])
+      : undefined;
+    const currentMap = cachedMap ?? accountMap;
+    updateMapCache({
+      ...currentMap,
+      modes: preserveLatestModeAssignments(
+        currentMap.modes.map((item) => item.id === mode.id ? mode : item),
+        currentMap.modes,
+      ),
+    });
+    return mode;
+  }, [accountMap, accountUsername, commitLocalMap, localOnly, queryClient, saveLocalDraft, t, updateMapCache]);
+
+  const reorderMapModes = useCallback(async (modeIds: string[]) => {
+    if (localOnly) {
+      commitLocalMap((current) => reorderLocalPersonalMapModes(current, modeIds));
+      await saveLocalDraft();
       return;
     }
     if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
-    updateMapCache(await savePersonalMapAssignments(accountMap.id, stage, assignments));
-  }, [accountMap, localOnly, saveLocalAssignments, t, updateMapCache]);
+    const modes = await reorderPersonalMapModes(accountMap.id, modeIds);
+    const cachedMap = accountUsername
+      ? queryClient.getQueryData<PersonalMapData>([...PERSONAL_MAP_QUERY_KEY, accountUsername, accountMap.id])
+      : undefined;
+    const currentMap = cachedMap ?? accountMap;
+    const reorderedIds = new Map(modes.map((mode) => [mode.id, mode.order]));
+    const mergedModes = currentMap.modes
+      .map((mode) => {
+        const order = reorderedIds.get(mode.id);
+        return order === undefined ? mode : { ...mode, order };
+      })
+      .sort((first, second) => first.order - second.order);
+    updateMapCache({
+      ...currentMap,
+      modes: mergedModes,
+    });
+  }, [accountMap, accountUsername, commitLocalMap, localOnly, queryClient, saveLocalDraft, t, updateMapCache]);
+
+  const removeMapMode = useCallback(async (modeId: string) => {
+    if (localOnly) {
+      commitLocalMap((current) => deleteLocalPersonalMapMode(current, modeId));
+      await saveLocalDraft();
+      return;
+    }
+    if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
+    await deletePersonalMapMode(accountMap.id, modeId);
+    const cachedMap = accountUsername
+      ? queryClient.getQueryData<PersonalMapData>([...PERSONAL_MAP_QUERY_KEY, accountUsername, accountMap.id])
+      : undefined;
+    const currentMap = cachedMap ?? accountMap;
+    updateMapCache({
+      ...currentMap,
+      modes: currentMap.modes
+        .filter((mode) => mode.id !== modeId)
+        .map((mode, order) => ({ ...mode, order })),
+    });
+  }, [accountMap, accountUsername, commitLocalMap, localOnly, queryClient, saveLocalDraft, t, updateMapCache]);
+
   const addAlliance = useCallback(async (alliance: PersonalMapAllianceInput) => {
     if (localOnly) {
       await addLocalAlliance(alliance);
@@ -413,7 +566,12 @@ function PersonalMapPageContent() {
       alliance.id,
     ]));
     for (const stage of ['initial', 'final'] as const) {
-      const sourceAssignments = stage === 'initial' ? draft.initialAssignments : draft.finalAssignments;
+      const sourceMode = draft.modes.find(({ kind }) => kind === stage);
+      const targetMode = map.modes.find(({ kind }) => kind === stage);
+      if (!sourceMode || !targetMode) {
+        throw new Error(`The map is missing its ${stage} mode.`);
+      }
+      const sourceAssignments = sourceMode.assignments;
       const assignments = sourceAssignments.flatMap(({ regionId, allianceId }) => {
         const accountAllianceId = draft.alliances.find((alliance) => alliance.id === allianceId);
         const mappedAllianceId = accountAllianceId
@@ -422,7 +580,16 @@ function PersonalMapPageContent() {
         return mappedAllianceId ? [{ regionId, allianceId: mappedAllianceId }] : [];
       });
       if (!map.id) throw new Error(t('personalMap.mapNotSelected'));
-      map = await savePersonalMapAssignments(map.id, stage, assignments);
+      const savedMode = await savePersonalMapModeAssignments(
+        map.id,
+        targetMode.id,
+        targetMode.assignmentsVersion,
+        assignments,
+      );
+      map = {
+        ...map,
+        modes: map.modes.map((mode) => mode.id === savedMode.id ? savedMode : mode),
+      };
     }
     updateMapCache(map);
     clearLocalMapUploadPending();
@@ -780,6 +947,10 @@ function PersonalMapPageContent() {
           localOnly={localOnly}
           localDraftDirty={localDraftDirty}
           onSavePersonalAssignments={saveAssignments}
+          onCreatePersonalMapMode={createMapMode}
+          onUpdatePersonalMapMode={editMapMode}
+          onReorderPersonalMapModes={reorderMapModes}
+          onDeletePersonalMapMode={removeMapMode}
           onSaveActionChange={handleSaveActionChange}
           onSaveLocalDraft={saveLocalDraft}
           onLocalDraftChange={markLocalDraftDirty}
