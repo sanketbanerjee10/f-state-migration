@@ -178,6 +178,7 @@ function StageModeItem({
           mobile ? 'map-stage-mobile-option' : 'map-stage-tab',
           selected ? 'is-selected' : '',
           included ? 'is-included' : '',
+          selected && canManage && !mobile ? 'has-edit' : '',
         ].filter(Boolean).join(' ')}
         role={mobile ? 'radio' : 'tab'}
         aria-selected={mobile ? undefined : selected}
@@ -751,8 +752,12 @@ export function MapStageControl({
           }}>
             <SheetContent side="bottom" className="map-stage-sheet">
               <SheetHeader>
-                <SheetTitle>{t('personalMap.stageControl.mapStages')}</SheetTitle>
-                <SheetDescription>{t('personalMap.stageControl.compareHelp')}</SheetDescription>
+                <SheetTitle className="map-stage-sheet-title">
+                  {t('personalMap.stageControl.mapStages')}
+                </SheetTitle>
+                <SheetDescription className="map-stage-sheet-description">
+                  {t('personalMap.stageControl.compareHelp')}
+                </SheetDescription>
               </SheetHeader>
                 <span id="map-stage-included-description" className="sr-only">
                   {t('personalMap.stageControl.includedInCompare')}
