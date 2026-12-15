@@ -117,6 +117,12 @@ describe('MapStageControl', () => {
     const customTab = container.querySelectorAll<HTMLButtonElement>('.map-stage-tab')[1];
     act(() => customTab?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })));
     expect(onOpenModeEditor).toHaveBeenLastCalledWith('custom');
+
+    expect(container.querySelector('.map-stage-options')).toBeNull();
+    const customEditButton = container.querySelector<HTMLButtonElement>('.map-stage-edit');
+    expect(customEditButton).not.toBeNull();
+    act(() => customEditButton?.click());
+    expect(onOpenModeEditor).toHaveBeenLastCalledWith('custom', false);
   });
 
   it('uses a direct edit icon for Initial and Final stages', () => {

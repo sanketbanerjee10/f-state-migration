@@ -186,4 +186,38 @@ describe('personal map mode editor dialog', () => {
       endDate: null,
     });
   });
+
+  it('shows a danger-zone delete section for custom stages and confirms deletion', async () => {
+    const customMode: PersonalMapMode = {
+      ...modes[0],
+      id: 'custom-id',
+      kind: 'custom',
+      name: 'Spring',
+      patternId: 'pattern-03',
+      assignments: [],
+    };
+    const onDeleteMode = vi.fn().mockResolvedValue(undefined);
+    renderEditor(
+      { requestId: 4, modeId: 'custom-id' },
+      [...modes, customMode],
+      { onDeleteMode },
+    );
+
+    expect(document.body.querySelector('.personal-map-delete-warning')).not.toBeNull();
+    act(() => {
+      document.body.querySelector<HTMLButtonElement>(
+        '.personal-map-delete-warning button',
+      )?.click();
+    });
+
+    expect(document.body.querySelector('.personal-map-delete-confirm')).not.toBeNull();
+    await act(async () => {
+      document.body.querySelector<HTMLButtonElement>(
+        '.personal-map-delete-confirm .button-danger',
+      )?.click();
+      await Promise.resolve();
+    });
+
+    expect(onDeleteMode).toHaveBeenCalledWith('custom-id');
+  });
 });

@@ -28,18 +28,11 @@ import { CSS } from '@dnd-kit/utilities';
 import {
   ArrowLeftRight,
   ChevronDown,
-  Ellipsis,
   Pencil,
   Plus,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import {
   Popover,
   PopoverAnchor,
@@ -207,7 +200,7 @@ function StageModeItem({
           )}
         </span>
       </button>
-      {canManage && (mobile || selected) && mode.kind !== 'custom' && (
+      {canManage && (mobile || selected) && (
         <button
           type="button"
           className="map-stage-edit"
@@ -221,13 +214,6 @@ function StageModeItem({
           <Pencil size={14} aria-hidden="true" />
         </button>
       )}
-      {canManage && (mobile || selected) && mode.kind === 'custom' && (
-        <StageMenu
-          mode={mode}
-          onAction={onMenuAction}
-          onOpen={onMenuOpen}
-        />
-      )}
       {!selected && dateSummary && !mobile && (
         <span
           className="sr-only"
@@ -237,54 +223,6 @@ function StageModeItem({
         </span>
       )}
     </div>
-  );
-}
-
-function StageMenu({
-  mode,
-  onAction,
-  onOpen,
-}: {
-  mode: MapStageMode;
-  onAction: (action: StageAction, element: HTMLElement | null) => void;
-  onOpen: (element: HTMLElement | null) => void;
-}) {
-  const { t } = useTranslation();
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  return (
-    <DropdownMenu onOpenChange={(open) => {
-      if (open) onOpen(triggerRef.current);
-    }}>
-      <DropdownMenuTrigger asChild>
-        <button
-          ref={triggerRef}
-          type="button"
-          className="map-stage-options"
-          aria-label={t('personalMap.stageControl.optionsFor', { name: mode.name })}
-          title={t('personalMap.stageControl.options')}
-          onClick={(event) => event.stopPropagation()}
-        >
-          <Ellipsis size={17} aria-hidden="true" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="map-stage-menu">
-        <DropdownMenuItem onSelect={() => onAction('edit', triggerRef.current)}>
-          {t('personalMap.stageControl.editMode', { name: mode.name })}
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => onAction('pattern', triggerRef.current)}>
-          {t('personalMap.stageControl.changePatternFor', { name: mode.name })}
-        </DropdownMenuItem>
-        {mode.kind === 'custom' && (
-          <DropdownMenuItem
-            className="map-stage-menu-delete"
-            onSelect={() => onAction('delete', triggerRef.current)}
-          >
-            {t('personalMap.stageControl.deleteMode', { name: mode.name })}
-          </DropdownMenuItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
 

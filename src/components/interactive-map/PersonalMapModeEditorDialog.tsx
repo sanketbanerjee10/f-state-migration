@@ -11,7 +11,7 @@ import {
 import { format, parseISO } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
 import { toast } from 'sonner';
-import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import {
@@ -25,6 +25,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import {
   PERSONAL_MAP_MODE_PATTERN_IDS,
   type PersonalMapMode,
@@ -45,6 +55,7 @@ interface PersonalMapModeEditorDialogProps {
   onEditorRequestHandled: () => void;
   onCreateMode: (input: ModeInput) => Promise<PersonalMapMode>;
   onUpdateMode: (modeId: string, input: ModeInput) => Promise<PersonalMapMode>;
+  onDeleteMode?: (modeId: string) => Promise<void>;
   onReorderModes: (modeIds: string[]) => Promise<void>;
   onModeCreated: (mode: PersonalMapMode) => void;
 }
@@ -67,6 +78,7 @@ export function PersonalMapModeEditorDialog({
   onEditorRequestHandled,
   onCreateMode,
   onUpdateMode,
+  onDeleteMode,
   onReorderModes,
   onModeCreated,
 }: PersonalMapModeEditorDialogProps) {
@@ -86,6 +98,7 @@ export function PersonalMapModeEditorDialog({
   }), [startDate, endDate]);
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [isPatternDragging, setIsPatternDragging] = useState(false);
   const patternSliderRef = useRef<HTMLDivElement>(null);
   const focusPatternOnOpenRef = useRef(false);
@@ -116,6 +129,7 @@ export function PersonalMapModeEditorDialog({
   }, [availablePatterns, isOpen, patternId]);
 
   const resetForm = () => {
+    setDeleteConfirmOpen(false);
     setEditingMode(null);
     setIsOpen(false);
     setHidePatternPicker(false);
@@ -244,6 +258,23 @@ export function PersonalMapModeEditorDialog({
       setFormError(error instanceof Error ? error.message : t('personalMap.modeManager.saveFailed'));
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const confirmDeleteMode = async () => {
+    if (!editingMode || editingMode.kind !== 'custom' || !onDeleteMode) return;
+    setIsSaving(true);
+    setFormError(null);
+    try {
+      await onDeleteMode(editingMode.id);
+      resetForm();
+    } catch (error) {
+      setFormError(error instanceof Error
+        ? error.message
+        : t('personalMap.modeManager.deleteFailed'));
+    } finally {
+      setIsSaving(false);
+      setDeleteConfirmOpen(false);
     }
   };
 
@@ -471,6 +502,62 @@ export function PersonalMapModeEditorDialog({
             </button>
           </div>
         </form>
+        {editingMode?.kind === 'custom' && onDeleteMode && (
+          <section className="personal-map-delete-warning">
+            <div className="personal-map-delete-warning__content">
+              <div className="personal-map-delete-warning__heading">
+                <AlertTriangle className="personal-map-delete-warning__icon" size={18} aria-hidden="true" />
+                <strong>{t('personalMap.modeManager.deleteWarningTitle')}</strong>
+              </div>
+              <p>{t('personalMap.modeManager.deleteWarning', { name: editingMode.name })}</p>
+            </div>
+            <button
+              type="button"
+              className="button button-danger"
+              onClick={() => setDeleteConfirmOpen(true)}
+              disabled={isSaving}
+            >
+              {t('common.actions.remove')}
+            </button>
+          </section>
+        )}
+        {editingMode?.kind === 'custom' && (
+          <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
+            <AlertDialogContent
+              className="personal-map-dialog personal-map-delete-confirm"
+              onOverlayClick={() => {
+                if (!isSaving) setDeleteConfirmOpen(false);
+              }}
+            >
+              <AlertDialogHeader className="personal-map-delete-confirm__header">
+                <AlertDialogTitle className="personal-map-delete-confirm__title">
+                  {t('personalMap.modeManager.deleteConfirmTitle', { name: editingMode.name })}
+                </AlertDialogTitle>
+                <AlertDialogDescription className="personal-map-delete-confirm__description">
+                  {t('personalMap.modeManager.deleteConfirm', {
+                    count: editingMode.assignments?.length ?? 0,
+                  })}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              {formError && <p className="personal-map-form-error" role="alert">{formError}</p>}
+              <AlertDialogFooter className="personal-map-delete-confirm__footer">
+                <AlertDialogCancel className="button button-secondary" disabled={isSaving}>
+                  {t('common.actions.cancel')}
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  className="button button-danger"
+                  disabled={isSaving}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    void confirmDeleteMode();
+                  }}
+                >
+                  {isSaving ? t('common.actions.saving') : t('common.actions.remove')}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
       </DialogContent>
     </Dialog>
   );

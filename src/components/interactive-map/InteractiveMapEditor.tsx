@@ -2513,6 +2513,9 @@ export function InteractiveMapEditor({
             }
             return onUpdatePersonalMapMode(modeId, input);
           }}
+          onDeleteMode={deletePersonalMode
+            ? (modeId) => deletePersonalMode(modeId)
+            : undefined}
           onReorderModes={async (modeIds) => {
             if (!onReorderPersonalMapModes) {
               throw new Error(t('personalMap.modeManager.actionUnavailable'));
