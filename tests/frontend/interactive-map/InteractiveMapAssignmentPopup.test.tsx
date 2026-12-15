@@ -49,10 +49,9 @@ describe('interactive map alliance assignment popup', () => {
           isAllianceError={false}
           hasAllianceData
           mapMode="final"
-          assignmentStage="final"
+          stageAllianceTags={{ initial: [], final: [] }}
           isSaving={false}
           isPersonalMap={false}
-          onStageChange={vi.fn()}
           onAssign={onAssign}
           onDismiss={vi.fn()}
           onRetryAlliances={vi.fn()}
@@ -69,5 +68,54 @@ describe('interactive map alliance assignment popup', () => {
     expect(onAssign).toHaveBeenCalledWith('region-001', 'WOLF');
     act(() => buttons[0].click());
     expect(onAssign).toHaveBeenLastCalledWith('region-001', null);
+  });
+
+  it('keeps Initial and Final assignment pickers independent in Compare', () => {
+    const onAssign = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapAssignmentPopup
+          position={{ x: 10, y: 20, mapPoint: { x: 100, y: 200 } }}
+          region={{
+            id: 'region-001',
+            name: 'Region 1',
+            points: [],
+            allianceId: null,
+          }}
+          regionLabel="Region 1"
+          allianceTags={[]}
+          stageAllianceTags={{ initial: ['NOVA'], final: ['WOLF'] }}
+          alliances={[
+            { id: 1, tag: 'NOVA', name: 'Nova', color: '#E53935' },
+            { id: 2, tag: 'WOLF', name: 'Wolves', color: '#336699' },
+          ]}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          mapMode="both"
+          isSaving={false}
+          isPersonalMap={false}
+          onAssign={onAssign}
+          onDismiss={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const rows = container.querySelectorAll('.map-assignment-stage-row');
+    expect(rows).toHaveLength(2);
+    const initialButtons = rows[0].querySelectorAll<HTMLButtonElement>('.map-assignment-options button');
+    const finalButtons = rows[1].querySelectorAll<HTMLButtonElement>('.map-assignment-options button');
+    expect(initialButtons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(finalButtons[2].getAttribute('aria-pressed')).toBe('true');
+
+    act(() => initialButtons[2].click());
+    act(() => finalButtons[1].click());
+    expect(onAssign).toHaveBeenNthCalledWith(1, 'region-001', 'WOLF', 'initial');
+    expect(onAssign).toHaveBeenNthCalledWith(2, 'region-001', 'NOVA', 'final');
   });
 });

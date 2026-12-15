@@ -20,11 +20,10 @@ interface InteractiveMapAssignmentPopupProps {
   isAllianceError: boolean;
   hasAllianceData: boolean;
   mapMode: MapViewMode;
-  assignmentStage: MapAssignmentStage;
+  stageAllianceTags: Record<MapAssignmentStage, string[]>;
   isSaving: boolean;
   isPersonalMap: boolean;
-  onStageChange: (stage: MapAssignmentStage) => void;
-  onAssign: (regionId: string, allianceId: string | null) => void;
+  onAssign: (regionId: string, allianceId: string | null, stage?: MapAssignmentStage) => void;
   onDismiss: () => void;
   onRetryAlliances: () => void;
 }
@@ -39,15 +38,50 @@ export function InteractiveMapAssignmentPopup({
   isAllianceError,
   hasAllianceData,
   mapMode,
-  assignmentStage,
+  stageAllianceTags,
   isSaving,
   isPersonalMap,
-  onStageChange,
   onAssign,
   onDismiss,
   onRetryAlliances,
 }: InteractiveMapAssignmentPopupProps) {
   const { t } = useTranslation();
+  const renderAllianceOptions = (tags: string[], stage?: MapAssignmentStage) => {
+    const assign = (allianceId: string | null) => {
+      if (stage) onAssign(region.id, allianceId, stage);
+      else onAssign(region.id, allianceId);
+    };
+    return (
+    <div
+      className="map-assignment-options"
+      role="group"
+      aria-label={t('pages.leadership.map.alliance')}
+    >
+      <button
+        type="button"
+        className={tags.length === 0 ? 'selected' : ''}
+        aria-pressed={tags.length === 0}
+        disabled={isSaving}
+        onClick={() => assign(null)}
+      >
+        {t('pages.leadership.map.unassigned')}
+      </button>
+      {alliances.map((alliance) => (
+        <button
+          type="button"
+          key={alliance.id}
+          className={tags.includes(alliance.tag) ? 'selected' : ''}
+          aria-pressed={tags.includes(alliance.tag)}
+          disabled={isSaving}
+          onClick={() => assign(alliance.tag)}
+        >
+          <span className="map-color-dot" style={{ background: alliance.color }} />
+          {isPersonalMap ? alliance.name : `${alliance.tag} ${alliance.name}`}
+        </button>
+      ))}
+    </div>
+    );
+  };
 
   return (
     <section
@@ -82,52 +116,20 @@ export function InteractiveMapAssignmentPopup({
       ) : alliances.length ? (
         <>
           {mapMode === 'both' && (
-            <div
-              className="map-assignment-stage-controls"
-              role="group"
-              aria-label={t('pages.leadership.map.assignmentModes.label')}
-            >
+            <div className="map-assignment-stage-rows">
               {(['initial', 'final'] as const).map((stage) => (
-                <button
-                  type="button"
+                <section
                   key={stage}
-                  className={assignmentStage === stage ? 'selected' : ''}
-                  aria-pressed={assignmentStage === stage}
-                  onClick={() => onStageChange(stage)}
+                  className={`map-assignment-stage-row map-assignment-stage-${stage}`}
+                  aria-label={t(`pages.leadership.map.assignmentModes.${stage}`)}
                 >
-                  {t(`pages.leadership.map.assignmentModes.${stage}`)}
-                </button>
+                  <h3>{t(`pages.leadership.map.assignmentModes.${stage}`)}</h3>
+                  {renderAllianceOptions(stageAllianceTags[stage], stage)}
+                </section>
               ))}
             </div>
           )}
-          <div
-            className="map-assignment-options"
-            role="group"
-            aria-label={t('pages.leadership.map.alliance')}
-          >
-            <button
-              type="button"
-              className={allianceTags.length === 0 ? 'selected' : ''}
-              aria-pressed={allianceTags.length === 0}
-              disabled={isSaving}
-              onClick={() => onAssign(region.id, null)}
-            >
-              {t('pages.leadership.map.unassigned')}
-            </button>
-            {alliances.map((alliance) => (
-              <button
-                type="button"
-                key={alliance.id}
-                className={allianceTags.includes(alliance.tag) ? 'selected' : ''}
-                aria-pressed={allianceTags.includes(alliance.tag)}
-                disabled={isSaving}
-                onClick={() => onAssign(region.id, alliance.tag)}
-              >
-                <span className="map-color-dot" style={{ background: alliance.color }} />
-                {isPersonalMap ? alliance.name : `${alliance.tag} ${alliance.name}`}
-              </button>
-            ))}
-          </div>
+          {mapMode !== 'both' && renderAllianceOptions(allianceTags)}
         </>
       ) : (
         <p className="map-assignment-message">{t('components.dashboard.noAlliances')}</p>

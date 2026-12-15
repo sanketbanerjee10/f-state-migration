@@ -20,6 +20,7 @@ import {
 } from '@/lib/interactiveMapData';
 import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useStageView } from '@/hooks/use-stage-view';
 import {
   getAllianceDetailsAssignmentStage,
   getCachedPublicMapAssignments,
@@ -40,8 +41,9 @@ import {
 import { calculatePinchMapView, constrainMapPan } from '@/lib/mapViewport';
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
-import { InteractiveMapViewControls } from './InteractiveMapViewControls';
-import { PersonalMapModeManagerDialog } from './PersonalMapModeManagerDialog';
+import { InteractiveMapZoomControls } from './InteractiveMapZoomControls';
+import { MapStageControl } from './MapStageControl';
+import { PersonalMapModeEditorDialog } from './PersonalMapModeEditorDialog';
 import {
   AllianceSummaryPanel,
   SelectedRegionPanel,
@@ -61,6 +63,11 @@ import type {
   PersonalMapModePatternId,
   PersonalMapSummary,
 } from '@/lib/personalMapApi';
+import {
+  DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN,
+  DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN,
+} from '@/lib/personalMapApi';
+import { sortModes, type MapStageMode } from '@/lib/mapStageLogic';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
 import {
   MAX_PERSONAL_MAP_ALLIANCES,
@@ -103,7 +110,6 @@ const AUTO_SAVE_INDICATOR_MINIMUM_MS = 5_000;
 const SAVE_RESULT_INDICATOR_MS = 3_000;
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 const MAP_LEGEND_QUERY_PARAM = 'legend';
-
 async function keepAutoSaveIndicatorVisible(startedAt: number): Promise<void> {
   const remaining = AUTO_SAVE_INDICATOR_MINIMUM_MS - (Date.now() - startedAt);
   if (remaining > 0) {
@@ -690,18 +696,30 @@ export function InteractiveMapEditor({
       }
       : map;
   });
-  const [mapMode, setMapMode] = useState<MapViewMode>(() => {
-    const requestedMode = new URLSearchParams(window.location.search).get(MAP_MODE_QUERY_PARAM);
-    return requestedMode === 'initial' || requestedMode === 'final' || requestedMode === 'both'
-      ? requestedMode
-      : 'both';
-  });
-  const [selectedPersonalModeId, setSelectedPersonalModeId] = useState<string | null>(() => {
-    const requestedMode = new URLSearchParams(window.location.search).get(MAP_MODE_QUERY_PARAM);
-    return requestedMode && !['initial', 'final', 'both'].includes(requestedMode)
-      ? requestedMode
-      : null;
-  });
+  const stageModes = useMemo<MapStageMode[]>(() => personalMap
+    ? personalMap.modes
+    : [
+      {
+        id: 'initial',
+        kind: 'initial',
+        name: t('pages.leadership.map.assignmentModes.initial'),
+        patternId: DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN,
+        startDate: null,
+        endDate: null,
+        order: 0,
+      },
+      {
+        id: 'final',
+        kind: 'final',
+        name: t('pages.leadership.map.assignmentModes.final'),
+        patternId: DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN,
+        startDate: null,
+        endDate: null,
+        order: 1,
+      },
+    ], [personalMap?.modes, t]);
+  const { selectedModeId, compare, selectMode, setCompare } = useStageView(stageModes);
+  const selectedPersonalModeId = isPersonalMap ? selectedModeId : null;
   const [assignmentStage, setAssignmentStage] = useState<MapAssignmentStage>('final');
   const [assignmentSets, setAssignmentSets] = useState<Record<string, Map<string, string[]>>>({
     initial: new Map(),
@@ -750,7 +768,13 @@ export function InteractiveMapEditor({
   const [allianceDialogBusy, setAllianceDialogBusy] = useState(false);
   const [allianceImportDialogOpen, setAllianceImportDialogOpen] = useState(false);
   const [isAllianceDeleteConfirmationOpen, setIsAllianceDeleteConfirmationOpen] = useState(false);
-  const [isModeManagerOpen, setIsModeManagerOpen] = useState(false);
+  const [modeEditorRequest, setModeEditorRequest] = useState<{
+    requestId: number;
+    modeId?: string;
+    focusPattern?: boolean;
+    hidePatternPicker?: boolean;
+  } | null>(null);
+  const modeEditorRequestIdRef = useRef(0);
   const [allianceActionError, setAllianceActionError] = useState<string | null>(null);
   const mapAssignmentsLoadedRef = useRef(false);
   const cursorPositionRef = useRef<Point | null>(null);
@@ -1107,17 +1131,15 @@ export function InteractiveMapEditor({
   }, [data.regions]);
   const initialPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'initial');
   const finalPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'final');
-  const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedPersonalModeId);
-  const orderedPersonalModes = useMemo(
-    () => personalMap ? [...personalMap.modes].sort((a, b) => a.order - b.order) : [],
-    [personalMap?.modes],
-  );
-  const isBothView = !selectedPersonalModeId && mapMode === 'both';
+  const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedModeId);
+  const selectedStageMode = stageModes.find(({ id }) => id === selectedModeId);
+  const mapMode: MapViewMode = compare
+    ? 'both'
+    : selectedStageMode?.kind === 'initial' ? 'initial' : 'final';
+  const isBothView = compare;
   const activeAssignmentStage: MapAssignmentStage = isBothView
     ? assignmentStage
-    : selectedPersonalMode
-      ? selectedPersonalMode.kind === 'initial' ? 'initial' : 'final'
-      : mapMode === 'initial' ? 'initial' : 'final';
+    : selectedStageMode?.kind === 'initial' ? 'initial' : 'final';
   const activePersonalModeKind = isBothView ? assignmentStage : activeAssignmentStage;
   const activeAssignmentKey = personalMap
     ? selectedPersonalMode?.id
@@ -1129,30 +1151,6 @@ export function InteractiveMapEditor({
   const initialAssignmentSet = assignmentSets[initialAssignmentKey] ?? assignmentSets.initial;
   const finalAssignmentSet = assignmentSets[finalAssignmentKey] ?? assignmentSets.final;
   const activeAssignmentSet = assignmentSets[activeAssignmentKey] ?? new Map<string, string[]>();
-
-  useEffect(() => {
-    if (!personalMap) {
-      if (selectedPersonalModeId) setSelectedPersonalModeId(null);
-      return;
-    }
-    if (selectedPersonalModeId) {
-      const mode = personalMap.modes.find(({ id }) => id === selectedPersonalModeId);
-      if (!mode) {
-        setSelectedPersonalModeId(null);
-        setMapMode('both');
-        setAssignmentPopup(null);
-      } else {
-        const nextMapMode = mode.kind === 'initial' ? 'initial' : 'final';
-        if (mapMode !== nextMapMode) setMapMode(nextMapMode);
-      }
-      return;
-    }
-    if (mapMode === 'initial' || mapMode === 'final') {
-      const mode = personalMap.modes.find(({ kind }) => kind === mapMode);
-      if (mode) setSelectedPersonalModeId(mode.id);
-      else setMapMode('both');
-    }
-  }, [mapMode, personalMap?.id, personalMap?.modes, selectedPersonalModeId]);
 
   const redraw = useCallback((targetCanvas?: HTMLCanvasElement, useDefaultView = false) => {
     const canvas = targetCanvas ?? canvasRef.current;
@@ -1925,9 +1923,18 @@ export function InteractiveMapEditor({
     mapSaveMutation.mutate({ stage, assignments });
   };
 
-  const assignAlliance = (regionId: string, allianceId: string | null) => {
-    const stage = activeAssignmentStage;
-    const assignmentKey = isPersonalMap ? activeAssignmentKey : stage;
+  const assignAlliance = (
+    regionId: string,
+    allianceId: string | null,
+    stageOverride?: MapAssignmentStage,
+  ) => {
+    const stage = stageOverride ?? activeAssignmentStage;
+    const assignmentKey = isPersonalMap
+      ? stageOverride === undefined
+        ? activeAssignmentKey
+        : stage === 'initial' ? initialAssignmentKey : finalAssignmentKey
+      : stage;
+    if (stageOverride) setAssignmentStage(stageOverride);
     const nextAssignments = new Map(assignmentSetsRef.current[assignmentKey] ?? new Map());
     const currentAllianceIds = nextAssignments.get(regionId) ?? [];
     const nextAllianceIds = toggleAllianceAssignment(currentAllianceIds, allianceId);
@@ -2122,7 +2129,7 @@ export function InteractiveMapEditor({
     }
   };
 
-  const deletePersonalMode = async (modeId: string) => {
+  const deletePersonalMode = useCallback(async (modeId: string) => {
     if (dirtyModesRef.current.has(modeId)) {
       await saveDirtyPersonalAssignments();
       if (dirtyModesRef.current.has(modeId)) {
@@ -2133,7 +2140,69 @@ export function InteractiveMapEditor({
       throw new Error(t('personalMap.modeManager.actionUnavailable'));
     }
     await onDeletePersonalMapMode(modeId);
-  };
+  }, [onDeletePersonalMapMode, saveDirtyPersonalAssignments, t]);
+
+  const openPersonalModeEditor = useCallback((modeId?: string, focusPattern = false) => {
+    if (!isPersonalMap || readOnly) return;
+    modeEditorRequestIdRef.current += 1;
+    setModeEditorRequest({
+      requestId: modeEditorRequestIdRef.current,
+      ...(modeId ? { modeId } : {}),
+      focusPattern,
+      hidePatternPicker: !modeId,
+    });
+  }, [isPersonalMap, readOnly]);
+  const handleModeEditorRequestHandled = useCallback(() => {
+    setModeEditorRequest(null);
+  }, []);
+
+  const stageModeActions = useMemo(() => {
+    if (!isPersonalMap || readOnly || !personalMap) return undefined;
+    return {
+      reorderModes: async (orderedCustomIds: string[]) => {
+        if (!onReorderPersonalMapModes) {
+          throw new Error(t('personalMap.modeManager.actionUnavailable'));
+        }
+        const fixedModeIds = sortModes(personalMap.modes)
+          .filter((mode) => mode.kind !== 'custom')
+          .map((mode) => mode.id);
+        const initialModeIds = fixedModeIds.filter((modeId) =>
+          personalMap.modes.find((mode) => mode.id === modeId)?.kind === 'initial');
+        const finalModeIds = fixedModeIds.filter((modeId) =>
+          personalMap.modes.find((mode) => mode.id === modeId)?.kind === 'final');
+        await onReorderPersonalMapModes([...initialModeIds, ...orderedCustomIds, ...finalModeIds]);
+      },
+      deleteMode: deletePersonalMode,
+    };
+  }, [
+    deletePersonalMode,
+    isPersonalMap,
+    onReorderPersonalMapModes,
+    personalMap,
+    readOnly,
+    t,
+  ]);
+  const handlePersonalModeCreated = useCallback((mode: PersonalMapMode) => {
+    const nextSets = { ...assignmentSetsRef.current, [mode.id]: new Map<string, string[]>() };
+    assignmentSetsRef.current = nextSets;
+    setAssignmentSets(nextSets);
+    assignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+    serverAssignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
+    selectMode(mode.id);
+    setAssignmentStage('final');
+    setAssignmentPopup(null);
+  }, [selectMode]);
+  const handleSelectStageMode = useCallback((modeId: string) => {
+    const mode = stageModes.find(({ id }) => id === modeId);
+    if (!mode) return;
+    selectMode(modeId);
+    setAssignmentStage(mode.kind === 'initial' ? 'initial' : 'final');
+    setAssignmentPopup(null);
+  }, [selectMode, stageModes]);
+  const handleCompareChange = useCallback((nextCompare: boolean) => {
+    setCompare(nextCompare);
+    setAssignmentPopup(null);
+  }, [setCompare]);
 
   const isSaving = mapSaveMutation.isPending || mapSaveState === 'saving';
   const saveActionHandlerRef = useRef<() => Promise<void>>(saveDirtyPersonalAssignments);
@@ -2256,30 +2325,22 @@ export function InteractiveMapEditor({
             onPointerCancel={handlePointerCancel}
             data-testid="interactive-map-canvas"
           />
-          <InteractiveMapViewControls
-            mapMode={mapMode}
-            personalModes={isPersonalMap ? orderedPersonalModes : undefined}
-            selectedPersonalModeId={selectedPersonalModeId}
-            onPersonalModeChange={(modeId) => {
-              const mode = personalMap?.modes.find(({ id }) => id === modeId);
-              if (!mode) return;
-              setSelectedPersonalModeId(modeId);
-              setMapMode(mode.kind === 'initial' ? 'initial' : 'final');
-              setAssignmentPopup(null);
-            }}
-            onManageModes={!readOnly && isPersonalMap
-              ? () => setIsModeManagerOpen(true)
-              : undefined}
+          <MapStageControl
+            modes={stageModes}
+            selectedModeId={selectedModeId}
+            compare={compare}
+            canManage={!readOnly && isPersonalMap}
+            actions={stageModeActions}
+            onOpenModeEditor={openPersonalModeEditor}
+            onSelectMode={handleSelectStageMode}
+            onCompareChange={handleCompareChange}
+          />
+          <InteractiveMapZoomControls
             zoom={zoom}
             minZoom={MIN_MAP_ZOOM}
             maxZoom={MAX_MAP_ZOOM}
             zoomSliderId={zoomSliderId}
             isZoomSliderOpen={isZoomSliderOpen}
-            onMapModeChange={(mode) => {
-              setSelectedPersonalModeId(null);
-              setMapMode(mode);
-              setAssignmentPopup(null);
-            }}
             onZoomSliderChange={handleZoomSliderChange}
             onOpenZoomSlider={openZoomSlider}
             onZoomButtonClick={handleZoomButtonClick}
@@ -2393,10 +2454,12 @@ export function InteractiveMapEditor({
               isAllianceError={isAllianceError}
               hasAllianceData={Boolean(allianceData)}
               mapMode={mapMode}
-              assignmentStage={assignmentStage}
+              stageAllianceTags={{
+                initial: initialAssignmentSet.get(popupRegion.id) ?? [],
+                final: finalAssignmentSet.get(popupRegion.id) ?? [],
+              }}
               isSaving={isSaving}
               isPersonalMap={isPersonalMap}
-              onStageChange={setAssignmentStage}
               onAssign={assignAlliance}
               onDismiss={dismissAssignment}
               onRetryAlliances={() => { void alliancesQuery.refetch(); }}
@@ -2433,11 +2496,11 @@ export function InteractiveMapEditor({
         </div>
 
       </div>
-      {isPersonalMap && !readOnly && (
-        <PersonalMapModeManagerDialog
-          open={isModeManagerOpen}
+      {isPersonalMap && !readOnly && personalMap && (
+        <PersonalMapModeEditorDialog
           modes={personalMap.modes}
-          onOpenChange={setIsModeManagerOpen}
+          editorRequest={modeEditorRequest}
+          onEditorRequestHandled={handleModeEditorRequestHandled}
           onCreateMode={(input) => {
             if (!onCreatePersonalMapMode) {
               return Promise.reject(new Error(t('personalMap.modeManager.actionUnavailable')));
@@ -2456,22 +2519,7 @@ export function InteractiveMapEditor({
             }
             await onReorderPersonalMapModes(modeIds);
           }}
-          onDeleteMode={deletePersonalMode}
-          onModeCreated={(mode) => {
-            const nextSets = { ...assignmentSetsRef.current, [mode.id]: new Map<string, string[]>() };
-            assignmentSetsRef.current = nextSets;
-            setAssignmentSets(nextSets);
-            assignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
-            serverAssignmentVersionsRef.current[mode.id] = mode.assignmentsVersion;
-            setSelectedPersonalModeId(mode.id);
-            setMapMode('final');
-          }}
-          onModeDeleted={(modeId) => {
-            if (selectedPersonalModeId === modeId) {
-              setSelectedPersonalModeId(null);
-              setMapMode('both');
-            }
-          }}
+          onModeCreated={handlePersonalModeCreated}
         />
       )}
       <InteractiveMapAllianceDialog
