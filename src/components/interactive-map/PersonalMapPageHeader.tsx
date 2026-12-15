@@ -150,9 +150,9 @@ export function PersonalMapPageHeader({
             {saveAction.state === 'saving' ? (
               <LoaderCircle size={16} className="map-save-icon-syncing" aria-hidden="true" />
             ) : saveAction.state === 'saved' ? (
-              <Check size={16} aria-hidden="true" />
+              <Check className="map-save-icon-success" size={16} aria-hidden="true" />
             ) : saveAction.state === 'error' ? (
-              <X size={16} aria-hidden="true" />
+              <X className="map-save-icon-error" size={16} aria-hidden="true" />
             ) : (
               <Save size={16} aria-hidden="true" />
             )}

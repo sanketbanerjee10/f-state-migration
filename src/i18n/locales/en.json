@@ -446,6 +446,8 @@
             "signOut": "Sign out",
             "map": {
                 "title": "Interactive Alliance Map",
+                "collapseSidebar": "Collapse map sidebar",
+                "expandSidebar": "Expand map sidebar",
                 "zoomIn": "Zoom in",
                 "zoomOut": "Zoom out",
                 "downloadImage": "Download map as PNG",

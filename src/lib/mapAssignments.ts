@@ -4,7 +4,7 @@ import type { Region } from './interactiveMapData';
 
 export interface RegionAllianceAssignment {
   regionId: string;
-  allianceTag: string | null;
+  allianceTags: string[];
 }
 
 export type MapAssignmentStage = 'initial' | 'final';
@@ -16,11 +16,11 @@ export function getAllianceDetailsAssignmentStage(mapMode: MapViewMode): MapAssi
 
 export function isUnassignedInBothStages(
   regionId: string,
-  initialAssignments: ReadonlyMap<string, string | null>,
-  finalAssignments: ReadonlyMap<string, string | null>,
+  initialAssignments: ReadonlyMap<string, string[]>,
+  finalAssignments: ReadonlyMap<string, string[]>,
 ): boolean {
-  return (initialAssignments.get(regionId) ?? null) === null &&
-    (finalAssignments.get(regionId) ?? null) === null;
+  return (initialAssignments.get(regionId)?.length ?? 0) === 0 &&
+    (finalAssignments.get(regionId)?.length ?? 0) === 0;
 }
 
 export interface MapAssignmentsResponse {
@@ -33,13 +33,29 @@ export interface MapAssignmentUpdate {
   assignments: RegionAllianceAssignment[];
 }
 
-function isAssignmentList(value: unknown): value is RegionAllianceAssignment[] {
-  return Array.isArray(value) && value.every((assignment) => {
-    if (typeof assignment !== 'object' || assignment === null) return false;
+function parseAssignmentList(value: unknown): RegionAllianceAssignment[] | null {
+  if (!Array.isArray(value)) return null;
+  const assignments: RegionAllianceAssignment[] = [];
+  for (const assignment of value) {
+    if (typeof assignment !== 'object' || assignment === null) return null;
     const record = assignment as Record<string, unknown>;
-    return typeof record.regionId === 'string' &&
-      (typeof record.allianceTag === 'string' || record.allianceTag === null);
-  });
+    if (typeof record.regionId !== 'string') return null;
+    if (Array.isArray(record.allianceTags) &&
+      record.allianceTags.every((tag) => typeof tag === 'string') &&
+      new Set(record.allianceTags).size === record.allianceTags.length) {
+      assignments.push({ regionId: record.regionId, allianceTags: record.allianceTags as string[] });
+      continue;
+    }
+    if (typeof record.allianceTag === 'string' || record.allianceTag === null) {
+      assignments.push({
+        regionId: record.regionId,
+        allianceTags: record.allianceTag === null ? [] : [record.allianceTag],
+      });
+      continue;
+    }
+    return null;
+  }
+  return assignments;
 }
 
 export function parseMapAssignmentsResponse(value: unknown): MapAssignmentsResponse {
@@ -47,14 +63,17 @@ export function parseMapAssignmentsResponse(value: unknown): MapAssignmentsRespo
     throw new Error('The saved map response is invalid.');
   }
   const response = value as Record<string, unknown>;
-  if (isAssignmentList(response.initialAssignments) && isAssignmentList(response.finalAssignments)) {
+  const initialAssignments = parseAssignmentList(response.initialAssignments);
+  const finalAssignments = parseAssignmentList(response.finalAssignments);
+  if (initialAssignments && finalAssignments) {
     return {
-      initialAssignments: response.initialAssignments,
-      finalAssignments: response.finalAssignments,
+      initialAssignments,
+      finalAssignments,
     };
   }
-  if (isAssignmentList(response.assignments)) {
-    return { initialAssignments: [], finalAssignments: response.assignments };
+  const assignments = parseAssignmentList(response.assignments);
+  if (assignments) {
+    return { initialAssignments: [], finalAssignments: assignments };
   }
   throw new Error('The saved map response is invalid.');
 }
@@ -175,8 +194,28 @@ export function groupRegionsByAlliance(
   return groups;
 }
 
+export function assignmentsToMap(
+  assignments: readonly RegionAllianceAssignment[],
+): Map<string, string[]> {
+  const result = new Map<string, string[]>();
+  for (const { regionId, allianceTags } of assignments) {
+    result.set(regionId, [...new Set([...(result.get(regionId) ?? []), ...allianceTags])]);
+  }
+  return result;
+}
+
+export function toggleAllianceAssignment(
+  currentAllianceTags: readonly string[],
+  allianceTag: string | null,
+): string[] {
+  if (allianceTag === null) return [];
+  return currentAllianceTags.includes(allianceTag)
+    ? currentAllianceTags.filter((currentTag) => currentTag !== allianceTag)
+    : [...currentAllianceTags, allianceTag];
+}
+
 export function getMapAssignments(signal?: AbortSignal): Promise<MapAssignmentsResponse> {
-  return customFetch<unknown>('/api/map', {
+  return customFetch<unknown>('/api/map/assignments', {
     method: 'GET',
     responseType: 'json',
     signal,
@@ -191,7 +230,7 @@ export function getMapAssignments(signal?: AbortSignal): Promise<MapAssignmentsR
 export function replaceMapAssignments(
   update: MapAssignmentUpdate,
 ): Promise<MapAssignmentsResponse> {
-  return customFetch<unknown>('/api/admin/map', {
+  return customFetch<unknown>('/api/admin/map/assignments', {
     method: 'PUT',
     responseType: 'json',
     body: JSON.stringify(update),

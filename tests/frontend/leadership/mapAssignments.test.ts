@@ -11,11 +11,13 @@ import {
   PUBLIC_MAP_ASSIGNMENTS_CACHE_TTL_MS,
   PUBLIC_MAP_ASSIGNMENTS_QUERY_KEY,
   writePublicMapAssignmentsCache,
+  assignmentsToMap,
+  toggleAllianceAssignment,
 } from '../../../src/lib/mapAssignments';
 
 const savedAssignments = {
-  initialAssignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
-  finalAssignments: [{ regionId: 'region-1', allianceTag: 'TUTU' }],
+  initialAssignments: [{ regionId: 'region-1', allianceTags: ['VIES'] }],
+  finalAssignments: [{ regionId: 'region-1', allianceTags: ['TUTU'] }],
 };
 
 beforeEach(() => {
@@ -82,7 +84,7 @@ describe('getCachedPublicMapAssignments', () => {
 
     const latestAssignments = {
       initialAssignments: [],
-      finalAssignments: [{ regionId: 'region-1', allianceTag: 'WOLF' }],
+      finalAssignments: [{ regionId: 'region-1', allianceTags: ['WOLF'] }],
     };
     const fetchMock = vi.fn(() => Promise.resolve(new Response(JSON.stringify(latestAssignments), {
       headers: { 'content-type': 'application/json' },
@@ -115,11 +117,11 @@ describe('getCachedPublicMapAssignments', () => {
 describe('parseMapAssignmentsResponse', () => {
   it('reads both saved stages', () => {
     expect(parseMapAssignmentsResponse({
-      initialAssignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
-      finalAssignments: [{ regionId: 'region-1', allianceTag: 'TUTU' }],
+      initialAssignments: [{ regionId: 'region-1', allianceTags: ['VIES', 'TUTU'] }],
+      finalAssignments: [{ regionId: 'region-1', allianceTags: ['TUTU'] }],
     })).toEqual({
-      initialAssignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
-      finalAssignments: [{ regionId: 'region-1', allianceTag: 'TUTU' }],
+      initialAssignments: [{ regionId: 'region-1', allianceTags: ['VIES', 'TUTU'] }],
+      finalAssignments: [{ regionId: 'region-1', allianceTags: ['TUTU'] }],
     });
   });
 
@@ -128,8 +130,19 @@ describe('parseMapAssignmentsResponse', () => {
       assignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
     })).toEqual({
       initialAssignments: [],
-      finalAssignments: [{ regionId: 'region-1', allianceTag: 'VIES' }],
+      finalAssignments: [{ regionId: 'region-1', allianceTags: ['VIES'] }],
     });
+  });
+
+  it('normalizes region assignments into unique alliance memberships', () => {
+    expect(assignmentsToMap([
+      { regionId: 'region-1', allianceTags: ['VIES', 'TUTU'] },
+      { regionId: 'region-1', allianceTags: ['TUTU', 'WOLF'] },
+      { regionId: 'region-2', allianceTags: [] },
+    ])).toEqual(new Map([
+      ['region-1', ['VIES', 'TUTU', 'WOLF']],
+      ['region-2', []],
+    ]));
   });
 
   it('rejects invalid response shapes', () => {
@@ -141,6 +154,7 @@ describe('groupRegionsByAlliance', () => {
   it('groups assigned regions by live alliance tag and omits unassigned regions', () => {
     const groups = groupRegionsByAlliance([
       { id: 'region-1', name: 'Region 1', allianceId: 'VIES' },
+      { id: 'region-1', name: 'Region 1', allianceId: 'TUTU' },
       { id: 'region-2', name: 'Region 2', allianceId: null },
       { id: 'region-3', name: 'Region 3', allianceId: 'OLD' },
       { id: 'region-4', name: 'Region 4', allianceId: 'VIES' },
@@ -151,9 +165,17 @@ describe('groupRegionsByAlliance', () => {
 
     expect(groups.map(({ tag, regions }) => [tag, regions.map(({ id }) => id)])).toEqual([
       ['VIES', ['region-1', 'region-4']],
-      ['TUTU', []],
+      ['TUTU', ['region-1']],
       ['OLD', ['region-3']],
     ]);
+  });
+});
+
+describe('toggleAllianceAssignment', () => {
+  it('adds, removes, and clears region memberships', () => {
+    expect(toggleAllianceAssignment(['VIES'], 'TUTU')).toEqual(['VIES', 'TUTU']);
+    expect(toggleAllianceAssignment(['VIES', 'TUTU'], 'VIES')).toEqual(['TUTU']);
+    expect(toggleAllianceAssignment(['VIES', 'TUTU'], null)).toEqual([]);
   });
 });
 
@@ -161,20 +183,20 @@ describe('isUnassignedInBothStages', () => {
   it('returns true only when the region is unassigned in both stages', () => {
     expect(isUnassignedInBothStages(
       'region-1',
-      new Map([['region-1', null]]),
-      new Map([['region-1', null]]),
+      new Map([['region-1', []]]),
+      new Map([['region-1', []]]),
     )).toBe(true);
 
     expect(isUnassignedInBothStages(
       'region-1',
-      new Map([['region-1', 'VIES']]),
-      new Map([['region-1', null]]),
+      new Map([['region-1', ['VIES']]]),
+      new Map([['region-1', []]]),
     )).toBe(false);
 
     expect(isUnassignedInBothStages(
       'region-1',
-      new Map([['region-1', null]]),
-      new Map([['region-1', 'TUTU']]),
+      new Map([['region-1', []]]),
+      new Map([['region-1', ['TUTU']]]),
     )).toBe(false);
   });
 });

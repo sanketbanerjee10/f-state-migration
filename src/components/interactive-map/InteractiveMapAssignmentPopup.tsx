@@ -14,7 +14,7 @@ interface InteractiveMapAssignmentPopupProps {
   position: AssignmentPopupPosition;
   region: Region;
   regionLabel: string;
-  allianceId: string | null;
+  allianceTags: string[];
   alliances: InteractiveMapAlliance[];
   isAllianceLoading: boolean;
   isAllianceError: boolean;
@@ -33,7 +33,7 @@ export function InteractiveMapAssignmentPopup({
   position,
   region,
   regionLabel,
-  allianceId,
+  allianceTags,
   alliances,
   isAllianceLoading,
   isAllianceError,
@@ -100,10 +100,15 @@ export function InteractiveMapAssignmentPopup({
               ))}
             </div>
           )}
-          <div className="map-assignment-options">
+          <div
+            className="map-assignment-options"
+            role="group"
+            aria-label={t('pages.leadership.map.alliance')}
+          >
             <button
               type="button"
-              className={allianceId === null ? 'selected' : ''}
+              className={allianceTags.length === 0 ? 'selected' : ''}
+              aria-pressed={allianceTags.length === 0}
               disabled={isSaving}
               onClick={() => onAssign(region.id, null)}
             >
@@ -113,7 +118,8 @@ export function InteractiveMapAssignmentPopup({
               <button
                 type="button"
                 key={alliance.id}
-                className={allianceId === alliance.tag ? 'selected' : ''}
+                className={allianceTags.includes(alliance.tag) ? 'selected' : ''}
+                aria-pressed={allianceTags.includes(alliance.tag)}
                 disabled={isSaving}
                 onClick={() => onAssign(region.id, alliance.tag)}
               >

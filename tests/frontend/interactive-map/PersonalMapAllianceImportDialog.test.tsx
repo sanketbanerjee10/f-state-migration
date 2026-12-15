@@ -148,5 +148,11 @@ describe('personal map alliance import dialog', () => {
 
     expect(getPersonalMap).toHaveBeenCalledTimes(2);
     expect(dialog?.querySelectorAll('.personal-map-alliance-import-item')).toHaveLength(1);
+    expect(dialog?.querySelector('.personal-map-alliance-import-list')
+      ?.classList.contains('has-fewer-than-five')).toBe(true);
+    const selectedSource = dialog?.querySelector<HTMLButtonElement>('.personal-map-alliance-source-pill.is-selected');
+    expect(selectedSource?.getAttribute('aria-pressed')).toBe('true');
+    act(() => selectedSource?.click());
+    expect(dialog?.querySelectorAll('.personal-map-alliance-import-item')).toHaveLength(1);
   });
 });

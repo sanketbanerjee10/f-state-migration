@@ -1176,7 +1176,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   cursor: pointer;
 }
 
-.personal-map-alliance-source-pill:hover:not(:disabled),
+.personal-map-alliance-source-pill:hover:not(:disabled):not(.is-selected),
 .personal-map-alliance-source-pill.is-selected {
   border-color: #52657a;
   background: #293748;
@@ -1357,6 +1357,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .personal-map-alliance-import-item:last-child {
   border-bottom: 0;
+}
+
+.personal-map-alliance-import-list.has-fewer-than-five .personal-map-alliance-import-item:last-child {
+  border-bottom: 1px solid rgba(144, 175, 207, 0.12);
 }
 
 .personal-map-alliance-import-item:has(input:disabled) {
@@ -1789,12 +1793,26 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   text-transform: uppercase;
 }
 
-.personal-map-toolbar-save[data-save-state="saved"] {
-  color: #4ade80;
+.personal-map-toolbar-save.personal-map-toolbar-save[data-save-state="saved"],
+.personal-map-toolbar-save.personal-map-toolbar-save[data-save-state="saved"]:hover {
+  color: #22c55e;
 }
 
-.personal-map-toolbar-save[data-save-state="error"] {
-  color: #f87171;
+.personal-map-toolbar-save.personal-map-toolbar-save[data-save-state="error"],
+.personal-map-toolbar-save.personal-map-toolbar-save[data-save-state="error"]:hover {
+  color: #ef4444;
+}
+
+.personal-map-toolbar-save .map-save-icon-success,
+.personal-map-toolbar-save[data-save-state="saved"] svg {
+  color: #22c55e;
+  stroke: currentColor;
+}
+
+.personal-map-toolbar-save .map-save-icon-error,
+.personal-map-toolbar-save[data-save-state="error"] svg {
+  color: #ef4444;
+  stroke: currentColor;
 }
 
 .map-save-icon-syncing {
@@ -5403,12 +5421,21 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-workspace {
+  position: relative;
   height: 670px;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  --map-sidebar-width: 280px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .map-sidebar {
+  min-height: 0;
+  overflow: visible;
+  background: #111c27;
+}
+
+.map-sidebar-content {
+  height: 100%;
   min-height: 0;
   overflow-y: auto;
   background: #111c27;
@@ -5418,16 +5445,35 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   border-right: 1px solid rgba(144, 175, 207, 0.14);
 }
 
-.map-mobile-sidebar-trigger,
-.map-mobile-sidebar-close-row,
-.map-mobile-sidebar-close,
-.map-mobile-sidebar-backdrop {
-  display: none;
+.map-desktop-sidebar-toggle {
+  display: grid;
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  right: 0px;
+  transform: translate(100%, -50%);
+  width: 30px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(166, 194, 222, 0.2);
+  border-left: none;
+  border-radius: 0 7px 7px 0;
+  color: #dce8f4;
+  background: #111c27;
+  cursor: pointer;
 }
 
-.map-mobile-sidebar-trigger:focus-visible {
+.map-desktop-sidebar-toggle:focus-visible {
   outline: 2px solid #78b3ef;
   outline-offset: 2px;
+}
+
+.map-sidebar-toggle-icon {
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1) 220ms;
+}
+
+.map-sidebar-toggle-icon.is-collapsed {
+  transform: rotate(180deg);
 }
 
 .map-sidebar section {
@@ -5494,7 +5540,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   font-size: 11px;
 }
 
-.map-alliance-row .map-color-dot {
+.map-alliance-row .map-color-dot,
+.map-assignment-options .map-color-dot {
   width: 11px;
   height: 11px;
   flex-basis: 11px;
@@ -5658,6 +5705,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   overflow-y: hidden;
   padding: 6px;
   background: var(--map-control-background);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  backdrop-filter: blur(6px) saturate(110%);
   transform: translateX(-50%);
 }
 
@@ -5740,6 +5789,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   color: #dce8f4;
   background: rgba(17, 27, 38, 0.96);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  transition: left 220ms ease;
   animation: map-alliance-summary-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   backdrop-filter: blur(10px);
 }
@@ -5893,6 +5943,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
     animation: none;
   }
 
+  .map-alliance-summary {
+    transition: none;
+  }
+
   .map-alliance-summary-accordion,
   .map-alliance-summary-chevron {
     transition: none;
@@ -5939,6 +5993,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   border-radius: 7px;
   padding: 2px 3px;
   background: var(--map-control-background);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  backdrop-filter: blur(6px) saturate(110%);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
@@ -6355,6 +6411,22 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   cursor: pointer;
 }
 
+.map-assignment-options button::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 1px solid rgba(166, 194, 222, 0.45);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.map-assignment-options button.selected::before {
+  border-color: #78b3ef;
+  background: #3478b9;
+  box-shadow: inset 0 0 0 1px rgba(17, 27, 38, 0.9);
+}
+
 .map-assignment-options button:hover,
 .map-assignment-options button.selected {
   color: #f3f8fd;
@@ -6712,9 +6784,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 @media (max-width: 980px) {
   .map-workspace {
-    grid-template-columns: 240px minmax(0, 1fr);
+    --map-sidebar-width: 240px;
   }
-
 }
 
 @media (max-width: 680px) {
@@ -6744,55 +6815,20 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
     max-height: 100%;
     box-shadow: 12px 0 28px rgba(0, 0, 0, 0.42);
     transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform 220ms ease, visibility 0s linear 220ms;
+    transition: transform 220ms ease;
   }
 
   .map-sidebar-left.is-mobile-open {
     transform: translateX(0);
+  }
+
+  .map-sidebar-left:not(.is-mobile-open) .map-sidebar-content {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .map-sidebar-left.is-mobile-open .map-sidebar-content {
     visibility: visible;
-    transition: transform 220ms ease;
-  }
-
-  .map-mobile-sidebar-trigger {
-    position: absolute;
-    z-index: 8;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-    left: 12px;
-    display: inline-flex;
-    min-height: 40px;
-    align-items: center;
-    gap: 7px;
-    border: 1px solid rgba(166, 194, 222, 0.24);
-    border-radius: 7px;
-    padding: 0 12px;
-    color: #eef5fb;
-    background: var(--map-control-background);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-    font: inherit;
-    font-size: 12px;
-    cursor: pointer;
-  }
-
-  .map-mobile-sidebar-backdrop {
-    position: absolute;
-    z-index: 1000;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .map-mobile-sidebar-close-row {
-    display: flex;
-    justify-content: flex-end;
-    padding: 12px 12px 0;
-  }
-
-  .map-mobile-sidebar-close {
-    display: grid;
   }
 
   .interactive-map-page .map-sidebar-left {
@@ -6801,8 +6837,36 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 681px) {
   .map-sidebar-left {
+    position: absolute;
+    z-index: 8;
+    inset: 0 auto 0 0;
+    width: var(--map-sidebar-width);
+    max-height: 100%;
+    box-shadow: 12px 0 28px rgba(0, 0, 0, 0.32);
+    transition: transform 220ms ease;
+  }
+
+  .map-sidebar-left.is-desktop-collapsed {
+    transform: translateX(-100%);
+  }
+
+  .map-sidebar-left.is-desktop-collapsed .map-sidebar-content {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .map-workspace.has-open-sidebar .map-alliance-summary {
+    left: calc(var(--map-sidebar-width) + 42px);
+    width: min(250px, calc(100% - var(--map-sidebar-width) - 54px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-sidebar-left,
+  .map-workspace,
+  .map-sidebar-toggle-icon {
     transition: none;
   }
 }

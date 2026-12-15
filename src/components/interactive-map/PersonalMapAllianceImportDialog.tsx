@@ -195,6 +195,7 @@ export function PersonalMapAllianceImportDialog({
                   aria-pressed={sourceMapId === map.id}
                   disabled={busy}
                   onClick={() => {
+                    if (sourceMapId === map.id) return;
                     setSourceMapId(map.id);
                     setSourceAlliances([]);
                     setSelectedAllianceIds([]);
@@ -230,7 +231,7 @@ export function PersonalMapAllianceImportDialog({
           </p>
         )}
         <fieldset
-          className="personal-map-alliance-import-list"
+          className={`personal-map-alliance-import-list${sourceAlliances.length > 0 && sourceAlliances.length < 5 ? ' has-fewer-than-five' : ''}`}
           disabled={busy || loading}
           aria-label={t('personalMap.importAlliancesListLabel')}
         >

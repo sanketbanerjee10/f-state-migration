@@ -36,6 +36,9 @@ describe('interactive map sidebar map controls', () => {
         <InteractiveMapSidebar
           isMobileOpen
           onCloseMobile={onCloseMobile}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
           personalMaps={[
             {
               id: 'map-1',
@@ -77,9 +80,6 @@ describe('interactive map sidebar map controls', () => {
     });
 
     const selector = container.querySelector<HTMLSelectElement>('#personal-map-sidebar-selector');
-    expect(container.querySelector('#map-sidebar')?.firstElementChild?.classList.contains(
-      'map-mobile-sidebar-close-row',
-    )).toBe(true);
     expect(selector?.value).toBe('map-1');
     act(() => {
       if (selector) selector.value = 'map-2';
@@ -92,5 +92,47 @@ describe('interactive map sidebar map controls', () => {
     act(() => createButton?.click());
     expect(onCloseMobile).toHaveBeenCalledTimes(2);
     expect(onCreateMap).toHaveBeenCalledOnce();
+  });
+
+  it('toggles the sidebar from its attached edge control', () => {
+    const onToggleDesktop = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={onToggleDesktop}
+          alliances={[]}
+          isPersonalMap={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const toggleButton = container.querySelector<HTMLButtonElement>('.map-desktop-sidebar-toggle');
+    expect(toggleButton?.getAttribute('aria-expanded')).toBe('true');
+    expect(toggleButton?.getAttribute('data-tour')).toBe('sidebar-toggle');
+    act(() => toggleButton?.click());
+    expect(onToggleDesktop).toHaveBeenCalledOnce();
   });
 });

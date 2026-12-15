@@ -69,6 +69,33 @@ describe('personal map page header save button', () => {
     expect(save).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['saved', 'svg.map-save-icon-success'],
+    ['error', 'svg.map-save-icon-error'],
+  ] as const)('shows the expected icon for %s save state', (state, iconSelector) => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          saveAction={{ state, autoSaving: false, save: vi.fn() }}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={vi.fn()}
+          onSignIn={vi.fn()}
+          onSignOut={vi.fn()}
+        />,
+      );
+    });
+
+    const button = container.querySelector<HTMLButtonElement>('.personal-map-toolbar-save');
+    expect(button?.dataset.saveState).toBe(state);
+    expect(button?.querySelector(iconSelector)).not.toBeNull();
+  });
+
   it('shows a sign-in action when no account is present', () => {
     const signIn = vi.fn();
     container = document.createElement('div');
