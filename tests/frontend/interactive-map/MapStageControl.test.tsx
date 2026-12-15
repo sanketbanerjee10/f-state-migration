@@ -118,4 +118,37 @@ describe('MapStageControl', () => {
     act(() => customTab?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })));
     expect(onOpenModeEditor).toHaveBeenLastCalledWith('custom');
   });
+
+  it('uses a direct edit icon for Initial and Final stages', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    const onOpenModeEditor = vi.fn();
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="initial"
+          compare={false}
+          canManage
+          actions={{
+            reorderModes: vi.fn().mockResolvedValue(undefined),
+            deleteMode: vi.fn().mockResolvedValue(undefined),
+          }}
+          onOpenModeEditor={onOpenModeEditor}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    const editButton = container.querySelector<HTMLButtonElement>('.map-stage-edit');
+    expect(editButton).not.toBeNull();
+    expect(editButton?.getAttribute('title')).toBe('personalMap.stageControl.editStage');
+    expect(container.querySelector('.map-stage-options')).toBeNull();
+
+    act(() => editButton?.click());
+    expect(onOpenModeEditor).toHaveBeenCalledWith('initial', false);
+  });
 });

@@ -29,6 +29,7 @@ import {
   ArrowLeftRight,
   ChevronDown,
   Ellipsis,
+  Pencil,
   Plus,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -150,6 +151,7 @@ function StageModeItem({
   onMenuAction,
   onMenuOpen,
 }: StageModeItemProps) {
+  const { t } = useTranslation();
   const sortable = useSortable({
     id: mode.id,
     disabled: !canManage || mode.kind !== 'custom',
@@ -205,7 +207,21 @@ function StageModeItem({
           )}
         </span>
       </button>
-      {canManage && (mobile || selected) && (
+      {canManage && (mobile || selected) && mode.kind !== 'custom' && (
+        <button
+          type="button"
+          className="map-stage-edit"
+          aria-label={t('personalMap.stageControl.editStage')}
+          title={t('personalMap.stageControl.editStage')}
+          onClick={(event) => {
+            event.stopPropagation();
+            onMenuAction('edit', event.currentTarget);
+          }}
+        >
+          <Pencil size={14} aria-hidden="true" />
+        </button>
+      )}
+      {canManage && (mobile || selected) && mode.kind === 'custom' && (
         <StageMenu
           mode={mode}
           onAction={onMenuAction}

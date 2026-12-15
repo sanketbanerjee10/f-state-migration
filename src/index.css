@@ -6142,6 +6142,24 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   cursor: pointer;
 }
 
+.map-stage-edit {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  border: 0;
+  border-radius: 5px;
+  color: #aebdcb;
+  background: transparent;
+  cursor: pointer;
+}
+
+.map-stage-edit:hover {
+  color: #fff;
+  background: rgba(101, 151, 197, 0.2);
+}
+
 .map-stage-options:hover,
 .map-stage-options[data-state="open"] {
   color: #fff;

@@ -300,7 +300,7 @@ export function PersonalMapModeEditorDialog({
         <DialogHeader>
           <DialogTitle>
             {editingMode
-              ? t('personalMap.modeManager.editMode', { name: editingMode.name })
+              ? t('personalMap.modeManager.editMode')
               : t('personalMap.modeManager.addMode')}
           </DialogTitle>
           <DialogDescription>{t('personalMap.modeManager.editorDescription')}</DialogDescription>
