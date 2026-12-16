@@ -48,7 +48,7 @@ export function createEmptyLocalPersonalMap(): PersonalMapData {
 
 export function hasLocalPersonalMapData(map: PersonalMapData): boolean {
   return map.alliances.length > 0
-    || map.modes.some(({ assignments }) => assignments.length > 0);
+    || map.modes.some(({ kind, assignments }) => kind === 'custom' || assignments.length > 0);
 }
 
 export function readLocalPersonalMap(): PersonalMapData {

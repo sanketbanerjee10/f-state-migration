@@ -182,7 +182,7 @@ export function StepLayout({
             Play the game
           </Link>
           <span>·</span>
-          <Link href="/map" style={{ color: '#94c4f2', textDecoration: 'none' }}>
+          <Link href="/map/editor" style={{ color: '#94c4f2', textDecoration: 'none' }}>
             Map editor
           </Link>
         </div>

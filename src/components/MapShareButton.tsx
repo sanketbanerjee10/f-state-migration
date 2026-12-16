@@ -27,7 +27,7 @@ export function MapShareButton() {
   };
 
   const openShareDialog = () => {
-    const url = window.location.href;
+    const url = `${window.location.origin}${window.location.pathname}`;
     setShareUrl(url);
     setCopyState('idle');
     setIsOpen(true);

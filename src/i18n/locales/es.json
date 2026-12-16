@@ -158,6 +158,8 @@
                     "label": "Modo de asignación del mapa",
                     "initial": "Inicial",
                     "final": "Final",
+                    "startName": "Inicio",
+                    "endName": "Fin",
                     "both": "Ambos"
                 },
                 "downloadImage": "Descargar mapa como PNG",
@@ -168,15 +170,6 @@
                 "shareLinkCopied": "Enlace copiado al portapapeles.",
                 "shareLinkCopyFailed": "No se pudo copiar el enlace. Puedes seleccionarlo y copiarlo manualmente.",
                 "finalModeNote": "Solo se muestran las regiones finales; las bonificaciones usan las asignaciones finales.",
-                "cityTypes": {
-                    "small-town": "Ciudad pequeña",
-                    "midsize-town": "Ciudad mediana",
-                    "big-town": "Pueblo",
-                    "big-city": "Ciudad grande",
-                    "mega-city": "Mega ciudad",
-                    "trade-hub": "Polo comercial",
-                    "capital": "Aporte"
-                },
                 "coordinates": "Coordenadas: X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Acceder a la revisión",
@@ -2046,7 +2039,6 @@
         "playModes": "Reproducir modos",
         "pauseModePlayback": "Pausar reproducción",
         "resumeModePlayback": "Reanudar reproducción",
-        "stopModePlayback": "Detener reproducción",
         "allianceName": "Nombre de la alianza",
         "allianceNameOptional": "Nombre de la alianza (opcional)",
         "allianceSaveFailed": "No se ha podido guardar la alianza.",
@@ -2094,8 +2086,6 @@
         "sharedMapUnavailableStatus": "Enlace para compartir no disponible",
         "signInTitle": "Inicia sesión en tu cuenta de mapas",
         "title": "Mapa del juego",
-        "useAccountMap": "Descartar el mapa local y usar el mapa de la cuenta",
-        "useLocalMap": "Sustituir el mapa de la cuenta por el mapa local",
         "validation": {
             "duplicate_name": "Los nombres de las alianzas deben ser únicos.",
             "duplicate_tag": "Las etiquetas de la alianza deben ser únicas.",

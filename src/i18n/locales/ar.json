@@ -158,6 +158,8 @@
                     "label": "وضع التعيين على الخريطة",
                     "initial": "الأولي",
                     "final": "النهائي",
+                    "startName": "البداية",
+                    "endName": "النهاية",
                     "both": "كلاهما"
                 },
                 "downloadImage": "تنزيل الخريطة بصيغة PNG",
@@ -168,15 +170,6 @@
                 "shareLinkCopied": "تم نسخ الرابط إلى الحافظة.",
                 "shareLinkCopyFailed": "تعذّر نسخ الرابط. يمكنك تحديده ونسخه يدويًا.",
                 "finalModeNote": "تُعرض المناطق النهائية فقط؛ وتُحتسب التعزيزات وفق التعيينات النهائية.",
-                "cityTypes": {
-                    "small-town": "بلدة",
-                    "midsize-town": "بلدة متوسطة الحجم",
-                    "big-town": "مدينة كبيرة",
-                    "big-city": "مدينة كبيرة",
-                    "mega-city": "إحدى المدن الكبرى",
-                    "trade-hub": "مركز التجارة",
-                    "capital": "رأس المال"
-                },
                 "coordinates": "الإحداثيات: س {{x}}، ص {{y}}"
             },
             "reviewAccess": "التحقق من صلاحية الوصول",
@@ -2062,7 +2055,6 @@
         "playModes": "تشغيل الأوضاع",
         "pauseModePlayback": "إيقاف التشغيل مؤقتًا",
         "resumeModePlayback": "استئناف التشغيل",
-        "stopModePlayback": "إيقاف التشغيل",
         "editAlliance": "تعديل {{name}}",
         "addAllianceTitle": "إضافة تحالف",
         "editAllianceTitle": "تعديل التحالف",
@@ -2112,8 +2104,6 @@
         "mapSyncKeepAccount": "الاحتفاظ بخريطة الحساب",
         "mapSyncDiscardWarning": "ستُحذف النسخة غير المختارة نهائيًا.",
         "mapSyncBeforeCreate": "عالج مزامنة خريطة الجهاز والحساب قبل إنشاء خريطة أخرى.",
-        "useAccountMap": "احذف الخريطة المحلية واستخدم خريطة الحساب",
-        "useLocalMap": "استبدل خريطة الحساب بالخريطة المحلية",
         "mapSyncingTitle": "جارٍ حفظ خريطتك المحلية في حسابك",
         "mapSyncingDescription": "تتم مزامنة بيانات خريطتك. أبقِ هذه الصفحة مفتوحة حتى تكتمل العملية.",
         "mapSyncFailedTitle": "لم تكتمل مزامنة الخريطة",

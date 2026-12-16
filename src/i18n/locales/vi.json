@@ -166,6 +166,8 @@
                     "label": "Chế độ phân công trên bản đồ",
                     "initial": "Ban đầu",
                     "final": "Cuối cùng",
+                    "startName": "Bắt đầu",
+                    "endName": "Kết thúc",
                     "both": "Cả hai"
                 },
                 "downloadImage": "Tải bản đồ dưới dạng PNG",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "Đã sao chép liên kết vào bảng nhớ tạm.",
                 "shareLinkCopyFailed": "Không thể sao chép liên kết. Bạn có thể chọn và sao chép thủ công.",
                 "finalModeNote": "Chỉ hiển thị các khu vực cuối cùng; buff được tính theo phân công cuối cùng.",
-                "cityTypes": {
-                    "small-town": "Thị trấn nhỏ",
-                    "midsize-town": "Thị trấn vừa",
-                    "big-town": "Thị trấn lớn",
-                    "big-city": "Thành phố lớn",
-                    "mega-city": "Siêu đô thị",
-                    "trade-hub": "Trung tâm thương mại",
-                    "capital": "Thủ đô"
-                },
                 "coordinates": "Tọa độ: X {{x}}, Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "Phát lần lượt các chế độ",
         "pauseModePlayback": "Tạm dừng phát",
         "resumeModePlayback": "Tiếp tục phát",
-        "stopModePlayback": "Dừng phát",
         "allianceName": "Tên liên minh",
         "allianceNameOptional": "Tên liên minh (không bắt buộc)",
         "allianceSaveFailed": "Không thể lưu liên minh.",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "Liên kết chia sẻ không khả dụng",
         "signInTitle": "Đăng nhập vào tài khoản bản đồ",
         "title": "Bản đồ trò chơi",
-        "useAccountMap": "Bỏ bản đồ trên thiết bị và dùng bản đồ tài khoản",
-        "useLocalMap": "Thay bản đồ tài khoản bằng bản đồ trên thiết bị",
         "validation": {
             "duplicate_name": "Tên liên minh phải là duy nhất.",
             "duplicate_tag": "Thẻ liên minh phải là duy nhất.",

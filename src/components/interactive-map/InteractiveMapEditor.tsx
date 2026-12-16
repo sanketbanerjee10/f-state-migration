@@ -717,7 +717,7 @@ export function InteractiveMapEditor({
       {
         id: 'initial',
         kind: 'initial',
-        name: t('pages.leadership.map.assignmentModes.initial'),
+        name: t('pages.leadership.map.assignmentModes.startName'),
         patternId: DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN,
         startDate: null,
         endDate: null,
@@ -726,7 +726,7 @@ export function InteractiveMapEditor({
       {
         id: 'final',
         kind: 'final',
-        name: t('pages.leadership.map.assignmentModes.final'),
+        name: t('pages.leadership.map.assignmentModes.endName'),
         patternId: DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN,
         startDate: null,
         endDate: null,

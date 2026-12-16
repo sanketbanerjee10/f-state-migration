@@ -158,6 +158,8 @@
                     "label": "Mode d’attribution sur la carte",
                     "initial": "Initial",
                     "final": "Final",
+                    "startName": "Début",
+                    "endName": "Fin",
                     "both": "Les deux"
                 },
                 "downloadImage": "Télécharger la carte au format PNG",
@@ -168,15 +170,6 @@
                 "shareLinkCopied": "Lien copié dans le presse-papiers.",
                 "shareLinkCopyFailed": "Impossible de copier le lien. Vous pouvez le sélectionner et le copier manuellement.",
                 "finalModeNote": "Seules les régions finales sont affichées ; les bonus utilisent les affectations finales.",
-                "cityTypes": {
-                    "small-town": "Petite ville",
-                    "midsize-town": "Ville de taille moyenne",
-                    "big-town": "LA GRANDE VILLE",
-                    "big-city": "Grande ville",
-                    "mega-city": "Mégapole",
-                    "trade-hub": "Centre d’échanges",
-                    "capital": "Fonds propres"
-                },
                 "coordinates": "Coordonnées : X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Accéder à l’examen",
@@ -2046,7 +2039,6 @@
         "playModes": "Lire les modes",
         "pauseModePlayback": "Mettre la lecture en pause",
         "resumeModePlayback": "Reprendre la lecture",
-        "stopModePlayback": "Arrêter la lecture",
         "allianceName": "Nom de l’alliance",
         "allianceNameOptional": "Nom de l’alliance (facultatif)",
         "allianceSaveFailed": "L’alliance n’a pas pu être enregistrée.",
@@ -2094,8 +2086,6 @@
         "sharedMapUnavailableStatus": "Lien de partage indisponible",
         "signInTitle": "Connectez-vous à votre compte de carte",
         "title": "Carte du jeu",
-        "useAccountMap": "Supprimer la carte locale et utiliser la carte du compte",
-        "useLocalMap": "Remplacer la carte du compte par la carte locale",
         "validation": {
             "duplicate_name": "Les noms d'alliance doivent être uniques.",
             "duplicate_tag": "Les tags d'alliance doivent être uniques.",

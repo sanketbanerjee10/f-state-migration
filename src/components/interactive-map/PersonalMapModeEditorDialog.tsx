@@ -332,23 +332,25 @@ export function PersonalMapModeEditorDialog({
           <DialogDescription>{t('personalMap.modeManager.editorDescription')}</DialogDescription>
         </DialogHeader>
         <form className="personal-map-mode-editor-form" onSubmit={(event) => { void submitMode(event); }}>
-          <label>
-            <span>{t('personalMap.modeManager.name')}</span>
-            <Input
-              autoFocus
-              maxLength={32}
-              value={modeName}
-              onChange={(event) => {
-                setModeName(event.currentTarget.value);
-                setFormError(null);
-              }}
-              aria-describedby="personal-map-mode-name-hint"
-              required
-            />
-            <small id="personal-map-mode-name-hint">
-              {t('personalMap.modeManager.nameHint')}
-            </small>
-          </label>
+          {(!editingMode || editingMode.kind === 'custom') && (
+            <label>
+              <span>{t('personalMap.modeManager.name')}</span>
+              <Input
+                autoFocus
+                maxLength={32}
+                value={modeName}
+                onChange={(event) => {
+                  setModeName(event.currentTarget.value);
+                  setFormError(null);
+                }}
+                aria-describedby="personal-map-mode-name-hint"
+                required
+              />
+              <small id="personal-map-mode-name-hint">
+                {t('personalMap.modeManager.nameHint')}
+              </small>
+            </label>
+          )}
           <>
             <div className="personal-map-mode-editor-pattern-label">
               {t('personalMap.modeManager.pattern')}
@@ -383,12 +385,10 @@ export function PersonalMapModeEditorDialog({
                     type="button"
                     key={pattern}
                     className={`personal-map-mode-pattern-option${patternId === pattern ? ' selected' : ''}`}
-                    aria-label={pattern === 'pattern-00'
-                      ? getPatternName(pattern, t)
-                      : t('personalMap.modeManager.patternOption', {
-                        number: getPatternNumber(pattern),
-                        name: getPatternName(pattern, t),
-                      })}
+                    aria-label={t('personalMap.modeManager.patternOption', {
+                      number: getPatternNumber(pattern),
+                      name: getPatternName(pattern, t),
+                    })}
                     aria-pressed={patternId === pattern}
                     onClick={() => {
                       setPatternId(pattern);

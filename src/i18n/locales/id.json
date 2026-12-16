@@ -166,6 +166,8 @@
                     "label": "Mode penetapan peta",
                     "initial": "Awal",
                     "final": "Akhir",
+                    "startName": "Mulai",
+                    "endName": "Akhir",
                     "both": "Keduanya"
                 },
                 "downloadImage": "Unduh peta sebagai PNG",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "Tautan disalin ke papan klip.",
                 "shareLinkCopyFailed": "Tautan tidak dapat disalin. Anda dapat memilih dan menyalinnya secara manual.",
                 "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
-                "cityTypes": {
-                    "small-town": "Kota Kecil",
-                    "midsize-town": "Kota Menengah",
-                    "big-town": "Kota Besar",
-                    "big-city": "Metropolitan",
-                    "mega-city": "Kota Mega",
-                    "trade-hub": "Pusat Perdagangan",
-                    "capital": "Ibu Kota"
-                },
                 "coordinates": "Koordinat: X {{x}}, Y {{y}}"
             }
         },
@@ -2050,7 +2043,6 @@
         "playModes": "Putar mode",
         "pauseModePlayback": "Jeda pemutaran",
         "resumeModePlayback": "Lanjutkan pemutaran",
-        "stopModePlayback": "Hentikan pemutaran",
         "allianceName": "Nama aliansi",
         "allianceNameOptional": "Nama aliansi (opsional)",
         "allianceSaveFailed": "Aliansi tidak dapat disimpan.",
@@ -2098,8 +2090,6 @@
         "sharedMapUnavailableStatus": "Tautan berbagi tidak tersedia",
         "signInTitle": "Masuk ke akun peta Anda",
         "title": "Peta Game",
-        "useAccountMap": "Buang peta lokal dan gunakan peta akun",
-        "useLocalMap": "Ganti peta akun dengan peta lokal",
         "validation": {
             "duplicate_name": "Nama aliansi harus unik.",
             "duplicate_tag": "Tag aliansi harus unik.",

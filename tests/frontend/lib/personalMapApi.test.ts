@@ -46,7 +46,38 @@ describe('createPersonalMapRegistrationData', () => {
       alliances: [{ tag: 'NORTH', name: 'North', color: '#123456' }],
       initialAssignments: [{ regionId: 'region-001', allianceTag: 'NORTH' }],
       finalAssignments: [],
+      customModes: [],
     });
+  });
+
+  it('includes custom stage metadata and assignments in account registration data', () => {
+    expect(createPersonalMapRegistrationData({
+      exists: true,
+      alliances: [{ id: 'local-id', tag: 'NORTH', name: 'North', color: '#123456' }],
+      modes: [
+        mode('initial'),
+        {
+          ...mode('final'),
+          id: 'custom-id',
+          kind: 'custom',
+          name: 'Spring',
+          patternId: 'pattern-03',
+          startDate: '2027-03-01',
+          endDate: '2027-03-31',
+          order: 1,
+          assignments: [{ regionId: 'region-003', allianceId: 'local-id' }],
+        },
+        mode('final'),
+      ],
+      shareToken: null,
+      passwordProtected: false,
+    }).customModes).toEqual([{
+      name: 'Spring',
+      patternId: 'pattern-03',
+      startDate: '2027-03-01',
+      endDate: '2027-03-31',
+      assignments: [{ regionId: 'region-003', allianceTag: 'NORTH' }],
+    }]);
   });
 });
 
@@ -64,7 +95,7 @@ describe('getPersonalMapAllianceTag', () => {
 });
 
 describe('parsePersonalMapResponse', () => {
-  it('accepts a saved mode with no representation pattern', () => {
+  it('migrates a saved mode with no representation pattern to Solid', () => {
     const plainMode = { ...mode('initial'), patternId: 'pattern-00' as const };
     expect(parsePersonalMapResponse({
       exists: true,
@@ -75,7 +106,25 @@ describe('parsePersonalMapResponse', () => {
     })).toMatchObject({
       exists: true,
       modes: expect.arrayContaining([
-        expect.objectContaining({ patternId: 'pattern-00' }),
+        expect.objectContaining({ kind: 'initial', patternId: 'pattern-01' }),
+      ]),
+    });
+  });
+
+  it('migrates a legacy no-pattern mode to an unused pattern if Solid is already used', () => {
+    const legacyMode = { ...mode('final'), patternId: 'pattern-00' as const };
+    const solidMode = { ...mode('initial'), patternId: 'pattern-01' as const };
+    expect(parsePersonalMapResponse({
+      exists: true,
+      alliances: [],
+      modes: [solidMode, legacyMode],
+      shareToken: null,
+      passwordProtected: false,
+    })).toMatchObject({
+      exists: true,
+      modes: expect.arrayContaining([
+        expect.objectContaining({ kind: 'final', patternId: 'pattern-02' }),
+        expect.objectContaining({ kind: 'initial', patternId: 'pattern-01' }),
       ]),
     });
   });

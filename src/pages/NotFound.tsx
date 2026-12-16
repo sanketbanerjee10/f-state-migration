@@ -85,7 +85,7 @@ export default function NotFound() {
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>
-          <Link href="/map" className="not-found-destination">
+          <Link href="/map/editor" className="not-found-destination">
             <span className="not-found-destination-icon"><Map size={18} /></span>
             <span className="not-found-destination-copy">
               <strong>Map editor</strong>

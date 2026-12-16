@@ -78,6 +78,7 @@ interface MapStageControlProps {
 
 interface StageModeItemProps {
   mode: MapStageMode;
+  displayName: string;
   selected: boolean;
   compare: boolean;
   included: boolean;
@@ -128,6 +129,7 @@ export function PatternDot({
 }
 function StageModeItem({
   mode,
+  displayName,
   selected,
   compare,
   included,
@@ -185,9 +187,9 @@ function StageModeItem({
         aria-selected={mobile ? undefined : selected}
         aria-checked={mobile ? selected : undefined}
         aria-describedby={descriptionIds}
-        aria-label={mobile ? undefined : mode.name}
+        aria-label={mobile ? undefined : displayName}
         tabIndex={tabIndex}
-        title={!selected && dateSummary ? `${mode.name} · ${dateSummary}` : mode.name}
+        title={!selected && dateSummary ? `${displayName} · ${dateSummary}` : displayName}
         onClick={onSelect}
         onFocus={onFocus}
         onDoubleClick={(event) => onDoubleClick(event.currentTarget)}
@@ -196,7 +198,7 @@ function StageModeItem({
       >
         <PatternDot patternId={mode.patternId} />
         <span className="map-stage-tab-copy">
-          <span className="map-stage-tab-name">{mode.name}</span>
+          <span className="map-stage-tab-name">{displayName}</span>
           {dateSummary && (
             <span className="map-stage-tab-date">{dateSummary}</span>
           )}
@@ -245,6 +247,21 @@ export function MapStageControl({
   const visibleModes = optimisticModes ?? persistedModes;
   const initialMode = visibleModes.find((mode) => mode.kind === 'initial') ?? visibleModes[0];
   const finalMode = visibleModes.find((mode) => mode.kind === 'final') ?? visibleModes.at(-1);
+  const getModeDisplayName = (mode: MapStageMode) => {
+    if (
+      mode.kind === 'initial'
+      && [t('pages.leadership.map.assignmentModes.initial'), 'Initial'].includes(mode.name)
+    ) {
+      return t('pages.leadership.map.assignmentModes.startName');
+    }
+    if (
+      mode.kind === 'final'
+      && [t('pages.leadership.map.assignmentModes.final'), 'Final'].includes(mode.name)
+    ) {
+      return t('pages.leadership.map.assignmentModes.endName');
+    }
+    return mode.name;
+  };
   const customModes = visibleModes.filter((mode) => mode.kind === 'custom');
   const focusedModeId = selectedModeId ?? initialMode?.id ?? '';
   const [lastFocusedModeId, setLastFocusedModeId] = useState(focusedModeId);
@@ -651,6 +668,7 @@ export function MapStageControl({
                 <StageModeItem
                   key={mode.id}
                   mode={mode}
+                  displayName={getModeDisplayName(mode)}
                   selected={!compare && selectedModeId === mode.id}
                   compare={compare}
                   included={compare && (mode.kind === 'initial' || mode.kind === 'final')}
@@ -685,6 +703,7 @@ export function MapStageControl({
             <StageModeItem
               key={mode.id}
               mode={mode}
+              displayName={getModeDisplayName(mode)}
               selected={!compare && selectedModeId === mode.id}
               compare={compare}
               included={compare && (mode.kind === 'initial' || mode.kind === 'final')}
@@ -714,9 +733,10 @@ export function MapStageControl({
     </DndContext>
   );
 
+  const selectedMode = visibleModes.find((mode) => mode.id === selectedModeId) ?? initialMode;
   const currentStageName = compare
     ? t('personalMap.stageControl.compare')
-    : visibleModes.find((mode) => mode.id === selectedModeId)?.name ?? initialMode?.name ?? '';
+    : selectedMode ? getModeDisplayName(selectedMode) : '';
   const currentStagePattern = compare
     ? null
     : visibleModes.find((mode) => mode.id === selectedModeId)?.patternId ?? initialMode?.patternId;
@@ -726,10 +746,10 @@ export function MapStageControl({
       aria-label={t('personalMap.stageControl.compareLegend')}
     >
       <PatternDot patternId={initialMode.patternId} label={t('personalMap.stageControl.initialPattern')} />
-      <span>{t('pages.leadership.map.assignmentModes.initial')}</span>
+      <span>{getModeDisplayName(initialMode)}</span>
       <span aria-hidden="true">·</span>
       <PatternDot patternId={finalMode.patternId} label={t('personalMap.stageControl.finalPattern')} />
-      <span>{t('pages.leadership.map.assignmentModes.final')}</span>
+      <span>{getModeDisplayName(finalMode)}</span>
     </div>
   );
 

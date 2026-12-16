@@ -166,6 +166,8 @@
                     "label": "マップの割り当てモード",
                     "initial": "初期",
                     "final": "最終",
+                    "startName": "開始",
+                    "endName": "終了",
                     "both": "両方"
                 },
                 "downloadImage": "地図をPNGでダウンロード",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "リンクをクリップボードにコピーしました。",
                 "shareLinkCopyFailed": "リンクをコピーできませんでした。リンクを選択して手動でコピーできます。",
                 "finalModeNote": "最終地域のみ表示されます。バフは最終割り当てに基づきます。",
-                "cityTypes": {
-                    "small-town": "小さな町",
-                    "midsize-town": "中型町",
-                    "big-town": "大都市",
-                    "big-city": "大都市",
-                    "mega-city": "メガシティ",
-                    "trade-hub": "貿易枢纽",
-                    "capital": "資本"
-                },
                 "coordinates": "座標：X {{x}}、Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "モードを再生",
         "pauseModePlayback": "再生を一時停止",
         "resumeModePlayback": "再生を再開",
-        "stopModePlayback": "再生を停止",
         "allianceName": "同盟名",
         "allianceNameOptional": "同盟名（任意）",
         "allianceSaveFailed": "同盟を保存できませんでした。",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "共有リンクが利用できません",
         "signInTitle": "マップアカウントにサインインする",
         "title": "ゲームマップ",
-        "useAccountMap": "ローカルマップを破棄してアカウントマップを使用する",
-        "useLocalMap": "アカウントマップをローカルマップに置き換える",
         "validation": {
             "duplicate_name": "同盟名は固有のものでなければなりません。",
             "duplicate_tag": "同盟タグは固有のものでなければなりません。",

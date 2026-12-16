@@ -11,7 +11,13 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 (globalThis as typeof globalThis & { React?: typeof React }).React = React;
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
+  useTranslation: () => ({
+    t: (key: string) => ({
+      'pages.leadership.map.assignmentModes.startName': 'Start',
+      'pages.leadership.map.assignmentModes.endName': 'End',
+    }[key] ?? key),
+    i18n: { language: 'en' },
+  }),
 }));
 
 const modes: MapStageMode[] = [
@@ -141,7 +147,7 @@ describe('MapStageControl', () => {
     });
 
     const tabs = [...container.querySelectorAll('[role="tab"]')];
-    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Initial', 'Spring', 'Final']);
+    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Start', 'Spring', 'End']);
     expect(container.querySelector('.map-stage-add')).toBeNull();
     expect(container.querySelector('.map-stage-options')).toBeNull();
 
@@ -166,6 +172,37 @@ describe('MapStageControl', () => {
       );
     });
     expect(container.querySelector('.map-stage-compare .map-stage-switch-thumb')).toBeNull();
+  });
+
+  it('shows edited names for built-in stages instead of their translated defaults', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    const renamedModes = modes.map((mode) => ({
+      ...mode,
+      name: mode.kind === 'initial'
+        ? 'Opening'
+        : mode.kind === 'final'
+          ? 'Closing'
+          : mode.name,
+    }));
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={renamedModes}
+          selectedModeId="custom"
+          compare={false}
+          canManage={false}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Opening', 'Spring', 'Closing']);
   });
 
   it('keeps stage date ranges visible regardless of selection on desktop and mobile', () => {

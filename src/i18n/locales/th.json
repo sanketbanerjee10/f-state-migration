@@ -166,6 +166,8 @@
                     "label": "โหมดการกำหนดพื้นที่บนแผนที่",
                     "initial": "เริ่มต้น",
                     "final": "สุดท้าย",
+                    "startName": "เริ่ม",
+                    "endName": "สิ้นสุด",
                     "both": "ทั้งสอง"
                 },
                 "downloadImage": "ดาวน์โหลดแผนที่เป็น PNG",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว",
                 "shareLinkCopyFailed": "คัดลอกลิงก์ไม่ได้ คุณสามารถเลือกและคัดลอกลิงก์ด้วยตนเองได้",
                 "finalModeNote": "แสดงเฉพาะพื้นที่ขั้นสุดท้าย โดยโบนัสจะคำนวณจากการกำหนดขั้นสุดท้าย",
-                "cityTypes": {
-                    "small-town": "เมืองเล็ก",
-                    "midsize-town": "เมืองขนาดกลาง",
-                    "big-town": "เมืองใหญ่",
-                    "big-city": "นคร",
-                    "mega-city": "มหานคร",
-                    "trade-hub": "ศูนย์กลางการค้า",
-                    "capital": "เมืองหลวง"
-                },
                 "coordinates": "พิกัด: X {{x}}, Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "เล่นแต่ละโหมด",
         "pauseModePlayback": "หยุดเล่นชั่วคราว",
         "resumeModePlayback": "เล่นต่อ",
-        "stopModePlayback": "หยุดการเล่น",
         "allianceName": "ชื่อพันธมิตร",
         "allianceNameOptional": "ชื่อพันธมิตร (ไม่บังคับ)",
         "allianceSaveFailed": "บันทึกพันธมิตรไม่สำเร็จ",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "ลิงก์แชร์ใช้ไม่ได้",
         "signInTitle": "ลงชื่อเข้าใช้บัญชีแผนที่",
         "title": "แผนที่เกม",
-        "useAccountMap": "ทิ้งแผนที่ในอุปกรณ์และใช้แผนที่จากบัญชี",
-        "useLocalMap": "แทนที่แผนที่ในบัญชีด้วยแผนที่ในอุปกรณ์",
         "validation": {
             "duplicate_name": "ชื่อพันธมิตรต้องไม่ซ้ำกัน",
             "duplicate_tag": "แท็กพันธมิตรต้องไม่ซ้ำกัน",

@@ -7100,10 +7100,6 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   height: 12px;
 }
 
-.personal-map-mode-pattern-00 {
-  background-image: none;
-}
-
 .map-stage-mobile-option .personal-map-mode-pattern-preview.map-stage-pattern-dot,
 .map-stage-mobile-trigger .personal-map-mode-pattern-preview.map-stage-pattern-dot {
   flex-basis: 22px;
@@ -7792,6 +7788,185 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   height: 100dvh;
   overflow: hidden;
   background: #0b1118;
+}
+
+.map-lookup-page {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(35, 62, 87, 0.3), transparent 55%),
+    #0b1118;
+}
+
+.map-lookup-empty-display {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.72;
+  background-image:
+    linear-gradient(rgba(131, 167, 199, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(131, 167, 199, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.map-lookup-empty-display::before,
+.map-lookup-empty-display::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 780px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(128, 164, 196, 0.09);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.map-lookup-empty-display::after {
+  width: min(54vw, 540px);
+}
+
+.map-lookup-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 24% 31%, rgba(143, 180, 213, 0.32) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 68%, rgba(143, 180, 213, 0.26) 0 2px, transparent 3px),
+    radial-gradient(circle at 69% 25%, rgba(143, 180, 213, 0.2) 0 2px, transparent 3px);
+}
+
+.map-lookup-scan-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(111, 157, 197, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map-lookup-scan-ring-outer {
+  width: min(42vw, 420px);
+}
+
+.map-lookup-scan-ring-inner {
+  width: min(22vw, 220px);
+}
+
+.map-lookup-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(143, 180, 213, 0.24);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map-lookup-crosshair::before,
+.map-lookup-crosshair::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: rgba(143, 180, 213, 0.24);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.map-lookup-crosshair::before {
+  width: 34px;
+  height: 1px;
+}
+
+.map-lookup-crosshair::after {
+  width: 1px;
+  height: 34px;
+}
+
+.map-lookup-dialog-overlay {
+  background: rgba(4, 9, 14, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+.map-lookup-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-width: 420px;
+  gap: 20px;
+  border: 1px solid rgba(166, 194, 222, 0.2);
+  border-radius: 14px;
+  padding: 28px;
+  color: #e7eef6;
+  background: rgba(17, 28, 39, 0.98);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.map-lookup-dialog-header {
+  gap: 9px;
+}
+
+.map-lookup-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 5px;
+  place-items: center;
+  border: 1px solid rgba(104, 160, 211, 0.28);
+  border-radius: 11px;
+  color: #a9c9e8;
+  background: rgba(66, 113, 157, 0.17);
+}
+
+.map-lookup-dialog h2 {
+  margin: 0;
+  color: #e7eef6;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.map-lookup-dialog-header p {
+  margin: 0;
+  color: #aebdcb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.map-lookup-form {
+  display: grid;
+  gap: 10px;
+}
+
+.map-lookup-form label {
+  color: #dce7f2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.map-lookup-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgba(166, 194, 222, 0.24);
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: #e3edf6;
+  background: #0c141c;
+  font: inherit;
+  font-size: 14px;
+}
+
+.map-lookup-form input:focus-visible {
+  outline: 2px solid #78a9e2;
+  outline-offset: 2px;
+}
+
+.map-lookup-form input::placeholder {
+  color: #8293a3;
+}
+
+.map-lookup-form .button {
+  min-height: 42px;
+  margin-top: 2px;
 }
 
 .shared-map-password-page {

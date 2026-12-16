@@ -166,6 +166,8 @@
                     "label": "Modo de atribuição no mapa",
                     "initial": "Inicial",
                     "final": "Final",
+                    "startName": "Início",
+                    "endName": "Fim",
                     "both": "Ambos"
                 },
                 "downloadImage": "Baixar mapa como PNG",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "Link copiado para a área de transferência.",
                 "shareLinkCopyFailed": "Não foi possível copiar o link. Você pode selecioná-lo e copiá-lo manualmente.",
                 "finalModeNote": "Apenas as regiões finais são exibidas; os bônus usam as atribuições finais.",
-                "cityTypes": {
-                    "small-town": "Cidade pequena",
-                    "midsize-town": "Cidade média",
-                    "big-town": "Cidade grande",
-                    "big-city": "Metrópole",
-                    "mega-city": "Megacidade",
-                    "trade-hub": "Centro comercial",
-                    "capital": "Capital"
-                },
                 "coordinates": "Coordenadas: X {{x}}, Y {{y}}"
             }
         },
@@ -2129,7 +2122,6 @@
         "playModes": "Reproduzir modos",
         "pauseModePlayback": "Pausar reprodução",
         "resumeModePlayback": "Retomar reprodução",
-        "stopModePlayback": "Parar reprodução",
         "allianceName": "Nome da aliança",
         "allianceNameOptional": "Nome da aliança (opcional)",
         "allianceSaveFailed": "Não foi possível salvar a aliança.",
@@ -2177,8 +2169,6 @@
         "sharedMapUnavailableStatus": "Link de compartilhamento indisponível",
         "signInTitle": "Entre na sua conta do mapa",
         "title": "Mapa do jogo",
-        "useAccountMap": "Descartar mapa local e usar o da conta",
-        "useLocalMap": "Substituir o mapa da conta pelo mapa local",
         "defaultMapName": "Meu mapa",
         "selectMap": "Selecionar um mapa",
         "noMaps": "Nenhum mapa ainda",

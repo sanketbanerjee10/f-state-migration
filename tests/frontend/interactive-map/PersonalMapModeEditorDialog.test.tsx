@@ -131,35 +131,24 @@ describe('personal map mode editor dialog', () => {
       onEditorRequestHandled,
     });
 
+    expect(document.body.querySelector('.personal-map-mode-editor-form label input')).toBeNull();
     expect(document.body.querySelector('.personal-map-mode-pattern-slider')).not.toBeNull();
     expect(document.body.querySelector('.personal-map-mode-editor-date-range__trigger')).not.toBeNull();
-    expect(document.body.querySelectorAll('.personal-map-mode-pattern-option')).toHaveLength(10);
+    expect(document.body.querySelectorAll('.personal-map-mode-pattern-option')).toHaveLength(9);
     expect(document.body.querySelector('.personal-map-mode-pattern-01')).toBeNull();
     expect(document.body.querySelector('.personal-map-mode-pattern-02')).not.toBeNull();
     expect(onEditorRequestHandled).toHaveBeenCalledOnce();
   });
 
-  it('creates a stage with no representation pattern', async () => {
-    const onCreateMode = vi.fn().mockResolvedValue(modes[0]);
-    renderEditor({ requestId: 5 }, modes, { onCreateMode });
-    const input = document.body.querySelector<HTMLInputElement>('.personal-map-mode-editor-form input')!;
-    setInputValue(input, 'Plain');
+  it('does not offer a duplicate plain representation pattern', () => {
+    const defaultModes = [
+      { ...modes[0], patternId: 'pattern-05' as const },
+      { ...modes[1], patternId: 'pattern-01' as const },
+    ];
+    renderEditor({ requestId: 5 }, defaultModes);
 
-    act(() => {
-      document.body.querySelector<HTMLSpanElement>('.personal-map-mode-pattern-preview.personal-map-mode-pattern-00')
-        ?.click();
-    });
-    await act(async () => {
-      document.body.querySelector<HTMLButtonElement>('.personal-map-mode-editor-form button[type="submit"]')?.click();
-      await Promise.resolve();
-    });
-
-    expect(onCreateMode).toHaveBeenCalledWith({
-      name: 'Plain',
-      patternId: 'pattern-00',
-      startDate: null,
-      endDate: null,
-    });
+    expect(document.body.querySelector('.personal-map-mode-pattern-00')).toBeNull();
+    expect(document.body.querySelector('.personal-map-mode-pattern-01')).toBeNull();
   });
 
   it('uses the existing calendar to save a selected date range', async () => {

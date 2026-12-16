@@ -166,6 +166,8 @@
                     "label": "지도 배정 모드",
                     "initial": "초기",
                     "final": "최종",
+                    "startName": "시작",
+                    "endName": "끝",
                     "both": "모두"
                 },
                 "downloadImage": "지도를 PNG로 다운로드",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "링크가 클립보드에 복사되었습니다.",
                 "shareLinkCopyFailed": "링크를 복사할 수 없습니다. 링크를 선택해 직접 복사할 수 있습니다.",
                 "finalModeNote": "최종 지역만 표시되며, 버프는 최종 배정을 기준으로 합니다.",
-                "cityTypes": {
-                    "small-town": "작은 도시",
-                    "midsize-town": "중간 크기의 도시",
-                    "big-town": "큰 도시",
-                    "big-city": "큰 도시",
-                    "mega-city": "메가시티",
-                    "trade-hub": "트레이드 허브",
-                    "capital": "자본"
-                },
                 "coordinates": "좌표: X {{x}}, Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "모드 재생",
         "pauseModePlayback": "재생 일시정지",
         "resumeModePlayback": "재생 재개",
-        "stopModePlayback": "재생 중지",
         "allianceName": "동맹 이름",
         "allianceNameOptional": "동맹 이름 (선택 사항)",
         "allianceSaveFailed": "동맹을 저장할 수 없습니다.",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "공유 링크를 사용할 수 없습니다",
         "signInTitle": "지도 계정에 로그인",
         "title": "게임 지도",
-        "useAccountMap": "기기 지도를 버리고 계정 지도 사용",
-        "useLocalMap": "계정 지도를 기기 지도로 대체",
         "validation": {
             "duplicate_name": "동맹 이름은 중복될 수 없습니다.",
             "duplicate_tag": "동맹 태그는 중복될 수 없습니다.",

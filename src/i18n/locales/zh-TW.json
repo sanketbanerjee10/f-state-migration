@@ -169,6 +169,8 @@
                     "label": "地圖分配模式",
                     "initial": "初始",
                     "final": "最終",
+                    "startName": "開始",
+                    "endName": "結束",
                     "both": "兩者"
                 },
                 "downloadImage": "下載 PNG 格式地圖",
@@ -179,15 +181,6 @@
                 "shareLinkCopied": "連結已複製到剪貼簿。",
                 "shareLinkCopyFailed": "無法複製連結。你可以選取連結並手動複製。",
                 "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
-                "cityTypes": {
-                    "small-town": "小鎮",
-                    "midsize-town": "中型城鎮",
-                    "big-town": "大型城鎮",
-                    "big-city": "大城市",
-                    "mega-city": "特大城市",
-                    "trade-hub": "貿易中心",
-                    "capital": "首都"
-                },
                 "coordinates": "座標：X {{x}}，Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "依序播放模式",
         "pauseModePlayback": "暫停播放",
         "resumeModePlayback": "繼續播放",
-        "stopModePlayback": "停止播放",
         "allianceName": "聯盟名稱",
         "allianceNameOptional": "聯盟名稱（選填）",
         "allianceSaveFailed": "無法儲存聯盟。",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "分享連結無法使用",
         "signInTitle": "登入地圖帳戶",
         "title": "遊戲地圖",
-        "useAccountMap": "捨棄本機地圖並使用帳戶地圖",
-        "useLocalMap": "以本機地圖取代帳戶地圖",
         "validation": {
             "duplicate_name": "聯盟名稱不得重複。",
             "duplicate_tag": "聯盟標籤不得重複。",

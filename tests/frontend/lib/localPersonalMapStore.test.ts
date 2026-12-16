@@ -30,8 +30,18 @@ describe('local personal map storage', () => {
     const emptyMap = createEmptyLocalPersonalMap();
 
     expect(emptyMap.modes.find(({ kind }) => kind === 'initial')?.patternId).toBe('pattern-05');
-    expect(emptyMap.modes.find(({ kind }) => kind === 'final')?.patternId).toBe('pattern-00');
+    expect(emptyMap.modes.find(({ kind }) => kind === 'final')?.patternId).toBe('pattern-01');
     expect(hasLocalPersonalMapData(emptyMap)).toBe(false);
+    expect(hasLocalPersonalMapData({
+      ...emptyMap,
+      modes: [...emptyMap.modes, {
+        ...emptyMap.modes[1]!,
+        id: 'custom-mode',
+        kind: 'custom' as const,
+        name: 'Spring',
+        order: 2,
+      }],
+    })).toBe(true);
     expect(hasLocalPersonalMapData({
       ...emptyMap,
       modes: emptyMap.modes.map((mode) => mode.kind === 'initial'
@@ -165,14 +175,14 @@ describe('local personal map storage', () => {
     })).toThrow('reserved');
     const renamedInitial = updateLocalPersonalMapMode(map, map.modes[0].id, {
       name: 'Opening',
-      patternId: 'pattern-01',
+      patternId: 'pattern-02',
       startDate: null,
       endDate: null,
     });
     const finalMode = renamedInitial.map.modes.find(({ kind }) => kind === 'final')!;
     const renamedFinal = updateLocalPersonalMapMode(renamedInitial.map, finalMode.id, {
       name: 'Closing',
-      patternId: 'pattern-02',
+      patternId: 'pattern-03',
       startDate: null,
       endDate: null,
     });
@@ -202,8 +212,8 @@ describe('local personal map storage', () => {
     vi.stubGlobal('crypto', { randomUUID: () => `mode-${++id}` });
     let map = createEmptyLocalPersonalMap();
     const patterns = [
-      'pattern-01', 'pattern-02', 'pattern-03', 'pattern-04',
-      'pattern-06', 'pattern-07', 'pattern-08', 'pattern-09',
+      'pattern-02', 'pattern-03', 'pattern-04', 'pattern-06',
+      'pattern-07', 'pattern-08', 'pattern-09', 'pattern-10',
     ] as const satisfies readonly PersonalMapModePatternId[];
     patterns.forEach((patternId, index) => {
       map = createLocalPersonalMapMode(map, {

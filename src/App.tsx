@@ -16,6 +16,9 @@ const LeadershipSettings = lazy(() =>
 const InteractiveMapPage = lazy(() =>
   import('./pages/InteractiveMapPage').then((module) => ({ default: module.InteractiveMapPage })),
 );
+const MapLookupPage = lazy(() =>
+  import('./pages/MapLookupPage').then((module) => ({ default: module.MapLookupPage })),
+);
 const SharedPersonalMapPage = lazy(() =>
   import('./pages/SharedPersonalMapPage').then((module) => ({ default: module.SharedPersonalMapPage })),
 );
@@ -68,7 +71,7 @@ function App() {
           <Route path="/about-565" component={About565} />
           <Route path="/map/editor" component={InteractiveMapPage} />
           <Route path="/map/shared/:token" component={SharedPersonalMapPage} />
-          <Route path="/map" component={InteractiveMapPage} />
+          <Route path="/map" component={MapLookupPage} />
 
           {/* Isolated 565 Zombie Survival entry point */}
           {ThreeStressTestPage && (

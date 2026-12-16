@@ -138,7 +138,7 @@ export function WelcomePage() {
           <span aria-hidden="true">·</span>
           <Link href="/game">Play the game</Link>
           <span aria-hidden="true">·</span>
-          <Link href="/map">Map editor</Link>
+          <Link href="/map/editor">Map editor</Link>
         </div>
         <div>{t('wizard.layout.credit')}</div>
       </footer>

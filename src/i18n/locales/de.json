@@ -158,6 +158,8 @@
                     "label": "Kartenzuweisungsmodus",
                     "initial": "Anfang",
                     "final": "Final",
+                    "startName": "Start",
+                    "endName": "Ende",
                     "both": "Beide"
                 },
                 "downloadImage": "Karte als PNG herunterladen",
@@ -168,15 +170,6 @@
                 "shareLinkCopied": "Link in die Zwischenablage kopiert.",
                 "shareLinkCopyFailed": "Der Link konnte nicht kopiert werden. Du kannst ihn markieren und manuell kopieren.",
                 "finalModeNote": "Es werden nur finale Regionen angezeigt; Boni basieren auf den finalen Zuweisungen.",
-                "cityTypes": {
-                    "small-town": "Kleinstadt",
-                    "midsize-town": "Mittelgroße Stadt",
-                    "big-town": "Großstadt",
-                    "big-city": "Großstadt.",
-                    "mega-city": "Megastadt",
-                    "trade-hub": "Handelszentrum",
-                    "capital": "Kapital"
-                },
                 "coordinates": "Koordinaten: X {{x}}, Y {{y}}"
             },
             "reviewAccess": "Prüfzugriff",
@@ -2062,7 +2055,6 @@
         "playModes": "Modi abspielen",
         "pauseModePlayback": "Wiedergabe pausieren",
         "resumeModePlayback": "Wiedergabe fortsetzen",
-        "stopModePlayback": "Wiedergabe stoppen",
         "editAlliance": "{{name}} bearbeiten",
         "addAllianceTitle": "Allianz hinzufügen",
         "editAllianceTitle": "Allianz bearbeiten",
@@ -2112,8 +2104,6 @@
         "mapSyncKeepAccount": "Kontokarte behalten",
         "mapSyncDiscardWarning": "Die verworfene Version wird endgültig gelöscht.",
         "mapSyncBeforeCreate": "Löse den Synchronisierungskonflikt, bevor du eine weitere Karte erstellst.",
-        "useAccountMap": "Lokale Karte verwerfen und Kontokarte verwenden",
-        "useLocalMap": "Kontokarte durch lokale Karte ersetzen",
         "mapSyncingTitle": "Deine lokale Karte wird in deinem Konto gespeichert",
         "mapSyncingDescription": "Deine Kartendaten werden synchronisiert. Lass diese Seite offen, bis der Vorgang abgeschlossen ist.",
         "mapSyncFailedTitle": "Kartensynchronisierung nicht abgeschlossen",

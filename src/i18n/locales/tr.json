@@ -166,6 +166,8 @@
                     "label": "Harita atama modu",
                     "initial": "Başlangıç",
                     "final": "Son",
+                    "startName": "Başlangıç",
+                    "endName": "Bitiş",
                     "both": "Her ikisi"
                 },
                 "downloadImage": "Haritayı PNG olarak indir",
@@ -176,15 +178,6 @@
                 "shareLinkCopied": "Bağlantı panoya kopyalandı.",
                 "shareLinkCopyFailed": "Bağlantı kopyalanamadı. Bağlantıyı seçip elle kopyalayabilirsiniz.",
                 "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
-                "cityTypes": {
-                    "small-town": "Küçük Kasaba",
-                    "midsize-town": "Orta Ölçekli Kasaba",
-                    "big-town": "Büyük Kasaba",
-                    "big-city": "Büyük Şehir",
-                    "mega-city": "Mega Kent",
-                    "trade-hub": "Ticaret Merkezi",
-                    "capital": "Başkent"
-                },
                 "coordinates": "Koordinatlar: X {{x}}, Y {{y}}"
             }
         },
@@ -2056,7 +2049,6 @@
         "playModes": "Modları oynat",
         "pauseModePlayback": "Oynatmayı duraklat",
         "resumeModePlayback": "Oynatmayı sürdür",
-        "stopModePlayback": "Oynatmayı durdur",
         "allianceName": "İttifak adı",
         "allianceNameOptional": "İttifak adı (isteğe bağlı)",
         "allianceSaveFailed": "İttifak kaydedilemedi.",
@@ -2104,8 +2096,6 @@
         "sharedMapUnavailableStatus": "Paylaşım bağlantısı kullanılamıyor",
         "signInTitle": "Harita hesabınızda oturum açın",
         "title": "Oyun haritası",
-        "useAccountMap": "Yerel haritayı sil ve hesap haritasını kullan",
-        "useLocalMap": "Hesap haritasını yerel haritayla değiştir",
         "validation": {
             "duplicate_name": "İttifak adları benzersiz olmalıdır.",
             "duplicate_tag": "İttifak etiketleri benzersiz olmalıdır.",

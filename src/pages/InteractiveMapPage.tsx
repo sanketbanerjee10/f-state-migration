@@ -573,32 +573,85 @@ function PersonalMapPageContent() {
       normalizePersonalAllianceTag(alliance.tag),
       alliance.id,
     ]));
-    for (const stage of ['initial', 'final'] as const) {
-      const sourceMode = draft.modes.find(({ kind }) => kind === stage);
-      const targetMode = map.modes.find(({ kind }) => kind === stage);
-      if (!sourceMode || !targetMode) {
-        throw new Error(`The map is missing its ${stage} mode.`);
-      }
-      const sourceAssignments = sourceMode.assignments;
-      const assignments = sourceAssignments.flatMap(({ regionId, allianceId }) => {
+    const mapDraftAssignments = (sourceMode: PersonalMapMode): PersonalMapAssignment[] =>
+      sourceMode.assignments.flatMap(({ regionId, allianceId }) => {
         const accountAllianceId = draft.alliances.find((alliance) => alliance.id === allianceId);
         const mappedAllianceId = accountAllianceId
           ? allianceIdsByTag.get(normalizePersonalAllianceTag(accountAllianceId.tag))
           : undefined;
         return mappedAllianceId ? [{ regionId, allianceId: mappedAllianceId }] : [];
       });
-      if (!map.id) throw new Error(t('personalMap.mapNotSelected'));
+
+    const mapId = map.id;
+    if (!mapId) throw new Error(t('personalMap.mapNotSelected'));
+    for (const mode of map.modes.filter(({ kind }) => kind === 'custom')) {
+      await deletePersonalMapMode(mapId, mode.id);
+    }
+    map = { ...map, modes: map.modes.filter(({ kind }) => kind !== 'custom') };
+
+    const targetModeIdsByLocalId = new Map<string, string>();
+    for (const sourceMode of draft.modes.filter(({ kind }) => kind === 'custom')) {
+      const targetMode = await createPersonalMapMode(mapId, {
+        name: sourceMode.name,
+        patternId: sourceMode.patternId,
+        startDate: sourceMode.startDate,
+        endDate: sourceMode.endDate,
+      });
+      map = { ...map, modes: [...map.modes, targetMode] };
+      targetModeIdsByLocalId.set(sourceMode.id, targetMode.id);
       const savedMode = await savePersonalMapModeAssignments(
-        map.id,
+        mapId,
         targetMode.id,
         targetMode.assignmentsVersion,
-        assignments,
+        mapDraftAssignments(sourceMode),
       );
       map = {
         ...map,
         modes: map.modes.map((mode) => mode.id === savedMode.id ? savedMode : mode),
       };
     }
+
+    for (const stage of ['initial', 'final'] as const) {
+      const sourceMode = draft.modes.find(({ kind }) => kind === stage);
+      const targetMode = map.modes.find(({ kind }) => kind === stage);
+      if (!sourceMode || !targetMode) {
+        throw new Error(`The map is missing its ${stage} mode.`);
+      }
+      const savedMode = await savePersonalMapModeAssignments(
+        mapId,
+        targetMode.id,
+        targetMode.assignmentsVersion,
+        mapDraftAssignments(sourceMode),
+      );
+      map = {
+        ...map,
+        modes: map.modes.map((mode) => mode.id === savedMode.id ? savedMode : mode),
+      };
+    }
+    const initialSourceMode = draft.modes.find(({ kind }) => kind === 'initial');
+    const finalSourceMode = draft.modes.find(({ kind }) => kind === 'final');
+    if (!initialSourceMode || !finalSourceMode) {
+      throw new Error('The saved personal map is missing its built-in modes.');
+    }
+    const orderedSourceModes = [
+      initialSourceMode,
+      ...draft.modes
+        .filter(({ kind }) => kind === 'custom')
+        .sort((first, second) => first.order - second.order),
+      finalSourceMode,
+    ];
+    const orderedModeIds = orderedSourceModes.map((sourceMode) => {
+      if (sourceMode.kind === 'custom') {
+        const targetModeId = targetModeIdsByLocalId.get(sourceMode.id);
+        if (!targetModeId) throw new Error('The saved personal map mode was not transferred.');
+        return targetModeId;
+      }
+      const targetMode = map.modes.find(({ kind }) => kind === sourceMode.kind);
+      if (!targetMode) throw new Error(`The map is missing its ${sourceMode.kind} mode.`);
+      return targetMode.id;
+    });
+    const orderedModes = await reorderPersonalMapModes(mapId, orderedModeIds);
+    map = { ...map, modes: orderedModes };
     updateMapCache(map);
     clearLocalMapUploadPending();
     clearLocalPersonalMap();

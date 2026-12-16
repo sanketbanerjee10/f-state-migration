@@ -34,13 +34,13 @@ export const PERSONAL_MAP_MODE_PATTERN_IDS = [
   'pattern-08',
   'pattern-09',
   'pattern-10',
-  'pattern-00',
 ] as const;
 
 export type PersonalMapModePatternId = typeof PERSONAL_MAP_MODE_PATTERN_IDS[number];
 export type PersonalMapModeKind = 'initial' | 'final' | 'custom';
 export const DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-05';
-export const DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-00';
+export const DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-01';
+const LEGACY_NO_PATTERN_ID = 'pattern-00';
 
 export interface PersonalMapMode {
   id: string;
@@ -83,6 +83,9 @@ export interface PersonalMapRegistrationData {
   alliances: PersonalMapAllianceInput[];
   initialAssignments: Array<{ regionId: string; allianceTag: string }>;
   finalAssignments: Array<{ regionId: string; allianceTag: string }>;
+  customModes: Array<Pick<PersonalMapMode, 'name' | 'patternId' | 'startDate' | 'endDate'> & {
+    assignments: Array<{ regionId: string; allianceTag: string }>;
+  }>;
 }
 
 export function createPersonalMapRegistrationData(map: PersonalMapData): PersonalMapRegistrationData {
@@ -97,12 +100,22 @@ export function createPersonalMapRegistrationData(map: PersonalMapData): Persona
       const allianceTag = tagByAllianceId.get(allianceId);
       return allianceTag ? [{ regionId, allianceTag }] : [];
     });
+  const customModes = map.modes
+    .filter(({ kind }) => kind === 'custom')
+    .map(({ name, patternId, startDate, endDate, assignments }) => ({
+      name,
+      patternId,
+      startDate,
+      endDate,
+      assignments: toTagAssignments(assignments),
+    }));
 
   return {
     mapName: map.mapName ?? 'My map',
     alliances: map.alliances.map(({ tag, name, color }) => ({ tag, name, color })),
     initialAssignments: toTagAssignments(initialMode.assignments),
     finalAssignments: toTagAssignments(finalMode.assignments),
+    customModes,
   };
 }
 
@@ -165,13 +178,25 @@ function parsePersonalMapAssignments(value: unknown): PersonalMapAssignment[] {
   });
 }
 
-function parsePersonalMapMode(value: unknown): PersonalMapMode {
+type ParsedPersonalMapMode = Omit<PersonalMapMode, 'patternId'> & {
+  patternId: PersonalMapModePatternId | typeof LEGACY_NO_PATTERN_ID;
+};
+
+function isStoredPatternId(
+  value: unknown,
+): value is PersonalMapModePatternId | typeof LEGACY_NO_PATTERN_ID {
+  return value === LEGACY_NO_PATTERN_ID
+    || (typeof value === 'string'
+      && (PERSONAL_MAP_MODE_PATTERN_IDS as readonly string[]).includes(value));
+}
+
+function parsePersonalMapMode(value: unknown): ParsedPersonalMapMode {
   if (
     !isRecord(value)
     || typeof value.id !== 'string'
     || (value.kind !== 'initial' && value.kind !== 'final' && value.kind !== 'custom')
     || typeof value.name !== 'string'
-    || !PERSONAL_MAP_MODE_PATTERN_IDS.includes(value.patternId as PersonalMapModePatternId)
+    || !isStoredPatternId(value.patternId)
     || !isOptionalString(value.startDate)
     || !isOptionalString(value.endDate)
     || typeof value.order !== 'number'
@@ -202,7 +227,7 @@ function parsePersonalMapMode(value: unknown): PersonalMapMode {
     id: value.id,
     kind: value.kind,
     name: value.name,
-    patternId: value.patternId as PersonalMapModePatternId,
+    patternId: value.patternId,
     startDate,
     endDate,
     order: value.order,
@@ -217,7 +242,25 @@ function parsePersonalMapModes(value: unknown): PersonalMapMode[] {
   if (!Array.isArray(value) || value.length < 2 || value.length > 10) {
     throw new Error('The personal map contains an invalid number of modes.');
   }
-  const modes = value.map(parsePersonalMapMode).sort((left, right) => left.order - right.order);
+  const parsedModes = value.map(parsePersonalMapMode).sort((left, right) => left.order - right.order);
+  const usedPatterns = new Set(
+    parsedModes
+      .filter(({ patternId }) => patternId !== LEGACY_NO_PATTERN_ID)
+      .map(({ patternId }) => patternId),
+  );
+  const modes: PersonalMapMode[] = parsedModes.map((mode) => {
+    if (mode.patternId !== LEGACY_NO_PATTERN_ID) {
+      return { ...mode, patternId: mode.patternId };
+    }
+    const replacementPattern = usedPatterns.has('pattern-01')
+      ? PERSONAL_MAP_MODE_PATTERN_IDS.find((pattern) => !usedPatterns.has(pattern))
+      : 'pattern-01';
+    if (!replacementPattern) {
+      throw new Error('The saved personal map contains inconsistent modes.');
+    }
+    usedPatterns.add(replacementPattern);
+    return { ...mode, patternId: replacementPattern };
+  });
   if (
     modes.filter(({ kind }) => kind === 'initial').length !== 1
     || modes.filter(({ kind }) => kind === 'final').length !== 1
@@ -352,7 +395,10 @@ export function createPersonalMap(
 
 async function requestPersonalMapMode(path: string, options: RequestInit = {}): Promise<PersonalMapMode> {
   const value = await customFetch<unknown>(path, { ...options, responseType: 'json' });
-  return parsePersonalMapMode(value);
+  const mode = parsePersonalMapMode(value);
+  return mode.patternId === LEGACY_NO_PATTERN_ID
+    ? { ...mode, patternId: 'pattern-01' }
+    : { ...mode, patternId: mode.patternId };
 }
 
 export function createPersonalMapMode(
