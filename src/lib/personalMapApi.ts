@@ -393,6 +393,16 @@ export function createPersonalMap(
   });
 }
 
+export function updatePersonalMapName(
+  mapId: string,
+  mapName: string,
+): Promise<PersonalMapData> {
+  return requestPersonalMap(`/api/map/${encodeURIComponent(mapId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ mapName }),
+  });
+}
+
 async function requestPersonalMapMode(path: string, options: RequestInit = {}): Promise<PersonalMapMode> {
   const value = await customFetch<unknown>(path, { ...options, responseType: 'json' });
   const mode = parsePersonalMapMode(value);

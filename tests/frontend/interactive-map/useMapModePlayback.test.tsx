@@ -4,7 +4,10 @@ import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useMapModePlayback } from '@/hooks/use-map-mode-playback';
+import {
+  PLAYBACK_ZOOM_DURATION_MS,
+  useMapModePlayback,
+} from '@/hooks/use-map-mode-playback';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -44,16 +47,21 @@ describe('useMapModePlayback', () => {
 
   it('resets the view, presents each mode for five seconds, then enables Compare', () => {
     vi.useFakeTimers();
-    const resetView = vi.fn();
+    const resetView = vi.fn().mockReturnValue(true);
     const selectMode = vi.fn();
     const setCompare = vi.fn();
     renderHook(resetView, selectMode, setCompare);
 
     act(() => playback?.toggle());
     expect(resetView).toHaveBeenCalledOnce();
-    expect(selectMode).toHaveBeenNthCalledWith(1, 'initial');
+    expect(selectMode).not.toHaveBeenCalled();
     expect(playback?.isPlaying).toBe(true);
-    expect(playback?.playbackDurationMs).toBe(15_000);
+    expect(playback?.playbackDurationMs).toBe(16_000);
+
+    act(() => vi.advanceTimersByTime(PLAYBACK_ZOOM_DURATION_MS - 1));
+    expect(selectMode).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(selectMode).toHaveBeenNthCalledWith(1, 'initial');
 
     act(() => vi.advanceTimersByTime(4999));
     expect(selectMode).toHaveBeenCalledOnce();

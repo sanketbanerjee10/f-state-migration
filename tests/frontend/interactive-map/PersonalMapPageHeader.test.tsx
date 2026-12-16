@@ -222,6 +222,65 @@ describe('personal map page header save button', () => {
     expect(onCreateMap).toHaveBeenCalledOnce();
   });
 
+  it('switches the map title to an input with confirm and cancel actions while editing', () => {
+    const onRenameMap = vi.fn();
+    const onSaveMapName = vi.fn();
+    const onCancelMapRename = vi.fn();
+    const sharedProps = {
+      saveAction: null,
+      canvasRef: React.createRef<HTMLCanvasElement | null>(),
+      legendRef: React.createRef<HTMLElement | null>(),
+      exportCanvasRef: React.createRef<(() => HTMLCanvasElement | null) | null>(),
+      onShare: vi.fn(),
+      onSignIn: vi.fn(),
+      accountSurface: null,
+      accountButtonRef: React.createRef<HTMLButtonElement | null>(),
+      onAccountMenuOpenChange: vi.fn(),
+      onOpenAccountSurface: vi.fn(),
+    };
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          {...sharedProps}
+          mapName="Spring campaign"
+          onRenameMap={onRenameMap}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.personal-map-page-title')?.textContent).toBe('Spring campaign');
+    act(() => container?.querySelector<HTMLButtonElement>('.personal-map-rename-button')?.click());
+    expect(onRenameMap).toHaveBeenCalledOnce();
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          {...sharedProps}
+          mapName="Spring campaign"
+          isRenamingMap
+          renameMapValue="Spring campaign"
+          onRenameMapValueChange={vi.fn()}
+          onSaveMapName={onSaveMapName}
+          onCancelMapRename={onCancelMapRename}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.personal-map-page-title')).toBeNull();
+    expect(container.querySelector<HTMLInputElement>('.personal-map-title-input')?.value).toBe('Spring campaign');
+    expect(container.querySelector('.personal-map-rename-button.is-confirm')).not.toBeNull();
+    expect(container.querySelector('.personal-map-rename-button.is-cancel')).not.toBeNull();
+
+    act(() => container?.querySelector<HTMLButtonElement>('.personal-map-rename-button.is-confirm')?.click());
+    expect(onSaveMapName).toHaveBeenCalledOnce();
+    act(() => container?.querySelector<HTMLButtonElement>('.personal-map-rename-button.is-cancel')?.click());
+    expect(onCancelMapRename).toHaveBeenCalledOnce();
+  });
+
   it('opens the profile menu from the toolbar without a separate sign-out action', () => {
     const onAccountMenuOpenChange = vi.fn();
     container = document.createElement('div');

@@ -777,16 +777,104 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   color: #e7eef6;
 }
 
-.personal-map-page-title {
+.personal-map-title-group {
   position: absolute;
   left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 40%;
+}
+
+.personal-map-title-group.is-editing {
+  width: min(420px, 60%);
+  max-width: 60%;
+}
+
+.personal-map-page-title {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   color: #e7eef6;
   font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.02em;
-  transform: translateX(-50%);
   white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.personal-map-title-input {
+  min-width: 0;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid rgba(166, 194, 222, 0.3);
+  border-radius: 6px;
+  outline: none;
+  background: #0c141c;
+  color: #e7eef6;
+  font: inherit;
+  font-size: 14px;
+}
+
+.personal-map-title-input:focus {
+  border-color: rgba(166, 194, 222, 0.7);
+}
+
+.personal-map-rename-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #9fb0c2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.personal-map-rename-button:hover,
+.personal-map-rename-button:focus-visible {
+  background: rgba(148, 163, 184, 0.12);
+  color: #e7eef6;
+}
+
+.personal-map-rename-button.is-confirm {
+  color: #22c55e;
+}
+
+.personal-map-rename-button.is-confirm:hover,
+.personal-map-rename-button.is-confirm:focus-visible {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.personal-map-rename-button.is-cancel {
+  color: #ef4444;
+}
+
+.personal-map-rename-button.is-cancel:hover,
+.personal-map-rename-button.is-cancel:focus-visible {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.personal-map-rename-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.personal-map-rename-error {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  color: #f87171;
+  font-size: 11px;
+  text-align: center;
 }
 
 .personal-map-account-name {
@@ -1873,6 +1961,14 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 @media (max-width: 680px) {
+  .personal-map-title-group {
+    left: 50%;
+  }
+
+  .personal-map-title-group.is-editing {
+    width: min(260px, 60%);
+  }
+
   .personal-map-page-title {
     display: none;
   }
@@ -7953,6 +8049,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   left: 12px;
   z-index: 20;
   width: 39px;
+  min-width: 39px;
+  padding: 0;
 }
 
 .map-editor-readonly {
@@ -8197,6 +8295,13 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   .interactive-map-page .map-sidebar-left {
     top: -48px;
     max-height: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .shared-personal-map-page .public-map-language {
+    flex-direction: column;
+    align-items: flex-end;
   }
 }
 

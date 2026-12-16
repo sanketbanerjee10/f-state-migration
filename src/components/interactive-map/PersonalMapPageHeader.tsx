@@ -7,6 +7,7 @@ import {
   KeyRound,
   LoaderCircle,
   LogOut,
+  Pencil,
   Plus,
   Save,
   Share2,
@@ -53,6 +54,14 @@ interface PersonalMapPageHeaderProps {
   mapsLoading?: boolean;
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
+  isRenamingMap?: boolean;
+  renameMapValue?: string;
+  renameMapBusy?: boolean;
+  renameMapError?: string | null;
+  onRenameMap?: () => void;
+  onRenameMapValueChange?: (value: string) => void;
+  onSaveMapName?: () => void;
+  onCancelMapRename?: () => void;
   saveAction: PersonalMapToolbarSaveAction | null;
   playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
@@ -77,6 +86,14 @@ export function PersonalMapPageHeader({
   mapsLoading = false,
   onMapChange,
   onCreateMap,
+  isRenamingMap = false,
+  renameMapValue = '',
+  renameMapBusy = false,
+  renameMapError,
+  onRenameMap,
+  onRenameMapValueChange,
+  onSaveMapName,
+  onCancelMapRename,
   saveAction,
   playbackAction = null,
   canvasRef,
@@ -235,7 +252,69 @@ export function PersonalMapPageHeader({
           </button>
         )}
       </div>
-      <h1 className="personal-map-page-title">{mapName || t('personalMap.title')}</h1>
+      {isRenamingMap ? (
+        <form
+          className="personal-map-title-group is-editing"
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSaveMapName?.();
+          }}
+        >
+          <label className="sr-only" htmlFor="personal-map-rename-name">{t('personalMap.mapName')}</label>
+          <input
+            id="personal-map-rename-name"
+            className="personal-map-title-input"
+            autoFocus
+            autoComplete="off"
+            maxLength={80}
+            required
+            value={renameMapValue}
+            disabled={renameMapBusy}
+            onChange={(event) => onRenameMapValueChange?.(event.currentTarget.value)}
+            aria-invalid={Boolean(renameMapError)}
+            aria-describedby={renameMapError ? 'personal-map-rename-error' : undefined}
+          />
+          <button
+            type="submit"
+            className="personal-map-rename-button is-confirm"
+            disabled={renameMapBusy || !renameMapValue.trim()}
+            aria-label={t('common.actions.save')}
+            title={t('common.actions.save')}
+          >
+            <Check size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="personal-map-rename-button is-cancel"
+            disabled={renameMapBusy}
+            onClick={onCancelMapRename}
+            aria-label={t('common.actions.cancel')}
+            title={t('common.actions.cancel')}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+          {renameMapError && (
+            <span id="personal-map-rename-error" className="personal-map-rename-error" role="alert">
+              {renameMapError}
+            </span>
+          )}
+        </form>
+      ) : (
+        <div className="personal-map-title-group">
+          <h1 className="personal-map-page-title">{mapName || t('personalMap.title')}</h1>
+          {onRenameMap && (
+            <button
+              type="button"
+              className="personal-map-rename-button"
+              onClick={onRenameMap}
+              aria-label={t('personalMap.renameMap')}
+              title={t('personalMap.renameMap')}
+            >
+              <Pencil size={14} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
       <div className="interactive-map-header-actions">
         {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
         {playbackAction && (

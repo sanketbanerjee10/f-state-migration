@@ -44,6 +44,7 @@ import {
   updatePersonalMapAlliance,
   addPersonalMapAlliance,
   updatePersonalMapMode,
+  updatePersonalMapName,
   type PersonalMapAllianceInput,
   type PersonalMapAssignment,
   type PersonalMapData,
@@ -155,11 +156,20 @@ function PersonalMapPageContent() {
   const [shareBusy, setShareBusy] = useState(false);
   const [shareError, setShareError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
   const [selectedMapId, setSelectedMapId] = useState<string | null>(null);
   const [createMapDialogOpen, setCreateMapDialogOpen] = useState(false);
   const [newMapName, setNewMapName] = useState('');
   const [createMapBusy, setCreateMapBusy] = useState(false);
   const [createMapError, setCreateMapError] = useState<string | null>(null);
+  const [isRenamingMap, setIsRenamingMap] = useState(false);
+  const [renameMapName, setRenameMapName] = useState('');
+  const [renameMapBusy, setRenameMapBusy] = useState(false);
+  const [renameMapError, setRenameMapError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
   const legendEntriesRef = useRef<MapImageLegendEntry[] | null>(null);
@@ -924,6 +934,37 @@ function PersonalMapPageContent() {
     }
   };
 
+  const handleOpenRenameMap = () => {
+    setRenameMapName(activeMap.mapName ?? t('personalMap.defaultMapName'));
+    setRenameMapError(null);
+    setIsRenamingMap(true);
+  };
+
+  const renameMap = async () => {
+    const mapName = renameMapName.trim();
+    if (!mapName || renameMapBusy) return;
+    setRenameMapBusy(true);
+    setRenameMapError(null);
+    try {
+      if (accountMap?.id) {
+        const updatedMap = await updatePersonalMapName(accountMap.id, mapName);
+        updateMapCache(updatedMap);
+      } else {
+        const updatedMap = { ...localState.map, mapName, updatedAt: new Date().toISOString() };
+        writeLocalPersonalMap(updatedMap);
+        localMapRef.current = updatedMap;
+        setLocalState({ map: updatedMap, error: null });
+        markLocalDraftDirty();
+      }
+      setIsRenamingMap(false);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : t('personalMap.renameMapFailed');
+      setRenameMapError(message);
+    } finally {
+      setRenameMapBusy(false);
+    }
+  };
+
   const handleMapChange = (mapId: string) => {
     setSelectedMapId(mapId);
     if (account.status === 'authenticated') storePersonalMapId(account.username, mapId);
@@ -951,6 +992,17 @@ function PersonalMapPageContent() {
         mapsLoading={mapsQuery.isPending}
         onMapChange={handleMapChange}
         onCreateMap={handleOpenCreateMap}
+        isRenamingMap={isRenamingMap}
+        renameMapValue={renameMapName}
+        renameMapBusy={renameMapBusy}
+        renameMapError={renameMapError}
+        onRenameMap={handleOpenRenameMap}
+        onRenameMapValueChange={setRenameMapName}
+        onSaveMapName={() => { void renameMap(); }}
+        onCancelMapRename={() => {
+          setIsRenamingMap(false);
+          setRenameMapError(null);
+        }}
         saveAction={saveAction}
         playbackAction={playbackAction}
         canvasRef={canvasRef}

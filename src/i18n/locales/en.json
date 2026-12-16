@@ -99,6 +99,8 @@
         "staySignedIn": "Stay signed in",
         "signOutDescription": "You'll need to sign in again to edit your map.",
         "mapName": "Map name",
+        "renameMap": "Rename map",
+        "renameMapFailed": "The map could not be renamed. Please try again.",
         "createMapFailed": "The map could not be created. Please try again.",
         "mapNotSelected": "Select a map before saving changes.",
         "signInTitle": "Sign in to your map account",

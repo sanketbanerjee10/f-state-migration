@@ -20,7 +20,10 @@ import {
 } from '@/lib/interactiveMapData';
 import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { useMapModePlayback } from '@/hooks/use-map-mode-playback';
+import {
+  PLAYBACK_ZOOM_DURATION_MS,
+  useMapModePlayback,
+} from '@/hooks/use-map-mode-playback';
 import { useStageView } from '@/hooks/use-stage-view';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
@@ -809,6 +812,13 @@ export function InteractiveMapEditor({
   const zoomHoldIntervalRef = useRef<number | null>(null);
   const zoomHoldActiveRef = useRef(false);
   const zoomButtonDidRepeatRef = useRef(false);
+  const playbackZoomFrameRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (playbackZoomFrameRef.current !== null) {
+      window.cancelAnimationFrame(playbackZoomFrameRef.current);
+    }
+  }, []);
 
   const openAddAllianceDialog = useCallback(() => {
     setAssignmentPopup(null);
@@ -1092,10 +1102,35 @@ export function InteractiveMapEditor({
     clearZoomSliderCollapseTimeout();
     clearZoomHoldTimers();
     setIsZoomSliderOpen(false);
-    zoomRef.current = 1;
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  }, []);
+    const startZoom = zoomRef.current;
+    const startPan = pan;
+    if (playbackZoomFrameRef.current !== null) {
+      window.cancelAnimationFrame(playbackZoomFrameRef.current);
+      playbackZoomFrameRef.current = null;
+    }
+    if (startZoom === 1 && startPan.x === 0 && startPan.y === 0) return false;
+
+    const startedAt = window.performance.now();
+    const animateZoomOut = (timestamp: number) => {
+      const progress = Math.min((timestamp - startedAt) / PLAYBACK_ZOOM_DURATION_MS, 1);
+      const easedProgress = progress * progress * (3 - 2 * progress);
+      const nextZoom = Math.exp(Math.log(startZoom) * (1 - easedProgress));
+      zoomRef.current = nextZoom;
+      setZoom(nextZoom);
+      setPan({
+        x: startPan.x * (1 - easedProgress),
+        y: startPan.y * (1 - easedProgress),
+      });
+
+      if (progress < 1) {
+        playbackZoomFrameRef.current = window.requestAnimationFrame(animateZoomOut);
+      } else {
+        playbackZoomFrameRef.current = null;
+      }
+    };
+    playbackZoomFrameRef.current = window.requestAnimationFrame(animateZoomOut);
+    return true;
+  }, [clearZoomHoldTimers, clearZoomSliderCollapseTimeout, pan]);
 
   const startZoomButtonHold = (direction: 1 | -1, event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
