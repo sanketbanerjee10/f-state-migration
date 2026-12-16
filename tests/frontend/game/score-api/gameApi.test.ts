@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   checkGamePlayerUsernameAvailability,
+  changeGamePlayerPassword,
   getGameLeaderboard,
   getGamePlayerBestScore,
   getGamePlayerLeaderboardRecords,
@@ -516,6 +517,10 @@ describe('game API', () => {
         status: 200,
         headers: { 'content-type': 'application/json' },
       }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ updated: true }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ authenticated: false }), {
         status: 200,
         headers: { 'content-type': 'application/json' },
@@ -540,6 +545,8 @@ describe('game API', () => {
       .resolves.toEqual(session);
     await expect(getGamePlayerSession()).resolves.toEqual(session);
     await expect(saveGamePlayerAvatar(avatar)).resolves.toEqual(session);
+    await expect(changeGamePlayerPassword('old password', 'a new secure password'))
+      .resolves.toEqual({ updated: true });
     await expect(logoutGamePlayer()).resolves.toEqual({ authenticated: false });
     await expect(saveGamePlayerCampaignProgress(playerProgress.campaign)).resolves.toBeUndefined();
     await expect(saveGamePlayerSiegeProgress(playerProgress.siege)).resolves.toBeUndefined();
@@ -550,6 +557,7 @@ describe('game API', () => {
       '/api/game/account/login',
       '/api/game/account/session',
       '/api/game/account/avatar',
+      '/api/game/account/password',
       '/api/game/account/logout',
       '/api/game/account/progress/campaign',
       '/api/game/account/progress/siege',
@@ -562,6 +570,13 @@ describe('game API', () => {
     expect(fetch.mock.calls[0]?.[1]).toMatchObject({
       method: 'POST',
       body: JSON.stringify({ username: 'Aster', password: 'a secure passphrase', avatar }),
+    });
+    expect(fetch.mock.calls[4]?.[1]).toMatchObject({
+      method: 'PATCH',
+      body: JSON.stringify({
+        currentPassword: 'old password',
+        newPassword: 'a new secure password',
+      }),
     });
     expect(fetch.mock.calls[3]?.[1]).toMatchObject({
       method: 'PATCH',

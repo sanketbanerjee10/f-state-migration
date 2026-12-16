@@ -135,4 +135,49 @@ describe('interactive map sidebar map controls', () => {
     act(() => toggleButton?.click());
     expect(onToggleDesktop).toHaveBeenCalledOnce();
   });
+
+  it('shows an add-alliance empty state for a personal map and opens the add flow', () => {
+    const onAddAlliance = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={onAddAlliance}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[data-testid="map-alliance-empty"]')?.textContent)
+      .toContain('personalMap.emptyAlliancePrompt');
+    const addButton = Array.from(container.querySelectorAll('button'))
+      .find((button) => button.textContent?.includes('personalMap.addAlliance'));
+    expect(addButton).toBeDefined();
+    expect(addButton?.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    act(() => addButton?.click());
+    expect(onAddAlliance).toHaveBeenCalledOnce();
+  });
 });

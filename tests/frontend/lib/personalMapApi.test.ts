@@ -64,6 +64,22 @@ describe('getPersonalMapAllianceTag', () => {
 });
 
 describe('parsePersonalMapResponse', () => {
+  it('accepts a saved mode with no representation pattern', () => {
+    const plainMode = { ...mode('initial'), patternId: 'pattern-00' as const };
+    expect(parsePersonalMapResponse({
+      exists: true,
+      alliances: [],
+      modes: [plainMode, mode('final')],
+      shareToken: null,
+      passwordProtected: false,
+    })).toMatchObject({
+      exists: true,
+      modes: expect.arrayContaining([
+        expect.objectContaining({ patternId: 'pattern-00' }),
+      ]),
+    });
+  });
+
   it('accepts a map with mode assignments and an empty-map response', () => {
     expect(parsePersonalMapResponse({ exists: false })).toEqual({ exists: false });
     expect(parsePersonalMapResponse({

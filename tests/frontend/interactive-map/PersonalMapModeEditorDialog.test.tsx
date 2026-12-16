@@ -51,7 +51,6 @@ describe('personal map mode editor dialog', () => {
   const renderEditor = (
     editorRequest: React.ComponentProps<typeof PersonalMapModeEditorDialog>['editorRequest'] = {
       requestId: 1,
-      hidePatternPicker: true,
     },
     modeList = modes,
     overrides: Partial<React.ComponentProps<typeof PersonalMapModeEditorDialog>> = {},
@@ -90,22 +89,27 @@ describe('personal map mode editor dialog', () => {
     });
   };
 
-  it('creates a stage mode without displaying a pattern picker', async () => {
+  it('creates a stage mode with a selectable pattern', async () => {
     const newMode: PersonalMapMode = {
       ...modes[0],
       id: 'spring-id',
       kind: 'custom',
       name: 'Spring',
-      patternId: 'pattern-03',
+      patternId: 'pattern-04',
       order: 2,
     };
     const onCreateMode = vi.fn().mockResolvedValue(newMode);
     const onModeCreated = vi.fn();
     renderEditor(undefined, modes, { onCreateMode, onModeCreated });
 
-    expect(document.body.querySelector('.personal-map-mode-pattern-slider')).toBeNull();
+    expect(document.body.querySelector('.personal-map-mode-pattern-slider')).not.toBeNull();
+    expect(document.body.querySelector('.personal-map-mode-pattern-01')).toBeNull();
+    expect(document.body.querySelector('.personal-map-mode-pattern-02')).toBeNull();
     const input = document.body.querySelector<HTMLInputElement>('.personal-map-mode-editor-form input')!;
     setInputValue(input, 'Spring');
+    act(() => {
+      document.body.querySelectorAll<HTMLButtonElement>('.personal-map-mode-pattern-option')[1]?.click();
+    });
 
     await act(async () => {
       document.body.querySelector<HTMLButtonElement>('.personal-map-mode-editor-form button[type="submit"]')?.click();
@@ -114,7 +118,7 @@ describe('personal map mode editor dialog', () => {
 
     expect(onCreateMode).toHaveBeenCalledWith({
       name: 'Spring',
-      patternId: 'pattern-03',
+      patternId: 'pattern-04',
       startDate: null,
       endDate: null,
     });
@@ -129,8 +133,33 @@ describe('personal map mode editor dialog', () => {
 
     expect(document.body.querySelector('.personal-map-mode-pattern-slider')).not.toBeNull();
     expect(document.body.querySelector('.personal-map-mode-editor-date-range__trigger')).not.toBeNull();
-    expect(document.body.querySelectorAll('.personal-map-mode-pattern-option')).toHaveLength(9);
+    expect(document.body.querySelectorAll('.personal-map-mode-pattern-option')).toHaveLength(10);
+    expect(document.body.querySelector('.personal-map-mode-pattern-01')).toBeNull();
+    expect(document.body.querySelector('.personal-map-mode-pattern-02')).not.toBeNull();
     expect(onEditorRequestHandled).toHaveBeenCalledOnce();
+  });
+
+  it('creates a stage with no representation pattern', async () => {
+    const onCreateMode = vi.fn().mockResolvedValue(modes[0]);
+    renderEditor({ requestId: 5 }, modes, { onCreateMode });
+    const input = document.body.querySelector<HTMLInputElement>('.personal-map-mode-editor-form input')!;
+    setInputValue(input, 'Plain');
+
+    act(() => {
+      document.body.querySelector<HTMLSpanElement>('.personal-map-mode-pattern-preview.personal-map-mode-pattern-00')
+        ?.click();
+    });
+    await act(async () => {
+      document.body.querySelector<HTMLButtonElement>('.personal-map-mode-editor-form button[type="submit"]')?.click();
+      await Promise.resolve();
+    });
+
+    expect(onCreateMode).toHaveBeenCalledWith({
+      name: 'Plain',
+      patternId: 'pattern-00',
+      startDate: null,
+      endDate: null,
+    });
   });
 
   it('uses the existing calendar to save a selected date range', async () => {

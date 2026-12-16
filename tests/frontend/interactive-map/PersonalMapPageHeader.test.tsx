@@ -5,6 +5,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
+import { createDefaultGamePlayerAvatar } from '@/lib/gamePlayerAvatar';
 
 (globalThis as typeof globalThis & { React?: typeof React }).React = React;
 
@@ -20,9 +21,6 @@ vi.mock('wouter', () => ({
 
 vi.mock('@/components/LanguageSelector', () => ({
   LanguageSelector: () => <button type="button" data-testid="language-selector" />,
-}));
-vi.mock('@/components/LogoutConfirmation', () => ({
-  LogoutConfirmation: ({ children }: React.PropsWithChildren) => <>{children}</>,
 }));
 vi.mock('@/components/MapImageDownloadButton', () => ({
   MapImageDownloadButton: ({ className }: { className?: string }) => (
@@ -56,7 +54,10 @@ describe('personal map page header save button', () => {
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={vi.fn()}
           onSignIn={vi.fn()}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
@@ -86,7 +87,10 @@ describe('personal map page header save button', () => {
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={vi.fn()}
           onSignIn={vi.fn()}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
@@ -111,7 +115,10 @@ describe('personal map page header save button', () => {
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={vi.fn()}
           onSignIn={signIn}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
@@ -139,7 +146,10 @@ describe('personal map page header save button', () => {
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={onShare}
           onSignIn={vi.fn()}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
@@ -190,7 +200,10 @@ describe('personal map page header save button', () => {
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={vi.fn()}
           onSignIn={vi.fn()}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
@@ -209,7 +222,8 @@ describe('personal map page header save button', () => {
     expect(onCreateMap).toHaveBeenCalledOnce();
   });
 
-  it('places the language selector before the sign-out action', () => {
+  it('opens the profile menu from the toolbar without a separate sign-out action', () => {
+    const onAccountMenuOpenChange = vi.fn();
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -218,24 +232,72 @@ describe('personal map page header save button', () => {
       root?.render(
         <PersonalMapPageHeader
           username="player"
+          avatar={createDefaultGamePlayerAvatar('player')}
           saveAction={null}
           canvasRef={React.createRef<HTMLCanvasElement | null>()}
           legendRef={React.createRef<HTMLElement | null>()}
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
           onShare={vi.fn()}
           onSignIn={vi.fn()}
-          onSignOut={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={onAccountMenuOpenChange}
+          onOpenAccountSurface={vi.fn()}
         />,
       );
     });
 
-    const actions = container.querySelector('.interactive-map-header-actions');
-    const languageSelector = container.querySelector('[data-testid="language-selector"]');
-    const signOut = container.querySelector('.personal-map-sign-out');
-    expect(actions).not.toBeNull();
-    expect(languageSelector).not.toBeNull();
-    expect(signOut).not.toBeNull();
-    const actionOrder = Array.from(actions?.children ?? []);
-    expect(actionOrder.indexOf(languageSelector!)).toBeLessThan(actionOrder.indexOf(signOut!));
+    const accountButton = container.querySelector<HTMLButtonElement>('.personal-map-header-account');
+    expect(accountButton?.getAttribute('aria-label')).toBe('personalMap.accountSettings');
+    expect(accountButton?.getAttribute('aria-haspopup')).toBe('menu');
+    expect(accountButton?.getAttribute('aria-expanded')).toBe('false');
+    expect(container.querySelector('.personal-map-sign-out')).toBeNull();
+
+    act(() => {
+      accountButton?.dispatchEvent(new MouseEvent('pointerdown', {
+        bubbles: true,
+        button: 0,
+        ctrlKey: false,
+      }));
+    });
+    expect(onAccountMenuOpenChange).toHaveBeenCalledWith(true);
+  });
+
+  it('renders the profile menu actions as accessible menu items', () => {
+    const onOpenAccountSurface = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          username="player"
+          avatar={createDefaultGamePlayerAvatar('player')}
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={vi.fn()}
+          onSignIn={vi.fn()}
+          accountSurface="menu"
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={onOpenAccountSurface}
+        />,
+      );
+    });
+
+    const menu = document.body.querySelector('[role="menu"]');
+    expect(menu).not.toBeNull();
+    const items = [...(menu?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? [])];
+    expect(items.map((item) => item.textContent?.trim())).toEqual([
+      'personalMap.changeAvatar',
+      'personalMap.changePassword',
+      'game.account.signOut',
+    ]);
+
+    act(() => items[0]?.click());
+    expect(onOpenAccountSurface).toHaveBeenCalledWith('avatar');
   });
 });

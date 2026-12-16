@@ -28,14 +28,15 @@ AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName;
 interface AlertDialogContentProps
   extends React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content> {
   onOverlayClick: React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>['onClick'];
+  overlayClassName?: string;
 }
 
 const AlertDialogContent = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Content>,
   AlertDialogContentProps
->(({ className, onOverlayClick, ...props }, ref) => (
+>(({ className, onOverlayClick, overlayClassName, ...props }, ref) => (
   <AlertDialogPortal>
-    <AlertDialogOverlay onClick={onOverlayClick} />
+    <AlertDialogOverlay className={overlayClassName} onClick={onOverlayClick} />
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(

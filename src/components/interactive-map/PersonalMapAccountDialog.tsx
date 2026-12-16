@@ -209,14 +209,14 @@ export function PersonalMapAccountDialog({
                         : <span aria-hidden="true">?</span>}
                 </span>
               )}
-              {mode === 'sign-up'
-                && usernameAvailability.username === normalizedUsername
-                && usernameAvailability.status === 'unavailable' && (
-                <p className="map-account-field-hint" id="personal-map-username-unavailable" role="status">
-                  {t('game.account.usernameTakenHint')}
-                </p>
-              )}
             </div>
+            {mode === 'sign-up'
+              && usernameAvailability.username === normalizedUsername
+              && usernameAvailability.status === 'unavailable' && (
+              <p className="map-account-field-hint" id="personal-map-username-unavailable" role="status">
+                {t('game.account.usernameTakenHint')}
+              </p>
+            )}
             <label htmlFor="personal-map-password">{t('game.account.password')}</label>
             <div className="map-account-password-wrap">
               <input

@@ -20,6 +20,7 @@ import {
 } from '@/lib/interactiveMapData';
 import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useMapModePlayback } from '@/hooks/use-map-mode-playback';
 import { useStageView } from '@/hooks/use-stage-view';
 import {
   getAllianceDetailsAssignmentStage,
@@ -43,6 +44,7 @@ import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapZoomControls } from './InteractiveMapZoomControls';
 import { MapStageControl } from './MapStageControl';
+import { MapModePlaybackButton } from './MapModePlaybackButton';
 import { PersonalMapModeEditorDialog } from './PersonalMapModeEditorDialog';
 import {
   AllianceSummaryPanel,
@@ -88,13 +90,28 @@ type AssignmentPaintAnimation = {
 type AssignmentAnimation = Omit<AssignmentPaintAnimation, 'progress'> & {
   startedAt: number;
 };
+type StageViewTransition = {
+  fromAssignments: Map<string, string[]>;
+  fromIsInitialStage: boolean;
+  fromPatternId?: PersonalMapModePatternId;
+  startedAt: number;
+};
 const ASSIGNMENT_ANIMATION_DURATION = 520;
+const STAGE_TRANSITION_DURATION = 520;
 export type PersonalMapSaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface PersonalMapToolbarSaveAction {
   state: PersonalMapSaveState;
   autoSaving: boolean;
   save: () => void;
+}
+
+export interface PersonalMapToolbarPlaybackAction {
+  isPlaying: boolean;
+  isPaused: boolean;
+  isCompleted: boolean;
+  playbackDurationMs: number;
+  toggle: () => void;
 }
 
 export interface PersonalMapTutorialBridge {
@@ -368,8 +385,10 @@ function drawRegionAllianceSegments(
   allianceTags: string[],
   getColor: (tag: string) => string,
   scale: number,
-  striped = false,
+  initialStage = false,
   animation?: AssignmentPaintAnimation,
+  patternId?: PersonalMapModePatternId,
+  transitionOpacity = 1,
 ): void {
   if ((!allianceTags.length && animation?.kind !== 'removal') || scale <= 0) return;
 
@@ -413,7 +432,19 @@ function drawRegionAllianceSegments(
     }
     const segmentX = minX + width * segmentStart;
     const segmentWidth = width * (segmentEnd - segmentStart);
-    drawAllianceSegment(ctx, segmentX, minY, segmentWidth, height, maxY, scale, getColor(tag), striped);
+    drawAllianceSegment(
+      ctx,
+      points,
+      segmentX,
+      minY,
+      segmentWidth,
+      height,
+      scale,
+      getColor(tag),
+      initialStage,
+      transitionOpacity,
+      patternId,
+    );
   });
   if (animation?.kind === 'removal') {
     previousTags.forEach((tag, index) => {
@@ -427,15 +458,16 @@ function drawRegionAllianceSegments(
       const segmentEnd = previousEnd + (collapsePoint - previousEnd) * animation.progress;
       drawAllianceSegment(
         ctx,
+        points,
         minX + width * segmentStart,
         minY,
         width * (segmentEnd - segmentStart),
         height,
-        maxY,
         scale,
         getColor(tag),
-        striped,
-        1 - animation.progress,
+        initialStage,
+        (1 - animation.progress) * transitionOpacity,
+        patternId,
       );
     });
   }
@@ -444,39 +476,28 @@ function drawRegionAllianceSegments(
 
 function drawAllianceSegment(
   ctx: CanvasRenderingContext2D,
+  points: Point[],
   segmentX: number,
   minY: number,
   segmentWidth: number,
   height: number,
-  maxY: number,
   scale: number,
   color: string,
-  striped: boolean,
+  initialStage: boolean,
   opacity = 1,
+  patternId?: PersonalMapModePatternId,
 ): void {
   if (segmentWidth <= 0 || opacity <= 0) return;
   ctx.save();
   ctx.beginPath();
   ctx.rect(segmentX, minY, segmentWidth, height);
   ctx.clip();
-  if (striped) {
-    ctx.globalAlpha = 0.3 * opacity;
-    ctx.fillStyle = color;
-    ctx.fillRect(segmentX, minY, segmentWidth, height);
-    ctx.globalAlpha = 0.65 * opacity;
-    ctx.strokeStyle = darkenAllianceColor(color);
-    ctx.lineWidth = 5 / scale;
-    const stripeStep = 16 / scale;
-    for (let x = segmentX - height; x <= segmentX + segmentWidth; x += stripeStep * 2) {
-      ctx.beginPath();
-      ctx.moveTo(x, minY);
-      ctx.lineTo(x + height, maxY);
-      ctx.stroke();
-    }
-  } else {
-    ctx.globalAlpha = 0.58 * opacity;
-    ctx.fillStyle = color;
-    ctx.fillRect(segmentX, minY, segmentWidth, height);
+  ctx.globalAlpha = (initialStage ? 0.3 : 0.58) * opacity;
+  ctx.fillStyle = color;
+  ctx.fillRect(segmentX, minY, segmentWidth, height);
+  if (patternId) {
+    ctx.globalAlpha = opacity;
+    drawRegionPattern(ctx, points, patternId, scale);
   }
   ctx.restore();
 }
@@ -488,7 +509,7 @@ function drawRegionPattern(
   scale: number,
 ): void {
   const patternNumber = Number(patternId.slice(-2));
-  if (patternNumber === 1 || scale <= 0) return;
+  if (patternNumber <= 1 || scale <= 0) return;
   const minX = Math.min(...points.map(({ x }) => x));
   const maxX = Math.max(...points.map(({ x }) => x));
   const minY = Math.min(...points.map(({ y }) => y));
@@ -571,14 +592,6 @@ function drawRegionPattern(
   ctx.restore();
 }
 
-function darkenAllianceColor(color: string): string {
-  const match = /^#([0-9a-f]{6})$/i.exec(color);
-  if (!match) return color;
-  const channels = [0, 2, 4].map((offset) =>
-    Math.round(Number.parseInt(match[1].slice(offset, offset + 2), 16) * 0.55));
-  return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
-}
-
 export interface InteractiveMapEditorProps {
   readOnly?: boolean;
   canvasRef?: RefObject<HTMLCanvasElement | null>;
@@ -607,6 +620,7 @@ export interface InteractiveMapEditorProps {
   onReorderPersonalMapModes?: (modeIds: string[]) => Promise<void>;
   onDeletePersonalMapMode?: (modeId: string) => Promise<void>;
   onSaveActionChange?: (action: PersonalMapToolbarSaveAction | null) => void;
+  onPlaybackActionChange?: (action: PersonalMapToolbarPlaybackAction | null) => void;
   onSaveLocalDraft?: () => Promise<void>;
   onLocalDraftChange?: () => void;
   onAddPersonalAlliance?: (alliance: PersonalMapAllianceInput) => Promise<void>;
@@ -640,6 +654,7 @@ export function InteractiveMapEditor({
   onReorderPersonalMapModes,
   onDeletePersonalMapMode,
   onSaveActionChange,
+  onPlaybackActionChange,
   onSaveLocalDraft,
   onLocalDraftChange,
   onAddPersonalAlliance,
@@ -719,6 +734,10 @@ export function InteractiveMapEditor({
       },
     ], [personalMap?.modes, t]);
   const { selectedModeId, compare, selectMode, setCompare } = useStageView(stageModes);
+  const orderedModeIds = useMemo(
+    () => sortModes(stageModes).map(({ id }) => id),
+    [stageModes],
+  );
   const selectedPersonalModeId = isPersonalMap ? selectedModeId : null;
   const [assignmentStage, setAssignmentStage] = useState<MapAssignmentStage>('final');
   const [assignmentSets, setAssignmentSets] = useState<Record<string, Map<string, string[]>>>({
@@ -755,6 +774,7 @@ export function InteractiveMapEditor({
   const assignmentVersionsRef = useRef<Record<string, number>>({ initial: 0, final: 0 });
   const serverAssignmentVersionsRef = useRef<Record<string, number>>({ initial: 0, final: 0 });
   const assignmentAnimationsRef = useRef(new Map<string, AssignmentAnimation>());
+  const stageViewTransitionRef = useRef<StageViewTransition | null>(null);
   const savePromiseRef = useRef<Promise<void> | null>(null);
   const saveResultTimeoutRef = useRef<number | null>(null);
   const saveQueueRef = useRef(new SerializedSaveQueue());
@@ -772,7 +792,6 @@ export function InteractiveMapEditor({
     requestId: number;
     modeId?: string;
     focusPattern?: boolean;
-    hidePatternPicker?: boolean;
   } | null>(null);
   const modeEditorRequestIdRef = useRef(0);
   const [allianceActionError, setAllianceActionError] = useState<string | null>(null);
@@ -1067,6 +1086,15 @@ export function InteractiveMapEditor({
     }
   };
 
+  const resetMapView = useCallback(() => {
+    clearZoomSliderCollapseTimeout();
+    clearZoomHoldTimers();
+    setIsZoomSliderOpen(false);
+    zoomRef.current = 1;
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
   const startZoomButtonHold = (direction: 1 | -1, event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
     clearZoomSliderCollapseTimeout();
@@ -1131,6 +1159,10 @@ export function InteractiveMapEditor({
   }, [data.regions]);
   const initialPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'initial');
   const finalPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'final');
+  const initialStagePatternId = stageModes.find(({ kind }) => kind === 'initial')?.patternId
+    ?? DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN;
+  const finalStagePatternId = stageModes.find(({ kind }) => kind === 'final')?.patternId
+    ?? DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN;
   const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedModeId);
   const selectedStageMode = stageModes.find(({ id }) => id === selectedModeId);
   const mapMode: MapViewMode = compare
@@ -1222,6 +1254,18 @@ export function InteractiveMapEditor({
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const allianceGlowPulse = prefersReducedMotion ? 0.9 : 0.42 + (Math.sin(Date.now() / 240) + 1) * 0.26;
+    const stageTransition = !prefersReducedMotion
+      ? stageViewTransitionRef.current
+      : null;
+    const stageTransitionProgress = stageTransition
+      ? Math.min(1, Math.max(
+        0,
+        (window.performance.now() - stageTransition.startedAt) / STAGE_TRANSITION_DURATION,
+      ))
+      : 1;
+    const easedStageTransitionProgress = stageTransitionProgress ** 2
+      * (3 - 2 * stageTransitionProgress);
+    const isStageTransitionActive = Boolean(stageTransition && stageTransitionProgress < 1);
     const getAssignmentAnimation = (
       stage: string,
       regionId: string,
@@ -1262,41 +1306,90 @@ export function InteractiveMapEditor({
       region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
       ctx.closePath();
       if (isBothView) {
-        if (finalAllianceTags.length) {
-          drawRegionAllianceSegments(
-            ctx,
-            region.points,
-            finalAllianceTags,
-            (tag) => getAllianceColor(tag),
-            view.scale,
-            false,
-            finalAssignmentAnimation,
-          );
-        } else if (!initialAllianceTags.length) {
+        if (isStageTransitionActive && stageTransition) {
           ctx.fillStyle = '#6f829020';
           ctx.fill();
-        }
-        if (!finalAllianceTags.length && finalAssignmentAnimation?.kind === 'removal') {
-          drawRegionAllianceSegments(
-            ctx,
-            region.points,
-            finalAllianceTags,
-            (tag) => getAllianceColor(tag),
-            view.scale,
-            false,
-            finalAssignmentAnimation,
-          );
-        }
-        if (initialAllianceTags.length || initialAssignmentAnimation?.kind === 'removal') {
-          drawRegionAllianceSegments(
-            ctx,
-            region.points,
-            initialAllianceTags,
-            (tag) => getAllianceColor(tag),
-            view.scale,
-            true,
-            initialAssignmentAnimation,
-          );
+
+          const previousAllianceTags = stageTransition.fromAssignments.get(region.id) ?? [];
+          if (previousAllianceTags.length) {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              previousAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              stageTransition.fromIsInitialStage,
+              undefined,
+              stageTransition.fromPatternId,
+              1 - easedStageTransitionProgress,
+            );
+          }
+          if (finalAllianceTags.length || finalAssignmentAnimation?.kind === 'removal') {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              finalAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              false,
+              finalAssignmentAnimation,
+              finalStagePatternId,
+              easedStageTransitionProgress,
+            );
+          }
+          if (initialAllianceTags.length || initialAssignmentAnimation?.kind === 'removal') {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              initialAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              true,
+              initialAssignmentAnimation,
+              initialStagePatternId,
+              easedStageTransitionProgress,
+            );
+          }
+        } else {
+          if (finalAllianceTags.length) {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              finalAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              false,
+              finalAssignmentAnimation,
+              finalStagePatternId,
+            );
+          } else if (!initialAllianceTags.length) {
+            ctx.fillStyle = '#6f829020';
+            ctx.fill();
+          }
+          if (!finalAllianceTags.length && finalAssignmentAnimation?.kind === 'removal') {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              finalAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              false,
+              finalAssignmentAnimation,
+              finalStagePatternId,
+            );
+          }
+          if (initialAllianceTags.length || initialAssignmentAnimation?.kind === 'removal') {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              initialAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              true,
+              initialAssignmentAnimation,
+              initialStagePatternId,
+            );
+          }
         }
         ctx.beginPath();
         region.points.forEach((point, index) => index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
@@ -1338,7 +1431,41 @@ export function InteractiveMapEditor({
           ctx.restore();
         }
       } else {
-        if (allianceTags.length) {
+        if (isStageTransitionActive && stageTransition) {
+          ctx.fillStyle = isUnassignedLevelHighlighted
+            ? 'rgba(0, 174, 255, 0.28)'
+            : '#6f829020';
+          ctx.fill();
+
+          const previousAllianceTags = stageTransition.fromAssignments.get(region.id) ?? [];
+          if (previousAllianceTags.length) {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              previousAllianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              stageTransition.fromIsInitialStage,
+              undefined,
+              stageTransition.fromPatternId,
+              1 - easedStageTransitionProgress,
+            );
+          }
+          const assignmentAnimation = getAssignmentAnimation(activeAssignmentKey, region.id);
+          if (allianceTags.length || assignmentAnimation?.kind === 'removal') {
+            drawRegionAllianceSegments(
+              ctx,
+              region.points,
+              allianceTags,
+              (tag) => getAllianceColor(tag),
+              view.scale,
+              selectedStageMode?.kind === 'initial',
+              assignmentAnimation,
+              isPersonalMap ? selectedPersonalMode?.patternId : undefined,
+              easedStageTransitionProgress,
+            );
+          }
+        } else if (allianceTags.length) {
           drawRegionAllianceSegments(
             ctx,
             region.points,
@@ -1355,7 +1482,7 @@ export function InteractiveMapEditor({
           ctx.fill();
         }
         const assignmentAnimation = getAssignmentAnimation(activeAssignmentKey, region.id);
-        if (!allianceTags.length && assignmentAnimation?.kind === 'removal') {
+        if (!isStageTransitionActive && !allianceTags.length && assignmentAnimation?.kind === 'removal') {
           drawRegionAllianceSegments(
             ctx,
             region.points,
@@ -1398,7 +1525,7 @@ export function InteractiveMapEditor({
           ctx.stroke();
         }
       }
-      if (!isBothView && selectedPersonalMode && allianceTags.length) {
+      if (!isBothView && !isStageTransitionActive && selectedPersonalMode && allianceTags.length) {
         drawRegionPattern(ctx, region.points, selectedPersonalMode.patternId, view.scale);
       }
       if (tutorialRegionId === region.id) {
@@ -1443,7 +1570,7 @@ export function InteractiveMapEditor({
         allianceTagFontSize,
       );
     }
-  }, [activeAssignmentKey, activeAssignmentSet, assignmentSets, assignmentStage, data, finalAssignmentKey, finalAssignmentSet, getAllianceColor, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, isBothView, mapMode, personalMap?.alliances, selectedPersonalMode, selection, t, tutorialHighlightAssignmentRegion, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, assignmentSets, assignmentStage, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, selectedPersonalMode, selectedStageMode, selection, t, tutorialHighlightAssignmentRegion, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -1487,17 +1614,26 @@ export function InteractiveMapEditor({
       }
       return assignmentAnimationsRef.current.size > 0;
     };
-    if (!animateAllianceGlow && !hasActiveAssignmentAnimations()) return;
+    const hasActiveStageTransition = () => {
+      const transition = stageViewTransitionRef.current;
+      if (!transition) return false;
+      if (window.performance.now() - transition.startedAt >= STAGE_TRANSITION_DURATION) {
+        stageViewTransitionRef.current = null;
+        return false;
+      }
+      return true;
+    };
+    if (!animateAllianceGlow && !hasActiveAssignmentAnimations() && !hasActiveStageTransition()) return;
     let frameId = 0;
     const animate = () => {
       redraw();
-      if (animateAllianceGlow || hasActiveAssignmentAnimations()) {
+      if (animateAllianceGlow || hasActiveAssignmentAnimations() || hasActiveStageTransition()) {
         frameId = window.requestAnimationFrame(animate);
       }
     };
     frameId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [highlightedUnassignedLevel, redraw, viewingAllianceTag]);
+  }, [assignmentStage, compare, highlightedUnassignedLevel, redraw, selectedModeId, viewingAllianceTag]);
 
   useEffect(() => {
     const observer = new ResizeObserver(() => {
@@ -1568,6 +1704,7 @@ export function InteractiveMapEditor({
   }, [isMobileSidebarOpen]);
 
   const openAssignmentAt = (clientX: number, clientY: number) => {
+    if (compare) return;
     const mapPoint = screenToMap(clientX, clientY);
     const region = hitTest(mapPoint);
     setSelection(region);
@@ -1607,7 +1744,7 @@ export function InteractiveMapEditor({
       }
       setDrag(null);
     } else {
-      if (!readOnly && event.pointerType !== 'touch') {
+      if (!readOnly && !compare && event.pointerType !== 'touch') {
         openAssignmentAt(event.clientX, event.clientY);
       }
       setDrag({ startX: event.clientX, startY: event.clientY, panX: pan.x, panY: pan.y });
@@ -1684,7 +1821,7 @@ export function InteractiveMapEditor({
     if (isTap && !wasPinch) {
       if (readOnly) {
         setSelection(hitTest(screenToMap(event.clientX, event.clientY)));
-      } else if (event.pointerType === 'touch') {
+      } else if (!compare && event.pointerType === 'touch') {
         openAssignmentAt(event.clientX, event.clientY);
       }
     }
@@ -1928,6 +2065,7 @@ export function InteractiveMapEditor({
     allianceId: string | null,
     stageOverride?: MapAssignmentStage,
   ) => {
+    if (compare) return;
     const stage = stageOverride ?? activeAssignmentStage;
     const assignmentKey = isPersonalMap
       ? stageOverride === undefined
@@ -2149,7 +2287,6 @@ export function InteractiveMapEditor({
       requestId: modeEditorRequestIdRef.current,
       ...(modeId ? { modeId } : {}),
       focusPattern,
-      hidePatternPicker: !modeId,
     });
   }, [isPersonalMap, readOnly]);
   const handleModeEditorRequestHandled = useCallback(() => {
@@ -2182,7 +2319,30 @@ export function InteractiveMapEditor({
     readOnly,
     t,
   ]);
+  const startStageViewTransition = useCallback(() => {
+    if (compare || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stageViewTransitionRef.current = null;
+      return;
+    }
+    const fromAssignments = new Map<string, string[]>();
+    activeAssignmentSet.forEach((tags, regionId) => {
+      fromAssignments.set(regionId, [...tags]);
+    });
+    stageViewTransitionRef.current = {
+      fromAssignments,
+      fromIsInitialStage: selectedStageMode?.kind === 'initial',
+      fromPatternId: isPersonalMap ? selectedPersonalMode?.patternId : undefined,
+      startedAt: window.performance.now(),
+    };
+  }, [
+    activeAssignmentSet,
+    compare,
+    isPersonalMap,
+    selectedPersonalMode?.patternId,
+    selectedStageMode?.kind,
+  ]);
   const handlePersonalModeCreated = useCallback((mode: PersonalMapMode) => {
+    startStageViewTransition();
     const nextSets = { ...assignmentSetsRef.current, [mode.id]: new Map<string, string[]>() };
     assignmentSetsRef.current = nextSets;
     setAssignmentSets(nextSets);
@@ -2191,18 +2351,60 @@ export function InteractiveMapEditor({
     selectMode(mode.id);
     setAssignmentStage('final');
     setAssignmentPopup(null);
-  }, [selectMode]);
+  }, [selectMode, startStageViewTransition]);
   const handleSelectStageMode = useCallback((modeId: string) => {
     const mode = stageModes.find(({ id }) => id === modeId);
     if (!mode) return;
+    if (!compare && modeId !== selectedModeId) {
+      startStageViewTransition();
+    } else if (compare) {
+      stageViewTransitionRef.current = null;
+    }
     selectMode(modeId);
     setAssignmentStage(mode.kind === 'initial' ? 'initial' : 'final');
     setAssignmentPopup(null);
-  }, [selectMode, stageModes]);
+  }, [
+    compare,
+    selectMode,
+    selectedModeId,
+    stageModes,
+    startStageViewTransition,
+  ]);
   const handleCompareChange = useCallback((nextCompare: boolean) => {
+    if (nextCompare && !compare) startStageViewTransition();
     setCompare(nextCompare);
     setAssignmentPopup(null);
-  }, [setCompare]);
+  }, [compare, setCompare, startStageViewTransition]);
+  const modePlayback = useMapModePlayback({
+    modeIds: orderedModeIds,
+    resetView: resetMapView,
+    selectMode: handleSelectStageMode,
+    setCompare: handleCompareChange,
+  });
+
+  useEffect(() => {
+    if (readOnly || !isPersonalMap) {
+      onPlaybackActionChange?.(null);
+      return;
+    }
+    onPlaybackActionChange?.({
+      isPlaying: modePlayback.isPlaying,
+      isPaused: modePlayback.isPaused,
+      isCompleted: modePlayback.isCompleted,
+      playbackDurationMs: modePlayback.playbackDurationMs,
+      toggle: modePlayback.toggle,
+    });
+  }, [
+    isPersonalMap,
+    modePlayback.isCompleted,
+    modePlayback.isPlaying,
+    modePlayback.isPaused,
+    modePlayback.playbackDurationMs,
+    modePlayback.toggle,
+    onPlaybackActionChange,
+    readOnly,
+  ]);
+  useEffect(() => () => onPlaybackActionChange?.(null), [onPlaybackActionChange]);
 
   const isSaving = mapSaveMutation.isPending || mapSaveState === 'saving';
   const saveActionHandlerRef = useRef<() => Promise<void>>(saveDirtyPersonalAssignments);
@@ -2332,8 +2534,14 @@ export function InteractiveMapEditor({
             canManage={!readOnly && isPersonalMap}
             actions={stageModeActions}
             onOpenModeEditor={openPersonalModeEditor}
-            onSelectMode={handleSelectStageMode}
-            onCompareChange={handleCompareChange}
+            onSelectMode={(modeId) => {
+              modePlayback.stop();
+              handleSelectStageMode(modeId);
+            }}
+            onCompareChange={(nextCompare) => {
+              modePlayback.stop();
+              handleCompareChange(nextCompare);
+            }}
           />
           <InteractiveMapZoomControls
             zoom={zoom}
@@ -2341,10 +2549,19 @@ export function InteractiveMapEditor({
             maxZoom={MAX_MAP_ZOOM}
             zoomSliderId={zoomSliderId}
             isZoomSliderOpen={isZoomSliderOpen}
-            onZoomSliderChange={handleZoomSliderChange}
+            onZoomSliderChange={(nextZoom) => {
+              modePlayback.stop();
+              handleZoomSliderChange(nextZoom);
+            }}
             onOpenZoomSlider={openZoomSlider}
-            onZoomButtonClick={handleZoomButtonClick}
-            onStartZoomButtonHold={startZoomButtonHold}
+            onZoomButtonClick={(direction) => {
+              modePlayback.stop();
+              handleZoomButtonClick(direction);
+            }}
+            onStartZoomButtonHold={(direction, event) => {
+              modePlayback.stop();
+              startZoomButtonHold(direction, event);
+            }}
             onClearZoomHold={clearZoomHoldTimers}
             onCancelZoomHold={() => {
               clearZoomHoldTimers();
@@ -2353,37 +2570,50 @@ export function InteractiveMapEditor({
           />
           {readOnly && (
             <aside ref={legendRef} className="map-public-legend" aria-label={t('pages.leadership.map.alliances')}>
-              {isAllianceLoading && (
-                <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
+              {isPersonalMap && (
+                <MapModePlaybackButton
+                  className="map-public-legend-play"
+                  isPlaying={modePlayback.isPlaying}
+                  isPaused={modePlayback.isPaused}
+                  isCompleted={modePlayback.isCompleted}
+                  playbackDurationMs={modePlayback.playbackDurationMs}
+                  onClick={modePlayback.toggle}
+                  showLabel
+                />
               )}
-              {isAllianceError && !allianceData && (
-                <div className="map-assignment-message map-assignment-error">
-                  <p>{t('components.dashboard.alliancesFailed')}</p>
-                  <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
-                    {t('common.actions.retry')}
-                  </button>
-                </div>
-              )}
-              {legendGroups.map((group) => {
-                const allianceKey = group.tag ?? group.id;
-                const displayedTag = isPersonalMap
-                  ? getPersonalMapAllianceTag(allianceKey, personalMap?.alliances ?? []) ?? allianceKey
-                  : allianceKey;
-                return (
-                  <button
-                    type="button"
-                    className={`map-public-legend-alliance${viewingAllianceTag === allianceKey ? ' selected' : ''}`}
-                    key={group.id}
-                    aria-label={`${displayedTag}, ${t('pages.leadership.map.regionCount', { count: group.regions.length })}`}
-                    aria-pressed={viewingAllianceTag === allianceKey}
-                    onClick={() => selectViewingAlliance(allianceKey)}
-                  >
-                    <span className="map-color-dot" style={{ background: group.color }} aria-hidden="true" />
-                    <span className="map-public-legend-tag">{displayedTag}</span>
-                    <span className="map-region-count">{group.regions.length}</span>
-                  </button>
-                );
-              })}
+              <div className="map-public-legend-content">
+                {isAllianceLoading && (
+                  <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>
+                )}
+                {isAllianceError && !allianceData && (
+                  <div className="map-assignment-message map-assignment-error">
+                    <p>{t('components.dashboard.alliancesFailed')}</p>
+                    <button type="button" onClick={() => { void alliancesQuery.refetch(); }}>
+                      {t('common.actions.retry')}
+                    </button>
+                  </div>
+                )}
+                {legendGroups.map((group) => {
+                  const allianceKey = group.tag ?? group.id;
+                  const displayedTag = isPersonalMap
+                    ? getPersonalMapAllianceTag(allianceKey, personalMap?.alliances ?? []) ?? allianceKey
+                    : allianceKey;
+                  return (
+                    <button
+                      type="button"
+                      className={`map-public-legend-alliance${viewingAllianceTag === allianceKey ? ' selected' : ''}`}
+                      key={group.id}
+                      aria-label={`${displayedTag}, ${t('pages.leadership.map.regionCount', { count: group.regions.length })}`}
+                      aria-pressed={viewingAllianceTag === allianceKey}
+                      onClick={() => selectViewingAlliance(allianceKey)}
+                    >
+                      <span className="map-color-dot" style={{ background: group.color }} aria-hidden="true" />
+                      <span className="map-public-legend-tag">{displayedTag}</span>
+                      <span className="map-region-count">{group.regions.length}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </aside>
           )}
           {readOnly && selectedRegion && (
@@ -2443,7 +2673,7 @@ export function InteractiveMapEditor({
               Y: {cursorMapPosition.y.toFixed(1)}
             </div>
           )}
-          {!readOnly && assignmentPopup && popupRegion && (
+          {!readOnly && !compare && assignmentPopup && popupRegion && (
             <InteractiveMapAssignmentPopup
               position={assignmentPopup}
               region={popupRegion}

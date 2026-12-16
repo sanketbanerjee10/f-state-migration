@@ -57,6 +57,7 @@ export function useTourController({
   const [focusToken, setFocusToken] = useState(0);
   const [promptWasShown, setPromptWasShown] = useState(false);
   const [isPickerOpen, setPickerOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const bridgeRef = useRef(bridge);
   const sidebarRestoreRef = useRef<{ wasOpen: boolean; lastSetValue: boolean } | null>(null);
   const preparedSidebarStepRef = useRef<TourStepId | null>(null);
@@ -71,12 +72,22 @@ export function useTourController({
       mode,
       isCompact: bridge?.isCompact ?? false,
       isTouch: isTouchInput(),
+      isMobile: isMobileViewport,
       hasAlliances,
     })
     : undefined;
 
   bridgeRef.current = bridge;
   stateRef.current = state;
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mobileQuery = window.matchMedia('(max-width: 639px)');
+    const updateMobileViewport = () => setIsMobileViewport(mobileQuery.matches);
+    updateMobileViewport();
+    mobileQuery.addEventListener?.('change', updateMobileViewport);
+    return () => mobileQuery.removeEventListener?.('change', updateMobileViewport);
+  }, []);
 
   const targetHooks = useMemo<TourTargetHook[]>(() => {
     if (!step) return [];
@@ -345,7 +356,10 @@ export function useTourController({
         `mapTutorial.steps.navigate.${variant === 'touch' ? 'bodyTouch' : 'bodyDesktop'}`,
         { min: Math.round(MIN_MAP_ZOOM * 100), max: Math.round(MAX_MAP_ZOOM * 100) },
       ),
-      modes: t('mapTutorial.steps.modes.body'),
+      stageList: t(`mapTutorial.steps.stageList.${variant === 'mobile' ? 'bodyMobile' : 'bodyDesktop'}`),
+      stageDetails: t(`mapTutorial.steps.stageDetails.${variant === 'mobile' ? 'bodyMobile' : 'bodyDesktop'}`),
+      stageCompare: t(`mapTutorial.steps.stageCompare.${variant === 'mobile' ? 'bodyMobile' : 'bodyDesktop'}`),
+      stageAdd: t(`mapTutorial.steps.stageAdd.${variant === 'mobile' ? 'bodyMobile' : 'bodyDesktop'}`),
       mapManagement: t('mapTutorial.steps.mapManagement.body'),
       alliances: t(`mapTutorial.steps.alliances.${variant === 'empty' ? 'bodyEmpty' : 'body'}`),
       importAlliances: t('mapTutorial.steps.importAlliances.body'),

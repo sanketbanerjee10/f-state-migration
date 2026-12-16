@@ -14,6 +14,7 @@ import {
   loginGamePlayer,
   loginGamePlayerAccount,
   logoutGamePlayer,
+  changeGamePlayerPassword,
   registerGamePlayer,
   registerGamePlayerAccount,
   saveGamePlayerCampaignProgress,
@@ -80,6 +81,7 @@ interface GamePlayerAuthContextValue {
   ) => Promise<void>;
   signIn: (username: string, password: string) => Promise<void>;
   updateAvatar: (avatar: GamePlayerAvatar) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   signOut: () => Promise<void>;
   saveCampaignProgress: (progress: GamePlayerProgress['campaign']) => Promise<void>;
   saveSiegeProgress: (progress: GamePlayerProgress['siege']) => Promise<void>;
@@ -467,6 +469,9 @@ export function GamePlayerAuthProvider({
         sessionError: false,
       });
       applyLeaderboardRecords(session.username, session.leaderboardRecords);
+    },
+    async changePassword(currentPassword, newPassword) {
+      await changeGamePlayerPassword(currentPassword, newPassword);
     },
     async signOut() {
       await logoutGamePlayer();

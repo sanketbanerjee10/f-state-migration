@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
 
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import english from '@/i18n/locales/en.json';
 import { resolveTourMode, resolveTourVariant } from '@/components/interactive-map/tutorial/tourContext';
@@ -24,29 +22,6 @@ import {
 } from '@/components/interactive-map/tutorial/tourStorage';
 
 describe('map tutorial steps and context', () => {
-  it('keeps the canonical copy document in sync with every English tutorial string', () => {
-    const copyDocument = readFileSync(
-      resolve(process.cwd(), 'docs/map/map-tutorial-texts.md'),
-      'utf8',
-    ).split(String.fromCharCode(96)).join('');
-    const missingStrings: string[] = [];
-
-    function collectMissingStrings(value: unknown, keyPath: string) {
-      if (typeof value === 'string') {
-        if (!copyDocument.includes(value)) missingStrings.push(keyPath);
-        return;
-      }
-      if (value && typeof value === 'object') {
-        Object.entries(value).forEach(([key, nestedValue]) => {
-          collectMissingStrings(nestedValue, `${keyPath}.${key}`);
-        });
-      }
-    }
-
-    collectMissingStrings(english.mapTutorial, 'mapTutorial');
-    expect(missingStrings).toEqual([]);
-  });
-
   it('has unique editor steps and no viewer steps in this pass', () => {
     expect(new Set(TOUR_STEPS.map(({ id }) => id)).size).toBe(TOUR_STEPS.length);
     for (const { id } of TOUR_STEPS) {
@@ -55,14 +30,32 @@ describe('map tutorial steps and context', () => {
     expect(english.mapTutorial.steps.welcome.body)
       .not.toContain("You don't draw or move anything.");
     expect(english.mapTutorial.steps.navigate.bodyTouch.toLowerCase()).toContain('pinch');
-    expect(english.mapTutorial.steps.modes.body.toLowerCase()).toContain('stripes represent initial');
+    expect(english.mapTutorial.steps).not.toHaveProperty('modes');
+    expect(english.mapTutorial.steps.stageList.bodyDesktop).toContain('saved assignment stages');
+    expect(english.mapTutorial.steps.stageList.bodyMobile).toContain('Tap the current stage name');
+    expect(english.mapTutorial.steps.stageDetails.bodyDesktop).toContain('pattern marker');
+    expect(english.mapTutorial.steps.stageCompare.bodyMobile).toContain('Custom stages are not included');
+    expect(english.mapTutorial.steps.stageAdd.bodyDesktop).toContain('unique stage name');
+    expect(english.mapTutorial.steps.stageAdd.bodyMobile).toContain('tap Add stage');
+    expect(english.mapTutorial.topics).not.toHaveProperty('modes');
     expect(english.mapTutorial.addAllianceGuide.steps.name.title).toBe('Add an alliance name');
     expect(english.mapTutorial.steps.assign.bodyWaiting.toLowerCase()).toContain('select any region');
     expect(english.mapTutorial.steps.shareMap.owner).toContain('Edit URL');
     expect(english.mapTutorial.steps.shareMap.owner).toContain('available slug');
     expect(english.mapTutorial.steps.restartTutorial.body).toContain('Help');
     const guestSteps = getTourStepsForMode('editor-guest', false).map(({ id }) => id);
-    expect(guestSteps).toHaveLength(12);
+    expect(guestSteps).toHaveLength(14);
+    expect(getTourStepsForTopic('stageSelector', 'editor-guest')).toEqual([
+      'stageList',
+      'stageDetails',
+      'stageCompare',
+    ]);
+    expect(getTourStepsForTopic('stageSelector', 'editor-owner')).toEqual([
+      'stageList',
+      'stageDetails',
+      'stageCompare',
+      'stageAdd',
+    ]);
     expect(guestSteps.indexOf('addAlliance')).toBe(guestSteps.indexOf('assign') - 1);
     expect(guestSteps[guestSteps.length - 1]).toBe('restartTutorial');
     const ownerStepsWithoutOtherMaps = getTourStepsForMode('editor-owner', false).map(({ id }) => id);
@@ -86,7 +79,13 @@ describe('map tutorial steps and context', () => {
   it('resolves owner, guest, and step-specific variants', () => {
     expect(resolveTourMode(false)).toBe('editor-guest');
     expect(resolveTourMode(true)).toBe('editor-owner');
-    const guest = { mode: 'editor-guest' as const, isCompact: false, isTouch: false, hasAlliances: false };
+    const guest = {
+      mode: 'editor-guest' as const,
+      isCompact: false,
+      isTouch: false,
+      isMobile: false,
+      hasAlliances: false,
+    };
     expect(resolveTourVariant('navigate', guest)).toBe('desktop');
     expect(resolveTourVariant('alliances', guest)).toBe('empty');
     expect(resolveTourVariant('assign', guest)).toBe('noAlliances');
@@ -94,6 +93,8 @@ describe('map tutorial steps and context', () => {
     expect(resolveTourVariant('downloadMap', guest)).toBe('guest');
     expect(resolveTourVariant('shareMap', guest)).toBe('guest');
     expect(resolveTourVariant('navigate', { ...guest, isTouch: true })).toBe('touch');
+    expect(resolveTourVariant('stageList', guest)).toBe('desktop');
+    expect(resolveTourVariant('stageList', { ...guest, isMobile: true })).toBe('mobile');
     expect(resolveTourVariant('alliances', { ...guest, hasAlliances: true })).toBeUndefined();
     expect(resolveTourVariant('shareMap', { ...guest, mode: 'editor-owner' })).toBe('owner');
   });

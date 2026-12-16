@@ -29,6 +29,8 @@ describe('local personal map storage', () => {
   it('distinguishes an empty draft from a map with saved data', () => {
     const emptyMap = createEmptyLocalPersonalMap();
 
+    expect(emptyMap.modes.find(({ kind }) => kind === 'initial')?.patternId).toBe('pattern-05');
+    expect(emptyMap.modes.find(({ kind }) => kind === 'final')?.patternId).toBe('pattern-00');
     expect(hasLocalPersonalMapData(emptyMap)).toBe(false);
     expect(hasLocalPersonalMapData({
       ...emptyMap,
@@ -127,37 +129,37 @@ describe('local personal map storage', () => {
     });
     expect(() => updateLocalPersonalMapMode(map, newMode.mode.id, {
       name: 'Final',
-      patternId: 'pattern-05',
+      patternId: 'pattern-06',
       startDate: null,
       endDate: null,
     })).toThrow('unique name');
     const anotherMode = createLocalPersonalMapMode(map, {
       name: 'Winter',
-      patternId: 'pattern-05',
+      patternId: 'pattern-06',
       startDate: null,
       endDate: null,
     });
     expect(() => updateLocalPersonalMapMode(anotherMode.map, newMode.mode.id, {
       name: 'Winter',
-      patternId: 'pattern-06',
+      patternId: 'pattern-07',
       startDate: null,
       endDate: null,
     })).toThrow('unique name');
     expect(() => updateLocalPersonalMapMode(map, newMode.mode.id, {
       name: 'Winter',
-      patternId: 'pattern-02',
+      patternId: 'pattern-05',
       startDate: null,
       endDate: null,
     })).toThrow('different pattern');
     expect(() => createLocalPersonalMapMode(map, {
       name: 'Winter',
-      patternId: 'pattern-05',
+      patternId: 'pattern-06',
       startDate: '2027-04-02',
       endDate: '2027-04-01',
     })).toThrow('end date');
     expect(() => createLocalPersonalMapMode(map, {
       name: 'Both',
-      patternId: 'pattern-05',
+      patternId: 'pattern-06',
       startDate: null,
       endDate: null,
     })).toThrow('reserved');
@@ -200,8 +202,8 @@ describe('local personal map storage', () => {
     vi.stubGlobal('crypto', { randomUUID: () => `mode-${++id}` });
     let map = createEmptyLocalPersonalMap();
     const patterns = [
-      'pattern-03', 'pattern-04', 'pattern-05', 'pattern-06',
-      'pattern-07', 'pattern-08', 'pattern-09', 'pattern-10',
+      'pattern-01', 'pattern-02', 'pattern-03', 'pattern-04',
+      'pattern-06', 'pattern-07', 'pattern-08', 'pattern-09',
     ] as const satisfies readonly PersonalMapModePatternId[];
     patterns.forEach((patternId, index) => {
       map = createLocalPersonalMapMode(map, {

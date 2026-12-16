@@ -76,6 +76,28 @@
         "createMap": "Create map",
         "createMapTitle": "Create a map",
         "createMapDescription": "Create another map in your account. Each map has its own alliances and assignments.",
+        "accountSettings": "Account settings",
+        "signedIn": "Signed in",
+        "changeAvatar": "Change avatar",
+        "avatarChangeHelper": "Shuffle until you find one you like. Nothing changes until you save.",
+        "accountAvatar": "Profile avatar",
+        "saveAvatar": "Save avatar",
+        "avatarSaved": "Avatar updated.",
+        "changePassword": "Change password",
+        "changePasswordDescription": "Enter your current password to confirm it's you. You'll stay signed in.",
+        "currentPassword": "Current password",
+        "currentPasswordRequired": "Enter your current password.",
+        "newPassword": "New password",
+        "newPasswordHint": "At least 8 characters",
+        "newPasswordLengthError": "Use 8 to 128 characters.",
+        "confirmNewPassword": "Confirm new password",
+        "confirmPasswordRequired": "Confirm your new password.",
+        "updatePassword": "Update password",
+        "currentPasswordIncorrect": "Your current password is incorrect.",
+        "passwordsDoNotMatch": "The new passwords do not match.",
+        "passwordChanged": "Your password has been updated.",
+        "staySignedIn": "Stay signed in",
+        "signOutDescription": "You'll need to sign in again to edit your map.",
         "mapName": "Map name",
         "createMapFailed": "The map could not be created. Please try again.",
         "mapNotSelected": "Select a map before saving changes.",
@@ -94,6 +116,11 @@
         "alreadySaved": "Your map is already saved.",
         "autoSavingMap": "Auto-saving map…",
         "allianceLimit": "A map can have at most 10 alliances.",
+        "emptyAlliancePrompt": "Add an alliance to get started.",
+        "playModes": "Play modes",
+        "pauseModePlayback": "Pause playback",
+        "resumeModePlayback": "Resume playback",
+        "stopModePlayback": "Stop playback",
         "modeManager": {
             "editorDescription": "Choose a name, visual pattern, and optional date range.",
             "availablePatterns": "Available map representation patterns",
@@ -115,6 +142,7 @@
             "pattern": "Representation pattern",
             "patternOption": "{{name}} (Pattern {{number}})",
             "patternNames": {
+                "pattern-00": "No pattern",
                 "pattern-01": "Solid",
                 "pattern-02": "Diagonal lines",
                 "pattern-03": "Horizontal lines",
@@ -145,8 +173,8 @@
             "compareHelp": "Compare Initial and Final assignments side by side.",
             "compareLegend": "Compare legend",
             "includedInCompare": "Included in Compare.",
-            "initialStriped": "Initial assignments are striped",
-            "finalSolid": "Final assignments are solid",
+            "initialPattern": "Initial stage pattern",
+            "finalPattern": "Final stage pattern",
             "options": "Stage options",
             "optionsFor": "Options for {{name}}",
             "editStage": "Edit Stage",
@@ -314,9 +342,9 @@
                 "title": "Move around the map",
                 "description": "Learn to move and zoom the map."
             },
-            "modes": {
-                "title": "Compare Initial and Final",
-                "description": "Learn about the Initial, Final, and Both views."
+            "stageSelector": {
+                "title": "Understand the stage selector",
+                "description": "See what each stage shows and how the Initial/Final comparison works."
             },
             "mapManagement": {
                 "title": "Switch or create maps",
@@ -375,9 +403,25 @@
                 "bodyDesktop": "Drag empty space to move the map. Use the mouse wheel to zoom, or use the zoom control to set an exact level from {{min}}% to {{max}}%. Move your pointer over the map to see coordinates.",
                 "bodyTouch": "Drag empty space to move the map. Pinch with two fingers to zoom, or use the zoom control to set a level from {{min}}% to {{max}}%."
             },
-            "modes": {
-                "title": "Initial, Final, or Both",
-                "body": "Initial and Final are separate sets of assignments. The Both view shows them together: solid colors represent Final, while stripes represent Initial. Both is only a viewing mode. When assigning a region, choose which set to change."
+            "stageList": {
+                "title": "Stages on this map",
+                "bodyDesktop": "The tabs show the map's saved assignment stages in order. Initial and Final are the endpoint stages; any named stages between them are custom stages. Selecting a tab displays the assignments saved for that stage.",
+                "bodyMobile": "Tap the current stage name at the top of the map to open the stage list. Initial and Final are the endpoint stages; any named stages between them are custom stages. Selecting a stage displays its saved assignments."
+            },
+            "stageDetails": {
+                "title": "Stage names and details",
+                "bodyDesktop": "Each stage has a pattern marker to help distinguish it. When a stage has dates, its date range appears beneath its name when selected. If editing controls are available, the pencil edits the selected stage and dragging a custom stage changes its order.",
+                "bodyMobile": "Each row shows a stage name and pattern marker; a selected stage also shows its date range when one is set. If editing controls are available, the pencil edits that stage and dragging a custom stage changes its order."
+            },
+            "stageCompare": {
+                "title": "Compare Initial and Final",
+                "bodyDesktop": "Compare shows Initial and Final assignments together: stripes mark Initial and solid fills mark Final. Custom stages are not included. Turn Compare off to return to the selected stage.",
+                "bodyMobile": "Open the stage selector to find Compare. It shows Initial and Final together: stripes mark Initial and solid fills mark Final. Custom stages are not included. Turn Compare off to return to the selected stage."
+            },
+            "stageAdd": {
+                "title": "Add a stage",
+                "bodyDesktop": "Select + at the end of the stage strip. In the form, enter a unique stage name (1 to 16 characters), choose an unused pattern, and optionally set a date range; its end date must be on or after its start date. Select Add mode to create the stage or Cancel to leave the map unchanged. The + control is disabled at the 10-stage limit or when no patterns are free. This guide will not open or submit the form for you.",
+                "bodyMobile": "Open the stage list from the current stage name, then tap Add stage. In the form, enter a unique stage name (1 to 16 characters), choose an unused pattern, and optionally set a date range; its end date must be on or after its start date. Select Add mode to create the stage or Cancel to leave the map unchanged. Add stage is disabled at the 10-stage limit or when no patterns are free. This guide will not open or submit the form for you."
             },
             "mapManagement": {
                 "title": "Your maps",

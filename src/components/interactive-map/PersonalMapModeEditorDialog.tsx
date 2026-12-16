@@ -50,7 +50,6 @@ interface PersonalMapModeEditorDialogProps {
     requestId: number;
     modeId?: string;
     focusPattern?: boolean;
-    hidePatternPicker?: boolean;
   } | null;
   onEditorRequestHandled: () => void;
   onCreateMode: (input: ModeInput) => Promise<PersonalMapMode>;
@@ -89,7 +88,6 @@ export function PersonalMapModeEditorDialog({
   const [isOpen, setIsOpen] = useState(false);
   const [modeName, setModeName] = useState('');
   const [patternId, setPatternId] = useState<PersonalMapModePatternId>('pattern-01');
-  const [hidePatternPicker, setHidePatternPicker] = useState(false);
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const selectedDateRange = useMemo<DateRange>(() => ({
@@ -132,14 +130,13 @@ export function PersonalMapModeEditorDialog({
     setDeleteConfirmOpen(false);
     setEditingMode(null);
     setIsOpen(false);
-    setHidePatternPicker(false);
     setModeName('');
     setStartDate('');
     setEndDate('');
     setFormError(null);
   };
 
-  const startAddingMode = useCallback((hidePicker = false) => {
+  const startAddingMode = useCallback(() => {
     const firstAvailablePattern = PERSONAL_MAP_MODE_PATTERN_IDS.find((pattern) =>
       !modes.some((mode) => mode.patternId === pattern));
     if (!firstAvailablePattern) {
@@ -147,7 +144,6 @@ export function PersonalMapModeEditorDialog({
       return;
     }
     setEditingMode(null);
-    setHidePatternPicker(hidePicker);
     setIsOpen(true);
     setModeName('');
     setPatternId(firstAvailablePattern);
@@ -158,7 +154,6 @@ export function PersonalMapModeEditorDialog({
 
   const startEditingMode = useCallback((mode: PersonalMapMode) => {
     setEditingMode(mode);
-    setHidePatternPicker(false);
     setIsOpen(true);
     setModeName(mode.name);
     setPatternId(mode.patternId);
@@ -175,7 +170,7 @@ export function PersonalMapModeEditorDialog({
       if (mode) startEditingMode(mode);
       else toast.error(translationRef.current('personalMap.modeManager.modeUnavailable'));
     } else {
-      startAddingMode(Boolean(editorRequest.hidePatternPicker));
+      startAddingMode();
     }
     onEditorRequestHandled();
   }, [editorRequest, modes, onEditorRequestHandled, startAddingMode, startEditingMode]);
@@ -354,69 +349,69 @@ export function PersonalMapModeEditorDialog({
               {t('personalMap.modeManager.nameHint')}
             </small>
           </label>
-          {!hidePatternPicker && (
-            <>
-              <div className="personal-map-mode-editor-pattern-label">
-                {t('personalMap.modeManager.pattern')}
-              </div>
-              <div
-                className="personal-map-mode-pattern-slider"
-                role="group"
-                aria-label={t('personalMap.modeManager.pattern')}
+          <>
+            <div className="personal-map-mode-editor-pattern-label">
+              {t('personalMap.modeManager.pattern')}
+            </div>
+            <div
+              className="personal-map-mode-pattern-slider"
+              role="group"
+              aria-label={t('personalMap.modeManager.pattern')}
+            >
+              <button
+                type="button"
+                className="personal-map-mode-pattern-slider__scroll"
+                aria-label={t('personalMap.modeManager.previousPatterns')}
+                onClick={() => patternSliderRef.current?.scrollBy({ left: -180, behavior: 'smooth' })}
               >
-                <button
-                  type="button"
-                  className="personal-map-mode-pattern-slider__scroll"
-                  aria-label={t('personalMap.modeManager.previousPatterns')}
-                  onClick={() => patternSliderRef.current?.scrollBy({ left: -180, behavior: 'smooth' })}
-                >
-                  <ChevronLeft size={17} aria-hidden="true" />
-                </button>
-                <div
-                  ref={patternSliderRef}
-                  className={`personal-map-mode-pattern-slider__track${isPatternDragging ? ' is-dragging' : ''}`}
-                  role="group"
-                  tabIndex={-1}
-                  aria-label={t('personalMap.modeManager.availablePatterns')}
-                  onPointerDown={handlePatternPointerDown}
-                  onPointerMove={handlePatternPointerMove}
-                  onPointerUp={finishPatternPointer}
-                  onPointerCancel={finishPatternPointer}
-                  onClickCapture={handlePatternClickCapture}
-                >
-                  {availablePatterns.map((pattern) => (
-                    <button
-                      type="button"
-                      key={pattern}
-                      className={`personal-map-mode-pattern-option${patternId === pattern ? ' selected' : ''}`}
-                      aria-label={t('personalMap.modeManager.patternOption', {
+                <ChevronLeft size={17} aria-hidden="true" />
+              </button>
+              <div
+                ref={patternSliderRef}
+                className={`personal-map-mode-pattern-slider__track${isPatternDragging ? ' is-dragging' : ''}`}
+                role="group"
+                tabIndex={-1}
+                aria-label={t('personalMap.modeManager.availablePatterns')}
+                onPointerDown={handlePatternPointerDown}
+                onPointerMove={handlePatternPointerMove}
+                onPointerUp={finishPatternPointer}
+                onPointerCancel={finishPatternPointer}
+                onClickCapture={handlePatternClickCapture}
+              >
+                {availablePatterns.map((pattern) => (
+                  <button
+                    type="button"
+                    key={pattern}
+                    className={`personal-map-mode-pattern-option${patternId === pattern ? ' selected' : ''}`}
+                    aria-label={pattern === 'pattern-00'
+                      ? getPatternName(pattern, t)
+                      : t('personalMap.modeManager.patternOption', {
                         number: getPatternNumber(pattern),
                         name: getPatternName(pattern, t),
                       })}
-                      aria-pressed={patternId === pattern}
-                      onClick={() => {
-                        setPatternId(pattern);
-                        setFormError(null);
-                      }}
-                    >
-                      <span
-                        className={`personal-map-mode-pattern-preview personal-map-mode-pattern-${getPatternNumber(pattern)}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  className="personal-map-mode-pattern-slider__scroll"
-                  aria-label={t('personalMap.modeManager.nextPatterns')}
-                  onClick={() => patternSliderRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}
-                >
-                  <ChevronRight size={17} aria-hidden="true" />
-                </button>
+                    aria-pressed={patternId === pattern}
+                    onClick={() => {
+                      setPatternId(pattern);
+                      setFormError(null);
+                    }}
+                  >
+                    <span
+                      className={`personal-map-mode-pattern-preview personal-map-mode-pattern-${getPatternNumber(pattern)}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
               </div>
-            </>
-          )}
+              <button
+                type="button"
+                className="personal-map-mode-pattern-slider__scroll"
+                aria-label={t('personalMap.modeManager.nextPatterns')}
+                onClick={() => patternSliderRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}
+              >
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </>
           <div className="personal-map-mode-editor-date-range">
             <span className="personal-map-mode-editor-date-range__label">
               {t('personalMap.modeManager.dateRangePicker')}

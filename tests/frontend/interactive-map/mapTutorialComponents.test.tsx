@@ -102,7 +102,7 @@ describe('map tutorial UI', () => {
     const topicIds = [
       'full',
       'navigate',
-      'modes',
+      'stageSelector',
       'mapManagement',
       'alliances',
       'importAlliances',

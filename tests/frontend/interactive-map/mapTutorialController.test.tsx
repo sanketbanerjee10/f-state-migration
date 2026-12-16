@@ -88,6 +88,9 @@ function TourHarness({
       />
       <div data-tour="map-zoom" />
       <div data-tour="map-modes" />
+      <div data-tour="map-stage-list" />
+      <div data-tour="map-stage-compare" />
+      <div data-tour="map-stage-add" />
       {isAuthenticated && (
         <>
           <button data-tour="map-selector">Select map</button>
@@ -269,7 +272,7 @@ describe('map tutorial controller', () => {
   });
 
   it('runs only the selected Add alliance tutorial', async () => {
-    await render();
+    await render(true, true, undefined, false, true);
     click('[data-tour="tour-help"]');
     await flushUI();
     click('[data-tour-topic="addAlliance"]');
@@ -305,7 +308,7 @@ describe('map tutorial controller', () => {
   });
 
   it('switches from a running tour to the selected Help topic', async () => {
-    await render();
+    await render(true, true, undefined, false, true);
     click('.map-tour-prompt .map-tour-primary');
     await flushUI();
     expect(document.body.querySelector('.map-tour-card')?.textContent)
@@ -315,14 +318,58 @@ describe('map tutorial controller', () => {
     await flushUI();
     expect(document.body.querySelector('.map-tour-picker')).not.toBeNull();
     expect(document.body.querySelector('.map-tour-card')).toBeNull();
-    click('[data-tour-topic="modes"]');
+    click('[data-tour-topic="stageSelector"]');
     await flushUI();
     expect(document.body.querySelector('.map-tour-card')?.textContent)
-      .toContain('mapTutorial.steps.modes.title');
+      .toContain('mapTutorial.steps.stageList.title');
     expect(document.body.querySelector('.map-tour-progress')?.textContent)
-      .toBe('mapTutorial.controls.progress:1|1');
+      .toBe('mapTutorial.controls.progress:1|4');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageList.bodyDesktop');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.stageDetails.title');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.stageCompare.title');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-card')?.textContent)
+      .toContain('mapTutorial.steps.stageAdd.title');
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageAdd.bodyDesktop');
     expect(document.activeElement?.textContent)
-      .toContain('mapTutorial.steps.modes.title');
+      .toContain('mapTutorial.steps.stageAdd.title');
+  });
+
+  it('uses the mobile-specific stage selector walkthrough on narrow screens', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(max-width: 639px)',
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    await render(true, true, undefined, false, true);
+    click('[data-tour="tour-help"]');
+    await flushUI();
+    click('[data-tour-topic="stageSelector"]');
+    await flushUI();
+
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageList.bodyMobile');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageDetails.bodyMobile');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageCompare.bodyMobile');
+    click('.map-tour-primary');
+    await flushUI();
+    expect(document.body.querySelector('.map-tour-body')?.textContent)
+      .toContain('mapTutorial.steps.stageAdd.bodyMobile');
   });
 
   it('covers account map switching and importing alliances in owner tutorials', async () => {
@@ -359,10 +406,12 @@ describe('map tutorial controller', () => {
     await flushUI();
 
     expect(document.body.querySelector('.map-tour-progress')?.textContent)
-      .toBe('mapTutorial.controls.progress:1|12');
+      .toBe('mapTutorial.controls.progress:1|14');
     const expectedTitles = [
       'mapTutorial.steps.navigate.title',
-      'mapTutorial.steps.modes.title',
+      'mapTutorial.steps.stageList.title',
+      'mapTutorial.steps.stageDetails.title',
+      'mapTutorial.steps.stageCompare.title',
       'mapTutorial.steps.alliances.title',
       'mapTutorial.steps.manage.title',
     ];
@@ -488,7 +537,7 @@ describe('map tutorial controller', () => {
     await render(true, true, mapClick);
     click('.map-tour-prompt .map-tour-primary');
     await flushUI();
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 7; index += 1) {
       click('.map-tour-primary');
       await flushUI();
     }
@@ -524,7 +573,7 @@ describe('map tutorial controller', () => {
     await render(true, true, undefined, true);
     click('.map-tour-prompt .map-tour-primary');
     await flushUI();
-    for (let index = 0; index < 3; index += 1) {
+    for (let index = 0; index < 5; index += 1) {
       click('.map-tour-primary');
       await flushUI();
     }
@@ -548,7 +597,7 @@ describe('map tutorial controller', () => {
     await render(true, false);
     click('.map-tour-prompt .map-tour-primary');
     await flushUI();
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 7; index += 1) {
       click('.map-tour-primary');
       await flushUI();
     }
@@ -568,7 +617,7 @@ describe('map tutorial controller', () => {
     await render(true, true, undefined, false, false, true, true, false);
     click('.map-tour-prompt .map-tour-primary');
     await flushUI();
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 7; index += 1) {
       click('.map-tour-primary');
       await flushUI();
     }

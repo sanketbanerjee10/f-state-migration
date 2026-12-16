@@ -7,10 +7,15 @@ import { DismissibleToast } from '@/components/DismissibleToast';
 import { GamePlayerAuthProvider, useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import {
   InteractiveMapEditor,
+  type PersonalMapToolbarPlaybackAction,
   type PersonalMapTutorialBridge,
   type PersonalMapToolbarSaveAction,
 } from '@/components/interactive-map/InteractiveMapEditor';
 import { PersonalMapAccountDialog } from '@/components/interactive-map/PersonalMapAccountDialog';
+import {
+  PersonalMapAccountSettingsDialog,
+  type PersonalMapAccountSurface,
+} from '@/components/interactive-map/PersonalMapAccountSettingsDialog';
 import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
 import { PersonalMapShareDialog } from '@/components/interactive-map/PersonalMapShareDialog';
 import { PersonalMapSyncDialog } from '@/components/interactive-map/PersonalMapSyncDialog';
@@ -124,15 +129,18 @@ function createLocalAllianceId(): string {
 function PersonalMapPageContent() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { account, signOut } = useGamePlayerAuth();
+  const { account } = useGamePlayerAuth();
   const [localState, setLocalState] = useState(getLocalMapState);
   const localMapRef = useRef(localState.map);
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
   const localDraftDirtyRef = useRef(false);
   const [saveAction, setSaveAction] = useState<PersonalMapToolbarSaveAction | null>(null);
+  const [playbackAction, setPlaybackAction] = useState<PersonalMapToolbarPlaybackAction | null>(null);
   const [tutorialBridge, setTutorialBridge] = useState<PersonalMapTutorialBridge | null>(null);
   const [mapEditorReady, setMapEditorReady] = useState(false);
   const [accountDialogOpen, setAccountDialogOpen] = useState(false);
+  const [accountSurface, setAccountSurface] = useState<PersonalMapAccountSurface>(null);
+  const accountButtonRef = useRef<HTMLButtonElement | null>(null);
   const [accountDialogInitialMode, setAccountDialogInitialMode] = useState<'sign-in' | 'sign-up'>('sign-up');
   const [mapSyncMode, setMapSyncMode] = useState<'conflict' | 'syncing' | 'error' | null>(null);
   const [mapSyncBusy, setMapSyncBusy] = useState(false);
@@ -889,13 +897,22 @@ function PersonalMapPageContent() {
         onMapChange={handleMapChange}
         onCreateMap={handleOpenCreateMap}
         saveAction={saveAction}
+        playbackAction={playbackAction}
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
         onShare={handleShare}
         onOpenTutorials={tutorial.openHelp}
         onSignIn={handleSignIn}
-        onSignOut={() => { void signOut(); }}
+        accountSurface={accountSurface}
+        accountButtonRef={accountButtonRef}
+        onAccountMenuOpenChange={(open) => {
+          setAccountSurface((current) => {
+            if (open) return 'menu';
+            return current === 'menu' ? null : current;
+          });
+        }}
+        onOpenAccountSurface={setAccountSurface}
       />
 
       {localOnly && localState.error && (
@@ -952,6 +969,7 @@ function PersonalMapPageContent() {
           onReorderPersonalMapModes={reorderMapModes}
           onDeletePersonalMapMode={removeMapMode}
           onSaveActionChange={handleSaveActionChange}
+          onPlaybackActionChange={setPlaybackAction}
           onSaveLocalDraft={saveLocalDraft}
           onLocalDraftChange={markLocalDraftDirty}
           onAddPersonalAlliance={addAlliance}
@@ -975,6 +993,11 @@ function PersonalMapPageContent() {
         initialMap={localMapHasData
           ? createPersonalMapRegistrationData(localState.map)
           : undefined}
+      />
+      <PersonalMapAccountSettingsDialog
+        surface={accountSurface}
+        onSurfaceChange={setAccountSurface}
+        returnFocusRef={accountButtonRef}
       />
       <Dialog
         open={createMapDialogOpen}

@@ -1,17 +1,45 @@
-import { ArrowLeft, Check, LoaderCircle, LogOut, Plus, Save, Share2, UserRound, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Dices,
+  KeyRound,
+  LoaderCircle,
+  LogOut,
+  Plus,
+  Save,
+  Share2,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { LogoutConfirmation } from '@/components/LogoutConfirmation';
 import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { TourHelpButton } from './tutorial/TourHelpButton';
+import { MapModePlaybackButton } from './MapModePlaybackButton';
 import {
   getGamePlayerAvatarBackground,
   renderGamePlayerAvatar,
   type GamePlayerAvatar,
 } from '@/lib/gamePlayerAvatar';
-import type { PersonalMapToolbarSaveAction } from './InteractiveMapEditor';
+import type {
+  PersonalMapToolbarPlaybackAction,
+  PersonalMapToolbarSaveAction,
+} from './InteractiveMapEditor';
 import type { PersonalMapSummary } from '@/lib/personalMapApi';
+import type {
+  PersonalMapAccountDialogSurface,
+  PersonalMapAccountSurface,
+} from './PersonalMapAccountSettingsDialog';
 
 interface PersonalMapPageHeaderProps {
   username?: string;
@@ -23,13 +51,17 @@ interface PersonalMapPageHeaderProps {
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
   saveAction: PersonalMapToolbarSaveAction | null;
+  playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   legendRef: React.RefObject<HTMLElement | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare: () => void;
   onOpenTutorials?: () => void;
   onSignIn: () => void;
-  onSignOut: () => void;
+  accountSurface: PersonalMapAccountSurface;
+  accountButtonRef: React.RefObject<HTMLButtonElement | null>;
+  onAccountMenuOpenChange: (open: boolean) => void;
+  onOpenAccountSurface: (surface: PersonalMapAccountDialogSurface) => void;
 }
 
 export function PersonalMapPageHeader({
@@ -42,13 +74,17 @@ export function PersonalMapPageHeader({
   onMapChange,
   onCreateMap,
   saveAction,
+  playbackAction = null,
   canvasRef,
   legendRef,
   exportCanvasRef,
   onShare,
   onOpenTutorials,
   onSignIn,
-  onSignOut,
+  accountSurface,
+  accountButtonRef,
+  onAccountMenuOpenChange,
+  onOpenAccountSurface,
 }: PersonalMapPageHeaderProps) {
   const { t } = useTranslation();
   const saveActionLabel = saveAction?.state === 'saving'
@@ -73,16 +109,82 @@ export function PersonalMapPageHeader({
           <ArrowLeft size={16} />
         </Link>
         {username && avatar && (
-          <div className="personal-map-header-profile">
-            <img
-              className="personal-map-header-avatar"
-              src={renderGamePlayerAvatar(avatar)}
-              alt=""
-              aria-hidden="true"
-              style={{ backgroundColor: getGamePlayerAvatarBackground(avatar) }}
-            />
-            <span className="personal-map-account-name">{username}</span>
-          </div>
+          <DropdownMenu
+            open={accountSurface === 'menu'}
+            onOpenChange={onAccountMenuOpenChange}
+          >
+            <DropdownMenuTrigger asChild>
+              <button
+                ref={accountButtonRef}
+                type="button"
+                className="personal-map-header-profile personal-map-header-account"
+                aria-label={t('personalMap.accountSettings')}
+                aria-haspopup="menu"
+                aria-expanded={accountSurface === 'menu'}
+                title={t('personalMap.accountSettings')}
+              >
+                <img
+                  className="personal-map-header-avatar"
+                  src={renderGamePlayerAvatar(avatar)}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ backgroundColor: getGamePlayerAvatarBackground(avatar) }}
+                />
+                <span className="personal-map-account-name">{username}</span>
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              sideOffset={8}
+              className="personal-map-account-menu"
+            >
+              <div className="personal-map-account-menu-header">
+                <img
+                  className="personal-map-account-menu-avatar"
+                  src={renderGamePlayerAvatar(avatar)}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ backgroundColor: getGamePlayerAvatarBackground(avatar) }}
+                />
+                <div className="personal-map-account-menu-identity">
+                  <strong>{username}</strong>
+                  <span>{t('personalMap.signedIn')}</span>
+                </div>
+              </div>
+              <DropdownMenuSeparator className="personal-map-account-menu-separator" />
+              <DropdownMenuItem
+                asChild
+                onSelect={() => onOpenAccountSurface('avatar')}
+              >
+                <button type="button" className="personal-map-account-menu-item">
+                  <span className="personal-map-account-menu-icon"><Dices size={16} aria-hidden="true" /></span>
+                  <span>{t('personalMap.changeAvatar')}</span>
+                  <ChevronRight className="personal-map-account-menu-chevron" size={16} aria-hidden="true" />
+                </button>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                asChild
+                onSelect={() => onOpenAccountSurface('password')}
+              >
+                <button type="button" className="personal-map-account-menu-item">
+                  <span className="personal-map-account-menu-icon"><KeyRound size={16} aria-hidden="true" /></span>
+                  <span>{t('personalMap.changePassword')}</span>
+                  <ChevronRight className="personal-map-account-menu-chevron" size={16} aria-hidden="true" />
+                </button>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="personal-map-account-menu-separator" />
+              <DropdownMenuItem
+                asChild
+                onSelect={() => onOpenAccountSurface('signout')}
+              >
+                <button type="button" className="personal-map-account-menu-item is-danger">
+                  <span className="personal-map-account-menu-icon"><LogOut size={16} aria-hidden="true" /></span>
+                  <span>{t('game.account.signOut')}</span>
+                </button>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         {username && onMapChange && onCreateMap && (
           <div className="personal-map-header-map-controls">
@@ -131,6 +233,16 @@ export function PersonalMapPageHeader({
       <h1 className="personal-map-page-title">{mapName || t('personalMap.title')}</h1>
       <div className="interactive-map-header-actions">
         {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
+        {playbackAction && (
+          <MapModePlaybackButton
+            className="button button-secondary language-selector-companion map-image-download personal-map-playback-button"
+            isPlaying={playbackAction.isPlaying}
+            isPaused={playbackAction.isPaused}
+            isCompleted={playbackAction.isCompleted}
+            playbackDurationMs={playbackAction.playbackDurationMs}
+            onClick={playbackAction.toggle}
+          />
+        )}
         <MapImageDownloadButton
           canvasRef={canvasRef}
           legendRef={legendRef}
@@ -184,21 +296,6 @@ export function PersonalMapPageHeader({
           </button>
         )}
         <LanguageSelector />
-        {username && (
-          <LogoutConfirmation
-            confirmLabel={t('game.account.signOut')}
-            onConfirm={onSignOut}
-          >
-            <button
-              type="button"
-              className="button button-secondary language-selector-companion map-image-download personal-map-sign-out"
-              aria-label={t('game.account.signOut')}
-              title={t('game.account.signOut')}
-            >
-              <LogOut size={16} aria-hidden="true" />
-            </button>
-          </LogoutConfirmation>
-        )}
       </div>
     </header>
   );

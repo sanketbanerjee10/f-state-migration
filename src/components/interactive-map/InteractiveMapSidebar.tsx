@@ -214,6 +214,20 @@ export function InteractiveMapSidebar({
               </div>
             ))}
           </div>
+          {isPersonalMap && !isAllianceLoading && !isAllianceError && alliances.length === 0 && (
+            <div className="map-alliance-empty" data-testid="map-alliance-empty">
+              <p>{t('personalMap.emptyAlliancePrompt')}</p>
+              <button
+                type="button"
+                className="map-alliance-add map-alliance-empty-action"
+                disabled={isSaving || allianceLimitReached}
+                onClick={onAddAlliance}
+              >
+                <Plus size={14} aria-hidden="true" />
+                {t('personalMap.addAlliance')}
+              </button>
+            </div>
+          )}
           {isAllianceLoading && <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>}
           {isAllianceError && !hasAllianceData && (
             <div className="map-assignment-message map-assignment-error">

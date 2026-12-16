@@ -160,6 +160,7 @@ function StageModeItem({
       ref={setNodeRef}
       className={[
         mobile ? 'map-stage-mobile-row' : 'map-stage-tab-item',
+        selected && mobile ? 'is-selected' : '',
         isDragging ? 'is-dragging' : '',
         included ? 'is-included' : '',
       ].filter(Boolean).join(' ')}
@@ -196,7 +197,7 @@ function StageModeItem({
         <PatternDot patternId={mode.patternId} />
         <span className="map-stage-tab-copy">
           <span className="map-stage-tab-name">{mode.name}</span>
-          {selected && dateSummary && (
+          {dateSummary && (
             <span className="map-stage-tab-date">{dateSummary}</span>
           )}
         </span>
@@ -587,6 +588,7 @@ export function MapStageControl({
     <button
       type="button"
       className={`map-stage-compare${compare ? ' is-on' : ''}`}
+      data-tour={isMobile ? undefined : 'map-stage-compare'}
       role="switch"
       aria-checked={compare}
       aria-describedby="map-stage-compare-help"
@@ -595,7 +597,6 @@ export function MapStageControl({
     >
       <ArrowLeftRight size={15} aria-hidden="true" />
       <span>{t('personalMap.stageControl.compare')}</span>
-      <span className="map-stage-switch-thumb" aria-hidden="true" />
     </button>
   );
 
@@ -724,10 +725,10 @@ export function MapStageControl({
       className="map-stage-compare-legend"
       aria-label={t('personalMap.stageControl.compareLegend')}
     >
-      <PatternDot patternId={initialMode.patternId} label={t('personalMap.stageControl.initialStriped')} />
+      <PatternDot patternId={initialMode.patternId} label={t('personalMap.stageControl.initialPattern')} />
       <span>{t('pages.leadership.map.assignmentModes.initial')}</span>
       <span aria-hidden="true">·</span>
-      <PatternDot patternId={finalMode.patternId} label={t('personalMap.stageControl.finalSolid')} />
+      <PatternDot patternId={finalMode.patternId} label={t('personalMap.stageControl.finalPattern')} />
       <span>{t('pages.leadership.map.assignmentModes.final')}</span>
     </div>
   );
@@ -736,17 +737,22 @@ export function MapStageControl({
     <>
       {isMobile ? (
         <div className="map-stage-control map-stage-control-mobile" data-tour="map-modes">
-          <button
-            type="button"
-            className="map-stage-mobile-trigger"
-            aria-haspopup="dialog"
-            aria-expanded={mobileSheetOpen}
-            onClick={() => setMobileSheetOpen(true)}
-          >
-            {currentStagePattern && <PatternDot patternId={currentStagePattern} />}
-            <span>{currentStageName}</span>
-            <ChevronDown size={16} aria-hidden="true" />
-          </button>
+          <div data-tour="map-stage-list">
+            <button
+              type="button"
+              className="map-stage-mobile-trigger"
+              data-tour="map-stage-compare"
+              aria-haspopup="dialog"
+              aria-expanded={mobileSheetOpen}
+              onClick={() => setMobileSheetOpen(true)}
+            >
+              {compare
+                ? <ArrowLeftRight size={15} aria-hidden="true" />
+                : currentStagePattern && <PatternDot patternId={currentStagePattern} />}
+              <span data-tour="map-stage-add">{currentStageName}</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </button>
+          </div>
           <Sheet open={mobileSheetOpen} onOpenChange={(open) => {
             if (!isSaving) setMobileSheetOpen(open);
           }}>
@@ -799,7 +805,7 @@ export function MapStageControl({
             <span id="map-stage-included-description" className="sr-only">
               {t('personalMap.stageControl.includedInCompare')}
             </span>
-            <div className="map-stage-scroll-edge">
+            <div className="map-stage-scroll-edge" data-tour="map-stage-list">
               {stageList(false)}
             </div>
             {canManage && (
@@ -807,6 +813,7 @@ export function MapStageControl({
                 <button
                   type="button"
                   className="map-stage-add"
+                  data-tour="map-stage-add"
                   aria-label={t('personalMap.stageControl.addStage')}
                   disabled={!modesCanAdd.ok}
                   title={!modesCanAdd.ok

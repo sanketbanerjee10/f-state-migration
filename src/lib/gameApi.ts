@@ -304,6 +304,17 @@ export async function saveGamePlayerAvatar(
   });
 }
 
+export async function changeGamePlayerPassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<{ updated: true }> {
+  return customFetch<{ updated: true }>('/api/game/account/password', {
+    method: 'PATCH',
+    skipAuthToken: true,
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+}
+
 export async function saveGamePlayerCampaignProgress(
   progress: LevelCampaignProgress,
 ): Promise<void> {

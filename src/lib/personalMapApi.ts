@@ -34,12 +34,13 @@ export const PERSONAL_MAP_MODE_PATTERN_IDS = [
   'pattern-08',
   'pattern-09',
   'pattern-10',
+  'pattern-00',
 ] as const;
 
 export type PersonalMapModePatternId = typeof PERSONAL_MAP_MODE_PATTERN_IDS[number];
 export type PersonalMapModeKind = 'initial' | 'final' | 'custom';
-export const DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-01';
-export const DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-02';
+export const DEFAULT_INITIAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-05';
+export const DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN: PersonalMapModePatternId = 'pattern-00';
 
 export interface PersonalMapMode {
   id: string;

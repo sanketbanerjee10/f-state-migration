@@ -55,7 +55,7 @@ const TOPIC_GROUPS: TopicGroupConfig[] = [
     icon: Compass,
     topics: [
       { id: 'navigate', icon: Move },
-      { id: 'modes', icon: PanelsTopLeft },
+      { id: 'stageSelector', icon: PanelsTopLeft },
       { id: 'mapManagement', icon: Map },
     ],
   },

@@ -5,7 +5,10 @@ export type TourMode = 'editor-guest' | 'editor-owner' | 'viewer';
 export type TourStepId =
   | 'welcome'
   | 'navigate'
-  | 'modes'
+  | 'stageList'
+  | 'stageDetails'
+  | 'stageCompare'
+  | 'stageAdd'
   | 'mapManagement'
   | 'alliances'
   | 'importAlliances'
@@ -21,7 +24,7 @@ export type TourStepId =
 export type TourTopicId =
   | 'full'
   | 'navigate'
-  | 'modes'
+  | 'stageSelector'
   | 'mapManagement'
   | 'alliances'
   | 'importAlliances'
@@ -66,7 +69,30 @@ export const TOUR_STEPS: readonly TourStepDef[] = [
     targets: [{ hook: 'map-canvas' }, { hook: 'map-zoom', optional: true }],
     placement: 'inside',
   },
-  { id: 'modes', modes: EDITOR_MODES, targets: [{ hook: 'map-modes' }], placement: 'auto' },
+  {
+    id: 'stageList',
+    modes: EDITOR_MODES,
+    targets: [{ hook: TOUR_TARGETS.stageList }],
+    placement: 'auto',
+  },
+  {
+    id: 'stageDetails',
+    modes: EDITOR_MODES,
+    targets: [{ hook: TOUR_TARGETS.stageList }],
+    placement: 'auto',
+  },
+  {
+    id: 'stageCompare',
+    modes: EDITOR_MODES,
+    targets: [{ hook: TOUR_TARGETS.stageCompare }],
+    placement: 'auto',
+  },
+  {
+    id: 'stageAdd',
+    modes: ['editor-owner'],
+    targets: [{ hook: TOUR_TARGETS.stageAdd }],
+    placement: 'auto',
+  },
   {
     id: 'mapManagement',
     modes: ['editor-owner'],
@@ -133,7 +159,7 @@ export const TOUR_STEPS: readonly TourStepDef[] = [
 export const TOUR_TOPICS: readonly TourTopicDef[] = [
   { id: 'full', steps: null },
   { id: 'navigate', steps: ['navigate'] },
-  { id: 'modes', steps: ['modes'] },
+  { id: 'stageSelector', steps: ['stageList', 'stageDetails', 'stageCompare', 'stageAdd'] },
   { id: 'mapManagement', steps: ['mapManagement'], requiresOwner: true },
   { id: 'alliances', steps: ['alliances'] },
   {

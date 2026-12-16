@@ -53,6 +53,70 @@ describe('MapStageControl', () => {
     container?.remove();
     root = null;
     container = null;
+    vi.unstubAllGlobals();
+  });
+
+  it('shows the compare icon in the mobile selector when Compare is active', () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })));
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="custom"
+          compare
+          canManage
+          actions={{
+            reorderModes: vi.fn().mockResolvedValue(undefined),
+            deleteMode: vi.fn().mockResolvedValue(undefined),
+          }}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.map-stage-mobile-trigger .lucide-arrow-left-right')).not.toBeNull();
+    expect(container.querySelector('.map-stage-mobile-trigger .map-stage-pattern-dot')).toBeNull();
+    expect(container.querySelector('[data-tour="map-stage-add"]')?.textContent)
+      .toBe('personalMap.stageControl.compare');
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    expect(container.querySelector('.map-stage-sheet .map-stage-switch-thumb')).toBeNull();
+    const comparePatterns = [...container.querySelectorAll('.map-stage-compare-legend .map-stage-pattern-dot')];
+    expect(comparePatterns.map((pattern) => pattern.getAttribute('aria-label'))).toEqual([
+      'personalMap.stageControl.initialPattern',
+      'personalMap.stageControl.finalPattern',
+    ]);
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="custom"
+          compare={false}
+          canManage
+          actions={{
+            reorderModes: vi.fn().mockResolvedValue(undefined),
+            deleteMode: vi.fn().mockResolvedValue(undefined),
+          }}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    const selectedRow = document.body.querySelector('.map-stage-mobile-row.is-selected');
+    expect(selectedRow).not.toBeNull();
+    expect(selectedRow?.textContent).toContain('Spring');
+    expect(selectedRow?.querySelector('.map-stage-edit')).not.toBeNull();
   });
 
   it('shows ordered stages and switches to an Initial/Final-only Compare view', () => {
@@ -83,8 +147,91 @@ describe('MapStageControl', () => {
 
     const compare = container.querySelector<HTMLButtonElement>('[role="switch"]');
     expect(compare).not.toBeNull();
+    expect(container.querySelector('[data-tour="map-stage-list"]')).not.toBeNull();
+    expect(compare?.getAttribute('data-tour')).toBe('map-stage-compare');
     act(() => compare?.click());
     expect(onCompareChange).toHaveBeenCalledWith(true);
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="custom"
+          compare
+          canManage={false}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={onSelectMode}
+          onCompareChange={onCompareChange}
+        />,
+      );
+    });
+    expect(container.querySelector('.map-stage-compare .map-stage-switch-thumb')).toBeNull();
+  });
+
+  it('keeps stage date ranges visible regardless of selection on desktop and mobile', () => {
+    const datedModes = modes.map((mode) => mode.id === 'custom'
+      ? { ...mode, startDate: '2030-03-01', endDate: '2030-03-10' }
+      : mode);
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={datedModes}
+          selectedModeId="initial"
+          compare={false}
+          canManage={false}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.map-stage-tab-date')?.textContent).toBe('Mar 1 - Mar 10');
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={datedModes}
+          selectedModeId="final"
+          compare={false}
+          canManage={false}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+    expect(container.querySelector('.map-stage-tab-date')?.textContent).toBe('Mar 1 - Mar 10');
+
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })));
+    act(() => root?.unmount());
+    container.remove();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={datedModes}
+          selectedModeId="initial"
+          compare={false}
+          canManage={false}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    expect(document.body.querySelector('.map-stage-mobile-row .map-stage-tab-date')?.textContent)
+      .toBe('Mar 1 - Mar 10');
   });
 
   it('routes add and edit actions to the existing mode editor', () => {
@@ -111,6 +258,7 @@ describe('MapStageControl', () => {
       );
     });
 
+    expect(container.querySelector('[data-tour="map-stage-add"]')).not.toBeNull();
     act(() => container?.querySelector<HTMLButtonElement>('.map-stage-add')?.click());
     expect(onOpenModeEditor).toHaveBeenCalledWith();
 
