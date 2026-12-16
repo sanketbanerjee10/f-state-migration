@@ -181,7 +181,9 @@
                 "shareLinkCopied": "連結已複製到剪貼簿。",
                 "shareLinkCopyFailed": "無法複製連結。你可以選取連結並手動複製。",
                 "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
-                "coordinates": "座標：X {{x}}，Y {{y}}"
+                "coordinates": "座標：X {{x}}，Y {{y}}",
+                "collapseSidebar": "收合地圖側邊欄",
+                "expandSidebar": "展開地圖側邊欄"
             }
         },
         "about565": {
@@ -1916,6 +1918,10 @@
                 "title": "匯入聯盟",
                 "description": "將其他地圖中所選的聯盟複製到此地圖。",
                 "unavailable": "請先建立另一張地圖，才能匯入聯盟。"
+            },
+            "stageSelector": {
+                "title": "瞭解階段選取器",
+                "description": "瞭解各階段顯示的內容，以及初始／最終比較的運作方式。"
             }
         },
         "prompt": {
@@ -2007,6 +2013,26 @@
                 "title": "分享地圖",
                 "guest": "分享連結需要帳戶。分享後會建立唯讀頁面，其他人可查看但無法編輯。",
                 "owner": "開啟「分享」並選取「編輯網址」以自訂連結代稱。使用 3–30 個小寫字母或數字，單一連字號只能出現在中間；儲存可用的代稱後再複製連結。檢視者可移動和縮放地圖，但無法編輯。"
+            },
+            "stageList": {
+                "title": "此地圖的階段",
+                "bodyDesktop": "索引標籤會依序顯示地圖已儲存的指派階段。Initial 和 Final 是首尾階段；中間命名的階段則是自訂階段。選取索引標籤即可查看該階段儲存的指派。",
+                "bodyMobile": "點選地圖頂端目前的階段名稱即可開啟清單。Initial 和 Final 是首尾階段；中間命名的階段是自訂階段。選取階段即可查看其已儲存的指派。"
+            },
+            "stageDetails": {
+                "title": "階段名稱與詳細資料",
+                "bodyDesktop": "每個階段都有圖樣標記以便區分。選取的階段若有日期，日期範圍會顯示在名稱下方。如有編輯控制項，可用鉛筆編輯所選階段，拖曳自訂階段則可調整順序。",
+                "bodyMobile": "每列會顯示階段名稱和圖樣標記；若所選階段已設定日期，也會顯示日期範圍。如有編輯控制項，可用鉛筆編輯階段，拖曳自訂階段以調整順序。"
+            },
+            "stageCompare": {
+                "title": "比較 Initial 與 Final",
+                "bodyDesktop": "Compare 會同時顯示 Initial 和 Final 指派：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉 Compare 即可返回所選階段。",
+                "bodyMobile": "開啟階段選取器即可找到 Compare。它會同時顯示 Initial 和 Final：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉比較即可返回所選階段。"
+            },
+            "stageAdd": {
+                "title": "新增階段",
+                "bodyDesktop": "選取階段列末端的 +。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」以建立階段，或選取「取消」以保持地圖不變。達到 10 個階段或沒有可用圖樣時，+ 會停用。本指南不會開啟或提交表單。",
+                "bodyMobile": "從目前階段名稱開啟清單，再點選「新增階段」。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」或「取消」。達到 10 個階段或沒有可用圖樣時，新增選項會停用。本指南不會開啟或提交表單。"
             }
         },
         "addAllianceGuide": {
@@ -2179,6 +2205,99 @@
         "sharedMapPasswordDescription": "輸入地圖擁有者提供的密碼以查看此地圖。",
         "sharedMapUnlock": "解鎖地圖",
         "sharedMapPasswordIncorrect": "密碼錯誤，請再試一次。",
-        "sharedMapUnlockFailed": "無法解鎖地圖，請再試一次。"
+        "sharedMapUnlockFailed": "無法解鎖地圖，請再試一次。",
+        "accountSettings": "帳戶設定",
+        "signedIn": "已登入",
+        "changeAvatar": "更換頭像",
+        "avatarChangeHelper": "繼續切換，直到找到喜歡的頭像。儲存前不會套用變更。",
+        "accountAvatar": "個人資料頭像",
+        "saveAvatar": "儲存頭像",
+        "avatarSaved": "頭像已更新。",
+        "changePassword": "變更密碼",
+        "changePasswordDescription": "輸入目前密碼以確認身分。你仍會保持登入狀態。",
+        "currentPassword": "目前密碼",
+        "currentPasswordRequired": "請輸入目前密碼。",
+        "newPassword": "新密碼",
+        "newPasswordHint": "至少 8 個字元",
+        "newPasswordLengthError": "請輸入 8 到 128 個字元。",
+        "confirmNewPassword": "確認新密碼",
+        "confirmPasswordRequired": "請確認新密碼。",
+        "updatePassword": "更新密碼",
+        "currentPasswordIncorrect": "目前密碼不正確。",
+        "passwordsDoNotMatch": "兩次新密碼不相符。",
+        "passwordChanged": "密碼已更新。",
+        "staySignedIn": "保持登入",
+        "signOutDescription": "再次登入後才能編輯地圖。",
+        "modeManager": {
+            "editorDescription": "選擇名稱、視覺圖樣，並可選擇設定日期範圍。",
+            "availablePatterns": "可用的地圖表示圖樣",
+            "previousPatterns": "捲動至上一個圖樣",
+            "nextPatterns": "捲動至下一個圖樣",
+            "dateRange": "{{start}} 至 {{end}}",
+            "dateRangePicker": "日期範圍（選填）",
+            "chooseDateRange": "選擇日期",
+            "clearDateRange": "清除日期範圍",
+            "addMode": "新增模式",
+            "editMode": "編輯階段",
+            "name": "模式名稱",
+            "nameHint": "請輸入 1 到 16 個字元。",
+            "nameLengthError": "模式名稱長度須為 1 到 16 個字元。",
+            "duplicateNameError": "每個地圖模式的名稱都必須唯一。",
+            "reservedNameError": "Both 和 Compare 是保留名稱。",
+            "duplicatePatternError": "每個地圖模式都必須使用不同圖樣。",
+            "dateRangeError": "結束日期必須等於或晚於開始日期。",
+            "pattern": "表示圖樣",
+            "patternOption": "{{name}}（圖樣 {{number}}）",
+            "patternNames": {
+                "pattern-01": "實心",
+                "pattern-02": "對角線",
+                "pattern-03": "水平線",
+                "pattern-04": "垂直線",
+                "pattern-05": "交叉線",
+                "pattern-06": "點狀",
+                "pattern-07": "反向對角線",
+                "pattern-08": "棋盤格",
+                "pattern-09": "水平虛線",
+                "pattern-10": "垂直虛線"
+            },
+            "saveMode": "儲存模式",
+            "saveFailed": "無法儲存地圖模式。",
+            "deleteWarningTitle": "危險操作",
+            "deleteWarning": "刪除此階段會將其從地圖移除，並刪除其指派。",
+            "deleteConfirmTitle": "刪除 {{name}}？",
+            "deleteConfirm": "此階段有 {{count}} 項指派。刪除後，階段及其指派都會移除。",
+            "deleteFailed": "無法刪除地圖階段。",
+            "orderFailed": "無法儲存地圖模式順序。",
+            "deleting": "正在刪除…",
+            "actionUnavailable": "無法變更地圖模式。",
+            "unsavedAssignmentsError": "刪除前請先儲存此模式尚未儲存的指派。",
+            "modeUnavailable": "所選地圖階段已無法使用。"
+        },
+        "stageControl": {
+            "mapStages": "地圖階段",
+            "compare": "比較",
+            "compareHelp": "並排比較初始與最終指派。",
+            "compareLegend": "比較圖例",
+            "includedInCompare": "已納入比較。",
+            "initialPattern": "初始階段圖樣",
+            "finalPattern": "最終階段圖樣",
+            "editStage": "編輯階段",
+            "addStage": "新增階段",
+            "noPatterns": "沒有可用圖樣。",
+            "limitReached": "已達到 10 個階段的上限。",
+            "reorderComplete": "階段順序已更新。",
+            "reorderAnnouncement": "已將 {{name}} 移至第 {{position}} 位，共 {{count}} 項。",
+            "reorderFailed": "無法儲存階段順序。",
+            "deleteAssignments": "刪除 {{name}}？其 {{count}} 項指派將永久移除。",
+            "delete": "刪除階段",
+            "deleted": "已刪除 {{name}}。",
+            "undo": "復原",
+            "deleteFailed": "無法刪除階段。"
+        },
+        "mapLookupTitle": "尋找共用地圖",
+        "mapLookupDescription": "輸入地圖 ID、分享 ID 或地圖 slug，以檢視共用地圖。",
+        "mapLookupLabel": "地圖 ID、分享 ID 或 slug",
+        "mapLookupPlaceholder": "輸入地圖參照",
+        "mapLookupSubmit": "檢視地圖"
     }
 }

@@ -170,7 +170,9 @@
                 "shareLinkCopied": "Enlace copiado al portapapeles.",
                 "shareLinkCopyFailed": "No se pudo copiar el enlace. Puedes seleccionarlo y copiarlo manualmente.",
                 "finalModeNote": "Solo se muestran las regiones finales; las bonificaciones usan las asignaciones finales.",
-                "coordinates": "Coordenadas: X {{x}}, Y {{y}}"
+                "coordinates": "Coordenadas: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Contraer la barra lateral del mapa",
+                "expandSidebar": "Expandir la barra lateral del mapa"
             },
             "reviewAccess": "Acceder a la revisión",
             "tokenPlaceholder": "Pega tu UUID secreto o token",
@@ -1906,6 +1908,10 @@
                 "title": "Importar alianzas",
                 "description": "Copia alianzas seleccionadas desde otro mapa.",
                 "unavailable": "Crea otro mapa para importar sus alianzas."
+            },
+            "stageSelector": {
+                "title": "Entender el selector de etapas",
+                "description": "Descubre qué muestra cada etapa y cómo funciona la comparación Inicial/Final."
             }
         },
         "prompt": {
@@ -1997,6 +2003,26 @@
                 "title": "Compartir mapa",
                 "guest": "Compartir requiere una cuenta y crea una página de solo lectura.",
                 "owner": "Abre Compartir y selecciona Editar enlace para personalizarlo. Usa 3–30 letras minúsculas o números, con guiones simples internos, y guarda un enlace disponible. Los visitantes pueden navegar y ampliar, pero no editar."
+            },
+            "stageList": {
+                "title": "Etapas de este mapa",
+                "bodyDesktop": "Las pestañas muestran, en orden, las etapas de asignación guardadas del mapa. Inicial y Final son las etapas de los extremos; las que tienen nombre entre ambas son personalizadas. Selecciona una pestaña para ver las asignaciones guardadas de esa etapa.",
+                "bodyMobile": "Toca el nombre de la etapa actual, en la parte superior del mapa, para abrir la lista. Inicial y Final son las etapas de los extremos; las etapas con nombre entre ambas son personalizadas. Elige una para ver sus asignaciones guardadas."
+            },
+            "stageDetails": {
+                "title": "Nombres y detalles de las etapas",
+                "bodyDesktop": "Cada etapa tiene un marcador de patrón para distinguirla. Si tiene fechas, al seleccionarla se muestra el intervalo bajo su nombre. Si están disponibles las opciones de edición, el lápiz edita la etapa seleccionada y al arrastrar una etapa personalizada se cambia su orden.",
+                "bodyMobile": "Cada fila muestra el nombre y el marcador de patrón de la etapa; la etapa seleccionada también muestra su intervalo de fechas, si se ha definido. Si están disponibles las opciones de edición, el lápiz permite editarla y al arrastrar una etapa personalizada se cambia su orden."
+            },
+            "stageCompare": {
+                "title": "Comparar Inicial y Final",
+                "bodyDesktop": "Comparar muestra juntas las asignaciones de Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactiva Comparar para volver a la etapa seleccionada.",
+                "bodyMobile": "Abre el selector de etapas para encontrar Comparar. Muestra juntas Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactívalo para volver a la etapa seleccionada."
+            },
+            "stageAdd": {
+                "title": "Añadir una etapa",
+                "bodyDesktop": "Selecciona + al final de la barra de etapas. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo de fechas; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crear la etapa o Cancelar para dejar el mapa sin cambios. + se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario.",
+                "bodyMobile": "Abre la lista desde el nombre de la etapa actual y toca Añadir etapa. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crearla o Cancelar para no cambiar el mapa. Añadir etapa se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario."
             }
         },
         "addAllianceGuide": {
@@ -2169,6 +2195,99 @@
         "sharedMapPasswordDescription": "Introduce la contraseña facilitada por el propietario.",
         "sharedMapUnlock": "Abrir mapa",
         "sharedMapPasswordIncorrect": "La contraseña no es correcta.",
-        "sharedMapUnlockFailed": "No se pudo abrir el mapa."
+        "sharedMapUnlockFailed": "No se pudo abrir el mapa.",
+        "accountSettings": "Configuración de la cuenta",
+        "signedIn": "Sesión iniciada",
+        "changeAvatar": "Cambiar avatar",
+        "avatarChangeHelper": "Prueba opciones hasta encontrar una que te guste. No cambiará nada hasta que guardes.",
+        "accountAvatar": "Avatar del perfil",
+        "saveAvatar": "Guardar avatar",
+        "avatarSaved": "Avatar actualizado.",
+        "changePassword": "Cambiar contraseña",
+        "changePasswordDescription": "Introduce tu contraseña actual para confirmar tu identidad. Seguirás conectado.",
+        "currentPassword": "Contraseña actual",
+        "currentPasswordRequired": "Introduce tu contraseña actual.",
+        "newPassword": "Nueva contraseña",
+        "newPasswordHint": "Al menos 8 caracteres",
+        "newPasswordLengthError": "Usa entre 8 y 128 caracteres.",
+        "confirmNewPassword": "Confirmar nueva contraseña",
+        "confirmPasswordRequired": "Confirma tu nueva contraseña.",
+        "updatePassword": "Actualizar contraseña",
+        "currentPasswordIncorrect": "La contraseña actual no es correcta.",
+        "passwordsDoNotMatch": "Las nuevas contraseñas no coinciden.",
+        "passwordChanged": "Se ha actualizado tu contraseña.",
+        "staySignedIn": "Mantener la sesión iniciada",
+        "signOutDescription": "Tendrás que volver a iniciar sesión para editar tu mapa.",
+        "modeManager": {
+            "editorDescription": "Elige un nombre, un patrón visual y, si quieres, un intervalo de fechas.",
+            "availablePatterns": "Patrones de representación del mapa disponibles",
+            "previousPatterns": "Desplazarse a los patrones anteriores",
+            "nextPatterns": "Desplazarse a los patrones siguientes",
+            "dateRange": "{{start}} a {{end}}",
+            "dateRangePicker": "Intervalo de fechas (opcional)",
+            "chooseDateRange": "Elegir fechas",
+            "clearDateRange": "Borrar intervalo de fechas",
+            "addMode": "Añadir modo",
+            "editMode": "Editar etapa",
+            "name": "Nombre del modo",
+            "nameHint": "Usa entre 1 y 16 caracteres.",
+            "nameLengthError": "Los nombres de modo deben tener entre 1 y 16 caracteres.",
+            "duplicateNameError": "Cada modo del mapa debe tener un nombre único.",
+            "reservedNameError": "Both y Compare son nombres reservados.",
+            "duplicatePatternError": "Cada modo del mapa debe usar un patrón distinto.",
+            "dateRangeError": "La fecha final debe ser igual o posterior a la inicial.",
+            "pattern": "Patrón de representación",
+            "patternOption": "{{name}} (Patrón {{number}})",
+            "patternNames": {
+                "pattern-01": "Sólido",
+                "pattern-02": "Líneas diagonales",
+                "pattern-03": "Líneas horizontales",
+                "pattern-04": "Líneas verticales",
+                "pattern-05": "Tramado cruzado",
+                "pattern-06": "Puntos",
+                "pattern-07": "Líneas diagonales inversas",
+                "pattern-08": "Tablero de ajedrez",
+                "pattern-09": "Líneas horizontales discontinuas",
+                "pattern-10": "Líneas verticales discontinuas"
+            },
+            "saveMode": "Guardar modo",
+            "saveFailed": "No se pudo guardar el modo del mapa.",
+            "deleteWarningTitle": "Zona de peligro",
+            "deleteWarning": "Al eliminar esta etapa, desaparecerá del mapa junto con sus asignaciones.",
+            "deleteConfirmTitle": "¿Eliminar {{name}}?",
+            "deleteConfirm": "Esta etapa tiene {{count}} asignaciones. Al eliminarla, se borrarán la etapa y sus asignaciones.",
+            "deleteFailed": "No se pudo eliminar la etapa del mapa.",
+            "orderFailed": "No se pudo guardar el orden de los modos.",
+            "deleting": "Eliminando…",
+            "actionUnavailable": "Los cambios de modo del mapa no están disponibles.",
+            "unsavedAssignmentsError": "Guarda las asignaciones pendientes de este modo antes de eliminarlo.",
+            "modeUnavailable": "La etapa seleccionada ya no está disponible."
+        },
+        "stageControl": {
+            "mapStages": "Etapas del mapa",
+            "compare": "Comparar",
+            "compareHelp": "Compara lado a lado las asignaciones iniciales y finales.",
+            "compareLegend": "Leyenda de comparación",
+            "includedInCompare": "Incluido en la comparación.",
+            "initialPattern": "Patrón de la etapa inicial",
+            "finalPattern": "Patrón de la etapa final",
+            "editStage": "Editar etapa",
+            "addStage": "Añadir etapa",
+            "noPatterns": "No hay patrones disponibles.",
+            "limitReached": "Has alcanzado el límite de 10 etapas.",
+            "reorderComplete": "Se actualizó el orden de las etapas.",
+            "reorderAnnouncement": "{{name}} pasó a la posición {{position}} de {{count}}.",
+            "reorderFailed": "No se pudo guardar el orden de las etapas.",
+            "deleteAssignments": "¿Eliminar {{name}}? Sus {{count}} asignaciones se borrarán permanentemente.",
+            "delete": "Eliminar etapa",
+            "deleted": "Se eliminó {{name}}.",
+            "undo": "Deshacer",
+            "deleteFailed": "No se pudo eliminar la etapa."
+        },
+        "mapLookupTitle": "Buscar un mapa compartido",
+        "mapLookupDescription": "Introduce un ID, un ID para compartir o un slug del mapa para ver un mapa compartido.",
+        "mapLookupLabel": "ID del mapa, ID para compartir o slug",
+        "mapLookupPlaceholder": "Introduce la referencia del mapa",
+        "mapLookupSubmit": "Ver mapa"
     }
 }

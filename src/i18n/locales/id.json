@@ -178,7 +178,9 @@
                 "shareLinkCopied": "Tautan disalin ke papan klip.",
                 "shareLinkCopyFailed": "Tautan tidak dapat disalin. Anda dapat memilih dan menyalinnya secara manual.",
                 "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
-                "coordinates": "Koordinat: X {{x}}, Y {{y}}"
+                "coordinates": "Koordinat: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Ciutkan sidebar peta",
+                "expandSidebar": "Perluas sidebar peta"
             }
         },
         "about565": {
@@ -1910,6 +1912,10 @@
                 "title": "Impor aliansi",
                 "description": "Salin aliansi terpilih dari peta lain.",
                 "unavailable": "Buat peta lain terlebih dahulu untuk mengimpor aliansinya."
+            },
+            "stageSelector": {
+                "title": "Memahami pemilih tahap",
+                "description": "Pelajari tampilan setiap tahap dan cara kerja perbandingan Awal/Akhir."
             }
         },
         "prompt": {
@@ -2001,6 +2007,26 @@
                 "title": "Bagikan peta",
                 "guest": "Berbagi memerlukan akun dan membuat halaman hanya-baca.",
                 "owner": "Buka Bagikan lalu pilih Edit tautan untuk menyesuaikannya. Gunakan 3–30 huruf kecil atau angka, dengan satu tanda hubung internal, lalu simpan tautan yang tersedia. Pengunjung dapat melihat dan memperbesar, tetapi tidak mengedit."
+            },
+            "stageList": {
+                "title": "Tahap pada peta ini",
+                "bodyDesktop": "Tab menampilkan tahap penugasan tersimpan pada peta secara berurutan. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tab untuk melihat penugasan tersimpan tahap tersebut.",
+                "bodyMobile": "Ketuk nama tahap saat ini di bagian atas peta untuk membuka daftar. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tahap untuk melihat penugasannya."
+            },
+            "stageDetails": {
+                "title": "Nama dan detail tahap",
+                "bodyDesktop": "Setiap tahap memiliki penanda pola agar mudah dibedakan. Jika tahap memiliki tanggal, rentangnya muncul di bawah nama saat dipilih. Jika kontrol edit tersedia, ikon pensil mengedit tahap terpilih dan menyeret tahap khusus mengubah urutannya.",
+                "bodyMobile": "Setiap baris menampilkan nama dan penanda pola; rentang tanggal juga muncul untuk tahap terpilih jika tersedia. Jika kontrol edit ada, ikon pensil mengedit tahap dan menyeret tahap khusus mengubah urutannya."
+            },
+            "stageCompare": {
+                "title": "Bandingkan Awal dan Akhir",
+                "bodyDesktop": "Bandingkan menampilkan penugasan Awal dan Akhir bersama: garis menandai Awal, isian solid menandai Akhir. Tahap khusus tidak disertakan. Matikan Bandingkan untuk kembali ke tahap terpilih.",
+                "bodyMobile": "Buka pemilih tahap untuk menemukan Bandingkan. Tampilan ini memadukan Awal dan Akhir: garis untuk Awal dan isian solid untuk Akhir. Tahap khusus tidak disertakan. Matikan perbandingan untuk kembali ke tahap terpilih."
+            },
+            "stageAdd": {
+                "title": "Menambahkan tahap",
+                "bodyDesktop": "Pilih + di ujung bilah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang belum dipakai, dan rentang tanggal opsional; tanggal akhir harus sama dengan atau setelah tanggal mulai. Pilih Tambah mode untuk membuat tahap atau Batal agar peta tetap. Tombol + dinonaktifkan saat mencapai 10 tahap atau tidak ada pola tersisa. Panduan ini tidak membuka atau mengirim formulir.",
+                "bodyMobile": "Buka daftar dari nama tahap saat ini, lalu ketuk Tambah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang tersedia dan rentang opsional; tanggal akhir tidak boleh sebelum tanggal mulai. Pilih Tambah mode atau Batal. Tambah tahap dinonaktifkan pada batas 10 tahap atau tanpa pola. Panduan ini tidak membuka atau mengirim formulir."
             }
         },
         "addAllianceGuide": {
@@ -2173,6 +2199,99 @@
         "sharedMapPasswordDescription": "Masukkan kata sandi dari pemilik peta.",
         "sharedMapUnlock": "Buka peta",
         "sharedMapPasswordIncorrect": "Kata sandi salah.",
-        "sharedMapUnlockFailed": "Peta tidak dapat dibuka."
+        "sharedMapUnlockFailed": "Peta tidak dapat dibuka.",
+        "accountSettings": "Pengaturan akun",
+        "signedIn": "Sudah masuk",
+        "changeAvatar": "Ubah avatar",
+        "avatarChangeHelper": "Ganti pilihan sampai menemukan yang disukai. Perubahan baru berlaku setelah disimpan.",
+        "accountAvatar": "Avatar profil",
+        "saveAvatar": "Simpan avatar",
+        "avatarSaved": "Avatar diperbarui.",
+        "changePassword": "Ubah kata sandi",
+        "changePasswordDescription": "Masukkan kata sandi saat ini untuk memastikan identitas Anda. Anda tetap masuk.",
+        "currentPassword": "Kata sandi saat ini",
+        "currentPasswordRequired": "Masukkan kata sandi saat ini.",
+        "newPassword": "Kata sandi baru",
+        "newPasswordHint": "Minimal 8 karakter",
+        "newPasswordLengthError": "Gunakan 8 hingga 128 karakter.",
+        "confirmNewPassword": "Konfirmasi kata sandi baru",
+        "confirmPasswordRequired": "Konfirmasikan kata sandi baru.",
+        "updatePassword": "Perbarui kata sandi",
+        "currentPasswordIncorrect": "Kata sandi saat ini salah.",
+        "passwordsDoNotMatch": "Kata sandi baru tidak cocok.",
+        "passwordChanged": "Kata sandi Anda telah diperbarui.",
+        "staySignedIn": "Tetap masuk",
+        "signOutDescription": "Anda harus masuk lagi untuk mengedit peta.",
+        "modeManager": {
+            "editorDescription": "Pilih nama, pola visual, dan rentang tanggal opsional.",
+            "availablePatterns": "Pola representasi peta yang tersedia",
+            "previousPatterns": "Gulir ke pola sebelumnya",
+            "nextPatterns": "Gulir ke pola berikutnya",
+            "dateRange": "{{start}} hingga {{end}}",
+            "dateRangePicker": "Rentang tanggal (opsional)",
+            "chooseDateRange": "Pilih tanggal",
+            "clearDateRange": "Hapus rentang tanggal",
+            "addMode": "Tambah mode",
+            "editMode": "Edit tahap",
+            "name": "Nama mode",
+            "nameHint": "Gunakan 1 hingga 16 karakter.",
+            "nameLengthError": "Nama mode harus terdiri dari 1 hingga 16 karakter.",
+            "duplicateNameError": "Setiap mode peta harus memiliki nama unik.",
+            "reservedNameError": "Both dan Compare adalah nama khusus.",
+            "duplicatePatternError": "Setiap mode peta harus menggunakan pola berbeda.",
+            "dateRangeError": "Tanggal akhir harus sama dengan atau setelah tanggal mulai.",
+            "pattern": "Pola representasi",
+            "patternOption": "{{name}} (Pola {{number}})",
+            "patternNames": {
+                "pattern-01": "Solid",
+                "pattern-02": "Garis diagonal",
+                "pattern-03": "Garis horizontal",
+                "pattern-04": "Garis vertikal",
+                "pattern-05": "Arsir silang",
+                "pattern-06": "Titik",
+                "pattern-07": "Garis diagonal terbalik",
+                "pattern-08": "Papan catur",
+                "pattern-09": "Garis horizontal putus-putus",
+                "pattern-10": "Garis vertikal putus-putus"
+            },
+            "saveMode": "Simpan mode",
+            "saveFailed": "Mode peta gagal disimpan.",
+            "deleteWarningTitle": "Area berbahaya",
+            "deleteWarning": "Menghapus tahap ini akan menghilangkannya dari peta beserta penugasannya.",
+            "deleteConfirmTitle": "Hapus {{name}}?",
+            "deleteConfirm": "Tahap ini memiliki {{count}} penugasan. Penghapusan akan menghapus tahap dan penugasannya.",
+            "deleteFailed": "Tahap peta gagal dihapus.",
+            "orderFailed": "Urutan mode peta gagal disimpan.",
+            "deleting": "Menghapus…",
+            "actionUnavailable": "Perubahan mode peta tidak tersedia.",
+            "unsavedAssignmentsError": "Simpan penugasan tertunda mode ini sebelum menghapusnya.",
+            "modeUnavailable": "Tahap peta yang dipilih sudah tidak tersedia."
+        },
+        "stageControl": {
+            "mapStages": "Tahap peta",
+            "compare": "Bandingkan",
+            "compareHelp": "Bandingkan penugasan Awal dan Akhir secara berdampingan.",
+            "compareLegend": "Legenda perbandingan",
+            "includedInCompare": "Disertakan dalam perbandingan.",
+            "initialPattern": "Pola tahap Awal",
+            "finalPattern": "Pola tahap Akhir",
+            "editStage": "Edit tahap",
+            "addStage": "Tambah tahap",
+            "noPatterns": "Tidak ada pola yang tersedia.",
+            "limitReached": "Batas 10 tahap telah tercapai.",
+            "reorderComplete": "Urutan tahap diperbarui.",
+            "reorderAnnouncement": "{{name}} dipindahkan ke posisi {{position}} dari {{count}}.",
+            "reorderFailed": "Urutan tahap gagal disimpan.",
+            "deleteAssignments": "Hapus {{name}}? {{count}} penugasannya akan dihapus permanen.",
+            "delete": "Hapus tahap",
+            "deleted": "{{name}} dihapus.",
+            "undo": "Urungkan",
+            "deleteFailed": "Tahap gagal dihapus."
+        },
+        "mapLookupTitle": "Temukan peta bersama",
+        "mapLookupDescription": "Masukkan ID peta, ID berbagi, atau slug untuk melihat peta bersama.",
+        "mapLookupLabel": "ID peta, ID berbagi, atau slug",
+        "mapLookupPlaceholder": "Masukkan referensi peta",
+        "mapLookupSubmit": "Lihat peta"
     }
 }

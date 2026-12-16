@@ -170,7 +170,9 @@
                 "shareLinkCopied": "Lien copié dans le presse-papiers.",
                 "shareLinkCopyFailed": "Impossible de copier le lien. Vous pouvez le sélectionner et le copier manuellement.",
                 "finalModeNote": "Seules les régions finales sont affichées ; les bonus utilisent les affectations finales.",
-                "coordinates": "Coordonnées : X {{x}}, Y {{y}}"
+                "coordinates": "Coordonnées : X {{x}}, Y {{y}}",
+                "collapseSidebar": "Réduire la barre latérale de la carte",
+                "expandSidebar": "Développer la barre latérale de la carte"
             },
             "reviewAccess": "Accéder à l’examen",
             "tokenPlaceholder": "Collez votre UUID secret ou votre jeton",
@@ -1906,6 +1908,10 @@
                 "title": "Importer des alliances",
                 "description": "Copiez des alliances sélectionnées depuis une autre carte.",
                 "unavailable": "Créez d’abord une autre carte pour importer ses alliances."
+            },
+            "stageSelector": {
+                "title": "Comprendre le sélecteur d’étape",
+                "description": "Découvrez ce qu’affiche chaque étape et le fonctionnement de la comparaison Initiale/Finale."
             }
         },
         "prompt": {
@@ -1997,6 +2003,26 @@
                 "title": "Partager une carte",
                 "guest": "Le partage nécessite un compte et crée une page en lecture seule.",
                 "owner": "Ouvrez Partager puis Modifier le lien pour personnaliser l’adresse. Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes, puis enregistrez une adresse disponible. Les visiteurs peuvent naviguer mais pas modifier."
+            },
+            "stageList": {
+                "title": "Étapes de cette carte",
+                "bodyDesktop": "Les onglets présentent dans l’ordre les étapes d’affectation enregistrées. Initiale et Finale sont les étapes extrêmes ; celles nommées entre elles sont personnalisées. Sélectionnez un onglet pour afficher les affectations enregistrées de cette étape.",
+                "bodyMobile": "Touchez le nom de l’étape actuelle en haut de la carte pour ouvrir la liste. Initiale et Finale sont les étapes extrêmes ; les étapes nommées entre elles sont personnalisées. Sélectionnez une étape pour afficher ses affectations enregistrées."
+            },
+            "stageDetails": {
+                "title": "Noms et détails des étapes",
+                "bodyDesktop": "Chaque étape possède un repère de motif pour la distinguer. Si une étape sélectionnée comporte des dates, sa plage apparaît sous son nom. Si les commandes de modification sont disponibles, le crayon modifie l’étape sélectionnée et le glisser-déposer réordonne les étapes personnalisées.",
+                "bodyMobile": "Chaque ligne indique le nom et le repère de motif ; la plage de dates s’affiche aussi pour l’étape sélectionnée si elle est définie. Si disponibles, le crayon modifie l’étape et le glisser-déposer réordonne les étapes personnalisées."
+            },
+            "stageCompare": {
+                "title": "Comparer Initiale et Finale",
+                "bodyDesktop": "Comparer affiche ensemble les affectations Initiale et Finale : les rayures indiquent Initiale et les aplats Finale. Les étapes personnalisées sont exclues. Désactivez Comparer pour revenir à l’étape sélectionnée.",
+                "bodyMobile": "Ouvrez le sélecteur d’étape pour trouver Comparer. Il affiche Initiale et Finale ensemble : rayures pour Initiale, aplats pour Finale. Les étapes personnalisées sont exclues. Désactivez la comparaison pour revenir à l’étape sélectionnée."
+            },
+            "stageAdd": {
+                "title": "Ajouter une étape",
+                "bodyDesktop": "Sélectionnez + à la fin de la barre des étapes. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et, en option, une plage de dates ; la fin doit être égale ou postérieure au début. Choisissez Ajouter un mode pour créer l’étape ou Annuler pour garder la carte inchangée. + est désactivé à 10 étapes ou s’il ne reste aucun motif. Ce guide n’ouvrira ni ne soumettra le formulaire.",
+                "bodyMobile": "Ouvrez la liste depuis le nom de l’étape actuelle, puis touchez Ajouter une étape. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et une plage facultative ; la date de fin ne peut précéder le début. Choisissez Ajouter un mode ou Annuler. L’ajout est désactivé à 10 étapes ou sans motif disponible. Ce guide n’ouvrira ni ne soumettra le formulaire."
             }
         },
         "addAllianceGuide": {
@@ -2169,6 +2195,99 @@
         "sharedMapPasswordDescription": "Saisissez le mot de passe donné par le propriétaire.",
         "sharedMapUnlock": "Déverrouiller",
         "sharedMapPasswordIncorrect": "Mot de passe incorrect.",
-        "sharedMapUnlockFailed": "Impossible de déverrouiller la carte."
+        "sharedMapUnlockFailed": "Impossible de déverrouiller la carte.",
+        "accountSettings": "Paramètres du compte",
+        "signedIn": "Connecté",
+        "changeAvatar": "Changer l’avatar",
+        "avatarChangeHelper": "Faites défiler les options jusqu’à trouver celle qui vous plaît. Rien ne change avant l’enregistrement.",
+        "accountAvatar": "Avatar du profil",
+        "saveAvatar": "Enregistrer l’avatar",
+        "avatarSaved": "Avatar mis à jour.",
+        "changePassword": "Changer le mot de passe",
+        "changePasswordDescription": "Saisissez votre mot de passe actuel pour confirmer votre identité. Vous resterez connecté.",
+        "currentPassword": "Mot de passe actuel",
+        "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+        "newPassword": "Nouveau mot de passe",
+        "newPasswordHint": "8 caractères minimum",
+        "newPasswordLengthError": "Utilisez de 8 à 128 caractères.",
+        "confirmNewPassword": "Confirmer le nouveau mot de passe",
+        "confirmPasswordRequired": "Confirmez votre nouveau mot de passe.",
+        "updatePassword": "Mettre à jour le mot de passe",
+        "currentPasswordIncorrect": "Votre mot de passe actuel est incorrect.",
+        "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas.",
+        "passwordChanged": "Votre mot de passe a été mis à jour.",
+        "staySignedIn": "Rester connecté",
+        "signOutDescription": "Vous devrez vous reconnecter pour modifier votre carte.",
+        "modeManager": {
+            "editorDescription": "Choisissez un nom, un motif visuel et, en option, une plage de dates.",
+            "availablePatterns": "Motifs de représentation disponibles",
+            "previousPatterns": "Faire défiler vers les motifs précédents",
+            "nextPatterns": "Faire défiler vers les motifs suivants",
+            "dateRange": "{{start}} à {{end}}",
+            "dateRangePicker": "Plage de dates (facultatif)",
+            "chooseDateRange": "Choisir les dates",
+            "clearDateRange": "Effacer la plage de dates",
+            "addMode": "Ajouter un mode",
+            "editMode": "Modifier l’étape",
+            "name": "Nom du mode",
+            "nameHint": "Utilisez de 1 à 16 caractères.",
+            "nameLengthError": "Les noms de mode doivent contenir de 1 à 16 caractères.",
+            "duplicateNameError": "Chaque mode de carte doit avoir un nom unique.",
+            "reservedNameError": "Both et Compare sont des noms réservés.",
+            "duplicatePatternError": "Chaque mode de carte doit utiliser un motif différent.",
+            "dateRangeError": "La date de fin doit être égale ou postérieure à la date de début.",
+            "pattern": "Motif de représentation",
+            "patternOption": "{{name}} (motif {{number}})",
+            "patternNames": {
+                "pattern-01": "Uni",
+                "pattern-02": "Lignes diagonales",
+                "pattern-03": "Lignes horizontales",
+                "pattern-04": "Lignes verticales",
+                "pattern-05": "Hachures croisées",
+                "pattern-06": "Points",
+                "pattern-07": "Lignes diagonales inversées",
+                "pattern-08": "Damier",
+                "pattern-09": "Lignes horizontales en pointillés",
+                "pattern-10": "Lignes verticales en pointillés"
+            },
+            "saveMode": "Enregistrer le mode",
+            "saveFailed": "Impossible d’enregistrer le mode de carte.",
+            "deleteWarningTitle": "Zone de danger",
+            "deleteWarning": "La suppression retire cette étape de la carte et supprime ses affectations.",
+            "deleteConfirmTitle": "Supprimer {{name}} ?",
+            "deleteConfirm": "Cette étape comporte {{count}} affectations. Sa suppression retirera l’étape et ces affectations.",
+            "deleteFailed": "Impossible de supprimer l’étape de la carte.",
+            "orderFailed": "Impossible d’enregistrer l’ordre des modes.",
+            "deleting": "Suppression…",
+            "actionUnavailable": "Les modifications du mode de carte sont indisponibles.",
+            "unsavedAssignmentsError": "Enregistrez les affectations en attente de ce mode avant de le supprimer.",
+            "modeUnavailable": "L’étape sélectionnée n’est plus disponible."
+        },
+        "stageControl": {
+            "mapStages": "Étapes de la carte",
+            "compare": "Comparer",
+            "compareHelp": "Comparer côte à côte les affectations initiales et finales.",
+            "compareLegend": "Légende de comparaison",
+            "includedInCompare": "Inclus dans la comparaison.",
+            "initialPattern": "Motif de l’étape initiale",
+            "finalPattern": "Motif de l’étape finale",
+            "editStage": "Modifier l’étape",
+            "addStage": "Ajouter une étape",
+            "noPatterns": "Aucun motif disponible.",
+            "limitReached": "Vous avez atteint la limite de 10 étapes.",
+            "reorderComplete": "Ordre des étapes mis à jour.",
+            "reorderAnnouncement": "{{name}} déplacé à la position {{position}} sur {{count}}.",
+            "reorderFailed": "Impossible d’enregistrer l’ordre des étapes.",
+            "deleteAssignments": "Supprimer {{name}} ? Ses {{count}} affectations seront supprimées définitivement.",
+            "delete": "Supprimer l’étape",
+            "deleted": "{{name}} supprimé.",
+            "undo": "Annuler",
+            "deleteFailed": "Impossible de supprimer l’étape."
+        },
+        "mapLookupTitle": "Trouver une carte partagée",
+        "mapLookupDescription": "Saisissez l’ID d’une carte, de partage ou son slug pour afficher une carte partagée.",
+        "mapLookupLabel": "ID de carte, de partage ou slug",
+        "mapLookupPlaceholder": "Saisissez la référence de la carte",
+        "mapLookupSubmit": "Afficher la carte"
     }
 }

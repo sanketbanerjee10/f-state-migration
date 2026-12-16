@@ -178,7 +178,9 @@
                 "shareLinkCopied": "Bağlantı panoya kopyalandı.",
                 "shareLinkCopyFailed": "Bağlantı kopyalanamadı. Bağlantıyı seçip elle kopyalayabilirsiniz.",
                 "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
-                "coordinates": "Koordinatlar: X {{x}}, Y {{y}}"
+                "coordinates": "Koordinatlar: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Harita kenar çubuğunu daralt",
+                "expandSidebar": "Harita kenar çubuğunu genişlet"
             }
         },
         "about565": {
@@ -1916,6 +1918,10 @@
                 "title": "İttifakları içe aktar",
                 "description": "Başka bir haritadan seçilen ittifakları bu haritaya kopyalayın.",
                 "unavailable": "İttifakları içe aktarmak için önce başka bir harita oluşturun."
+            },
+            "stageSelector": {
+                "title": "Aşama seçiciyi anlama",
+                "description": "Her aşamanın ne gösterdiğini ve Başlangıç/Bitiş karşılaştırmasının nasıl çalıştığını öğrenin."
             }
         },
         "prompt": {
@@ -2007,6 +2013,26 @@
                 "title": "Haritayı paylaş",
                 "guest": "Bağlantı paylaşmak için hesap gerekir. Bu bağlantı, başkalarının görüntüleyebileceği ancak düzenleyemeyeceği salt okunur bir sayfa oluşturur.",
                 "owner": "Bağlantı son ekini özelleştirmek için Paylaş'ı açıp URL'yi düzenle'yi seçin. 3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir. Bağlantıyı kopyalamadan önce kullanılabilir bir son eki kaydedin. Görüntüleyenler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez."
+            },
+            "stageList": {
+                "title": "Bu haritadaki aşamalar",
+                "bodyDesktop": "Sekmeler, kaydedilmiş atama aşamalarını sırayla gösterir. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Bir aşamanın kayıtlı atamalarını görmek için sekmesini seçin.",
+                "bodyMobile": "Listeyi açmak için haritanın üst kısmındaki geçerli aşama adına dokunun. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Kayıtlı atamalarını görmek için bir aşama seçin."
+            },
+            "stageDetails": {
+                "title": "Aşama adları ve ayrıntıları",
+                "bodyDesktop": "Her aşama, ayırt edilmesini sağlayan bir desen işaretine sahiptir. Seçili aşamada tarihler varsa tarih aralığı adının altında görünür. Düzenleme denetimleri varsa kalem seçili aşamayı düzenler; özel bir aşamayı sürüklemek sırasını değiştirir.",
+                "bodyMobile": "Her satırda aşama adı ve desen işareti gösterilir; seçili aşama için ayarlandıysa tarih aralığı da görünür. Düzenleme varsa kalem aşamayı düzenler, özel aşamayı sürüklemek sırasını değiştirir."
+            },
+            "stageCompare": {
+                "title": "Başlangıç ve Bitişi karşılaştır",
+                "bodyDesktop": "Karşılaştır, Başlangıç ve Bitiş atamalarını birlikte gösterir: çizgiler Başlangıç, düz dolgular Bitiş anlamına gelir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için Karşılaştır'ı kapatın.",
+                "bodyMobile": "Karşılaştır'ı bulmak için aşama seçiciyi açın. Başlangıç ve Bitiş birlikte gösterilir: çizgiler Başlangıç, düz dolgular Bitiş içindir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için karşılaştırmayı kapatın."
+            },
+            "stageAdd": {
+                "title": "Aşama ekle",
+                "bodyDesktop": "Aşama şeridinin sonundaki + işaretini seçin. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan bir desen seçin ve isteğe bağlı tarih aralığı belirleyin; bitiş tarihi başlangıçtan önce olamaz. Aşamayı oluşturmak için Mod ekle'yi, haritayı değiştirmemek için İptal'i seçin. 10 aşama sınırında veya boş desen yoksa + devre dışıdır. Bu kılavuz formu açmaz veya göndermez.",
+                "bodyMobile": "Geçerli aşama adından listeyi açıp Aşama ekle'ye dokunun. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan desen ve isteğe bağlı tarih aralığı seçin; bitiş tarihi başlangıçtan önce olamaz. Mod ekle'yi veya İptal'i seçin. 10 aşama sınırında ya da desen yoksa seçenek devre dışıdır. Bu kılavuz formu açmaz veya göndermez."
             }
         },
         "addAllianceGuide": {
@@ -2179,6 +2205,99 @@
         "sharedMapPasswordDescription": "Haritayı görüntülemek için sahibinin verdiği şifreyi girin.",
         "sharedMapUnlock": "Haritanın kilidini aç",
         "sharedMapPasswordIncorrect": "Şifre yanlış. Tekrar deneyin.",
-        "sharedMapUnlockFailed": "Haritanın kilidi açılamadı. Lütfen tekrar deneyin."
+        "sharedMapUnlockFailed": "Haritanın kilidi açılamadı. Lütfen tekrar deneyin.",
+        "accountSettings": "Hesap ayarları",
+        "signedIn": "Oturum açıldı",
+        "changeAvatar": "Avatarı değiştir",
+        "avatarChangeHelper": "Beğendiğiniz bir seçenek bulana kadar değiştirin. Kaydedene kadar hiçbir şey değişmez.",
+        "accountAvatar": "Profil avatarı",
+        "saveAvatar": "Avatarı kaydet",
+        "avatarSaved": "Avatar güncellendi.",
+        "changePassword": "Parolayı değiştir",
+        "changePasswordDescription": "Kimliğinizi doğrulamak için mevcut parolanızı girin. Oturumunuz açık kalır.",
+        "currentPassword": "Mevcut parola",
+        "currentPasswordRequired": "Mevcut parolanızı girin.",
+        "newPassword": "Yeni parola",
+        "newPasswordHint": "En az 8 karakter",
+        "newPasswordLengthError": "8 ila 128 karakter kullanın.",
+        "confirmNewPassword": "Yeni parolayı doğrula",
+        "confirmPasswordRequired": "Yeni parolanızı doğrulayın.",
+        "updatePassword": "Parolayı güncelle",
+        "currentPasswordIncorrect": "Mevcut parolanız yanlış.",
+        "passwordsDoNotMatch": "Yeni parolalar eşleşmiyor.",
+        "passwordChanged": "Parolanız güncellendi.",
+        "staySignedIn": "Oturumu açık tut",
+        "signOutDescription": "Haritanızı düzenlemek için yeniden oturum açmanız gerekir.",
+        "modeManager": {
+            "editorDescription": "Bir ad, görsel desen ve isteğe bağlı tarih aralığı seçin.",
+            "availablePatterns": "Kullanılabilir harita gösterim desenleri",
+            "previousPatterns": "Önceki desenlere kaydır",
+            "nextPatterns": "Sonraki desenlere kaydır",
+            "dateRange": "{{start}} - {{end}}",
+            "dateRangePicker": "Tarih aralığı (isteğe bağlı)",
+            "chooseDateRange": "Tarihleri seç",
+            "clearDateRange": "Tarih aralığını temizle",
+            "addMode": "Mod ekle",
+            "editMode": "Aşamayı düzenle",
+            "name": "Mod adı",
+            "nameHint": "1 ila 16 karakter kullanın.",
+            "nameLengthError": "Mod adları 1 ila 16 karakter olmalıdır.",
+            "duplicateNameError": "Her harita modu benzersiz bir ada sahip olmalıdır.",
+            "reservedNameError": "Both ve Compare ayrılmış adlardır.",
+            "duplicatePatternError": "Her harita modu farklı bir desen kullanmalıdır.",
+            "dateRangeError": "Bitiş tarihi, başlangıç tarihine eşit veya daha sonra olmalıdır.",
+            "pattern": "Gösterim deseni",
+            "patternOption": "{{name}} (Desen {{number}})",
+            "patternNames": {
+                "pattern-01": "Düz",
+                "pattern-02": "Çapraz çizgiler",
+                "pattern-03": "Yatay çizgiler",
+                "pattern-04": "Dikey çizgiler",
+                "pattern-05": "Çapraz tarama",
+                "pattern-06": "Noktalar",
+                "pattern-07": "Ters çapraz çizgiler",
+                "pattern-08": "Dama tahtası",
+                "pattern-09": "Kesikli yatay çizgiler",
+                "pattern-10": "Kesikli dikey çizgiler"
+            },
+            "saveMode": "Modu kaydet",
+            "saveFailed": "Harita modu kaydedilemedi.",
+            "deleteWarningTitle": "Tehlikeli bölge",
+            "deleteWarning": "Bu aşamayı silmek haritadan kaldırır ve atamalarını siler.",
+            "deleteConfirmTitle": "{{name}} silinsin mi?",
+            "deleteConfirm": "Bu aşamada {{count}} atama var. Silinirse aşama ve atamaları kaldırılır.",
+            "deleteFailed": "Harita aşaması silinemedi.",
+            "orderFailed": "Harita modu sırası kaydedilemedi.",
+            "deleting": "Siliniyor…",
+            "actionUnavailable": "Harita modu değişiklikleri kullanılamıyor.",
+            "unsavedAssignmentsError": "Silmeden önce bu modun bekleyen atamalarını kaydedin.",
+            "modeUnavailable": "Seçili harita aşaması artık kullanılamıyor."
+        },
+        "stageControl": {
+            "mapStages": "Harita aşamaları",
+            "compare": "Karşılaştır",
+            "compareHelp": "Başlangıç ve Bitiş atamalarını yan yana karşılaştırın.",
+            "compareLegend": "Karşılaştırma açıklaması",
+            "includedInCompare": "Karşılaştırmaya dahil.",
+            "initialPattern": "Başlangıç aşaması deseni",
+            "finalPattern": "Bitiş aşaması deseni",
+            "editStage": "Aşamayı düzenle",
+            "addStage": "Aşama ekle",
+            "noPatterns": "Kullanılabilir desen yok.",
+            "limitReached": "10 aşama sınırına ulaştınız.",
+            "reorderComplete": "Aşama sırası güncellendi.",
+            "reorderAnnouncement": "{{name}}, {{count}} içinde {{position}}. sıraya taşındı.",
+            "reorderFailed": "Aşama sırası kaydedilemedi.",
+            "deleteAssignments": "{{name}} silinsin mi? {{count}} ataması kalıcı olarak silinecek.",
+            "delete": "Aşamayı sil",
+            "deleted": "{{name}} silindi.",
+            "undo": "Geri al",
+            "deleteFailed": "Aşama silinemedi."
+        },
+        "mapLookupTitle": "Paylaşılan harita bul",
+        "mapLookupDescription": "Paylaşılan haritayı görüntülemek için harita kimliği, paylaşım kimliği veya kısa ad girin.",
+        "mapLookupLabel": "Harita kimliği, paylaşım kimliği veya kısa ad",
+        "mapLookupPlaceholder": "Harita başvurusunu girin",
+        "mapLookupSubmit": "Haritayı görüntüle"
     }
 }

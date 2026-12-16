@@ -178,7 +178,9 @@
                 "shareLinkCopied": "链接已复制到剪贴板。",
                 "shareLinkCopyFailed": "无法复制链接。你可以选中链接并手动复制。",
                 "finalModeNote": "仅显示最终区域；增益按最终分配计算。",
-                "coordinates": "坐标：X {{x}}，Y {{y}}"
+                "coordinates": "坐标：X {{x}}，Y {{y}}",
+                "collapseSidebar": "折叠地图侧边栏",
+                "expandSidebar": "展开地图侧边栏"
             }
         },
         "about565": {
@@ -1916,6 +1918,10 @@
                 "title": "导入同盟",
                 "description": "将其他地图中选定的同盟复制到此地图。",
                 "unavailable": "请先创建另一张地图，再导入同盟。"
+            },
+            "stageSelector": {
+                "title": "了解阶段选择器",
+                "description": "了解每个阶段显示的内容，以及初始/最终比较的工作方式。"
             }
         },
         "prompt": {
@@ -2007,6 +2013,26 @@
                 "title": "分享地图",
                 "guest": "分享链接需要账号。链接会创建只读页面，其他人可以查看地图但无法编辑。",
                 "owner": "打开“分享”并选择“编辑链接”来自定义链接后缀。请使用 3–30 个小写字母或数字，连字符只能单独出现在中间；保存可用后缀后再复制链接。查看者可以移动和缩放地图，但不能编辑。"
+            },
+            "stageList": {
+                "title": "此地图上的阶段",
+                "bodyDesktop": "标签页按顺序显示地图已保存的分配阶段。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择标签页即可查看该阶段保存的分配。",
+                "bodyMobile": "点击地图顶部当前阶段名称可打开列表。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择阶段即可查看其已保存的分配。"
+            },
+            "stageDetails": {
+                "title": "阶段名称和详情",
+                "bodyDesktop": "每个阶段都有图案标记以便区分。选中阶段设有日期时，日期范围会显示在名称下方。如果有编辑控件，可用铅笔编辑所选阶段，拖动自定义阶段可调整顺序。",
+                "bodyMobile": "每行显示阶段名称和图案标记；如果所选阶段设有日期，也会显示日期范围。如有编辑控件，可用铅笔编辑阶段，拖动自定义阶段可调整顺序。"
+            },
+            "stageCompare": {
+                "title": "比较 Initial 和 Final",
+                "bodyDesktop": "Compare 会同时显示 Initial 和 Final 的分配：条纹代表 Initial，纯色填充代表 Final。不包含自定义阶段。关闭 Compare 可返回所选阶段。",
+                "bodyMobile": "打开阶段选择器即可找到 Compare。它会同时显示 Initial 和 Final：条纹代表 Initial，纯色代表 Final。不包含自定义阶段。关闭比较可返回所选阶段。"
+            },
+            "stageAdd": {
+                "title": "添加阶段",
+                "bodyDesktop": "选择阶段栏末尾的 +。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”创建阶段，或选择“取消”以保持地图不变。达到 10 个阶段或没有可用图案时，+ 会禁用。本指南不会为你打开或提交表单。",
+                "bodyMobile": "从当前阶段名称打开列表，然后点按“添加阶段”。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”或“取消”。达到 10 个阶段或没有可用图案时，添加选项会禁用。本指南不会为你打开或提交表单。"
             }
         },
         "addAllianceGuide": {
@@ -2179,6 +2205,99 @@
         "sharedMapPasswordDescription": "请输入地图所有者提供的密码以查看地图。",
         "sharedMapUnlock": "解锁地图",
         "sharedMapPasswordIncorrect": "密码错误，请重试。",
-        "sharedMapUnlockFailed": "无法解锁地图，请重试。"
+        "sharedMapUnlockFailed": "无法解锁地图，请重试。",
+        "accountSettings": "账户设置",
+        "signedIn": "已登录",
+        "changeAvatar": "更换头像",
+        "avatarChangeHelper": "继续切换，直到找到喜欢的头像。保存前不会应用更改。",
+        "accountAvatar": "个人资料头像",
+        "saveAvatar": "保存头像",
+        "avatarSaved": "头像已更新。",
+        "changePassword": "更改密码",
+        "changePasswordDescription": "输入当前密码以确认身份。你仍会保持登录状态。",
+        "currentPassword": "当前密码",
+        "currentPasswordRequired": "请输入当前密码。",
+        "newPassword": "新密码",
+        "newPasswordHint": "至少 8 个字符",
+        "newPasswordLengthError": "请输入 8 到 128 个字符。",
+        "confirmNewPassword": "确认新密码",
+        "confirmPasswordRequired": "请确认新密码。",
+        "updatePassword": "更新密码",
+        "currentPasswordIncorrect": "当前密码不正确。",
+        "passwordsDoNotMatch": "两次新密码不一致。",
+        "passwordChanged": "密码已更新。",
+        "staySignedIn": "保持登录",
+        "signOutDescription": "再次登录后才能编辑地图。",
+        "modeManager": {
+            "editorDescription": "选择名称、视觉图案，并可选设置日期范围。",
+            "availablePatterns": "可用的地图表示图案",
+            "previousPatterns": "滚动到上一个图案",
+            "nextPatterns": "滚动到下一个图案",
+            "dateRange": "{{start}} 至 {{end}}",
+            "dateRangePicker": "日期范围（可选）",
+            "chooseDateRange": "选择日期",
+            "clearDateRange": "清除日期范围",
+            "addMode": "添加模式",
+            "editMode": "编辑阶段",
+            "name": "模式名称",
+            "nameHint": "请输入 1 到 16 个字符。",
+            "nameLengthError": "模式名称长度须为 1 到 16 个字符。",
+            "duplicateNameError": "每个地图模式的名称必须唯一。",
+            "reservedNameError": "Both 和 Compare 是保留名称。",
+            "duplicatePatternError": "每个地图模式必须使用不同图案。",
+            "dateRangeError": "结束日期必须等于或晚于开始日期。",
+            "pattern": "表示图案",
+            "patternOption": "{{name}}（图案 {{number}}）",
+            "patternNames": {
+                "pattern-01": "纯色",
+                "pattern-02": "对角线",
+                "pattern-03": "水平线",
+                "pattern-04": "垂直线",
+                "pattern-05": "交叉线",
+                "pattern-06": "点状",
+                "pattern-07": "反向对角线",
+                "pattern-08": "棋盘格",
+                "pattern-09": "水平虚线",
+                "pattern-10": "垂直虚线"
+            },
+            "saveMode": "保存模式",
+            "saveFailed": "无法保存地图模式。",
+            "deleteWarningTitle": "危险操作",
+            "deleteWarning": "删除此阶段会将其从地图中移除，并删除其分配。",
+            "deleteConfirmTitle": "删除 {{name}}？",
+            "deleteConfirm": "此阶段有 {{count}} 项分配。删除后，阶段及其分配都会移除。",
+            "deleteFailed": "无法删除地图阶段。",
+            "orderFailed": "无法保存地图模式顺序。",
+            "deleting": "正在删除…",
+            "actionUnavailable": "地图模式更改不可用。",
+            "unsavedAssignmentsError": "请先保存此模式尚未保存的分配，再删除它。",
+            "modeUnavailable": "所选地图阶段已不可用。"
+        },
+        "stageControl": {
+            "mapStages": "地图阶段",
+            "compare": "比较",
+            "compareHelp": "并排比较初始和最终分配。",
+            "compareLegend": "比较图例",
+            "includedInCompare": "已包含在比较中。",
+            "initialPattern": "初始阶段图案",
+            "finalPattern": "最终阶段图案",
+            "editStage": "编辑阶段",
+            "addStage": "添加阶段",
+            "noPatterns": "没有可用图案。",
+            "limitReached": "已达到 10 个阶段的上限。",
+            "reorderComplete": "阶段顺序已更新。",
+            "reorderAnnouncement": "已将 {{name}} 移至第 {{position}} 位，共 {{count}} 项。",
+            "reorderFailed": "无法保存阶段顺序。",
+            "deleteAssignments": "删除 {{name}}？其 {{count}} 项分配将被永久删除。",
+            "delete": "删除阶段",
+            "deleted": "已删除 {{name}}。",
+            "undo": "撤销",
+            "deleteFailed": "无法删除阶段。"
+        },
+        "mapLookupTitle": "查找共享地图",
+        "mapLookupDescription": "输入地图 ID、分享 ID 或地图 slug 以查看共享地图。",
+        "mapLookupLabel": "地图 ID、分享 ID 或 slug",
+        "mapLookupPlaceholder": "输入地图引用",
+        "mapLookupSubmit": "查看地图"
     }
 }

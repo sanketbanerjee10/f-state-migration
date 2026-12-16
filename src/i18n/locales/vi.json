@@ -178,7 +178,9 @@
                 "shareLinkCopied": "Đã sao chép liên kết vào bảng nhớ tạm.",
                 "shareLinkCopyFailed": "Không thể sao chép liên kết. Bạn có thể chọn và sao chép thủ công.",
                 "finalModeNote": "Chỉ hiển thị các khu vực cuối cùng; buff được tính theo phân công cuối cùng.",
-                "coordinates": "Tọa độ: X {{x}}, Y {{y}}"
+                "coordinates": "Tọa độ: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Thu gọn thanh bên bản đồ",
+                "expandSidebar": "Mở rộng thanh bên bản đồ"
             }
         },
         "about565": {
@@ -1916,6 +1918,10 @@
                 "title": "Nhập liên minh",
                 "description": "Sao chép các liên minh đã chọn từ bản đồ khác vào đây.",
                 "unavailable": "Hãy tạo bản đồ khác trước khi nhập liên minh."
+            },
+            "stageSelector": {
+                "title": "Tìm hiểu bộ chọn giai đoạn",
+                "description": "Tìm hiểu nội dung từng giai đoạn và cách so sánh Ban đầu/Cuối cùng."
             }
         },
         "prompt": {
@@ -2007,6 +2013,26 @@
                 "title": "Chia sẻ bản đồ",
                 "guest": "Cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ đọc để người khác xem nhưng không chỉnh sửa.",
                 "owner": "Mở Chia sẻ và chọn Sửa URL để tùy chỉnh phần cuối liên kết. Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa. Lưu phần cuối còn khả dụng trước khi sao chép liên kết. Người xem có thể di chuyển và phóng to bản đồ nhưng không thể chỉnh sửa."
+            },
+            "stageList": {
+                "title": "Các giai đoạn trên bản đồ này",
+                "bodyDesktop": "Các tab hiển thị lần lượt những giai đoạn phân công đã lưu. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn tab để xem phân công đã lưu của giai đoạn đó.",
+                "bodyMobile": "Chạm vào tên giai đoạn hiện tại ở đầu bản đồ để mở danh sách. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn giai đoạn để xem phân công đã lưu."
+            },
+            "stageDetails": {
+                "title": "Tên và chi tiết giai đoạn",
+                "bodyDesktop": "Mỗi giai đoạn có dấu kiểu để dễ phân biệt. Nếu giai đoạn được chọn có ngày, khoảng ngày sẽ hiện bên dưới tên. Khi có công cụ chỉnh sửa, biểu tượng bút sửa giai đoạn đã chọn; kéo giai đoạn tùy chỉnh để đổi thứ tự.",
+                "bodyMobile": "Mỗi hàng hiển thị tên và dấu kiểu của giai đoạn; giai đoạn được chọn cũng hiện khoảng ngày nếu đã đặt. Nếu có công cụ chỉnh sửa, dùng bút để sửa và kéo giai đoạn tùy chỉnh để đổi thứ tự."
+            },
+            "stageCompare": {
+                "title": "So sánh Ban đầu và Cuối cùng",
+                "bodyDesktop": "So sánh hiển thị đồng thời phân công Ban đầu và Cuối cùng: sọc biểu thị Ban đầu, màu tô đặc biểu thị Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt So sánh để quay lại giai đoạn đã chọn.",
+                "bodyMobile": "Mở bộ chọn giai đoạn để tìm So sánh. Tính năng hiển thị Ban đầu và Cuối cùng cùng lúc: sọc là Ban đầu, màu tô đặc là Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt so sánh để quay lại giai đoạn đã chọn."
+            },
+            "stageAdd": {
+                "title": "Thêm giai đoạn",
+                "bodyDesktop": "Chọn dấu + ở cuối thanh giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và đặt khoảng ngày nếu muốn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ để tạo giai đoạn hoặc Hủy để giữ nguyên bản đồ. Dấu + bị tắt khi đạt 10 giai đoạn hoặc không còn kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu.",
+                "bodyMobile": "Mở danh sách từ tên giai đoạn hiện tại rồi chạm Thêm giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và khoảng ngày tùy chọn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ hoặc Hủy. Tùy chọn bị tắt khi đạt 10 giai đoạn hoặc hết kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu."
             }
         },
         "addAllianceGuide": {
@@ -2179,6 +2205,99 @@
         "sharedMapPasswordDescription": "Nhập mật khẩu do chủ bản đồ cung cấp để xem bản đồ này.",
         "sharedMapUnlock": "Mở khóa bản đồ",
         "sharedMapPasswordIncorrect": "Mật khẩu không đúng. Hãy thử lại.",
-        "sharedMapUnlockFailed": "Không thể mở khóa bản đồ. Vui lòng thử lại."
+        "sharedMapUnlockFailed": "Không thể mở khóa bản đồ. Vui lòng thử lại.",
+        "accountSettings": "Cài đặt tài khoản",
+        "signedIn": "Đã đăng nhập",
+        "changeAvatar": "Đổi ảnh đại diện",
+        "avatarChangeHelper": "Thử các lựa chọn đến khi tìm được ảnh ưng ý. Thay đổi chỉ có hiệu lực sau khi lưu.",
+        "accountAvatar": "Ảnh đại diện hồ sơ",
+        "saveAvatar": "Lưu ảnh đại diện",
+        "avatarSaved": "Đã cập nhật ảnh đại diện.",
+        "changePassword": "Đổi mật khẩu",
+        "changePasswordDescription": "Nhập mật khẩu hiện tại để xác nhận danh tính. Bạn vẫn sẽ đăng nhập.",
+        "currentPassword": "Mật khẩu hiện tại",
+        "currentPasswordRequired": "Nhập mật khẩu hiện tại.",
+        "newPassword": "Mật khẩu mới",
+        "newPasswordHint": "Ít nhất 8 ký tự",
+        "newPasswordLengthError": "Dùng từ 8 đến 128 ký tự.",
+        "confirmNewPassword": "Xác nhận mật khẩu mới",
+        "confirmPasswordRequired": "Xác nhận mật khẩu mới.",
+        "updatePassword": "Cập nhật mật khẩu",
+        "currentPasswordIncorrect": "Mật khẩu hiện tại không đúng.",
+        "passwordsDoNotMatch": "Mật khẩu mới không khớp.",
+        "passwordChanged": "Đã cập nhật mật khẩu.",
+        "staySignedIn": "Duy trì đăng nhập",
+        "signOutDescription": "Bạn cần đăng nhập lại để chỉnh sửa bản đồ.",
+        "modeManager": {
+            "editorDescription": "Chọn tên, kiểu hiển thị và khoảng ngày tùy chọn.",
+            "availablePatterns": "Các kiểu biểu thị bản đồ hiện có",
+            "previousPatterns": "Cuộn đến kiểu trước",
+            "nextPatterns": "Cuộn đến kiểu tiếp theo",
+            "dateRange": "{{start}} đến {{end}}",
+            "dateRangePicker": "Khoảng ngày (không bắt buộc)",
+            "chooseDateRange": "Chọn ngày",
+            "clearDateRange": "Xóa khoảng ngày",
+            "addMode": "Thêm chế độ",
+            "editMode": "Sửa giai đoạn",
+            "name": "Tên chế độ",
+            "nameHint": "Dùng từ 1 đến 16 ký tự.",
+            "nameLengthError": "Tên chế độ phải có từ 1 đến 16 ký tự.",
+            "duplicateNameError": "Mỗi chế độ bản đồ phải có tên riêng.",
+            "reservedNameError": "Both và Compare là tên dành riêng.",
+            "duplicatePatternError": "Mỗi chế độ bản đồ phải dùng kiểu khác nhau.",
+            "dateRangeError": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.",
+            "pattern": "Kiểu biểu thị",
+            "patternOption": "{{name}} (Kiểu {{number}})",
+            "patternNames": {
+                "pattern-01": "Tô đặc",
+                "pattern-02": "Đường chéo",
+                "pattern-03": "Đường ngang",
+                "pattern-04": "Đường dọc",
+                "pattern-05": "Đường đan chéo",
+                "pattern-06": "Chấm",
+                "pattern-07": "Đường chéo ngược",
+                "pattern-08": "Bàn cờ",
+                "pattern-09": "Đường ngang nét đứt",
+                "pattern-10": "Đường dọc nét đứt"
+            },
+            "saveMode": "Lưu chế độ",
+            "saveFailed": "Không thể lưu chế độ bản đồ.",
+            "deleteWarningTitle": "Khu vực nguy hiểm",
+            "deleteWarning": "Xóa giai đoạn này sẽ gỡ khỏi bản đồ và xóa các phân công của giai đoạn.",
+            "deleteConfirmTitle": "Xóa {{name}}?",
+            "deleteConfirm": "Giai đoạn này có {{count}} phân công. Xóa sẽ gỡ giai đoạn và các phân công đó.",
+            "deleteFailed": "Không thể xóa giai đoạn bản đồ.",
+            "orderFailed": "Không thể lưu thứ tự chế độ bản đồ.",
+            "deleting": "Đang xóa…",
+            "actionUnavailable": "Không thể thay đổi chế độ bản đồ.",
+            "unsavedAssignmentsError": "Hãy lưu các phân công đang chờ của chế độ này trước khi xóa.",
+            "modeUnavailable": "Giai đoạn bản đồ đã chọn không còn khả dụng."
+        },
+        "stageControl": {
+            "mapStages": "Các giai đoạn bản đồ",
+            "compare": "So sánh",
+            "compareHelp": "So sánh các phân công Ban đầu và Cuối cùng cạnh nhau.",
+            "compareLegend": "Chú giải so sánh",
+            "includedInCompare": "Có trong phần so sánh.",
+            "initialPattern": "Kiểu giai đoạn Ban đầu",
+            "finalPattern": "Kiểu giai đoạn Cuối cùng",
+            "editStage": "Sửa giai đoạn",
+            "addStage": "Thêm giai đoạn",
+            "noPatterns": "Không có kiểu nào khả dụng.",
+            "limitReached": "Bạn đã đạt giới hạn 10 giai đoạn.",
+            "reorderComplete": "Đã cập nhật thứ tự giai đoạn.",
+            "reorderAnnouncement": "Đã chuyển {{name}} đến vị trí {{position}} trên tổng {{count}}.",
+            "reorderFailed": "Không thể lưu thứ tự giai đoạn.",
+            "deleteAssignments": "Xóa {{name}}? {{count}} phân công của giai đoạn sẽ bị xóa vĩnh viễn.",
+            "delete": "Xóa giai đoạn",
+            "deleted": "Đã xóa {{name}}.",
+            "undo": "Hoàn tác",
+            "deleteFailed": "Không thể xóa giai đoạn."
+        },
+        "mapLookupTitle": "Tìm bản đồ được chia sẻ",
+        "mapLookupDescription": "Nhập ID bản đồ, ID chia sẻ hoặc slug để xem bản đồ được chia sẻ.",
+        "mapLookupLabel": "ID bản đồ, ID chia sẻ hoặc slug",
+        "mapLookupPlaceholder": "Nhập tham chiếu bản đồ",
+        "mapLookupSubmit": "Xem bản đồ"
     }
 }

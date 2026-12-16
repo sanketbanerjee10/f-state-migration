@@ -178,7 +178,9 @@
                 "shareLinkCopied": "リンクをクリップボードにコピーしました。",
                 "shareLinkCopyFailed": "リンクをコピーできませんでした。リンクを選択して手動でコピーできます。",
                 "finalModeNote": "最終地域のみ表示されます。バフは最終割り当てに基づきます。",
-                "coordinates": "座標：X {{x}}、Y {{y}}"
+                "coordinates": "座標：X {{x}}、Y {{y}}",
+                "collapseSidebar": "地図サイドバーを折りたたむ",
+                "expandSidebar": "地図サイドバーを展開"
             }
         },
         "about565": {
@@ -1916,6 +1918,10 @@
                 "title": "同盟をインポート",
                 "description": "別のマップから選択した同盟をこのマップにコピーします。",
                 "unavailable": "同盟をインポートするには、先に別のマップを作成してください。"
+            },
+            "stageSelector": {
+                "title": "ステージ選択について",
+                "description": "各ステージの表示内容と初期／最終の比較方法を確認できます。"
             }
         },
         "prompt": {
@@ -2007,6 +2013,26 @@
                 "title": "マップを共有",
                 "guest": "リンクの共有にはアカウントが必要です。共有リンクは閲覧専用ページを作成するため、ほかの人はマップを見られますが編集はできません。",
                 "owner": "「共有」を開き、「URLを編集」を選んでリンクの末尾をカスタマイズします。3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。使用可能な末尾を保存してからリンクをコピーします。閲覧者はマップの移動や拡大縮小はできますが、編集はできません。"
+            },
+            "stageList": {
+                "title": "このマップのステージ",
+                "bodyDesktop": "タブには保存済みの割り当てステージが順に表示されます。InitialとFinalは両端のステージで、その間にある名前付きステージはカスタムです。タブを選ぶと、そのステージの割り当てが表示されます。",
+                "bodyMobile": "マップ上部の現在のステージ名をタップすると一覧が開きます。InitialとFinalは両端のステージで、その間の名前付きステージはカスタムです。ステージを選ぶと保存済みの割り当てが表示されます。"
+            },
+            "stageDetails": {
+                "title": "ステージ名と詳細",
+                "bodyDesktop": "各ステージには見分けるためのパターンマーカーがあります。日付が設定されたステージを選ぶと、名前の下に日付範囲が表示されます。編集可能な場合、鉛筆で選択中のステージを編集でき、カスタムステージをドラッグして順序を変更できます。",
+                "bodyMobile": "各行にはステージ名とパターンマーカーが表示されます。選択中のステージに日付範囲があれば、それも表示されます。編集可能な場合、鉛筆で編集し、カスタムステージをドラッグして順序を変更できます。"
+            },
+            "stageCompare": {
+                "title": "InitialとFinalを比較",
+                "bodyDesktop": "CompareではInitialとFinalの割り当てを同時に表示します。縞模様はInitial、塗りつぶしはFinalです。カスタムステージは含まれません。Compareをオフにすると選択中のステージに戻ります。",
+                "bodyMobile": "ステージ選択を開くとCompareがあります。InitialとFinalを同時に表示し、縞模様はInitial、塗りつぶしはFinalを示します。カスタムステージは含まれません。オフにすると選択中のステージに戻ります。"
+            },
+            "stageAdd": {
+                "title": "ステージを追加",
+                "bodyDesktop": "ステージバーの末尾にある + を選択します。一意の名前（1～16文字）を入力し、未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で変更せず終了します。10件に達した場合や空きパターンがない場合、+ は無効です。このガイドはフォームを開いたり送信したりしません。",
+                "bodyMobile": "現在のステージ名から一覧を開き、「ステージを追加」をタップします。一意の名前（1～16文字）と未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で終了します。10件に達した場合や空きパターンがない場合は追加できません。このガイドはフォームを開いたり送信したりしません。"
             }
         },
         "addAllianceGuide": {
@@ -2179,6 +2205,99 @@
         "sharedMapPasswordDescription": "マップの所有者から受け取ったパスワードを入力して閲覧してください。",
         "sharedMapUnlock": "マップのロックを解除",
         "sharedMapPasswordIncorrect": "パスワードが違います。もう一度お試しください。",
-        "sharedMapUnlockFailed": "マップのロックを解除できませんでした。もう一度お試しください。"
+        "sharedMapUnlockFailed": "マップのロックを解除できませんでした。もう一度お試しください。",
+        "accountSettings": "アカウント設定",
+        "signedIn": "ログイン中",
+        "changeAvatar": "アバターを変更",
+        "avatarChangeHelper": "気に入ったものが見つかるまで切り替えてください。保存するまで変更されません。",
+        "accountAvatar": "プロフィール画像",
+        "saveAvatar": "アバターを保存",
+        "avatarSaved": "アバターを更新しました。",
+        "changePassword": "パスワードを変更",
+        "changePasswordDescription": "本人確認のため現在のパスワードを入力してください。ログイン状態は維持されます。",
+        "currentPassword": "現在のパスワード",
+        "currentPasswordRequired": "現在のパスワードを入力してください。",
+        "newPassword": "新しいパスワード",
+        "newPasswordHint": "8文字以上",
+        "newPasswordLengthError": "8～128文字で入力してください。",
+        "confirmNewPassword": "新しいパスワードを確認",
+        "confirmPasswordRequired": "新しいパスワードを再入力してください。",
+        "updatePassword": "パスワードを更新",
+        "currentPasswordIncorrect": "現在のパスワードが正しくありません。",
+        "passwordsDoNotMatch": "新しいパスワードが一致しません。",
+        "passwordChanged": "パスワードを更新しました。",
+        "staySignedIn": "ログイン状態を保持",
+        "signOutDescription": "地図を編集するには再度ログインが必要です。",
+        "modeManager": {
+            "editorDescription": "名前と表示パターンを選び、必要に応じて日付範囲を設定します。",
+            "availablePatterns": "利用可能な地図表示パターン",
+            "previousPatterns": "前のパターンへスクロール",
+            "nextPatterns": "次のパターンへスクロール",
+            "dateRange": "{{start}}～{{end}}",
+            "dateRangePicker": "日付範囲（任意）",
+            "chooseDateRange": "日付を選択",
+            "clearDateRange": "日付範囲をクリア",
+            "addMode": "モードを追加",
+            "editMode": "ステージを編集",
+            "name": "モード名",
+            "nameHint": "1～16文字で入力してください。",
+            "nameLengthError": "モード名は1～16文字にしてください。",
+            "duplicateNameError": "各地図モードには固有の名前が必要です。",
+            "reservedNameError": "Both と Compare は予約名です。",
+            "duplicatePatternError": "各地図モードには異なるパターンを使用してください。",
+            "dateRangeError": "終了日は開始日以降にしてください。",
+            "pattern": "表示パターン",
+            "patternOption": "{{name}}（パターン{{number}}）",
+            "patternNames": {
+                "pattern-01": "塗りつぶし",
+                "pattern-02": "斜線",
+                "pattern-03": "横線",
+                "pattern-04": "縦線",
+                "pattern-05": "格子線",
+                "pattern-06": "ドット",
+                "pattern-07": "逆斜線",
+                "pattern-08": "市松模様",
+                "pattern-09": "破線（横）",
+                "pattern-10": "破線（縦）"
+            },
+            "saveMode": "モードを保存",
+            "saveFailed": "地図モードを保存できませんでした。",
+            "deleteWarningTitle": "危険な操作",
+            "deleteWarning": "このステージを削除すると、地図と割り当てからも削除されます。",
+            "deleteConfirmTitle": "{{name}}を削除しますか？",
+            "deleteConfirm": "このステージには{{count}}件の割り当てがあります。削除すると、ステージと割り当てが削除されます。",
+            "deleteFailed": "地図ステージを削除できませんでした。",
+            "orderFailed": "地図モードの順序を保存できませんでした。",
+            "deleting": "削除中…",
+            "actionUnavailable": "地図モードを変更できません。",
+            "unsavedAssignmentsError": "削除する前に、このモードの未保存の割り当てを保存してください。",
+            "modeUnavailable": "選択した地図ステージは利用できなくなりました。"
+        },
+        "stageControl": {
+            "mapStages": "地図ステージ",
+            "compare": "比較",
+            "compareHelp": "初期と最終の割り当てを並べて比較します。",
+            "compareLegend": "比較の凡例",
+            "includedInCompare": "比較に含まれています。",
+            "initialPattern": "初期ステージのパターン",
+            "finalPattern": "最終ステージのパターン",
+            "editStage": "ステージを編集",
+            "addStage": "ステージを追加",
+            "noPatterns": "利用可能なパターンはありません。",
+            "limitReached": "ステージの上限（10件）に達しました。",
+            "reorderComplete": "ステージの順序を更新しました。",
+            "reorderAnnouncement": "{{name}}を{{count}}件中{{position}}番目に移動しました。",
+            "reorderFailed": "ステージの順序を保存できませんでした。",
+            "deleteAssignments": "{{name}}を削除しますか？{{count}}件の割り当ても完全に削除されます。",
+            "delete": "ステージを削除",
+            "deleted": "{{name}}を削除しました。",
+            "undo": "元に戻す",
+            "deleteFailed": "ステージを削除できませんでした。"
+        },
+        "mapLookupTitle": "共有マップを探す",
+        "mapLookupDescription": "マップID、共有ID、またはマップのスラッグを入力して共有マップを表示します。",
+        "mapLookupLabel": "マップID、共有ID、またはスラッグ",
+        "mapLookupPlaceholder": "マップ参照を入力",
+        "mapLookupSubmit": "マップを表示"
     }
 }

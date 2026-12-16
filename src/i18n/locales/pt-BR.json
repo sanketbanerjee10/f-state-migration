@@ -178,7 +178,9 @@
                 "shareLinkCopied": "Link copiado para a área de transferência.",
                 "shareLinkCopyFailed": "Não foi possível copiar o link. Você pode selecioná-lo e copiá-lo manualmente.",
                 "finalModeNote": "Apenas as regiões finais são exibidas; os bônus usam as atribuições finais.",
-                "coordinates": "Coordenadas: X {{x}}, Y {{y}}"
+                "coordinates": "Coordenadas: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Recolher a barra lateral do mapa",
+                "expandSidebar": "Expandir a barra lateral do mapa"
             }
         },
         "about565": {
@@ -1989,6 +1991,10 @@
                 "title": "Importar alianças",
                 "description": "Copie alianças selecionadas de outro mapa para este.",
                 "unavailable": "Crie outro mapa primeiro para importar as alianças."
+            },
+            "stageSelector": {
+                "title": "Entenda o seletor de etapas",
+                "description": "Veja o que cada etapa mostra e como funciona a comparação Inicial/Final."
             }
         },
         "prompt": {
@@ -2080,6 +2086,26 @@
                 "title": "Compartilhar um mapa",
                 "guest": "É preciso ter uma conta para compartilhar um link. Ele cria uma página somente para leitura, que outras pessoas podem ver, mas não editar.",
                 "owner": "Abra Compartilhar e selecione Editar URL para personalizar o endereço do link. Use de 3 a 30 letras minúsculas ou números, com hífens simples entre eles, e salve um endereço disponível antes de copiar o link. Quem acessar poderá navegar e ampliar o mapa, mas não editá-lo."
+            },
+            "stageList": {
+                "title": "Etapas deste mapa",
+                "bodyDesktop": "As abas mostram, em ordem, as etapas de atribuição salvas no mapa. Inicial e Final são as etapas dos extremos; as etapas nomeadas entre elas são personalizadas. Selecione uma aba para ver as atribuições salvas daquela etapa.",
+                "bodyMobile": "Toque no nome da etapa atual no topo do mapa para abrir a lista. Inicial e Final são as etapas dos extremos; as etapas nomeadas entre elas são personalizadas. Selecione uma etapa para ver suas atribuições salvas."
+            },
+            "stageDetails": {
+                "title": "Nomes e detalhes das etapas",
+                "bodyDesktop": "Cada etapa tem um marcador de padrão para diferenciá-la. Quando uma etapa com datas está selecionada, o intervalo aparece abaixo do nome. Se os controles de edição estiverem disponíveis, o lápis edita a etapa selecionada e arrastar uma etapa personalizada altera sua ordem.",
+                "bodyMobile": "Cada linha mostra o nome e o marcador de padrão; a etapa selecionada também exibe o intervalo de datas, se definido. Se disponíveis, o lápis edita a etapa e arrastar uma etapa personalizada muda sua ordem."
+            },
+            "stageCompare": {
+                "title": "Comparar Inicial e Final",
+                "bodyDesktop": "Comparar mostra juntas as atribuições Inicial e Final: listras indicam Inicial e preenchimentos sólidos indicam Final. Etapas personalizadas não são incluídas. Desative Comparar para voltar à etapa selecionada.",
+                "bodyMobile": "Abra o seletor de etapas para encontrar Comparar. Ele mostra Inicial e Final juntas: listras para Inicial e preenchimentos sólidos para Final. Etapas personalizadas ficam de fora. Desative a comparação para voltar à etapa selecionada."
+            },
+            "stageAdd": {
+                "title": "Adicionar uma etapa",
+                "bodyDesktop": "Selecione + no fim da barra de etapas. Digite um nome exclusivo (1 a 16 caracteres), escolha um padrão não usado e, opcionalmente, defina um intervalo; a data final deve ser igual ou posterior à inicial. Selecione Adicionar modo para criar a etapa ou Cancelar para manter o mapa. + fica desativado no limite de 10 etapas ou quando não há padrões livres. Este guia não abrirá nem enviará o formulário.",
+                "bodyMobile": "Abra a lista pelo nome da etapa atual e toque em Adicionar etapa. Digite um nome exclusivo (1 a 16 caracteres), escolha um padrão livre e, opcionalmente, um intervalo; a data final não pode ser anterior à inicial. Selecione Adicionar modo ou Cancelar. A opção fica desativada no limite de 10 etapas ou sem padrões disponíveis. Este guia não abrirá nem enviará o formulário."
             }
         },
         "addAllianceGuide": {
@@ -2252,6 +2278,99 @@
             "required_tag": "Informe a tag de todas as alianças.",
             "too_long": "Os nomes das alianças devem ter até 12 caracteres.",
             "too_long_tag": "As tags das alianças devem ter até 4 caracteres."
-        }
+        },
+        "accountSettings": "Configurações da conta",
+        "signedIn": "Conectado",
+        "changeAvatar": "Alterar avatar",
+        "avatarChangeHelper": "Troque as opções até encontrar uma de que goste. Nada muda até você salvar.",
+        "accountAvatar": "Avatar do perfil",
+        "saveAvatar": "Salvar avatar",
+        "avatarSaved": "Avatar atualizado.",
+        "changePassword": "Alterar senha",
+        "changePasswordDescription": "Digite sua senha atual para confirmar sua identidade. Você continuará conectado.",
+        "currentPassword": "Senha atual",
+        "currentPasswordRequired": "Digite sua senha atual.",
+        "newPassword": "Nova senha",
+        "newPasswordHint": "Pelo menos 8 caracteres",
+        "newPasswordLengthError": "Use de 8 a 128 caracteres.",
+        "confirmNewPassword": "Confirmar nova senha",
+        "confirmPasswordRequired": "Confirme sua nova senha.",
+        "updatePassword": "Atualizar senha",
+        "currentPasswordIncorrect": "Sua senha atual está incorreta.",
+        "passwordsDoNotMatch": "As novas senhas não correspondem.",
+        "passwordChanged": "Sua senha foi atualizada.",
+        "staySignedIn": "Manter conectado",
+        "signOutDescription": "Você precisará entrar novamente para editar seu mapa.",
+        "modeManager": {
+            "editorDescription": "Escolha um nome, um padrão visual e, opcionalmente, um intervalo de datas.",
+            "availablePatterns": "Padrões de representação do mapa disponíveis",
+            "previousPatterns": "Rolar para os padrões anteriores",
+            "nextPatterns": "Rolar para os próximos padrões",
+            "dateRange": "{{start}} a {{end}}",
+            "dateRangePicker": "Intervalo de datas (opcional)",
+            "chooseDateRange": "Escolher datas",
+            "clearDateRange": "Limpar intervalo de datas",
+            "addMode": "Adicionar modo",
+            "editMode": "Editar etapa",
+            "name": "Nome do modo",
+            "nameHint": "Use de 1 a 16 caracteres.",
+            "nameLengthError": "Os nomes dos modos devem ter de 1 a 16 caracteres.",
+            "duplicateNameError": "Cada modo do mapa deve ter um nome exclusivo.",
+            "reservedNameError": "Both e Compare são nomes reservados.",
+            "duplicatePatternError": "Cada modo do mapa deve usar um padrão diferente.",
+            "dateRangeError": "A data final deve ser igual ou posterior à inicial.",
+            "pattern": "Padrão de representação",
+            "patternOption": "{{name}} (Padrão {{number}})",
+            "patternNames": {
+                "pattern-01": "Sólido",
+                "pattern-02": "Linhas diagonais",
+                "pattern-03": "Linhas horizontais",
+                "pattern-04": "Linhas verticais",
+                "pattern-05": "Hachura cruzada",
+                "pattern-06": "Pontos",
+                "pattern-07": "Linhas diagonais invertidas",
+                "pattern-08": "Tabuleiro de xadrez",
+                "pattern-09": "Linhas horizontais tracejadas",
+                "pattern-10": "Linhas verticais tracejadas"
+            },
+            "saveMode": "Salvar modo",
+            "saveFailed": "Não foi possível salvar o modo do mapa.",
+            "deleteWarningTitle": "Zona de perigo",
+            "deleteWarning": "Excluir esta etapa a remove do mapa e apaga suas atribuições.",
+            "deleteConfirmTitle": "Excluir {{name}}?",
+            "deleteConfirm": "Esta etapa tem {{count}} atribuições. Ao excluí-la, a etapa e essas atribuições serão removidas.",
+            "deleteFailed": "Não foi possível excluir a etapa do mapa.",
+            "orderFailed": "Não foi possível salvar a ordem dos modos.",
+            "deleting": "Excluindo…",
+            "actionUnavailable": "As alterações do modo do mapa estão indisponíveis.",
+            "unsavedAssignmentsError": "Salve as atribuições pendentes deste modo antes de excluí-lo.",
+            "modeUnavailable": "A etapa selecionada não está mais disponível."
+        },
+        "stageControl": {
+            "mapStages": "Etapas do mapa",
+            "compare": "Comparar",
+            "compareHelp": "Compare lado a lado as atribuições Inicial e Final.",
+            "compareLegend": "Legenda da comparação",
+            "includedInCompare": "Incluído na comparação.",
+            "initialPattern": "Padrão da etapa Inicial",
+            "finalPattern": "Padrão da etapa Final",
+            "editStage": "Editar etapa",
+            "addStage": "Adicionar etapa",
+            "noPatterns": "Nenhum padrão disponível.",
+            "limitReached": "Você atingiu o limite de 10 etapas.",
+            "reorderComplete": "Ordem das etapas atualizada.",
+            "reorderAnnouncement": "{{name}} movido para a posição {{position}} de {{count}}.",
+            "reorderFailed": "Não foi possível salvar a ordem das etapas.",
+            "deleteAssignments": "Excluir {{name}}? Suas {{count}} atribuições serão removidas permanentemente.",
+            "delete": "Excluir etapa",
+            "deleted": "{{name}} excluído.",
+            "undo": "Desfazer",
+            "deleteFailed": "Não foi possível excluir a etapa."
+        },
+        "mapLookupTitle": "Encontrar um mapa compartilhado",
+        "mapLookupDescription": "Digite o ID do mapa, o ID de compartilhamento ou o slug para ver um mapa compartilhado.",
+        "mapLookupLabel": "ID do mapa, ID de compartilhamento ou slug",
+        "mapLookupPlaceholder": "Digite a referência do mapa",
+        "mapLookupSubmit": "Ver mapa"
     }
 }

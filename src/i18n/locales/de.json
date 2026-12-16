@@ -170,7 +170,9 @@
                 "shareLinkCopied": "Link in die Zwischenablage kopiert.",
                 "shareLinkCopyFailed": "Der Link konnte nicht kopiert werden. Du kannst ihn markieren und manuell kopieren.",
                 "finalModeNote": "Es werden nur finale Regionen angezeigt; Boni basieren auf den finalen Zuweisungen.",
-                "coordinates": "Koordinaten: X {{x}}, Y {{y}}"
+                "coordinates": "Koordinaten: X {{x}}, Y {{y}}",
+                "collapseSidebar": "Karten-Seitenleiste einklappen",
+                "expandSidebar": "Karten-Seitenleiste ausklappen"
             },
             "reviewAccess": "Prüfzugriff",
             "tokenPlaceholder": "Geheime UUID oder Zugriffscode einfügen",
@@ -1906,6 +1908,10 @@
             "saveShare": {
                 "title": "Speichern, herunterladen oder teilen",
                 "description": "Speichere Änderungen, lade ein PNG herunter oder teile einen Link."
+            },
+            "stageSelector": {
+                "title": "Phasenauswahl verstehen",
+                "description": "Erfahre, was die einzelnen Phasen zeigen und wie der Vergleich von Anfang und Ende funktioniert."
             }
         },
         "prompt": {
@@ -1997,6 +2003,26 @@
             "restartTutorial": {
                 "title": "Tour erneut ansehen",
                 "body": "Wähle oben in der Kopfzeile „Hilfe“ und dann eine Funktionsanleitung oder erneut die vollständige Kartentour."
+            },
+            "stageList": {
+                "title": "Phasen auf dieser Karte",
+                "bodyDesktop": "Die Tabs zeigen die gespeicherten Zuordnungsphasen der Karte in Reihenfolge. Anfang und Ende sind die Endpunkte; benannte Phasen dazwischen sind benutzerdefiniert. Wähle einen Tab, um die gespeicherten Zuordnungen dieser Phase anzuzeigen.",
+                "bodyMobile": "Tippe oben auf der Karte auf den aktuellen Phasennamen, um die Liste zu öffnen. Anfang und Ende sind die Endpunkte; benannte Phasen dazwischen sind benutzerdefiniert. Wähle eine Phase, um ihre gespeicherten Zuordnungen zu sehen."
+            },
+            "stageDetails": {
+                "title": "Phasennamen und Details",
+                "bodyDesktop": "Jede Phase hat eine Mustermarkierung zur Unterscheidung. Bei ausgewählter Phase wird ihr Datumsbereich unter dem Namen angezeigt. Wenn Bearbeitungsoptionen verfügbar sind, bearbeitet der Stift die ausgewählte Phase; durch Ziehen änderst du die Reihenfolge benutzerdefinierter Phasen.",
+                "bodyMobile": "Jede Zeile zeigt Phasenname und Mustermarkierung; bei ausgewählter Phase erscheint auch ihr Datumsbereich, falls festgelegt. Wenn verfügbar, bearbeitet der Stift die Phase und Ziehen ändert die Reihenfolge benutzerdefinierter Phasen."
+            },
+            "stageCompare": {
+                "title": "Anfang und Ende vergleichen",
+                "bodyDesktop": "Vergleichen zeigt Anfangs- und Endzuordnungen zusammen: Streifen markieren Anfang, Vollflächen markieren Ende. Benutzerdefinierte Phasen sind nicht enthalten. Deaktiviere Vergleichen, um zur ausgewählten Phase zurückzukehren.",
+                "bodyMobile": "Öffne die Phasenauswahl und wähle Vergleichen. Anfang und Ende erscheinen zusammen: Streifen markieren Anfang, Vollflächen Ende. Benutzerdefinierte Phasen sind nicht enthalten. Deaktiviere den Vergleich, um zur ausgewählten Phase zurückzukehren."
+            },
+            "stageAdd": {
+                "title": "Phase hinzufügen",
+                "bodyDesktop": "Wähle + am Ende der Phasenleiste. Gib einen eindeutigen Namen (1 bis 16 Zeichen) ein, wähle ein ungenutztes Muster und optional einen Datumsbereich; das Enddatum darf nicht vor dem Startdatum liegen. Wähle Modus hinzufügen, um die Phase anzulegen, oder Abbrechen, damit die Karte unverändert bleibt. Bei 10 Phasen oder fehlenden Mustern ist + deaktiviert. Diese Anleitung öffnet oder sendet das Formular nicht.",
+                "bodyMobile": "Öffne die Phasenliste über den aktuellen Phasennamen und tippe auf Phase hinzufügen. Gib einen eindeutigen Namen (1 bis 16 Zeichen) ein, wähle ein freies Muster und optional einen Datumsbereich; das Enddatum darf nicht vor dem Startdatum liegen. Wähle Modus hinzufügen oder Abbrechen. Bei 10 Phasen oder fehlenden Mustern ist Phase hinzufügen deaktiviert. Diese Anleitung öffnet oder sendet das Formular nicht."
             }
         },
         "addAllianceGuide": {
@@ -2169,6 +2195,99 @@
             "duplicate_tag": "Allianzkürzel müssen eindeutig sein.",
             "minimum": "Füge mindestens eine Allianz hinzu.",
             "maximum": "Eine Karte kann höchstens 10 Allianzen enthalten."
-        }
+        },
+        "accountSettings": "Kontoeinstellungen",
+        "signedIn": "Angemeldet",
+        "changeAvatar": "Profilbild ändern",
+        "avatarChangeHelper": "Wechsle die Bilder, bis dir eines gefällt. Gespeichert wird erst, wenn du speicherst.",
+        "accountAvatar": "Profilbild",
+        "saveAvatar": "Profilbild speichern",
+        "avatarSaved": "Profilbild aktualisiert.",
+        "changePassword": "Passwort ändern",
+        "changePasswordDescription": "Gib dein aktuelles Passwort zur Bestätigung ein. Du bleibst angemeldet.",
+        "currentPassword": "Aktuelles Passwort",
+        "currentPasswordRequired": "Gib dein aktuelles Passwort ein.",
+        "newPassword": "Neues Passwort",
+        "newPasswordHint": "Mindestens 8 Zeichen",
+        "newPasswordLengthError": "Verwende 8 bis 128 Zeichen.",
+        "confirmNewPassword": "Neues Passwort bestätigen",
+        "confirmPasswordRequired": "Bestätige dein neues Passwort.",
+        "updatePassword": "Passwort aktualisieren",
+        "currentPasswordIncorrect": "Dein aktuelles Passwort ist falsch.",
+        "passwordsDoNotMatch": "Die neuen Passwörter stimmen nicht überein.",
+        "passwordChanged": "Dein Passwort wurde aktualisiert.",
+        "staySignedIn": "Angemeldet bleiben",
+        "signOutDescription": "Du musst dich erneut anmelden, um deine Karte zu bearbeiten.",
+        "modeManager": {
+            "editorDescription": "Wähle einen Namen, ein Muster und optional einen Datumsbereich.",
+            "availablePatterns": "Verfügbare Kartendarstellungsmuster",
+            "previousPatterns": "Zu vorherigen Mustern scrollen",
+            "nextPatterns": "Zu nächsten Mustern scrollen",
+            "dateRange": "{{start}} bis {{end}}",
+            "dateRangePicker": "Datumsbereich (optional)",
+            "chooseDateRange": "Daten auswählen",
+            "clearDateRange": "Datumsbereich löschen",
+            "addMode": "Modus hinzufügen",
+            "editMode": "Phase bearbeiten",
+            "name": "Modusname",
+            "nameHint": "Verwende 1 bis 16 Zeichen.",
+            "nameLengthError": "Modusnamen müssen 1 bis 16 Zeichen lang sein.",
+            "duplicateNameError": "Jeder Kartenmodus muss einen eindeutigen Namen haben.",
+            "reservedNameError": "Both und Compare sind reservierte Namen.",
+            "duplicatePatternError": "Jeder Kartenmodus muss ein anderes Muster verwenden.",
+            "dateRangeError": "Das Enddatum muss am oder nach dem Startdatum liegen.",
+            "pattern": "Darstellungsmuster",
+            "patternOption": "{{name}} (Muster {{number}})",
+            "patternNames": {
+                "pattern-01": "Einfarbig",
+                "pattern-02": "Diagonale Linien",
+                "pattern-03": "Horizontale Linien",
+                "pattern-04": "Vertikale Linien",
+                "pattern-05": "Kreuzschraffur",
+                "pattern-06": "Punkte",
+                "pattern-07": "Umgekehrt diagonale Linien",
+                "pattern-08": "Schachbrett",
+                "pattern-09": "Gestrichelte horizontale Linien",
+                "pattern-10": "Gestrichelte vertikale Linien"
+            },
+            "saveMode": "Modus speichern",
+            "saveFailed": "Der Kartenmodus konnte nicht gespeichert werden.",
+            "deleteWarningTitle": "Gefahrenzone",
+            "deleteWarning": "Beim Löschen wird diese Phase von der Karte und ihre Zuordnungen werden entfernt.",
+            "deleteConfirmTitle": "{{name}} löschen?",
+            "deleteConfirm": "Diese Phase hat {{count}} Zuordnungen. Beim Löschen werden die Phase und ihre Zuordnungen entfernt.",
+            "deleteFailed": "Die Kartenphase konnte nicht gelöscht werden.",
+            "orderFailed": "Die Reihenfolge der Kartenmodi konnte nicht gespeichert werden.",
+            "deleting": "Wird gelöscht…",
+            "actionUnavailable": "Änderungen an Kartenmodi sind nicht verfügbar.",
+            "unsavedAssignmentsError": "Speichere die ausstehenden Zuordnungen dieses Modus, bevor du ihn löschst.",
+            "modeUnavailable": "Die ausgewählte Kartenphase ist nicht mehr verfügbar."
+        },
+        "stageControl": {
+            "mapStages": "Kartenphasen",
+            "compare": "Vergleichen",
+            "compareHelp": "Anfangs- und Endzuordnungen nebeneinander vergleichen.",
+            "compareLegend": "Vergleichslegende",
+            "includedInCompare": "Im Vergleich enthalten.",
+            "initialPattern": "Muster der Anfangsphase",
+            "finalPattern": "Muster der Endphase",
+            "editStage": "Phase bearbeiten",
+            "addStage": "Phase hinzufügen",
+            "noPatterns": "Keine Muster verfügbar.",
+            "limitReached": "Das Limit von 10 Phasen ist erreicht.",
+            "reorderComplete": "Phasenreihenfolge aktualisiert.",
+            "reorderAnnouncement": "{{name}} wurde auf Position {{position}} von {{count}} verschoben.",
+            "reorderFailed": "Die Phasenreihenfolge konnte nicht gespeichert werden.",
+            "deleteAssignments": "{{name}} löschen? Die {{count}} Zuordnungen werden dauerhaft entfernt.",
+            "delete": "Phase löschen",
+            "deleted": "{{name}} gelöscht.",
+            "undo": "Rückgängig",
+            "deleteFailed": "Die Phase konnte nicht gelöscht werden."
+        },
+        "mapLookupTitle": "Geteilte Karte finden",
+        "mapLookupDescription": "Gib eine Karten-ID, Freigabe-ID oder einen Karten-Slug ein, um eine geteilte Karte anzusehen.",
+        "mapLookupLabel": "Karten-ID, Freigabe-ID oder Slug",
+        "mapLookupPlaceholder": "Kartenreferenz eingeben",
+        "mapLookupSubmit": "Karte ansehen"
     }
 }
