@@ -2266,7 +2266,6 @@
         "stageControl": {
             "mapStages": "مراحل الخريطة",
             "compare": "مقارنة",
-            "compareHelp": "قارن التعيينات الأولية والنهائية جنبًا إلى جنب.",
             "compareLegend": "وسيلة إيضاح المقارنة",
             "includedInCompare": "مضمّن في المقارنة.",
             "initialPattern": "نمط المرحلة الأولية",

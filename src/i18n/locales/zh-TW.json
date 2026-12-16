@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "地圖階段",
             "compare": "比較",
-            "compareHelp": "並排比較初始與最終指派。",
             "compareLegend": "比較圖例",
             "includedInCompare": "已納入比較。",
             "initialPattern": "初始階段圖樣",

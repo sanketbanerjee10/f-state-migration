@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "地図ステージ",
             "compare": "比較",
-            "compareHelp": "初期と最終の割り当てを並べて比較します。",
             "compareLegend": "比較の凡例",
             "includedInCompare": "比較に含まれています。",
             "initialPattern": "初期ステージのパターン",

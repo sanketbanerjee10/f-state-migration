@@ -2266,7 +2266,6 @@
         "stageControl": {
             "mapStages": "Étapes de la carte",
             "compare": "Comparer",
-            "compareHelp": "Comparer côte à côte les affectations initiales et finales.",
             "compareLegend": "Légende de comparaison",
             "includedInCompare": "Inclus dans la comparaison.",
             "initialPattern": "Motif de l’étape initiale",

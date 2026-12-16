@@ -168,7 +168,6 @@
         "stageControl": {
             "mapStages": "Map stages",
             "compare": "Compare",
-            "compareHelp": "Compare Initial and Final assignments side by side.",
             "compareLegend": "Compare legend",
             "includedInCompare": "Included in Compare.",
             "initialPattern": "Initial stage pattern",

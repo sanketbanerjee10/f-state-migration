@@ -138,6 +138,7 @@ describe('interactive map sidebar map controls', () => {
 
   it('shows an add-alliance empty state for a personal map and opens the add flow', () => {
     const onAddAlliance = vi.fn();
+    const onImportAlliances = vi.fn();
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -164,6 +165,7 @@ describe('interactive map sidebar map controls', () => {
           highlightedUnassignedLevel={null}
           onSelectAlliance={vi.fn()}
           onAddAlliance={onAddAlliance}
+          onImportAlliances={onImportAlliances}
           onEditAlliance={vi.fn()}
           onToggleUnassignedLevel={vi.fn()}
           onRetryAlliances={vi.fn()}
@@ -171,6 +173,10 @@ describe('interactive map sidebar map controls', () => {
       );
     });
 
+    expect(
+      [...container.querySelectorAll('.map-alliance-heading-actions button')]
+        .map((button) => button.getAttribute('data-tour')),
+    ).toEqual(['alliance-import', 'alliance-add']);
     expect(container.querySelector('[data-testid="map-alliance-empty"]')?.textContent)
       .toContain('personalMap.emptyAlliancePrompt');
     const addButton = Array.from(container.querySelectorAll('button'))

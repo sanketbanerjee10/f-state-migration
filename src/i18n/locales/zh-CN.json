@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "地图阶段",
             "compare": "比较",
-            "compareHelp": "并排比较初始和最终分配。",
             "compareLegend": "比较图例",
             "includedInCompare": "已包含在比较中。",
             "initialPattern": "初始阶段图案",

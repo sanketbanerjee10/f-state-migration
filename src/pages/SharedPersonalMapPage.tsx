@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import { Link, useRoute } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { MapShareButton } from '@/components/MapShareButton';
 import { InteractiveMapEditor } from '@/components/interactive-map/InteractiveMapEditor';
+import { MapModePlaybackButton } from '@/components/interactive-map/MapModePlaybackButton';
+import type { PersonalMapToolbarPlaybackAction } from '@/components/interactive-map/InteractiveMapEditor';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
 import { PageLoader } from '@/components/PageLoader';
@@ -45,6 +46,7 @@ export function SharedPersonalMapPage() {
   const [unlockPassword, setUnlockPassword] = useState('');
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [unlockBusy, setUnlockBusy] = useState(false);
+  const [playbackAction, setPlaybackAction] = useState<PersonalMapToolbarPlaybackAction | null>(null);
   const query = useQuery({
     queryKey: [...SHARED_MAP_QUERY_KEY, token],
     queryFn: ({ signal }) => getSharedPersonalMap(token ?? '', signal),
@@ -242,12 +244,21 @@ export function SharedPersonalMapPage() {
         <ArrowLeft size={16} aria-hidden="true" />
       </Link>
       <div className="public-map-language">
+        {playbackAction && (
+          <MapModePlaybackButton
+            className="button button-secondary language-selector-companion shared-map-playback-button"
+            isPlaying={playbackAction.isPlaying}
+            isPaused={playbackAction.isPaused}
+            isCompleted={playbackAction.isCompleted}
+            playbackDurationMs={playbackAction.playbackDurationMs}
+            onClick={playbackAction.toggle}
+          />
+        )}
         <MapImageDownloadButton
           canvasRef={canvasRef}
           legendRef={legendRef}
           exportCanvasRef={exportCanvasRef}
         />
-        <MapShareButton />
         <LanguageSelector />
       </div>
       <InteractiveMapEditor
@@ -256,6 +267,7 @@ export function SharedPersonalMapPage() {
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
+        onPlaybackActionChange={setPlaybackAction}
       />
     </main>
   );

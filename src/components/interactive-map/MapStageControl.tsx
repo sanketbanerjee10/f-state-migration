@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -19,7 +18,6 @@ import {
 } from '@dnd-kit/core';
 import {
   SortableContext,
-  horizontalListSortingStrategy,
   sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
@@ -34,22 +32,14 @@ import {
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from '@/components/ui/popover';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '@/components/ui/sheet';
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import {
   canAddMode,
-  COUNTER_VISIBLE_FROM,
   formatDateSummary,
-  MAX_MODES,
   neighborAfterDelete,
   reorderCustom,
   sortModes,
@@ -57,7 +47,6 @@ import {
 } from '@/lib/mapStageLogic';
 import type { PersonalMapModePatternId } from '@/lib/personalMapApi';
 
-type StagePopover = { type: 'delete'; modeId: string };
 type StageAction = 'edit' | 'pattern' | 'delete';
 
 export interface ModesActions {
@@ -80,35 +69,14 @@ interface StageModeItemProps {
   mode: MapStageMode;
   displayName: string;
   selected: boolean;
-  compare: boolean;
   included: boolean;
   canManage: boolean;
-  mobile: boolean;
-  tabIndex: number;
   dateSummary: string | null;
   includedDescriptionId: string;
   buttonRef: (node: HTMLButtonElement | null) => void;
   onSelect: () => void;
-  onFocus: () => void;
-  onDoubleClick: (element: HTMLElement) => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
   onMenuAction: (action: StageAction, element: HTMLElement | null) => void;
-  onMenuOpen: (element: HTMLElement | null) => void;
-}
-
-function useStageMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const query = window.matchMedia('(max-width: 639px)');
-    const update = () => setIsMobile(query.matches);
-    update();
-    query.addEventListener?.('change', update);
-    return () => query.removeEventListener?.('change', update);
-  }, []);
-
-  return isMobile;
 }
 
 export function PatternDot({
@@ -131,20 +99,14 @@ function StageModeItem({
   mode,
   displayName,
   selected,
-  compare,
   included,
   canManage,
-  mobile,
-  tabIndex,
   dateSummary,
   includedDescriptionId,
   buttonRef,
   onSelect,
-  onFocus,
-  onDoubleClick,
   onKeyDown,
   onMenuAction,
-  onMenuOpen,
 }: StageModeItemProps) {
   const { t } = useTranslation();
   const sortable = useSortable({
@@ -152,17 +114,12 @@ function StageModeItem({
     disabled: !canManage || mode.kind !== 'custom',
   });
   const { attributes, isDragging, listeners, setNodeRef, transform, transition } = sortable;
-  const descriptionIds = [
-    included ? includedDescriptionId : '',
-    dateSummary && !selected && !mobile ? `${includedDescriptionId}-date-${mode.id}` : '',
-  ].filter(Boolean).join(' ') || undefined;
-
   return (
     <div
       ref={setNodeRef}
       className={[
-        mobile ? 'map-stage-mobile-row' : 'map-stage-tab-item',
-        selected && mobile ? 'is-selected' : '',
+        'map-stage-mobile-row',
+        selected ? 'is-selected' : '',
         isDragging ? 'is-dragging' : '',
         included ? 'is-included' : '',
       ].filter(Boolean).join(' ')}
@@ -178,23 +135,18 @@ function StageModeItem({
         ref={buttonRef}
         type="button"
         className={[
-          mobile ? 'map-stage-mobile-option' : 'map-stage-tab',
+          'map-stage-mobile-option',
           selected ? 'is-selected' : '',
           included ? 'is-included' : '',
-          selected && canManage && !mobile ? 'has-edit' : '',
         ].filter(Boolean).join(' ')}
-        role={mobile ? 'radio' : 'tab'}
-        aria-selected={mobile ? undefined : selected}
-        aria-checked={mobile ? selected : undefined}
-        aria-describedby={descriptionIds}
-        aria-label={mobile ? undefined : displayName}
-        tabIndex={tabIndex}
+        role="radio"
+        aria-checked={selected}
+        aria-describedby={included ? includedDescriptionId : undefined}
+        tabIndex={0}
         title={!selected && dateSummary ? `${displayName} · ${dateSummary}` : displayName}
         onClick={onSelect}
-        onFocus={onFocus}
-        onDoubleClick={(event) => onDoubleClick(event.currentTarget)}
         onKeyDown={onKeyDown}
-        style={{ touchAction: mobile ? 'pan-x' : 'pan-y' }}
+        style={{ touchAction: 'pan-x' }}
       >
         <PatternDot patternId={mode.patternId} />
         <span className="map-stage-tab-copy">
@@ -204,7 +156,7 @@ function StageModeItem({
           )}
         </span>
       </button>
-      {canManage && (mobile || selected) && (
+      {canManage && (
         <button
           type="button"
           className="map-stage-edit"
@@ -217,14 +169,6 @@ function StageModeItem({
         >
           <Pencil size={14} aria-hidden="true" />
         </button>
-      )}
-      {!selected && dateSummary && !mobile && (
-        <span
-          className="sr-only"
-          id={`${includedDescriptionId}-date-${mode.id}`}
-        >
-          {dateSummary}
-        </span>
       )}
     </div>
   );
@@ -241,7 +185,6 @@ export function MapStageControl({
   onCompareChange,
 }: MapStageControlProps) {
   const { t, i18n } = useTranslation();
-  const isMobile = useStageMobile();
   const persistedModes = useMemo(() => sortModes(modes), [modes]);
   const [optimisticModes, setOptimisticModes] = useState<MapStageMode[] | null>(null);
   const visibleModes = optimisticModes ?? persistedModes;
@@ -263,19 +206,12 @@ export function MapStageControl({
     return mode.name;
   };
   const customModes = visibleModes.filter((mode) => mode.kind === 'custom');
-  const focusedModeId = selectedModeId ?? initialMode?.id ?? '';
-  const [lastFocusedModeId, setLastFocusedModeId] = useState(focusedModeId);
   const [announcement, setAnnouncement] = useState('');
-  const [activePopover, setActivePopover] = useState<StagePopover | null>(null);
-  const [popoverAnchor, setPopoverAnchor] = useState<{ left: number; top: number } | null>(null);
-  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [stageDialogOpen, setStageDialogOpen] = useState(false);
   const [operationError, setOperationError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [deletingModeId, setDeletingModeId] = useState<string | null>(null);
-  const listRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef(new Map<string, HTMLButtonElement>());
-  const highlightTrackRef = useRef<HTMLDivElement>(null);
-  const [highlight, setHighlight] = useState<{ x: number; width: number } | null>(null);
   const pendingDeletesRef = useRef(new Map<string, {
     mode: MapStageMode;
     index: number;
@@ -288,9 +224,7 @@ export function MapStageControl({
   const translationRef = useRef(t);
   translationRef.current = t;
   const mountedRef = useRef(true);
-  const deleteModeId = activePopover?.type === 'delete'
-    ? activePopover.modeId
-    : deletingModeId;
+  const deleteModeId = deletingModeId;
   const modeToDelete = visibleModes.find((mode) => mode.id === deleteModeId);
   const modesCanAdd = canAddMode(visibleModes);
   const sensors = useSensors(
@@ -356,61 +290,18 @@ export function MapStageControl({
 
   useEffect(() => {
     if (!selectedModeId) return;
-    setLastFocusedModeId(selectedModeId);
     const selectedTab = tabsRef.current.get(selectedModeId);
     selectedTab?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
   }, [selectedModeId]);
 
-  useEffect(() => {
-    const updateHighlight = () => {
-      if (compare || !selectedModeId || isMobile) {
-        setHighlight(null);
-        return;
-      }
-      const tab = tabsRef.current.get(selectedModeId);
-      const track = highlightTrackRef.current;
-      if (!tab || !track) return;
-      const tabRect = tab.getBoundingClientRect();
-      const trackRect = track.getBoundingClientRect();
-      setHighlight({ x: tabRect.left - trackRect.left + track.scrollLeft, width: tabRect.width });
-    };
-    updateHighlight();
-    const track = highlightTrackRef.current;
-    const selectedTab = selectedModeId ? tabsRef.current.get(selectedModeId) : null;
-    if (!track || !window.ResizeObserver) return;
-    const observer = new ResizeObserver(updateHighlight);
-    observer.observe(track);
-    if (selectedTab) observer.observe(selectedTab);
-    return () => observer.disconnect();
-  }, [compare, isMobile, selectedModeId, visibleModes]);
-
-  const closePopover = useCallback(() => {
-    if (isSaving) return;
-    setActivePopover(null);
-    setPopoverAnchor(null);
-    setOperationError('');
-  }, [isSaving]);
-
   const currentModes = () => optimisticModes ?? persistedModes;
-  const measureAnchor = (element: HTMLElement | null) => {
-    if (!element) return;
-    const rect = element.getBoundingClientRect();
-    setPopoverAnchor({ left: rect.left, top: rect.bottom });
-  };
 
-  const openDeletePopover = (modeId: string, element: HTMLElement | null) => {
-    measureAnchor(element);
+  const openDeleteConfirmation = (modeId: string) => {
     setOperationError('');
-    if (isMobile) {
-      setDeletingModeId(modeId);
-      return;
-    }
-    setActivePopover({ type: 'delete', modeId });
+    setDeletingModeId(modeId);
   };
 
-  const restorePopover = () => {
-    setActivePopover(null);
-    setPopoverAnchor(null);
+  const restoreDeleteConfirmation = () => {
     setDeletingModeId(null);
     setOperationError('');
   };
@@ -556,7 +447,7 @@ export function MapStageControl({
       setOperationError('');
       try {
         await actions.deleteMode(mode.id);
-        restorePopover();
+        restoreDeleteConfirmation();
       } catch (error) {
         setOptimisticModes(before);
         setOperationError(error instanceof Error ? error.message : t('personalMap.stageControl.deleteFailed'));
@@ -587,30 +478,28 @@ export function MapStageControl({
       toastId,
       selected: selectedModeId === mode.id,
     });
-    restorePopover();
-    setMobileSheetOpen(false);
+    restoreDeleteConfirmation();
+    setStageDialogOpen(false);
   };
 
-  const openStageAction = (action: StageAction, modeId: string, element: HTMLElement | null) => {
+  const openStageAction = (action: StageAction, modeId: string) => {
     if (!canManage) return;
     if (action === 'delete') {
-      openDeletePopover(modeId, element);
+      openDeleteConfirmation(modeId);
       return;
     }
     onOpenModeEditor(modeId, action === 'pattern');
-    if (isMobile) setMobileSheetOpen(false);
+    setStageDialogOpen(false);
   };
 
   const compareControl = (
     <button
       type="button"
       className={`map-stage-compare${compare ? ' is-on' : ''}`}
-      data-tour={isMobile ? undefined : 'map-stage-compare'}
       role="switch"
       aria-checked={compare}
-      aria-describedby="map-stage-compare-help"
       onClick={() => onCompareChange(!compare)}
-      title={t('personalMap.stageControl.compareHelp')}
+      title={t('personalMap.stageControl.compare')}
     >
       <ArrowLeftRight size={15} aria-hidden="true" />
       <span>{t('personalMap.stageControl.compare')}</span>
@@ -625,7 +514,7 @@ export function MapStageControl({
       })}</p>
       {operationError && <p className="map-stage-inline-error" role="alert">{operationError}</p>}
       <div className="map-stage-delete-actions">
-        <button type="button" className="map-stage-secondary" disabled={isSaving} onClick={restorePopover}>
+        <button type="button" className="map-stage-secondary" disabled={isSaving} onClick={restoreDeleteConfirmation}>
           {t('common.actions.cancel')}
         </button>
         <button
@@ -640,76 +529,25 @@ export function MapStageControl({
     </div>
   );
 
-  const stageList = (mobile: boolean) => (
+  const stageList = () => (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <SortableContext
         items={customModes.map((mode) => mode.id)}
-        strategy={mobile ? verticalListSortingStrategy : horizontalListSortingStrategy}
+        strategy={verticalListSortingStrategy}
       >
         <div
-          ref={mobile ? undefined : listRef}
-          className={mobile ? 'map-stage-mobile-list' : 'map-stage-tab-scroll'}
-          role={mobile ? 'radiogroup' : 'tablist'}
+          className="map-stage-mobile-list"
+          role="radiogroup"
           aria-label={t('personalMap.stageControl.mapStages')}
         >
-          {!mobile && (
-            <div className="map-stage-tab-track" ref={highlightTrackRef}>
-              {highlight && !compare && (
-                <span
-                  className="map-stage-active-highlight"
-                  aria-hidden="true"
-                  style={{
-                    width: highlight.width,
-                    transform: `translateX(${highlight.x}px)`,
-                  }}
-                />
-              )}
-              {visibleModes.map((mode) => (
-                <StageModeItem
-                  key={mode.id}
-                  mode={mode}
-                  displayName={getModeDisplayName(mode)}
-                  selected={!compare && selectedModeId === mode.id}
-                  compare={compare}
-                  included={compare && (mode.kind === 'initial' || mode.kind === 'final')}
-                  canManage={canManage}
-                  mobile={false}
-                  tabIndex={lastFocusedModeId === mode.id || (!selectedModeId && mode.id === initialMode?.id)
-                    ? 0
-                    : -1}
-                  dateSummary={formatDateSummary(mode.startDate, mode.endDate, i18n.language)}
-                  includedDescriptionId="map-stage-included-description"
-                  buttonRef={(node) => {
-                    if (node) tabsRef.current.set(mode.id, node);
-                    else tabsRef.current.delete(mode.id);
-                  }}
-                  onSelect={() => {
-                    setLastFocusedModeId(mode.id);
-                    onSelectMode(mode.id);
-                  }}
-                  onFocus={() => {
-                    setLastFocusedModeId(mode.id);
-                    onSelectMode(mode.id);
-                  }}
-                  onDoubleClick={() => onOpenModeEditor(mode.id)}
-                  onKeyDown={(event) => handleTabKeyDown(event, mode)}
-                  onMenuOpen={measureAnchor}
-                  onMenuAction={(action, element) => openStageAction(action, mode.id, element)}
-                />
-              ))}
-            </div>
-          )}
-          {mobile && visibleModes.map((mode) => (
+          {visibleModes.map((mode) => (
             <StageModeItem
               key={mode.id}
               mode={mode}
               displayName={getModeDisplayName(mode)}
               selected={!compare && selectedModeId === mode.id}
-              compare={compare}
               included={compare && (mode.kind === 'initial' || mode.kind === 'final')}
               canManage={canManage}
-              mobile
-              tabIndex={0}
               dateSummary={formatDateSummary(mode.startDate, mode.endDate, i18n.language)}
               includedDescriptionId="map-stage-included-description"
               buttonRef={(node) => {
@@ -718,14 +556,10 @@ export function MapStageControl({
               }}
               onSelect={() => {
                 onSelectMode(mode.id);
-                setLastFocusedModeId(mode.id);
-                setMobileSheetOpen(false);
+                setStageDialogOpen(false);
               }}
-              onFocus={() => {}}
-              onDoubleClick={() => {}}
               onKeyDown={(event) => handleTabKeyDown(event, mode)}
-              onMenuOpen={measureAnchor}
-              onMenuAction={(action, element) => openStageAction(action, mode.id, element)}
+              onMenuAction={(action) => openStageAction(action, mode.id)}
             />
           ))}
         </div>
@@ -754,142 +588,65 @@ export function MapStageControl({
   );
 
   return (
-    <>
-      {isMobile ? (
-        <div className="map-stage-control map-stage-control-mobile" data-tour="map-modes">
-          <div data-tour="map-stage-list">
-            <button
-              type="button"
-              className="map-stage-mobile-trigger"
-              data-tour="map-stage-compare"
-              aria-haspopup="dialog"
-              aria-expanded={mobileSheetOpen}
-              onClick={() => setMobileSheetOpen(true)}
-            >
-              {compare
-                ? <ArrowLeftRight size={15} aria-hidden="true" />
-                : currentStagePattern && <PatternDot patternId={currentStagePattern} />}
-              <span data-tour="map-stage-add">{currentStageName}</span>
-              <ChevronDown size={16} aria-hidden="true" />
-            </button>
-          </div>
-          <Sheet open={mobileSheetOpen} onOpenChange={(open) => {
-            if (!isSaving) setMobileSheetOpen(open);
-          }}>
-            <SheetContent side="bottom" className="map-stage-sheet">
-              <SheetHeader>
-                <SheetTitle className="map-stage-sheet-title">
-                  {t('personalMap.stageControl.mapStages')}
-                </SheetTitle>
-                <SheetDescription className="map-stage-sheet-description">
-                  {t('personalMap.stageControl.compareHelp')}
-                </SheetDescription>
-              </SheetHeader>
-                <span id="map-stage-included-description" className="sr-only">
-                  {t('personalMap.stageControl.includedInCompare')}
-                </span>
-              {stageList(true)}
-              {compareControl}
-              {canManage && (
-                <div className="map-stage-mobile-add">
-                  <button
-                    type="button"
-                    className="map-stage-add-row"
-                    disabled={!modesCanAdd.ok}
-                    title={!modesCanAdd.ok
-                      ? t(modesCanAdd.reason === 'limit'
-                        ? 'personalMap.stageControl.limitReached'
-                        : 'personalMap.stageControl.noPatterns')
-                      : undefined}
-                    onClick={() => {
-                      onOpenModeEditor();
-                      setMobileSheetOpen(false);
-                    }}
-                  >
-                    <Plus size={18} aria-hidden="true" />
-                    {t('personalMap.stageControl.addStage')}
-                  </button>
-                  {modeToDelete && renderDeleteConfirmation()}
-                </div>
-              )}
-            </SheetContent>
-          </Sheet>
-          <span id="map-stage-compare-help" className="sr-only">
-            {t('personalMap.stageControl.compareHelp')}
+    <div className="map-stage-control map-stage-control-mobile" data-tour="map-modes">
+      <div data-tour="map-stage-list">
+        <button
+          type="button"
+          className="map-stage-mobile-trigger"
+          data-tour="map-stage-compare"
+          aria-haspopup="dialog"
+          aria-expanded={stageDialogOpen}
+          onClick={() => setStageDialogOpen(true)}
+        >
+          {compare
+            ? <ArrowLeftRight size={15} aria-hidden="true" />
+            : currentStagePattern && <PatternDot patternId={currentStagePattern} />}
+          <span data-tour="map-stage-add">{currentStageName}</span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <Dialog open={stageDialogOpen} onOpenChange={(open) => {
+        if (!isSaving) setStageDialogOpen(open);
+      }}>
+        <DialogContent className="map-stage-sheet">
+          <DialogHeader>
+            <DialogTitle className="map-stage-sheet-title">
+              {t('personalMap.stageControl.mapStages')}
+            </DialogTitle>
+          </DialogHeader>
+          <span id="map-stage-included-description" className="sr-only">
+            {t('personalMap.stageControl.includedInCompare')}
           </span>
-          {compareLegend}
-        </div>
-      ) : (
-        <div className="map-stage-control" data-tour="map-modes">
-          <div className="map-stage-pill">
-            <span id="map-stage-included-description" className="sr-only">
-              {t('personalMap.stageControl.includedInCompare')}
-            </span>
-            <div className="map-stage-scroll-edge" data-tour="map-stage-list">
-              {stageList(false)}
+          {stageList()}
+          {compareControl}
+          {canManage && (
+            <div className="map-stage-mobile-add">
+              <button
+                type="button"
+                className="map-stage-add-row"
+                disabled={!modesCanAdd.ok}
+                title={!modesCanAdd.ok
+                  ? t(modesCanAdd.reason === 'limit'
+                    ? 'personalMap.stageControl.limitReached'
+                    : 'personalMap.stageControl.noPatterns')
+                  : undefined}
+                onClick={() => {
+                  onOpenModeEditor();
+                  setStageDialogOpen(false);
+                }}
+              >
+                <Plus size={18} aria-hidden="true" />
+                {t('personalMap.stageControl.addStage')}
+              </button>
+              {modeToDelete && renderDeleteConfirmation()}
             </div>
-            {canManage && (
-              <div className="map-stage-add-wrap">
-                <button
-                  type="button"
-                  className="map-stage-add"
-                  data-tour="map-stage-add"
-                  aria-label={t('personalMap.stageControl.addStage')}
-                  disabled={!modesCanAdd.ok}
-                  title={!modesCanAdd.ok
-                    ? t(modesCanAdd.reason === 'limit'
-                      ? 'personalMap.stageControl.limitReached'
-                      : 'personalMap.stageControl.noPatterns')
-                    : t('personalMap.stageControl.addStage')}
-                  onClick={() => {
-                    if (modesCanAdd.ok) onOpenModeEditor();
-                  }}
-                >
-                  <Plus size={17} aria-hidden="true" />
-                </button>
-                {visibleModes.length >= COUNTER_VISIBLE_FROM && (
-                  <span className="map-stage-count">{visibleModes.length}/{MAX_MODES}</span>
-                )}
-              </div>
-            )}
-            <span className="map-stage-divider" aria-hidden="true" />
-            {compareControl}
-          </div>
-          <span id="map-stage-compare-help" className="sr-only">
-            {t('personalMap.stageControl.compareHelp')}
-          </span>
-          {announcement && (
-            <span className="sr-only" aria-live="polite">{announcement}</span>
           )}
-          {compareLegend}
-          <Popover open={Boolean(activePopover)} onOpenChange={(open) => {
-            if (!open) closePopover();
-          }}>
-            {popoverAnchor && (
-              <PopoverAnchor asChild>
-                <span
-                  className="map-stage-popover-anchor"
-                  style={{ left: popoverAnchor.left, top: popoverAnchor.top }}
-                  aria-hidden="true"
-                />
-              </PopoverAnchor>
-            )}
-            <PopoverContent
-              className="map-stage-popover"
-              align="start"
-              side="bottom"
-              onEscapeKeyDown={(event) => {
-                if (isSaving) event.preventDefault();
-              }}
-              onInteractOutside={(event) => {
-                if (isSaving) event.preventDefault();
-              }}
-            >
-              {activePopover?.type === 'delete' ? renderDeleteConfirmation() : null}
-            </PopoverContent>
-          </Popover>
-        </div>
+        </DialogContent>
+      </Dialog>
+      {announcement && (
+        <span className="sr-only" aria-live="polite">{announcement}</span>
       )}
-    </>
+      {compareLegend}
+    </div>
   );
 }

@@ -125,7 +125,7 @@ describe('MapStageControl', () => {
     expect(selectedRow?.querySelector('.map-stage-edit')).not.toBeNull();
   });
 
-  it('shows ordered stages and switches to an Initial/Final-only Compare view', () => {
+  it('uses the modal stage selector on desktop and switches to an Initial/Final-only Compare view', () => {
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -146,15 +146,19 @@ describe('MapStageControl', () => {
       );
     });
 
-    const tabs = [...container.querySelectorAll('[role="tab"]')];
-    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Start', 'Spring', 'End']);
-    expect(container.querySelector('.map-stage-add')).toBeNull();
-    expect(container.querySelector('.map-stage-options')).toBeNull();
+    expect(container.querySelector('.map-stage-pill')).toBeNull();
+    expect(container.querySelector('[role="tab"]')).toBeNull();
+    expect(container.querySelector('.map-stage-mobile-trigger')?.textContent).toContain('Spring');
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
 
-    const compare = container.querySelector<HTMLButtonElement>('[role="switch"]');
+    const rows = [...document.body.querySelectorAll('[role="radio"]')];
+    expect(rows.map((row) => row.textContent?.trim())).toEqual(['Start', 'Spring', 'End']);
+    const compare = document.body.querySelector<HTMLButtonElement>('[role="switch"]');
     expect(compare).not.toBeNull();
     expect(container.querySelector('[data-tour="map-stage-list"]')).not.toBeNull();
-    expect(compare?.getAttribute('data-tour')).toBe('map-stage-compare');
+    expect(container.querySelector('.map-stage-mobile-trigger')?.getAttribute('data-tour'))
+      .toBe('map-stage-compare');
+    expect(document.body.querySelector('.map-stage-sheet[role="dialog"]')).not.toBeNull();
     act(() => compare?.click());
     expect(onCompareChange).toHaveBeenCalledWith(true);
 
@@ -171,7 +175,7 @@ describe('MapStageControl', () => {
         />,
       );
     });
-    expect(container.querySelector('.map-stage-compare .map-stage-switch-thumb')).toBeNull();
+    expect(document.body.querySelector('.map-stage-compare .map-stage-switch-thumb')).toBeNull();
   });
 
   it('shows edited names for built-in stages instead of their translated defaults', () => {
@@ -201,8 +205,9 @@ describe('MapStageControl', () => {
       );
     });
 
-    const tabs = [...container.querySelectorAll('[role="tab"]')];
-    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Opening', 'Spring', 'Closing']);
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    const stages = [...document.body.querySelectorAll('.map-stage-mobile-option')];
+    expect(stages.map((stage) => stage.textContent?.trim())).toEqual(['Opening', 'Spring', 'Closing']);
   });
 
   it('keeps stage date ranges visible regardless of selection on desktop and mobile', () => {
@@ -227,7 +232,9 @@ describe('MapStageControl', () => {
       );
     });
 
-    expect(container.querySelector('.map-stage-tab-date')?.textContent).toBe('Mar 1 - Mar 10');
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    expect(document.body.querySelector('.map-stage-mobile-row .map-stage-tab-date')?.textContent)
+      .toBe('Mar 1 - Mar 10');
     act(() => {
       root?.render(
         <MapStageControl
@@ -241,7 +248,8 @@ describe('MapStageControl', () => {
         />,
       );
     });
-    expect(container.querySelector('.map-stage-tab-date')?.textContent).toBe('Mar 1 - Mar 10');
+    expect(document.body.querySelector('.map-stage-mobile-row .map-stage-tab-date')?.textContent)
+      .toBe('Mar 1 - Mar 10');
 
     vi.stubGlobal('matchMedia', vi.fn(() => ({
       matches: true,
@@ -295,16 +303,16 @@ describe('MapStageControl', () => {
       );
     });
 
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
     expect(container.querySelector('[data-tour="map-stage-add"]')).not.toBeNull();
-    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-add')?.click());
+    act(() => document.body.querySelector<HTMLButtonElement>('.map-stage-add-row')?.click());
     expect(onOpenModeEditor).toHaveBeenCalledWith();
 
-    const customTab = container.querySelectorAll<HTMLButtonElement>('.map-stage-tab')[1];
-    act(() => customTab?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })));
-    expect(onOpenModeEditor).toHaveBeenLastCalledWith('custom');
-
-    expect(container.querySelector('.map-stage-options')).toBeNull();
-    const customEditButton = container.querySelector<HTMLButtonElement>('.map-stage-edit');
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    expect(document.body.querySelector('.map-stage-options')).toBeNull();
+    const customEditButton = document.body.querySelector<HTMLButtonElement>(
+      '.map-stage-mobile-row.is-selected .map-stage-edit',
+    );
     expect(customEditButton).not.toBeNull();
     act(() => customEditButton?.click());
     expect(onOpenModeEditor).toHaveBeenLastCalledWith('custom', false);
@@ -334,10 +342,13 @@ describe('MapStageControl', () => {
       );
     });
 
-    const editButton = container.querySelector<HTMLButtonElement>('.map-stage-edit');
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    const editButton = document.body.querySelector<HTMLButtonElement>(
+      '.map-stage-mobile-row.is-selected .map-stage-edit',
+    );
     expect(editButton).not.toBeNull();
     expect(editButton?.getAttribute('title')).toBe('personalMap.stageControl.editStage');
-    expect(container.querySelector('.map-stage-options')).toBeNull();
+    expect(document.body.querySelector('.map-stage-options')).toBeNull();
 
     act(() => editButton?.click());
     expect(onOpenModeEditor).toHaveBeenCalledWith('initial', false);

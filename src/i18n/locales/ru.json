@@ -2349,7 +2349,6 @@
         "stageControl": {
             "mapStages": "Этапы карты",
             "compare": "Сравнить",
-            "compareHelp": "Сравнение начальных и конечных назначений рядом.",
             "compareLegend": "Легенда сравнения",
             "includedInCompare": "Включено в сравнение.",
             "initialPattern": "Шаблон начального этапа",

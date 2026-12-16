@@ -22,6 +22,7 @@ import { useCachedActiveAlliances } from '@/lib/activeAlliancesCache';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useMapModePlayback } from '@/hooks/use-map-mode-playback';
 import { useStageView } from '@/hooks/use-stage-view';
+import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
   getAllianceDetailsAssignmentStage,
   getCachedPublicMapAssignments,
@@ -44,7 +45,6 @@ import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapZoomControls } from './InteractiveMapZoomControls';
 import { MapStageControl } from './MapStageControl';
-import { MapModePlaybackButton } from './MapModePlaybackButton';
 import { PersonalMapModeEditorDialog } from './PersonalMapModeEditorDialog';
 import {
   AllianceSummaryPanel,
@@ -596,6 +596,7 @@ export interface InteractiveMapEditorProps {
   readOnly?: boolean;
   canvasRef?: RefObject<HTMLCanvasElement | null>;
   legendRef?: RefObject<HTMLElement | null>;
+  legendEntriesRef?: RefObject<MapImageLegendEntry[] | null>;
   exportCanvasRef?: RefObject<(() => HTMLCanvasElement | null) | null>;
   personalMap?: PersonalMapData;
   availablePersonalMaps?: PersonalMapSummary[];
@@ -639,6 +640,7 @@ export function InteractiveMapEditor({
   readOnly = false,
   canvasRef: externalCanvasRef,
   legendRef,
+  legendEntriesRef,
   exportCanvasRef,
   personalMap,
   availablePersonalMaps = [],
@@ -1986,6 +1988,24 @@ export function InteractiveMapEditor({
       (activeAssignmentSet.get(region.id) ?? [])
         .map((allianceId) => ({ ...region, allianceId })));
   const legendGroups = groupRegionsByAlliance(legendRegions, allianceData ?? []);
+  const exportLegendEntries = useMemo(() => legendGroups.map((group) => {
+    const allianceKey = group.tag ?? group.id;
+    return {
+      tag: isPersonalMap
+        ? getPersonalMapAllianceTag(allianceKey, personalMap?.alliances ?? []) ?? allianceKey
+        : allianceKey,
+      count: String(group.regions.length),
+      color: group.color,
+    };
+  }), [isPersonalMap, legendGroups, personalMap?.alliances]);
+  useEffect(() => {
+    if (!legendEntriesRef) return undefined;
+    legendEntriesRef.current = exportLegendEntries;
+    return () => {
+      legendEntriesRef.current = null;
+    };
+  }, [exportLegendEntries, legendEntriesRef]);
+
   useEffect(() => {
     if (hasInitializedViewingAlliance.current) return;
     const firstAlliance = legendGroups[0];
@@ -2383,7 +2403,7 @@ export function InteractiveMapEditor({
   });
 
   useEffect(() => {
-    if (readOnly || !isPersonalMap) {
+    if (!isPersonalMap) {
       onPlaybackActionChange?.(null);
       return;
     }
@@ -2402,7 +2422,6 @@ export function InteractiveMapEditor({
     modePlayback.playbackDurationMs,
     modePlayback.toggle,
     onPlaybackActionChange,
-    readOnly,
   ]);
   useEffect(() => () => onPlaybackActionChange?.(null), [onPlaybackActionChange]);
 
@@ -2570,17 +2589,6 @@ export function InteractiveMapEditor({
           />
           {readOnly && (
             <aside ref={legendRef} className="map-public-legend" aria-label={t('pages.leadership.map.alliances')}>
-              {isPersonalMap && (
-                <MapModePlaybackButton
-                  className="map-public-legend-play"
-                  isPlaying={modePlayback.isPlaying}
-                  isPaused={modePlayback.isPaused}
-                  isCompleted={modePlayback.isCompleted}
-                  playbackDurationMs={modePlayback.playbackDurationMs}
-                  onClick={modePlayback.toggle}
-                  showLabel
-                />
-              )}
               <div className="map-public-legend-content">
                 {isAllianceLoading && (
                   <p className="map-assignment-message">{t('common.status.loadingEllipsis')}</p>

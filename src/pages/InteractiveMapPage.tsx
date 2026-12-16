@@ -5,6 +5,7 @@ import { Map as MapIcon, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { DismissibleToast } from '@/components/DismissibleToast';
 import { GamePlayerAuthProvider, useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
+import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
   InteractiveMapEditor,
   type PersonalMapToolbarPlaybackAction,
@@ -161,6 +162,7 @@ function PersonalMapPageContent() {
   const [createMapError, setCreateMapError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
+  const legendEntriesRef = useRef<MapImageLegendEntry[] | null>(null);
   const exportCanvasRef = useRef<(() => HTMLCanvasElement | null) | null>(null);
   const mapSyncHandledUsernameRef = useRef<string | null>(null);
   const mapSyncRetryModeRef = useRef<'create-only' | 'local-wins'>('create-only');
@@ -953,6 +955,7 @@ function PersonalMapPageContent() {
         playbackAction={playbackAction}
         canvasRef={canvasRef}
         legendRef={legendRef}
+        legendEntriesRef={legendEntriesRef}
         exportCanvasRef={exportCanvasRef}
         onShare={handleShare}
         onOpenTutorials={tutorial.openHelp}
@@ -1034,6 +1037,7 @@ function PersonalMapPageContent() {
           tutorialHighlightAssignmentRegion={tutorial.highlightAssignmentRegion}
           canvasRef={canvasRef}
           legendRef={legendRef}
+          legendEntriesRef={legendEntriesRef}
           exportCanvasRef={exportCanvasRef}
         />
       )}

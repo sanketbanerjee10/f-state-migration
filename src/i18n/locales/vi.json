@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "Các giai đoạn bản đồ",
             "compare": "So sánh",
-            "compareHelp": "So sánh các phân công Ban đầu và Cuối cùng cạnh nhau.",
             "compareLegend": "Chú giải so sánh",
             "includedInCompare": "Có trong phần so sánh.",
             "initialPattern": "Kiểu giai đoạn Ban đầu",

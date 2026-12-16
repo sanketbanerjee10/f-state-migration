@@ -2270,7 +2270,6 @@
         "stageControl": {
             "mapStages": "Tahap peta",
             "compare": "Bandingkan",
-            "compareHelp": "Bandingkan penugasan Awal dan Akhir secara berdampingan.",
             "compareLegend": "Legenda perbandingan",
             "includedInCompare": "Disertakan dalam perbandingan.",
             "initialPattern": "Pola tahap Awal",

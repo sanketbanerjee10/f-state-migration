@@ -2266,7 +2266,6 @@
         "stageControl": {
             "mapStages": "Kartenphasen",
             "compare": "Vergleichen",
-            "compareHelp": "Anfangs- und Endzuordnungen nebeneinander vergleichen.",
             "compareLegend": "Vergleichslegende",
             "includedInCompare": "Im Vergleich enthalten.",
             "initialPattern": "Muster der Anfangsphase",

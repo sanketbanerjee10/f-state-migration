@@ -149,17 +149,6 @@ export function InteractiveMapSidebar({
             {t('pages.leadership.map.alliances')}
             {isPersonalMap && (
               <div className="map-alliance-heading-actions">
-                <button
-                  type="button"
-                  className="map-alliance-add"
-                  data-tour="alliance-add"
-                  disabled={isSaving || allianceLimitReached}
-                  onClick={onAddAlliance}
-                  title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
-                  aria-label={t('personalMap.addAlliance')}
-                >
-                  <Plus size={14} aria-hidden="true" />
-                </button>
                 {onImportAlliances && (
                   <button
                     type="button"
@@ -173,6 +162,17 @@ export function InteractiveMapSidebar({
                     <Import size={14} aria-hidden="true" />
                   </button>
                 )}
+                <button
+                  type="button"
+                  className="map-alliance-add"
+                  data-tour="alliance-add"
+                  disabled={isSaving || allianceLimitReached}
+                  onClick={onAddAlliance}
+                  title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
+                  aria-label={t('personalMap.addAlliance')}
+                >
+                  <Plus size={14} aria-hidden="true" />
+                </button>
               </div>
             )}
           </h3>

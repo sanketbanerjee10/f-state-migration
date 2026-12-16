@@ -16,7 +16,10 @@ import {
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { MapImageDownloadButton } from '@/components/MapImageDownloadButton';
+import {
+  MapImageDownloadButton,
+  type MapImageLegendEntry,
+} from '@/components/MapImageDownloadButton';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,6 +57,7 @@ interface PersonalMapPageHeaderProps {
   playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   legendRef: React.RefObject<HTMLElement | null>;
+  legendEntriesRef?: React.RefObject<MapImageLegendEntry[] | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare: () => void;
   onOpenTutorials?: () => void;
@@ -77,6 +81,7 @@ export function PersonalMapPageHeader({
   playbackAction = null,
   canvasRef,
   legendRef,
+  legendEntriesRef,
   exportCanvasRef,
   onShare,
   onOpenTutorials,
@@ -246,6 +251,7 @@ export function PersonalMapPageHeader({
         <MapImageDownloadButton
           canvasRef={canvasRef}
           legendRef={legendRef}
+          legendEntriesRef={legendEntriesRef}
           exportCanvasRef={exportCanvasRef}
           className="map-image-download personal-map-header-download"
         />

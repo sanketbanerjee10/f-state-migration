@@ -3,9 +3,16 @@ import { Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+export interface MapImageLegendEntry {
+  tag: string;
+  count: string;
+  color: string;
+}
+
 export function MapImageDownloadButton({
   canvasRef,
   legendRef,
+  legendEntriesRef,
   exportCanvasRef,
   buttonLabel,
   className,
@@ -13,6 +20,7 @@ export function MapImageDownloadButton({
 }: {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   legendRef: RefObject<HTMLElement | null>;
+  legendEntriesRef?: RefObject<MapImageLegendEntry[] | null>;
   exportCanvasRef: RefObject<(() => HTMLCanvasElement | null) | null>;
   buttonLabel?: string;
   className?: string;
@@ -33,7 +41,7 @@ export function MapImageDownloadButton({
         return;
       }
       const legend = legendRef.current;
-      const entries = Array.from(
+      const domEntries = Array.from(
         legend?.querySelectorAll('.map-public-legend-alliance') ?? [],
       ).map((item) => {
         const colorDot = item.querySelector('.map-color-dot');
@@ -43,6 +51,7 @@ export function MapImageDownloadButton({
           color: colorDot ? window.getComputedStyle(colorDot).backgroundColor : '#718096',
         };
       });
+      const entries = legendEntriesRef?.current ?? domEntries;
       const scale = canvas.width / Math.max(canvas.clientWidth, 1);
       const horizontalPadding = 10 * scale;
       const verticalPadding = 6 * scale;

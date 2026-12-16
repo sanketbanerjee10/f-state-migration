@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "지도 단계",
             "compare": "비교",
-            "compareHelp": "초기 할당과 최종 할당을 나란히 비교합니다.",
             "compareLegend": "비교 범례",
             "includedInCompare": "비교에 포함됨.",
             "initialPattern": "초기 단계 패턴",

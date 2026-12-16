@@ -2276,7 +2276,6 @@
         "stageControl": {
             "mapStages": "Harita aşamaları",
             "compare": "Karşılaştır",
-            "compareHelp": "Başlangıç ve Bitiş atamalarını yan yana karşılaştırın.",
             "compareLegend": "Karşılaştırma açıklaması",
             "includedInCompare": "Karşılaştırmaya dahil.",
             "initialPattern": "Başlangıç aşaması deseni",

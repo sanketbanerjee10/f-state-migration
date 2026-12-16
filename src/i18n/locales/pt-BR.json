@@ -2349,7 +2349,6 @@
         "stageControl": {
             "mapStages": "Etapas do mapa",
             "compare": "Comparar",
-            "compareHelp": "Compare lado a lado as atribuições Inicial e Final.",
             "compareLegend": "Legenda da comparação",
             "includedInCompare": "Incluído na comparação.",
             "initialPattern": "Padrão da etapa Inicial",

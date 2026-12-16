@@ -33,10 +33,30 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/components/interactive-map/InteractiveMapEditor', () => ({
-  InteractiveMapEditor: () => <div data-testid="shared-map-rendered" />,
+  InteractiveMapEditor: ({
+    onPlaybackActionChange,
+  }: {
+    onPlaybackActionChange?: (action: {
+      isPlaying: boolean;
+      isPaused: boolean;
+      isCompleted: boolean;
+      playbackDurationMs: number;
+      toggle: () => void;
+    } | null) => void;
+  }) => {
+    React.useEffect(() => {
+      onPlaybackActionChange?.({
+        isPlaying: false,
+        isPaused: false,
+        isCompleted: false,
+        playbackDurationMs: 10000,
+        toggle: vi.fn(),
+      });
+    }, [onPlaybackActionChange]);
+    return <div data-testid="shared-map-rendered" />;
+  },
 }));
 
-vi.mock('@/components/MapShareButton', () => ({ MapShareButton: () => null }));
 vi.mock('@/components/LanguageSelector', () => ({ LanguageSelector: () => null }));
 vi.mock('@/components/MapImageDownloadButton', () => ({ MapImageDownloadButton: () => null }));
 vi.mock('@/components/PageLoader', () => ({ PageLoader: () => <div>loading</div> }));
@@ -140,5 +160,32 @@ describe('shared personal map password gate', () => {
     expect(mocks.unlockSharedPersonalMap).toHaveBeenNthCalledWith(2, 'share-reference', 'correct-password');
     expect(refetch).toHaveBeenCalledOnce();
     expect(container.querySelector('[data-testid="shared-map-rendered"]')).not.toBeNull();
+  });
+
+  it('places icon-only playback beside the language controls and omits sharing', () => {
+    mocks.useQuery.mockReturnValue({
+      isPending: false,
+      isError: false,
+      error: null,
+      data: {
+        exists: true,
+        alliances: [],
+        initialAssignments: [],
+        finalAssignments: [],
+      },
+      refetch: vi.fn(),
+    });
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => root?.render(<SharedPersonalMapPage />));
+
+    const toolbar = container.querySelector('.public-map-language');
+    const playbackButton = toolbar?.querySelector<HTMLButtonElement>('.shared-map-playback-button');
+    expect(playbackButton).not.toBeNull();
+    expect(playbackButton?.getAttribute('aria-label')).toBe('personalMap.playModes');
+    expect(playbackButton?.textContent).toBe('');
+    expect(container.querySelector('.map-share-button')).toBeNull();
   });
 });
