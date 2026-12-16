@@ -98,10 +98,10 @@
                     "action": "Zum Spiel"
                 },
                 "map": {
-                    "eyebrow": "STAAT 565 ENTDECKEN",
-                    "title": "Die Karte erkunden",
-                    "description": "Sieh dir die Allianzkarte an und erfahre, wie der Staat organisiert ist.",
-                    "action": "Karte öffnen"
+                    "eyebrow": "KARTE PLANEN",
+                    "title": "Karteneditor öffnen",
+                    "description": "Erstelle und erkunde interaktive Migrationskarten, organisiere Allianzen und plane Gebiete.",
+                    "action": "Mit der Kartenplanung beginnen"
                 }
             }
         },

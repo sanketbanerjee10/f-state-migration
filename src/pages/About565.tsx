@@ -293,7 +293,7 @@ export function About565() {
             Play the game
           </Link>
           <span>·</span>
-          <Link href="/map" className="about-inline-link">
+          <Link href="/map/editor" className="about-inline-link">
             Map editor
           </Link>
         </div>

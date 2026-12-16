@@ -98,10 +98,10 @@
                     "action": "Mulai bermain"
                 },
                 "map": {
-                    "action": "Buka peta",
-                    "description": "Lihat peta aliansi dan lihat bagaimana negara bagian ini diatur.",
-                    "eyebrow": "JELAJAHI NEGARA BAGIAN 565",
-                    "title": "Jelajahi peta"
+                    "action": "Mulai merencanakan",
+                    "description": "Buat dan jelajahi peta migrasi interaktif, atur aliansi, dan rencanakan wilayah.",
+                    "eyebrow": "RANCANG PETA ANDA",
+                    "title": "Buka editor peta"
                 }
             }
         },

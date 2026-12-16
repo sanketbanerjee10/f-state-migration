@@ -98,10 +98,10 @@
                     "action": "Entrar al juego"
                 },
                 "map": {
-                    "action": "Abrir el mapa",
-                    "description": "Consulta el mapa de la alianza y observa cómo está organizado el estado.",
-                    "eyebrow": "EXPLORA EL ESTADO 565",
-                    "title": "Explora el mapa"
+                    "action": "Empezar a planificar",
+                    "description": "Crea y explora mapas interactivos de migración, organiza alianzas y planifica territorios.",
+                    "eyebrow": "PLANIFICA TU MAPA",
+                    "title": "Abre el editor de mapas"
                 }
             }
         },

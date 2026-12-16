@@ -98,10 +98,10 @@
                     "action": "Vào trò chơi"
                 },
                 "map": {
-                    "action": "Mở bản đồ",
-                    "description": "Xem bản đồ liên minh và cách Bang được tổ chức.",
-                    "eyebrow": "KHÁM PHÁ BANG 565",
-                    "title": "Khám phá bản đồ"
+                    "action": "Bắt đầu lập kế hoạch",
+                    "description": "Tạo và khám phá bản đồ di cư tương tác, sắp xếp liên minh và quy hoạch lãnh thổ.",
+                    "eyebrow": "LÊN KẾ HOẠCH BẢN ĐỒ",
+                    "title": "Mở trình chỉnh sửa bản đồ"
                 }
             }
         },

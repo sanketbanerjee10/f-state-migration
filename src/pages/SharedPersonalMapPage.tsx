@@ -102,7 +102,7 @@ export function SharedPersonalMapPage() {
     return (
       <main className="shared-map-password-page">
         <Link
-          href="/map"
+          href="/map/editor"
           className="button button-secondary language-selector-companion interactive-map-back shared-map-back"
           aria-label={t('common.actions.back')}
           title={t('common.actions.back')}
@@ -236,7 +236,7 @@ export function SharedPersonalMapPage() {
   return (
     <main className="public-map-page shared-personal-map-page" data-testid="shared-personal-map-page">
       <Link
-        href="/map"
+        href="/map/editor"
         className="button button-secondary language-selector-companion interactive-map-back shared-map-back"
         aria-label={t('common.actions.back')}
         title={t('common.actions.back')}

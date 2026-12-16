@@ -98,10 +98,10 @@
                     "action": "Oynamaya başla"
                 },
                 "map": {
-                    "action": "Haritayı aç",
-                    "description": "İttifak haritasını ve eyaletin düzenini görün.",
-                    "eyebrow": "565. EYALETİ KEŞFEDİN",
-                    "title": "Haritayı keşfet"
+                    "action": "Planlamaya başlayın",
+                    "description": "Etkileşimli göç haritaları oluşturup keşfedin, ittifakları düzenleyin ve bölgeleri planlayın.",
+                    "eyebrow": "HARİTANIZI PLANLAYIN",
+                    "title": "Harita düzenleyicisini açın"
                 }
             }
         },

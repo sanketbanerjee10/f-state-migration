@@ -98,10 +98,10 @@
                     "action": "Accéder au jeu"
                 },
                 "map": {
-                    "action": "Ouvrir la carte",
-                    "description": "Consultez la carte de l'alliance et découvrez comment l'État est organisé.",
-                    "eyebrow": "EXPLOREZ L’ÉTAT 565",
-                    "title": "Explorez la carte"
+                    "action": "Commencer la planification",
+                    "description": "Créez et explorez des cartes de migration interactives, organisez les alliances et planifiez les territoires.",
+                    "eyebrow": "PLANIFIEZ VOTRE CARTE",
+                    "title": "Ouvrir l’éditeur de cartes"
                 }
             }
         },

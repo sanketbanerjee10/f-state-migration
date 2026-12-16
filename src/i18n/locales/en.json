@@ -524,10 +524,10 @@
                     "action": "Enter the game"
                 },
                 "map": {
-                    "eyebrow": "EXPLORE STATE 565",
-                    "title": "Explore the map",
-                    "description": "View the alliance map and see how the state is organized.",
-                    "action": "Open the map"
+                    "eyebrow": "PLAN YOUR MAP",
+                    "title": "Open the map editor",
+                    "description": "Create and explore interactive migration maps, organize alliances, and plan territory.",
+                    "action": "Start mapping"
                 }
             }
         },

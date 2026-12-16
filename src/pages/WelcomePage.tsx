@@ -35,7 +35,7 @@ const destinations = [
   {
     number: '04',
     key: 'map',
-    href: '/map',
+    href: '/map/editor',
     icon: Map,
     className: 'welcome-card-map',
   },
