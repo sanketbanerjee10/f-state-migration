@@ -94,6 +94,84 @@ describe('interactive map sidebar map controls', () => {
     expect(onCreateMap).toHaveBeenCalledOnce();
   });
 
+  it('renames a personal map from its sidebar controls', () => {
+    const onRenameMap = vi.fn();
+    const onSaveMapName = vi.fn();
+    const onCancelMapRename = vi.fn();
+    const sharedProps = {
+      isMobileOpen: true,
+      onCloseMobile: vi.fn(),
+      isCollapsed: false,
+      isDesktopCollapsed: false,
+      onToggleDesktop: vi.fn(),
+      mapName: 'Spring campaign',
+      onRenameMap,
+      alliances: [],
+      isPersonalMap: true,
+      allianceLimitReached: false,
+      viewingAllianceTag: null,
+      allianceRegionCounts: new Map<string, number>(),
+      isSaving: false,
+      isAllianceLoading: false,
+      isAllianceError: false,
+      hasAllianceData: true,
+      allianceActionError: null,
+      unassignedRegionsByLevel: [],
+      highlightedUnassignedLevel: null,
+      onSelectAlliance: vi.fn(),
+      onAddAlliance: vi.fn(),
+      onEditAlliance: vi.fn(),
+      onToggleUnassignedLevel: vi.fn(),
+      onRetryAlliances: vi.fn(),
+    };
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(<InteractiveMapSidebar {...sharedProps} />);
+    });
+
+    expect(container.querySelector('.personal-map-sidebar-map-name-text')?.textContent)
+      .toBe('Spring campaign');
+    act(() => {
+      container
+        ?.querySelector<HTMLButtonElement>('.personal-map-sidebar-map-name .personal-map-rename-button')
+        ?.click();
+    });
+    expect(onRenameMap).toHaveBeenCalledOnce();
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          {...sharedProps}
+          isRenamingMap
+          renameMapValue="Spring campaign"
+          renameMapError="Could not save"
+          onRenameMapValueChange={vi.fn()}
+          onSaveMapName={onSaveMapName}
+          onCancelMapRename={onCancelMapRename}
+        />,
+      );
+    });
+
+    expect(container.querySelector<HTMLInputElement>('#personal-map-sidebar-rename-name')?.value)
+      .toBe('Spring campaign');
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe('Could not save');
+    act(() => {
+      container
+        ?.querySelector<HTMLFormElement>('.personal-map-sidebar-rename-form')
+        ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
+    expect(onSaveMapName).toHaveBeenCalledOnce();
+    act(() => {
+      container
+        ?.querySelector<HTMLButtonElement>('.personal-map-sidebar-rename-form .is-cancel')
+        ?.click();
+    });
+    expect(onCancelMapRename).toHaveBeenCalledOnce();
+  });
+
   it('toggles the sidebar from its attached edge control', () => {
     const onToggleDesktop = vi.fn();
     container = document.createElement('div');

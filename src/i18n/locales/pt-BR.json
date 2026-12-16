@@ -2354,6 +2354,7 @@
             "initialPattern": "Padrão da etapa Inicial",
             "finalPattern": "Padrão da etapa Final",
             "editStage": "Editar etapa",
+            "dragToReorder": "Arraste {{name}} para reordenar",
             "addStage": "Adicionar etapa",
             "noPatterns": "Nenhum padrão disponível.",
             "limitReached": "Você atingiu o limite de 10 etapas.",

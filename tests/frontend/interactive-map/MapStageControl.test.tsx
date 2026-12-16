@@ -123,6 +123,10 @@ describe('MapStageControl', () => {
     expect(selectedRow).not.toBeNull();
     expect(selectedRow?.textContent).toContain('Spring');
     expect(selectedRow?.querySelector('.map-stage-edit')).not.toBeNull();
+    const stageRows = [...document.body.querySelectorAll('.map-stage-mobile-row')];
+    expect(stageRows.map((row) =>
+      row.querySelector<HTMLButtonElement>('.map-stage-drag-handle')?.disabled))
+      .toEqual([true, false, true]);
   });
 
   it('uses the modal stage selector on desktop and switches to an Initial/Final-only Compare view', () => {

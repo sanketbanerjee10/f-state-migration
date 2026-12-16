@@ -2281,6 +2281,7 @@
             "initialPattern": "รูปแบบขั้นเริ่มต้น",
             "finalPattern": "รูปแบบขั้นสุดท้าย",
             "editStage": "แก้ไขขั้น",
+            "dragToReorder": "ลาก {{name}} เพื่อจัดเรียงใหม่",
             "addStage": "เพิ่มขั้น",
             "noPatterns": "ไม่มีรูปแบบที่ใช้ได้",
             "limitReached": "ถึงขีดจำกัด 10 ขั้นแล้ว",

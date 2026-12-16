@@ -2281,6 +2281,7 @@
             "initialPattern": "初始阶段图案",
             "finalPattern": "最终阶段图案",
             "editStage": "编辑阶段",
+            "dragToReorder": "拖动{{name}}以重新排序",
             "addStage": "添加阶段",
             "noPatterns": "没有可用图案。",
             "limitReached": "已达到 10 个阶段的上限。",

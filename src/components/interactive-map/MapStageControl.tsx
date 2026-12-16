@@ -25,7 +25,9 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import {
   ArrowLeftRight,
+  Circle,
   ChevronDown,
+  GripVertical,
   Pencil,
   Plus,
 } from 'lucide-react';
@@ -113,7 +115,15 @@ function StageModeItem({
     id: mode.id,
     disabled: !canManage || mode.kind !== 'custom',
   });
-  const { attributes, isDragging, listeners, setNodeRef, transform, transition } = sortable;
+  const {
+    attributes,
+    isDragging,
+    listeners,
+    setActivatorNodeRef,
+    setNodeRef,
+    transform,
+    transition,
+  } = sortable;
   return (
     <div
       ref={setNodeRef}
@@ -130,8 +140,6 @@ function StageModeItem({
       role="presentation"
     >
       <button
-        {...attributes}
-        {...listeners}
         ref={buttonRef}
         type="button"
         className={[
@@ -146,13 +154,17 @@ function StageModeItem({
         title={!selected && dateSummary ? `${displayName} · ${dateSummary}` : displayName}
         onClick={onSelect}
         onKeyDown={onKeyDown}
-        style={{ touchAction: 'pan-x' }}
       >
         <PatternDot patternId={mode.patternId} />
         <span className="map-stage-tab-copy">
           <span className="map-stage-tab-name">{displayName}</span>
           {dateSummary && (
-            <span className="map-stage-tab-date">{dateSummary}</span>
+            <>
+              <span className="map-stage-tab-separator" aria-hidden="true">
+                <Circle size={6} fill="currentColor" strokeWidth={0} />
+              </span>
+              <span className="map-stage-tab-date">{dateSummary}</span>
+            </>
           )}
         </span>
       </button>
@@ -168,6 +180,20 @@ function StageModeItem({
           }}
         >
           <Pencil size={14} aria-hidden="true" />
+        </button>
+      )}
+      {canManage && (
+        <button
+          {...attributes}
+          {...listeners}
+          ref={setActivatorNodeRef}
+          type="button"
+          className="map-stage-drag-handle"
+          disabled={mode.kind !== 'custom'}
+          aria-label={t('personalMap.stageControl.dragToReorder', { name: displayName })}
+          title={t('personalMap.stageControl.dragToReorder', { name: displayName })}
+        >
+          <GripVertical size={16} aria-hidden="true" />
         </button>
       )}
     </div>
@@ -618,29 +644,31 @@ export function MapStageControl({
             {t('personalMap.stageControl.includedInCompare')}
           </span>
           {stageList()}
-          {compareControl}
-          {canManage && (
-            <div className="map-stage-mobile-add">
-              <button
-                type="button"
-                className="map-stage-add-row"
-                disabled={!modesCanAdd.ok}
-                title={!modesCanAdd.ok
-                  ? t(modesCanAdd.reason === 'limit'
-                    ? 'personalMap.stageControl.limitReached'
-                    : 'personalMap.stageControl.noPatterns')
-                  : undefined}
-                onClick={() => {
-                  onOpenModeEditor();
-                  setStageDialogOpen(false);
-                }}
-              >
-                <Plus size={18} aria-hidden="true" />
-                {t('personalMap.stageControl.addStage')}
-              </button>
-              {modeToDelete && renderDeleteConfirmation()}
-            </div>
-          )}
+          <div className="map-stage-footer">
+            {compareControl}
+            {canManage && (
+              <div className="map-stage-mobile-add">
+                <button
+                  type="button"
+                  className="map-stage-add-row"
+                  disabled={!modesCanAdd.ok}
+                  title={!modesCanAdd.ok
+                    ? t(modesCanAdd.reason === 'limit'
+                      ? 'personalMap.stageControl.limitReached'
+                      : 'personalMap.stageControl.noPatterns')
+                    : undefined}
+                  onClick={() => {
+                    onOpenModeEditor();
+                    setStageDialogOpen(false);
+                  }}
+                >
+                  <Plus size={18} aria-hidden="true" />
+                  {t('personalMap.stageControl.addStage')}
+                </button>
+                {modeToDelete && renderDeleteConfirmation()}
+              </div>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
       {announcement && (

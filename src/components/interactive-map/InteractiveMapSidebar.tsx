@@ -1,4 +1,4 @@
-import { ChevronLeft, Import, Pencil, Plus } from 'lucide-react';
+import { Check, ChevronLeft, Import, Pencil, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { PersonalMapSummary } from '@/lib/personalMapApi';
 
@@ -25,6 +25,16 @@ interface InteractiveMapSidebarProps {
   mapsLoading?: boolean;
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
+  mapName?: string;
+  isRenamingMap?: boolean;
+  renameMapValue?: string;
+  renameMapBusy?: boolean;
+  renameMapError?: string | null;
+  onRenameMap?: () => void;
+  onRenameMapValueChange?: (value: string) => void;
+  onSaveMapName?: () => void;
+  onCancelMapRename?: () => void;
+  autoFocusRename?: boolean;
   alliances: InteractiveMapAlliance[];
   isPersonalMap: boolean;
   allianceLimitReached: boolean;
@@ -56,6 +66,16 @@ export function InteractiveMapSidebar({
   mapsLoading = false,
   onMapChange,
   onCreateMap,
+  mapName,
+  isRenamingMap = false,
+  renameMapValue = '',
+  renameMapBusy = false,
+  renameMapError,
+  onRenameMap,
+  onRenameMapValueChange,
+  onSaveMapName,
+  onCancelMapRename,
+  autoFocusRename = false,
   alliances,
   isPersonalMap,
   allianceLimitReached,
@@ -142,6 +162,79 @@ export function InteractiveMapSidebar({
               <Plus size={16} aria-hidden="true" />
               <span>{t('personalMap.createMap')}</span>
             </button>
+          </div>
+        )}
+        {onRenameMap && (
+          <div className="personal-map-sidebar-map-name">
+            {isRenamingMap ? (
+              <form
+                className="personal-map-sidebar-rename-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  onSaveMapName?.();
+                }}
+              >
+                <label className="sr-only" htmlFor="personal-map-sidebar-rename-name">
+                  {t('personalMap.mapName')}
+                </label>
+                <input
+                  id="personal-map-sidebar-rename-name"
+                  className="personal-map-title-input"
+                  autoFocus={autoFocusRename}
+                  autoComplete="off"
+                  maxLength={80}
+                  required
+                  value={renameMapValue}
+                  disabled={renameMapBusy}
+                  onChange={(event) => onRenameMapValueChange?.(event.currentTarget.value)}
+                  aria-invalid={Boolean(renameMapError)}
+                  aria-describedby={renameMapError ? 'personal-map-sidebar-rename-error' : undefined}
+                />
+                <button
+                  type="submit"
+                  className="personal-map-rename-button is-confirm"
+                  disabled={renameMapBusy || !renameMapValue.trim()}
+                  aria-label={t('common.actions.save')}
+                  title={t('common.actions.save')}
+                >
+                  <Check size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="personal-map-rename-button is-cancel"
+                  disabled={renameMapBusy}
+                  onClick={onCancelMapRename}
+                  aria-label={t('common.actions.cancel')}
+                  title={t('common.actions.cancel')}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+                {renameMapError && (
+                  <span
+                    id="personal-map-sidebar-rename-error"
+                    className="personal-map-rename-error"
+                    role="alert"
+                  >
+                    {renameMapError}
+                  </span>
+                )}
+              </form>
+            ) : (
+              <>
+                <span className="personal-map-sidebar-map-name-text" title={mapName}>
+                  {mapName}
+                </span>
+                <button
+                  type="button"
+                  className="personal-map-rename-button"
+                  onClick={onRenameMap}
+                  aria-label={t('personalMap.renameMap')}
+                  title={t('personalMap.renameMap')}
+                >
+                  <Pencil size={14} aria-hidden="true" />
+                </button>
+              </>
+            )}
           </div>
         )}
         <section data-tour="alliance-list">

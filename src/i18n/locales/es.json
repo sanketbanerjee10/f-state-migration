@@ -2271,6 +2271,7 @@
             "initialPattern": "Patrón de la etapa inicial",
             "finalPattern": "Patrón de la etapa final",
             "editStage": "Editar etapa",
+            "dragToReorder": "Arrastra {{name}} para reordenar",
             "addStage": "Añadir etapa",
             "noPatterns": "No hay patrones disponibles.",
             "limitReached": "Has alcanzado el límite de 10 etapas.",

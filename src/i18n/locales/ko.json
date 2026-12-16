@@ -2281,6 +2281,7 @@
             "initialPattern": "초기 단계 패턴",
             "finalPattern": "최종 단계 패턴",
             "editStage": "단계 편집",
+            "dragToReorder": "{{name}}을(를) 드래그하여 순서 변경",
             "addStage": "단계 추가",
             "noPatterns": "사용 가능한 패턴이 없습니다.",
             "limitReached": "단계 10개 제한에 도달했습니다.",

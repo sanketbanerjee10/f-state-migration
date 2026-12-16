@@ -175,6 +175,7 @@
             "initialPattern": "Initial stage pattern",
             "finalPattern": "Final stage pattern",
             "editStage": "Edit Stage",
+            "dragToReorder": "Drag {{name}} to reorder",
             "addStage": "Add stage",
             "noPatterns": "No patterns are available.",
             "limitReached": "You have reached the 10-stage limit.",

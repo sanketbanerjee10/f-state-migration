@@ -2271,6 +2271,7 @@
             "initialPattern": "Muster der Anfangsphase",
             "finalPattern": "Muster der Endphase",
             "editStage": "Phase bearbeiten",
+            "dragToReorder": "{{name}} zum Neuordnen ziehen",
             "addStage": "Phase hinzufügen",
             "noPatterns": "Keine Muster verfügbar.",
             "limitReached": "Das Limit von 10 Phasen ist erreicht.",

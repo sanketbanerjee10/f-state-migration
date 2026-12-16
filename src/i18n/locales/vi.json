@@ -2281,6 +2281,7 @@
             "initialPattern": "Kiểu giai đoạn Ban đầu",
             "finalPattern": "Kiểu giai đoạn Cuối cùng",
             "editStage": "Sửa giai đoạn",
+            "dragToReorder": "Kéo {{name}} để sắp xếp lại",
             "addStage": "Thêm giai đoạn",
             "noPatterns": "Không có kiểu nào khả dụng.",
             "limitReached": "Bạn đã đạt giới hạn 10 giai đoạn.",

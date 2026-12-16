@@ -2281,6 +2281,7 @@
             "initialPattern": "Başlangıç aşaması deseni",
             "finalPattern": "Bitiş aşaması deseni",
             "editStage": "Aşamayı düzenle",
+            "dragToReorder": "Yeniden sıralamak için {{name}} öğesini sürükleyin",
             "addStage": "Aşama ekle",
             "noPatterns": "Kullanılabilir desen yok.",
             "limitReached": "10 aşama sınırına ulaştınız.",

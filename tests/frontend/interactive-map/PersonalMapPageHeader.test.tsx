@@ -281,6 +281,34 @@ describe('personal map page header save button', () => {
     expect(onCancelMapRename).toHaveBeenCalledOnce();
   });
 
+  it('omits map rename controls when the mobile sidebar owns them', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          mapName="Spring campaign"
+          onRenameMap={vi.fn()}
+          showRenameControls={false}
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onShare={vi.fn()}
+          onSignIn={vi.fn()}
+          accountSurface={null}
+          accountButtonRef={React.createRef<HTMLButtonElement | null>()}
+          onAccountMenuOpenChange={vi.fn()}
+          onOpenAccountSurface={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.personal-map-title-group')).toBeNull();
+  });
+
   it('opens the profile menu from the toolbar without a separate sign-out action', () => {
     const onAccountMenuOpenChange = vi.fn();
     container = document.createElement('div');

@@ -2271,6 +2271,7 @@
             "initialPattern": "Motif de l’étape initiale",
             "finalPattern": "Motif de l’étape finale",
             "editStage": "Modifier l’étape",
+            "dragToReorder": "Faire glisser {{name}} pour réorganiser",
             "addStage": "Ajouter une étape",
             "noPatterns": "Aucun motif disponible.",
             "limitReached": "Vous avez atteint la limite de 10 étapes.",

@@ -2281,6 +2281,7 @@
             "initialPattern": "初始階段圖樣",
             "finalPattern": "最終階段圖樣",
             "editStage": "編輯階段",
+            "dragToReorder": "拖曳{{name}}以重新排序",
             "addStage": "新增階段",
             "noPatterns": "沒有可用圖樣。",
             "limitReached": "已達到 10 個階段的上限。",

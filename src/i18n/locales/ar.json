@@ -2271,6 +2271,7 @@
             "initialPattern": "نمط المرحلة الأولية",
             "finalPattern": "نمط المرحلة النهائية",
             "editStage": "تعديل المرحلة",
+            "dragToReorder": "اسحب {{name}} لإعادة الترتيب",
             "addStage": "إضافة مرحلة",
             "noPatterns": "لا تتوفر أنماط.",
             "limitReached": "بلغت الحد الأقصى وهو ١٠ مراحل.",

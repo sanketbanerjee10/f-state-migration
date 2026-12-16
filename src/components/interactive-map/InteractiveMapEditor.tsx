@@ -607,6 +607,15 @@ export interface InteractiveMapEditorProps {
   mapsLoading?: boolean;
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
+  mapName?: string;
+  isRenamingMap?: boolean;
+  renameMapValue?: string;
+  renameMapBusy?: boolean;
+  renameMapError?: string | null;
+  onRenameMap?: () => void;
+  onRenameMapValueChange?: (value: string) => void;
+  onSaveMapName?: () => void;
+  onCancelMapRename?: () => void;
   localOnly?: boolean;
   localDraftDirty?: boolean;
   onSavePersonalAssignments?: (
@@ -651,6 +660,15 @@ export function InteractiveMapEditor({
   mapsLoading = false,
   onMapChange,
   onCreateMap,
+  mapName,
+  isRenamingMap = false,
+  renameMapValue = '',
+  renameMapBusy = false,
+  renameMapError,
+  onRenameMap,
+  onRenameMapValueChange,
+  onSaveMapName,
+  onCancelMapRename,
   localOnly = false,
   localDraftDirty = false,
   onSavePersonalAssignments,
@@ -754,7 +772,7 @@ export function InteractiveMapEditor({
   const [highlightedUnassignedLevel, setHighlightedUnassignedLevel] = useState<number | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState(false);
-  const [isCompactSidebarLayout, setIsCompactSidebarLayout] = useState(() => window.innerWidth <= 680);
+  const [isCompactSidebarLayout, setIsCompactSidebarLayout] = useState(() => window.innerWidth <= 850);
   const [viewingAllianceTag, setViewingAllianceTag] = useState<string | null>(() =>
     new URLSearchParams(window.location.search).get(MAP_LEGEND_QUERY_PARAM));
   const [isAllianceDetailsOpen, setIsAllianceDetailsOpen] = useState(false);
@@ -827,7 +845,7 @@ export function InteractiveMapEditor({
   }, []);
 
   useEffect(() => {
-    const compactLayoutQuery = window.matchMedia('(max-width: 680px)');
+    const compactLayoutQuery = window.matchMedia('(max-width: 850px)');
     const updateCompactLayout = () => setIsCompactSidebarLayout(compactLayoutQuery.matches);
     updateCompactLayout();
     compactLayoutQuery.addEventListener('change', updateCompactLayout);
@@ -2043,8 +2061,7 @@ export function InteractiveMapEditor({
 
   useEffect(() => {
     if (hasInitializedViewingAlliance.current) return;
-    const firstAlliance = legendGroups[0];
-    if (!firstAlliance) return;
+    if (!legendGroups.length) return;
 
     hasInitializedViewingAlliance.current = true;
     const requestedLegend = new URLSearchParams(window.location.search).get(MAP_LEGEND_QUERY_PARAM);
@@ -2059,8 +2076,8 @@ export function InteractiveMapEditor({
       : undefined;
     if (requestedAlliance) {
       setViewingAllianceTag(requestedAlliance.tag ?? requestedAlliance.id);
-    } else {
-      setViewingAllianceTag(firstAlliance.tag ?? firstAlliance.id);
+    } else if (requestedLegend) {
+      setViewingAllianceTag(null);
     }
   }, [isPersonalMap, legendGroups, personalMap?.alliances]);
 
@@ -2520,6 +2537,16 @@ export function InteractiveMapEditor({
             mapsLoading={mapsLoading}
             onMapChange={onMapChange}
             onCreateMap={onCreateMap}
+            mapName={mapName}
+            isRenamingMap={isRenamingMap}
+            renameMapValue={renameMapValue}
+            renameMapBusy={renameMapBusy}
+            renameMapError={renameMapError}
+            onRenameMap={onRenameMap}
+            onRenameMapValueChange={onRenameMapValueChange}
+            onSaveMapName={onSaveMapName}
+            onCancelMapRename={onCancelMapRename}
+            autoFocusRename={isCompactSidebarLayout}
             alliances={allianceData ?? []}
             isPersonalMap={isPersonalMap}
             allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}

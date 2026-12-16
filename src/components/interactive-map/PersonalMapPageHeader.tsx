@@ -62,6 +62,7 @@ interface PersonalMapPageHeaderProps {
   onRenameMapValueChange?: (value: string) => void;
   onSaveMapName?: () => void;
   onCancelMapRename?: () => void;
+  showRenameControls?: boolean;
   saveAction: PersonalMapToolbarSaveAction | null;
   playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
@@ -94,6 +95,7 @@ export function PersonalMapPageHeader({
   onRenameMapValueChange,
   onSaveMapName,
   onCancelMapRename,
+  showRenameControls = true,
   saveAction,
   playbackAction = null,
   canvasRef,
@@ -252,7 +254,7 @@ export function PersonalMapPageHeader({
           </button>
         )}
       </div>
-      {isRenamingMap ? (
+      {showRenameControls && (isRenamingMap ? (
         <form
           className="personal-map-title-group is-editing"
           onSubmit={(event) => {
@@ -314,7 +316,7 @@ export function PersonalMapPageHeader({
             </button>
           )}
         </div>
-      )}
+      ))}
       <div className="interactive-map-header-actions">
         {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
         {playbackAction && (

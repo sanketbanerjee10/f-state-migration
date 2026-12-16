@@ -2281,6 +2281,7 @@
             "initialPattern": "初期ステージのパターン",
             "finalPattern": "最終ステージのパターン",
             "editStage": "ステージを編集",
+            "dragToReorder": "{{name}}をドラッグして並べ替え",
             "addStage": "ステージを追加",
             "noPatterns": "利用可能なパターンはありません。",
             "limitReached": "ステージの上限（10件）に達しました。",

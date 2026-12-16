@@ -2275,6 +2275,7 @@
             "initialPattern": "Pola tahap Awal",
             "finalPattern": "Pola tahap Akhir",
             "editStage": "Edit tahap",
+            "dragToReorder": "Seret {{name}} untuk mengurutkan ulang",
             "addStage": "Tambah tahap",
             "noPatterns": "Tidak ada pola yang tersedia.",
             "limitReached": "Batas 10 tahap telah tercapai.",
