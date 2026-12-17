@@ -1854,7 +1854,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   line-height: 1.5;
 }
 
-.map-sidebar .map-alliance-empty-action {
+.map-alliance-empty-action {
   min-height: 32px;
   padding: 5px 10px;
   font-size: 11px;

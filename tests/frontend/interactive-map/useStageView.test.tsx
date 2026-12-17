@@ -44,12 +44,19 @@ describe('useStageView', () => {
   let container: HTMLDivElement | null = null;
   let view: ReturnType<typeof useStageView> | null = null;
 
-  const renderHook = (availableModes: MapStageMode[]) => {
+  const renderHook = (
+    availableModes: MapStageMode[],
+    options?: { defaultCompare?: boolean },
+  ) => {
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
     act(() => root?.render(
-      <HookProbe modes={availableModes} onView={nextView => { view = nextView; }} />,
+      <HookProbe
+        modes={availableModes}
+        options={options}
+        onView={nextView => { view = nextView; }}
+      />,
     ));
   };
 
@@ -75,6 +82,19 @@ describe('useStageView', () => {
     expect(view?.selectedModeId).toBe('custom');
   });
 
+  it('uses the route default for compare while keeping the editor on the initial mode', () => {
+    renderHook(modes, { defaultCompare: true });
+    expect(view?.compare).toBe(true);
+    expect(view?.selectedModeId).toBeNull();
+  });
+
+  it('ignores a compare query mode when the route defaults to the initial stage', () => {
+    window.history.replaceState({}, '', '/map/editor?mapMode=both');
+    renderHook(modes);
+    expect(view?.compare).toBe(false);
+    expect(view?.selectedModeId).toBe('initial');
+  });
+
   it('falls back to the previous custom stage when the selected stage is deleted', () => {
     renderHook(modes);
     act(() => view?.selectMode('custom'));
@@ -90,11 +110,13 @@ describe('useStageView', () => {
 
 function HookProbe({
   modes: availableModes,
+  options,
   onView,
 }: {
   modes: MapStageMode[];
+  options?: { defaultCompare?: boolean };
   onView: (view: ReturnType<typeof useStageView>) => void;
 }) {
-  onView(useStageView(availableModes));
+  onView(useStageView(availableModes, options));
   return null;
 }

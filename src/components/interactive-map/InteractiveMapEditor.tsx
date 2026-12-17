@@ -597,6 +597,7 @@ function drawRegionPattern(
 
 export interface InteractiveMapEditorProps {
   readOnly?: boolean;
+  defaultCompare?: boolean;
   canvasRef?: RefObject<HTMLCanvasElement | null>;
   legendRef?: RefObject<HTMLElement | null>;
   legendEntriesRef?: RefObject<MapImageLegendEntry[] | null>;
@@ -650,6 +651,7 @@ export interface InteractiveMapEditorProps {
 
 export function InteractiveMapEditor({
   readOnly = false,
+  defaultCompare = false,
   canvasRef: externalCanvasRef,
   legendRef,
   legendEntriesRef,
@@ -756,7 +758,7 @@ export function InteractiveMapEditor({
         order: 1,
       },
     ], [personalMap?.modes, t]);
-  const { selectedModeId, compare, selectMode, setCompare } = useStageView(stageModes);
+  const { selectedModeId, compare, selectMode, setCompare } = useStageView(stageModes, { defaultCompare });
   const orderedModeIds = useMemo(
     () => sortModes(stageModes).map(({ id }) => id),
     [stageModes],
@@ -846,7 +848,11 @@ export function InteractiveMapEditor({
 
   useEffect(() => {
     const compactLayoutQuery = window.matchMedia('(max-width: 850px)');
-    const updateCompactLayout = () => setIsCompactSidebarLayout(compactLayoutQuery.matches);
+    const updateCompactLayout = () => {
+      const isCompact = compactLayoutQuery.matches;
+      setIsCompactSidebarLayout(isCompact);
+      if (!isCompact) setIsDesktopSidebarCollapsed(false);
+    };
     updateCompactLayout();
     compactLayoutQuery.addEventListener('change', updateCompactLayout);
     return () => compactLayoutQuery.removeEventListener('change', updateCompactLayout);
@@ -2763,7 +2769,9 @@ export function InteractiveMapEditor({
               }}
               isSaving={isSaving}
               isPersonalMap={isPersonalMap}
+              allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}
               onAssign={assignAlliance}
+              onAddAlliance={openAddAllianceDialog}
               onDismiss={dismissAssignment}
               onRetryAlliances={() => { void alliancesQuery.refetch(); }}
             />

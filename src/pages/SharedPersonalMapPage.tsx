@@ -263,6 +263,7 @@ export function SharedPersonalMapPage() {
       </div>
       <InteractiveMapEditor
         readOnly
+        defaultCompare
         personalMap={{ ...query.data, shareToken: null, passwordProtected: false }}
         canvasRef={canvasRef}
         legendRef={legendRef}

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Point, Region } from '@/lib/interactiveMapData';
 import type { MapAssignmentStage, MapViewMode } from '@/lib/mapAssignments';
@@ -23,7 +23,9 @@ interface InteractiveMapAssignmentPopupProps {
   stageAllianceTags: Record<MapAssignmentStage, string[]>;
   isSaving: boolean;
   isPersonalMap: boolean;
+  allianceLimitReached: boolean;
   onAssign: (regionId: string, allianceId: string | null, stage?: MapAssignmentStage) => void;
+  onAddAlliance: () => void;
   onDismiss: () => void;
   onRetryAlliances: () => void;
 }
@@ -41,7 +43,9 @@ export function InteractiveMapAssignmentPopup({
   stageAllianceTags,
   isSaving,
   isPersonalMap,
+  allianceLimitReached,
   onAssign,
+  onAddAlliance,
   onDismiss,
   onRetryAlliances,
 }: InteractiveMapAssignmentPopupProps) {
@@ -132,7 +136,22 @@ export function InteractiveMapAssignmentPopup({
           {mapMode !== 'both' && renderAllianceOptions(allianceTags)}
         </>
       ) : (
-        <p className="map-assignment-message">{t('components.dashboard.noAlliances')}</p>
+        isPersonalMap ? (
+          <div className="map-alliance-empty" data-testid="map-alliance-empty">
+            <p>{t('personalMap.emptyAlliancePrompt')}</p>
+            <button
+              type="button"
+              className="map-alliance-add map-alliance-empty-action"
+              disabled={isSaving || allianceLimitReached}
+              onClick={onAddAlliance}
+            >
+              <Plus size={14} aria-hidden="true" />
+              {t('personalMap.addAlliance')}
+            </button>
+          </div>
+        ) : (
+          <p className="map-assignment-message">{t('components.dashboard.noAlliances')}</p>
+        )
       )}
     </section>
   );

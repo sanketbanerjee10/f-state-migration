@@ -35,7 +35,9 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/components/interactive-map/InteractiveMapEditor', () => ({
   InteractiveMapEditor: ({
     onPlaybackActionChange,
+    defaultCompare,
   }: {
+    defaultCompare?: boolean;
     onPlaybackActionChange?: (action: {
       isPlaying: boolean;
       isPaused: boolean;
@@ -53,7 +55,7 @@ vi.mock('@/components/interactive-map/InteractiveMapEditor', () => ({
         toggle: vi.fn(),
       });
     }, [onPlaybackActionChange]);
-    return <div data-testid="shared-map-rendered" />;
+    return <div data-testid="shared-map-rendered" data-default-compare={defaultCompare} />;
   },
 }));
 
@@ -186,6 +188,7 @@ describe('shared personal map password gate', () => {
     expect(playbackButton).not.toBeNull();
     expect(playbackButton?.getAttribute('aria-label')).toBe('personalMap.playModes');
     expect(playbackButton?.textContent).toBe('');
+    expect(container.querySelector('[data-testid="shared-map-rendered"]')?.getAttribute('data-default-compare')).toBe('true');
     expect(container.querySelector('.map-share-button')).toBeNull();
   });
 });

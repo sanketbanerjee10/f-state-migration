@@ -52,7 +52,9 @@ describe('interactive map alliance assignment popup', () => {
           stageAllianceTags={{ initial: [], final: [] }}
           isSaving={false}
           isPersonalMap={false}
+          allianceLimitReached={false}
           onAssign={onAssign}
+          onAddAlliance={vi.fn()}
           onDismiss={vi.fn()}
           onRetryAlliances={vi.fn()}
         />,
@@ -99,7 +101,9 @@ describe('interactive map alliance assignment popup', () => {
           mapMode="both"
           isSaving={false}
           isPersonalMap={false}
+          allianceLimitReached={false}
           onAssign={onAssign}
+          onAddAlliance={vi.fn()}
           onDismiss={vi.fn()}
           onRetryAlliances={vi.fn()}
         />,
@@ -117,5 +121,44 @@ describe('interactive map alliance assignment popup', () => {
     act(() => finalButtons[1].click());
     expect(onAssign).toHaveBeenNthCalledWith(1, 'region-001', 'WOLF', 'initial');
     expect(onAssign).toHaveBeenNthCalledWith(2, 'region-001', 'NOVA', 'final');
+  });
+
+  it('shows the add-alliance empty state for personal maps', () => {
+    const onAddAlliance = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapAssignmentPopup
+          position={{ x: 10, y: 20, mapPoint: { x: 100, y: 200 } }}
+          region={{ id: 'region-001', name: 'Region 1', points: [], allianceId: null }}
+          regionLabel="Region 1"
+          allianceTags={[]}
+          alliances={[]}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          mapMode="final"
+          stageAllianceTags={{ initial: [], final: [] }}
+          isSaving={false}
+          isPersonalMap
+          allianceLimitReached={false}
+          onAssign={vi.fn()}
+          onAddAlliance={onAddAlliance}
+          onDismiss={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[data-testid="map-alliance-empty"]')?.textContent)
+      .toContain('personalMap.emptyAlliancePrompt');
+    const addButton = Array.from(container.querySelectorAll('button'))
+      .find((button) => button.textContent?.includes('personalMap.addAlliance'));
+    expect(addButton).toBeDefined();
+    act(() => addButton?.click());
+    expect(onAddAlliance).toHaveBeenCalledOnce();
   });
 });

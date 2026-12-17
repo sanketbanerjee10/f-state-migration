@@ -3,14 +3,24 @@ import { neighborAfterDelete, type MapStageMode } from '@/lib/mapStageLogic';
 
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 
-function getInitialSelection(modes: MapStageMode[]): { selectedModeId: string | null; compare: boolean } {
+function getInitialSelection(
+  modes: MapStageMode[],
+  defaultCompare: boolean,
+): { selectedModeId: string | null; compare: boolean } {
   const requestedMode = new URLSearchParams(window.location.search).get(MAP_MODE_QUERY_PARAM);
-  if (requestedMode === 'both' || requestedMode === 'compare') {
+  if (defaultCompare && (requestedMode === 'both' || requestedMode === 'compare')) {
     return { selectedModeId: null, compare: true };
+  }
+  if (requestedMode === 'both' || requestedMode === 'compare') {
+    const initialMode = modes.find((mode) => mode.kind === 'initial') ?? modes[0];
+    return { selectedModeId: initialMode?.id ?? null, compare: false };
   }
   const requestedById = modes.find((mode) => mode.id === requestedMode);
   const requestedByKind = modes.find((mode) => mode.kind === requestedMode);
   const initialMode = modes.find((mode) => mode.kind === 'initial') ?? modes[0];
+  if (!requestedMode && defaultCompare) {
+    return { selectedModeId: null, compare: true };
+  }
   return {
     selectedModeId: requestedById?.id ?? requestedByKind?.id ?? initialMode?.id ?? null,
     compare: false,
@@ -24,8 +34,11 @@ export interface StageViewState {
   setCompare: (compare: boolean) => void;
 }
 
-export function useStageView(modes: MapStageMode[]): StageViewState {
-  const [initialSelection] = useState(() => getInitialSelection(modes));
+export function useStageView(
+  modes: MapStageMode[],
+  { defaultCompare = false }: { defaultCompare?: boolean } = {},
+): StageViewState {
+  const [initialSelection] = useState(() => getInitialSelection(modes, defaultCompare));
   const [selectedModeId, setSelectedModeId] = useState<string | null>(initialSelection.selectedModeId);
   const [compare, setCompareState] = useState(initialSelection.compare);
   const lastSelectedModeIdRef = useRef(
