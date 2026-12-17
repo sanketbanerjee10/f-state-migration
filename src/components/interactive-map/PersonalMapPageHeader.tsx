@@ -35,6 +35,7 @@ import {
   renderGamePlayerAvatar,
   type GamePlayerAvatar,
 } from '@/lib/gamePlayerAvatar';
+import { PersonalMapSelector } from './PersonalMapSelector';
 import type {
   PersonalMapToolbarPlaybackAction,
   PersonalMapToolbarSaveAction,
@@ -161,6 +162,7 @@ export function PersonalMapPageHeader({
             <DropdownMenuContent
               align="end"
               sideOffset={8}
+              collisionPadding={12}
               className="personal-map-account-menu"
             >
               <div className="personal-map-account-menu-header">
@@ -212,24 +214,12 @@ export function PersonalMapPageHeader({
         )}
         {username && onMapChange && onCreateMap && (
           <div className="personal-map-header-map-controls">
-            <label className="sr-only" htmlFor="personal-map-selector">
-              {t('personalMap.selectMap')}
-            </label>
-            <select
-              id="personal-map-selector"
-              className="personal-map-map-selector"
-              data-tour="map-selector"
-              aria-label={t('personalMap.selectMap')}
-              value={selectedMapId ?? ''}
-              disabled={mapsLoading || maps.length === 0}
-              onChange={(event) => onMapChange(event.currentTarget.value)}
-            >
-              {maps.length === 0
-                ? <option value="">{t('personalMap.noMaps')}</option>
-                : maps.map((map) => (
-                  <option key={map.id} value={map.id}>{map.mapName}</option>
-                ))}
-            </select>
+            <PersonalMapSelector
+              maps={maps}
+              selectedMapId={selectedMapId}
+              mapsLoading={mapsLoading}
+              onMapChange={onMapChange}
+            />
             <button
               type="button"
               className="button button-secondary language-selector-companion personal-map-create-map-button"

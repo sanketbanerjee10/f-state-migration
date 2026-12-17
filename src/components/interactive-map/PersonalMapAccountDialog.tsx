@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Eye, EyeOff, LoaderCircle, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import { GamePlayerAvatarPicker } from '@/components/game/GamePlayerAvatarPicker';
 import { ApiError } from '@/lib/api-client/custom-fetch';
@@ -118,7 +119,7 @@ export function PersonalMapAccountDialog({
       onOpenChange(false);
       onAuthenticated(createdAccount);
     } catch (requestError) {
-      setError(requestErrorMessage(requestError));
+      toast.error(requestErrorMessage(requestError));
     } finally {
       setPending(false);
     }

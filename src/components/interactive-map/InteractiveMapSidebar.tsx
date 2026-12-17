@@ -1,6 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { Check, ChevronLeft, Import, Pencil, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { PersonalMapSummary } from '@/lib/personalMapApi';
+import { PersonalMapSelector } from './PersonalMapSelector';
 
 export interface InteractiveMapAlliance {
   id: string | number;
@@ -96,16 +98,42 @@ export function InteractiveMapSidebar({
   onRetryAlliances,
 }: InteractiveMapSidebarProps) {
   const { t } = useTranslation();
+  const mobileSidebarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isMobileOpen) return;
+
+    const closeOnOutsidePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (mobileSidebarRef.current?.contains(target)) return;
+      if (target.closest('.map-mobile-sidebar-backdrop, [data-radix-popper-content-wrapper]')) return;
+      onCloseMobile();
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePointerDown);
+  }, [isMobileOpen, onCloseMobile]);
 
   return (
-    <aside
-      id="map-sidebar"
-      className={`map-sidebar map-sidebar-left${isMobileOpen ? ' is-mobile-open' : ''}${isDesktopCollapsed ? ' is-desktop-collapsed' : ''}`}
-      aria-label={t('pages.leadership.map.alliances')}
-    >
+    <>
+      {isMobileOpen && (
+        <button
+          type="button"
+          className="map-mobile-sidebar-backdrop"
+          aria-label={t('common.actions.close')}
+          onClick={onCloseMobile}
+        />
+      )}
+      <aside
+        ref={mobileSidebarRef}
+        id="map-sidebar"
+        className={`map-sidebar map-sidebar-left${isMobileOpen ? ' is-mobile-open' : ''}${isDesktopCollapsed ? ' is-desktop-collapsed' : ''}`}
+        aria-label={t('pages.leadership.map.alliances')}
+      >
       <button
         type="button"
-        className="map-desktop-sidebar-toggle"
+        className={`map-desktop-sidebar-toggle${isCollapsed ? ' is-collapsed' : ''}`}
         data-tour="sidebar-toggle"
         aria-label={t(isCollapsed
           ? 'pages.leadership.map.expandSidebar'
@@ -126,28 +154,15 @@ export function InteractiveMapSidebar({
       <div className="map-sidebar-content">
         {onMapChange && onCreateMap && (
           <div className="personal-map-sidebar-map-controls">
-            <label className="sr-only" htmlFor="personal-map-sidebar-selector">
-              {t('personalMap.selectMap')}
-            </label>
-            <select
-              id="personal-map-sidebar-selector"
-              className="personal-map-map-selector"
-              data-tour="map-selector"
-              aria-label={t('personalMap.selectMap')}
-              value={selectedMapId ?? ''}
-              disabled={mapsLoading || personalMaps.length === 0}
-              onChange={(event) => {
-                const mapId = event.currentTarget.value;
+            <PersonalMapSelector
+              maps={personalMaps}
+              selectedMapId={selectedMapId}
+              mapsLoading={mapsLoading}
+              onMapChange={(mapId) => {
                 onCloseMobile();
                 onMapChange(mapId);
               }}
-            >
-              {personalMaps.length === 0
-                ? <option value="">{t('personalMap.noMaps')}</option>
-                : personalMaps.map((map) => (
-                  <option key={map.id} value={map.id}>{map.mapName}</option>
-                ))}
-            </select>
+            />
             <button
               type="button"
               className="button button-secondary language-selector-companion personal-map-create-map-button"
@@ -222,6 +237,9 @@ export function InteractiveMapSidebar({
             ) : (
               <>
                 <span className="personal-map-sidebar-map-name-text" title={mapName}>
+                  <span className="personal-map-sidebar-map-name-label">
+                    {t('personalMap.mapName')}:
+                  </span>{' '}
                   {mapName}
                 </span>
                 <button
@@ -355,6 +373,7 @@ export function InteractiveMapSidebar({
           </div>
         </section>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

@@ -4,12 +4,20 @@ import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { toast } from 'sonner';
 import { PersonalMapAllianceImportDialog } from '@/components/interactive-map/PersonalMapAllianceImportDialog';
 import { getPersonalMap } from '@/lib/personalMapApi';
 import type { PersonalMapData } from '@/lib/personalMapApi';
 
 vi.mock('@/lib/personalMapApi', () => ({
   getPersonalMap: vi.fn(),
+}));
+
+vi.mock('sonner', () => ({
+  toast: {
+    error: vi.fn(),
+    success: vi.fn(),
+  },
 }));
 
 vi.mock('react-i18next', () => {
@@ -32,7 +40,8 @@ describe('personal map alliance import dialog', () => {
     vi.clearAllMocks();
   });
 
-  it('is a separate modal and only offers other account maps as sources', () => {
+  it('selects the first other account map by default', () => {
+    vi.mocked(getPersonalMap).mockReturnValue(new Promise<PersonalMapData>(() => {}));
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -70,12 +79,8 @@ describe('personal map alliance import dialog', () => {
     expect(dialog?.textContent).toContain('personalMap.importAlliancesTitle');
     expect(sourcePills).toHaveLength(1);
     expect(sourcePills?.[0]?.textContent).toBe('Source map');
-    expect(sourcePills?.[0]?.getAttribute('aria-pressed')).toBe('false');
-    expect(dialog?.querySelector('.personal-map-alliance-import-list')?.textContent)
-      .toContain('personalMap.importAlliancesChooseMap');
-    expect(dialog?.querySelector('.personal-map-alliance-import-empty-icon')).not.toBeNull();
-    expect(dialog?.querySelector('.personal-map-alliance-import-empty-hint')?.textContent)
-      .toContain('personalMap.importAlliancesChooseMapHint');
+    expect(sourcePills?.[0]?.getAttribute('aria-pressed')).toBe('true');
+    expect(dialog?.querySelector('.personal-map-alliance-import-skeleton')).not.toBeNull();
   });
 
   it('shows a loading state and reuses loaded source alliances from cache', async () => {
@@ -154,5 +159,51 @@ describe('personal map alliance import dialog', () => {
     expect(selectedSource?.getAttribute('aria-pressed')).toBe('true');
     act(() => selectedSource?.click());
     expect(dialog?.querySelectorAll('.personal-map-alliance-import-item')).toHaveLength(1);
+  });
+
+  it('does not expose server error details when an alliance import fails', async () => {
+    vi.mocked(getPersonalMap).mockResolvedValue({
+      exists: true,
+      alliances: [{ id: 'alliance-a', tag: 'AAA', name: 'Alliance A', color: '#123456' }],
+      modes: [],
+      shareToken: null,
+      passwordProtected: false,
+    });
+    const onImportAlliance = vi.fn().mockRejectedValue(new Error('HTTP 403: private server detail'));
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <PersonalMapAllianceImportDialog
+          open
+          onOpenChange={vi.fn()}
+          personalMaps={[{
+            id: 'source-map',
+            mapName: 'Source map',
+            createdAt: '2026-12-14T00:00:00.000Z',
+            updatedAt: '2026-12-14T00:00:00.000Z',
+            shareSlug: null,
+          }]}
+          currentMapId={null}
+          currentAlliances={[]}
+          onImportAlliance={onImportAlliance}
+        />,
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const dialog = document.body.querySelector('[role="dialog"]');
+    const importButton = [...(dialog?.querySelectorAll('button') ?? [])]
+      .find((button) => button.textContent?.includes('personalMap.importAlliancesButton'));
+    await act(async () => {
+      importButton?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(dialog?.textContent).not.toContain('private server detail');
+    expect(dialog?.textContent).not.toContain('personalMap.importAlliancesFailed');
+    expect(toast.error).toHaveBeenCalledWith('personalMap.importAlliancesFailed');
   });
 });

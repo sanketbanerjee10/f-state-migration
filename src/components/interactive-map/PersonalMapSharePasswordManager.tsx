@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { LockKeyhole, UnlockKeyhole } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -115,7 +116,7 @@ export function PersonalMapSharePasswordManager({
       setStep('link');
     } catch (cause) {
       console.error('Unable to set the personal map share password.', cause);
-      setError(t('personalMap.sharePasswordSaveFailed'));
+      toast.error(t('personalMap.sharePasswordSaveFailed'));
     } finally {
       setBusy(false);
     }
@@ -133,7 +134,7 @@ export function PersonalMapSharePasswordManager({
       setPasswordEditorOpen(false);
     } catch (cause) {
       console.error('Unable to update the personal map share password.', cause);
-      setError(t('personalMap.sharePasswordSaveFailed'));
+      toast.error(t('personalMap.sharePasswordSaveFailed'));
     } finally {
       setBusy(false);
     }
@@ -153,7 +154,7 @@ export function PersonalMapSharePasswordManager({
       setConfirmRemovalOpen(false);
     } catch (cause) {
       console.error('Unable to remove the personal map share password.', cause);
-      setError(t('personalMap.sharePasswordRemoveFailed'));
+      toast.error(t('personalMap.sharePasswordRemoveFailed'));
     } finally {
       setBusy(false);
     }

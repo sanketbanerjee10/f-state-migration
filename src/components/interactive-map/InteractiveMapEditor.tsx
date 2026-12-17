@@ -945,8 +945,9 @@ export function InteractiveMapEditor({
       setMapSaveError(null);
       setMapSaveState('saved');
     },
-    onError: (error: unknown) => {
-      setMapSaveError(error instanceof Error ? error.message : t('pages.leadership.map.savedMapSaveFailed'));
+    onError: () => {
+      setMapSaveError(t('pages.leadership.map.savedMapSaveFailed'));
+      toast.error(t('personalMap.autoSaveFailed'));
       setMapSaveState('error');
     },
   });
@@ -2254,8 +2255,9 @@ export function InteractiveMapEditor({
       if (localOnly) localDraftDirtyRef.current = true;
       setAllianceDialog(null);
       setAllianceActionError(null);
-    } catch (error) {
-      setAllianceDialogError(error instanceof Error ? error.message : t('personalMap.allianceSaveFailed'));
+    } catch {
+      setAllianceDialogError(null);
+      toast.error(t('personalMap.allianceSaveFailed'));
     } finally {
       setAllianceDialogBusy(false);
     }
@@ -2332,8 +2334,9 @@ export function InteractiveMapEditor({
       setIsAllianceDeleteConfirmationOpen(false);
       setAllianceDialog(null);
       setAllianceActionError(null);
-    } catch (error) {
-      setAllianceDialogError(error instanceof Error ? error.message : t('personalMap.allianceDeleteFailed'));
+    } catch {
+      setAllianceDialogError(null);
+      toast.error(t('personalMap.allianceDeleteFailed'));
     } finally {
       setAllianceDialogBusy(false);
     }

@@ -23,6 +23,91 @@ describe('interactive map sidebar map controls', () => {
     container = null;
   });
 
+  it('closes the mobile sidebar when the backdrop is clicked', () => {
+    const onCloseMobile = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen
+          onCloseMobile={onCloseMobile}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const backdrop = container.querySelector<HTMLButtonElement>('.map-mobile-sidebar-backdrop');
+    expect(backdrop?.getAttribute('aria-label')).toBe('common.actions.close');
+    act(() => backdrop?.click());
+    expect(onCloseMobile).toHaveBeenCalledOnce();
+  });
+
+  it('closes the mobile sidebar when a header control is clicked outside it', () => {
+    const onCloseMobile = vi.fn();
+    const outsideButton = document.createElement('button');
+    outsideButton.className = 'personal-map-header-account';
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen
+          onCloseMobile={onCloseMobile}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    container.appendChild(outsideButton);
+    act(() => {
+      outsideButton.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+    });
+    expect(onCloseMobile).toHaveBeenCalledOnce();
+  });
+
   it('switches maps and opens the create-map flow from the sidebar', () => {
     const onCloseMobile = vi.fn();
     const onMapChange = vi.fn();
@@ -79,12 +164,19 @@ describe('interactive map sidebar map controls', () => {
       );
     });
 
-    const selector = container.querySelector<HTMLSelectElement>('#personal-map-sidebar-selector');
-    expect(selector?.value).toBe('map-1');
+    const selector = container.querySelector<HTMLButtonElement>('.personal-map-map-selector');
+    expect(selector?.textContent).toContain('Spring campaign');
     act(() => {
-      if (selector) selector.value = 'map-2';
-      selector?.dispatchEvent(new Event('change', { bubbles: true }));
+      selector?.dispatchEvent(new MouseEvent('pointerdown', {
+        bubbles: true,
+        button: 0,
+        ctrlKey: false,
+      }));
     });
+    const secondMap = [...document.body.querySelectorAll('[role="menuitemradio"]')]
+      .find((item) => item.textContent?.trim() === 'Fall campaign');
+    expect(secondMap).not.toBeNull();
+    act(() => secondMap?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     expect(onCloseMobile).toHaveBeenCalledOnce();
     expect(onMapChange).toHaveBeenCalledWith('map-2');
 
@@ -133,7 +225,7 @@ describe('interactive map sidebar map controls', () => {
     });
 
     expect(container.querySelector('.personal-map-sidebar-map-name-text')?.textContent)
-      .toBe('Spring campaign');
+      .toBe('personalMap.mapName: Spring campaign');
     act(() => {
       container
         ?.querySelector<HTMLButtonElement>('.personal-map-sidebar-map-name .personal-map-rename-button')
@@ -209,9 +301,42 @@ describe('interactive map sidebar map controls', () => {
 
     const toggleButton = container.querySelector<HTMLButtonElement>('.map-desktop-sidebar-toggle');
     expect(toggleButton?.getAttribute('aria-expanded')).toBe('true');
+    expect(toggleButton?.classList.contains('is-collapsed')).toBe(false);
     expect(toggleButton?.getAttribute('data-tour')).toBe('sidebar-toggle');
     act(() => toggleButton?.click());
     expect(onToggleDesktop).toHaveBeenCalledOnce();
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed
+          isDesktopCollapsed
+          onToggleDesktop={onToggleDesktop}
+          alliances={[]}
+          isPersonalMap={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    expect(toggleButton?.classList.contains('is-collapsed')).toBe(true);
+    expect(toggleButton?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('shows an add-alliance empty state for a personal map and opens the add flow', () => {

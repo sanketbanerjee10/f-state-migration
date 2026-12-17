@@ -677,8 +677,8 @@ function PersonalMapPageContent() {
     return map;
   }, [account, saveLocalDraft, selectedMapId, t, updateMapCache]);
 
-  const reportMapSyncFailure = useCallback((error: unknown) => {
-    const message = error instanceof Error ? error.message : t('personalMap.mapSyncFailedDescription');
+  const reportMapSyncFailure = useCallback(() => {
+    const message = t('personalMap.mapSyncFailedDescription');
     setMapSyncError(message);
     toast.error(t('personalMap.mapSyncFailedTitle'), { description: message });
   }, [t]);
@@ -716,8 +716,8 @@ function PersonalMapPageContent() {
       .then(() => {
         setMapSyncMode(hasLocalPersonalMapData(localMapRef.current) ? 'conflict' : null);
       })
-      .catch((error: unknown) => {
-        reportMapSyncFailure(error);
+      .catch(() => {
+        reportMapSyncFailure();
         setMapSyncMode('error');
       })
       .finally(() => {
@@ -757,8 +757,8 @@ function PersonalMapPageContent() {
     try {
       await ensureAccountMap(true);
       setMapSyncMode(null);
-    } catch (error) {
-      reportMapSyncFailure(error);
+    } catch {
+      reportMapSyncFailure();
     } finally {
       setMapSyncBusy(false);
       setMapSyncBusyAction(null);
@@ -775,8 +775,8 @@ function PersonalMapPageContent() {
         mapSyncRetryModeRef.current === 'create-only',
       );
       setMapSyncMode(hasLocalPersonalMapData(localMapRef.current) ? 'conflict' : null);
-    } catch (error) {
-      reportMapSyncFailure(error);
+    } catch {
+      reportMapSyncFailure();
       setMapSyncMode('error');
     } finally {
       setMapSyncBusy(false);
@@ -803,8 +803,9 @@ function PersonalMapPageContent() {
     setCopied(false);
     try {
       await ensureAccountMap();
-    } catch (error) {
-      setShareError(error instanceof Error ? error.message : t('personalMap.shareFailed'));
+    } catch {
+      setShareError(null);
+      toast.error(t('personalMap.shareFailed'));
     } finally {
       setShareBusy(false);
     }
@@ -928,9 +929,9 @@ function PersonalMapPageContent() {
       if (account.status === 'authenticated') storePersonalMapId(account.username, map.id);
       setNewMapName('');
       setCreateMapDialogOpen(false);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : t('personalMap.createMapFailed');
-      setCreateMapError(message);
+    } catch {
+      setCreateMapError(null);
+      toast.error(t('personalMap.createMapFailed'));
     } finally {
       setCreateMapBusy(false);
     }
@@ -959,9 +960,9 @@ function PersonalMapPageContent() {
         markLocalDraftDirty();
       }
       setIsRenamingMap(false);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : t('personalMap.renameMapFailed');
-      setRenameMapError(message);
+    } catch {
+      setRenameMapError(null);
+      toast.error(t('personalMap.renameMapFailed'));
     } finally {
       setRenameMapBusy(false);
     }

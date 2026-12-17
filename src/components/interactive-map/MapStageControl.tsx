@@ -267,10 +267,8 @@ export function MapStageControl({
       pendingDeletesRef.current.clear();
       pending.forEach(([modeId, deletion]) => {
         clearTimeout(deletion.timer);
-        void actionsRef.current?.deleteMode(modeId).catch((error: unknown) => {
-          toast.error(error instanceof Error
-            ? error.message
-            : translationRef.current('personalMap.stageControl.deleteFailed'));
+        void actionsRef.current?.deleteMode(modeId).catch(() => {
+          toast.error(translationRef.current('personalMap.stageControl.deleteFailed'));
         });
       });
     };
@@ -282,10 +280,8 @@ export function MapStageControl({
       pendingDeletesRef.current.clear();
       pending.forEach(([modeId, deletion]) => {
         clearTimeout(deletion.timer);
-        void actionsRef.current?.deleteMode(modeId).catch((error: unknown) => {
-          toast.error(error instanceof Error
-            ? error.message
-            : translationRef.current('personalMap.stageControl.deleteFailed'));
+        void actionsRef.current?.deleteMode(modeId).catch(() => {
+          toast.error(translationRef.current('personalMap.stageControl.deleteFailed'));
         });
       });
     };
@@ -345,9 +341,9 @@ export function MapStageControl({
         .filter((mode) => mode.kind === 'custom')
         .map((mode) => mode.id));
       setAnnouncement(t('personalMap.stageControl.reorderComplete'));
-    } catch (error) {
+    } catch {
       setOptimisticModes(previousModes);
-      toast.error(error instanceof Error ? error.message : t('personalMap.stageControl.reorderFailed'));
+      toast.error(t('personalMap.stageControl.reorderFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -436,14 +432,14 @@ export function MapStageControl({
     }
     try {
       await currentActions.deleteMode(modeId);
-    } catch (error) {
+    } catch {
       if (restoreOnFailure && mountedRef.current) {
         setOptimisticModes((current) => sortModes([
           ...(current ?? persistedModes).filter((item) => item.id !== modeId),
           mode,
         ]));
       }
-      toast.error(error instanceof Error ? error.message : t('personalMap.stageControl.deleteFailed'));
+      toast.error(t('personalMap.stageControl.deleteFailed'));
     }
   };
 
@@ -474,9 +470,10 @@ export function MapStageControl({
       try {
         await actions.deleteMode(mode.id);
         restoreDeleteConfirmation();
-      } catch (error) {
+      } catch {
         setOptimisticModes(before);
-        setOperationError(error instanceof Error ? error.message : t('personalMap.stageControl.deleteFailed'));
+        setOperationError('');
+        toast.error(t('personalMap.stageControl.deleteFailed'));
       } finally {
         setIsSaving(false);
       }

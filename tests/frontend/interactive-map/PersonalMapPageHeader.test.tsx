@@ -208,13 +208,19 @@ describe('personal map page header save button', () => {
       );
     });
 
-    const selector = container.querySelector<HTMLSelectElement>('#personal-map-selector');
-    expect(selector?.value).toBe('map-1');
-    expect(selector?.options[0]?.textContent).toBe('Spring campaign');
+    const selector = container.querySelector<HTMLButtonElement>('.personal-map-map-selector');
+    expect(selector?.textContent).toContain('Spring campaign');
     act(() => {
-      if (selector) selector.value = 'map-2';
-      selector?.dispatchEvent(new Event('change', { bubbles: true }));
+      selector?.dispatchEvent(new MouseEvent('pointerdown', {
+        bubbles: true,
+        button: 0,
+        ctrlKey: false,
+      }));
     });
+    const secondMap = [...document.body.querySelectorAll('[role="menuitemradio"]')]
+      .find((item) => item.textContent?.trim() === 'Fall campaign');
+    expect(secondMap).not.toBeNull();
+    act(() => secondMap?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     expect(onMapChange).toHaveBeenCalledWith('map-2');
 
     const createButton = container.querySelector<HTMLButtonElement>('.personal-map-create-map-button');

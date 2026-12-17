@@ -176,11 +176,7 @@ export function PersonalMapModeEditorDialog({
   }, [editorRequest, modes, onEditorRequestHandled, startAddingMode, startEditingMode]);
 
   const saveModeOrder = async (modeIds: string[]) => {
-    try {
-      await onReorderModes(modeIds);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('personalMap.modeManager.orderFailed'));
-    }
+    await onReorderModes(modeIds);
   };
 
   const submitMode = async (event: FormEvent<HTMLFormElement>) => {
@@ -249,8 +245,9 @@ export function PersonalMapModeEditorDialog({
         }
       }
       resetForm();
-    } catch (error) {
-      setFormError(error instanceof Error ? error.message : t('personalMap.modeManager.saveFailed'));
+    } catch {
+      setFormError(null);
+      toast.error(t('personalMap.modeManager.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -263,10 +260,9 @@ export function PersonalMapModeEditorDialog({
     try {
       await onDeleteMode(editingMode.id);
       resetForm();
-    } catch (error) {
-      setFormError(error instanceof Error
-        ? error.message
-        : t('personalMap.modeManager.deleteFailed'));
+    } catch {
+      setFormError(null);
+      toast.error(t('personalMap.modeManager.deleteFailed'));
     } finally {
       setIsSaving(false);
       setDeleteConfirmOpen(false);

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toast } from 'sonner';
 import { PersonalMapAccountSettingsDialog } from '@/components/interactive-map/PersonalMapAccountSettingsDialog';
 
 (globalThis as typeof globalThis & { React?: typeof React }).React = React;
@@ -28,6 +29,13 @@ const authMocks = vi.hoisted(() => ({
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
+}));
+
+vi.mock('sonner', () => ({
+  toast: {
+    error: vi.fn(),
+    success: vi.fn(),
+  },
 }));
 
 vi.mock('@/components/game/GamePlayerAuthProvider', () => ({
@@ -89,6 +97,7 @@ describe('personal map account settings surfaces', () => {
   const onSurfaceChange = vi.fn();
 
   beforeEach(() => {
+    vi.clearAllMocks();
     authMocks.updateAvatar.mockReset().mockResolvedValue(undefined);
     authMocks.changePassword.mockReset().mockResolvedValue(undefined);
     authMocks.signOut.mockReset().mockResolvedValue(undefined);
@@ -135,7 +144,8 @@ describe('personal map account settings surfaces', () => {
       ...authMocks.account.avatar,
       color: '009bbd',
     });
-    expect(container?.textContent).toContain('personalMap.avatarSaved');
+    expect(container?.textContent).not.toContain('personalMap.avatarSaved');
+    expect(toast.success).toHaveBeenCalledWith('personalMap.avatarSaved');
   });
 
   it('validates and changes the password in its own dialog', async () => {
@@ -160,7 +170,8 @@ describe('personal map account settings surfaces', () => {
     });
 
     expect(authMocks.changePassword).toHaveBeenCalledWith('old password', 'new secure password');
-    expect(container?.textContent).toContain('personalMap.passwordChanged');
+    expect(container?.textContent).not.toContain('personalMap.passwordChanged');
+    expect(toast.success).toHaveBeenCalledWith('personalMap.passwordChanged');
   });
 
   it('blocks short passwords and mismatched confirmations before making a request', () => {

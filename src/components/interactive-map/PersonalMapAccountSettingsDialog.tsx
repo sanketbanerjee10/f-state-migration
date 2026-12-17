@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
+import { toast } from 'sonner';
 import { ApiError } from '@/lib/api-client/custom-fetch';
 import { useGamePlayerAuth } from '@/components/game/GamePlayerAuthProvider';
 import { GamePlayerAvatarPicker } from '@/components/game/GamePlayerAvatarPicker';
@@ -130,9 +131,9 @@ export function PersonalMapAccountSettingsDialog({
     setStatus(null);
     try {
       await updateAvatar(avatarDraft);
-      setStatus(t('personalMap.avatarSaved'));
+      toast.success(t('personalMap.avatarSaved'));
     } catch (requestError) {
-      setError(getRequestErrorMessage(requestError));
+      toast.error(getRequestErrorMessage(requestError));
     } finally {
       setPending(null);
     }
@@ -162,9 +163,9 @@ export function PersonalMapAccountSettingsDialog({
       setConfirmPassword('');
       setTouched({ current: false, new: false, confirm: false });
       setPasswordAttempted(false);
-      setStatus(t('personalMap.passwordChanged'));
+      toast.success(t('personalMap.passwordChanged'));
     } catch (requestError) {
-      setError(getRequestErrorMessage(requestError, 'personalMap.currentPasswordIncorrect'));
+      toast.error(getRequestErrorMessage(requestError, 'personalMap.currentPasswordIncorrect'));
     } finally {
       setPending(null);
     }
@@ -177,7 +178,7 @@ export function PersonalMapAccountSettingsDialog({
       await signOut();
       onSurfaceChange(null);
     } catch (requestError) {
-      setError(getRequestErrorMessage(requestError));
+      toast.error(getRequestErrorMessage(requestError));
     } finally {
       setPending(null);
     }

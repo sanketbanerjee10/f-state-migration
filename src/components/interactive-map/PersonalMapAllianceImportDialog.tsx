@@ -72,6 +72,15 @@ export function PersonalMapAllianceImportDialog({
   const remainingSlotsRef = useRef(remainingSlots);
 
   useEffect(() => {
+    if (!open) return;
+    setSourceMapId((selectedMapId) => (
+      sourceMaps.some(({ id }) => id === selectedMapId)
+        ? selectedMapId
+        : sourceMaps[0]?.id ?? ''
+    ));
+  }, [open, sourceMaps]);
+
+  useEffect(() => {
     currentAlliancesRef.current = currentAlliances;
   }, [currentAlliances]);
 
@@ -109,9 +118,8 @@ export function PersonalMapAllianceImportDialog({
       .catch((loadError: unknown) => {
         if (!active) return;
         console.error('Unable to load alliances from the selected personal map.', loadError);
-        setError(loadError instanceof Error
-          ? loadError.message
-          : t('personalMap.importAlliancesLoadFailed'));
+        setError(t('personalMap.importAlliancesLoadFailed'));
+        toast.error(t('personalMap.importAlliancesLoadFailed'));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -153,19 +161,19 @@ export function PersonalMapAllianceImportDialog({
         unit: importedCount === 1 ? 'alliance' : 'alliances',
       }));
       onOpenChange(false);
-    } catch (importError: unknown) {
-      const message = importError instanceof Error
-        ? importError.message
-        : t('personalMap.importAlliancesFailed');
+    } catch {
+      const message = t('personalMap.importAlliancesFailed');
       const importedIds = new Set(selected.slice(0, importedCount).map(({ id }) => id));
       setSelectedAllianceIds((current) => current.filter((id) => !importedIds.has(id)));
-      setError(importedCount > 0
+      const failureMessage = importedCount > 0
         ? t('personalMap.importAlliancesPartialFailed', {
           imported: importedCount,
           total: selected.length,
           error: message,
         })
-        : message);
+        : message;
+      setError(null);
+      toast.error(failureMessage);
     } finally {
       setBusy(false);
     }
