@@ -14,6 +14,7 @@ export function MapImageDownloadButton({
   legendRef,
   legendEntriesRef,
   exportCanvasRef,
+  includeLegend = true,
   buttonLabel,
   className,
   onDownloaded,
@@ -22,6 +23,7 @@ export function MapImageDownloadButton({
   legendRef: RefObject<HTMLElement | null>;
   legendEntriesRef?: RefObject<MapImageLegendEntry[] | null>;
   exportCanvasRef: RefObject<(() => HTMLCanvasElement | null) | null>;
+  includeLegend?: boolean;
   buttonLabel?: string;
   className?: string;
   onDownloaded?: () => void;
@@ -51,7 +53,7 @@ export function MapImageDownloadButton({
           color: colorDot ? window.getComputedStyle(colorDot).backgroundColor : '#718096',
         };
       });
-      const entries = legendEntriesRef?.current ?? domEntries;
+      const entries = includeLegend ? legendEntriesRef?.current ?? domEntries : [];
       const scale = canvas.width / Math.max(canvas.clientWidth, 1);
       const horizontalPadding = 10 * scale;
       const verticalPadding = 6 * scale;

@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -7,6 +9,7 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
   type RefObject,
 } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -60,6 +63,10 @@ import {
 } from './InteractiveMapAllianceDialogs';
 import { PersonalMapAllianceImportDialog } from './PersonalMapAllianceImportDialog';
 import { InteractiveMapAssignmentPopup } from './InteractiveMapAssignmentPopup';
+import type {
+  MapStructureView,
+  ThreeMapStructuresHandle,
+} from './ThreeMapStructuresLayer';
 import type {
   PersonalMapAllianceInput,
   PersonalMapAssignment,
@@ -149,6 +156,10 @@ const AUTO_SAVE_INDICATOR_MINIMUM_MS = 5_000;
 const SAVE_RESULT_INDICATOR_MS = 3_000;
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 const MAP_LEGEND_QUERY_PARAM = 'legend';
+const ThreeMapStructuresLayer = lazy(() =>
+  import('./ThreeMapStructuresLayer').then((module) => ({
+    default: module.ThreeMapStructuresLayer,
+  })));
 async function keepAutoSaveIndicatorVisible(startedAt: number): Promise<void> {
   const remaining = AUTO_SAVE_INDICATOR_MINIMUM_MS - (Date.now() - startedAt);
   if (remaining > 0) {
@@ -431,6 +442,34 @@ function drawCityMarking(
   ctx.restore();
 }
 
+function drawStructureLabel(
+  ctx: CanvasRenderingContext2D,
+  city: City,
+  label: string,
+  viewScale: number,
+  fontSize: number,
+  position: 'bottom' | 'top' | 'top-left',
+): void {
+  ctx.save();
+  ctx.font = `700 ${fontSize / viewScale}px Inter, Arial, sans-serif`;
+  ctx.textAlign = position === 'top-left' ? 'right' : 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#263747';
+  ctx.lineWidth = 2.5 / viewScale;
+  const labelX = position === 'top-left'
+    ? city.x - city.width / 2 + 28 / viewScale
+    : city.x;
+  const topLabelOffset = position === 'top' ? 20 : 11;
+  const labelY = position === 'bottom'
+    ? city.y + city.height / 2 + 11 / viewScale
+    : city.y - city.height / 2 - topLabelOffset / viewScale;
+  ctx.strokeText(label, labelX, labelY);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(label, labelX, labelY);
+  ctx.restore();
+}
+
 function pointInPolygon(point: Point, polygon: Point[]): boolean {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
@@ -666,10 +705,13 @@ export interface InteractiveMapEditorProps {
   exportCanvasRef?: RefObject<(() => HTMLCanvasElement | null) | null>;
   personalMap?: PersonalMapData;
   mapDefinition?: MapExport;
+  initialZoom?: number;
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
+  showCursorCoordinates?: boolean;
   showMapModes?: boolean;
+  mapStageActions?: ReactNode;
   showUnassignedCities?: boolean;
   availablePersonalMaps?: PersonalMapSummary[];
   selectedMapId?: string | null;
@@ -726,10 +768,13 @@ export function InteractiveMapEditor({
   exportCanvasRef,
   personalMap,
   mapDefinition,
+  initialZoom = 1,
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
+  showCursorCoordinates = true,
   showMapModes = true,
+  mapStageActions,
   showUnassignedCities = true,
   availablePersonalMaps = [],
   selectedMapId,
@@ -798,6 +843,7 @@ export function InteractiveMapEditor({
   const mapAssignmentsError = !isPersonalMap && mapAssignmentsQuery.isError && !mapAssignmentsQuery.data;
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = externalCanvasRef ?? internalCanvasRef;
+  const threeStructuresRef = useRef<ThreeMapStructuresHandle | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<MapExport>(() => {
     const map = mapDefinition ?? createInitialMap();
@@ -813,6 +859,10 @@ export function InteractiveMapEditor({
   const structureTargets = useMemo(
     () => getCentralStructureAssignmentTargets(data.regions, data.cities),
     [data.cities, data.regions],
+  );
+  const structureCities = useMemo(
+    () => structureTargets.map(({ city }) => city),
+    [structureTargets],
   );
   const unassignableCentralRegionId = structureTargets[0]?.centralRegionId;
   const assignmentRegions = useMemo(
@@ -870,7 +920,7 @@ export function InteractiveMapEditor({
   const [isZoomSliderOpen, setIsZoomSliderOpen] = useState(false);
   const hasInitializedViewingAlliance = useRef(false);
   const [hover, setHover] = useState<Selection>(null);
-  const [zoom, setZoom] = useState(readOnly ? 1.75 : 1);
+  const [zoom, setZoom] = useState(readOnly ? 1.75 : clampMapZoom(initialZoom));
   const zoomRef = useRef(zoom);
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
   const [drag, setDrag] = useState<DragState>(null);
@@ -1327,8 +1377,11 @@ export function InteractiveMapEditor({
   }, []);
 
   const hitTest = useCallback((point: Point): Selection => {
-    const structureTarget = [...structureTargets].reverse().find((target) =>
-      isPointInStructureTarget(point, target));
+    const raycastStructureId = threeStructuresRef.current?.hitTestMapPoint(point);
+    const structureTarget = raycastStructureId
+      ? structureTargets.find(({ city }) => city.id === raycastStructureId)
+      : [...structureTargets].reverse().find((target) =>
+        isPointInStructureTarget(point, target));
     if (structureTarget) return { id: structureTarget.region.id };
     const region = [...data.regions].reverse().find((item) =>
       item.id !== unassignableCentralRegionId &&
@@ -1366,6 +1419,14 @@ export function InteractiveMapEditor({
   const initialAssignmentSet = assignmentSets[initialAssignmentKey] ?? assignmentSets.initial;
   const finalAssignmentSet = assignmentSets[finalAssignmentKey] ?? assignmentSets.final;
   const activeAssignmentSet = assignmentSets[activeAssignmentKey] ?? new Map<string, string[]>();
+  const structureAllianceColors = useMemo<Record<string, string>>(() => {
+    const colors: Record<string, string> = {};
+    for (const { city, region } of structureTargets) {
+      const allianceTag = activeAssignmentSet.get(region.id)?.[0];
+      if (allianceTag) colors[city.id] = getAllianceColor(allianceTag);
+    }
+    return colors;
+  }, [activeAssignmentSet, getAllianceColor, structureTargets]);
   const capitalMapRegionAdjacencies = useMemo(
     () => getRegionAdjacencies(assignmentRegions),
     [assignmentRegions],
@@ -1787,7 +1848,9 @@ export function InteractiveMapEditor({
       }
     }
 
-    for (const { segments } of capitalMapAllianceGroupBoundaries) {
+    for (const { group, segments } of capitalMapAllianceGroupBoundaries) {
+      if (group.regionIds.every((regionId) =>
+        structureTargets.some((target) => target.region.id === regionId))) continue;
       ctx.save();
       ctx.beginPath();
       for (const { start, end } of segments) {
@@ -1805,6 +1868,7 @@ export function InteractiveMapEditor({
     if (selection) selectedRegionIdsToOutline.add(selection.id);
     for (const region of assignmentRegions) {
       if (!selectedRegionIdsToOutline.has(region.id)) continue;
+      if (structureTargets.some((target) => target.region.id === region.id)) continue;
       ctx.save();
       ctx.beginPath();
       region.points.forEach((point, index) => {
@@ -1870,19 +1934,18 @@ export function InteractiveMapEditor({
         ? getPersonalMapAllianceTag(tag, personalMap?.alliances ?? []) ?? tag
         : tag);
       const allianceTagLabel = getStructureAssignmentLabel(target.city.name, displayAllianceTags);
-      const allianceColor = currentTags[0]
-        ? getAllianceColor(currentTags[0])
-        : undefined;
-      drawCityMarking(
+      const labelPosition = target.city.name === 'Turret 1'
+        ? 'top'
+        : target.city.name === 'Turret 3'
+          ? 'top-left'
+          : 'bottom';
+      drawStructureLabel(
         ctx,
         target.city,
-        target.city.name,
-        false,
-        viewZoom,
         allianceTagLabel,
         view.scale,
         allianceTagFontSize,
-        allianceColor,
+        labelPosition,
       );
     }
 
@@ -1952,7 +2015,17 @@ export function InteractiveMapEditor({
       const exportCanvas = document.createElement('canvas');
       exportCanvas.width = Math.ceil(data.mapWidth * scale) + 2;
       exportCanvas.height = Math.ceil(data.mapHeight * scale) + 2;
+      const viewScale = Math.min(
+        (exportCanvas.width - 2) / data.mapWidth,
+        (exportCanvas.height - 2) / data.mapHeight,
+      );
+      const exportView: MapStructureView = {
+        scale: viewScale,
+        offsetX: (exportCanvas.width - data.mapWidth * viewScale) / 2,
+        offsetY: (exportCanvas.height - data.mapHeight * viewScale) / 2,
+      };
       redraw(exportCanvas, true);
+      threeStructuresRef.current?.renderToCanvas(exportCanvas, exportView);
       return exportCanvas;
     };
     return () => {
@@ -1973,8 +2046,11 @@ export function InteractiveMapEditor({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const animateAllianceGlow = !prefersReducedMotion &&
       (Boolean(viewingAllianceTag) || highlightedUnassignedLevel !== null);
+    const hasSelectedMapRegion = selectedRegionIds.some((regionId) =>
+      !structureTargets.some((target) => target.region.id === regionId)) ||
+      Boolean(selection && !structureTargets.some((target) => target.region.id === selection.id));
     const animateSelectedRegions = !prefersReducedMotion &&
-      (selectedRegionIds.length > 0 || selection !== null);
+      hasSelectedMapRegion;
     const hasActiveAssignmentAnimations = () => {
       const now = window.performance.now();
       for (const [key, animation] of assignmentAnimationsRef.current) {
@@ -2021,6 +2097,7 @@ export function InteractiveMapEditor({
     selectedModeId,
     selectedRegionIds,
     selection,
+    structureTargets,
     viewingAllianceTag,
   ]);
 
@@ -3051,6 +3128,9 @@ export function InteractiveMapEditor({
           <canvas
             ref={canvasRef}
             className={readOnly ? (drag ? 'map-canvas-grabbing' : 'map-canvas-grab') : undefined}
+            style={!readOnly && hover && structureTargets.some((target) => target.region.id === hover.id)
+              ? { cursor: 'pointer' }
+              : undefined}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
@@ -3058,7 +3138,23 @@ export function InteractiveMapEditor({
             onPointerCancel={handlePointerCancel}
             data-testid="interactive-map-canvas"
           />
-          {showMapModes && (
+          {structureCities.length > 0 && (
+            <Suspense fallback={null}>
+              <ThreeMapStructuresLayer
+                ref={threeStructuresRef}
+                cities={structureCities}
+                mapWidth={data.mapWidth}
+                mapHeight={data.mapHeight}
+                zoom={zoom}
+                pan={pan}
+                allianceColors={structureAllianceColors}
+                onRenderError={(error) => {
+                  console.error('Unable to render Three.js map structures.', error);
+                }}
+              />
+            </Suspense>
+          )}
+          {mapStageActions ?? (showMapModes ? (
             <MapStageControl
               modes={stageModes}
               selectedModeId={selectedModeId}
@@ -3075,7 +3171,7 @@ export function InteractiveMapEditor({
                 handleCompareChange(nextCompare);
               }}
             />
-          )}
+          ) : null)}
           <InteractiveMapZoomControls
             zoom={zoom}
             minZoom={MIN_MAP_ZOOM}
@@ -3182,7 +3278,7 @@ export function InteractiveMapEditor({
               </button>
             </div>
           )}
-          {cursorPosition && cursorMapPosition && cursorInMapBounds && cursorTooltipPosition && (
+          {showCursorCoordinates && cursorPosition && cursorMapPosition && cursorInMapBounds && cursorTooltipPosition && (
             <div
               className="map-cursor-coordinates"
               data-testid="map-cursor-coordinates"

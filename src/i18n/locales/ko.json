@@ -21,7 +21,8 @@
             "reject": "거부",
             "approved": "✓ 승인됨",
             "rejected": "✕ 거부됨",
-            "save": "저장"
+            "save": "저장",
+            "loading": "불러오는 중"
         },
         "status": {
             "loading": "불러오는 중",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "확인"
+        },
+        "mapPlanner": {
+            "eyebrow": "맵 선택",
+            "title": "무엇을 계획할까요?",
+            "description": "계획에 맞는 맵을 선택하세요. 언제든 여기로 돌아와 계획 도구를 바꿀 수 있습니다.",
+            "backHome": "홈으로 돌아가기",
+            "caption": "계획 공간 선택",
+            "sectionKicker": "맵 계획 도구",
+            "sectionTitle": "시작할 계획 도구 선택",
+            "options": {
+                "city": {
+                    "eyebrow": "도시 맵",
+                    "title": "도시 계획 도구",
+                    "description": "도시 맵을 만들고 관리하며 연맹을 정리하고 함께 영토를 계획하세요.",
+                    "action": "도시 계획 도구 열기"
+                },
+                "capital": {
+                    "eyebrow": "수도 / SVS 맵",
+                    "title": "수도/SVS 계획 도구",
+                    "description": "전용 이벤트 맵 편집기로 수도 또는 SVS 영토를 계획하세요.",
+                    "action": "수도/SVS 계획 도구 열기"
+                }
+            }
         }
     },
     "wizard": {
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "공유 지도를 보려면 지도 ID, 공유 ID 또는 지도 슬러그를 입력하세요.",
         "mapLookupLabel": "지도 ID, 공유 ID 또는 슬러그",
         "mapLookupPlaceholder": "지도 참조 입력",
-        "mapLookupSubmit": "지도 보기"
+        "mapLookupSubmit": "지도 보기",
+        "deleteMap": "맵 삭제",
+        "deleteMapConfirmTitle": "{{name}}을(를) 삭제할까요?",
+        "deleteMapConfirmDescription": "이 맵과 모든 지역 배정을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+        "deleteMapFailed": "맵을 삭제하지 못했습니다. 다시 시도해 주세요.",
+        "renameMap": "맵 이름 변경",
+        "renameMapFailed": "맵 이름을 변경하지 못했습니다. 다시 시도해 주세요.",
+        "resetAssignments": "배정 초기화",
+        "resetAssignmentsTitle": "모든 배정을 초기화할까요?",
+        "resetAssignmentsDescription": "이 맵의 모든 지역 배정을 삭제합니다. 연맹 설정과 맵 배치는 그대로 유지됩니다.",
+        "mapTransfer": "맵 이전",
+        "importMap": "맵 파일 가져오기",
+        "exportMap": "맵 파일 내보내기",
+        "signInRequiredToShare": "이 맵을 공유하려면 로그인하세요."
     }
 }

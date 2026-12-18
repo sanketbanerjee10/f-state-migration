@@ -5,11 +5,13 @@ import {
   createEmptyLocalPersonalMap,
   deleteLocalPersonalMapMode,
   hasLocalPersonalMapData,
+  readLocalPersonalMapAlliances,
   readLocalPersonalMapCollection,
   readLocalPersonalMap,
   reorderLocalPersonalMapModes,
   updateLocalAssignmentStage,
   updateLocalPersonalMapMode,
+  writeLocalPersonalMapAlliances,
   writeLocalPersonalMapCollection,
   writeLocalPersonalMap,
 } from '@/lib/localPersonalMapStore';
@@ -151,6 +153,17 @@ describe('local personal map storage', () => {
 
     expect(readLocalPersonalMapCollection('svs.collection', 'svs.legacy', firstMap))
       .toEqual(collection);
+  });
+
+  it('round-trips an alliance list under a shared storage key', () => {
+    const storage = new MemoryStorage();
+    vi.stubGlobal('window', { localStorage: storage });
+    const alliances = [{ id: 'alliance-a', tag: 'A', name: 'Alliance A', color: '#123456' }];
+
+    expect(readLocalPersonalMapAlliances('capital-wars.alliances')).toBeNull();
+    writeLocalPersonalMapAlliances(alliances, 'capital-wars.alliances');
+
+    expect(readLocalPersonalMapAlliances('capital-wars.alliances')).toEqual(alliances);
   });
 
   it('rejects malformed saved drafts rather than replacing them silently', () => {

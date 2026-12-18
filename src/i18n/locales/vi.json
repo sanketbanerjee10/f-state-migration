@@ -21,7 +21,8 @@
             "reject": "Từ chối",
             "approved": "✓ Đã phê duyệt",
             "rejected": "✕ Bị từ chối",
-            "save": "Lưu"
+            "save": "Lưu",
+            "loading": "Đang tải"
         },
         "status": {
             "loading": "Đang tải",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "Xác nhận"
+        },
+        "mapPlanner": {
+            "eyebrow": "CHỌN BẢN ĐỒ",
+            "title": "Bạn muốn lập kế hoạch gì?",
+            "description": "Chọn bản đồ phù hợp với kế hoạch của bạn. Bạn có thể đổi công cụ lập kế hoạch bất cứ lúc nào từ đây.",
+            "backHome": "Về trang chủ",
+            "caption": "CHỌN KHÔNG GIAN LẬP KẾ HOẠCH",
+            "sectionKicker": "CÔNG CỤ LẬP KẾ HOẠCH",
+            "sectionTitle": "Chọn công cụ để bắt đầu",
+            "options": {
+                "city": {
+                    "eyebrow": "BẢN ĐỒ THÀNH PHỐ",
+                    "title": "Lập kế hoạch Thành phố",
+                    "description": "Tạo và quản lý bản đồ thành phố, sắp xếp liên minh và cùng lập kế hoạch lãnh thổ.",
+                    "action": "Mở công cụ Thành phố"
+                },
+                "capital": {
+                    "eyebrow": "BẢN ĐỒ THỦ ĐÔ / SVS",
+                    "title": "Lập kế hoạch Thủ đô/SVS",
+                    "description": "Lập kế hoạch lãnh thổ Thủ đô hoặc SVS bằng trình chỉnh sửa sự kiện riêng.",
+                    "action": "Mở công cụ Thủ đô/SVS"
+                }
+            }
         }
     },
     "wizard": {
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "Nhập ID bản đồ, ID chia sẻ hoặc slug để xem bản đồ được chia sẻ.",
         "mapLookupLabel": "ID bản đồ, ID chia sẻ hoặc slug",
         "mapLookupPlaceholder": "Nhập tham chiếu bản đồ",
-        "mapLookupSubmit": "Xem bản đồ"
+        "mapLookupSubmit": "Xem bản đồ",
+        "deleteMap": "Xóa bản đồ",
+        "deleteMapConfirmTitle": "Xóa {{name}}?",
+        "deleteMapConfirmDescription": "Thao tác này sẽ xóa vĩnh viễn bản đồ và mọi phân công của nó. Không thể hoàn tác.",
+        "deleteMapFailed": "Không thể xóa bản đồ. Vui lòng thử lại.",
+        "renameMap": "Đổi tên bản đồ",
+        "renameMapFailed": "Không thể đổi tên bản đồ. Vui lòng thử lại.",
+        "resetAssignments": "Xóa phân công",
+        "resetAssignmentsTitle": "Xóa mọi phân công?",
+        "resetAssignmentsDescription": "Thao tác này sẽ xóa mọi phân công khu vực khỏi bản đồ. Cài đặt liên minh và bố cục bản đồ vẫn được giữ nguyên.",
+        "mapTransfer": "Chuyển bản đồ",
+        "importMap": "Nhập tệp bản đồ",
+        "exportMap": "Xuất tệp bản đồ",
+        "signInRequiredToShare": "Đăng nhập để chia sẻ bản đồ này."
     }
 }

@@ -21,7 +21,8 @@
             "reject": "拒絕",
             "approved": "✓ 已核准",
             "rejected": "✕ 已拒絕",
-            "save": "儲存"
+            "save": "儲存",
+            "loading": "載入中"
         },
         "status": {
             "loading": "載入中",
@@ -252,6 +253,29 @@
                 "banterDescription": "我們會開玩笑、互相調侃，也會競爭。但享受樂趣和讓別人感到不受歡迎是兩回事。我們相信，這個界線很重要。",
                 "peopleTitle": "人比排名重要",
                 "peopleDescription": "我們追求勝利，但絕不以犧牲社群為代價。遊戲本該帶來樂趣，沒有任何活動或排名值得讓玩家因此受苦。"
+            }
+        },
+        "mapPlanner": {
+            "eyebrow": "選擇地圖",
+            "title": "你想規劃什麼？",
+            "description": "選擇適合你計畫的地圖。隨時可以回到這裡切換規劃工具。",
+            "backHome": "返回首頁",
+            "caption": "選擇規劃空間",
+            "sectionKicker": "地圖規劃工具",
+            "sectionTitle": "選擇規劃工具以開始",
+            "options": {
+                "city": {
+                    "eyebrow": "城市地圖",
+                    "title": "城市規劃器",
+                    "description": "建立和管理城市地圖，整理聯盟，並一起規劃領地。",
+                    "action": "開啟城市規劃器"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS 地圖",
+                    "title": "首都/SVS規劃器",
+                    "description": "使用專用活動地圖編輯器規劃首都或SVS領地。",
+                    "action": "開啟首都/SVS規劃器"
+                }
             }
         }
     },
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "輸入地圖 ID、分享 ID 或地圖 slug，以檢視共用地圖。",
         "mapLookupLabel": "地圖 ID、分享 ID 或 slug",
         "mapLookupPlaceholder": "輸入地圖參照",
-        "mapLookupSubmit": "檢視地圖"
+        "mapLookupSubmit": "檢視地圖",
+        "deleteMap": "刪除地圖",
+        "deleteMapConfirmTitle": "刪除 {{name}}？",
+        "deleteMapConfirmDescription": "這會永久刪除此地圖及其所有分配。此操作無法復原。",
+        "deleteMapFailed": "無法刪除地圖，請再試一次。",
+        "renameMap": "重新命名地圖",
+        "renameMapFailed": "無法重新命名地圖，請再試一次。",
+        "resetAssignments": "重置分配",
+        "resetAssignmentsTitle": "重置所有分配？",
+        "resetAssignmentsDescription": "這會移除此地圖中的所有區域分配。聯盟設定和地圖版面會保留。",
+        "mapTransfer": "地圖傳輸",
+        "importMap": "匯入地圖檔案",
+        "exportMap": "匯出地圖檔案",
+        "signInRequiredToShare": "請登入以分享此地圖。"
     }
 }

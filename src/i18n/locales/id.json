@@ -21,7 +21,8 @@
             "reject": "Tolak",
             "approved": "✓ Disetujui",
             "rejected": "✕ Ditolak",
-            "save": "Simpan"
+            "save": "Simpan",
+            "loading": "Memuat"
         },
         "status": {
             "loading": "Memuat",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "Konfirmasi"
+        },
+        "mapPlanner": {
+            "eyebrow": "PILIH PETAMU",
+            "title": "Apa yang ingin kamu rencanakan?",
+            "description": "Pilih peta yang sesuai dengan rencanamu. Kamu bisa berpindah perencana kapan saja dari sini.",
+            "backHome": "Kembali ke beranda",
+            "caption": "PILIH TEMPAT MERENCANAKAN",
+            "sectionKicker": "PERENCANA PETA",
+            "sectionTitle": "Pilih perencana untuk mulai",
+            "options": {
+                "city": {
+                    "eyebrow": "PETA KOTA",
+                    "title": "Perencana Kota",
+                    "description": "Bangun dan kelola peta kota, atur aliansi, serta rencanakan wilayah bersama.",
+                    "action": "Buka Perencana Kota"
+                },
+                "capital": {
+                    "eyebrow": "PETA CAPITAL / SVS",
+                    "title": "Perencana Capital/SVS",
+                    "description": "Rencanakan wilayah Capital atau SVS dengan editor acara khusus.",
+                    "action": "Buka Perencana Capital/SVS"
+                }
+            }
         }
     },
     "wizard": {
@@ -2292,6 +2316,19 @@
         "mapLookupDescription": "Masukkan ID peta, ID berbagi, atau slug untuk melihat peta bersama.",
         "mapLookupLabel": "ID peta, ID berbagi, atau slug",
         "mapLookupPlaceholder": "Masukkan referensi peta",
-        "mapLookupSubmit": "Lihat peta"
+        "mapLookupSubmit": "Lihat peta",
+        "deleteMap": "Hapus peta",
+        "deleteMapConfirmTitle": "Hapus {{name}}?",
+        "deleteMapConfirmDescription": "Ini akan menghapus peta beserta semua penugasannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
+        "deleteMapFailed": "Peta tidak dapat dihapus. Silakan coba lagi.",
+        "renameMap": "Ganti nama peta",
+        "renameMapFailed": "Nama peta tidak dapat diubah. Silakan coba lagi.",
+        "resetAssignments": "Reset penugasan",
+        "resetAssignmentsTitle": "Reset semua penugasan?",
+        "resetAssignmentsDescription": "Ini akan menghapus semua penugasan wilayah dari peta. Pengaturan aliansi dan tata letak peta tetap ada.",
+        "mapTransfer": "Pemindahan peta",
+        "importMap": "Impor file peta",
+        "exportMap": "Ekspor file peta",
+        "signInRequiredToShare": "Masuk untuk berbagi peta ini."
     }
 }

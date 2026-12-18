@@ -6,6 +6,10 @@ export interface MapStructureAssignmentTarget {
   region: Region;
 }
 
+export function getTurretHeadingAngle(turret: Point, capital: Point): number {
+  return Math.atan2(turret.y - capital.y, capital.x - turret.x);
+}
+
 function createCirclePoints(city: City): Point[] {
   return Array.from({ length: 24 }, (_, index) => {
     const angle = (index / 24) * Math.PI * 2;
@@ -68,6 +72,6 @@ export function isPointInStructureTarget(point: Point, target: MapStructureAssig
 export function getStructureAssignmentLabel(
   structureName: string,
   allianceTags: string[],
-): string | undefined {
-  return allianceTags.length ? `${structureName}: ${allianceTags.join(' / ')}` : undefined;
+): string {
+  return allianceTags.length ? `${structureName}: ${allianceTags.join(' / ')}` : structureName;
 }

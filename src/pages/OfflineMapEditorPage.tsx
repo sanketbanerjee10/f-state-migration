@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DismissibleToast } from '@/components/DismissibleToast';
 import {
@@ -14,23 +14,42 @@ import type {
 } from '@/lib/personalMapApi';
 import {
   createEmptyLocalPersonalMap,
+  readLocalPersonalMapAlliances,
   readLocalPersonalMapCollection,
   updateLocalModeAssignments,
+  writeLocalPersonalMapAlliances,
   writeLocalPersonalMapCollection,
   type LocalPersonalMapCollection,
 } from '@/lib/localPersonalMapStore';
 import type { MapExport } from '@/lib/interactiveMapData';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
+import {
+  getPersonalMapExportFilename,
+  parsePersonalMapFile,
+  serializePersonalMapFile,
+} from '@/lib/personalMapFile';
+import {
+  MAX_PERSONAL_MAP_ALLIANCES,
+  normalizePersonalAllianceTag,
+} from '@/lib/personalMapValidation';
 
 interface OfflineMapEditorPageProps {
   mapKey: string;
   mapName: string;
   mapDefinition: MapExport;
+  sharedAllianceStorageKey?: string;
+  initialZoom?: number;
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
+  showCursorCoordinates?: boolean;
   showResetAssignments?: boolean;
+  showImageDownload?: boolean;
+  includeImageLegend?: boolean;
   allowMultipleMaps?: boolean;
+  mapStageActions?: ReactNode;
+  headerActions?: ReactNode;
+  onSaveDraftReady?: (saveDraft: (() => Promise<void>) | null) => void;
 }
 
 function createInitialMapState(mapDefinition: MapExport, mapName: string): PersonalMapData {
@@ -52,15 +71,28 @@ function readMapState(
   mapKey: string,
   mapDefinition: MapExport,
   mapName: string,
+  sharedAllianceStorageKey?: string,
 ): { collection: LocalPersonalMapCollection; error: string | null } {
   const initialMap = createInitialMapState(mapDefinition, mapName);
   try {
+    const collection = readLocalPersonalMapCollection(
+      collectionStorageKey,
+      mapKey,
+      initialMap,
+    );
+    const sharedAlliances = sharedAllianceStorageKey
+      ? readLocalPersonalMapAlliances(sharedAllianceStorageKey)
+      : null;
     return {
-      collection: readLocalPersonalMapCollection(
-        collectionStorageKey,
-        mapKey,
-        initialMap,
-      ),
+      collection: sharedAlliances
+        ? {
+          ...collection,
+          maps: collection.maps.map((entry) => ({
+            ...entry,
+            map: { ...entry.map, alliances: sharedAlliances },
+          })),
+        }
+        : collection,
       error: null,
     };
   } catch (error) {
@@ -104,15 +136,23 @@ export function OfflineMapEditorPage({
   mapKey,
   mapName,
   mapDefinition,
+  initialZoom,
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
+  showCursorCoordinates = true,
   showResetAssignments = false,
+  showImageDownload = false,
+  includeImageLegend = true,
   allowMultipleMaps = false,
+  mapStageActions,
+  headerActions,
+  sharedAllianceStorageKey,
+  onSaveDraftReady,
 }: OfflineMapEditorPageProps) {
   const collectionStorageKey = `${mapKey}.collection.v1`;
   const [storedState, setStoredState] = useState(() =>
-    readMapState(collectionStorageKey, mapKey, mapDefinition, mapName));
+    readMapState(collectionStorageKey, mapKey, mapDefinition, mapName, sharedAllianceStorageKey));
   const { t } = useTranslation();
   const collectionRef = useRef(storedState.collection);
   const selectedMapEntry = storedState.collection.maps.find(
@@ -127,6 +167,7 @@ export function OfflineMapEditorPage({
   const [renameMapValue, setRenameMapValue] = useState('');
   const [renameMapError, setRenameMapError] = useState<string | null>(null);
   const [saveAction, setSaveAction] = useState<PersonalMapToolbarSaveAction | null>(null);
+  const [mapFileBusy, setMapFileBusy] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
   const legendEntriesRef = useRef<MapImageLegendEntry[] | null>(null);
@@ -138,7 +179,11 @@ export function OfflineMapEditorPage({
     const collection = {
       ...collectionRef.current,
       maps: collectionRef.current.maps.map((entry) =>
-        entry.id === selectedMapEntry.id ? { ...entry, map } : entry),
+        entry.id === selectedMapEntry.id
+          ? { ...entry, map }
+          : sharedAllianceStorageKey
+            ? { ...entry, map: { ...entry.map, alliances: map.alliances } }
+            : entry),
     };
     collectionRef.current = collection;
     setStoredState({ collection, error: null });
@@ -148,6 +193,9 @@ export function OfflineMapEditorPage({
 
   const saveLocalDraft = useCallback(async () => {
     try {
+      if (sharedAllianceStorageKey) {
+        writeLocalPersonalMapAlliances(mapRef.current.alliances, sharedAllianceStorageKey);
+      }
       writeLocalPersonalMapCollection(collectionRef.current, collectionStorageKey);
       setStoredState((current) => ({ ...current, error: null }));
       setLocalDraftDirty(false);
@@ -159,7 +207,12 @@ export function OfflineMapEditorPage({
       setStoredState((current) => ({ ...current, error: message }));
       throw new Error(message);
     }
-  }, [collectionStorageKey]);
+  }, [collectionStorageKey, sharedAllianceStorageKey]);
+
+  useEffect(() => {
+    onSaveDraftReady?.(saveLocalDraft);
+    return () => onSaveDraftReady?.(null);
+  }, [onSaveDraftReady, saveLocalDraft]);
 
   const saveAssignments = useCallback(async (
     modeId: string,
@@ -259,7 +312,10 @@ export function OfflineMapEditorPage({
         newMapName = `${mapName} ${suffix}`;
       }
 
-      const map = createInitialMapState(mapDefinition, newMapName);
+      const map = {
+        ...createInitialMapState(mapDefinition, newMapName),
+        alliances: mapRef.current.alliances,
+      };
       const mapEntry = { id: createOfflineMapId(), map };
       const collection = {
         selectedMapId: mapEntry.id,
@@ -277,6 +333,38 @@ export function OfflineMapEditorPage({
       reportMapActionError(error, 'Unable to create an offline map.');
     });
   }, [mapDefinition, mapName, reportMapActionError, saveLocalDraft, saveMapCollection]);
+
+  const handleDeleteMap = useCallback(async () => {
+    await saveLocalDraft();
+    const current = collectionRef.current;
+    const deletedMapIndex = current.maps.findIndex(({ id }) => id === current.selectedMapId);
+    if (deletedMapIndex < 0) throw new Error('The selected offline map no longer exists.');
+
+    const remainingMaps = current.maps.filter(({ id }) => id !== current.selectedMapId);
+    const collection: LocalPersonalMapCollection = remainingMaps.length > 0
+      ? {
+        selectedMapId: remainingMaps[Math.min(deletedMapIndex, remainingMaps.length - 1)].id,
+        maps: remainingMaps,
+      }
+      : {
+        selectedMapId: 'default',
+        maps: [{
+          id: 'default',
+          map: {
+            ...createInitialMapState(mapDefinition, mapName),
+            alliances: mapRef.current.alliances,
+          },
+        }],
+      };
+
+    await saveMapCollection(collection);
+    const nextSelectedMap = collection.maps.find(({ id }) => id === collection.selectedMapId);
+    if (!nextSelectedMap) throw new Error('The offline map collection has no selected map.');
+    collectionRef.current = collection;
+    mapRef.current = nextSelectedMap.map;
+    setStoredState({ collection, error: null });
+    setLocalDraftDirty(false);
+  }, [mapDefinition, mapName, saveLocalDraft, saveMapCollection]);
 
   const handleOpenRenameMap = () => {
     setRenameMapValue(selectedMapEntry.map.mapName ?? mapName);
@@ -314,16 +402,111 @@ export function OfflineMapEditorPage({
     }));
   }, [commitMap]);
 
+  const handleExportMap = useCallback(() => {
+    try {
+      const contents = serializePersonalMapFile(mapRef.current);
+      const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = getPersonalMapExportFilename(mapRef.current.mapName);
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch (error) {
+      reportMapActionError(error, 'Unable to export the current map.');
+    }
+  }, [reportMapActionError]);
+
+  const handleImportMap = useCallback(async (file: File) => {
+    setMapFileBusy(true);
+    try {
+      const validRegionIds = new Set(mapDefinition.regions.map(({ id }) => id));
+      const importedMapData = parsePersonalMapFile(await file.text(), validRegionIds);
+      const now = new Date().toISOString();
+      const current = collectionRef.current;
+      const currentAlliances = current.maps[0]?.map.alliances ?? [];
+      const importedAllianceByTag = new Map(importedMapData.alliances.map((alliance) => [
+        normalizePersonalAllianceTag(alliance.tag),
+        alliance,
+      ]));
+      let sharedAlliances = importedMapData.alliances;
+      if (sharedAllianceStorageKey) {
+        sharedAlliances = currentAlliances.map((alliance) => {
+          const imported = importedAllianceByTag.get(normalizePersonalAllianceTag(alliance.tag));
+          if (!imported) return alliance;
+          importedAllianceByTag.delete(normalizePersonalAllianceTag(imported.tag));
+          return { ...alliance, ...imported, id: alliance.id };
+        });
+        for (const alliance of importedAllianceByTag.values()) {
+          sharedAlliances.push({ ...alliance, id: createOfflineAllianceId() });
+        }
+      }
+      if (sharedAlliances.length > MAX_PERSONAL_MAP_ALLIANCES) {
+        throw new Error('The imported map would exceed the alliance limit for this map collection.');
+      }
+      const importedAllianceIds = new Map(importedMapData.alliances.map((alliance) => {
+        const sharedAlliance = sharedAlliances.find((item) =>
+          normalizePersonalAllianceTag(item.tag) === normalizePersonalAllianceTag(alliance.tag));
+        if (!sharedAlliance) throw new Error('An imported alliance could not be matched.');
+        return [alliance.id, sharedAlliance.id];
+      }));
+      const importedMap: PersonalMapData = {
+        ...importedMapData,
+        exists: true,
+        id: undefined,
+        mapName: importedMapData.mapName?.trim() || file.name.replace(/\.json$/i, ''),
+        createdAt: now,
+        updatedAt: now,
+        shareToken: null,
+        passwordProtected: false,
+        alliances: sharedAlliances,
+        modes: importedMapData.modes.map((mode) => ({
+          ...mode,
+          assignments: mode.assignments.map((assignment) => {
+            const allianceId = importedAllianceIds.get(assignment.allianceId);
+            if (!allianceId) throw new Error('An imported assignment could not be matched to its alliance.');
+            return { ...assignment, allianceId };
+          }),
+        })),
+      };
+      const mapEntry = { id: createOfflineMapId(), map: importedMap };
+      const collection: LocalPersonalMapCollection = {
+        selectedMapId: mapEntry.id,
+        maps: [
+          ...current.maps.map((entry) => sharedAllianceStorageKey
+            ? { ...entry, map: { ...entry.map, alliances: importedMap.alliances } }
+            : entry),
+          mapEntry,
+        ],
+      };
+      if (sharedAllianceStorageKey) {
+        writeLocalPersonalMapAlliances(sharedAlliances, sharedAllianceStorageKey);
+      }
+      await saveMapCollection(collection);
+      collectionRef.current = collection;
+      mapRef.current = importedMap;
+      setStoredState({ collection, error: null });
+      setLocalDraftDirty(false);
+    } catch (error) {
+      reportMapActionError(error, 'Unable to import the map file.');
+    } finally {
+      setMapFileBusy(false);
+    }
+  }, [mapDefinition.regions, reportMapActionError, saveMapCollection, sharedAllianceStorageKey]);
+
   const mapSummaries = storedState.collection.maps.map(({ id, map }) =>
     getOfflineMapSummary(id, map));
 
   return (
-    <main className="interactive-map-page personal-map-page" data-testid="offline-map-editor-page">
+    <main
+      className="interactive-map-page personal-map-page"
+      data-testid="offline-map-editor-page"
+    >
       <PersonalMapPageHeader
         maps={allowMultipleMaps ? mapSummaries : undefined}
         selectedMapId={allowMultipleMaps ? selectedMapEntry.id : null}
         onMapChange={allowMultipleMaps ? handleMapChange : undefined}
         onCreateMap={allowMultipleMaps ? handleCreateMap : undefined}
+        onDeleteMap={allowMultipleMaps ? handleDeleteMap : undefined}
         mapName={selectedMapEntry.map.mapName ?? mapName}
         isRenamingMap={allowMultipleMaps && isRenamingMap}
         renameMapValue={renameMapValue}
@@ -337,6 +520,9 @@ export function OfflineMapEditorPage({
         }}
         showRenameControls={allowMultipleMaps}
         showMapControls={allowMultipleMaps}
+        showImageDownload={showImageDownload}
+        includeImageLegend={includeImageLegend}
+        headerActions={headerActions}
         onResetAssignments={showResetAssignments ? handleResetAssignments : undefined}
         saveAction={saveAction}
         canvasRef={canvasRef}
@@ -345,19 +531,40 @@ export function OfflineMapEditorPage({
         exportCanvasRef={exportCanvasRef}
         showAccountControls={false}
         showShare={false}
+        onImportMap={(file) => { void handleImportMap(file); }}
+        onExportMap={handleExportMap}
+        mapFileBusy={mapFileBusy}
       />
       {storedState.error && <DismissibleToast message={storedState.error} />}
       <InteractiveMapEditor
         key={selectedMapEntry.id}
         personalMap={selectedMapEntry.map}
         mapDefinition={mapDefinition}
+        initialZoom={initialZoom}
+        availablePersonalMaps={allowMultipleMaps ? mapSummaries : undefined}
+        selectedMapId={allowMultipleMaps ? selectedMapEntry.id : undefined}
+        onMapChange={allowMultipleMaps ? handleMapChange : undefined}
+        onCreateMap={allowMultipleMaps ? handleCreateMap : undefined}
+        mapName={selectedMapEntry.map.mapName ?? mapName}
+        isRenamingMap={allowMultipleMaps && isRenamingMap}
+        renameMapValue={renameMapValue}
+        renameMapError={renameMapError}
+        onRenameMap={allowMultipleMaps ? handleOpenRenameMap : undefined}
+        onRenameMapValueChange={setRenameMapValue}
+        onSaveMapName={allowMultipleMaps ? handleSaveMapName : undefined}
+        onCancelMapRename={() => {
+          setIsRenamingMap(false);
+          setRenameMapError(null);
+        }}
         showMapFrame={showMapFrame}
         showAssignmentPatterns={showAssignmentPatterns}
         showRegionAllianceLabels={showRegionAllianceLabels}
+        showCursorCoordinates={showCursorCoordinates}
         localOnly
         localDraftDirty={localDraftDirty}
         showMapModes={false}
         showUnassignedCities={false}
+        mapStageActions={mapStageActions}
         onSavePersonalAssignments={saveAssignments}
         onSaveLocalDraft={saveLocalDraft}
         onLocalDraftChange={() => setLocalDraftDirty(true)}

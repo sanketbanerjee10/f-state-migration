@@ -21,7 +21,8 @@
             "reject": "Rejeter",
             "approved": "✓ Approuvée",
             "rejected": "✕ Rejetée",
-            "save": "Enregistrer"
+            "save": "Enregistrer",
+            "loading": "Chargement"
         },
         "status": {
             "loading": "Chargement",
@@ -252,6 +253,29 @@
                 "banterDescription": "Nous plaisantons, nous nous taquinons et nous rivalisons. Mais il y a une différence entre s'amuser et faire en sorte que quelqu'un se sente indésirable. Nous pensons que cette différence compte.",
                 "peopleTitle": "Les personnes avant le classement",
                 "peopleDescription": "Nous voulons gagner, mais jamais au détriment de notre communauté. Aucun événement ni classement ne mérite de rendre les joueurs malheureux dans un jeu auquel ils sont censés prendre plaisir."
+            }
+        },
+        "mapPlanner": {
+            "eyebrow": "CHOISIS TA CARTE",
+            "title": "Que veux-tu planifier ?",
+            "description": "Choisis la carte adaptée à ton projet. Tu peux changer de planificateur à tout moment en revenant ici.",
+            "backHome": "Retour à l’accueil",
+            "caption": "CHOISIS TON ESPACE DE PLANIFICATION",
+            "sectionKicker": "PLANIFICATEURS DE CARTE",
+            "sectionTitle": "Choisis un planificateur",
+            "options": {
+                "city": {
+                    "eyebrow": "CARTE DE VILLE",
+                    "title": "Planificateur de ville",
+                    "description": "Crée et gère une carte de ville, organise les alliances et planifie le territoire ensemble.",
+                    "action": "Ouvrir le planificateur de ville"
+                },
+                "capital": {
+                    "eyebrow": "CARTE CAPITAL / SVS",
+                    "title": "Planificateur Capital/SVS",
+                    "description": "Planifie le territoire Capital ou SVS avec l’éditeur dédié aux événements.",
+                    "action": "Ouvrir le planificateur Capital/SVS"
+                }
             }
         }
     },
@@ -2288,6 +2312,19 @@
         "mapLookupDescription": "Saisissez l’ID d’une carte, de partage ou son slug pour afficher une carte partagée.",
         "mapLookupLabel": "ID de carte, de partage ou slug",
         "mapLookupPlaceholder": "Saisissez la référence de la carte",
-        "mapLookupSubmit": "Afficher la carte"
+        "mapLookupSubmit": "Afficher la carte",
+        "deleteMap": "Supprimer la carte",
+        "deleteMapConfirmTitle": "Supprimer {{name}} ?",
+        "deleteMapConfirmDescription": "Cette action supprimera définitivement cette carte et toutes ses affectations. Elle est irréversible.",
+        "deleteMapFailed": "Impossible de supprimer la carte. Réessaie.",
+        "renameMap": "Renommer la carte",
+        "renameMapFailed": "Impossible de renommer la carte. Réessaie.",
+        "resetAssignments": "Réinitialiser les affectations",
+        "resetAssignmentsTitle": "Réinitialiser toutes les affectations ?",
+        "resetAssignmentsDescription": "Toutes les affectations de régions de cette carte seront supprimées. Les paramètres des alliances et la disposition resteront inchangés.",
+        "mapTransfer": "Transfert de carte",
+        "importMap": "Importer un fichier de carte",
+        "exportMap": "Exporter un fichier de carte",
+        "signInRequiredToShare": "Connecte-toi pour partager cette carte."
     }
 }

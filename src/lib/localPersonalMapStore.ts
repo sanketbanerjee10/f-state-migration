@@ -1,6 +1,7 @@
 import type {
   PersonalMapAssignment,
   PersonalMapAssignmentStage,
+  PersonalMapAlliance,
   PersonalMapData,
   PersonalMapMode,
 } from './personalMapApi';
@@ -89,6 +90,49 @@ export interface LocalPersonalMapCollection {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isPersonalMapAlliance(value: unknown): value is PersonalMapAlliance {
+  return isRecord(value)
+    && typeof value.id === 'string'
+    && value.id.length > 0
+    && typeof value.tag === 'string'
+    && typeof value.name === 'string'
+    && typeof value.color === 'string';
+}
+
+function parseLocalPersonalMapAlliances(value: unknown): PersonalMapAlliance[] {
+  if (
+    !Array.isArray(value)
+    || !value.every(isPersonalMapAlliance)
+  ) {
+    throw new Error('The saved shared alliance list is invalid.');
+  }
+  if (new Set(value.map(({ id }) => id)).size !== value.length) {
+    throw new Error('The saved shared alliance list is invalid.');
+  }
+  return value;
+}
+
+export function readLocalPersonalMapAlliances(
+  storageKey: string,
+): PersonalMapAlliance[] | null {
+  const saved = window.localStorage.getItem(storageKey);
+  if (saved === null) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(saved);
+  } catch {
+    throw new Error('The saved shared alliance list is invalid.');
+  }
+  return parseLocalPersonalMapAlliances(value);
+}
+
+export function writeLocalPersonalMapAlliances(
+  alliances: PersonalMapAlliance[],
+  storageKey: string,
+): void {
+  window.localStorage.setItem(storageKey, JSON.stringify(alliances));
 }
 
 function parseLocalPersonalMapCollection(value: unknown): LocalPersonalMapCollection {

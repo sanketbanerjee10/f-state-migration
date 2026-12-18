@@ -173,10 +173,63 @@ describe('personal map page header save button', () => {
     expect(container.querySelector('.personal-map-page-title')?.textContent).toBe('Offline map');
     expect(container.querySelector('[data-tour="share"]')).toBeNull();
     expect(container.querySelector('.personal-map-header-action')).toBeNull();
-    expect(container.querySelector('.map-image-download.personal-map-header-download')).not.toBeNull();
+    expect(container.querySelector('.map-image-download.personal-map-header-download')).toBeNull();
   });
 
-  it('marks the header download action for mobile hiding and keeps Share available', () => {
+  it('opens one map-file action and supports importing or exporting from its dialog', () => {
+    const onImportMap = vi.fn();
+    const onExportMap = vi.fn();
+    const file = new File(['{}'], 'map.json', { type: 'application/json' });
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          onImportMap={onImportMap}
+          onExportMap={onExportMap}
+        />,
+      );
+    });
+
+    const importInput = container.querySelector<HTMLInputElement>('input[type="file"]');
+    expect(importInput?.accept).toContain('application/json');
+    Object.defineProperty(importInput, 'files', { configurable: true, value: [file] });
+    const fileActionsButton = container.querySelector<HTMLButtonElement>(
+      '[data-testid="personal-map-file-actions"]',
+    );
+    expect(fileActionsButton).not.toBeNull();
+    expect(container.querySelector('button[aria-label="personalMap.importMap"]')).toBeNull();
+    expect(container.querySelector('button[aria-label="personalMap.exportMap"]')).toBeNull();
+
+    act(() => fileActionsButton?.click());
+    const dialog = document.body.querySelector('[role="dialog"]');
+    expect(dialog).not.toBeNull();
+    expect(dialog?.querySelector('h2')?.textContent).toBe('personalMap.mapTransfer');
+    expect(dialog?.querySelector('[role="separator"]')?.textContent).toBe('personalMap.or');
+
+    const importInputClick = vi.spyOn(importInput!, 'click').mockImplementation(() => {});
+    const importButton = [...(dialog?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((button) => button.textContent?.includes('personalMap.importMap'));
+    act(() => importButton?.click());
+    expect(importInputClick).toHaveBeenCalledOnce();
+    act(() => importInput?.dispatchEvent(new Event('change', { bubbles: true })));
+    expect(onImportMap).toHaveBeenCalledWith(file);
+
+    act(() => fileActionsButton?.click());
+    const reopenedDialog = document.body.querySelector('[role="dialog"]');
+    const exportButton = [...(reopenedDialog?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((button) => button.textContent?.includes('personalMap.exportMap'));
+    act(() => exportButton?.click());
+    expect(onExportMap).toHaveBeenCalledOnce();
+  });
+
+  it('shows the header download action alongside Share when enabled', () => {
     const onShare = vi.fn();
     container = document.createElement('div');
     document.body.appendChild(container);
@@ -189,6 +242,7 @@ describe('personal map page header save button', () => {
           canvasRef={React.createRef<HTMLCanvasElement | null>()}
           legendRef={React.createRef<HTMLElement | null>()}
           exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          showImageDownload
           onShare={onShare}
           onSignIn={vi.fn()}
           accountSurface={null}
@@ -271,6 +325,50 @@ describe('personal map page header save button', () => {
     const createButton = container.querySelector<HTMLButtonElement>('.personal-map-create-map-button');
     act(() => createButton?.click());
     expect(onCreateMap).toHaveBeenCalledOnce();
+  });
+
+  it('warns before deleting a map from the top bar', async () => {
+    const onDeleteMap = vi.fn().mockResolvedValue(undefined);
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          mapName="Capital War"
+          onDeleteMap={onDeleteMap}
+          onExportMap={vi.fn()}
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+        />,
+      );
+    });
+
+    const deleteButton = container.querySelector<HTMLButtonElement>('[data-testid="delete-map"]');
+    expect(deleteButton?.textContent).toBe('');
+    expect(deleteButton?.getAttribute('aria-label')).toBe('personalMap.deleteMap');
+    expect(deleteButton?.className).toContain('personal-map-header-delete-map');
+    const headerButtons = [...container.querySelectorAll<HTMLButtonElement>(
+      '.interactive-map-header-actions > button',
+    )];
+    expect(headerButtons.indexOf(container.querySelector<HTMLButtonElement>(
+      '[data-testid="personal-map-file-actions"]',
+    )!)).toBeLessThan(headerButtons.indexOf(deleteButton!));
+    act(() => deleteButton?.click());
+
+    const dialog = document.body.querySelector('[role="alertdialog"]');
+    expect(dialog?.textContent).toContain('personalMap.deleteMapConfirmTitle');
+    expect(dialog?.textContent).toContain('personalMap.deleteMapConfirmDescription');
+    expect(onDeleteMap).not.toHaveBeenCalled();
+
+    await act(async () => {
+      dialog?.querySelector<HTMLButtonElement>('[data-testid="confirm-delete-map"]')?.click();
+      await Promise.resolve();
+    });
+    expect(onDeleteMap).toHaveBeenCalledOnce();
   });
 
   it('switches the map title to an input with confirm and cancel actions while editing', () => {

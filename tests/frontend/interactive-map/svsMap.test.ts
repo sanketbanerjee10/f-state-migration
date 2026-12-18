@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import mapJson from '../../../docs/map/svs/svs_map.json';
+import attackMapJson from '../../../docs/map/svs/attack_svs_map.json';
+import defenceMapJson from '../../../docs/map/svs/defence_svs_map.json';
 import { parseMapData } from '@/lib/interactiveMapData';
 import {
   createEmptyLocalPersonalMap,
   updateLocalModeAssignments,
 } from '@/lib/localPersonalMapStore';
 
-describe('SVS map definition', () => {
+describe('SVS map definitions', () => {
   it('loads its generic geometry and supports local region assignments', () => {
-    const map = parseMapData(mapJson, 'generic');
+    const map = parseMapData(attackMapJson, 'generic');
 
     expect(map.mapWidth).toBe(1412);
     expect(map.mapHeight).toBe(1114);
@@ -29,5 +30,17 @@ describe('SVS map definition', () => {
     );
     expect(assignedMap.modes.find(({ kind }) => kind === 'initial')?.assignments)
       .toEqual([{ regionId: 'region-001', allianceId: 'alliance-a' }]);
+  });
+
+  it('keeps the defence map outer regions separate from the attack map', () => {
+    const attackMap = parseMapData(attackMapJson, 'generic');
+    const defenceMap = parseMapData(defenceMapJson, 'generic');
+
+    expect(attackMap.regions).toHaveLength(37);
+    expect(defenceMap.regions).toHaveLength(73);
+    expect(defenceMap.regions.filter(({ name }) => name.startsWith('Outer Region ')))
+      .toHaveLength(36);
+    expect(attackMap.regions.map(({ id }) => id))
+      .not.toContain('region-038');
   });
 });

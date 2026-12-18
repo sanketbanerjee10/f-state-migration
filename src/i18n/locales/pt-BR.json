@@ -21,7 +21,8 @@
             "reject": "Rejeitar",
             "approved": "✓ Aprovada",
             "rejected": "✕ Rejeitada",
-            "save": "Salvar"
+            "save": "Salvar",
+            "loading": "Carregando"
         },
         "status": {
             "loading": "Carregando",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "Confirmação"
+        },
+        "mapPlanner": {
+            "eyebrow": "ESCOLHA O MAPA",
+            "title": "O que você quer planejar?",
+            "description": "Escolha o mapa ideal para seu planejamento. Você pode trocar de planejador a qualquer momento aqui.",
+            "backHome": "Voltar ao início",
+            "caption": "ESCOLHA O ESPAÇO DE PLANEJAMENTO",
+            "sectionKicker": "PLANEJADORES DE MAPA",
+            "sectionTitle": "Escolha um planejador",
+            "options": {
+                "city": {
+                    "eyebrow": "MAPA DA CIDADE",
+                    "title": "Planejador da Cidade",
+                    "description": "Crie e gerencie um mapa da cidade, organize alianças e planeje territórios juntos.",
+                    "action": "Abrir planejador da cidade"
+                },
+                "capital": {
+                    "eyebrow": "MAPA CAPITAL / SVS",
+                    "title": "Planejador Capital/SVS",
+                    "description": "Planeje territórios da Capital ou SVS com o editor dedicado ao evento.",
+                    "action": "Abrir planejador Capital/SVS"
+                }
+            }
         }
     },
     "wizard": {
@@ -2371,6 +2395,19 @@
         "mapLookupDescription": "Digite o ID do mapa, o ID de compartilhamento ou o slug para ver um mapa compartilhado.",
         "mapLookupLabel": "ID do mapa, ID de compartilhamento ou slug",
         "mapLookupPlaceholder": "Digite a referência do mapa",
-        "mapLookupSubmit": "Ver mapa"
+        "mapLookupSubmit": "Ver mapa",
+        "deleteMap": "Excluir mapa",
+        "deleteMapConfirmTitle": "Excluir {{name}}?",
+        "deleteMapConfirmDescription": "Isso excluirá permanentemente este mapa e todas as atribuições. Esta ação não pode ser desfeita.",
+        "deleteMapFailed": "Não foi possível excluir o mapa. Tente novamente.",
+        "renameMap": "Renomear mapa",
+        "renameMapFailed": "Não foi possível renomear o mapa. Tente novamente.",
+        "resetAssignments": "Limpar atribuições",
+        "resetAssignmentsTitle": "Limpar todas as atribuições?",
+        "resetAssignmentsDescription": "Isso remove todas as atribuições de regiões deste mapa. As configurações das alianças e o layout serão mantidos.",
+        "mapTransfer": "Transferência do mapa",
+        "importMap": "Importar arquivo de mapa",
+        "exportMap": "Exportar arquivo de mapa",
+        "signInRequiredToShare": "Entre para compartilhar este mapa."
     }
 }

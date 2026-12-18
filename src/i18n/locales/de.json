@@ -21,7 +21,8 @@
             "reject": "Ablehnen",
             "approved": "✓ Genehmigt",
             "rejected": "✕ Abgelehnt",
-            "save": "Speichern"
+            "save": "Speichern",
+            "loading": "Wird geladen"
         },
         "status": {
             "loading": "Wird geladen",
@@ -252,6 +253,29 @@
                 "banterDescription": "Wir scherzen, necken uns und messen uns miteinander. Doch Spaß zu haben und jemanden auszugrenzen sind zwei verschiedene Dinge. Dieser Unterschied ist uns wichtig.",
                 "peopleTitle": "Menschen sind wichtiger als Ranglisten",
                 "peopleDescription": "Wir wollen gewinnen, aber niemals auf Kosten der Gemeinschaft. Kein Spielereignis und keine Rangliste ist es wert, Menschen in einem Spiel, das Spaß machen soll, unglücklich zu machen."
+            }
+        },
+        "mapPlanner": {
+            "eyebrow": "KARTE AUSWÄHLEN",
+            "title": "Was möchtest du planen?",
+            "description": "Wähle die passende Karte für dein Vorhaben. Du kannst jederzeit hierher zurückkehren und den Planer wechseln.",
+            "backHome": "Zurück zur Startseite",
+            "caption": "PLANUNGSBEREICH WÄHLEN",
+            "sectionKicker": "KARTENPLANER",
+            "sectionTitle": "Wähle einen Planer",
+            "options": {
+                "city": {
+                    "eyebrow": "STADTKARTE",
+                    "title": "Stadtplaner",
+                    "description": "Erstelle und verwalte eine Stadtkarte, organisiere Allianzen und plane gemeinsam Territorien.",
+                    "action": "Stadtplaner öffnen"
+                },
+                "capital": {
+                    "eyebrow": "CAPITAL-/SVS-KARTE",
+                    "title": "Capital/SVS-Planer",
+                    "description": "Plane Capital- oder SVS-Gebiete mit dem eigenen Karteneditor.",
+                    "action": "Capital/SVS-Planer öffnen"
+                }
             }
         }
     },
@@ -2288,6 +2312,19 @@
         "mapLookupDescription": "Gib eine Karten-ID, Freigabe-ID oder einen Karten-Slug ein, um eine geteilte Karte anzusehen.",
         "mapLookupLabel": "Karten-ID, Freigabe-ID oder Slug",
         "mapLookupPlaceholder": "Kartenreferenz eingeben",
-        "mapLookupSubmit": "Karte ansehen"
+        "mapLookupSubmit": "Karte ansehen",
+        "deleteMap": "Karte löschen",
+        "deleteMapConfirmTitle": "{{name}} löschen?",
+        "deleteMapConfirmDescription": "Dadurch werden diese Karte und alle ihre Zuweisungen dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "deleteMapFailed": "Die Karte konnte nicht gelöscht werden. Bitte versuche es erneut.",
+        "renameMap": "Karte umbenennen",
+        "renameMapFailed": "Die Karte konnte nicht umbenannt werden. Bitte versuche es erneut.",
+        "resetAssignments": "Zuweisungen zurücksetzen",
+        "resetAssignmentsTitle": "Alle Zuweisungen zurücksetzen?",
+        "resetAssignmentsDescription": "Dadurch werden alle Regionszuweisungen dieser Karte entfernt. Allianz-Einstellungen und Kartenlayout bleiben erhalten.",
+        "mapTransfer": "Kartenübertragung",
+        "importMap": "Kartendatei importieren",
+        "exportMap": "Kartendatei exportieren",
+        "signInRequiredToShare": "Melde dich an, um diese Karte zu teilen."
     }
 }

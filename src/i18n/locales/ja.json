@@ -21,7 +21,8 @@
             "reject": "却下",
             "approved": "✓ 承認済み",
             "rejected": "✕ 却下",
-            "save": "保存"
+            "save": "保存",
+            "loading": "読み込み中"
         },
         "status": {
             "loading": "読み込み中",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "確認"
+        },
+        "mapPlanner": {
+            "eyebrow": "マップを選択",
+            "title": "何を計画しますか？",
+            "description": "計画に合うマップを選べます。ここに戻ればいつでもプランナーを切り替えられます。",
+            "backHome": "ホームへ戻る",
+            "caption": "計画スペースを選択",
+            "sectionKicker": "マッププランナー",
+            "sectionTitle": "プランナーを選ぶ",
+            "options": {
+                "city": {
+                    "eyebrow": "都市マップ",
+                    "title": "都市プランナー",
+                    "description": "都市マップを作成・管理し、同盟を整理して一緒に領域を計画します。",
+                    "action": "都市プランナーを開く"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS マップ",
+                    "title": "首都/SVSプランナー",
+                    "description": "専用のイベントマップエディターで首都またはSVSの領域を計画します。",
+                    "action": "首都/SVSプランナーを開く"
+                }
+            }
         }
     },
     "wizard": {
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "マップID、共有ID、またはマップのスラッグを入力して共有マップを表示します。",
         "mapLookupLabel": "マップID、共有ID、またはスラッグ",
         "mapLookupPlaceholder": "マップ参照を入力",
-        "mapLookupSubmit": "マップを表示"
+        "mapLookupSubmit": "マップを表示",
+        "deleteMap": "マップを削除",
+        "deleteMapConfirmTitle": "{{name}}を削除しますか？",
+        "deleteMapConfirmDescription": "このマップとすべての割り当てが完全に削除されます。この操作は取り消せません。",
+        "deleteMapFailed": "マップを削除できませんでした。もう一度お試しください。",
+        "renameMap": "マップ名を変更",
+        "renameMapFailed": "マップ名を変更できませんでした。もう一度お試しください。",
+        "resetAssignments": "割り当てをリセット",
+        "resetAssignmentsTitle": "すべての割り当てをリセットしますか？",
+        "resetAssignmentsDescription": "このマップのすべての地域割り当てが削除されます。同盟設定とマップ配置は残ります。",
+        "mapTransfer": "マップの移行",
+        "importMap": "マップファイルを読み込む",
+        "exportMap": "マップファイルを書き出す",
+        "signInRequiredToShare": "このマップを共有するにはログインしてください。"
     }
 }

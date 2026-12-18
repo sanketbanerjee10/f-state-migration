@@ -88,4 +88,57 @@ describe('MapImageDownloadButton', () => {
     expect(downloadedCanvas?.height).toBe(136);
     expect(context.fillText).toHaveBeenCalledWith('North  3', expect.any(Number), expect.any(Number));
   });
+
+  it('omits the legend bar when requested', () => {
+    const context = {
+      measureText: vi.fn((text: string) => ({ width: text.length * 5 })),
+      drawImage: vi.fn(),
+      beginPath: vi.fn(),
+      roundRect: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+      fillRect: vi.fn(),
+      fillText: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
+    let downloadedCanvas: HTMLCanvasElement | null = null;
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation(function (callback) {
+      downloadedCanvas = this;
+      callback(new Blob(['image']));
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:map'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 100;
+    Object.defineProperty(canvas, 'clientWidth', { value: 100 });
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = 100;
+    exportCanvas.height = 100;
+    const legendEntries: MapImageLegendEntry[] = [
+      { tag: 'North', count: '3', color: 'rgb(1, 2, 3)' },
+    ];
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root?.render(
+        <MapImageDownloadButton
+          canvasRef={{ current: canvas }}
+          legendRef={{ current: null }}
+          legendEntriesRef={{ current: legendEntries }}
+          exportCanvasRef={{ current: () => exportCanvas }}
+          includeLegend={false}
+        />,
+      );
+    });
+    act(() => container?.querySelector<HTMLButtonElement>('button')?.click());
+
+    expect(downloadedCanvas?.height).toBe(exportCanvas.height);
+    expect(context.fillText).not.toHaveBeenCalled();
+  });
 });

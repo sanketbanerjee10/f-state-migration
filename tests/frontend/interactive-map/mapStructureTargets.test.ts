@@ -1,16 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import svsMapJson from '../../../docs/map/svs/svs_map.json';
+import svsMapJson from '../../../docs/map/svs/attack_svs_map.json';
+import defenceSvsMapJson from '../../../docs/map/svs/defence_svs_map.json';
 import { parseMapData } from '../../../src/lib/interactiveMapData';
 import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
   getStructureAssignmentLabel,
+  getTurretHeadingAngle,
   isPointInStructureTarget,
 } from '../../../src/lib/mapStructureTargets';
 
 const map = parseMapData(svsMapJson, 'generic');
+const defenceMap = parseMapData(defenceSvsMapJson, 'generic');
 
 describe('central structure assignment targets', () => {
+  it.each([map, defenceMap])('orients each turret toward the Capital', (mapData) => {
+    const capital = mapData.cities.find(({ type }) => type === 'capital');
+    expect(capital).toBeDefined();
+    if (!capital) return;
+
+    for (const turret of mapData.cities.filter(({ type }) => type === 'turret')) {
+      const angle = getTurretHeadingAngle(turret, capital);
+      const directionLength = Math.hypot(capital.x - turret.x, capital.y - turret.y);
+      expect(Math.cos(angle)).toBeCloseTo((capital.x - turret.x) / directionLength);
+      expect(Math.sin(angle)).toBeCloseTo((turret.y - capital.y) / directionLength);
+    }
+  });
+
+  it.each([map, defenceMap])('keeps Turret 1 just inside the lower Capital hex edge', (mapData) => {
+    const turret = mapData.cities.find(({ name }) => name === 'Turret 1');
+    const capitalRegion = mapData.regions.find(({ name }) => name === 'Capital');
+    expect(turret).toBeDefined();
+    expect(capitalRegion).toBeDefined();
+    if (!turret || !capitalRegion) return;
+
+    const lowerHexEdge = Math.max(...capitalRegion.points.map(({ y }) => y));
+    const gap = lowerHexEdge - (turret.y + turret.height / 2);
+    expect(gap).toBeGreaterThanOrEqual(10);
+    expect(gap).toBeLessThanOrEqual(16);
+  });
+
   it('creates independently assignable circles for the existing Capital and turrets', () => {
     const targets = getCentralStructureAssignmentTargets(map.regions, map.cities);
 
@@ -29,13 +58,22 @@ describe('central structure assignment targets', () => {
       targets[0],
     )).toBe(false);
     expect(getStructureAssignmentLabel('Capital', ['VIES'])).toBe('Capital: VIES');
-    expect(getStructureAssignmentLabel('Turret 1', [])).toBeUndefined();
+    expect(getStructureAssignmentLabel('Turret 1', [])).toBe('Turret 1');
     expect(getCentralStructureAssignmentTargets(
       map.regions,
       map.cities.map((city) => city.type === 'capital'
         ? { ...city, representation: 'placeholder' }
         : city),
     )).toEqual([]);
+  });
+
+  it.each([map, defenceMap])('keeps structure names visible without assignments', (mapData) => {
+    const targets = getCentralStructureAssignmentTargets(mapData.regions, mapData.cities);
+
+    expect(targets.length).toBeGreaterThan(0);
+    for (const { city } of targets) {
+      expect(getStructureAssignmentLabel(city.name, [])).toBe(city.name);
+    }
   });
 
   it('excludes the central hex from assignment while retaining its structure targets', () => {

@@ -21,7 +21,8 @@
             "reject": "Rechazar",
             "approved": "✓ Aprobada",
             "rejected": "✕ Rechazada",
-            "save": "Guardar"
+            "save": "Guardar",
+            "loading": "Cargando"
         },
         "status": {
             "loading": "Cargando",
@@ -252,6 +253,29 @@
                 "banterDescription": "Bromeamos, nos tomamos el pelo y competimos. Pero divertirse no es lo mismo que hacer que alguien se sienta excluido. Creemos que esa diferencia importa.",
                 "peopleTitle": "Las personas antes que las clasificaciones",
                 "peopleDescription": "Queremos ganar, pero nunca a costa de la comunidad. Ningún evento ni clasificación vale la pena si hace sufrir a la gente en un juego pensado para disfrutar."
+            }
+        },
+        "mapPlanner": {
+            "eyebrow": "ELIGE TU MAPA",
+            "title": "¿Qué quieres planificar?",
+            "description": "Elige el mapa que mejor se adapte a tus planes. Puedes cambiar de planificador desde aquí en cualquier momento.",
+            "backHome": "Volver al inicio",
+            "caption": "ELIGE TU ESPACIO DE PLANIFICACIÓN",
+            "sectionKicker": "PLANIFICADORES DE MAPA",
+            "sectionTitle": "Elige un planificador",
+            "options": {
+                "city": {
+                    "eyebrow": "MAPA DE CIUDAD",
+                    "title": "Planificador de ciudad",
+                    "description": "Crea y gestiona un mapa de ciudad, organiza alianzas y planifica territorio juntos.",
+                    "action": "Abrir planificador de ciudad"
+                },
+                "capital": {
+                    "eyebrow": "MAPA CAPITAL/SVS",
+                    "title": "Planificador Capital/SVS",
+                    "description": "Planifica territorios de Capital o SVS con el editor dedicado del evento.",
+                    "action": "Abrir planificador Capital/SVS"
+                }
             }
         }
     },
@@ -2288,6 +2312,19 @@
         "mapLookupDescription": "Introduce un ID, un ID para compartir o un slug del mapa para ver un mapa compartido.",
         "mapLookupLabel": "ID del mapa, ID para compartir o slug",
         "mapLookupPlaceholder": "Introduce la referencia del mapa",
-        "mapLookupSubmit": "Ver mapa"
+        "mapLookupSubmit": "Ver mapa",
+        "deleteMap": "Eliminar mapa",
+        "deleteMapConfirmTitle": "¿Eliminar {{name}}?",
+        "deleteMapConfirmDescription": "Esta acción eliminará permanentemente este mapa y todas sus asignaciones. No se puede deshacer.",
+        "deleteMapFailed": "No se pudo eliminar el mapa. Inténtalo de nuevo.",
+        "renameMap": "Cambiar nombre",
+        "renameMapFailed": "No se pudo cambiar el nombre del mapa. Inténtalo de nuevo.",
+        "resetAssignments": "Restablecer asignaciones",
+        "resetAssignmentsTitle": "¿Restablecer todas las asignaciones?",
+        "resetAssignmentsDescription": "Esto eliminará todas las asignaciones de regiones de este mapa. Los ajustes de alianzas y el diseño se conservarán.",
+        "mapTransfer": "Transferencia del mapa",
+        "importMap": "Importar archivo de mapa",
+        "exportMap": "Exportar archivo de mapa",
+        "signInRequiredToShare": "Inicia sesión para compartir este mapa."
     }
 }

@@ -1,9 +1,11 @@
 import {
   ArrowLeft,
+  ArrowDownUp,
   Check,
   ChevronDown,
   ChevronRight,
   Dices,
+  Download,
   KeyRound,
   LoaderCircle,
   LogOut,
@@ -12,12 +14,15 @@ import {
   RotateCcw,
   Save,
   Share2,
+  Trash2,
+  Upload,
   UserRound,
   X,
 } from 'lucide-react';
 import { Link } from 'wouter';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import {
   MapImageDownloadButton,
@@ -41,6 +46,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { MapModePlaybackButton } from './MapModePlaybackButton';
 import {
   getGamePlayerAvatarBackground,
@@ -68,6 +79,7 @@ interface PersonalMapPageHeaderProps {
   mapsLoading?: boolean;
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
+  onDeleteMap?: () => Promise<void>;
   isRenamingMap?: boolean;
   renameMapValue?: string;
   renameMapBusy?: boolean;
@@ -80,6 +92,11 @@ interface PersonalMapPageHeaderProps {
   showMapControls?: boolean;
   showAccountControls?: boolean;
   showShare?: boolean;
+  showImageDownload?: boolean;
+  includeImageLegend?: boolean;
+  onImportMap?: (file: File) => void;
+  onExportMap?: () => void;
+  mapFileBusy?: boolean;
   saveAction: PersonalMapToolbarSaveAction | null;
   playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
@@ -88,6 +105,7 @@ interface PersonalMapPageHeaderProps {
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
   onShare?: () => void;
   onResetAssignments?: () => void;
+  headerActions?: ReactNode;
   onOpenTutorials?: () => void;
   onSignIn?: () => void;
   accountSurface?: PersonalMapAccountSurface;
@@ -106,6 +124,7 @@ export function PersonalMapPageHeader({
   mapsLoading = false,
   onMapChange,
   onCreateMap,
+  onDeleteMap,
   isRenamingMap = false,
   renameMapValue = '',
   renameMapBusy = false,
@@ -118,6 +137,11 @@ export function PersonalMapPageHeader({
   showMapControls = false,
   showAccountControls = true,
   showShare = true,
+  showImageDownload = false,
+  includeImageLegend = true,
+  onImportMap,
+  onExportMap,
+  mapFileBusy = false,
   saveAction,
   playbackAction = null,
   canvasRef,
@@ -126,6 +150,7 @@ export function PersonalMapPageHeader({
   exportCanvasRef,
   onShare,
   onResetAssignments,
+  headerActions,
   onOpenTutorials,
   onSignIn,
   accountSurface,
@@ -135,6 +160,10 @@ export function PersonalMapPageHeader({
 }: PersonalMapPageHeaderProps) {
   const { t } = useTranslation();
   const [resetAssignmentsOpen, setResetAssignmentsOpen] = useState(false);
+  const [deleteMapOpen, setDeleteMapOpen] = useState(false);
+  const [isDeletingMap, setIsDeletingMap] = useState(false);
+  const [mapFileActionsOpen, setMapFileActionsOpen] = useState(false);
+  const mapImportInputRef = useRef<HTMLInputElement | null>(null);
   const saveActionLabel = saveAction?.state === 'saving'
     ? saveAction.autoSaving
       ? t('personalMap.autoSavingMap')
@@ -144,6 +173,24 @@ export function PersonalMapPageHeader({
       : saveAction?.state === 'error'
         ? t('pages.leadership.map.savedMapSaveFailed')
         : t('personalMap.save');
+  const mapFileActionsLabel = onImportMap && onExportMap
+    ? `${t('personalMap.importMap')} ${t('personalMap.or')} ${t('personalMap.exportMap')}`
+    : onImportMap
+      ? t('personalMap.importMap')
+      : t('personalMap.exportMap');
+  const confirmDeleteMap = async () => {
+    if (!onDeleteMap) return;
+    setIsDeletingMap(true);
+    try {
+      await onDeleteMap();
+      setDeleteMapOpen(false);
+    } catch (error) {
+      console.error('Unable to delete the offline map.', error);
+      toast.error(t('personalMap.deleteMapFailed'));
+    } finally {
+      setIsDeletingMap(false);
+    }
+  };
 
   return (
     <header className="interactive-map-header">
@@ -354,13 +401,16 @@ export function PersonalMapPageHeader({
             onClick={playbackAction.toggle}
           />
         )}
-        <MapImageDownloadButton
-          canvasRef={canvasRef}
-          legendRef={legendRef}
-          legendEntriesRef={legendEntriesRef}
-          exportCanvasRef={exportCanvasRef}
-          className="map-image-download personal-map-header-download"
-        />
+        {showImageDownload && (
+          <MapImageDownloadButton
+            canvasRef={canvasRef}
+            legendRef={legendRef}
+            legendEntriesRef={legendEntriesRef}
+            exportCanvasRef={exportCanvasRef}
+            includeLegend={includeImageLegend}
+            className="map-image-download personal-map-header-download"
+          />
+        )}
         {saveAction && (
           <button
             type="button"
@@ -380,6 +430,92 @@ export function PersonalMapPageHeader({
             ) : (
               <Save size={16} aria-hidden="true" />
             )}
+          </button>
+        )}
+        {headerActions}
+        {(onImportMap || onExportMap) && (
+          <>
+            {onImportMap && (
+              <input
+                ref={mapImportInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="sr-only"
+                aria-label={t('personalMap.importMap')}
+                disabled={mapFileBusy}
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  if (file) onImportMap(file);
+                }}
+              />
+            )}
+            <button
+              type="button"
+              className="button button-secondary language-selector-companion map-image-download"
+              data-testid="personal-map-file-actions"
+              disabled={mapFileBusy}
+              onClick={() => setMapFileActionsOpen(true)}
+              aria-label={mapFileActionsLabel}
+              title={mapFileActionsLabel}
+            >
+              <ArrowDownUp size={16} aria-hidden="true" />
+            </button>
+            <Dialog open={mapFileActionsOpen} onOpenChange={setMapFileActionsOpen}>
+              <DialogContent className="personal-map-dialog personal-map-share-dialog">
+                <DialogHeader className="personal-map-share-dialog-header">
+                  <DialogTitle>{t('personalMap.mapTransfer')}</DialogTitle>
+                </DialogHeader>
+                <div className="personal-map-share-choices">
+                  {onImportMap && (
+                    <button
+                      type="button"
+                      className="button personal-map-share-choice-button personal-map-share-download-button"
+                      disabled={mapFileBusy}
+                      onClick={() => {
+                        setMapFileActionsOpen(false);
+                        mapImportInputRef.current?.click();
+                      }}
+                    >
+                      <Upload size={16} aria-hidden="true" />
+                      <span>{t('personalMap.importMap')}</span>
+                    </button>
+                  )}
+                  {onImportMap && onExportMap && (
+                    <span className="personal-map-share-or" role="separator" aria-label={t('personalMap.or')}>
+                      {t('personalMap.or')}
+                    </span>
+                  )}
+                  {onExportMap && (
+                    <button
+                      type="button"
+                      className="button personal-map-share-choice-button personal-map-share-action-button"
+                      disabled={mapFileBusy}
+                      onClick={() => {
+                        setMapFileActionsOpen(false);
+                        onExportMap();
+                      }}
+                    >
+                      <Download size={16} aria-hidden="true" />
+                      <span>{t('personalMap.exportMap')}</span>
+                    </button>
+                  )}
+                </div>
+              </DialogContent>
+            </Dialog>
+          </>
+        )}
+        {onDeleteMap && (
+          <button
+            type="button"
+            className="button button-secondary language-selector-companion map-image-download personal-map-header-delete-map"
+            data-testid="delete-map"
+            disabled={isDeletingMap}
+            onClick={() => setDeleteMapOpen(true)}
+            aria-label={t('personalMap.deleteMap')}
+            title={t('personalMap.deleteMap')}
+          >
+            <Trash2 size={16} aria-hidden="true" />
           </button>
         )}
         {showShare && onShare && (
@@ -415,6 +551,46 @@ export function PersonalMapPageHeader({
                 onClick={onResetAssignments}
               >
                 {t('personalMap.resetAssignments')}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
+      {onDeleteMap && (
+        <AlertDialog
+          open={deleteMapOpen}
+          onOpenChange={(open) => {
+            if (!isDeletingMap) setDeleteMapOpen(open);
+          }}
+        >
+          <AlertDialogContent
+            className="personal-map-dialog personal-map-delete-confirm"
+            onOverlayClick={() => {
+              if (!isDeletingMap) setDeleteMapOpen(false);
+            }}
+          >
+            <AlertDialogHeader className="personal-map-delete-confirm__header">
+              <AlertDialogTitle className="personal-map-delete-confirm__title">
+                {t('personalMap.deleteMapConfirmTitle', { name: mapName })}
+              </AlertDialogTitle>
+              <AlertDialogDescription className="personal-map-delete-confirm__description">
+                {t('personalMap.deleteMapConfirmDescription')}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="personal-map-delete-confirm__footer">
+              <AlertDialogCancel className="button button-secondary" disabled={isDeletingMap}>
+                {t('common.actions.cancel')}
+              </AlertDialogCancel>
+              <AlertDialogAction
+                className="button button-danger"
+                data-testid="confirm-delete-map"
+                disabled={isDeletingMap}
+                onClick={(event) => {
+                  event.preventDefault();
+                  void confirmDeleteMap();
+                }}
+              >
+                {isDeletingMap ? t('common.actions.saving') : t('personalMap.deleteMap')}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

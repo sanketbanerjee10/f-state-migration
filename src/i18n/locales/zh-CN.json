@@ -21,7 +21,8 @@
             "reject": "拒绝",
             "approved": "✓ 已批准",
             "rejected": "✕ 已拒绝",
-            "save": "保存"
+            "save": "保存",
+            "loading": "加载中"
         },
         "status": {
             "loading": "正在加载",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "确认"
+        },
+        "mapPlanner": {
+            "eyebrow": "选择地图",
+            "title": "你想规划什么？",
+            "description": "选择适合你计划的地图。随时可以返回这里切换规划工具。",
+            "backHome": "返回首页",
+            "caption": "选择规划空间",
+            "sectionKicker": "地图规划工具",
+            "sectionTitle": "选择一个规划工具",
+            "options": {
+                "city": {
+                    "eyebrow": "城市地图",
+                    "title": "城市规划器",
+                    "description": "创建和管理城市地图，整理联盟，并一起规划领地。",
+                    "action": "打开城市规划器"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS 地图",
+                    "title": "首都/SVS规划器",
+                    "description": "使用专用活动地图编辑器规划首都或SVS领地。",
+                    "action": "打开首都/SVS规划器"
+                }
+            }
         }
     },
     "wizard": {
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "输入地图 ID、分享 ID 或地图 slug 以查看共享地图。",
         "mapLookupLabel": "地图 ID、分享 ID 或 slug",
         "mapLookupPlaceholder": "输入地图引用",
-        "mapLookupSubmit": "查看地图"
+        "mapLookupSubmit": "查看地图",
+        "deleteMap": "删除地图",
+        "deleteMapConfirmTitle": "删除 {{name}}？",
+        "deleteMapConfirmDescription": "这会永久删除此地图及其所有分配。此操作无法撤销。",
+        "deleteMapFailed": "无法删除地图，请重试。",
+        "renameMap": "重命名地图",
+        "renameMapFailed": "无法重命名地图，请重试。",
+        "resetAssignments": "重置分配",
+        "resetAssignmentsTitle": "重置全部分配？",
+        "resetAssignmentsDescription": "这会移除地图中的所有区域分配。联盟设置和地图布局会保留。",
+        "mapTransfer": "地图传输",
+        "importMap": "导入地图文件",
+        "exportMap": "导出地图文件",
+        "signInRequiredToShare": "请登录后分享此地图。"
     }
 }

@@ -21,7 +21,8 @@
             "reject": "Reddet",
             "approved": "✓ Onaylandı",
             "rejected": "✕ Reddedildi",
-            "save": "Kaydet"
+            "save": "Kaydet",
+            "loading": "Yükleniyor"
         },
         "status": {
             "loading": "Yükleniyor",
@@ -253,6 +254,29 @@
         },
         "confirmation": {
             "breadcrumb": "Onay"
+        },
+        "mapPlanner": {
+            "eyebrow": "HARİTANI SEÇ",
+            "title": "Ne planlamak istiyorsun?",
+            "description": "Planına uygun haritayı seç. Buraya dönerek istediğin zaman planlayıcıyı değiştirebilirsin.",
+            "backHome": "Ana sayfaya dön",
+            "caption": "PLANLAMA ALANINI SEÇ",
+            "sectionKicker": "HARİTA PLANLAYICILARI",
+            "sectionTitle": "Başlamak için bir planlayıcı seç",
+            "options": {
+                "city": {
+                    "eyebrow": "ŞEHİR HARİTASI",
+                    "title": "Şehir Planlayıcı",
+                    "description": "Şehir haritası oluşturup yönet, ittifakları düzenle ve bölgeleri birlikte planla.",
+                    "action": "Şehir Planlayıcıyı Aç"
+                },
+                "capital": {
+                    "eyebrow": "BAŞKENT / SVS HARİTASI",
+                    "title": "Başkent/SVS Planlayıcı",
+                    "description": "Etkinliğe özel harita düzenleyicisiyle Başkent veya SVS bölgesini planla.",
+                    "action": "Başkent/SVS Planlayıcıyı Aç"
+                }
+            }
         }
     },
     "wizard": {
@@ -2298,6 +2322,19 @@
         "mapLookupDescription": "Paylaşılan haritayı görüntülemek için harita kimliği, paylaşım kimliği veya kısa ad girin.",
         "mapLookupLabel": "Harita kimliği, paylaşım kimliği veya kısa ad",
         "mapLookupPlaceholder": "Harita başvurusunu girin",
-        "mapLookupSubmit": "Haritayı görüntüle"
+        "mapLookupSubmit": "Haritayı görüntüle",
+        "deleteMap": "Haritayı sil",
+        "deleteMapConfirmTitle": "{{name}} silinsin mi?",
+        "deleteMapConfirmDescription": "Bu harita ve tüm atamalar kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+        "deleteMapFailed": "Harita silinemedi. Lütfen tekrar dene.",
+        "renameMap": "Haritayı yeniden adlandır",
+        "renameMapFailed": "Harita yeniden adlandırılamadı. Lütfen tekrar dene.",
+        "resetAssignments": "Atamaları sıfırla",
+        "resetAssignmentsTitle": "Tüm atamalar sıfırlansın mı?",
+        "resetAssignmentsDescription": "Bu haritadaki tüm bölge atamaları kaldırılacak. İttifak ayarları ve harita düzeni korunacak.",
+        "mapTransfer": "Harita aktarımı",
+        "importMap": "Harita dosyası içe aktar",
+        "exportMap": "Harita dosyası dışa aktar",
+        "signInRequiredToShare": "Bu haritayı paylaşmak için oturum aç."
     }
 }
