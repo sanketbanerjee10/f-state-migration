@@ -123,14 +123,9 @@ export function getAllianceGroupBoundarySegments(
     }
   }
 
-  const isSamePoint = (first: Point, second: Point) =>
-    Math.abs(first.x - second.x) <= GEOMETRY_TOLERANCE
-    && Math.abs(first.y - second.y) <= GEOMETRY_TOLERANCE;
   const isSharedEdge = (start: Point, end: Point, sharedSegments: { start: Point; end: Point }[]) =>
-    sharedSegments.some((segment) => (
-      (isSamePoint(start, segment.start) && isSamePoint(end, segment.end))
-      || (isSamePoint(start, segment.end) && isSamePoint(end, segment.start))
-    ));
+    sharedSegments.some((segment) =>
+      getSharedSegment(start, end, segment.start, segment.end) !== null);
 
   return regions
     .filter((region) => groupRegionIds.has(region.id) && region.visible !== false)

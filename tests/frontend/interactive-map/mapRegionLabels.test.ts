@@ -38,6 +38,37 @@ describe('adjacent alliance region labels', () => {
     expect(boundaries.some(({ start, end }) => start.x === 20 && end.x === 20)).toBe(true);
   });
 
+  it('omits a shared edge when adjacent regions split it into smaller segments', () => {
+    const regions = [
+      rectangleRegion('west', 0, 10),
+      {
+        ...rectangleRegion('east-top', 10, 20),
+        points: [
+          { x: 10, y: 0 },
+          { x: 20, y: 0 },
+          { x: 20, y: 5 },
+          { x: 10, y: 5 },
+        ],
+      },
+      {
+        ...rectangleRegion('east-bottom', 10, 20),
+        points: [
+          { x: 10, y: 5 },
+          { x: 20, y: 5 },
+          { x: 20, y: 10 },
+          { x: 10, y: 10 },
+        ],
+      },
+    ];
+    const boundaries = getAllianceGroupBoundarySegments(
+      regions,
+      getRegionAdjacencies(regions),
+      ['west', 'east-top', 'east-bottom'],
+    );
+
+    expect(boundaries.some(({ start, end }) => start.x === 10 && end.x === 10)).toBe(false);
+  });
+
   it('groups touching regions assigned to the same alliance and centers the label across them', () => {
     const regions = [
       rectangleRegion('west', 0, 10),

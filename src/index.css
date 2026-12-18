@@ -8324,6 +8324,15 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   position: absolute;
   z-index: 5;
   width: min(240px, calc(100vw - 24px));
+  transition:
+    left 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-assignment-stack {
+    transition: none;
+  }
 }
 
 .map-assignment-selection-pill {
