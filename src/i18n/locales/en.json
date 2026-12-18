@@ -100,6 +100,9 @@
         "signOutDescription": "You'll need to sign in again to edit your map.",
         "mapName": "Map name",
         "renameMap": "Rename map",
+        "resetAssignments": "Reset assignments",
+        "resetAssignmentsTitle": "Reset all assignments?",
+        "resetAssignmentsDescription": "This will remove every region assignment from this map. Alliance settings and map layouts will remain.",
         "renameMapFailed": "The map could not be renamed. Please try again.",
         "createMapFailed": "The map could not be created. Please try again.",
         "mapNotSelected": "Select a map before saving changes.",
@@ -496,6 +499,29 @@
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "CHOOSE YOUR MAP",
+            "title": "What do you want to plan?",
+            "description": "Choose the map that fits what you’re planning. You can switch planners any time by returning here.",
+            "backHome": "Back to home",
+            "caption": "PICK YOUR PLANNING SPACE",
+            "sectionKicker": "MAP PLANNERS",
+            "sectionTitle": "Choose a planner to get started",
+            "options": {
+                "city": {
+                    "eyebrow": "CITY MAP",
+                    "title": "City Planner",
+                    "description": "Build and manage a city map, organize alliances, and plan territory together.",
+                    "action": "Open City Planner"
+                },
+                "capital": {
+                    "eyebrow": "CAPITAL / SVS MAP",
+                    "title": "Capital/SVS Planner",
+                    "description": "Plan Capital or SVS territory with the dedicated event map editor.",
+                    "action": "Open Capital/SVS Planner"
+                }
+            }
+        },
         "welcome": {
             "heroEyebrow": "A NEW CHAPTER STARTS HERE",
             "titleLead": "Welcome to",

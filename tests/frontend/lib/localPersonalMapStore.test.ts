@@ -5,10 +5,12 @@ import {
   createEmptyLocalPersonalMap,
   deleteLocalPersonalMapMode,
   hasLocalPersonalMapData,
+  readLocalPersonalMapCollection,
   readLocalPersonalMap,
   reorderLocalPersonalMapModes,
   updateLocalAssignmentStage,
   updateLocalPersonalMapMode,
+  writeLocalPersonalMapCollection,
   writeLocalPersonalMap,
 } from '@/lib/localPersonalMapStore';
 import type { PersonalMapModePatternId } from '@/lib/personalMapApi';
@@ -95,6 +97,60 @@ describe('local personal map storage', () => {
         { kind: 'final', assignments: [] },
       ],
     });
+  });
+
+  it('can persist separate offline maps under explicit storage keys', () => {
+    const storage = new MemoryStorage();
+    vi.stubGlobal('window', { localStorage: storage });
+    const offlineMap = {
+      ...createEmptyLocalPersonalMap(),
+      alliances: [{ id: 'offline-a', tag: 'A', name: 'Offline', color: '#123456' }],
+    };
+
+    writeLocalPersonalMap(offlineMap, 'map.offline-a.v1');
+
+    expect(readLocalPersonalMap('map.offline-a.v1')).toEqual(offlineMap);
+    expect(storage.getItem('state565.personalMapDraft.v1')).toBeNull();
+    clearLocalPersonalMap('map.offline-a.v1');
+    expect(storage.getItem('map.offline-a.v1')).toBeNull();
+  });
+
+  it('migrates a saved offline map into a collection and preserves it', () => {
+    vi.stubGlobal('window', { localStorage: new MemoryStorage() });
+    const legacyMap = { ...createEmptyLocalPersonalMap(), mapName: 'Legacy SVS' };
+    const initialMap = { ...createEmptyLocalPersonalMap(), mapName: 'Capital War' };
+    writeLocalPersonalMap(legacyMap, 'svs.single-map');
+
+    const collection = readLocalPersonalMapCollection(
+      'svs.collection',
+      'svs.single-map',
+      initialMap,
+    );
+
+    expect(collection).toEqual({
+      selectedMapId: 'default',
+      maps: [{ id: 'default', map: legacyMap }],
+    });
+    expect(readLocalPersonalMapCollection('svs.collection', 'svs.single-map', initialMap))
+      .toEqual(collection);
+  });
+
+  it('stores independently named maps and the selected map in one collection', () => {
+    vi.stubGlobal('window', { localStorage: new MemoryStorage() });
+    const firstMap = { ...createEmptyLocalPersonalMap(), mapName: 'Capital War' };
+    const secondMap = { ...createEmptyLocalPersonalMap(), mapName: 'Finals' };
+    const collection = {
+      selectedMapId: 'map-2',
+      maps: [
+        { id: 'map-1', map: firstMap },
+        { id: 'map-2', map: secondMap },
+      ],
+    };
+
+    writeLocalPersonalMapCollection(collection, 'svs.collection');
+
+    expect(readLocalPersonalMapCollection('svs.collection', 'svs.legacy', firstMap))
+      .toEqual(collection);
   });
 
   it('rejects malformed saved drafts rather than replacing them silently', () => {

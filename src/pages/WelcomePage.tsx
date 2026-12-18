@@ -35,7 +35,7 @@ const destinations = [
   {
     number: '04',
     key: 'map',
-    href: '/map/editor',
+    href: '/map',
     icon: Map,
     className: 'welcome-card-map',
   },
@@ -130,15 +130,13 @@ export function WelcomePage() {
 
       <footer className="footer-note welcome-footer">
         <div className="welcome-footer-links">
-          <span>{t('wizard.layout.applicationPortal')}</span>
-          <span aria-hidden="true">·</span>
           <Link href="/apply">Migration</Link>
           <span aria-hidden="true">·</span>
           <Link href="/about">{t('common.navigation.about')}</Link>
           <span aria-hidden="true">·</span>
           <Link href="/game">Play the game</Link>
           <span aria-hidden="true">·</span>
-          <Link href="/map/editor">Map editor</Link>
+          <Link href="/map">Map editor</Link>
         </div>
         <div>{t('wizard.layout.credit')}</div>
       </footer>

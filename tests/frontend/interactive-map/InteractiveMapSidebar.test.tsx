@@ -64,6 +64,44 @@ describe('interactive map sidebar map controls', () => {
     expect(onCloseMobile).toHaveBeenCalledOnce();
   });
 
+  it('can hide unassigned-city controls for maps that do not use them', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap={true}
+          showUnassignedCities={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.textContent).not.toContain('pages.leadership.map.unassigned');
+  });
+
   it('closes the mobile sidebar when a header control is clicked outside it', () => {
     const onCloseMobile = vi.fn();
     const outsideButton = document.createElement('button');

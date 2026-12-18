@@ -7,7 +7,8 @@ export type CityType =
   | 'big-city'
   | 'mega-city'
   | 'trade-hub'
-  | 'capital';
+  | 'capital'
+  | 'turret';
 
 export interface Alliance {
   id: string;
@@ -26,7 +27,7 @@ export interface Region {
   points: Point[];
   allianceId: string | null;
   visible?: boolean;
-  cityId?: string;
+  cityId?: string | null;
   tradeHubIds?: string[];
 }
 
@@ -41,7 +42,7 @@ export interface City {
   height: number;
   allianceId: string | null;
   regionId: string | null;
-  representation?: 'placeholder';
+  representation?: 'placeholder' | 'circle';
 }
 
 export interface MapExport {
@@ -54,6 +55,8 @@ export interface MapExport {
   meta?: unknown;
   terrain?: unknown;
 }
+
+export type MapValidationProfile = 'city' | 'generic';
 
 export const MAP_WIDTH = 1080;
 export const MAP_HEIGHT = 833;
@@ -68,6 +71,7 @@ const VALID_CITY_TYPES: CityType[] = [
   'mega-city',
   'trade-hub',
   'capital',
+  'turret',
 ];
 const LEVEL_TYPES: Record<number, CityType[]> = {
   1: ['small-town', 'trade-hub'],
@@ -149,7 +153,10 @@ function hasSelfIntersection(points: Point[]): boolean {
   return false;
 }
 
-export function validateMapData(data: MapExport): string[] {
+export function validateMapData(
+  data: MapExport,
+  profile: MapValidationProfile = 'city',
+): string[] {
   const errors: string[] = [];
   const allianceIds = new Set<string>();
   const regionIds = new Set<string>();
@@ -173,7 +180,7 @@ export function validateMapData(data: MapExport): string[] {
     if (region.level !== undefined && (!Number.isInteger(region.level) || region.level < 1 || region.level > 7)) {
       errors.push(`Region ${region.id} has an invalid level.`);
     }
-    if (region.cityId !== undefined && typeof region.cityId !== 'string') {
+    if (region.cityId !== undefined && region.cityId !== null && typeof region.cityId !== 'string') {
       errors.push(`Region ${region.id} has an invalid primary city reference.`);
     }
     if (region.tradeHubIds !== undefined && !Array.isArray(region.tradeHubIds)) {
@@ -204,12 +211,17 @@ export function validateMapData(data: MapExport): string[] {
     if (city.regionId !== null && !regionIds.has(city.regionId)) {
       errors.push(`City ${city.id} references an unknown region.`);
     }
-    if (city.representation !== undefined && city.representation !== 'placeholder') {
+    if (city.representation !== undefined &&
+      city.representation !== 'placeholder' && city.representation !== 'circle') {
       errors.push(`City ${city.id} has an unsupported representation.`);
     }
   }
 
-  if (data.mapWidth === STANDARD_MAP_WIDTH && data.mapHeight === STANDARD_MAP_HEIGHT) {
+  if (
+    profile === 'city'
+    && data.mapWidth === STANDARD_MAP_WIDTH
+    && data.mapHeight === STANDARD_MAP_HEIGHT
+  ) {
     if (data.cities.length !== 97 || data.regions.length !== 87) {
       errors.push('The standard map must contain 97 cities and 87 regions.');
     } else {
@@ -268,7 +280,10 @@ export function validateMapData(data: MapExport): string[] {
   return errors;
 }
 
-export function parseMapData(value: unknown): MapExport {
+export function parseMapData(
+  value: unknown,
+  profile: MapValidationProfile = 'city',
+): MapExport {
   if (!isRecord(value)) throw new Error('The imported JSON must contain a map object.');
   const mapWidth = value.mapWidth ?? MAP_WIDTH;
   const mapHeight = value.mapHeight ?? MAP_HEIGHT;
@@ -290,7 +305,7 @@ export function parseMapData(value: unknown): MapExport {
     typeof region.id !== 'string' || typeof region.name !== 'string' ||
     !Array.isArray(region.points) || !nullableString(region.allianceId) ||
     (region.level !== undefined && typeof region.level !== 'number') ||
-    (region.cityId !== undefined && typeof region.cityId !== 'string') ||
+    (region.cityId !== undefined && !nullableString(region.cityId)) ||
     (region.tradeHubIds !== undefined &&
       (!Array.isArray(region.tradeHubIds) || region.tradeHubIds.some((id) => typeof id !== 'string'))) ||
     (region.visible !== undefined && typeof region.visible !== 'boolean') ||
@@ -314,7 +329,7 @@ export function parseMapData(value: unknown): MapExport {
     mapHeight,
     alliances,
   } as MapExport;
-  const errors = validateMapData(parsed);
+  const errors = validateMapData(parsed, profile);
   if (errors.length) throw new Error(errors.join('\n'));
   return parsed;
 }

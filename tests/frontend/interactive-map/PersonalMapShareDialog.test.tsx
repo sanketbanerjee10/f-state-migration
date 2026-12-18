@@ -38,7 +38,7 @@ describe('personal map share dialog', () => {
   });
 
   function renderDialog(
-    shareUrl: string | null = 'https://example.test/map/shared/token',
+    shareUrl: string | null = 'https://example.test/map/city/share/token',
     guestMode = false,
     shareBusy = false,
     onSaveShareSlug = vi.fn().mockResolvedValue(undefined),
@@ -87,7 +87,7 @@ describe('personal map share dialog', () => {
 
   it('asks whether to add a password before showing a map link', () => {
     const dialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -119,7 +119,7 @@ describe('personal map share dialog', () => {
     container = null;
 
     const reopenedDialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -132,7 +132,7 @@ describe('personal map share dialog', () => {
 
   it('shows the link immediately when its password is already set', () => {
     const dialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -152,7 +152,7 @@ describe('personal map share dialog', () => {
   it('shows the password input after Yes and marks the link protected when submitted', async () => {
     const setPassword = vi.fn().mockResolvedValue(undefined);
     const dialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -204,7 +204,7 @@ describe('personal map share dialog', () => {
 
   it('allows changing the password from the Edit URL view', async () => {
     const dialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -249,7 +249,7 @@ describe('personal map share dialog', () => {
 
   it('allows disabling the password from the Edit URL view', async () => {
     const dialog = renderDialog(
-      'https://example.test/map/shared/token',
+      'https://example.test/map/city/share/token',
       false,
       false,
       undefined,
@@ -307,7 +307,7 @@ describe('personal map share dialog', () => {
 
   it('shows and allows copying the map link without a sharing toggle', () => {
     const dialog = renderDialog(
-      'https://example.test/map/shared/c287d447-f970-47e7-943b-86a32fa1ae50',
+      'https://example.test/map/city/share/c287d447-f970-47e7-943b-86a32fa1ae50',
       false,
       false,
       undefined,
@@ -321,7 +321,7 @@ describe('personal map share dialog', () => {
     expect(dialog.querySelector('.personal-map-share-link-heading-copy')?.textContent)
       .toContain('personalMap.shareLinkExplanation');
     expect(dialog.querySelector('.personal-map-share-link-value')?.textContent)
-      .toBe('https://example.test/map/shared/c287d447-f970-47e7-943b-86a32fa1ae50');
+      .toBe('https://example.test/map/city/share/c287d447-f970-47e7-943b-86a32fa1ae50');
     expect(dialog.querySelector('.personal-map-share-password-status')?.textContent).toBe('');
     expect(dialog.querySelector('.personal-map-share-password-status')?.getAttribute('aria-label'))
       .toBe('personalMap.sharePasswordNotSet');
@@ -373,7 +373,7 @@ describe('personal map share dialog', () => {
 
     expect(dialog.querySelector('#personal-map-share-slug')).toBeNull();
     expect(dialog.querySelector('.personal-map-share-link-value')?.textContent)
-      .toBe('https://example.test/map/shared/token');
+      .toBe('https://example.test/map/city/share/token');
     expect(editButton?.textContent).toContain('personalMap.editShareUrl');
   });
 

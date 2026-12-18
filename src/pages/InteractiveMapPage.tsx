@@ -208,14 +208,17 @@ function PersonalMapPageContent() {
     ? mapQuery.data
     : null;
   const activeMap = accountMap ?? localState.map;
-  const accountMapLoading = account.status === 'authenticated'
-    && !mapsQuery.isError
-    && (
-      mapsQuery.isPending
-      || (
-        mapsQuery.isSuccess
-        && maps.length > 0
-        && (!selectedMapId || (mapQuery.isPending && !mapQuery.isError))
+  const accountMapLoading = account.status === 'loading'
+    || (
+      account.status === 'authenticated'
+      && !mapsQuery.isError
+      && (
+        mapsQuery.isPending
+        || (
+          mapsQuery.isSuccess
+          && maps.length > 0
+          && (!selectedMapId || (mapQuery.isPending && !mapQuery.isError))
+        )
       )
     );
   const localOnly = accountMap === null && (
@@ -227,7 +230,7 @@ function PersonalMapPageContent() {
   const localMapHasData = hasLocalPersonalMapData(localState.map);
   const shareIdentifier = accountMap?.shareSlug ?? accountMap?.id ?? accountMap?.shareToken;
   const shareUrl = shareIdentifier
-    ? `${window.location.origin}/map/shared/${encodeURIComponent(shareIdentifier)}`
+    ? `${window.location.origin}/map/city/share/${encodeURIComponent(shareIdentifier)}`
     : null;
   const tutorial = useTourController({
     isAuthenticated: account.status === 'authenticated',
@@ -236,7 +239,6 @@ function PersonalMapPageContent() {
     canAddAlliance: activeMap.alliances.length < MAX_PERSONAL_MAP_ALLIANCES,
     editorReady: mapEditorReady
       && !accountMapLoading
-      && account.status !== 'loading'
       && !localState.error
       && !(account.status === 'authenticated' && (mapsQuery.isError || mapQuery.isError)),
     bridge: tutorialBridge,

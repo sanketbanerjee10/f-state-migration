@@ -89,7 +89,7 @@ describe('useStageView', () => {
   });
 
   it('ignores a compare query mode when the route defaults to the initial stage', () => {
-    window.history.replaceState({}, '', '/map/editor?mapMode=both');
+    window.history.replaceState({}, '', '/map/city/editor?mapMode=both');
     renderHook(modes);
     expect(view?.compare).toBe(false);
     expect(view?.selectedModeId).toBe('initial');

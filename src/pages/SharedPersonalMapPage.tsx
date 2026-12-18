@@ -38,7 +38,7 @@ function getApiErrorCode(error: unknown): string | null {
 
 export function SharedPersonalMapPage() {
   const { t } = useTranslation();
-  const [matches, params] = useRoute('/map/shared/:token');
+  const [matches, params] = useRoute('/map/city/share/:token');
   const token = matches ? params?.token : undefined;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
@@ -102,7 +102,7 @@ export function SharedPersonalMapPage() {
     return (
       <main className="shared-map-password-page">
         <Link
-          href="/map/editor"
+          href="/map/city/editor"
           className="button button-secondary language-selector-companion interactive-map-back shared-map-back"
           aria-label={t('common.actions.back')}
           title={t('common.actions.back')}
@@ -219,7 +219,7 @@ export function SharedPersonalMapPage() {
               </span>
               <ArrowRight className="not-found-destination-arrow" size={16} />
             </Link>
-            <Link href="/map/editor" className="not-found-destination">
+            <Link href="/map/city/editor" className="not-found-destination">
               <span className="not-found-destination-icon"><Map size={18} /></span>
               <span className="not-found-destination-copy">
                 <strong>Map editor</strong>
@@ -236,7 +236,7 @@ export function SharedPersonalMapPage() {
   return (
     <main className="public-map-page shared-personal-map-page" data-testid="shared-personal-map-page">
       <Link
-        href="/map/editor"
+        href="/map/city/editor"
         className="button button-secondary language-selector-companion interactive-map-back shared-map-back"
         aria-label={t('common.actions.back')}
         title={t('common.actions.back')}

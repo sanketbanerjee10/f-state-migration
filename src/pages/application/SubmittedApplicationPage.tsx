@@ -32,8 +32,6 @@ function SubmittedApplicationLayout({ children }: { children: React.ReactNode })
 
       <footer className="footer-note">
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
-          <span>{t('wizard.layout.applicationPortal')}</span>
-          <span>·</span>
           <Link href="/apply" style={{ color: '#94c4f2', textDecoration: 'none' }}>
             Migration
           </Link>
@@ -46,7 +44,7 @@ function SubmittedApplicationLayout({ children }: { children: React.ReactNode })
             Play the game
           </Link>
           <span>·</span>
-          <Link href="/map/editor" style={{ color: '#94c4f2', textDecoration: 'none' }}>
+          <Link href="/map/city/editor" style={{ color: '#94c4f2', textDecoration: 'none' }}>
             Map editor
           </Link>
         </div>

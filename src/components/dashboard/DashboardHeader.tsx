@@ -45,7 +45,7 @@ export function DashboardHeader({
           ) : (
             <>
               <Link
-                href="/map/editor"
+                href="/map/city/editor"
                 className="button button-quiet"
                 data-testid="nav-map"
                 title={t('pages.leadership.map.title')}

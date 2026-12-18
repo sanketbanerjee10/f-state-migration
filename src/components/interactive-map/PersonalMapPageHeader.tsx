@@ -9,6 +9,7 @@ import {
   LogOut,
   Pencil,
   Plus,
+  RotateCcw,
   Save,
   Share2,
   UserRound,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import {
   MapImageDownloadButton,
@@ -29,6 +31,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { TourHelpButton } from './tutorial/TourHelpButton';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { MapModePlaybackButton } from './MapModePlaybackButton';
 import {
   getGamePlayerAvatarBackground,
@@ -47,6 +59,7 @@ import type {
 } from './PersonalMapAccountSettingsDialog';
 
 interface PersonalMapPageHeaderProps {
+  backHref?: string;
   username?: string;
   avatar?: GamePlayerAvatar;
   maps?: PersonalMapSummary[];
@@ -64,22 +77,27 @@ interface PersonalMapPageHeaderProps {
   onSaveMapName?: () => void;
   onCancelMapRename?: () => void;
   showRenameControls?: boolean;
+  showMapControls?: boolean;
+  showAccountControls?: boolean;
+  showShare?: boolean;
   saveAction: PersonalMapToolbarSaveAction | null;
   playbackAction?: PersonalMapToolbarPlaybackAction | null;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   legendRef: React.RefObject<HTMLElement | null>;
   legendEntriesRef?: React.RefObject<MapImageLegendEntry[] | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
-  onShare: () => void;
+  onShare?: () => void;
+  onResetAssignments?: () => void;
   onOpenTutorials?: () => void;
-  onSignIn: () => void;
-  accountSurface: PersonalMapAccountSurface;
-  accountButtonRef: React.RefObject<HTMLButtonElement | null>;
-  onAccountMenuOpenChange: (open: boolean) => void;
-  onOpenAccountSurface: (surface: PersonalMapAccountDialogSurface) => void;
+  onSignIn?: () => void;
+  accountSurface?: PersonalMapAccountSurface;
+  accountButtonRef?: React.RefObject<HTMLButtonElement | null>;
+  onAccountMenuOpenChange?: (open: boolean) => void;
+  onOpenAccountSurface?: (surface: PersonalMapAccountDialogSurface) => void;
 }
 
 export function PersonalMapPageHeader({
+  backHref = '/map',
   username,
   avatar,
   maps = [],
@@ -97,6 +115,9 @@ export function PersonalMapPageHeader({
   onSaveMapName,
   onCancelMapRename,
   showRenameControls = true,
+  showMapControls = false,
+  showAccountControls = true,
+  showShare = true,
   saveAction,
   playbackAction = null,
   canvasRef,
@@ -104,6 +125,7 @@ export function PersonalMapPageHeader({
   legendEntriesRef,
   exportCanvasRef,
   onShare,
+  onResetAssignments,
   onOpenTutorials,
   onSignIn,
   accountSurface,
@@ -112,6 +134,7 @@ export function PersonalMapPageHeader({
   onOpenAccountSurface,
 }: PersonalMapPageHeaderProps) {
   const { t } = useTranslation();
+  const [resetAssignmentsOpen, setResetAssignmentsOpen] = useState(false);
   const saveActionLabel = saveAction?.state === 'saving'
     ? saveAction.autoSaving
       ? t('personalMap.autoSavingMap')
@@ -126,14 +149,14 @@ export function PersonalMapPageHeader({
     <header className="interactive-map-header">
       <div className="personal-map-header-leading">
         <Link
-          href="/"
+          href={backHref}
           className="button button-secondary language-selector-companion interactive-map-back"
           aria-label={t('common.actions.back')}
           title={t('common.actions.back')}
         >
           <ArrowLeft size={16} />
         </Link>
-        {username && avatar && (
+        {showAccountControls && username && avatar && accountButtonRef && onAccountMenuOpenChange && (
           <DropdownMenu
             open={accountSurface === 'menu'}
             onOpenChange={onAccountMenuOpenChange}
@@ -181,7 +204,7 @@ export function PersonalMapPageHeader({
               <DropdownMenuSeparator className="personal-map-account-menu-separator" />
               <DropdownMenuItem
                 asChild
-                onSelect={() => onOpenAccountSurface('avatar')}
+                onSelect={() => onOpenAccountSurface?.('avatar')}
               >
                 <button type="button" className="personal-map-account-menu-item">
                   <span className="personal-map-account-menu-icon"><Dices size={16} aria-hidden="true" /></span>
@@ -191,7 +214,7 @@ export function PersonalMapPageHeader({
               </DropdownMenuItem>
               <DropdownMenuItem
                 asChild
-                onSelect={() => onOpenAccountSurface('password')}
+                onSelect={() => onOpenAccountSurface?.('password')}
               >
                 <button type="button" className="personal-map-account-menu-item">
                   <span className="personal-map-account-menu-icon"><KeyRound size={16} aria-hidden="true" /></span>
@@ -202,7 +225,7 @@ export function PersonalMapPageHeader({
               <DropdownMenuSeparator className="personal-map-account-menu-separator" />
               <DropdownMenuItem
                 asChild
-                onSelect={() => onOpenAccountSurface('signout')}
+                onSelect={() => onOpenAccountSurface?.('signout')}
               >
                 <button type="button" className="personal-map-account-menu-item is-danger">
                   <span className="personal-map-account-menu-icon"><LogOut size={16} aria-hidden="true" /></span>
@@ -212,7 +235,7 @@ export function PersonalMapPageHeader({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
-        {username && onMapChange && onCreateMap && (
+        {(username || showMapControls) && onMapChange && onCreateMap && (
           <div className="personal-map-header-map-controls">
             <PersonalMapSelector
               maps={maps}
@@ -233,7 +256,7 @@ export function PersonalMapPageHeader({
             </button>
           </div>
         )}
-        {!username && (
+        {showAccountControls && !username && onSignIn && (
           <button
             type="button"
             className="button button-secondary language-selector-companion personal-map-header-action"
@@ -309,6 +332,18 @@ export function PersonalMapPageHeader({
       ))}
       <div className="interactive-map-header-actions">
         {onOpenTutorials && <TourHelpButton onOpenHelp={onOpenTutorials} />}
+        {onResetAssignments && (
+          <button
+            type="button"
+            className="button button-secondary language-selector-companion map-image-download"
+            data-testid="reset-map-assignments"
+            onClick={() => setResetAssignmentsOpen(true)}
+            aria-label={t('personalMap.resetAssignments')}
+            title={t('personalMap.resetAssignments')}
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+          </button>
+        )}
         {playbackAction && (
           <MapModePlaybackButton
             className="button button-secondary language-selector-companion map-image-download personal-map-playback-button"
@@ -347,20 +382,7 @@ export function PersonalMapPageHeader({
             )}
           </button>
         )}
-        {username ? (
-          <>
-            <button
-              type="button"
-              className="button button-secondary language-selector-companion map-image-download"
-              data-tour="share"
-              onClick={onShare}
-              aria-label={t('personalMap.share')}
-              title={t('personalMap.share')}
-            >
-              <Share2 size={16} aria-hidden="true" />
-            </button>
-          </>
-        ) : (
+        {showShare && onShare && (
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download"
@@ -374,6 +396,30 @@ export function PersonalMapPageHeader({
         )}
         <LanguageSelector />
       </div>
+      {onResetAssignments && (
+        <AlertDialog open={resetAssignmentsOpen} onOpenChange={setResetAssignmentsOpen}>
+          <AlertDialogContent onOverlayClick={() => setResetAssignmentsOpen(false)}>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{t('personalMap.resetAssignmentsTitle')}</AlertDialogTitle>
+              <AlertDialogDescription>
+                {t('personalMap.resetAssignmentsDescription')}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="flex-row gap-2 sm:space-x-0">
+              <AlertDialogCancel className="button button-secondary mt-0">
+                {t('common.actions.cancel')}
+              </AlertDialogCancel>
+              <AlertDialogAction
+                className="button button-primary"
+                data-testid="confirm-reset-map-assignments"
+                onClick={onResetAssignments}
+              >
+                {t('personalMap.resetAssignments')}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </header>
   );
 }

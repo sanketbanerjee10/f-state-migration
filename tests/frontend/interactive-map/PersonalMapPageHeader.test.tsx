@@ -39,6 +39,26 @@ describe('personal map page header save button', () => {
     container = null;
   });
 
+  it('links the back button to the map page', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+        />,
+      );
+    });
+
+    const backLink = container.querySelector<HTMLAnchorElement>('.interactive-map-back');
+    expect(backLink?.getAttribute('href')).toBe('/map');
+  });
+
   it('stays enabled and explains automatic syncing while the map is saving', () => {
     const save = vi.fn();
     container = document.createElement('div');
@@ -129,6 +149,31 @@ describe('personal map page header save button', () => {
 
     act(() => button?.click());
     expect(signIn).toHaveBeenCalledOnce();
+  });
+
+  it('can hide account and share actions for offline editors', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          mapName="Offline map"
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+          showAccountControls={false}
+          showShare={false}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.personal-map-page-title')?.textContent).toBe('Offline map');
+    expect(container.querySelector('[data-tour="share"]')).toBeNull();
+    expect(container.querySelector('.personal-map-header-action')).toBeNull();
+    expect(container.querySelector('.map-image-download.personal-map-header-download')).not.toBeNull();
   });
 
   it('marks the header download action for mobile hiding and keeps Share available', () => {

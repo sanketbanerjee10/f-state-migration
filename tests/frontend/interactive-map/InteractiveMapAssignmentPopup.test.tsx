@@ -32,6 +32,7 @@ describe('interactive map alliance assignment popup', () => {
     act(() => {
       root?.render(
         <InteractiveMapAssignmentPopup
+          popupRef={React.createRef<HTMLDivElement>()}
           position={{ x: 10, y: 20, mapPoint: { x: 100, y: 200 } }}
           region={{
             id: 'region-001',
@@ -40,7 +41,9 @@ describe('interactive map alliance assignment popup', () => {
             allianceId: null,
           }}
           regionLabel="Region 1"
+          selectedRegionCount={1}
           allianceTags={['NOVA']}
+          isUnassigned={false}
           alliances={[
             { id: 1, tag: 'NOVA', name: 'Nova', color: '#E53935' },
             { id: 2, tag: 'WOLF', name: 'Wolves', color: '#336699' },
@@ -50,6 +53,7 @@ describe('interactive map alliance assignment popup', () => {
           hasAllianceData
           mapMode="final"
           stageAllianceTags={{ initial: [], final: [] }}
+          stageAllianceUnassigned={{ initial: false, final: false }}
           isSaving={false}
           isPersonalMap={false}
           allianceLimitReached={false}
@@ -81,6 +85,7 @@ describe('interactive map alliance assignment popup', () => {
     act(() => {
       root?.render(
         <InteractiveMapAssignmentPopup
+          popupRef={React.createRef<HTMLDivElement>()}
           position={{ x: 10, y: 20, mapPoint: { x: 100, y: 200 } }}
           region={{
             id: 'region-001',
@@ -89,8 +94,11 @@ describe('interactive map alliance assignment popup', () => {
             allianceId: null,
           }}
           regionLabel="Region 1"
+          selectedRegionCount={1}
           allianceTags={[]}
+          isUnassigned={false}
           stageAllianceTags={{ initial: ['NOVA'], final: ['WOLF'] }}
+          stageAllianceUnassigned={{ initial: false, final: false }}
           alliances={[
             { id: 1, tag: 'NOVA', name: 'Nova', color: '#E53935' },
             { id: 2, tag: 'WOLF', name: 'Wolves', color: '#336699' },
@@ -132,16 +140,20 @@ describe('interactive map alliance assignment popup', () => {
     act(() => {
       root?.render(
         <InteractiveMapAssignmentPopup
+          popupRef={React.createRef<HTMLDivElement>()}
           position={{ x: 10, y: 20, mapPoint: { x: 100, y: 200 } }}
           region={{ id: 'region-001', name: 'Region 1', points: [], allianceId: null }}
           regionLabel="Region 1"
+          selectedRegionCount={1}
           allianceTags={[]}
+          isUnassigned
           alliances={[]}
           isAllianceLoading={false}
           isAllianceError={false}
           hasAllianceData
           mapMode="final"
           stageAllianceTags={{ initial: [], final: [] }}
+          stageAllianceUnassigned={{ initial: false, final: false }}
           isSaving={false}
           isPersonalMap
           allianceLimitReached={false}

@@ -51,8 +51,10 @@ export function hasLocalPersonalMapData(map: PersonalMapData): boolean {
     || map.modes.some(({ kind, assignments }) => kind === 'custom' || assignments.length > 0);
 }
 
-export function readLocalPersonalMap(): PersonalMapData {
-  const saved = window.localStorage.getItem(LOCAL_PERSONAL_MAP_STORAGE_KEY);
+export function readLocalPersonalMap(
+  storageKey = LOCAL_PERSONAL_MAP_STORAGE_KEY,
+): PersonalMapData {
+  const saved = window.localStorage.getItem(storageKey);
   if (!saved) return createEmptyLocalPersonalMap();
 
   let value: unknown;
@@ -68,12 +70,99 @@ export function readLocalPersonalMap(): PersonalMapData {
   return parsed;
 }
 
-export function writeLocalPersonalMap(map: PersonalMapData): void {
-  window.localStorage.setItem(LOCAL_PERSONAL_MAP_STORAGE_KEY, JSON.stringify(map));
+export function writeLocalPersonalMap(
+  map: PersonalMapData,
+  storageKey = LOCAL_PERSONAL_MAP_STORAGE_KEY,
+): void {
+  window.localStorage.setItem(storageKey, JSON.stringify(map));
 }
 
-export function clearLocalPersonalMap(): void {
-  window.localStorage.removeItem(LOCAL_PERSONAL_MAP_STORAGE_KEY);
+export interface LocalPersonalMapCollectionEntry {
+  id: string;
+  map: PersonalMapData;
+}
+
+export interface LocalPersonalMapCollection {
+  selectedMapId: string;
+  maps: LocalPersonalMapCollectionEntry[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function parseLocalPersonalMapCollection(value: unknown): LocalPersonalMapCollection {
+  if (
+    !isRecord(value)
+    || value.version !== 1
+    || typeof value.selectedMapId !== 'string'
+    || !Array.isArray(value.maps)
+    || value.maps.length === 0
+  ) {
+    throw new Error('The saved offline map collection is invalid.');
+  }
+
+  const maps = value.maps.map((item): LocalPersonalMapCollectionEntry => {
+    if (!isRecord(item) || typeof item.id !== 'string' || !item.id) {
+      throw new Error('The saved offline map collection is invalid.');
+    }
+    const map = parsePersonalMapResponse(item.map);
+    if (!map.exists) throw new Error('The saved offline map collection is invalid.');
+    return { id: item.id, map };
+  });
+  const ids = new Set(maps.map(({ id }) => id));
+  if (
+    ids.size !== maps.length
+    || !ids.has(value.selectedMapId)
+  ) {
+    throw new Error('The saved offline map collection is invalid.');
+  }
+  return { selectedMapId: value.selectedMapId, maps };
+}
+
+export function readLocalPersonalMapCollection(
+  collectionStorageKey: string,
+  legacyMapStorageKey: string,
+  initialMap: PersonalMapData,
+): LocalPersonalMapCollection {
+  const savedCollection = window.localStorage.getItem(collectionStorageKey);
+  if (savedCollection !== null) {
+    let value: unknown;
+    try {
+      value = JSON.parse(savedCollection);
+    } catch {
+      throw new Error('The saved offline map collection is invalid.');
+    }
+    return parseLocalPersonalMapCollection(value);
+  }
+
+  const hasLegacyMap = window.localStorage.getItem(legacyMapStorageKey) !== null;
+  const legacyMap = hasLegacyMap
+    ? readLocalPersonalMap(legacyMapStorageKey)
+    : initialMap;
+  const map = legacyMap.mapName
+    ? legacyMap
+    : { ...legacyMap, mapName: initialMap.mapName };
+  const collection = {
+    selectedMapId: 'default',
+    maps: [{ id: 'default', map }],
+  };
+  writeLocalPersonalMapCollection(collection, collectionStorageKey);
+  return collection;
+}
+
+export function writeLocalPersonalMapCollection(
+  collection: LocalPersonalMapCollection,
+  storageKey: string,
+): void {
+  window.localStorage.setItem(storageKey, JSON.stringify({
+    version: 1,
+    ...collection,
+  }));
+}
+
+export function clearLocalPersonalMap(storageKey = LOCAL_PERSONAL_MAP_STORAGE_KEY): void {
+  window.localStorage.removeItem(storageKey);
 }
 
 export function getLocalMapUploadOwner(): string | null {
