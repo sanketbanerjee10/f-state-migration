@@ -1419,11 +1419,13 @@ export function InteractiveMapEditor({
   const initialAssignmentSet = assignmentSets[initialAssignmentKey] ?? assignmentSets.initial;
   const finalAssignmentSet = assignmentSets[finalAssignmentKey] ?? assignmentSets.final;
   const activeAssignmentSet = assignmentSets[activeAssignmentKey] ?? new Map<string, string[]>();
-  const structureAllianceColors = useMemo<Record<string, string>>(() => {
-    const colors: Record<string, string> = {};
+  const structureAllianceColors = useMemo<Record<string, readonly string[]>>(() => {
+    const colors: Record<string, readonly string[]> = {};
     for (const { city, region } of structureTargets) {
-      const allianceTag = activeAssignmentSet.get(region.id)?.[0];
-      if (allianceTag) colors[city.id] = getAllianceColor(allianceTag);
+      const allianceTags = activeAssignmentSet.get(region.id) ?? [];
+      if (allianceTags.length) {
+        colors[city.id] = allianceTags.map((allianceTag) => getAllianceColor(allianceTag));
+      }
     }
     return colors;
   }, [activeAssignmentSet, getAllianceColor, structureTargets]);
