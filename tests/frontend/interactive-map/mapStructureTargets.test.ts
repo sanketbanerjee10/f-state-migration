@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import svsMapJson from '../../../docs/map/svs/attack_svs_map.json';
-import defenceSvsMapJson from '../../../docs/map/svs/defence_svs_map.json';
-import { parseMapData } from '../../../src/lib/interactiveMapData';
+import svsMapJson from '@/lib/attack_svs_map.json';
+import defenceSvsMapJson from '@/lib/defence_svs_map.json';
+import { parseMapData } from '@/lib/interactiveMapData';
 import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,

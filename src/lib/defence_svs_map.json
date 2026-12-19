@@ -1,0 +1,2507 @@
+{
+  "version": 1,
+  "mapWidth": 1412,
+  "mapHeight": 1114,
+  "meta": {
+    "source": {
+      "image": "svs_default_map.png",
+      "imageSizePx": {
+        "width": 1412,
+        "height": 1114
+      }
+    },
+    "frame": {
+      "description": "The full source image. All x/y values are source-image pixels.",
+      "originPx": {"x": 0, "y": 0},
+      "sizePx": {
+        "width": 1412,
+        "height": 1114
+      },
+      "aspectRatio": 1.2675
+    },
+    "coordinateSystem": {
+      "origin": "top-left",
+      "yAxis": "down",
+      "range": "x 0..1412, y 0..1114",
+      "toPixel": "px.x = x ; px.y = y",
+      "note": "Same resolution as the source image; 1 unit = 1 px on both axes. touchesMapEdge means the region lies on the outermost hexagon."
+    },
+    "regionGeometry": {
+      "method": "Three concentric, connected hexagons: a central hexagon (Capital and turrets), a middle band of 36 regions, and a new outer band of 36 regions. In both bands each of the 6 main regions is cut into 6 by straight radial lines running from the outer to the inner hexagon of that band; the cuts and the 6 main dividers continue unbroken through both bands. Middle band numbering runs clockwise from the left end of the top side (regions 1-36); the outer band uses the same order (Outer Region 1-36, region-038 to region-073). Shared borders use identical vertices.",
+      "partitionAreaCheck": 1095936.7,
+      "expectedArea": 1095936.7,
+      "simplificationTolerancePx": 0,
+      "borderConfidenceMeaning": "1.0 for all regions: borders are generated geometrically."
+    },
+    "terrain": {
+      "complete": false,
+      "note": "No terrain - this file contains region borders and central structures only."
+    },
+    "styling": {
+      "defaultBorderColor": "#50E6FF",
+      "outerBandBorderColor": "#C8CCD0",
+      "note": "Regions with a style.borderColor draw their own borders (and their number labels) in that colour; the shared edge with the middle band, which is the middle hexagon outline, keeps the default colour. All other regions use defaultBorderColor."
+    }
+  },
+  "alliances": [],
+  "regions": [
+    {
+      "id": "region-001",
+      "name": "Region 1",
+      "level": 1,
+      "points": [
+        {"x": 449.42, "y": 161.02},
+        {"x": 535.28, "y": 161.02},
+        {"x": 617.67, "y": 348.12},
+        {"x": 573.0, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 538.43, "y": 244.73},
+      "bounds": {
+        "minX": 449.42,
+        "minY": 161.02,
+        "maxX": 617.67,
+        "maxY": 348.12
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-002",
+        "region-036",
+        "region-037",
+        "region-038"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-002",
+      "name": "Region 2",
+      "level": 1,
+      "points": [
+        {"x": 535.28, "y": 161.02},
+        {"x": 621.14, "y": 161.02},
+        {"x": 662.33, "y": 348.12},
+        {"x": 617.67, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 605.85, "y": 244.73},
+      "bounds": {
+        "minX": 535.28,
+        "minY": 161.02,
+        "maxX": 662.33,
+        "maxY": 348.12
+      },
+      "area": 12210.15,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-003",
+        "region-037",
+        "region-039"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-003",
+      "name": "Region 3",
+      "level": 1,
+      "points": [
+        {"x": 621.14, "y": 161.02},
+        {"x": 707.0, "y": 161.02},
+        {"x": 707.0, "y": 348.12},
+        {"x": 662.33, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 673.28, "y": 244.73},
+      "bounds": {
+        "minX": 621.14,
+        "minY": 161.02,
+        "maxX": 707.0,
+        "maxY": 348.12
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-002",
+        "region-004",
+        "region-037",
+        "region-040"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-004",
+      "name": "Region 4",
+      "level": 1,
+      "points": [
+        {"x": 707.0, "y": 161.02},
+        {"x": 792.86, "y": 161.02},
+        {"x": 751.67, "y": 348.12},
+        {"x": 707.0, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 740.72, "y": 244.73},
+      "bounds": {
+        "minX": 707.0,
+        "minY": 161.02,
+        "maxX": 792.86,
+        "maxY": 348.12
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-003",
+        "region-005",
+        "region-037",
+        "region-041"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-005",
+      "name": "Region 5",
+      "level": 1,
+      "points": [
+        {"x": 792.86, "y": 161.02},
+        {"x": 878.72, "y": 161.02},
+        {"x": 796.33, "y": 348.12},
+        {"x": 751.67, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 808.15, "y": 244.73},
+      "bounds": {
+        "minX": 751.67,
+        "minY": 161.02,
+        "maxX": 878.72,
+        "maxY": 348.12
+      },
+      "area": 12210.15,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-004",
+        "region-006",
+        "region-037",
+        "region-042"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-006",
+      "name": "Region 6",
+      "level": 1,
+      "points": [
+        {"x": 878.72, "y": 161.02},
+        {"x": 964.58, "y": 161.02},
+        {"x": 841.0, "y": 348.12},
+        {"x": 796.33, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 875.57, "y": 244.73},
+      "bounds": {
+        "minX": 796.33,
+        "minY": 161.02,
+        "maxX": 964.58,
+        "maxY": 348.12
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-005",
+        "region-007",
+        "region-037",
+        "region-043"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-007",
+      "name": "Region 7",
+      "level": 1,
+      "points": [
+        {"x": 964.58, "y": 161.02},
+        {"x": 1005.64, "y": 226.02},
+        {"x": 862.36, "y": 381.93},
+        {"x": 841.0, "y": 348.12}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 925.41, "y": 270.25},
+      "bounds": {
+        "minX": 841.0,
+        "minY": 161.02,
+        "maxX": 1005.64,
+        "maxY": 381.93
+      },
+      "area": 11944.78,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-006",
+        "region-008",
+        "region-037",
+        "region-044"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-008",
+      "name": "Region 8",
+      "level": 1,
+      "points": [
+        {"x": 1005.64, "y": 226.02},
+        {"x": 1046.69, "y": 291.01},
+        {"x": 883.72, "y": 415.75},
+        {"x": 862.36, "y": 381.93}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 957.65, "y": 321.3},
+      "bounds": {
+        "minX": 862.36,
+        "minY": 226.02,
+        "maxX": 1046.69,
+        "maxY": 415.75
+      },
+      "area": 11943.98,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-007",
+        "region-009",
+        "region-037",
+        "region-045"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-009",
+      "name": "Region 9",
+      "level": 1,
+      "points": [
+        {"x": 1046.69, "y": 291.01},
+        {"x": 1087.75, "y": 356.01},
+        {"x": 905.08, "y": 449.56},
+        {"x": 883.72, "y": 415.75}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 989.9, "y": 372.34},
+      "bounds": {
+        "minX": 883.72,
+        "minY": 291.01,
+        "maxX": 1087.75,
+        "maxY": 449.56
+      },
+      "area": 11944.59,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-008",
+        "region-010",
+        "region-037",
+        "region-046"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-010",
+      "name": "Region 10",
+      "level": 1,
+      "points": [
+        {"x": 1087.75, "y": 356.01},
+        {"x": 1128.81, "y": 421.01},
+        {"x": 926.44, "y": 483.37},
+        {"x": 905.08, "y": 449.56}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1022.15, "y": 423.39},
+      "bounds": {
+        "minX": 905.08,
+        "minY": 356.01,
+        "maxX": 1128.81,
+        "maxY": 483.37
+      },
+      "area": 11944.43,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-009",
+        "region-011",
+        "region-037",
+        "region-047"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-011",
+      "name": "Region 11",
+      "level": 1,
+      "points": [
+        {"x": 1128.81, "y": 421.01},
+        {"x": 1169.87, "y": 486.0},
+        {"x": 947.8, "y": 517.19},
+        {"x": 926.44, "y": 483.37}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1054.39, "y": 474.43},
+      "bounds": {
+        "minX": 926.44,
+        "minY": 421.01,
+        "maxX": 1169.87,
+        "maxY": 517.19
+      },
+      "area": 11944.58,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-010",
+        "region-012",
+        "region-037",
+        "region-048"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-012",
+      "name": "Region 12",
+      "level": 1,
+      "points": [
+        {"x": 1169.87, "y": 486.0},
+        {"x": 1210.92, "y": 551.0},
+        {"x": 969.16, "y": 551.0},
+        {"x": 947.8, "y": 517.19}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1086.64, "y": 525.48},
+      "bounds": {
+        "minX": 947.8,
+        "minY": 486.0,
+        "maxX": 1210.92,
+        "maxY": 551.0
+      },
+      "area": 11944.4,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-011",
+        "region-013",
+        "region-037",
+        "region-049"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-013",
+      "name": "Region 13",
+      "level": 1,
+      "points": [
+        {"x": 1210.92, "y": 551.0},
+        {"x": 1169.87, "y": 616.0},
+        {"x": 947.8, "y": 584.81},
+        {"x": 969.16, "y": 551.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1086.64, "y": 576.52},
+      "bounds": {
+        "minX": 947.8,
+        "minY": 551.0,
+        "maxX": 1210.92,
+        "maxY": 616.0
+      },
+      "area": 11944.4,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-012",
+        "region-014",
+        "region-037",
+        "region-050"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-014",
+      "name": "Region 14",
+      "level": 1,
+      "points": [
+        {"x": 1169.87, "y": 616.0},
+        {"x": 1128.81, "y": 680.99},
+        {"x": 926.44, "y": 618.63},
+        {"x": 947.8, "y": 584.81}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1054.39, "y": 627.57},
+      "bounds": {
+        "minX": 926.44,
+        "minY": 584.81,
+        "maxX": 1169.87,
+        "maxY": 680.99
+      },
+      "area": 11944.58,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-013",
+        "region-015",
+        "region-037",
+        "region-051"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-015",
+      "name": "Region 15",
+      "level": 1,
+      "points": [
+        {"x": 1128.81, "y": 680.99},
+        {"x": 1087.75, "y": 745.99},
+        {"x": 905.08, "y": 652.44},
+        {"x": 926.44, "y": 618.63}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1022.15, "y": 678.61},
+      "bounds": {
+        "minX": 905.08,
+        "minY": 618.63,
+        "maxX": 1128.81,
+        "maxY": 745.99
+      },
+      "area": 11944.43,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-014",
+        "region-016",
+        "region-037",
+        "region-052"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-016",
+      "name": "Region 16",
+      "level": 1,
+      "points": [
+        {"x": 1087.75, "y": 745.99},
+        {"x": 1046.69, "y": 810.99},
+        {"x": 883.72, "y": 686.25},
+        {"x": 905.08, "y": 652.44}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 989.9, "y": 729.66},
+      "bounds": {
+        "minX": 883.72,
+        "minY": 652.44,
+        "maxX": 1087.75,
+        "maxY": 810.99
+      },
+      "area": 11944.59,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-015",
+        "region-017",
+        "region-037",
+        "region-053"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-017",
+      "name": "Region 17",
+      "level": 1,
+      "points": [
+        {"x": 1046.69, "y": 810.99},
+        {"x": 1005.64, "y": 875.98},
+        {"x": 862.36, "y": 720.07},
+        {"x": 883.72, "y": 686.25}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 957.65, "y": 780.7},
+      "bounds": {
+        "minX": 862.36,
+        "minY": 686.25,
+        "maxX": 1046.69,
+        "maxY": 875.98
+      },
+      "area": 11943.98,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-016",
+        "region-018",
+        "region-037",
+        "region-054"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-018",
+      "name": "Region 18",
+      "level": 1,
+      "points": [
+        {"x": 1005.64, "y": 875.98},
+        {"x": 964.58, "y": 940.98},
+        {"x": 841.0, "y": 753.88},
+        {"x": 862.36, "y": 720.07}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 925.41, "y": 831.75},
+      "bounds": {
+        "minX": 841.0,
+        "minY": 720.07,
+        "maxX": 1005.64,
+        "maxY": 940.98
+      },
+      "area": 11944.78,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-017",
+        "region-019",
+        "region-037",
+        "region-055"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-019",
+      "name": "Region 19",
+      "level": 1,
+      "points": [
+        {"x": 964.58, "y": 940.98},
+        {"x": 878.72, "y": 940.98},
+        {"x": 796.33, "y": 753.88},
+        {"x": 841.0, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 875.57, "y": 857.27},
+      "bounds": {
+        "minX": 796.33,
+        "minY": 753.88,
+        "maxX": 964.58,
+        "maxY": 940.98
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-018",
+        "region-020",
+        "region-037",
+        "region-056"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-020",
+      "name": "Region 20",
+      "level": 1,
+      "points": [
+        {"x": 878.72, "y": 940.98},
+        {"x": 792.86, "y": 940.98},
+        {"x": 751.67, "y": 753.88},
+        {"x": 796.33, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 808.15, "y": 857.27},
+      "bounds": {
+        "minX": 751.67,
+        "minY": 753.88,
+        "maxX": 878.72,
+        "maxY": 940.98
+      },
+      "area": 12210.15,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-019",
+        "region-021",
+        "region-037",
+        "region-057"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-021",
+      "name": "Region 21",
+      "level": 1,
+      "points": [
+        {"x": 792.86, "y": 940.98},
+        {"x": 707.0, "y": 940.98},
+        {"x": 707.0, "y": 753.88},
+        {"x": 751.67, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 740.72, "y": 857.27},
+      "bounds": {
+        "minX": 707.0,
+        "minY": 753.88,
+        "maxX": 792.86,
+        "maxY": 940.98
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-020",
+        "region-022",
+        "region-037",
+        "region-058"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-022",
+      "name": "Region 22",
+      "level": 1,
+      "points": [
+        {"x": 707.0, "y": 940.98},
+        {"x": 621.14, "y": 940.98},
+        {"x": 662.33, "y": 753.88},
+        {"x": 707.0, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 673.28, "y": 857.27},
+      "bounds": {
+        "minX": 621.14,
+        "minY": 753.88,
+        "maxX": 707.0,
+        "maxY": 940.98
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-021",
+        "region-023",
+        "region-037",
+        "region-059"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-023",
+      "name": "Region 23",
+      "level": 1,
+      "points": [
+        {"x": 621.14, "y": 940.98},
+        {"x": 535.28, "y": 940.98},
+        {"x": 617.67, "y": 753.88},
+        {"x": 662.33, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 605.85, "y": 857.27},
+      "bounds": {
+        "minX": 535.28,
+        "minY": 753.88,
+        "maxX": 662.33,
+        "maxY": 940.98
+      },
+      "area": 12210.15,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-022",
+        "region-024",
+        "region-037",
+        "region-060"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-024",
+      "name": "Region 24",
+      "level": 1,
+      "points": [
+        {"x": 535.28, "y": 940.98},
+        {"x": 449.42, "y": 940.98},
+        {"x": 573.0, "y": 753.88},
+        {"x": 617.67, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 538.43, "y": 857.27},
+      "bounds": {
+        "minX": 449.42,
+        "minY": 753.88,
+        "maxX": 617.67,
+        "maxY": 940.98
+      },
+      "area": 12211.08,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-023",
+        "region-025",
+        "region-037",
+        "region-061"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-025",
+      "name": "Region 25",
+      "level": 1,
+      "points": [
+        {"x": 449.42, "y": 940.98},
+        {"x": 408.36, "y": 875.98},
+        {"x": 551.64, "y": 720.07},
+        {"x": 573.0, "y": 753.88}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 488.59, "y": 831.75},
+      "bounds": {
+        "minX": 408.36,
+        "minY": 720.07,
+        "maxX": 573.0,
+        "maxY": 940.98
+      },
+      "area": 11944.78,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-024",
+        "region-026",
+        "region-037",
+        "region-062"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-026",
+      "name": "Region 26",
+      "level": 1,
+      "points": [
+        {"x": 408.36, "y": 875.98},
+        {"x": 367.31, "y": 810.99},
+        {"x": 530.28, "y": 686.25},
+        {"x": 551.64, "y": 720.07}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 456.35, "y": 780.7},
+      "bounds": {
+        "minX": 367.31,
+        "minY": 686.25,
+        "maxX": 551.64,
+        "maxY": 875.98
+      },
+      "area": 11943.98,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-025",
+        "region-027",
+        "region-037",
+        "region-063"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-027",
+      "name": "Region 27",
+      "level": 1,
+      "points": [
+        {"x": 367.31, "y": 810.99},
+        {"x": 326.25, "y": 745.99},
+        {"x": 508.92, "y": 652.44},
+        {"x": 530.28, "y": 686.25}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 424.1, "y": 729.66},
+      "bounds": {
+        "minX": 326.25,
+        "minY": 652.44,
+        "maxX": 530.28,
+        "maxY": 810.99
+      },
+      "area": 11944.59,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-026",
+        "region-028",
+        "region-037",
+        "region-064"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-028",
+      "name": "Region 28",
+      "level": 1,
+      "points": [
+        {"x": 326.25, "y": 745.99},
+        {"x": 285.19, "y": 680.99},
+        {"x": 487.56, "y": 618.63},
+        {"x": 508.92, "y": 652.44}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 391.85, "y": 678.61},
+      "bounds": {
+        "minX": 285.19,
+        "minY": 618.63,
+        "maxX": 508.92,
+        "maxY": 745.99
+      },
+      "area": 11944.43,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-027",
+        "region-029",
+        "region-037",
+        "region-065"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-029",
+      "name": "Region 29",
+      "level": 1,
+      "points": [
+        {"x": 285.19, "y": 680.99},
+        {"x": 244.13, "y": 616.0},
+        {"x": 466.2, "y": 584.81},
+        {"x": 487.56, "y": 618.63}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 359.61, "y": 627.57},
+      "bounds": {
+        "minX": 244.13,
+        "minY": 584.81,
+        "maxX": 487.56,
+        "maxY": 680.99
+      },
+      "area": 11944.58,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-028",
+        "region-030",
+        "region-037",
+        "region-066"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-030",
+      "name": "Region 30",
+      "level": 1,
+      "points": [
+        {"x": 244.13, "y": 616.0},
+        {"x": 203.08, "y": 551.0},
+        {"x": 444.84, "y": 551.0},
+        {"x": 466.2, "y": 584.81}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 327.36, "y": 576.52},
+      "bounds": {
+        "minX": 203.08,
+        "minY": 551.0,
+        "maxX": 466.2,
+        "maxY": 616.0
+      },
+      "area": 11944.4,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-029",
+        "region-031",
+        "region-037",
+        "region-067"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-031",
+      "name": "Region 31",
+      "level": 1,
+      "points": [
+        {"x": 203.08, "y": 551.0},
+        {"x": 244.13, "y": 486.0},
+        {"x": 466.2, "y": 517.19},
+        {"x": 444.84, "y": 551.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 327.36, "y": 525.48},
+      "bounds": {
+        "minX": 203.08,
+        "minY": 486.0,
+        "maxX": 466.2,
+        "maxY": 551.0
+      },
+      "area": 11944.4,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-030",
+        "region-032",
+        "region-037",
+        "region-068"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-032",
+      "name": "Region 32",
+      "level": 1,
+      "points": [
+        {"x": 244.13, "y": 486.0},
+        {"x": 285.19, "y": 421.01},
+        {"x": 487.56, "y": 483.37},
+        {"x": 466.2, "y": 517.19}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 359.61, "y": 474.43},
+      "bounds": {
+        "minX": 244.13,
+        "minY": 421.01,
+        "maxX": 487.56,
+        "maxY": 517.19
+      },
+      "area": 11944.58,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-031",
+        "region-033",
+        "region-037",
+        "region-069"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-033",
+      "name": "Region 33",
+      "level": 1,
+      "points": [
+        {"x": 285.19, "y": 421.01},
+        {"x": 326.25, "y": 356.01},
+        {"x": 508.92, "y": 449.56},
+        {"x": 487.56, "y": 483.37}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 391.85, "y": 423.39},
+      "bounds": {
+        "minX": 285.19,
+        "minY": 356.01,
+        "maxX": 508.92,
+        "maxY": 483.37
+      },
+      "area": 11944.43,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-032",
+        "region-034",
+        "region-037",
+        "region-070"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-034",
+      "name": "Region 34",
+      "level": 1,
+      "points": [
+        {"x": 326.25, "y": 356.01},
+        {"x": 367.31, "y": 291.01},
+        {"x": 530.28, "y": 415.75},
+        {"x": 508.92, "y": 449.56}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 424.1, "y": 372.34},
+      "bounds": {
+        "minX": 326.25,
+        "minY": 291.01,
+        "maxX": 530.28,
+        "maxY": 449.56
+      },
+      "area": 11944.59,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-033",
+        "region-035",
+        "region-037",
+        "region-071"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-035",
+      "name": "Region 35",
+      "level": 1,
+      "points": [
+        {"x": 367.31, "y": 291.01},
+        {"x": 408.36, "y": 226.02},
+        {"x": 551.64, "y": 381.93},
+        {"x": 530.28, "y": 415.75}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 456.35, "y": 321.3},
+      "bounds": {
+        "minX": 367.31,
+        "minY": 226.02,
+        "maxX": 551.64,
+        "maxY": 415.75
+      },
+      "area": 11943.98,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-034",
+        "region-036",
+        "region-037",
+        "region-072"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-036",
+      "name": "Region 36",
+      "level": 1,
+      "points": [
+        {"x": 408.36, "y": 226.02},
+        {"x": 449.42, "y": 161.02},
+        {"x": 573.0, "y": 348.12},
+        {"x": 551.64, "y": 381.93}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 488.59, "y": 270.25},
+      "bounds": {
+        "minX": 408.36,
+        "minY": 161.02,
+        "maxX": 573.0,
+        "maxY": 381.93
+      },
+      "area": 11944.78,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-035",
+        "region-037",
+        "region-073"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-037",
+      "name": "Capital",
+      "level": 7,
+      "points": [
+        {"x": 573.0, "y": 348.12},
+        {"x": 617.67, "y": 348.12},
+        {"x": 662.33, "y": 348.12},
+        {"x": 707.0, "y": 348.12},
+        {"x": 751.67, "y": 348.12},
+        {"x": 796.33, "y": 348.12},
+        {"x": 841.0, "y": 348.12},
+        {"x": 862.36, "y": 381.93},
+        {"x": 883.72, "y": 415.75},
+        {"x": 905.08, "y": 449.56},
+        {"x": 926.44, "y": 483.37},
+        {"x": 947.8, "y": 517.19},
+        {"x": 969.16, "y": 551.0},
+        {"x": 947.8, "y": 584.81},
+        {"x": 926.44, "y": 618.63},
+        {"x": 905.08, "y": 652.44},
+        {"x": 883.72, "y": 686.25},
+        {"x": 862.36, "y": 720.07},
+        {"x": 841.0, "y": 753.88},
+        {"x": 796.33, "y": 753.88},
+        {"x": 751.67, "y": 753.88},
+        {"x": 707.0, "y": 753.88},
+        {"x": 662.33, "y": 753.88},
+        {"x": 617.67, "y": 753.88},
+        {"x": 573.0, "y": 753.88},
+        {"x": 551.64, "y": 720.07},
+        {"x": 530.28, "y": 686.25},
+        {"x": 508.92, "y": 652.44},
+        {"x": 487.56, "y": 618.63},
+        {"x": 466.2, "y": 584.81},
+        {"x": 444.84, "y": 551.0},
+        {"x": 466.2, "y": 517.19},
+        {"x": 487.56, "y": 483.37},
+        {"x": 508.92, "y": 449.56},
+        {"x": 530.28, "y": 415.75},
+        {"x": 551.64, "y": 381.93}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-001",
+      "centroid": {"x": 707.0, "y": 551.0},
+      "bounds": {
+        "minX": 444.84,
+        "minY": 348.12,
+        "maxX": 969.16,
+        "maxY": 753.88
+      },
+      "area": 160745.88,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-002",
+        "region-003",
+        "region-004",
+        "region-005",
+        "region-006",
+        "region-007",
+        "region-008",
+        "region-009",
+        "region-010",
+        "region-011",
+        "region-012",
+        "region-013",
+        "region-014",
+        "region-015",
+        "region-016",
+        "region-017",
+        "region-018",
+        "region-019",
+        "region-020",
+        "region-021",
+        "region-022",
+        "region-023",
+        "region-024",
+        "region-025",
+        "region-026",
+        "region-027",
+        "region-028",
+        "region-029",
+        "region-030",
+        "region-031",
+        "region-032",
+        "region-033",
+        "region-034",
+        "region-035",
+        "region-036"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-038",
+      "name": "Outer Region 1",
+      "level": 1,
+      "points": [
+        {"x": 357.11, "y": 21.26},
+        {"x": 473.74, "y": 21.26},
+        {"x": 535.28, "y": 161.02},
+        {"x": 449.42, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 451.94, "y": 87.6},
+      "bounds": {
+        "minX": 357.11,
+        "minY": 21.26,
+        "maxX": 535.28,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-001",
+        "region-039",
+        "region-073"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-039",
+      "name": "Outer Region 2",
+      "level": 1,
+      "points": [
+        {"x": 473.74, "y": 21.26},
+        {"x": 590.37, "y": 21.26},
+        {"x": 621.14, "y": 161.02},
+        {"x": 535.28, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 553.96, "y": 87.6},
+      "bounds": {
+        "minX": 473.74,
+        "minY": 21.26,
+        "maxX": 621.14,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-002",
+        "region-038",
+        "region-040"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-040",
+      "name": "Outer Region 3",
+      "level": 1,
+      "points": [
+        {"x": 590.37, "y": 21.26},
+        {"x": 707.0, "y": 21.26},
+        {"x": 707.0, "y": 161.02},
+        {"x": 621.14, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 655.99, "y": 87.6},
+      "bounds": {
+        "minX": 590.37,
+        "minY": 21.26,
+        "maxX": 707.0,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-003",
+        "region-039",
+        "region-041"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-041",
+      "name": "Outer Region 4",
+      "level": 1,
+      "points": [
+        {"x": 707.0, "y": 21.26},
+        {"x": 823.63, "y": 21.26},
+        {"x": 792.86, "y": 161.02},
+        {"x": 707.0, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 758.01, "y": 87.6},
+      "bounds": {
+        "minX": 707.0,
+        "minY": 21.26,
+        "maxX": 823.63,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-004",
+        "region-040",
+        "region-042"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-042",
+      "name": "Outer Region 5",
+      "level": 1,
+      "points": [
+        {"x": 823.63, "y": 21.26},
+        {"x": 940.26, "y": 21.26},
+        {"x": 878.72, "y": 161.02},
+        {"x": 792.86, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 860.04, "y": 87.6},
+      "bounds": {
+        "minX": 792.86,
+        "minY": 21.26,
+        "maxX": 940.26,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-005",
+        "region-041",
+        "region-043"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-043",
+      "name": "Outer Region 6",
+      "level": 1,
+      "points": [
+        {"x": 940.26, "y": 21.26},
+        {"x": 1056.89, "y": 21.26},
+        {"x": 964.58, "y": 161.02},
+        {"x": 878.72, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 962.06, "y": 87.6},
+      "bounds": {
+        "minX": 878.72,
+        "minY": 21.26,
+        "maxX": 1056.89,
+        "maxY": 161.02
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-006",
+        "region-042",
+        "region-044"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-044",
+      "name": "Outer Region 7",
+      "level": 1,
+      "points": [
+        {"x": 1056.89, "y": 21.26},
+        {"x": 1112.66, "y": 109.55},
+        {"x": 1005.64, "y": 226.02},
+        {"x": 964.58, "y": 161.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1037.47, "y": 126.22},
+      "bounds": {
+        "minX": 964.58,
+        "minY": 21.26,
+        "maxX": 1112.66,
+        "maxY": 226.02
+      },
+      "area": 13841.51,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-007",
+        "region-043",
+        "region-045"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-045",
+      "name": "Outer Region 8",
+      "level": 1,
+      "points": [
+        {"x": 1112.66, "y": 109.55},
+        {"x": 1168.43, "y": 197.84},
+        {"x": 1046.69, "y": 291.01},
+        {"x": 1005.64, "y": 226.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1086.25, "y": 203.45},
+      "bounds": {
+        "minX": 1005.64,
+        "minY": 109.55,
+        "maxX": 1168.43,
+        "maxY": 291.01
+      },
+      "area": 13840.42,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-008",
+        "region-044",
+        "region-046"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-046",
+      "name": "Outer Region 9",
+      "level": 1,
+      "points": [
+        {"x": 1168.43, "y": 197.84},
+        {"x": 1224.2, "y": 286.13},
+        {"x": 1087.75, "y": 356.01},
+        {"x": 1046.69, "y": 291.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1135.04, "y": 280.68},
+      "bounds": {
+        "minX": 1046.69,
+        "minY": 197.84,
+        "maxX": 1224.2,
+        "maxY": 356.01
+      },
+      "area": 13841.52,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-009",
+        "region-045",
+        "region-047"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-047",
+      "name": "Outer Region 10",
+      "level": 1,
+      "points": [
+        {"x": 1224.2, "y": 286.13},
+        {"x": 1279.98, "y": 374.42},
+        {"x": 1128.81, "y": 421.01},
+        {"x": 1087.75, "y": 356.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1183.83, "y": 357.92},
+      "bounds": {
+        "minX": 1087.75,
+        "minY": 286.13,
+        "maxX": 1279.98,
+        "maxY": 421.01
+      },
+      "area": 13842.06,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-010",
+        "region-046",
+        "region-048"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-048",
+      "name": "Outer Region 11",
+      "level": 1,
+      "points": [
+        {"x": 1279.98, "y": 374.42},
+        {"x": 1335.75, "y": 462.71},
+        {"x": 1169.87, "y": 486.0},
+        {"x": 1128.81, "y": 421.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1232.62, "y": 435.15},
+      "bounds": {
+        "minX": 1128.81,
+        "minY": 374.42,
+        "maxX": 1335.75,
+        "maxY": 486.0
+      },
+      "area": 13840.98,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-011",
+        "region-047",
+        "region-049"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-049",
+      "name": "Outer Region 12",
+      "level": 1,
+      "points": [
+        {"x": 1335.75, "y": 462.71},
+        {"x": 1391.52, "y": 551.0},
+        {"x": 1210.92, "y": 551.0},
+        {"x": 1169.87, "y": 486.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1281.4, "y": 512.38},
+      "bounds": {
+        "minX": 1169.87,
+        "minY": 462.71,
+        "maxX": 1391.52,
+        "maxY": 551.0
+      },
+      "area": 13841.71,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-012",
+        "region-048",
+        "region-050"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-050",
+      "name": "Outer Region 13",
+      "level": 1,
+      "points": [
+        {"x": 1391.52, "y": 551.0},
+        {"x": 1335.75, "y": 639.29},
+        {"x": 1169.87, "y": 616.0},
+        {"x": 1210.92, "y": 551.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1281.4, "y": 589.62},
+      "bounds": {
+        "minX": 1169.87,
+        "minY": 551.0,
+        "maxX": 1391.52,
+        "maxY": 639.29
+      },
+      "area": 13841.71,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-013",
+        "region-049",
+        "region-051"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-051",
+      "name": "Outer Region 14",
+      "level": 1,
+      "points": [
+        {"x": 1335.75, "y": 639.29},
+        {"x": 1279.98, "y": 727.58},
+        {"x": 1128.81, "y": 680.99},
+        {"x": 1169.87, "y": 616.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1232.62, "y": 666.85},
+      "bounds": {
+        "minX": 1128.81,
+        "minY": 616.0,
+        "maxX": 1335.75,
+        "maxY": 727.58
+      },
+      "area": 13840.98,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-014",
+        "region-050",
+        "region-052"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-052",
+      "name": "Outer Region 15",
+      "level": 1,
+      "points": [
+        {"x": 1279.98, "y": 727.58},
+        {"x": 1224.2, "y": 815.87},
+        {"x": 1087.75, "y": 745.99},
+        {"x": 1128.81, "y": 680.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1183.83, "y": 744.08},
+      "bounds": {
+        "minX": 1087.75,
+        "minY": 680.99,
+        "maxX": 1279.98,
+        "maxY": 815.87
+      },
+      "area": 13842.06,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-015",
+        "region-051",
+        "region-053"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-053",
+      "name": "Outer Region 16",
+      "level": 1,
+      "points": [
+        {"x": 1224.2, "y": 815.87},
+        {"x": 1168.43, "y": 904.16},
+        {"x": 1046.69, "y": 810.99},
+        {"x": 1087.75, "y": 745.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1135.04, "y": 821.32},
+      "bounds": {
+        "minX": 1046.69,
+        "minY": 745.99,
+        "maxX": 1224.2,
+        "maxY": 904.16
+      },
+      "area": 13841.52,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-016",
+        "region-052",
+        "region-054"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-054",
+      "name": "Outer Region 17",
+      "level": 1,
+      "points": [
+        {"x": 1168.43, "y": 904.16},
+        {"x": 1112.66, "y": 992.45},
+        {"x": 1005.64, "y": 875.98},
+        {"x": 1046.69, "y": 810.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1086.25, "y": 898.55},
+      "bounds": {
+        "minX": 1005.64,
+        "minY": 810.99,
+        "maxX": 1168.43,
+        "maxY": 992.45
+      },
+      "area": 13840.42,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-017",
+        "region-053",
+        "region-055"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-055",
+      "name": "Outer Region 18",
+      "level": 1,
+      "points": [
+        {"x": 1112.66, "y": 992.45},
+        {"x": 1056.89, "y": 1080.74},
+        {"x": 964.58, "y": 940.98},
+        {"x": 1005.64, "y": 875.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 1037.47, "y": 975.78},
+      "bounds": {
+        "minX": 964.58,
+        "minY": 875.98,
+        "maxX": 1112.66,
+        "maxY": 1080.74
+      },
+      "area": 13841.51,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-018",
+        "region-054",
+        "region-056"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-056",
+      "name": "Outer Region 19",
+      "level": 1,
+      "points": [
+        {"x": 1056.89, "y": 1080.74},
+        {"x": 940.26, "y": 1080.74},
+        {"x": 878.72, "y": 940.98},
+        {"x": 964.58, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 962.06, "y": 1014.4},
+      "bounds": {
+        "minX": 878.72,
+        "minY": 940.98,
+        "maxX": 1056.89,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-019",
+        "region-055",
+        "region-057"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-057",
+      "name": "Outer Region 20",
+      "level": 1,
+      "points": [
+        {"x": 940.26, "y": 1080.74},
+        {"x": 823.63, "y": 1080.74},
+        {"x": 792.86, "y": 940.98},
+        {"x": 878.72, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 860.04, "y": 1014.4},
+      "bounds": {
+        "minX": 792.86,
+        "minY": 940.98,
+        "maxX": 940.26,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-020",
+        "region-056",
+        "region-058"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-058",
+      "name": "Outer Region 21",
+      "level": 1,
+      "points": [
+        {"x": 823.63, "y": 1080.74},
+        {"x": 707.0, "y": 1080.74},
+        {"x": 707.0, "y": 940.98},
+        {"x": 792.86, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 758.01, "y": 1014.4},
+      "bounds": {
+        "minX": 707.0,
+        "minY": 940.98,
+        "maxX": 823.63,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-021",
+        "region-057",
+        "region-059"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-059",
+      "name": "Outer Region 22",
+      "level": 1,
+      "points": [
+        {"x": 707.0, "y": 1080.74},
+        {"x": 590.37, "y": 1080.74},
+        {"x": 621.14, "y": 940.98},
+        {"x": 707.0, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 655.99, "y": 1014.4},
+      "bounds": {
+        "minX": 590.37,
+        "minY": 940.98,
+        "maxX": 707.0,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-022",
+        "region-058",
+        "region-060"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-060",
+      "name": "Outer Region 23",
+      "level": 1,
+      "points": [
+        {"x": 590.37, "y": 1080.74},
+        {"x": 473.74, "y": 1080.74},
+        {"x": 535.28, "y": 940.98},
+        {"x": 621.14, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 553.96, "y": 1014.4},
+      "bounds": {
+        "minX": 473.74,
+        "minY": 940.98,
+        "maxX": 621.14,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-023",
+        "region-059",
+        "region-061"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-061",
+      "name": "Outer Region 24",
+      "level": 1,
+      "points": [
+        {"x": 473.74, "y": 1080.74},
+        {"x": 357.11, "y": 1080.74},
+        {"x": 449.42, "y": 940.98},
+        {"x": 535.28, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 451.94, "y": 1014.4},
+      "bounds": {
+        "minX": 357.11,
+        "minY": 940.98,
+        "maxX": 535.28,
+        "maxY": 1080.74
+      },
+      "area": 14150.0,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-024",
+        "region-060",
+        "region-062"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-062",
+      "name": "Outer Region 25",
+      "level": 1,
+      "points": [
+        {"x": 357.11, "y": 1080.74},
+        {"x": 301.34, "y": 992.45},
+        {"x": 408.36, "y": 875.98},
+        {"x": 449.42, "y": 940.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 376.53, "y": 975.78},
+      "bounds": {
+        "minX": 301.34,
+        "minY": 875.98,
+        "maxX": 449.42,
+        "maxY": 1080.74
+      },
+      "area": 13841.51,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-025",
+        "region-061",
+        "region-063"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-063",
+      "name": "Outer Region 26",
+      "level": 1,
+      "points": [
+        {"x": 301.34, "y": 992.45},
+        {"x": 245.57, "y": 904.16},
+        {"x": 367.31, "y": 810.99},
+        {"x": 408.36, "y": 875.98}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 327.75, "y": 898.55},
+      "bounds": {
+        "minX": 245.57,
+        "minY": 810.99,
+        "maxX": 408.36,
+        "maxY": 992.45
+      },
+      "area": 13840.42,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-026",
+        "region-062",
+        "region-064"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-064",
+      "name": "Outer Region 27",
+      "level": 1,
+      "points": [
+        {"x": 245.57, "y": 904.16},
+        {"x": 189.79, "y": 815.87},
+        {"x": 326.25, "y": 745.99},
+        {"x": 367.31, "y": 810.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 278.96, "y": 821.32},
+      "bounds": {
+        "minX": 189.79,
+        "minY": 745.99,
+        "maxX": 367.31,
+        "maxY": 904.16
+      },
+      "area": 13842.31,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-027",
+        "region-063",
+        "region-065"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-065",
+      "name": "Outer Region 28",
+      "level": 1,
+      "points": [
+        {"x": 189.79, "y": 815.87},
+        {"x": 134.02, "y": 727.58},
+        {"x": 285.19, "y": 680.99},
+        {"x": 326.25, "y": 745.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 230.17, "y": 744.08},
+      "bounds": {
+        "minX": 134.02,
+        "minY": 680.99,
+        "maxX": 326.25,
+        "maxY": 815.87
+      },
+      "area": 13842.15,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-028",
+        "region-064",
+        "region-066"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-066",
+      "name": "Outer Region 29",
+      "level": 1,
+      "points": [
+        {"x": 134.02, "y": 727.58},
+        {"x": 78.25, "y": 639.29},
+        {"x": 244.13, "y": 616.0},
+        {"x": 285.19, "y": 680.99}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 181.38, "y": 666.85},
+      "bounds": {
+        "minX": 78.25,
+        "minY": 616.0,
+        "maxX": 285.19,
+        "maxY": 727.58
+      },
+      "area": 13840.98,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-029",
+        "region-065",
+        "region-067"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-067",
+      "name": "Outer Region 30",
+      "level": 1,
+      "points": [
+        {"x": 78.25, "y": 639.29},
+        {"x": 22.48, "y": 551.0},
+        {"x": 203.08, "y": 551.0},
+        {"x": 244.13, "y": 616.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 132.6, "y": 589.62},
+      "bounds": {
+        "minX": 22.48,
+        "minY": 551.0,
+        "maxX": 244.13,
+        "maxY": 639.29
+      },
+      "area": 13841.71,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-030",
+        "region-066",
+        "region-068"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-068",
+      "name": "Outer Region 31",
+      "level": 1,
+      "points": [
+        {"x": 22.48, "y": 551.0},
+        {"x": 78.25, "y": 462.71},
+        {"x": 244.13, "y": 486.0},
+        {"x": 203.08, "y": 551.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 132.6, "y": 512.38},
+      "bounds": {
+        "minX": 22.48,
+        "minY": 462.71,
+        "maxX": 244.13,
+        "maxY": 551.0
+      },
+      "area": 13841.71,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-031",
+        "region-067",
+        "region-069"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-069",
+      "name": "Outer Region 32",
+      "level": 1,
+      "points": [
+        {"x": 78.25, "y": 462.71},
+        {"x": 134.02, "y": 374.42},
+        {"x": 285.19, "y": 421.01},
+        {"x": 244.13, "y": 486.0}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 181.38, "y": 435.15},
+      "bounds": {
+        "minX": 78.25,
+        "minY": 374.42,
+        "maxX": 285.19,
+        "maxY": 486.0
+      },
+      "area": 13840.98,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-032",
+        "region-068",
+        "region-070"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-070",
+      "name": "Outer Region 33",
+      "level": 1,
+      "points": [
+        {"x": 134.02, "y": 374.42},
+        {"x": 189.79, "y": 286.13},
+        {"x": 326.25, "y": 356.01},
+        {"x": 285.19, "y": 421.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 230.17, "y": 357.92},
+      "bounds": {
+        "minX": 134.02,
+        "minY": 286.13,
+        "maxX": 326.25,
+        "maxY": 421.01
+      },
+      "area": 13842.15,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-033",
+        "region-069",
+        "region-071"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-071",
+      "name": "Outer Region 34",
+      "level": 1,
+      "points": [
+        {"x": 189.79, "y": 286.13},
+        {"x": 245.57, "y": 197.84},
+        {"x": 367.31, "y": 291.01},
+        {"x": 326.25, "y": 356.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 278.96, "y": 280.68},
+      "bounds": {
+        "minX": 189.79,
+        "minY": 197.84,
+        "maxX": 367.31,
+        "maxY": 356.01
+      },
+      "area": 13842.31,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-034",
+        "region-070",
+        "region-072"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-072",
+      "name": "Outer Region 35",
+      "level": 1,
+      "points": [
+        {"x": 245.57, "y": 197.84},
+        {"x": 301.34, "y": 109.55},
+        {"x": 408.36, "y": 226.02},
+        {"x": 367.31, "y": 291.01}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 327.75, "y": 203.45},
+      "bounds": {
+        "minX": 245.57,
+        "minY": 109.55,
+        "maxX": 408.36,
+        "maxY": 291.01
+      },
+      "area": 13840.42,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-035",
+        "region-071",
+        "region-073"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    },
+    {
+      "id": "region-073",
+      "name": "Outer Region 36",
+      "level": 1,
+      "points": [
+        {"x": 301.34, "y": 109.55},
+        {"x": 357.11, "y": 21.26},
+        {"x": 449.42, "y": 161.02},
+        {"x": 408.36, "y": 226.02}
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": null,
+      "centroid": {"x": 376.53, "y": 126.22},
+      "bounds": {
+        "minX": 301.34,
+        "minY": 21.26,
+        "maxX": 449.42,
+        "maxY": 226.02
+      },
+      "area": 13841.51,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-036",
+        "region-038",
+        "region-072"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": [],
+      "style": {
+        "borderColor": "#C8CCD0"
+      }
+    }
+  ],
+  "cities": [
+    {
+      "id": "city-001",
+      "name": "Capital",
+      "type": "capital",
+      "level": 7,
+      "x": 707.0,
+      "y": 529.3,
+      "width": 110.2,
+      "height": 110.2,
+      "allianceId": null,
+      "regionId": "region-037",
+      "representation": "circle",
+      "pixel": {"x": 707.0, "y": 529.3}
+    },
+    {
+      "id": "city-002",
+      "name": "Turret 1",
+      "type": "turret",
+      "level": 1,
+      "x": 610.5,
+      "y": 707.0,
+      "width": 66.8,
+      "height": 66.8,
+      "allianceId": null,
+      "regionId": "region-037",
+      "representation": "circle",
+      "pixel": {"x": 610.5, "y": 707.0}
+    },
+    {
+      "id": "city-003",
+      "name": "Turret 2",
+      "type": "turret",
+      "level": 1,
+      "x": 610.5,
+      "y": 404.9,
+      "width": 66.8,
+      "height": 66.8,
+      "allianceId": null,
+      "regionId": "region-037",
+      "representation": "circle",
+      "pixel": {"x": 610.5, "y": 404.9}
+    },
+    {
+      "id": "city-004",
+      "name": "Turret 3",
+      "type": "turret",
+      "level": 1,
+      "x": 895.8,
+      "y": 551.0,
+      "width": 66.8,
+      "height": 66.8,
+      "allianceId": null,
+      "regionId": "region-037",
+      "representation": "circle",
+      "pixel": {"x": 895.8, "y": 551.0}
+    }
+  ],
+  "terrain": []
+}

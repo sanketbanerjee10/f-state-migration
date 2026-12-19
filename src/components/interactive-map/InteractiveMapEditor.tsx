@@ -1419,13 +1419,11 @@ export function InteractiveMapEditor({
   const initialAssignmentSet = assignmentSets[initialAssignmentKey] ?? assignmentSets.initial;
   const finalAssignmentSet = assignmentSets[finalAssignmentKey] ?? assignmentSets.final;
   const activeAssignmentSet = assignmentSets[activeAssignmentKey] ?? new Map<string, string[]>();
-  const structureAllianceColors = useMemo<Record<string, readonly string[]>>(() => {
-    const colors: Record<string, readonly string[]> = {};
+  const structureAllianceColors = useMemo<Record<string, string>>(() => {
+    const colors: Record<string, string> = {};
     for (const { city, region } of structureTargets) {
-      const allianceTags = activeAssignmentSet.get(region.id) ?? [];
-      if (allianceTags.length) {
-        colors[city.id] = allianceTags.map((allianceTag) => getAllianceColor(allianceTag));
-      }
+      const allianceTag = activeAssignmentSet.get(region.id)?.[0];
+      if (allianceTag) colors[city.id] = getAllianceColor(allianceTag);
     }
     return colors;
   }, [activeAssignmentSet, getAllianceColor, structureTargets]);
@@ -2645,13 +2643,19 @@ export function InteractiveMapEditor({
       (nextAssignments.get(selectedRegionId) ?? []).includes(allianceId));
     for (const selectedRegionId of regionIds) {
       const currentAllianceIds = nextAssignments.get(selectedRegionId) ?? [];
-      const nextAllianceIds = allianceId === null
-        ? []
-        : removeAllianceFromAll
-          ? currentAllianceIds.filter((currentAllianceId) => currentAllianceId !== allianceId)
-          : currentAllianceIds.includes(allianceId)
-            ? currentAllianceIds
-            : [...currentAllianceIds, allianceId];
+      const isStructureRegion = structureTargets.some((target) =>
+        target.region.id === selectedRegionId);
+      const nextAllianceIds = isStructureRegion
+        ? allianceId === null || currentAllianceIds[0] === allianceId
+          ? []
+          : [allianceId]
+        : allianceId === null
+          ? []
+          : removeAllianceFromAll
+            ? currentAllianceIds.filter((currentAllianceId) => currentAllianceId !== allianceId)
+            : currentAllianceIds.includes(allianceId)
+              ? currentAllianceIds
+              : [...currentAllianceIds, allianceId];
       const animationKey = `${assignmentKey}:${selectedRegionId}`;
       const animationKind = nextAllianceIds.length > currentAllianceIds.length
         ? currentAllianceIds.length === 0 ? 'first' : 'additional'

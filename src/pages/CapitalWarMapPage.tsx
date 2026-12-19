@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
-import attackMapJson from '../../docs/map/svs/attack_svs_map.json';
-import defenceMapJson from '../../docs/map/svs/defence_svs_map.json';
+import attackMapJson from '@/lib/attack_svs_map.json';
+import defenceMapJson from '@/lib/defence_svs_map.json';
 import { parseMapData, type MapExport } from '@/lib/interactiveMapData';
 import { OfflineMapEditorPage } from './OfflineMapEditorPage';
 
