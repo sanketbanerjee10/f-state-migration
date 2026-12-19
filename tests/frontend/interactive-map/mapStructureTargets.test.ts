@@ -6,6 +6,7 @@ import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
   getStructureAssignmentLabel,
+  getStructureAwareRegionSelection,
   getTurretHeadingAngle,
   isPointInStructureTarget,
 } from '../../../src/lib/mapStructureTargets';
@@ -88,5 +89,26 @@ describe('central structure assignment targets', () => {
       'structure-city-003',
       'structure-city-004',
     ]));
+  });
+
+  it('does not mix capital structures with multi-region assignments', () => {
+    const targets = getCentralStructureAssignmentTargets(map.regions, map.cities);
+    const structureRegionIds = new Set(targets.map(({ region }) => region.id));
+
+    expect(getStructureAwareRegionSelection(
+      ['region-001'],
+      'structure-city-001',
+      structureRegionIds,
+    )).toEqual(['structure-city-001']);
+    expect(getStructureAwareRegionSelection(
+      ['structure-city-001'],
+      'region-001',
+      structureRegionIds,
+    )).toEqual(['region-001']);
+    expect(getStructureAwareRegionSelection(
+      ['structure-city-001'],
+      'structure-city-002',
+      structureRegionIds,
+    )).toEqual(['structure-city-002']);
   });
 });

@@ -1852,6 +1852,18 @@
             "randomizeAvatar": "Acak avatar"
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Sebelum Membuka Peta Ibu Kota",
+        "intro": "Informasi singkat sebelum Anda melanjutkan.",
+        "sensitivity": "Strategi ibu kota adalah informasi sensitif. Keputusan yang dibuat di sini dapat berdampak langsung pada peluang negara bagian Anda untuk menang atau kalah.",
+        "securityLead": "Demi keamanan,",
+        "localData": "semua data peta hanya tersimpan di perangkat Anda. Tidak ada data yang diunggah ke server kami, dilacak, atau dicadangkan oleh kami.",
+        "responsibility": "Ada konsekuensi penting dari hal ini: Anda sepenuhnya bertanggung jawab atas data Anda. Menghapus data browser, berganti perangkat, masalah browser, atau menghapus data secara tidak sengaja dapat menyebabkan kehilangan data permanen.",
+        "recovery": "Kami tidak memantau atau memulihkan data peta Anda, dan tidak menjamin keamanannya. Jika strategi Anda penting, pastikan Anda menyimpan cadangan sendiri.",
+        "acknowledgment": "Dengan melanjutkan, Anda mengakui bahwa data hanya disimpan di perangkat Anda dan Anda bertanggung jawab untuk menjaganya tetap aman.",
+        "continue": "Saya mengerti, lanjutkan",
+        "goBack": "Kembali"
+    },
     "ui": {
         "dialogClose": "Tutup",
         "sheetClose": "Tutup",

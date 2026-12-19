@@ -1848,6 +1848,18 @@
             }
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Avant d’ouvrir la carte de la capitale",
+        "intro": "Quelques informations avant de continuer.",
+        "sensitivity": "La stratégie de la capitale est une information sensible. Les décisions prises ici peuvent avoir un impact direct sur les chances de victoire ou de défaite de votre État.",
+        "securityLead": "Pour des raisons de sécurité,",
+        "localData": "toutes les données de la carte restent uniquement sur votre appareil. Rien n’est envoyé à nos serveurs, suivi ou sauvegardé par nos soins.",
+        "responsibility": "Cela implique une contrepartie importante : vous êtes entièrement responsable de vos données. Effacer les données du navigateur, changer d’appareil, rencontrer un problème de navigateur ou supprimer des données par erreur peut entraîner leur perte définitive.",
+        "recovery": "Nous ne surveillons ni ne récupérons les données de votre carte et ne garantissons pas leur sécurité. Si votre stratégie compte, veillez à conserver vos propres sauvegardes.",
+        "acknowledgment": "En continuant, vous reconnaissez que vos données sont stockées uniquement sur votre appareil et qu’il vous revient de les garder en sécurité.",
+        "continue": "J’ai compris, continuer",
+        "goBack": "Retour"
+    },
     "ui": {
         "dialogClose": "Fermer",
         "sheetClose": "Fermer",

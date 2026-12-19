@@ -7,7 +7,15 @@ import {
 
 const PERSONAL_MAP_FILE_FORMAT = 'state565-personal-map';
 const PERSONAL_MAP_FILE_VERSION = 1;
+const PERSONAL_MAP_BUNDLE_FORMAT = 'state565-capital-war-map';
+const PERSONAL_MAP_BUNDLE_VERSION = 1;
 const MAX_PERSONAL_MAP_FILE_LENGTH = 2_000_000;
+
+export type CapitalWarMapSide = 'attack' | 'defence';
+
+export interface PersonalMapFileBundle {
+  maps: Partial<Record<CapitalWarMapSide, SharedPersonalMapData>>;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -33,31 +41,25 @@ export function serializePersonalMapFile(map: PersonalMapData): string {
   }, null, 2);
 }
 
-export function parsePersonalMapFile(
-  contents: string,
+export function serializePersonalMapBundleFile(
+  maps: Partial<Record<CapitalWarMapSide, PersonalMapData>>,
+): string {
+  return JSON.stringify({
+    format: PERSONAL_MAP_BUNDLE_FORMAT,
+    version: PERSONAL_MAP_BUNDLE_VERSION,
+    maps: Object.fromEntries(
+      Object.entries(maps).map(([side, map]) => [
+        side,
+        map ? toPortableMap(map) : undefined,
+      ]).filter((entry) => entry[1] !== undefined),
+    ),
+  }, null, 2);
+}
+
+export function validatePersonalMapFileData(
+  map: SharedPersonalMapData,
   validRegionIds?: ReadonlySet<string>,
-): SharedPersonalMapData {
-  if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
-    throw new Error('The map file is too large to import.');
-  }
-
-  let value: unknown;
-  try {
-    value = JSON.parse(contents);
-  } catch {
-    throw new Error('The map file is not valid JSON.');
-  }
-
-  if (
-    !isRecord(value)
-    || value.format !== PERSONAL_MAP_FILE_FORMAT
-    || value.version !== PERSONAL_MAP_FILE_VERSION
-    || !isRecord(value.map)
-  ) {
-    throw new Error('The file is not a supported State 565 map export.');
-  }
-
-  const map = parseSharedPersonalMapResponse(value.map);
+): void {
   if (
     map.alliances.some(({ id }) => !id.trim())
     || new Set(map.alliances.map(({ id }) => id)).size !== map.alliances.length
@@ -90,16 +92,90 @@ export function parsePersonalMapFile(
       assignedRegionIds.add(assignment.regionId);
     }
   }
+}
 
+export function parsePersonalMapBundleFile(contents: string): PersonalMapFileBundle | null {
+  if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
+    throw new Error('The map file is too large to import.');
+  }
+
+  let value: unknown;
+  try {
+    value = JSON.parse(contents);
+  } catch {
+    throw new Error('The map file is not valid JSON.');
+  }
+  if (!isRecord(value) || value.format !== PERSONAL_MAP_BUNDLE_FORMAT) return null;
+  if (
+    value.version !== PERSONAL_MAP_BUNDLE_VERSION
+    || !isRecord(value.maps)
+  ) {
+    throw new Error('The file is not a supported Capital War map export.');
+  }
+
+  const maps: PersonalMapFileBundle['maps'] = {};
+  for (const side of ['attack', 'defence'] as const) {
+    if (value.maps[side] === undefined) continue;
+    const map = parseSharedPersonalMapResponse(value.maps[side]);
+    validatePersonalMapFileData(map);
+    maps[side] = map;
+  }
+  if (!maps.attack && !maps.defence) {
+    throw new Error('The Capital War map export does not contain any maps.');
+  }
+  if (Object.keys(value.maps).some((key) => key !== 'attack' && key !== 'defence')) {
+    throw new Error('The Capital War map export contains an unknown map.');
+  }
+  return { maps };
+}
+
+export function parsePersonalMapFile(
+  contents: string,
+  validRegionIds?: ReadonlySet<string>,
+): SharedPersonalMapData {
+  if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
+    throw new Error('The map file is too large to import.');
+  }
+
+  let value: unknown;
+  try {
+    value = JSON.parse(contents);
+  } catch {
+    throw new Error('The map file is not valid JSON.');
+  }
+
+  if (
+    !isRecord(value)
+    || value.format !== PERSONAL_MAP_FILE_FORMAT
+    || value.version !== PERSONAL_MAP_FILE_VERSION
+    || !isRecord(value.map)
+  ) {
+    throw new Error('The file is not a supported State 565 map export.');
+  }
+
+  const map = parseSharedPersonalMapResponse(value.map);
+  validatePersonalMapFileData(map, validRegionIds);
   return map;
 }
 
-export function getPersonalMapExportFilename(mapName: string | undefined): string {
+export function getPersonalMapExportFilename(
+  mapName: string | undefined,
+  exportedAt = new Date(),
+): string {
   const safeName = (mapName ?? 'map')
     .normalize('NFKC')
     .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '')
     .trim()
     .replace(/\s+/g, '-')
     .slice(0, 60);
-  return `${safeName || 'map'}.state565-map.json`;
+  const timestamp = [
+    exportedAt.getFullYear(),
+    String(exportedAt.getMonth() + 1).padStart(2, '0'),
+    String(exportedAt.getDate()).padStart(2, '0'),
+  ].join('-') + '_' + [
+    String(exportedAt.getHours()).padStart(2, '0'),
+    String(exportedAt.getMinutes()).padStart(2, '0'),
+    String(exportedAt.getSeconds()).padStart(2, '0'),
+  ].join('-');
+  return `${safeName || 'map'}_${timestamp}.json`;
 }

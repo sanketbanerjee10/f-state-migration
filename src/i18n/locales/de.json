@@ -1848,6 +1848,18 @@
             }
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Bevor du die Hauptstadtkarte öffnest",
+        "intro": "Ein kurzer Hinweis, bevor du fortfährst.",
+        "sensitivity": "Die Hauptstadtstrategie enthält vertrauliche Informationen. Die hier getroffenen Entscheidungen können direkt beeinflussen, ob dein Bundesstaat gewinnt oder verliert.",
+        "securityLead": "Aus Sicherheitsgründen",
+        "localData": "bleiben alle Kartendaten ausschließlich auf deinem Gerät. Es werden keine Daten auf unsere Server hochgeladen, nachverfolgt oder von uns gesichert.",
+        "responsibility": "Das hat einen wichtigen Nachteil: Du bist allein für deine Daten verantwortlich. Das Löschen von Browserdaten, ein Gerätewechsel, Browserprobleme oder versehentliches Löschen können zu einem dauerhaften Datenverlust führen.",
+        "recovery": "Wir überwachen oder retten deine Kartendaten nicht und garantieren nicht für ihre Sicherheit. Wenn dir deine Strategie wichtig ist, solltest du eigene Sicherungskopien aufbewahren.",
+        "acknowledgment": "Wenn du fortfährst, bestätigst du, dass deine Daten nur auf deinem Gerät gespeichert sind und du dafür verantwortlich bist, sie sicher aufzubewahren.",
+        "continue": "Ich habe verstanden, weiter",
+        "goBack": "Zurück"
+    },
     "ui": {
         "dialogClose": "Schließen",
         "sheetClose": "Schließen",

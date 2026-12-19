@@ -97,6 +97,7 @@ import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
   getStructureAssignmentLabel,
+  getStructureAwareRegionSelection,
   isPointInStructureTarget,
 } from '@/lib/mapStructureTargets';
 
@@ -2202,8 +2203,15 @@ export function InteractiveMapEditor({
         });
         return;
       }
+      const structureRegionIds = new Set(structureTargets.map(({ region: structureRegion }) =>
+        structureRegion.id));
+      const nextSelectedRegionIds = getStructureAwareRegionSelection(
+        selectedRegionIds,
+        region.id,
+        structureRegionIds,
+      );
       setSelection(region);
-      setSelectedRegionIds([...selectedRegionIds, region.id]);
+      setSelectedRegionIds(nextSelectedRegionIds);
       setAssignmentPopup({
         regionId: region.id,
         mapPoint,

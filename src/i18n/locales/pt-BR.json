@@ -1931,6 +1931,18 @@
             "randomizeAvatar": "Aleatorizar avatar"
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Antes de acessar o mapa da capital",
+        "intro": "Um aviso rápido antes de continuar.",
+        "sensitivity": "A estratégia da capital é uma informação sensível. As decisões tomadas aqui podem impactar diretamente as chances de vitória ou derrota do seu estado.",
+        "securityLead": "Por motivos de segurança,",
+        "localData": "todos os dados do mapa permanecem somente no seu dispositivo. Nada é enviado aos nossos servidores, rastreado ou armazenado em backup por nós.",
+        "responsibility": "Isso traz uma importante contrapartida: você é totalmente responsável pelos seus dados. Limpar os dados do navegador, trocar de dispositivo, ter problemas com o navegador ou excluir dados por acidente pode causar perda permanente.",
+        "recovery": "Não monitoramos nem recuperamos os dados do seu mapa e não garantimos sua segurança. Se sua estratégia é importante, mantenha seus próprios backups.",
+        "acknowledgment": "Ao continuar, você confirma que seus dados são armazenados somente no seu dispositivo e que é responsável por mantê-los seguros.",
+        "continue": "Entendi, continuar",
+        "goBack": "Voltar"
+    },
     "ui": {
         "dialogClose": "Fechar",
         "sheetClose": "Fechar",

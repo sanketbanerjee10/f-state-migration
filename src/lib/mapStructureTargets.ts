@@ -75,3 +75,17 @@ export function getStructureAssignmentLabel(
 ): string {
   return allianceTags.length ? `${structureName}: ${allianceTags.join(' / ')}` : structureName;
 }
+
+export function getStructureAwareRegionSelection(
+  selectedRegionIds: readonly string[],
+  regionId: string,
+  structureRegionIds: ReadonlySet<string>,
+): string[] {
+  if (structureRegionIds.has(regionId)
+    || selectedRegionIds.some((selectedRegionId) => structureRegionIds.has(selectedRegionId))) {
+    return [regionId];
+  }
+  return selectedRegionIds.includes(regionId)
+    ? [...selectedRegionIds]
+    : [...selectedRegionIds, regionId];
+}

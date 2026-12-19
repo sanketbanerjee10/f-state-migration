@@ -1858,6 +1858,18 @@
             "randomizeAvatar": "Ngẫu nhiên hóa ảnh đại diện"
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Trước khi vào Bản đồ Thủ đô",
+        "intro": "Một lưu ý nhanh trước khi bạn tiếp tục.",
+        "sensitivity": "Chiến lược thủ đô là thông tin nhạy cảm. Các quyết định tại đây có thể ảnh hưởng trực tiếp đến cơ hội thắng hoặc thua của bang bạn.",
+        "securityLead": "Vì lý do bảo mật,",
+        "localData": "toàn bộ dữ liệu bản đồ chỉ được lưu trên thiết bị của bạn. Dữ liệu không được tải lên máy chủ, theo dõi hay sao lưu bởi chúng tôi.",
+        "responsibility": "Điều này đi kèm với một đánh đổi quan trọng: bạn hoàn toàn chịu trách nhiệm về dữ liệu của mình. Xóa dữ liệu trình duyệt, đổi thiết bị, sự cố trình duyệt hoặc vô tình xóa dữ liệu có thể khiến dữ liệu mất vĩnh viễn.",
+        "recovery": "Chúng tôi không theo dõi, khôi phục hay đảm bảo an toàn cho dữ liệu bản đồ của bạn. Nếu chiến lược quan trọng với bạn, hãy tự lưu bản sao dự phòng.",
+        "acknowledgment": "Khi tiếp tục, bạn xác nhận rằng dữ liệu chỉ được lưu trên thiết bị của mình và bạn chịu trách nhiệm giữ an toàn cho dữ liệu đó.",
+        "continue": "Tôi hiểu, tiếp tục",
+        "goBack": "Quay lại"
+    },
     "ui": {
         "dialogClose": "Đóng",
         "sheetClose": "Đóng",

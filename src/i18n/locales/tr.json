@@ -1858,6 +1858,18 @@
             "randomizeAvatar": "Avatarı rastgele oluştur"
         }
     },
+    "capitalMapDisclaimer": {
+        "title": "Başkent Haritasına Girmeden Önce",
+        "intro": "Devam etmeden önce kısa bir bilgilendirme.",
+        "sensitivity": "Başkent stratejisi hassas bilgidir. Burada alınan kararlar eyaletinizin kazanma veya kaybetme şansını doğrudan etkileyebilir.",
+        "securityLead": "Güvenlik nedeniyle",
+        "localData": "tüm harita verileri yalnızca cihazınızda saklanır. Sunucularımıza hiçbir şey yüklenmez, izlenmez veya tarafımızca yedeklenmez.",
+        "responsibility": "Bunun önemli bir karşılığı vardır: verilerinizden tamamen siz sorumlusunuz. Tarayıcı verilerini temizlemek, cihaz değiştirmek, tarayıcı sorunları veya verilerin yanlışlıkla silinmesi kalıcı veri kaybına yol açabilir.",
+        "recovery": "Harita verilerinizi izlemiyor veya kurtarmıyoruz ve güvenliğini garanti etmiyoruz. Stratejiniz sizin için önemliyse kendi yedeklerinizi aldığınızdan emin olun.",
+        "acknowledgment": "Devam ederek verilerinizin yalnızca cihazınızda saklandığını ve onları güvende tutma sorumluluğunun size ait olduğunu kabul etmiş olursunuz.",
+        "continue": "Anladım, Devam Et",
+        "goBack": "Geri Dön"
+    },
     "ui": {
         "dialogClose": "Kapat",
         "sheetClose": "Kapat",

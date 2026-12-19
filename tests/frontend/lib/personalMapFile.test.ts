@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { PersonalMapData } from '@/lib/personalMapApi';
-import { parsePersonalMapFile, serializePersonalMapFile } from '@/lib/personalMapFile';
+import {
+  getPersonalMapExportFilename,
+  parsePersonalMapBundleFile,
+  parsePersonalMapFile,
+  serializePersonalMapBundleFile,
+  serializePersonalMapFile,
+} from '@/lib/personalMapFile';
 
 const sampleMap: PersonalMapData = {
   exists: true,
@@ -63,5 +69,29 @@ describe('personal map file', () => {
   it('rejects files that are not in the supported export format', () => {
     expect(() => parsePersonalMapFile('{"format":"other","version":1,"map":{}}'))
       .toThrow('The file is not a supported State 565 map export.');
+  });
+
+  it('uses the map name and a readable local export timestamp in the filename', () => {
+    const exportedAt = new Date(2026, 11, 19, 14, 5, 6);
+
+    expect(getPersonalMapExportFilename('Capital War', exportedAt))
+      .toBe('Capital-War_2026-12-19_14-05-06.json');
+  });
+
+  it('round-trips only the selected Attack and Defence maps in a bundle', () => {
+    const contents = serializePersonalMapBundleFile({
+      attack: sampleMap,
+      defence: sampleMap,
+    });
+
+    expect(parsePersonalMapBundleFile(contents)?.maps).toEqual({
+      attack: expect.objectContaining({ mapName: 'Importable map' }),
+      defence: expect.objectContaining({ mapName: 'Importable map' }),
+    });
+    expect(parsePersonalMapBundleFile(serializePersonalMapBundleFile({
+      defence: sampleMap,
+    }))?.maps).toEqual({
+      defence: expect.objectContaining({ mapName: 'Importable map' }),
+    });
   });
 });
