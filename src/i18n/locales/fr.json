@@ -4,6 +4,8 @@
             "back": "Retour",
             "cancel": "Annuler",
             "close": "Fermer",
+            "pin": "Épingler la superposition des affectations",
+            "unpin": "Détacher la superposition des affectations",
             "copy": "Copier",
             "copied": "Copié !",
             "edit": "Modifier",
@@ -1848,6 +1850,138 @@
             }
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Aide de la carte Capital",
+            "description": "Choisissez une section à découvrir ou lancez le guide complet de la carte Capital.",
+            "featuredLabel": "GUIDE COMPLET",
+            "startTour": "Démarrer la visite complète",
+            "categories": {
+                "mapBasics": "Configuration de la carte",
+                "alliances": "Alliances",
+                "capitalPlan": "Planification de la Capital",
+                "tools": "Outils de la carte"
+            }
+        },
+        "prompt": {
+            "title": "Faire une visite de la carte Capital ?",
+            "body": "Apprenez à configurer vos alliances, à planifier Attack et Defence, à assigner les régions et structures, puis à enregistrer votre plan de bataille pour la Capital.",
+            "start": "Démarrer la visite",
+            "skip": "Ignorer la visite"
+        },
+        "topics": {
+            "full": {
+                "title": "Faire la visite complète de la carte Capital",
+                "description": "Apprenez tout, de la configuration de la carte et des alliances à la planification d’Attack, Defence et des affectations de structures."
+            },
+            "maps": {
+                "title": "Créer et gérer les cartes",
+                "description": "Créez des plans de bataille pour la Capital, changez de carte, renommez-les ou supprimez-les."
+            },
+            "alliances": {
+                "title": "Créer une alliance",
+                "description": "Apprenez à ajouter des alliances, à définir leurs couleurs et à les assigner à la carte Capital."
+            },
+            "attack": {
+                "title": "Mode Attack",
+                "description": "Planifiez vos positions d’Attack et marquez les régions boueuses par lesquelles les membres de l’alliance entreront."
+            },
+            "defence": {
+                "title": "Mode Defence",
+                "description": "Planifiez vos positions de Defence en assignant les alliances aux régions d’herbe extérieures."
+            },
+            "structures": {
+                "title": "Assigner les structures",
+                "description": "Assignez les alliances à la Capital centrale et aux trois tourelles."
+            },
+            "toolbar": {
+                "title": "Actions de la barre d’outils",
+                "description": "Apprenez à réinitialiser, enregistrer, supprimer les cartes et transférer vos plans de bataille pour la Capital."
+            },
+            "download": {
+                "title": "Télécharger une image de la carte",
+                "description": "Téléchargez votre plan de bataille Attack ou Defence au format PNG."
+            },
+            "navigation": {
+                "title": "Se déplacer et zoomer",
+                "description": "Déplacez-vous sur la carte Capital, zoomez et sélectionnez des régions ou des structures."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Passer en Attack",
+            "switchToDefence": "Passer en Defence"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Bienvenue dans le planificateur Capital/SVS",
+                "body": "Configurez les positions de votre alliance pour l’événement Capital. Créez une carte, ajoutez vos alliances, assignez les régions et structures, puis enregistrez ou exportez votre plan de bataille. Sélectionnez Retour pour revenir au planificateur."
+            },
+            "capitalMapManagement": {
+                "title": "Créer et gérer les cartes",
+                "body": "Utilisez le sélecteur de carte pour passer d’un plan de bataille Capital à un autre. Sélectionnez Créer une carte pour commencer un nouveau plan, ou l’icône en forme de crayon pour renommer une carte existante. Attack et Defence utilisent la même liste d’alliance, mais ont des affectations de régions distinctes."
+            },
+            "capitalAlliances": {
+                "title": "Vérifier la liste des alliances",
+                "body": "Votre liste d’alliance est partagée entre Attack et Defence. Vérifiez quelles alliances sont disponibles avant de les assigner aux régions et structures."
+            },
+            "capitalManageAlliances": {
+                "title": "Ajouter ou modifier des alliances",
+                "body": "Utilisez Ajouter une alliance pour ajouter une autre alliance à votre plan de bataille. Sélectionnez l’icône en forme de crayon près d’une alliance pour modifier ses détails. Continuez pour ouvrir le guide Ajouter une alliance."
+            },
+            "capitalAddAlliance": {
+                "title": "Créer une alliance",
+                "body": "Chaque alliance doit avoir un tag court, une couleur et éventuellement un nom. Vos alliances sont partagées entre Attack et Defence et peuvent être assignées aux régions boueuses et aux structures. Le formulaire Ajouter une alliance s’ouvrira automatiquement pour cette étape."
+            },
+            "capitalAttackMode": {
+                "title": "Passer en mode Attack",
+                "body": "Utilisez les boutons Attack et Defence pour passer d’un plan de bataille à l’autre. En Attack, marquez les régions boueuses par lesquelles les membres de votre alliance entreront. Passez en Attack pour afficher ces régions."
+            },
+            "capitalAttackRegions": {
+                "title": "Marquer la région boueuse d’Attack",
+                "body": "Assignez chaque région d’Attack à une alliance. Ces régions indiquent les zones boueuses par lesquelles les membres peuvent entrer. Sélectionnez une région pour ouvrir son menu d’affectation, puis choisissez une alliance ou effacez l’affectation."
+            },
+            "capitalDefenceMode": {
+                "title": "Passer en mode Defence",
+                "body": "Defence possède son propre plan, mais utilise la même liste d’alliance qu’Attack. Passez en Defence pour planifier la zone boueuse intérieure et les alliances occupant les positions autour."
+            },
+            "capitalDefenceRegions": {
+                "title": "Planifier les régions de Defence",
+                "body": "En Defence, la région intérieure représente la boue, tandis que les régions extérieures représentent l’herbe autour. Assignez les régions extérieures pour indiquer quelles alliances tiendront chaque position. Sélectionnez une région pour assigner ou retirer une alliance."
+            },
+            "capitalStructures": {
+                "title": "Assigner les deux types de structure",
+                "body": "La carte Capital contient quatre structures assignables : une Capital centrale et trois tourelles. Sélectionnez une structure pour lui assigner une alliance. Les affectations de structures sont distinctes des affectations de régions, et chaque structure affiche son alliance assignée."
+            },
+            "capitalReset": {
+                "title": "Réinitialiser les affectations",
+                "body": "Réinitialiser efface, après confirmation, toutes les affectations de régions et de structures de la carte actuelle. Vos cartes et votre liste d’alliance ne seront pas supprimées."
+            },
+            "capitalSave": {
+                "title": "Enregistrer ce plan",
+                "body": "Enregistrer conserve votre plan de bataille actuel dans ce navigateur. Attack et Defence doivent être enregistrés séparément. Le changement de mode sauvegarde automatiquement vos modifications actuelles avant le passage. Exportez une sauvegarde avant de changer de navigateur ou d’effacer les données du navigateur."
+            },
+            "capitalDownload": {
+                "title": "Télécharger une image de la carte",
+                "body": "Téléchargez votre carte Capital actuelle au format PNG. Partagez-la avec votre alliance afin que chacun puisse voir le plan de bataille."
+            },
+            "capitalMapDelete": {
+                "title": "Supprimer une carte",
+                "body": "Le bouton de corbeille supprime définitivement la carte sélectionnée et ses affectations. Supprimez une carte uniquement lorsque vous n’avez plus besoin de son plan de bataille."
+            },
+            "capitalTransfer": {
+                "title": "Importer ou exporter des fichiers de carte",
+                "body": "Utilisez cette option pour importer ou exporter des fichiers JSON de carte Capital. Vous pouvez transférer votre plan Attack, votre plan Defence ou les deux ensemble."
+            },
+            "capitalNavigation": {
+                "title": "Se déplacer sur la carte",
+                "body": "Faites glisser la carte pour vous déplacer, utilisez la molette pour zoomer ou les commandes de zoom pour regarder de plus près. Sélectionnez une région ou une structure pour lui assigner une alliance."
+            },
+            "capitalHelp": {
+                "title": "Revenir à ce guide",
+                "body": "Ouvrez l’aide chaque fois que vous avez besoin d’un rappel sur la configuration des alliances, la planification d’Attack et Defence, l’affectation des régions et structures ou l’utilisation de la barre d’outils."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Avant d’ouvrir la carte de la capitale",
         "intro": "Quelques informations avant de continuer.",
@@ -2337,6 +2471,8 @@
         "mapTransfer": "Transfert de carte",
         "importMap": "Importer un fichier de carte",
         "exportMap": "Exporter un fichier de carte",
+        "mapImportSuccess": "Importation de la carte terminée avec succès.",
+        "mapExportSuccess": "L’exportation de la carte a été téléchargée avec succès.",
         "signInRequiredToShare": "Connecte-toi pour partager cette carte."
     }
 }

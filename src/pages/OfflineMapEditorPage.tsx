@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { DismissibleToast } from '@/components/DismissibleToast';
 import {
   InteractiveMapEditor,
+  type PersonalMapTutorialBridge,
   type PersonalMapToolbarSaveAction,
 } from '@/components/interactive-map/InteractiveMapEditor';
 import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
@@ -47,11 +48,15 @@ interface OfflineMapEditorPageProps {
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
+  showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
+  assignmentPopupGap?: number;
   showResetAssignments?: boolean;
   showImageDownload?: boolean;
   includeImageLegend?: boolean;
   allowMultipleMaps?: boolean;
+  tutorialAddAllianceGuide?: boolean;
+  onTutorialBridgeChange?: (bridge: PersonalMapTutorialBridge | null) => void;
   onMapCollectionChange?: (
     collection: LocalPersonalMapCollection,
     action: 'select' | 'create' | 'delete' | 'rename',
@@ -154,11 +159,15 @@ export function OfflineMapEditorPage({
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
+  showAllianceOverlays = true,
   showCursorCoordinates = true,
+  assignmentPopupGap = 12,
   showResetAssignments = false,
   showImageDownload = false,
   includeImageLegend = true,
   allowMultipleMaps = false,
+  tutorialAddAllianceGuide = false,
+  onTutorialBridgeChange,
   onMapCollectionChange,
   sharedAlliances,
   mapStageActions,
@@ -602,7 +611,9 @@ export function OfflineMapEditorPage({
         showMapFrame={showMapFrame}
         showAssignmentPatterns={showAssignmentPatterns}
         showRegionAllianceLabels={showRegionAllianceLabels}
+        showAllianceOverlays={showAllianceOverlays}
         showCursorCoordinates={showCursorCoordinates}
+        assignmentPopupGap={assignmentPopupGap}
         localOnly
         localDraftDirty={localDraftDirty}
         showMapModes={false}
@@ -614,6 +625,8 @@ export function OfflineMapEditorPage({
         onAddPersonalAlliance={addAlliance}
         onUpdatePersonalAlliance={updateAlliance}
         onDeletePersonalAlliance={deleteAlliance}
+        tutorialAddAllianceGuide={tutorialAddAllianceGuide}
+        onTutorialBridgeChange={onTutorialBridgeChange}
         onSaveActionChange={setSaveAction}
         canvasRef={canvasRef}
         legendRef={legendRef}

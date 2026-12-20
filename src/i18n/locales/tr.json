@@ -22,7 +22,9 @@
             "approved": "✓ Onaylandı",
             "rejected": "✕ Reddedildi",
             "save": "Kaydet",
-            "loading": "Yükleniyor"
+            "loading": "Yükleniyor",
+            "pin": "Atama katmanını sabitle",
+            "unpin": "Atama katmanını sabitlemeyi bırak"
         },
         "status": {
             "loading": "Yükleniyor",
@@ -1858,6 +1860,138 @@
             "randomizeAvatar": "Avatarı rastgele oluştur"
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Başkent haritası yardımı",
+            "description": "Bir bölüm seçerek öğrenebilir veya Başkent haritasının eksiksiz rehberini başlatabilirsiniz.",
+            "featuredLabel": "TAM REHBER",
+            "startTour": "Tüm turu başlat",
+            "categories": {
+                "mapBasics": "Harita kurulumu",
+                "alliances": "İttifaklar",
+                "capitalPlan": "Başkent planlaması",
+                "tools": "Harita araçları"
+            }
+        },
+        "prompt": {
+            "title": "Başkent haritası turuna başlansın mı?",
+            "body": "İttifakları ayarlamayı, Attack ve Defence planlamayı, bölgeleri ve yapıları atamayı ve Başkent savaş planını kaydetmeyi öğrenin.",
+            "start": "Turu başlat",
+            "skip": "Turu geç"
+        },
+        "topics": {
+            "full": {
+                "title": "Eksiksiz Başkent haritası turunu izle",
+                "description": "Harita ve ittifak kurulumundan Attack, Defence ve yapı atamalarına kadar her şeyi öğrenin."
+            },
+            "maps": {
+                "title": "Harita oluştur ve yönet",
+                "description": "Başkent savaş planları oluşturun, haritalar arasında geçiş yapın, yeniden adlandırın veya silin."
+            },
+            "alliances": {
+                "title": "İttifak oluştur",
+                "description": "İttifak ekleme, renk seçme ve onları Başkent haritasına atama yöntemini öğrenin."
+            },
+            "attack": {
+                "title": "Attack modu",
+                "description": "Attack konumlarını planlayın ve ittifak üyelerinin giriş yapacağı çamur bölgelerini işaretleyin."
+            },
+            "defence": {
+                "title": "Defence modu",
+                "description": "İttifakları dış çimen bölgelerine atayarak Defence konumlarını planlayın."
+            },
+            "structures": {
+                "title": "Yapıları ata",
+                "description": "Orta Başkent'e ve üç Taret'e ittifak atayın."
+            },
+            "toolbar": {
+                "title": "Araç çubuğu işlemleri",
+                "description": "Haritaları sıfırlamayı, kaydetmeyi, silmeyi ve Başkent savaş planlarını aktarmayı öğrenin."
+            },
+            "download": {
+                "title": "Harita görselini indir",
+                "description": "Attack veya Defence savaş planını PNG görseli olarak indirin."
+            },
+            "navigation": {
+                "title": "Hareket et ve yakınlaştır",
+                "description": "Başkent haritasında gezinin, yakınlaştırın veya uzaklaştırın ve bölgeleri ya da yapıları seçin."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Attack moduna geç",
+            "switchToDefence": "Defence moduna geç"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Başkent/SVS planlayıcısına hoş geldiniz",
+                "body": "Başkent etkinliği için ittifak konumlarını ayarlayın. Bir harita oluşturun, ittifak ekleyin, bölgeleri ve yapıları atayın, ardından savaş planınızı kaydedin veya dışa aktarın. Planlayıcıya dönmek için Geri'yi seçin."
+            },
+            "capitalMapManagement": {
+                "title": "Harita oluştur ve yönet",
+                "body": "Başkent savaş planları arasında geçiş yapmak için harita seçiciyi kullanın. Yeni plan başlatmak için Harita Oluştur'u veya mevcut haritayı yeniden adlandırmak için kalem simgesini seçin. Attack ve Defence aynı ittifak listesini kullanır ancak bölge atamaları ayrıdır."
+            },
+            "capitalAlliances": {
+                "title": "İttifak listesini incele",
+                "body": "İttifak listeniz Attack ve Defence arasında ortaktır. Bölgelere ve yapılara atama yapmadan önce mevcut ittifakları kontrol edin."
+            },
+            "capitalManageAlliances": {
+                "title": "İttifak ekle veya düzenle",
+                "body": "Savaş planına başka bir ittifak eklemek için İttifak Ekle'yi seçin. Ayrıntıları düzenlemek için ittifakın yanındaki kalem simgesini seçin. İttifak ekleme rehberini açmak için devam edin."
+            },
+            "capitalAddAlliance": {
+                "title": "İttifak oluştur",
+                "body": "Her ittifak için kısa bir etiket, renk ve isteğe bağlı ad gerekir. İttifaklar Attack ve Defence arasında ortaktır; çamur bölgelerine ve yapılara atanabilirler. Bu adımda İttifak Ekle formu otomatik olarak açılır."
+            },
+            "capitalAttackMode": {
+                "title": "Attack moduna geç",
+                "body": "Savaş planları arasında geçiş yapmak için Attack ve Defence düğmelerini kullanın. Attack'ta ittifak üyelerinin giriş yapacağı çamur bölgelerini işaretleyin. Bu bölgeleri görmek için Attack'a geçin."
+            },
+            "capitalAttackRegions": {
+                "title": "Attack çamur bölgesini işaretle",
+                "body": "Her Attack bölgesine bir ittifak atayın. Bu bölgeler, ittifak üyelerinin giriş yapabileceği çamur alanları gösterir. Atama menüsünü açmak için bölgeyi seçin, ardından ittifak seçin veya atamayı kaldırın."
+            },
+            "capitalDefenceMode": {
+                "title": "Defence moduna geç",
+                "body": "Defence'in ayrı planı vardır ancak Attack ile aynı ittifak listesini kullanır. İç çamur bölgesini ve çevresindeki konumları tutan ittifakları planlamak için Defence'e geçin."
+            },
+            "capitalDefenceRegions": {
+                "title": "Defence bölgelerini planla",
+                "body": "Defence'te iç bölge çamuru, dış bölgeler ise çevresindeki çimen alanı temsil eder. Hangi ittifakın her konumu tutacağını göstermek için dış bölgeleri atayın. İttifak atamak veya kaldırmak için bölgeyi seçin."
+            },
+            "capitalStructures": {
+                "title": "İki yapı türünü ata",
+                "body": "Başkent haritasında atanabilir dört yapı vardır: ortadaki Başkent ve üç Taret. İttifak atamak için yapıyı seçin. Yapı atamaları bölge atamalarından ayrıdır ve her yapı atanmış ittifakı gösterir."
+            },
+            "capitalReset": {
+                "title": "Atamaları sıfırla",
+                "body": "Onaydan sonra sıfırlama, geçerli haritadaki tüm bölge ve yapı atamalarını kaldırır. Haritalarınız ve ittifak listeniz silinmez."
+            },
+            "capitalSave": {
+                "title": "Bu planı kaydet",
+                "body": "Kaydetme, mevcut savaş planını bu tarayıcıda saklar. Attack ve Defence ayrı kaydedilmelidir. Mod değiştirilirken mevcut değişiklikler önce otomatik olarak kaydedilir. Tarayıcı veya tarayıcı verilerini değiştirmeden önce yedek dışa aktarın."
+            },
+            "capitalDownload": {
+                "title": "Harita görselini indir",
+                "body": "Geçerli Başkent haritanızı PNG görseli olarak indirin. Herkesin savaş planını görebilmesi için ittifakınızla paylaşın."
+            },
+            "capitalMapDelete": {
+                "title": "Haritayı sil",
+                "body": "Çöp kutusu düğmesi seçili haritayı ve atamalarını kalıcı olarak siler. Bir haritayı yalnızca savaş planına artık ihtiyacınız yoksa silin."
+            },
+            "capitalTransfer": {
+                "title": "Harita dosyalarını içe veya dışa aktar",
+                "body": "Başkent haritası JSON dosyalarını içe veya dışa aktarmak için bu seçeneği kullanın. Attack planını, Defence planını veya ikisini birlikte aktarabilirsiniz."
+            },
+            "capitalNavigation": {
+                "title": "Haritada gezin",
+                "body": "Gezinmek için haritayı sürükleyin, yakınlaştırmak için fare tekerleğini veya yakınlaştırma düğmelerini kullanın. İttifak atamak için herhangi bir bölgeyi veya yapıyı seçin."
+            },
+            "capitalHelp": {
+                "title": "Bu rehbere dön",
+                "body": "İttifak kurulumu, Attack ve Defence planlaması, bölge ve yapı atamaları veya araç çubuğu hakkında hatırlatmaya ihtiyaç duyduğunuzda Yardım'ı açın."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Başkent Haritasına Girmeden Önce",
         "intro": "Devam etmeden önce kısa bir bilgilendirme.",
@@ -2347,6 +2481,8 @@
         "mapTransfer": "Harita aktarımı",
         "importMap": "Harita dosyası içe aktar",
         "exportMap": "Harita dosyası dışa aktar",
-        "signInRequiredToShare": "Bu haritayı paylaşmak için oturum aç."
+        "signInRequiredToShare": "Bu haritayı paylaşmak için oturum aç.",
+        "mapExportSuccess": "Harita başarıyla dışa aktarıldı.",
+        "mapImportSuccess": "Harita başarıyla içe aktarıldı."
     }
 }

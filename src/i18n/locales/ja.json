@@ -4,6 +4,8 @@
             "back": "戻る",
             "cancel": "キャンセル",
             "close": "閉じる",
+            "pin": "割り当てオーバレイを固定",
+            "unpin": "割り当てオーバレイの固定を解除",
             "copy": "コピー",
             "copied": "コピーしました！",
             "edit": "編集",
@@ -1858,6 +1860,138 @@
             "randomizeAvatar": "ランダムなアバター"
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "首都マップヘルプ",
+            "description": "確認する項目を選ぶか、首都マップガイド全体を開始します。",
+            "featuredLabel": "完全ガイド",
+            "startTour": "完全ガイドを開始",
+            "categories": {
+                "mapBasics": "マップ設定",
+                "alliances": "同盟",
+                "capitalPlan": "首都戦略",
+                "tools": "マップツール"
+            }
+        },
+        "prompt": {
+            "title": "首都マップツアーを開始しますか？",
+            "body": "同盟の設定、Attack・Defenceの計画、地域と建物の割り当て、首都戦プランの保存方法を学びます。",
+            "start": "ツアーを開始",
+            "skip": "ツアーをスキップ"
+        },
+        "topics": {
+            "full": {
+                "title": "首都マップツアーをすべて見る",
+                "description": "マップと同盟の設定から、Attack、Defence、建物の割り当てまでを学びます。"
+            },
+            "maps": {
+                "title": "マップを作成・管理",
+                "description": "首都戦プランを作成し、マップの切り替え、名前変更、削除を行います。"
+            },
+            "alliances": {
+                "title": "同盟を作成",
+                "description": "同盟の追加、色の設定、首都マップへの割り当て方法を学びます。"
+            },
+            "attack": {
+                "title": "Attackモード",
+                "description": "Attackの位置を計画し、同盟員が進入する泥地域をマークします。"
+            },
+            "defence": {
+                "title": "Defenceモード",
+                "description": "外側の草地域に同盟を割り当ててDefenceの位置を計画します。"
+            },
+            "structures": {
+                "title": "建物を割り当て",
+                "description": "中央の首都と3基の砲塔に同盟を割り当てます。"
+            },
+            "toolbar": {
+                "title": "ツールバー操作",
+                "description": "首都戦プランのリセット、保存、削除、移行方法を学びます。"
+            },
+            "download": {
+                "title": "マップ画像をダウンロード",
+                "description": "AttackまたはDefenceの戦プランをPNG画像として保存します。"
+            },
+            "navigation": {
+                "title": "移動とズーム",
+                "description": "首都マップを移動・ズームし、地域や建物を選択します。"
+            }
+        },
+        "actions": {
+            "switchToAttack": "Attackに切り替え",
+            "switchToDefence": "Defenceに切り替え"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Capital/SVSプランナーへようこそ",
+                "body": "首都戦イベントの同盟配置を設定します。マップを作成し、同盟を追加して地域と建物を割り当て、戦プランを保存またはエクスポートします。「戻る」でマッププランナーに戻ります。"
+            },
+            "capitalMapManagement": {
+                "title": "マップを作成・管理",
+                "body": "マップセレクターで首都戦プランを切り替えます。「マップを作成」で新しいプランを開始するか、鉛筆アイコンで既存マップの名前を変更できます。AttackとDefenceは同盟リストを共有しますが、地域の割り当ては別です。"
+            },
+            "capitalAlliances": {
+                "title": "同盟リストを確認",
+                "body": "同盟リストはAttackとDefenceで共有されています。地域や建物に割り当てる前に、利用可能な同盟を確認してください。"
+            },
+            "capitalManageAlliances": {
+                "title": "同盟を追加・編集",
+                "body": "「同盟を追加」を使って戦プランに同盟を追加します。同盟の横にある鉛筆アイコンで詳細を編集します。「続行」で同盟追加ガイドを開きます。"
+            },
+            "capitalAddAlliance": {
+                "title": "同盟を作成",
+                "body": "同盟には短いタグ、色、任意の名前が必要です。同盟はAttackとDefenceで共有され、泥地域や建物に割り当てできます。このステップでは「同盟を追加」フォームが自動的に開きます。"
+            },
+            "capitalAttackMode": {
+                "title": "Attackモードに切り替え",
+                "body": "AttackとDefenceのボタンで戦プランを切り替えます。Attackでは、同盟員が進入する泥地域をマークします。「Attackに切り替え」でこれらの地域を表示します。"
+            },
+            "capitalAttackRegions": {
+                "title": "Attackの泥地域をマーク",
+                "body": "各Attack地域に同盟を割り当てます。これは同盟員が進入できる泥地域を示します。地域を選んで割り当てメニューを開き、同盟を選ぶか割り当てを解除します。"
+            },
+            "capitalDefenceMode": {
+                "title": "Defenceモードに切り替え",
+                "body": "Defenceは別のプランですが、Attackと同じ同盟リストを使用します。Defenceに切り替えて、内側の泥地域とその周囲の配置を計画します。"
+            },
+            "capitalDefenceRegions": {
+                "title": "Defence地域を計画",
+                "body": "Defenceでは内側の地域が泥、外側の地域が草地を表します。外側の地域に同盟を割り当て、各位置を守る同盟を示します。地域を選んで割り当てるか解除します。"
+            },
+            "capitalStructures": {
+                "title": "2種類の建物を割り当て",
+                "body": "首都マップには4つの割り当て可能な建物があります。中央の首都と砲塔3基です。建物を選んで同盟を割り当てます。建物の割り当ては地域とは別で、各建物に割り当てられた同盟が表示されます。"
+            },
+            "capitalReset": {
+                "title": "割り当てをリセット",
+                "body": "確認後、リセットすると現在のマップからすべての地域と建物の割り当てが解除されます。マップと同盟リストは削除されません。"
+            },
+            "capitalSave": {
+                "title": "このプランを保存",
+                "body": "保存すると現在の戦プランがこのブラウザーに保存されます。AttackとDefenceは別々に保存する必要があります。モード切り替え時は現在の変更が先に自動保存されます。ブラウザーを変更したりデータを消去する前にバックアップをエクスポートしてください。"
+            },
+            "capitalDownload": {
+                "title": "マップ画像をダウンロード",
+                "body": "現在の首都マップをPNG画像としてダウンロードします。同盟全員が戦プランを確認できるよう共有してください。"
+            },
+            "capitalMapDelete": {
+                "title": "マップを削除",
+                "body": "ゴミ箱ボタンで選択したマップと割り当てを完全に削除します。戦プランが不要になった場合のみ削除してください。"
+            },
+            "capitalTransfer": {
+                "title": "マップファイルをインポート・エクスポート",
+                "body": "このオプションで首都マップのJSONファイルをインポートまたはエクスポートします。Attackプラン、Defenceプラン、または両方をまとめて移行できます。"
+            },
+            "capitalNavigation": {
+                "title": "マップを移動",
+                "body": "ドラッグしてマップを移動し、マウスホイールまたはズーム操作で拡大・縮小します。地域または建物を選ぶと同盟を割り当てられます。"
+            },
+            "capitalHelp": {
+                "title": "このガイドに戻る",
+                "body": "同盟の設定、Attack・Defenceの計画、地域や建物の割り当て、ツールバーの使い方を確認するには「ヘルプ」を開いてください。"
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "首都マップに入る前に",
         "intro": "進む前に、簡単なお知らせがあります。",
@@ -2339,6 +2473,8 @@
         "deleteMapConfirmTitle": "{{name}}を削除しますか？",
         "deleteMapConfirmDescription": "このマップとすべての割り当てが完全に削除されます。この操作は取り消せません。",
         "deleteMapFailed": "マップを削除できませんでした。もう一度お試しください。",
+        "mapImportSuccess": "マップのインポートが完了しました。",
+        "mapExportSuccess": "マップのエクスポートをダウンロードしました。",
         "renameMap": "マップ名を変更",
         "renameMapFailed": "マップ名を変更できませんでした。もう一度お試しください。",
         "resetAssignments": "割り当てをリセット",

@@ -11,9 +11,14 @@ import {
   PERSONAL_MAP_MODE_PATTERN_IDS,
   parsePersonalMapResponse,
 } from './personalMapApi';
+import { v4 as uuidv4 } from 'uuid';
 
 export const LOCAL_PERSONAL_MAP_STORAGE_KEY = 'state565.personalMapDraft.v1';
 const LOCAL_MAP_UPLOAD_OWNER_KEY = 'state565.personalMapDraftUploadOwner.v1';
+
+function createLocalId(): string {
+  return uuidv4();
+}
 
 export function createEmptyLocalPersonalMap(): PersonalMapData {
   const now = new Date().toISOString();
@@ -23,7 +28,7 @@ export function createEmptyLocalPersonalMap(): PersonalMapData {
     patternId: PersonalMapMode['patternId'],
     order: number,
   ): PersonalMapMode => ({
-    id: crypto.randomUUID(),
+    id: createLocalId(),
     kind,
     name,
     patternId,
@@ -319,7 +324,7 @@ export function createLocalPersonalMapMode(
   const modeInput = validateLocalModeInput(map.modes, input);
   const now = new Date().toISOString();
   const mode: PersonalMapMode = {
-    id: crypto.randomUUID(),
+    id: createLocalId(),
     kind: 'custom',
     ...modeInput,
     order: map.modes.length,

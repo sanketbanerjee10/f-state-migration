@@ -54,6 +54,26 @@ describe('local personal map storage', () => {
     })).toBe(true);
   });
 
+  it('creates local map IDs when crypto.randomUUID is unavailable', () => {
+    const crypto = globalThis.crypto;
+    vi.stubGlobal('crypto', {
+      getRandomValues: crypto.getRandomValues.bind(crypto),
+    });
+
+    const map = createEmptyLocalPersonalMap();
+    const result = createLocalPersonalMapMode(map, {
+      name: 'Spring',
+      patternId: 'pattern-03',
+      startDate: null,
+      endDate: null,
+    });
+
+    const ids = result.map.modes.map(({ id }) => id);
+    expect(ids.every((id) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)))
+      .toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it('round-trips both assignment stages and can clear the local draft', () => {
     vi.stubGlobal('window', { localStorage: new MemoryStorage() });
     const emptyMap = createEmptyLocalPersonalMap();

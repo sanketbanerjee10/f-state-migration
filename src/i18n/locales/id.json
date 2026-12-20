@@ -4,6 +4,8 @@
             "back": "Kembali",
             "cancel": "Batal",
             "close": "Tutup",
+            "pin": "Sematkan lapisan penugasan",
+            "unpin": "Lepaskan lapisan penugasan",
             "copy": "Salin",
             "copied": "Berhasil disalin!",
             "edit": "Ubah",
@@ -1852,6 +1854,138 @@
             "randomizeAvatar": "Acak avatar"
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Bantuan peta Capital",
+            "description": "Pilih bagian untuk dipelajari, atau mulai panduan lengkap peta Capital.",
+            "featuredLabel": "PANDUAN LENGKAP",
+            "startTour": "Mulai tur lengkap",
+            "categories": {
+                "mapBasics": "Pengaturan peta",
+                "alliances": "Aliansi",
+                "capitalPlan": "Perencanaan Capital",
+                "tools": "Alat peta"
+            }
+        },
+        "prompt": {
+            "title": "Ikuti tur peta Capital?",
+            "body": "Pelajari cara mengatur aliansi, merencanakan Serangan dan Pertahanan, menugaskan wilayah serta struktur, lalu menyimpan rencana pertempuran Capital.",
+            "start": "Mulai tur",
+            "skip": "Lewati tur"
+        },
+        "topics": {
+            "full": {
+                "title": "Ikuti tur lengkap peta Capital",
+                "description": "Pelajari semuanya, mulai dari menyiapkan peta dan aliansi hingga merencanakan Serangan, Pertahanan, dan penugasan struktur."
+            },
+            "maps": {
+                "title": "Buat dan kelola peta",
+                "description": "Buat rencana pertempuran Capital, pindah antarpeta, ubah nama, atau hapus."
+            },
+            "alliances": {
+                "title": "Buat aliansi",
+                "description": "Pelajari cara menambah aliansi, mengatur warnanya, dan menugaskannya ke peta Capital."
+            },
+            "attack": {
+                "title": "Mode Serangan",
+                "description": "Rencanakan posisi Serangan dan tandai wilayah lumpur tempat anggota aliansi akan masuk."
+            },
+            "defence": {
+                "title": "Mode Pertahanan",
+                "description": "Rencanakan posisi Pertahanan dengan menugaskan aliansi ke wilayah rumput luar."
+            },
+            "structures": {
+                "title": "Tugaskan struktur",
+                "description": "Tugaskan aliansi ke Capital pusat dan tiga Menara."
+            },
+            "toolbar": {
+                "title": "Tindakan bilah alat",
+                "description": "Pelajari cara mereset, menyimpan, menghapus peta, dan mentransfer rencana pertempuran Capital."
+            },
+            "download": {
+                "title": "Unduh gambar peta",
+                "description": "Unduh rencana pertempuran Serangan atau Pertahanan sebagai gambar PNG."
+            },
+            "navigation": {
+                "title": "Bergerak dan memperbesar",
+                "description": "Bergerak di peta Capital, memperbesar atau memperkecil, serta memilih wilayah atau struktur."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Beralih ke Serangan",
+            "switchToDefence": "Beralih ke Pertahanan"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Selamat datang di perencana Capital/SVS",
+                "body": "Atur posisi aliansi untuk acara Capital. Buat peta, tambahkan aliansi, tugaskan wilayah dan struktur, lalu simpan atau ekspor rencana pertempuran. Pilih Kembali untuk kembali ke perencana peta."
+            },
+            "capitalMapManagement": {
+                "title": "Buat dan kelola peta",
+                "body": "Gunakan pemilih peta untuk berpindah antarrencana pertempuran Capital. Pilih Buat Peta untuk memulai rencana baru, atau gunakan ikon pensil untuk mengganti nama peta. Serangan dan Pertahanan memakai daftar aliansi yang sama tetapi penugasan wilayahnya berbeda."
+            },
+            "capitalAlliances": {
+                "title": "Tinjau daftar aliansi",
+                "body": "Daftar aliansi dipakai bersama oleh Serangan dan Pertahanan. Periksa aliansi yang tersedia sebelum menugaskannya ke wilayah dan struktur."
+            },
+            "capitalManageAlliances": {
+                "title": "Tambah atau ubah aliansi",
+                "body": "Gunakan Tambah Aliansi untuk menambahkan aliansi ke rencana pertempuran. Pilih ikon pensil di samping aliansi untuk mengubah detailnya. Lanjutkan untuk membuka panduan Tambah Aliansi."
+            },
+            "capitalAddAlliance": {
+                "title": "Buat aliansi",
+                "body": "Setiap aliansi memerlukan tag singkat, warna, dan nama opsional. Aliansi dibagikan antara Serangan dan Pertahanan dan dapat ditugaskan ke wilayah lumpur serta struktur. Formulir Tambah Aliansi akan terbuka otomatis pada langkah ini."
+            },
+            "capitalAttackMode": {
+                "title": "Beralih ke mode Serangan",
+                "body": "Gunakan tombol Serangan dan Pertahanan untuk berpindah antarrencana pertempuran. Di Serangan, tandai wilayah lumpur tempat anggota aliansi akan masuk. Pilih Serangan untuk melihat wilayah ini."
+            },
+            "capitalAttackRegions": {
+                "title": "Tandai wilayah lumpur Serangan",
+                "body": "Tugaskan setiap wilayah Serangan kepada aliansi. Wilayah ini menandai area lumpur tempat anggota aliansi dapat masuk. Pilih wilayah untuk membuka menu penugasan, lalu pilih aliansi atau hapus penugasan."
+            },
+            "capitalDefenceMode": {
+                "title": "Beralih ke mode Pertahanan",
+                "body": "Pertahanan memiliki rencana tersendiri tetapi memakai daftar aliansi yang sama dengan Serangan. Beralih ke Pertahanan untuk merencanakan area lumpur dalam dan aliansi yang memegang posisi di sekitarnya."
+            },
+            "capitalDefenceRegions": {
+                "title": "Rencanakan wilayah Pertahanan",
+                "body": "Di Pertahanan, wilayah dalam melambangkan lumpur, sedangkan wilayah luar melambangkan rumput di sekitarnya. Tugaskan wilayah luar untuk menunjukkan aliansi yang akan mengisi setiap posisi. Pilih wilayah untuk menambah atau menghapus aliansi."
+            },
+            "capitalStructures": {
+                "title": "Tugaskan dua jenis struktur",
+                "body": "Peta Capital memiliki empat struktur yang dapat ditugaskan: satu Capital pusat dan tiga Menara. Pilih struktur untuk menugaskan aliansi. Penugasan struktur terpisah dari penugasan wilayah, dan setiap struktur menampilkan aliansinya."
+            },
+            "capitalReset": {
+                "title": "Reset penugasan",
+                "body": "Reset menghapus semua penugasan wilayah dan struktur dari peta saat ini setelah dikonfirmasi. Peta dan daftar aliansi tidak akan dihapus."
+            },
+            "capitalSave": {
+                "title": "Simpan rencana ini",
+                "body": "Simpan menyimpan rencana pertempuran saat ini di browser ini. Serangan dan Pertahanan harus disimpan secara terpisah. Berpindah mode otomatis menyimpan perubahan terlebih dahulu. Ekspor cadangan sebelum mengganti browser atau menghapus data browser."
+            },
+            "capitalDownload": {
+                "title": "Unduh gambar peta",
+                "body": "Unduh peta Capital saat ini sebagai gambar PNG. Bagikan kepada aliansi agar semua orang dapat melihat rencana pertempuran."
+            },
+            "capitalMapDelete": {
+                "title": "Hapus peta",
+                "body": "Tombol tempat sampah menghapus peta yang dipilih beserta penugasannya secara permanen. Hapus peta hanya jika rencana pertempurannya sudah tidak diperlukan."
+            },
+            "capitalTransfer": {
+                "title": "Impor atau ekspor file peta",
+                "body": "Gunakan opsi ini untuk mengimpor atau mengekspor file JSON peta Capital. Anda dapat mentransfer rencana Serangan, Pertahanan, atau keduanya sekaligus."
+            },
+            "capitalNavigation": {
+                "title": "Bergerak di peta",
+                "body": "Seret peta untuk bergerak, gunakan roda mouse untuk zoom, atau gunakan kontrol zoom untuk melihat lebih dekat. Pilih wilayah atau struktur untuk menugaskan aliansi."
+            },
+            "capitalHelp": {
+                "title": "Kembali ke panduan ini",
+                "body": "Buka Bantuan kapan pun perlu pengingat untuk mengatur aliansi, merencanakan Serangan dan Pertahanan, menugaskan wilayah dan struktur, atau menggunakan bilah alat."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Sebelum Membuka Peta Ibu Kota",
         "intro": "Informasi singkat sebelum Anda melanjutkan.",
@@ -2333,6 +2467,8 @@
         "deleteMapConfirmTitle": "Hapus {{name}}?",
         "deleteMapConfirmDescription": "Ini akan menghapus peta beserta semua penugasannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
         "deleteMapFailed": "Peta tidak dapat dihapus. Silakan coba lagi.",
+        "mapImportSuccess": "Impor peta berhasil diselesaikan.",
+        "mapExportSuccess": "Ekspor peta berhasil diunduh.",
         "renameMap": "Ganti nama peta",
         "renameMapFailed": "Nama peta tidak dapat diubah. Silakan coba lagi.",
         "resetAssignments": "Reset penugasan",

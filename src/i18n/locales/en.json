@@ -4,6 +4,8 @@
             "back": "Back",
             "cancel": "Cancel",
             "close": "Close",
+            "pin": "Pin assignment overlay",
+            "unpin": "Unpin assignment overlay",
             "copy": "Copy",
             "copied": "Copied!",
             "edit": "Edit",
@@ -2285,6 +2287,138 @@
             "industrial-crate": {
                 "name": "Industrial Crate",
                 "description": "Reinforced storage containers with durable metal plating and loot drops."
+            }
+        }
+    },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Capital map help",
+            "description": "Choose a section to learn about, or start the full Capital map guide.",
+            "featuredLabel": "COMPLETE GUIDE",
+            "startTour": "Start full tour",
+            "categories": {
+                "mapBasics": "Map setup",
+                "alliances": "Alliances",
+                "capitalPlan": "Capital planning",
+                "tools": "Map tools"
+            }
+        },
+        "prompt": {
+            "title": "Take a Capital map tour?",
+            "body": "Learn how to set up your alliances, plan Attack and Defence, assign regions and structures, and save your Capital battle plan.",
+            "start": "Start tour",
+            "skip": "Skip tour"
+        },
+        "topics": {
+            "full": {
+                "title": "Take the complete Capital map tour",
+                "description": "Learn everything from setting up your map and alliances to planning Attack, Defence, and structure assignments."
+            },
+            "maps": {
+                "title": "Create and manage maps",
+                "description": "Create Capital battle plans, switch between maps, rename them, or delete them."
+            },
+            "alliances": {
+                "title": "Create an alliance",
+                "description": "Learn how to add alliances, set their colors, and assign them to the Capital map."
+            },
+            "attack": {
+                "title": "Attack mode",
+                "description": "Plan your Attack positions and mark the mud regions where alliance members will enter."
+            },
+            "defence": {
+                "title": "Defence mode",
+                "description": "Plan your Defence positions by assigning alliances to the outer grass regions."
+            },
+            "structures": {
+                "title": "Assign structures",
+                "description": "Assign alliances to the central Capital and three Turrets."
+            },
+            "toolbar": {
+                "title": "Toolbar actions",
+                "description": "Learn how to reset, save, delete maps, and transfer your Capital battle plans."
+            },
+            "download": {
+                "title": "Download a map image",
+                "description": "Download your Attack or Defence battle plan as a PNG image."
+            },
+            "navigation": {
+                "title": "Move and zoom",
+                "description": "Move around the Capital map, zoom in and out, and select regions or structures."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Switch to Attack",
+            "switchToDefence": "Switch to Defence"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Welcome to the Capital/SVS planner",
+                "body": "Set up your alliance positions for the Capital event. Create a map, add your alliances, assign regions and structures, then save or export your battle plan. Select Back to return to the map planner."
+            },
+            "capitalMapManagement": {
+                "title": "Create and manage maps",
+                "body": "Use the map selector to switch between Capital battle plans. Select Create Map to start a new plan, or use the pencil icon to rename an existing map. Attack and Defence share the same alliance list but have separate region assignments."
+            },
+            "capitalAlliances": {
+                "title": "Review the alliance list",
+                "body": "Your alliance list is shared between Attack and Defence. Check which alliances are available before assigning them to regions and structures."
+            },
+            "capitalManageAlliances": {
+                "title": "Add or edit alliances",
+                "body": "Use Add Alliance to add another alliance to your battle plan. Select the pencil icon beside an alliance to edit its details. Continue to open the Add Alliance guide."
+            },
+            "capitalAddAlliance": {
+                "title": "Create an alliance",
+                "body": "Each alliance needs a short tag, a color, and an optional name. Your alliances are shared between Attack and Defence and can be assigned to mud regions and structures. The Add Alliance form will open automatically for this step."
+            },
+            "capitalAttackMode": {
+                "title": "Switch to Attack mode",
+                "body": "Use the Attack and Defence buttons to switch between your battle plans. In Attack, mark the mud regions where your alliance members will enter. Switch to Attack to view these regions."
+            },
+            "capitalAttackRegions": {
+                "title": "Mark the Attack mud region",
+                "body": "Assign each Attack region to an alliance. These regions mark the mud areas where alliance members can enter. Select a region to open its assignment menu, then choose an alliance or clear the assignment."
+            },
+            "capitalDefenceMode": {
+                "title": "Switch to Defence mode",
+                "body": "Defence has its own plan but uses the same alliance list as Attack. Switch to Defence to plan the inner mud area and the alliances holding positions around it."
+            },
+            "capitalDefenceRegions": {
+                "title": "Plan the Defence regions",
+                "body": "In Defence, the inner region represents mud, while the outer regions represent the grass around it. Assign the outer regions to show which alliances will hold each position. Select a region to assign or remove an alliance."
+            },
+            "capitalStructures": {
+                "title": "Assign the two structure types",
+                "body": "The Capital map has four assignable structures: one central Capital and three Turrets. Select a structure to assign an alliance to it. Structure assignments are separate from region assignments, and each structure displays its assigned alliance."
+            },
+            "capitalReset": {
+                "title": "Reset assignments",
+                "body": "Reset clears all region and structure assignments from the current map after confirmation. Your maps and alliance list will not be deleted."
+            },
+            "capitalSave": {
+                "title": "Save this plan",
+                "body": "Save stores your current battle plan in this browser. Attack and Defence must be saved separately. Switching modes automatically saves your current changes first. Export a backup before changing browsers or clearing your browser data."
+            },
+            "capitalDownload": {
+                "title": "Download a map image",
+                "body": "Download your current Capital map as a PNG image. Share it with your alliance so everyone can see the battle plan."
+            },
+            "capitalMapDelete": {
+                "title": "Delete a map",
+                "body": "The trash button permanently deletes the selected map and its assignments. Only delete a map when you no longer need its battle plan."
+            },
+            "capitalTransfer": {
+                "title": "Import or export map files",
+                "body": "Use this option to import or export Capital map JSON files. You can transfer your Attack plan, Defence plan, or both together."
+            },
+            "capitalNavigation": {
+                "title": "Move around the map",
+                "body": "Drag the map to move around, use the mouse wheel to zoom, or use the zoom controls for a closer look. Select any region or structure to assign an alliance."
+            },
+            "capitalHelp": {
+                "title": "Return to this guide",
+                "body": "Open Help whenever you need a reminder about setting up alliances, planning Attack and Defence, assigning regions and structures, or using the toolbar."
             }
         }
     },

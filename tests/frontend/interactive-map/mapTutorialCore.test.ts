@@ -15,6 +15,7 @@ import {
 } from '@/components/interactive-map/tutorial/tourSteps';
 import { isTourTargetAvailable } from '@/components/interactive-map/tutorial/tourTargets';
 import {
+  CAPITAL_WAR_TOUR_STORAGE_KEY,
   readTourStatus,
   TOUR_STORAGE_KEY,
   TOUR_STORAGE_VERSION,
@@ -159,6 +160,17 @@ describe('map tutorial storage', () => {
     memory.clear();
     writeTourStatus('dismissed', storage);
     expect(readTourStatus(storage)?.status).toBe('dismissed');
+  });
+
+  it('stores the Capital tutorial status separately from the City Map tutorial', () => {
+    const memory = new Map<string, string>();
+    const storage = {
+      getItem: (key: string) => memory.get(key) ?? null,
+      setItem: (key: string, value: string) => memory.set(key, value),
+    };
+    writeTourStatus('completed', storage, CAPITAL_WAR_TOUR_STORAGE_KEY);
+    expect(readTourStatus(storage)).toBeNull();
+    expect(readTourStatus(storage, CAPITAL_WAR_TOUR_STORAGE_KEY)?.status).toBe('completed');
   });
 
   it('treats inaccessible storage as empty and does not throw on writes', () => {

@@ -146,6 +146,56 @@ describe('interactive map sidebar map controls', () => {
     expect(onCloseMobile).toHaveBeenCalledOnce();
   });
 
+  it('keeps the mobile sidebar open while interacting with tutorial portals', () => {
+    const onCloseMobile = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen
+          onCloseMobile={onCloseMobile}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap={false}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const tourCard = document.createElement('button');
+    tourCard.dataset.tourUi = 'true';
+    const allianceWalkthrough = document.createElement('button');
+    allianceWalkthrough.dataset.tourWalkthrough = 'alliance-add';
+    container.append(tourCard, allianceWalkthrough);
+
+    act(() => {
+      [tourCard, allianceWalkthrough].forEach((target) => {
+        target.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 }));
+      });
+    });
+
+    expect(onCloseMobile).not.toHaveBeenCalled();
+  });
+
   it('switches maps and opens the create-map flow from the sidebar', () => {
     const onCloseMobile = vi.fn();
     const onMapChange = vi.fn();

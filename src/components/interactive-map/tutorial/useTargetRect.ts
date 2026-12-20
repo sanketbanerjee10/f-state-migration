@@ -30,6 +30,7 @@ function sameRects(left: TargetRect[], right: TargetRect[]): boolean {
 export function useTargetRect(
   hooks: readonly TourTargetHook[],
   enabled = true,
+  root?: ParentNode,
 ): TargetRect[] {
   const [rects, setRects] = useState<TargetRect[]>([]);
   const hooksKey = hooks.join('|');
@@ -43,6 +44,7 @@ export function useTargetRect(
     setRects([]);
     let frame: number | null = null;
     let disposed = false;
+    const targetRoot = root ?? document;
     const resizeObserver = typeof ResizeObserver === 'undefined'
       ? null
       : new ResizeObserver(scheduleUpdate);
@@ -50,7 +52,7 @@ export function useTargetRect(
     const collect = (): TargetRect[] => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
       const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
-      return hooks.flatMap((hook) => getTourTargetElements(hook)
+      return hooks.flatMap((hook) => getTourTargetElements(hook, targetRoot)
         .filter((element) => isTourTargetAvailable(element, {
           width: viewportWidth,
           height: viewportHeight,
@@ -109,7 +111,7 @@ export function useTargetRect(
       window.visualViewport?.removeEventListener('resize', scheduleUpdate);
       window.visualViewport?.removeEventListener('scroll', scheduleUpdate);
     };
-  }, [enabled, hooksKey]);
+  }, [enabled, hooksKey, root]);
 
   return enabled ? rects : [];
 }

@@ -18,6 +18,10 @@ export const TOUR_TARGETS = {
   save: 'save',
   download: 'download',
   share: 'share',
+  capitalReset: 'capital-reset',
+  capitalMapTransfer: 'capital-map-transfer',
+  mapRename: 'map-rename',
+  mapDelete: 'map-delete',
 } as const;
 
 export type TourTargetHook = typeof TOUR_TARGETS[keyof typeof TOUR_TARGETS];

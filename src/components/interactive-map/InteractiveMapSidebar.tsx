@@ -109,7 +109,9 @@ export function InteractiveMapSidebar({
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (mobileSidebarRef.current?.contains(target)) return;
-      if (target.closest('.map-mobile-sidebar-backdrop, [data-radix-popper-content-wrapper]')) return;
+      if (target.closest(
+        '.map-mobile-sidebar-backdrop, [data-radix-popper-content-wrapper], [data-tour-ui="true"], [data-tour-walkthrough]',
+      )) return;
       onCloseMobile();
     };
 

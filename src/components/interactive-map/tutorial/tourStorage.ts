@@ -1,4 +1,5 @@
 export const TOUR_STORAGE_KEY = 'state565.mapTutorial.v1.editor';
+export const CAPITAL_WAR_TOUR_STORAGE_KEY = 'state565.mapTutorial.v1.capitalWar';
 export const TOUR_STORAGE_VERSION = 1;
 
 export type StoredTourStatus = 'completed' | 'dismissed';
@@ -23,9 +24,12 @@ function getStorage(storage?: StorageLike | null): StorageLike | null {
   }
 }
 
-export function readTourStatus(storage?: StorageLike | null): TourStorageRecord | null {
+export function readTourStatus(
+  storage?: StorageLike | null,
+  key = TOUR_STORAGE_KEY,
+): TourStorageRecord | null {
   try {
-    const saved = getStorage(storage)?.getItem(TOUR_STORAGE_KEY);
+    const saved = getStorage(storage)?.getItem(key);
     if (!saved) return null;
     const value: unknown = JSON.parse(saved);
     if (
@@ -55,9 +59,10 @@ export function readTourStatus(storage?: StorageLike | null): TourStorageRecord 
 export function writeTourStatus(
   status: StoredTourStatus,
   storage?: StorageLike | null,
+  key = TOUR_STORAGE_KEY,
 ): void {
   try {
-    getStorage(storage)?.setItem(TOUR_STORAGE_KEY, JSON.stringify({
+    getStorage(storage)?.setItem(key, JSON.stringify({
       version: TOUR_STORAGE_VERSION,
       status,
       at: new Date().toISOString(),

@@ -13,9 +13,26 @@ import {
 } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DismissibleToast } from '@/components/DismissibleToast';
+import type { PersonalMapTutorialBridge } from '@/components/interactive-map/InteractiveMapEditor';
+import { TourHelpButton } from '@/components/interactive-map/tutorial/TourHelpButton';
+import { CapitalWarTutorial } from '@/components/interactive-map/tutorial/CapitalWarTutorial';
+import { TourPrompt } from '@/components/interactive-map/tutorial/TourPrompt';
+import {
+  CapitalWarTourPicker,
+  type CapitalWarTourTopicId,
+} from '@/components/interactive-map/tutorial/CapitalWarTourPicker';
+import {
+  CAPITAL_WAR_TOUR_STORAGE_KEY,
+  readTourStatus,
+  writeTourStatus,
+} from '@/components/interactive-map/tutorial/tourStorage';
 import attackMapJson from '@/lib/attack_svs_map.json';
 import defenceMapJson from '@/lib/defence_svs_map.json';
 import { parseMapData, type MapExport } from '@/lib/interactiveMapData';
+import {
+  acknowledgeCapitalMapDisclaimer,
+  hasAcknowledgedCapitalMapDisclaimer,
+} from '@/lib/capitalMapDisclaimer';
 import {
   getPersonalMapExportFilename,
   serializePersonalMapBundleFile,
@@ -201,10 +218,17 @@ function waitForMapTransition(duration: number): Promise<void> {
 }
 
 export function CapitalWarMapPage() {
-  const [hasAcknowledgedDisclaimer, setHasAcknowledgedDisclaimer] = useState(false);
+  const [hasAcknowledgedDisclaimer, setHasAcknowledgedDisclaimer] = useState(
+    () => hasAcknowledgedCapitalMapDisclaimer(),
+  );
   const [activeMap, setActiveMap] = useState<'attack' | 'defence'>('attack');
   const [hasSwitchedMaps, setHasSwitchedMaps] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
+  const [isTutorialOpen, setIsTutorialOpen] = useState(false);
+  const [isTutorialPickerOpen, setIsTutorialPickerOpen] = useState(false);
+  const [isTutorialPromptOpen, setIsTutorialPromptOpen] = useState(false);
+  const [tutorialPromptWasShown, setTutorialPromptWasShown] = useState(false);
+  const [tutorialTopic, setTutorialTopic] = useState<CapitalWarTourTopicId>('full');
   const [mapTransition, setMapTransition] = useState<'idle' | 'fade-out' | 'fade-in'>('idle');
   const [editorReloadKey, setEditorReloadKey] = useState(0);
   const [mapTransferDialog, setMapTransferDialog] = useState<MapTransferDialog | null>(null);
@@ -214,7 +238,29 @@ export function CapitalWarMapPage() {
   const [isMapTransferBusy, setIsMapTransferBusy] = useState(false);
   const [mapTransferError, setMapTransferError] = useState<string | null>(null);
   const [sharedAllianceSnapshot, setSharedAllianceSnapshot] = useState<PersonalMapAlliance[]>();
+  const [tutorialBridges, setTutorialBridges] = useState<
+    Partial<Record<CapitalWarMapSide, PersonalMapTutorialBridge>>
+  >({});
   const saveDraftRefs = useRef<Partial<Record<CapitalWarMapSide, () => Promise<void>>>>({});
+  const registerTutorialBridge = useCallback((
+    side: CapitalWarMapSide,
+    bridge: PersonalMapTutorialBridge | null,
+  ) => {
+    setTutorialBridges((current) => {
+      const next = { ...current };
+      if (bridge) next[side] = bridge;
+      else delete next[side];
+      return next;
+    });
+  }, []);
+  const registerAttackTutorialBridge = useCallback(
+    (bridge: PersonalMapTutorialBridge | null) => registerTutorialBridge('attack', bridge),
+    [registerTutorialBridge],
+  );
+  const registerDefenceTutorialBridge = useCallback(
+    (bridge: PersonalMapTutorialBridge | null) => registerTutorialBridge('defence', bridge),
+    [registerTutorialBridge],
+  );
   const handleMapCollectionChange = useCallback(async (
     side: CapitalWarMapSide,
     collection: LocalPersonalMapCollection,
@@ -273,6 +319,26 @@ export function CapitalWarMapPage() {
     }
   }, []);
 
+  useEffect(() => {
+    if (
+      tutorialPromptWasShown
+      || !hasAcknowledgedDisclaimer
+      || !tutorialBridges[activeMap]
+      || isTutorialOpen
+      || isTutorialPickerOpen
+    ) return;
+    setTutorialPromptWasShown(true);
+    if (readTourStatus(undefined, CAPITAL_WAR_TOUR_STORAGE_KEY)) return;
+    setIsTutorialPromptOpen(true);
+  }, [
+    activeMap,
+    hasAcknowledgedDisclaimer,
+    isTutorialOpen,
+    isTutorialPickerOpen,
+    tutorialBridges,
+    tutorialPromptWasShown,
+  ]);
+
   if (!hasAcknowledgedDisclaimer) {
     return (
       <Dialog open>
@@ -307,7 +373,10 @@ export function CapitalWarMapPage() {
             <button
               type="button"
               className="button button-primary"
-              onClick={() => setHasAcknowledgedDisclaimer(true)}
+              onClick={() => {
+                acknowledgeCapitalMapDisclaimer();
+                setHasAcknowledgedDisclaimer(true);
+              }}
             >
               {t('capitalMapDisclaimer.continue')}
             </button>
@@ -380,6 +449,20 @@ export function CapitalWarMapPage() {
       </button>
     </div>
   );
+
+  const openTutorialPicker = () => {
+    setIsTutorialPromptOpen(false);
+    setTutorialPromptWasShown(true);
+    setIsTutorialOpen(false);
+    setIsTutorialPickerOpen(true);
+  };
+
+  const startFullTutorial = () => {
+    setIsTutorialPromptOpen(false);
+    setTutorialPromptWasShown(true);
+    setTutorialTopic('full');
+    setIsTutorialOpen(true);
+  };
 
   const confirmMapTransfer = async () => {
     if (!mapTransferDialog || selectedTransferMaps.size === 0 || isMapTransferBusy) return;
@@ -485,7 +568,11 @@ export function CapitalWarMapPage() {
     <div className="capital-war-map-transition" data-transition={mapTransition}>
       {mapTransferError && <DismissibleToast message={mapTransferError} />}
       {CAPITAL_WAR_SIDES.map((side) => (
-        <div key={`${side}-${editorReloadKey}`} hidden={activeMap !== side}>
+        <div
+          key={`${side}-${editorReloadKey}`}
+          data-capital-map-side={side}
+          hidden={activeMap !== side}
+        >
           <OfflineMapEditorPage
             mapKey={capitalWarMaps[side].mapKey}
             mapName={capitalWarMaps[side].mapName}
@@ -494,15 +581,25 @@ export function CapitalWarMapPage() {
             sharedAllianceStorageKey={capitalWarAllianceStorageKey}
             sharedAlliances={sharedAllianceSnapshot}
             onSharedAlliancesChange={setSharedAllianceSnapshot}
+            onTutorialBridgeChange={side === 'attack'
+              ? registerAttackTutorialBridge
+              : registerDefenceTutorialBridge}
             showMapFrame={false}
             showAssignmentPatterns={false}
             showRegionAllianceLabels
+            showAllianceOverlays={false}
             showCursorCoordinates={false}
+            assignmentPopupGap={100}
             showResetAssignments
             showImageDownload
             includeImageLegend={false}
             allowMultipleMaps
+            tutorialAddAllianceGuide={isTutorialOpen
+              && (tutorialTopic === 'full' || tutorialTopic === 'alliances')}
             mapStageActions={renderModeSelector()}
+            headerActions={
+              <TourHelpButton onOpenHelp={openTutorialPicker} />
+            }
             onSaveDraftReady={side === 'attack'
               ? registerAttackSaveDraft
               : registerDefenceSaveDraft}
@@ -520,6 +617,42 @@ export function CapitalWarMapPage() {
           />
         </div>
       ))}
+      <CapitalWarTourPicker
+        open={isTutorialPickerOpen}
+        onOpenChange={setIsTutorialPickerOpen}
+        onSelect={(topic) => {
+          setIsTutorialPromptOpen(false);
+          setTutorialPromptWasShown(true);
+          setTutorialTopic(topic);
+          setIsTutorialPickerOpen(false);
+          setIsTutorialOpen(true);
+        }}
+      />
+      <TourPrompt
+        open={isTutorialPromptOpen}
+        copy={{
+          title: t('capitalMapTutorial.prompt.title'),
+          body: t('capitalMapTutorial.prompt.body'),
+          start: t('capitalMapTutorial.prompt.start'),
+          skip: t('capitalMapTutorial.prompt.skip'),
+        }}
+        onStart={startFullTutorial}
+        onSkip={() => {
+          setIsTutorialPromptOpen(false);
+          writeTourStatus('dismissed', undefined, CAPITAL_WAR_TOUR_STORAGE_KEY);
+        }}
+      />
+      <CapitalWarTutorial
+        activeMap={activeMap}
+        bridge={tutorialBridges[activeMap] ?? null}
+        open={isTutorialOpen}
+        topic={tutorialTopic}
+        onClose={(status) => {
+          setIsTutorialOpen(false);
+          writeTourStatus(status, undefined, CAPITAL_WAR_TOUR_STORAGE_KEY);
+        }}
+        onModeChange={handleModeChange}
+      />
       <Dialog
         open={mapTransferDialog !== null}
         onOpenChange={(open) => {

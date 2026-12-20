@@ -4,6 +4,8 @@
             "back": "Volver",
             "cancel": "Cancelar",
             "close": "Cerrar",
+            "pin": "Anclar la superposición de asignaciones",
+            "unpin": "Desanclar la superposición de asignaciones",
             "copy": "Copiar",
             "copied": "¡Copiado!",
             "edit": "Editar",
@@ -1848,6 +1850,138 @@
             }
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Ayuda del mapa Capital",
+            "description": "Elige una sección para aprender sobre ella o inicia la guía completa del mapa Capital.",
+            "featuredLabel": "GUÍA COMPLETA",
+            "startTour": "Iniciar recorrido completo",
+            "categories": {
+                "mapBasics": "Configuración del mapa",
+                "alliances": "Alianzas",
+                "capitalPlan": "Planificación de Capital",
+                "tools": "Herramientas del mapa"
+            }
+        },
+        "prompt": {
+            "title": "¿Hacer un recorrido por el mapa Capital?",
+            "body": "Aprende a configurar tus alianzas, planificar Attack y Defence, asignar regiones y estructuras y guardar tu plan de batalla de Capital.",
+            "start": "Iniciar recorrido",
+            "skip": "Omitir recorrido"
+        },
+        "topics": {
+            "full": {
+                "title": "Hacer el recorrido completo del mapa Capital",
+                "description": "Aprende todo, desde configurar el mapa y las alianzas hasta planificar Attack, Defence y las asignaciones de estructuras."
+            },
+            "maps": {
+                "title": "Crear y gestionar mapas",
+                "description": "Crea planes de batalla de Capital, cambia entre mapas, cámbiales el nombre o elimínalos."
+            },
+            "alliances": {
+                "title": "Crear una alianza",
+                "description": "Aprende a añadir alianzas, configurar sus colores y asignarlas al mapa Capital."
+            },
+            "attack": {
+                "title": "Modo Attack",
+                "description": "Planifica tus posiciones de Attack y marca las regiones de barro por donde entrarán los miembros de las alianzas."
+            },
+            "defence": {
+                "title": "Modo Defence",
+                "description": "Planifica tus posiciones de Defence asignando alianzas a las regiones de hierba exteriores."
+            },
+            "structures": {
+                "title": "Asignar estructuras",
+                "description": "Asigna alianzas al Capital central y a las tres torretas."
+            },
+            "toolbar": {
+                "title": "Acciones de la barra",
+                "description": "Aprende a restablecer, guardar y eliminar mapas y transferir tus planes de batalla de Capital."
+            },
+            "download": {
+                "title": "Descargar una imagen del mapa",
+                "description": "Descarga tu plan de batalla de Attack o Defence como imagen PNG."
+            },
+            "navigation": {
+                "title": "Mover y ampliar",
+                "description": "Muévete por el mapa Capital, acerca o aleja la vista y selecciona regiones o estructuras."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Cambiar a Attack",
+            "switchToDefence": "Cambiar a Defence"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Te damos la bienvenida al planificador Capital/SVS",
+                "body": "Configura las posiciones de tus alianzas para el evento Capital. Crea un mapa, añade tus alianzas, asigna regiones y estructuras y guarda o exporta tu plan de batalla. Selecciona Atrás para volver al planificador."
+            },
+            "capitalMapManagement": {
+                "title": "Crear y gestionar mapas",
+                "body": "Usa el selector de mapas para cambiar entre planes de batalla de Capital. Selecciona Crear mapa para comenzar uno nuevo o usa el icono de lápiz para cambiar el nombre de uno existente. Attack y Defence comparten la misma lista de alianzas, pero tienen asignaciones de regiones independientes."
+            },
+            "capitalAlliances": {
+                "title": "Revisar la lista de alianzas",
+                "body": "La lista de alianzas se comparte entre Attack y Defence. Comprueba qué alianzas están disponibles antes de asignarlas a regiones y estructuras."
+            },
+            "capitalManageAlliances": {
+                "title": "Añadir o editar alianzas",
+                "body": "Usa Añadir alianza para agregar otra alianza a tu plan de batalla. Selecciona el icono de lápiz junto a una alianza para editar sus datos. Continúa para abrir la guía de Añadir alianza."
+            },
+            "capitalAddAlliance": {
+                "title": "Crear una alianza",
+                "body": "Cada alianza necesita una abreviatura corta, un color y, opcionalmente, un nombre. Tus alianzas se comparten entre Attack y Defence y pueden asignarse a regiones de barro y estructuras. El formulario Añadir alianza se abrirá automáticamente en este paso."
+            },
+            "capitalAttackMode": {
+                "title": "Cambiar al modo Attack",
+                "body": "Usa los botones Attack y Defence para cambiar entre tus planes de batalla. En Attack, marca las regiones de barro por donde entrarán los miembros de tus alianzas. Cambia a Attack para ver estas regiones."
+            },
+            "capitalAttackRegions": {
+                "title": "Marcar la región de barro de Attack",
+                "body": "Asigna cada región de Attack a una alianza. Estas regiones marcan las zonas de barro por donde pueden entrar los miembros de las alianzas. Selecciona una región para abrir su menú de asignación y elige una alianza o borra la asignación."
+            },
+            "capitalDefenceMode": {
+                "title": "Cambiar al modo Defence",
+                "body": "Defence tiene su propio plan, pero usa la misma lista de alianzas que Attack. Cambia a Defence para planificar la zona interior de barro y las alianzas que ocupan las posiciones a su alrededor."
+            },
+            "capitalDefenceRegions": {
+                "title": "Planificar las regiones de Defence",
+                "body": "En Defence, la región interior representa barro y las exteriores representan la hierba alrededor. Asigna las regiones exteriores para indicar qué alianzas ocuparán cada posición. Selecciona una región para asignar o quitar una alianza."
+            },
+            "capitalStructures": {
+                "title": "Asignar los dos tipos de estructura",
+                "body": "El mapa Capital tiene cuatro estructuras asignables: un Capital central y tres torretas. Selecciona una estructura para asignarle una alianza. Las asignaciones de estructuras son independientes de las de regiones y cada estructura muestra la alianza asignada."
+            },
+            "capitalReset": {
+                "title": "Restablecer asignaciones",
+                "body": "Restablecer elimina, tras confirmar, todas las asignaciones de regiones y estructuras del mapa actual. Tus mapas y la lista de alianzas no se eliminarán."
+            },
+            "capitalSave": {
+                "title": "Guardar este plan",
+                "body": "Guardar almacena tu plan de batalla actual en este navegador. Attack y Defence deben guardarse por separado. Al cambiar de modo, primero se guardan automáticamente los cambios actuales. Exporta una copia antes de cambiar de navegador o borrar sus datos."
+            },
+            "capitalDownload": {
+                "title": "Descargar una imagen del mapa",
+                "body": "Descarga tu mapa Capital actual como imagen PNG. Compártelo con tu alianza para que todos puedan ver el plan de batalla."
+            },
+            "capitalMapDelete": {
+                "title": "Eliminar un mapa",
+                "body": "El botón de papelera elimina permanentemente el mapa seleccionado y sus asignaciones. Elimina un mapa solo cuando ya no necesites su plan de batalla."
+            },
+            "capitalTransfer": {
+                "title": "Importar o exportar archivos del mapa",
+                "body": "Usa esta opción para importar o exportar archivos JSON del mapa Capital. Puedes transferir el plan de Attack, el de Defence o ambos juntos."
+            },
+            "capitalNavigation": {
+                "title": "Moverse por el mapa",
+                "body": "Arrastra el mapa para moverte, usa la rueda del ratón para ampliar o reduce y usa los controles de zoom para ver más de cerca. Selecciona una región o estructura para asignar una alianza."
+            },
+            "capitalHelp": {
+                "title": "Volver a esta guía",
+                "body": "Abre Ayuda cuando quieras recordar cómo configurar alianzas, planificar Attack y Defence, asignar regiones y estructuras o usar la barra de herramientas."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Antes de entrar en el mapa de la capital",
         "intro": "Un aviso rápido antes de continuar.",
@@ -2337,6 +2471,8 @@
         "mapTransfer": "Transferencia del mapa",
         "importMap": "Importar archivo de mapa",
         "exportMap": "Exportar archivo de mapa",
+        "mapImportSuccess": "La importación del mapa se completó correctamente.",
+        "mapExportSuccess": "La exportación del mapa se descargó correctamente.",
         "signInRequiredToShare": "Inicia sesión para compartir este mapa."
     }
 }

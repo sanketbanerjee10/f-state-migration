@@ -4,6 +4,8 @@
             "back": "Zurück",
             "cancel": "Abbrechen",
             "close": "Schließen",
+            "pin": "Zuweisungs-Overlay anheften",
+            "unpin": "Zuweisungs-Overlay lösen",
             "copy": "Kopieren",
             "copied": "Kopiert!",
             "edit": "Bearbeiten",
@@ -1848,6 +1850,138 @@
             }
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Capital-Map-Hilfe",
+            "description": "Wähle einen Abschnitt oder starte die vollständige Anleitung zur Capital-Map.",
+            "featuredLabel": "VOLLSTÄNDIGE ANLEITUNG",
+            "startTour": "Komplette Tour starten",
+            "categories": {
+                "mapBasics": "Karteneinrichtung",
+                "alliances": "Allianzen",
+                "capitalPlan": "Capital-Planung",
+                "tools": "Kartenwerkzeuge"
+            }
+        },
+        "prompt": {
+            "title": "Eine Tour zur Capital-Map starten?",
+            "body": "Lerne, Allianzen einzurichten, Attack und Defence zu planen, Regionen und Gebäude zuzuweisen und deinen Capital-Schlachtplan zu speichern.",
+            "start": "Tour starten",
+            "skip": "Tour überspringen"
+        },
+        "topics": {
+            "full": {
+                "title": "Die vollständige Capital-Map-Tour starten",
+                "description": "Lerne alles – von der Einrichtung deiner Map und deiner Allianzen bis zur Planung von Attack, Defence und Gebäudezuweisungen."
+            },
+            "maps": {
+                "title": "Maps erstellen und verwalten",
+                "description": "Erstelle Capital-Schlachtpläne, wechsle zwischen Maps, benenne sie um oder lösche sie."
+            },
+            "alliances": {
+                "title": "Allianz erstellen",
+                "description": "Lerne, Allianzen hinzuzufügen, Farben festzulegen und sie der Capital-Map zuzuweisen."
+            },
+            "attack": {
+                "title": "Attack-Modus",
+                "description": "Plane deine Attack-Positionen und markiere die Matschregionen, über die Allianzmitglieder einrücken."
+            },
+            "defence": {
+                "title": "Defence-Modus",
+                "description": "Plane deine Defence-Positionen, indem du Allianzen den äußeren Grasregionen zuweist."
+            },
+            "structures": {
+                "title": "Gebäude zuweisen",
+                "description": "Weise Allianzen dem zentralen Capital und drei Türmen zu."
+            },
+            "toolbar": {
+                "title": "Aktionen in der Symbolleiste",
+                "description": "Lerne, Maps zurückzusetzen und zu speichern, zu löschen und deine Capital-Schlachtpläne zu übertragen."
+            },
+            "download": {
+                "title": "Kartenbild herunterladen",
+                "description": "Lade deinen Attack- oder Defence-Schlachtplan als PNG herunter."
+            },
+            "navigation": {
+                "title": "Bewegen und Zoomen",
+                "description": "Bewege dich auf der Capital-Map, vergrößere oder verkleinere die Ansicht und wähle Regionen oder Gebäude."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Zu Attack wechseln",
+            "switchToDefence": "Zu Defence wechseln"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Willkommen beim Capital/SVS-Planer",
+                "body": "Richte die Positionen deiner Allianz für das Capital-Ereignis ein. Erstelle eine Map, füge Allianzen hinzu, weise Regionen und Gebäude zu und speichere oder exportiere deinen Schlachtplan. Wähle Zurück, um zum Kartenplaner zurückzukehren."
+            },
+            "capitalMapManagement": {
+                "title": "Maps erstellen und verwalten",
+                "body": "Wähle über den Map-Selektor zwischen Capital-Schlachtplänen. Wähle Map erstellen, um einen neuen Plan zu beginnen, oder verwende das Stiftsymbol, um eine vorhandene Map umzubenennen. Attack und Defence teilen dieselbe Allianzliste, haben aber getrennte Regionszuweisungen."
+            },
+            "capitalAlliances": {
+                "title": "Die Allianzliste prüfen",
+                "body": "Deine Allianzliste wird von Attack und Defence gemeinsam genutzt. Prüfe, welche Allianzen verfügbar sind, bevor du sie Regionen und Gebäuden zuweist."
+            },
+            "capitalManageAlliances": {
+                "title": "Allianzen hinzufügen oder bearbeiten",
+                "body": "Mit Allianz hinzufügen fügst du eine weitere Allianz zu deinem Schlachtplan hinzu. Wähle das Stiftsymbol neben einer Allianz, um ihre Daten zu bearbeiten. Weiter öffnet die Anleitung zum Hinzufügen einer Allianz."
+            },
+            "capitalAddAlliance": {
+                "title": "Allianz erstellen",
+                "body": "Jede Allianz benötigt ein kurzes Kürzel, eine Farbe und optional einen Namen. Deine Allianzen werden von Attack und Defence gemeinsam genutzt und können Matschregionen und Gebäuden zugewiesen werden. Das Formular zum Hinzufügen einer Allianz öffnet sich für diesen Schritt automatisch."
+            },
+            "capitalAttackMode": {
+                "title": "Zum Attack-Modus wechseln",
+                "body": "Wechsle mit den Schaltflächen Attack und Defence zwischen deinen Schlachtplänen. Markiere im Attack-Modus die Matschregionen, über die deine Allianzmitglieder einrücken. Wechsle zu Attack, um diese Regionen anzusehen."
+            },
+            "capitalAttackRegions": {
+                "title": "Die Attack-Matschregion markieren",
+                "body": "Weise jede Attack-Region einer Allianz zu. Diese Regionen markieren die Matschbereiche, über die Allianzmitglieder einrücken können. Wähle eine Region, um das Zuweisungsmenü zu öffnen, und wähle dann eine Allianz oder lösche die Zuweisung."
+            },
+            "capitalDefenceMode": {
+                "title": "Zum Defence-Modus wechseln",
+                "body": "Defence hat einen eigenen Plan, verwendet aber dieselbe Allianzliste wie Attack. Wechsle zu Defence, um die innere Matschregion und die Allianzen zu planen, die die umliegenden Positionen halten."
+            },
+            "capitalDefenceRegions": {
+                "title": "Die Defence-Regionen planen",
+                "body": "In Defence steht die innere Region für Matsch und die äußeren Regionen für die Grasflächen darum. Weise die äußeren Regionen zu, um festzulegen, welche Allianzen jede Position halten. Wähle eine Region, um eine Allianz zuzuweisen oder zu entfernen."
+            },
+            "capitalStructures": {
+                "title": "Die beiden Gebäudetypen zuweisen",
+                "body": "Die Capital-Map enthält vier zuweisbare Gebäude: das zentrale Capital und drei Türme. Wähle ein Gebäude, um ihm eine Allianz zuzuweisen. Gebäudezuweisungen sind unabhängig von Regionszuweisungen, und jedes Gebäude zeigt seine zugewiesene Allianz."
+            },
+            "capitalReset": {
+                "title": "Zuweisungen zurücksetzen",
+                "body": "Zurücksetzen löscht nach Bestätigung alle Regions- und Gebäudezuweisungen der aktuellen Map. Deine Maps und die Allianzliste werden nicht gelöscht."
+            },
+            "capitalSave": {
+                "title": "Diesen Plan speichern",
+                "body": "Speichern legt deinen aktuellen Schlachtplan in diesem Browser ab. Attack und Defence müssen getrennt gespeichert werden. Beim Wechseln des Modus werden deine aktuellen Änderungen zuerst automatisch gespeichert. Exportiere ein Backup, bevor du den Browser wechselst oder Browserdaten löschst."
+            },
+            "capitalDownload": {
+                "title": "Kartenbild herunterladen",
+                "body": "Lade deine aktuelle Capital-Map als PNG-Bild herunter. Teile sie mit deiner Allianz, damit alle den Schlachtplan sehen."
+            },
+            "capitalMapDelete": {
+                "title": "Map löschen",
+                "body": "Über die Papierkorbtaste wird die ausgewählte Map mit ihren Zuweisungen dauerhaft gelöscht. Lösche eine Map nur, wenn du ihren Schlachtplan nicht mehr brauchst."
+            },
+            "capitalTransfer": {
+                "title": "Map-Dateien importieren oder exportieren",
+                "body": "Verwende diese Option, um Capital-Map-JSON-Dateien zu importieren oder zu exportieren. Du kannst deinen Attack-Plan, Defence-Plan oder beide gemeinsam übertragen."
+            },
+            "capitalNavigation": {
+                "title": "Auf der Map bewegen",
+                "body": "Ziehe die Map zum Bewegen, verwende das Mausrad zum Zoomen oder nutze die Zoom-Steuerung für eine nähere Ansicht. Wähle eine Region oder ein Gebäude, um eine Allianz zuzuweisen."
+            },
+            "capitalHelp": {
+                "title": "Zurück zu dieser Anleitung",
+                "body": "Öffne die Hilfe, wenn du eine Erinnerung zur Einrichtung von Allianzen, zur Planung von Attack und Defence, zu Regions- und Gebäudezuweisungen oder zur Symbolleiste brauchst."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Bevor du die Hauptstadtkarte öffnest",
         "intro": "Ein kurzer Hinweis, bevor du fortfährst.",
@@ -2337,6 +2471,8 @@
         "mapTransfer": "Kartenübertragung",
         "importMap": "Kartendatei importieren",
         "exportMap": "Kartendatei exportieren",
+        "mapImportSuccess": "Kartenimport erfolgreich abgeschlossen.",
+        "mapExportSuccess": "Kartenexport wurde erfolgreich heruntergeladen.",
         "signInRequiredToShare": "Melde dich an, um diese Karte zu teilen."
     }
 }

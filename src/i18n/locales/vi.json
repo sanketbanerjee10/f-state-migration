@@ -22,7 +22,9 @@
             "approved": "✓ Đã phê duyệt",
             "rejected": "✕ Bị từ chối",
             "save": "Lưu",
-            "loading": "Đang tải"
+            "loading": "Đang tải",
+            "pin": "Ghim lớp phủ phân công",
+            "unpin": "Bỏ ghim lớp phủ phân công"
         },
         "status": {
             "loading": "Đang tải",
@@ -1858,6 +1860,138 @@
             "randomizeAvatar": "Ngẫu nhiên hóa ảnh đại diện"
         }
     },
+    "capitalMapTutorial": {
+        "picker": {
+            "title": "Trợ giúp bản đồ Thủ đô",
+            "description": "Chọn mục để tìm hiểu hoặc bắt đầu hướng dẫn đầy đủ về bản đồ Thủ đô.",
+            "featuredLabel": "HƯỚNG DẪN ĐẦY ĐỦ",
+            "startTour": "Bắt đầu toàn bộ hướng dẫn",
+            "categories": {
+                "mapBasics": "Thiết lập bản đồ",
+                "alliances": "Liên minh",
+                "capitalPlan": "Lập kế hoạch Thủ đô",
+                "tools": "Công cụ bản đồ"
+            }
+        },
+        "prompt": {
+            "title": "Xem hướng dẫn bản đồ Thủ đô?",
+            "body": "Tìm hiểu cách thiết lập liên minh, lập kế hoạch Attack và Defence, phân công khu vực và công trình, cùng lưu kế hoạch trận chiến Thủ đô.",
+            "start": "Bắt đầu hướng dẫn",
+            "skip": "Bỏ qua hướng dẫn"
+        },
+        "topics": {
+            "full": {
+                "title": "Xem hướng dẫn đầy đủ về bản đồ Thủ đô",
+                "description": "Tìm hiểu mọi thứ từ thiết lập bản đồ, liên minh đến lập kế hoạch Attack, Defence và phân công công trình."
+            },
+            "maps": {
+                "title": "Tạo và quản lý bản đồ",
+                "description": "Tạo kế hoạch chiến đấu Thủ đô, chuyển bản đồ, đổi tên hoặc xóa."
+            },
+            "alliances": {
+                "title": "Tạo liên minh",
+                "description": "Tìm hiểu cách thêm liên minh, đặt màu và gán vào bản đồ Thủ đô."
+            },
+            "attack": {
+                "title": "Chế độ Attack",
+                "description": "Lập kế hoạch vị trí Attack và đánh dấu khu vực bùn để thành viên liên minh tiến vào."
+            },
+            "defence": {
+                "title": "Chế độ Defence",
+                "description": "Lập kế hoạch vị trí Defence bằng cách gán liên minh vào các khu vực cỏ bên ngoài."
+            },
+            "structures": {
+                "title": "Phân công công trình",
+                "description": "Gán liên minh cho Thủ đô trung tâm và ba ụ súng."
+            },
+            "toolbar": {
+                "title": "Thao tác thanh công cụ",
+                "description": "Tìm hiểu cách đặt lại, lưu, xóa bản đồ và chuyển kế hoạch chiến đấu Thủ đô."
+            },
+            "download": {
+                "title": "Tải hình ảnh bản đồ",
+                "description": "Tải kế hoạch chiến đấu Attack hoặc Defence dưới dạng ảnh PNG."
+            },
+            "navigation": {
+                "title": "Di chuyển và thu phóng",
+                "description": "Di chuyển trên bản đồ Thủ đô, thu phóng và chọn khu vực hoặc công trình."
+            }
+        },
+        "actions": {
+            "switchToAttack": "Chuyển sang Attack",
+            "switchToDefence": "Chuyển sang Defence"
+        },
+        "steps": {
+            "capitalWelcome": {
+                "title": "Chào mừng đến với công cụ Thủ đô/SVS",
+                "body": "Thiết lập vị trí liên minh cho sự kiện Thủ đô. Tạo bản đồ, thêm liên minh, phân công khu vực và công trình, rồi lưu hoặc xuất kế hoạch chiến đấu. Chọn Quay lại để trở về công cụ lập kế hoạch."
+            },
+            "capitalMapManagement": {
+                "title": "Tạo và quản lý bản đồ",
+                "body": "Dùng bộ chọn bản đồ để chuyển giữa các kế hoạch chiến đấu Thủ đô. Chọn Tạo bản đồ để bắt đầu kế hoạch mới hoặc biểu tượng bút để đổi tên bản đồ hiện có. Attack và Defence dùng chung danh sách liên minh nhưng phân công khu vực riêng."
+            },
+            "capitalAlliances": {
+                "title": "Xem lại danh sách liên minh",
+                "body": "Danh sách liên minh dùng chung cho Attack và Defence. Kiểm tra liên minh khả dụng trước khi gán cho khu vực và công trình."
+            },
+            "capitalManageAlliances": {
+                "title": "Thêm hoặc sửa liên minh",
+                "body": "Chọn Thêm liên minh để thêm liên minh vào kế hoạch chiến đấu. Chọn biểu tượng bút bên cạnh liên minh để sửa thông tin. Tiếp tục để mở hướng dẫn Thêm liên minh."
+            },
+            "capitalAddAlliance": {
+                "title": "Tạo liên minh",
+                "body": "Mỗi liên minh cần thẻ ngắn, màu sắc và tên tùy chọn. Liên minh dùng chung cho Attack và Defence, có thể gán cho khu vực bùn và công trình. Biểu mẫu Thêm liên minh sẽ tự mở ở bước này."
+            },
+            "capitalAttackMode": {
+                "title": "Chuyển sang chế độ Attack",
+                "body": "Dùng nút Attack và Defence để chuyển kế hoạch chiến đấu. Trong Attack, đánh dấu khu vực bùn nơi thành viên liên minh sẽ tiến vào. Chuyển sang Attack để xem các khu vực này."
+            },
+            "capitalAttackRegions": {
+                "title": "Đánh dấu khu vực bùn Attack",
+                "body": "Gán một liên minh cho mỗi khu vực Attack. Các khu vực này đánh dấu vùng bùn nơi thành viên liên minh có thể tiến vào. Chọn khu vực để mở menu phân công, rồi chọn liên minh hoặc xóa phân công."
+            },
+            "capitalDefenceMode": {
+                "title": "Chuyển sang chế độ Defence",
+                "body": "Defence có kế hoạch riêng nhưng dùng chung danh sách liên minh với Attack. Chuyển sang Defence để lập kế hoạch khu vực bùn bên trong và các liên minh giữ vị trí quanh đó."
+            },
+            "capitalDefenceRegions": {
+                "title": "Lập kế hoạch khu vực Defence",
+                "body": "Trong Defence, khu vực bên trong là bùn, còn các khu vực bên ngoài là cỏ xung quanh. Gán liên minh vào khu vực ngoài để chỉ ra ai sẽ giữ từng vị trí. Chọn khu vực để gán hoặc bỏ liên minh."
+            },
+            "capitalStructures": {
+                "title": "Phân công hai loại công trình",
+                "body": "Bản đồ Thủ đô có bốn công trình có thể phân công: một Thủ đô ở trung tâm và ba ụ súng. Chọn công trình để gán liên minh. Phân công công trình riêng với phân công khu vực, và mỗi công trình hiển thị liên minh được gán."
+            },
+            "capitalReset": {
+                "title": "Đặt lại phân công",
+                "body": "Sau khi xác nhận, đặt lại sẽ xóa mọi phân công khu vực và công trình khỏi bản đồ hiện tại. Bản đồ và danh sách liên minh sẽ không bị xóa."
+            },
+            "capitalSave": {
+                "title": "Lưu kế hoạch này",
+                "body": "Lưu kế hoạch chiến đấu hiện tại trong trình duyệt này. Attack và Defence phải lưu riêng. Khi chuyển chế độ, các thay đổi hiện tại sẽ tự lưu trước. Hãy xuất bản sao lưu trước khi đổi trình duyệt hoặc xóa dữ liệu trình duyệt."
+            },
+            "capitalDownload": {
+                "title": "Tải hình ảnh bản đồ",
+                "body": "Tải bản đồ Thủ đô hiện tại dưới dạng ảnh PNG. Chia sẻ với liên minh để mọi người xem kế hoạch chiến đấu."
+            },
+            "capitalMapDelete": {
+                "title": "Xóa bản đồ",
+                "body": "Nút thùng rác xóa vĩnh viễn bản đồ đã chọn và các phân công. Chỉ xóa bản đồ khi không còn cần kế hoạch chiến đấu."
+            },
+            "capitalTransfer": {
+                "title": "Nhập hoặc xuất tệp bản đồ",
+                "body": "Dùng tùy chọn này để nhập hoặc xuất tệp JSON bản đồ Thủ đô. Bạn có thể chuyển kế hoạch Attack, kế hoạch Defence hoặc cả hai cùng lúc."
+            },
+            "capitalNavigation": {
+                "title": "Di chuyển trên bản đồ",
+                "body": "Kéo bản đồ để di chuyển, dùng bánh xe chuột hoặc nút thu phóng để xem gần hơn. Chọn khu vực hoặc công trình để gán liên minh."
+            },
+            "capitalHelp": {
+                "title": "Quay lại hướng dẫn này",
+                "body": "Mở Trợ giúp khi cần nhắc lại cách thiết lập liên minh, lập kế hoạch Attack và Defence, phân công khu vực và công trình, hoặc dùng thanh công cụ."
+            }
+        }
+    },
     "capitalMapDisclaimer": {
         "title": "Trước khi vào Bản đồ Thủ đô",
         "intro": "Một lưu ý nhanh trước khi bạn tiếp tục.",
@@ -2347,6 +2481,8 @@
         "mapTransfer": "Chuyển bản đồ",
         "importMap": "Nhập tệp bản đồ",
         "exportMap": "Xuất tệp bản đồ",
-        "signInRequiredToShare": "Đăng nhập để chia sẻ bản đồ này."
+        "signInRequiredToShare": "Đăng nhập để chia sẻ bản đồ này.",
+        "mapExportSuccess": "Xuất bản đồ thành công.",
+        "mapImportSuccess": "Nhập bản đồ thành công."
     }
 }

@@ -11,15 +11,16 @@ import type { TourStepId, TourPlacement } from './tourSteps';
 import { TOUR_TARGETS } from './tourTargets';
 import type { TargetRect } from './useTargetRect';
 
-interface TourOverlayProps {
+interface TourOverlayProps<TStepId extends string = TourStepId> {
   open: boolean;
-  stepId: TourStepId;
+  stepId: TStepId;
   title: string;
   body: ReactNode;
   progress: string;
   announcement: string;
   targets: TargetRect[];
   placement: TourPlacement;
+  blockBackgroundInteractions?: boolean;
   canGoBack: boolean;
   primaryLabel: string;
   backLabel: string;
@@ -124,7 +125,7 @@ function placeCard(
   }) ?? clamped[0];
 }
 
-export function TourOverlay({
+export function TourOverlay<TStepId extends string = TourStepId>({
   open,
   stepId,
   title,
@@ -133,6 +134,7 @@ export function TourOverlay({
   announcement,
   targets,
   placement,
+  blockBackgroundInteractions = false,
   canGoBack,
   primaryLabel,
   backLabel,
@@ -141,7 +143,7 @@ export function TourOverlay({
   onBack,
   onPrimary,
   onSkip,
-}: TourOverlayProps) {
+}: TourOverlayProps<TStepId>) {
   const maskId = `map-tour-mask-${useId().replace(/:/g, '')}`;
   const headingId = `${maskId}-heading`;
   const bodyId = `${maskId}-body`;
@@ -152,6 +154,22 @@ export function TourOverlay({
   useEffect(() => {
     if (open) headingRef.current?.focus();
   }, [focusToken, open]);
+
+  useEffect(() => {
+    if (!open || !blockBackgroundInteractions) return undefined;
+    const stopBackgroundInteraction = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-tour-ui="true"]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    document.addEventListener('pointerdown', stopBackgroundInteraction, true);
+    document.addEventListener('click', stopBackgroundInteraction, true);
+    return () => {
+      document.removeEventListener('pointerdown', stopBackgroundInteraction, true);
+      document.removeEventListener('click', stopBackgroundInteraction, true);
+    };
+  }, [blockBackgroundInteractions, open]);
 
   useLayoutEffect(() => {
     if (!open || !cardRef.current || targets.length === 0) return;
@@ -174,6 +192,9 @@ export function TourOverlay({
   const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
   return createPortal(
     <div className="map-tour-layer" data-tour-ui="true">
+      {blockBackgroundInteractions && (
+        <div className="map-tour-click-shield" data-tour-ui="true" aria-hidden="true" />
+      )}
       <svg
         className="map-tour-mask"
         width="100%"

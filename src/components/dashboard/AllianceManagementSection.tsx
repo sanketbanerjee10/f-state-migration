@@ -69,7 +69,12 @@ export function AllianceManagementSection({
     setFormError('');
     try {
       if (allianceEdit === 'new') {
-        await createAlliance.mutateAsync({ data: allianceForm });
+        await createAlliance.mutateAsync({
+          data: {
+            ...allianceForm,
+            name: allianceForm.name.trim() || allianceForm.tag.trim(),
+          },
+        });
       } else if (allianceEdit) {
         await updateAlliance.mutateAsync({
           id: allianceEdit.id,
@@ -245,7 +250,7 @@ export function AllianceManagementSection({
                 id="alliance-name"
                 className="control"
                 maxLength={80}
-                required
+                required={allianceEdit !== 'new'}
                 value={allianceForm.name}
                 onChange={(event) =>
                   setAllianceForm((old) => ({

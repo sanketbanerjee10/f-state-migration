@@ -368,6 +368,7 @@ export function PersonalMapPageHeader({
             <button
               type="button"
               className="personal-map-rename-button"
+              data-tour="map-rename"
               onClick={onRenameMap}
               aria-label={t('personalMap.renameMap')}
               title={t('personalMap.renameMap')}
@@ -383,6 +384,7 @@ export function PersonalMapPageHeader({
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download"
+            data-tour="capital-reset"
             data-testid="reset-map-assignments"
             onClick={() => setResetAssignmentsOpen(true)}
             aria-label={t('personalMap.resetAssignments')}
@@ -453,6 +455,7 @@ export function PersonalMapPageHeader({
             <button
               type="button"
               className="button button-secondary language-selector-companion map-image-download"
+              data-tour="capital-map-transfer"
               data-testid="personal-map-file-actions"
               disabled={mapFileBusy}
               onClick={() => setMapFileActionsOpen(true)}
@@ -509,6 +512,7 @@ export function PersonalMapPageHeader({
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download personal-map-header-delete-map"
+            data-tour="map-delete"
             data-testid="delete-map"
             disabled={isDeletingMap}
             onClick={() => setDeleteMapOpen(true)}

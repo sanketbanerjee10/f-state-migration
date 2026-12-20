@@ -567,7 +567,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .progress-track { height:4px; margin-top:10px; background:#27313d; border-radius:5px; overflow:hidden; }
 .progress-track span { display:block; height:100%; background:#5795d8; transition:width .2s; }
 .counter { text-align:right; color:hsl(var(--muted-foreground)); font:11px var(--app-font-mono); margin-top:5px; }
-.dialog-backdrop { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(5,9,14,.75); backdrop-filter:blur(4px); }
+.dialog-backdrop { position:fixed; inset:0; z-index:1200; display:grid; place-items:center; padding:20px; background:rgba(5,9,14,.75); backdrop-filter:blur(4px); }
 .dismissible-toast { position:fixed; top:max(16px, env(safe-area-inset-top)); right:max(16px, env(safe-area-inset-right)); z-index:1004; display:flex; align-items:center; gap:10px; width:min(calc(100% - 32px), 560px); padding:14px 16px; border:1px solid #f59e0b; border-radius:10px; background:#242018; color:#fef3c7; box-shadow:0 12px 36px rgba(0,0,0,.4); font-size:14px; line-height:1.45; }
 .dismissible-toast > svg { flex:none; color:#fbbf24; }
 .dismissible-toast > span { flex:1; min-width:0; }
@@ -680,7 +680,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .session-banner .button { min-height:30px; padding:5px 9px; }
 .notice-banner { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 13px; margin-top:14px; border:1px solid #3a5b79; border-radius:6px; background:rgba(48,91,131,.14); color:#b6d3ee; font-size:12px; }
 .notice-banner button { border:0; background:transparent; color:inherit; display:grid; place-items:center; }
-.detail-backdrop { position:fixed; inset:0; z-index:25; display:flex; justify-content:flex-end; background:rgba(5,9,14,.66); backdrop-filter:blur(3px); }
+.detail-backdrop { position:fixed; inset:0; z-index:1200; display:flex; justify-content:flex-end; background:rgba(5,9,14,.66); backdrop-filter:blur(3px); }
 .detail-drawer { width:min(100%,570px); height:100%; overflow:auto; padding:25px 28px 36px; border-left:1px solid #3b4d5f; background:#19232f; box-shadow:-20px 0 70px rgba(0,0,0,.28); animation:drawer-in .2s ease-out; }
 .tracker-detail-drawer { position:relative; display:flex; flex-direction:column; }
 .tracker-detail-close { position:absolute; top:14px; right:16px; z-index:1; cursor:pointer; }
@@ -2160,7 +2160,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .personal-map-color-popover {
   position: fixed;
-  z-index: 60;
+  z-index: 1202;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -2331,10 +2331,6 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .button.button-secondary.map-image-download.personal-map-header-delete-map {
-  width: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0;
   border-color: rgba(248, 113, 113, 0.4);
   color: #ffb4b4;
   background: rgba(239, 68, 68, 0.15);
@@ -2380,7 +2376,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .personal-map-account-menu {
-  z-index: 60;
+  z-index: 1202;
   width: 300px;
   max-width: calc(100vw - 32px);
   padding: 10px;
@@ -8627,6 +8623,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
     top 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.map-assignment-stack.is-dragging {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .map-assignment-stack {
     transition: none;
@@ -8677,6 +8677,13 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   color: #e8f0f8;
   background: rgba(17, 27, 38, 0.98);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-assignment-stack.is-dragging .map-assignment-popup {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .map-assignment-popup-header {
@@ -8684,13 +8691,22 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
   padding: 7px 10px;
   border-bottom: 1px solid rgba(144, 175, 207, 0.16);
   font-size: 12px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-assignment-stack.is-dragging .map-assignment-popup-header {
+  cursor: grabbing;
 }
 
 .map-assignment-popup-header strong {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -8711,6 +8727,11 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-assignment-close:hover {
   color: #fff;
+  background: rgba(101, 151, 197, 0.2);
+}
+
+.map-assignment-pin.is-pinned {
+  color: #9fd1ff;
   background: rgba(101, 151, 197, 0.2);
 }
 
@@ -9406,15 +9427,23 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-tour-layer {
     position: fixed;
-    z-index: 1002;
+    z-index: 1100;
     inset: 0;
     pointer-events: none;
   }
 
 .map-tour-mask {
     position: absolute;
+    z-index: 0;
     inset: 0;
     pointer-events: none;
+  }
+
+.map-tour-click-shield {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: auto;
   }
 
 .map-tour-card,
@@ -9431,7 +9460,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-tour-card {
     position: fixed;
-    z-index: 1;
+    z-index: 2;
     max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     overflow: auto;
     padding: 18px;
@@ -9526,7 +9555,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-tour-prompt {
     position: fixed;
-    z-index: 1002;
+    z-index: 1100;
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
     padding: 16px;
