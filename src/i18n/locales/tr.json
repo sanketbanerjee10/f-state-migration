@@ -277,7 +277,49 @@
                     "title": "Başkent/SVS Planlayıcı",
                     "description": "Etkinliğe özel harita düzenleyicisiyle Başkent veya SVS bölgesini planla.",
                     "action": "Başkent/SVS Planlayıcıyı Aç"
+                },
+                "volcano": {
+                    "eyebrow": "VOLKAN HARİTASI",
+                    "title": "Volkan Planlayıcı",
+                    "description": "Volkan bölgesini, güzergâhları ve ittifak kontrolünü planlayın.",
+                    "action": "İnceleniyor"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Volkan Planlayıcı: Tembellik tarafından rehin tutuluyor",
+                "subtitle": "Sessiz kalan tek şey volkan değil.",
+                "message": "Bu özellik hâlâ inceleniyor. Açıklaması: Sankeyyy'nin hayalinde var ama henüz hiçbir şey olmuyor.",
+                "motivation": "İşi hızlandırmak mı istiyorsun? Sankeyyy'ye çiçek gönder veya bol bol iltifat et. Çok kolay dikkat dağılır ve anlaşılan geliştirme süreci böyle ilerliyor.",
+                "briberyTitle": "Nasıl gerçekleşir?",
+                "flowersTitle": "Çiçekler",
+                "complimentsTitle": "İltifatlar",
+                "complimentPickerTitle": "Sankeyyy için iltifat seç",
+                "roll": "İltifat seç",
+                "rolling": "Seçiliyor...",
+                "copyCompliment": "Bu iltifatı kopyala",
+                "compliments": [
+                    "Sankeyyy, efsanevi bir kahraman mıydın? Sen gelince tüm eyalet güçleniyor.",
+                    "Zombiler bile seni izlemek için durur.",
+                    "Gülüşünün istatistikleri en güçlü kahramandan iyi.",
+                    "Herkesin oyuna dönmesinin sebebi sensin.",
+                    "Başkentin bile yanında etkisi azalır.",
+                    "Son ikmal sandığını sana verebilirim; burada bu neredeyse evlilik teklifi.",
+                    "Varlığın tam bir ittifak toplantısından daha güçlü.",
+                    "565 Eyaletinde sakin bir gündür daha kolay bulunur senden.",
+                    "Cazibe bir birlik olsaydı tam bir ordun olurdu.",
+                    "İstediğin yere kadar yürüyüşüne katılırım.",
+                    "Sankeyyy, sen bir efsanevi ganimetsin.",
+                    "Sen geldiğinde sunucu çok daha iyi oluyor."
+                ],
+                "profileLabel": "Geliştirici profili",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Eyalet",
+                "allianceLabel": "İttifak",
+                "rankLabel": "Rütbe",
+                "rankAside": "Meşgul görünecek kadar önemli.",
+                "disclaimer": "İltifatlar geliştirmeyi hızlandırabilir. Sonuç garanti değildir. Çiçekler iade edilmez.",
+                "copySuccess": "Rüşvet mesajı kopyalandı.",
+                "copyFailed": "Rüşvet mesajı kopyalanamadı."
             }
         }
     },

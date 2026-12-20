@@ -277,7 +277,49 @@
                     "title": "Planificador Capital/SVS",
                     "description": "Planifica territorios de Capital o SVS con el editor dedicado del evento.",
                     "action": "Abrir planificador Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "MAPA DEL VOLCÁN",
+                    "title": "Planificador del volcán",
+                    "description": "Planifica territorio, rutas y control de alianzas del volcán.",
+                    "action": "En consideración"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Planificador del volcán: secuestrado por la pereza",
+                "subtitle": "El volcán no es lo único que está inactivo.",
+                "message": "Esta función sigue en consideración. Traducido: existe en la imaginación de Sankeyyy, pero todavía no ha pasado nada.",
+                "motivation": "¿Quieres acelerar las cosas? Envía flores a Sankeyyy o llénalo de elogios. Se distrae con facilidad y, al parecer, así se desarrolla aquí.",
+                "briberyTitle": "¿Cómo hacemos que suceda?",
+                "flowersTitle": "Flores",
+                "complimentsTitle": "Elogios",
+                "complimentPickerTitle": "Elige un elogio para Sankeyyy",
+                "roll": "Elegir un elogio",
+                "rolling": "Eligiendo...",
+                "copyCompliment": "Copiar este elogio",
+                "compliments": [
+                    "Sankeyyy, ¿eres un héroe legendario? Todo el estado se hace más fuerte contigo.",
+                    "Los zombis se detienen para admirarte.",
+                    "Tu sonrisa tiene mejores atributos que un héroe al máximo.",
+                    "Eres la razón por la que todos vuelven a iniciar sesión.",
+                    "Incluso la Capital pierde brillo cuando estás cerca.",
+                    "Te daría mi última caja de suministros; aquí eso casi es una propuesta.",
+                    "Tu presencia vale más que una reunión completa de alianza.",
+                    "Eres más raro que un día tranquilo en el Estado 565.",
+                    "Si el encanto fuera una tropa, tendrías un ejército entero.",
+                    "Te seguiría adonde llevaras tu marcha.",
+                    "Sankeyyy, eres una recompensa legendaria.",
+                    "Todo el servidor mejora cuando apareces."
+                ],
+                "profileLabel": "Perfil del desarrollador",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Estado",
+                "allianceLabel": "Alianza",
+                "rankLabel": "Rango",
+                "rankAside": "Lo bastante importante como para parecer ocupado.",
+                "disclaimer": "Los elogios pueden acelerar el desarrollo. No hay resultados garantizados. Las flores no son reembolsables.",
+                "copySuccess": "Mensaje de soborno copiado.",
+                "copyFailed": "No se pudo copiar el mensaje."
             }
         }
     },

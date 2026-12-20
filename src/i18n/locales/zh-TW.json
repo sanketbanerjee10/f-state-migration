@@ -277,7 +277,49 @@
                     "title": "首都/SVS規劃器",
                     "description": "使用專用活動地圖編輯器規劃首都或SVS領地。",
                     "action": "開啟首都/SVS規劃器"
+                },
+                "volcano": {
+                    "eyebrow": "火山地圖",
+                    "title": "火山規劃器",
+                    "description": "規劃火山區域、路線及聯盟控制。",
+                    "action": "正在考慮"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 火山規劃器：目前遭懶惰挾持",
+                "subtitle": "不只有火山在休眠。",
+                "message": "此功能仍在考慮中。說穿了：它只存在於Sankeyyy的想像裡，目前還沒有任何進展。",
+                "motivation": "想加快進度？送花給Sankeyyy，或是把讚美砸向他。他很容易分心，而且顯然這就是這裡的開發方式。",
+                "briberyTitle": "要怎麼讓它實現？",
+                "flowersTitle": "鮮花",
+                "complimentsTitle": "讚美",
+                "complimentPickerTitle": "為Sankeyyy選一句讚美",
+                "roll": "隨機選一句讚美",
+                "rolling": "抽取中…",
+                "copyCompliment": "複製這句讚美",
+                "compliments": [
+                    "Sankeyyy，你是傳奇英雄嗎？有你在，整個州都更強。",
+                    "連殭屍也會停下來欣賞你。",
+                    "你的微笑比滿級英雄的屬性還厲害。",
+                    "你是大家上線的真正理由。",
+                    "有你在，首都都顯得普通了。",
+                    "我願意把最後一個補給箱讓給你。",
+                    "你的存在比一次完整的聯盟集結更強。",
+                    "你比565州的和平日子還稀有。",
+                    "如果魅力也是兵種，你就是一支滿編部隊。",
+                    "不管你去哪裡，我都會跟隨你的行軍。",
+                    "Sankeyyy，你就是傳說級掉落。",
+                    "有你在，整個伺服器都閃閃發光。"
+                ],
+                "profileLabel": "開發者資料",
+                "developerName": "Sankeyyy",
+                "stateLabel": "州",
+                "allianceLabel": "聯盟",
+                "rankLabel": "段位",
+                "rankAside": "重要到看起來總像很忙。",
+                "disclaimer": "讚美可能加快開發速度，但不保證有結果。鮮花恕不退款。",
+                "copySuccess": "已複製賄賂訊息。",
+                "copyFailed": "無法複製賄賂訊息。"
             }
         }
     },

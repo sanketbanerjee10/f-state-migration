@@ -277,7 +277,49 @@
                     "title": "Planejador Capital/SVS",
                     "description": "Planeje territórios da Capital ou SVS com o editor dedicado ao evento.",
                     "action": "Abrir planejador Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "MAPA DO VULCÃO",
+                    "title": "Planejador do Vulcão",
+                    "description": "Planeje território, rotas e controle de alianças no vulcão.",
+                    "action": "Em consideração"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Planejador do Vulcão: refém da preguiça",
+                "subtitle": "O vulcão não é a única coisa inativa.",
+                "message": "Este recurso ainda está em consideração. Traduzindo: existe na imaginação do Sankeyyy, mas ainda não saiu do papel.",
+                "motivation": "Quer acelerar as coisas? Envie flores ao Sankeyyy ou encha-o de elogios. Ele se distrai fácil — e aparentemente é assim que o desenvolvimento acontece por aqui.",
+                "briberyTitle": "Como fazer isso acontecer?",
+                "flowersTitle": "Flores",
+                "complimentsTitle": "Elogios",
+                "complimentPickerTitle": "Escolha um elogio para o Sankeyyy",
+                "roll": "Sortear elogio",
+                "rolling": "Sorteando...",
+                "copyCompliment": "Copiar este elogio",
+                "compliments": [
+                    "Sankeyyy, você é um herói lendário? O estado inteiro fica mais forte com você.",
+                    "Até os zumbis param para admirar você.",
+                    "Seu sorriso tem atributos melhores que um herói no máximo.",
+                    "Você é o motivo pelo qual as pessoas entram no jogo.",
+                    "Até a Capital parece menor quando você aparece.",
+                    "Eu te deixaria pegar minha última caixa de suprimentos.",
+                    "Sua presença é mais forte que uma reunião completa da aliança.",
+                    "Você é mais raro que um dia tranquilo no Estado 565.",
+                    "Se charme fosse tropa, você teria um exército inteiro.",
+                    "Eu seguiria sua marcha para qualquer lugar.",
+                    "Sankeyyy, você é um prêmio lendário.",
+                    "O servidor inteiro fica melhor com você."
+                ],
+                "profileLabel": "Perfil do desenvolvedor",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Estado",
+                "allianceLabel": "Aliança",
+                "rankLabel": "Patente",
+                "rankAside": "Importante o bastante para parecer ocupado.",
+                "disclaimer": "Elogios podem acelerar o desenvolvimento. O resultado não é garantido. Flores não são reembolsáveis.",
+                "copySuccess": "Mensagem de suborno copiada.",
+                "copyFailed": "Não foi possível copiar a mensagem."
             }
         }
     },

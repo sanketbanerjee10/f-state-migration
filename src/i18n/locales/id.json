@@ -277,7 +277,49 @@
                     "title": "Perencana Capital/SVS",
                     "description": "Rencanakan wilayah Capital atau SVS dengan editor acara khusus.",
                     "action": "Buka Perencana Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "PETA GUNUNG BERAPI",
+                    "title": "Perencana Gunung Berapi",
+                    "description": "Rencanakan wilayah, rute, dan kendali aliansi gunung berapi.",
+                    "action": "Masih dipertimbangkan"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Perencana Gunung Berapi: Sementara Disandera oleh Kemalasan",
+                "subtitle": "Gunung berapi bukan satu-satunya yang sedang tidak aktif.",
+                "message": "Fitur ini masih dipertimbangkan. Artinya: hanya ada dalam imajinasi Sankeyyy, dan belum ada kemajuan.",
+                "motivation": "Ingin mempercepatnya? Kirim bunga atau pujian untuk Sankeyyy. Mudah sekali dia terdistraksi, dan sepertinya begitulah cara pengembangan di sini.",
+                "briberyTitle": "Bagaimana agar ini jadi?",
+                "flowersTitle": "Bunga",
+                "complimentsTitle": "Pujian",
+                "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
+                "roll": "Acak pujian",
+                "rolling": "Mengacak...",
+                "copyCompliment": "Salin pujian ini",
+                "compliments": [
+                    "Sankeyyy, apakah kau pahlawan legendaris? Seluruh negara bagian jadi kuat saat kau hadir.",
+                    "Zombi juga berhenti untuk mengagumimu.",
+                    "Senyummu punya statistik lebih baik dari pahlawan bintang penuh.",
+                    "Kau alasan orang mau kembali login.",
+                    "Bahkan Capital tampak biasa saat kau ada di sana.",
+                    "Aku rela memberimu kotak suplai terakhirku.",
+                    "Keberadaanmu lebih kuat dari rally penuh aliansi.",
+                    "Kau lebih langka dari hari damai di Negara Bagian 565.",
+                    "Jika pesona adalah pasukan, kau sudah memiliki pasukan penuh.",
+                    "Aku akan mengikuti march-mu ke mana saja.",
+                    "Sankeyyy, kau hadiah legendaris.",
+                    "Server terasa lebih hidup karena kau ada di sana."
+                ],
+                "profileLabel": "Profil pengembang",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Negara Bagian",
+                "allianceLabel": "Aliansi",
+                "rankLabel": "Peringkat",
+                "rankAside": "Terlihat cukup penting untuk tampak sibuk.",
+                "disclaimer": "Pujian dapat mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
+                "copySuccess": "Pesan sogokan disalin.",
+                "copyFailed": "Pesan sogokan tidak dapat disalin."
             }
         }
     },

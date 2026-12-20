@@ -277,7 +277,49 @@
                     "title": "Planificateur Capital/SVS",
                     "description": "Planifie le territoire Capital ou SVS avec l’éditeur dédié aux événements.",
                     "action": "Ouvrir le planificateur Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "CARTE DU VOLCAN",
+                    "title": "Planificateur du volcan",
+                    "description": "Planifiez le territoire, les itinéraires et le contrôle allié du volcan.",
+                    "action": "À l’étude"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Planificateur du volcan : retenu en otage par la paresse",
+                "subtitle": "Le volcan n’est pas le seul à être inactif.",
+                "message": "Cette fonctionnalité est encore à l’étude. Traduction : elle existe dans l’imagination de Sankeyyy, mais rien n’a encore bougé.",
+                "motivation": "Envie d’accélérer les choses ? Envoyez des fleurs à Sankeyyy ou couvrez-le de compliments. Il se laisse facilement distraire, et apparemment, c’est comme ça qu’on développe ici.",
+                "briberyTitle": "Comment faire avancer les choses ?",
+                "flowersTitle": "Fleurs",
+                "complimentsTitle": "Compliments",
+                "complimentPickerTitle": "Choisissez un compliment pour Sankeyyy",
+                "roll": "Tirer un compliment",
+                "rolling": "Tirage…",
+                "copyCompliment": "Copier ce compliment",
+                "compliments": [
+                    "Sankeyyy, es-tu un héros légendaire ? Tout l’État devient plus fort avec toi.",
+                    "Même les zombies s’arrêtent pour t’admirer.",
+                    "Ton sourire a de meilleures stats qu’un héros au maximum.",
+                    "Tu es la raison pour laquelle tout le monde se reconnecte.",
+                    "Même la Capital paraît moins impressionnante près de toi.",
+                    "Je te donnerais ma dernière caisse de ravitaillement, presque une demande en mariage ici.",
+                    "Ta présence est plus forte qu’un rallye complet.",
+                    "Tu es plus rare qu’une journée calme dans l’État 565.",
+                    "Si le charme était une unité, tu aurais une marche complète.",
+                    "Je suivrais ta marche partout.",
+                    "Sankeyyy, tu es une récompense légendaire.",
+                    "Le serveur est meilleur quand tu es là."
+                ],
+                "profileLabel": "Profil du développeur",
+                "developerName": "Sankeyyy",
+                "stateLabel": "État",
+                "allianceLabel": "Alliance",
+                "rankLabel": "Rang",
+                "rankAside": "Assez important pour avoir l’air occupé.",
+                "disclaimer": "Les compliments peuvent accélérer le développement. Résultat non garanti. Fleurs non remboursables.",
+                "copySuccess": "Message de pot-de-vin copié.",
+                "copyFailed": "Impossible de copier le message."
             }
         }
     },

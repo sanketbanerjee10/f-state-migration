@@ -277,7 +277,49 @@
                     "title": "Capital/SVS-Planer",
                     "description": "Plane Capital- oder SVS-Gebiete mit dem eigenen Karteneditor.",
                     "action": "Capital/SVS-Planer öffnen"
+                },
+                "volcano": {
+                    "eyebrow": "VULKAN-KARTE",
+                    "title": "Vulkan-Planer",
+                    "description": "Plane Vulkan-Gebiete, Routen und Allianzkontrolle.",
+                    "action": "In Prüfung"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Vulkan-Planer: Gerade von Faulheit festgehalten",
+                "subtitle": "Nicht nur der Vulkan ist gerade inaktiv.",
+                "message": "Diese Funktion wird noch geprüft. Übersetzt: Sie existiert in Sankeyys Vorstellung, aber noch ist nichts passiert.",
+                "motivation": "Du möchtest Tempo machen? Schick Sankeyyy Blumen oder überschütte ihn mit Komplimenten. Er lässt sich leicht ablenken – offenbar ist das hier die Dev-Methode.",
+                "briberyTitle": "Wie bringen wir das voran?",
+                "flowersTitle": "Blumen",
+                "complimentsTitle": "Komplimente",
+                "complimentPickerTitle": "Wähle ein Kompliment für Sankeyyy",
+                "roll": "Kompliment auslosen",
+                "rolling": "Wird ausgelost...",
+                "copyCompliment": "Kompliment kopieren",
+                "compliments": [
+                    "Sankeyyy, bist du ein legendärer Held? Der ganze Staat wird stärker, wenn du da bist.",
+                    "Die Zombies halten inne, um dich bewundernd anzusehen.",
+                    "Dein Lächeln hat bessere Werte als ein max. Held.",
+                    "Du bist der Grund, warum alle morgens einloggen.",
+                    "Auch die Capital wirkt neben dir unscheinbar.",
+                    "Ich würde dir meinen letzten Suplykasten geben – hier beinahe ein Heiratsantrag.",
+                    "Deine Präsenz ist stärker als ein voller Allianz-Rally.",
+                    "Du bist selten wie ein friedlicher Tag in Staat 565.",
+                    "Wenn Charme eine Truppe wäre, hättest du eine volle Marschkolonne.",
+                    "Ohne Teleport folge ich dir gern bis zum nächsten Marsch.",
+                    "Sankeyyy, du bist eine legendäre Belohnung.",
+                    "Der Server wirkt mit dir deutlich besser."
+                ],
+                "profileLabel": "Entwicklerprofil",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Staat",
+                "allianceLabel": "Allianz",
+                "rankLabel": "Rang",
+                "rankAside": "Offenbar wichtig genug, um beschäftigt auszusehen.",
+                "disclaimer": "Komplimente können die Entwicklung beschleunigen. Erfolg nicht garantiert. Blumen sind nicht erstattungsfähig.",
+                "copySuccess": "Bestechungsnachricht kopiert.",
+                "copyFailed": "Bestechungsnachricht konnte nicht kopiert werden."
             }
         }
     },

@@ -277,7 +277,49 @@
                     "title": "Lập kế hoạch Thủ đô/SVS",
                     "description": "Lập kế hoạch lãnh thổ Thủ đô hoặc SVS bằng trình chỉnh sửa sự kiện riêng.",
                     "action": "Mở công cụ Thủ đô/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "BẢN ĐỒ NÚI LỬA",
+                    "title": "Trình lập kế hoạch Núi lửa",
+                    "description": "Lập kế hoạch lãnh thổ, tuyến đường và quyền kiểm soát liên minh tại núi lửa.",
+                    "action": "Đang xem xét"
                 }
+            },
+            "volcanoDialog": {
+                "title": "🌋 Trình lập kế hoạch Núi lửa: Hiện đang bị lười biếng giữ làm con tin",
+                "subtitle": "Không chỉ núi lửa là đang im lìm.",
+                "message": "Tính năng này vẫn đang được xem xét. Nói dễ hiểu: nó chỉ tồn tại trong trí tưởng tượng của Sankeyyy, chưa có gì xảy ra.",
+                "motivation": "Muốn đẩy nhanh tiến độ? Gửi hoa hoặc tặng Sankeyyy những lời khen. Anh ấy dễ bị phân tâm, và có vẻ đây chính là cách phát triển ở đây.",
+                "briberyTitle": "Làm thế nào để nó thành hiện thực?",
+                "flowersTitle": "Hoa",
+                "complimentsTitle": "Lời khen",
+                "complimentPickerTitle": "Chọn lời khen dành cho Sankeyyy",
+                "roll": "Chọn ngẫu nhiên",
+                "rolling": "Đang chọn...",
+                "copyCompliment": "Sao chép lời khen",
+                "compliments": [
+                    "Sankeyyy, bạn có phải anh hùng huyền thoại không? Cả bang đều mạnh hơn khi có bạn.",
+                    "Ngay cả xác sống cũng dừng lại để ngắm bạn.",
+                    "Nụ cười của bạn còn mạnh hơn một anh hùng đã nâng cấp tối đa.",
+                    "Bạn chính là lý do mọi người mở game mỗi ngày.",
+                    "Ngay cả Thành Thủ Đô cũng kém nổi bật khi có bạn ở đó.",
+                    "Tôi sẽ nhường cho bạn rương tiếp tế cuối cùng.",
+                    "Sự hiện diện của bạn còn mạnh hơn cả cuộc rally đầy đủ.",
+                    "Bạn hiếm hơn một ngày yên bình ở Bang 565.",
+                    "Nếu sức hút là loại binh, bạn đã có cả một đội quân.",
+                    "Tôi sẽ theo bước tiến quân của bạn đi khắp nơi.",
+                    "Sankeyyy, bạn là vật phẩm huyền thoại.",
+                    "Máy chủ đẹp hơn hẳn khi có bạn."
+                ],
+                "profileLabel": "Hồ sơ nhà phát triển",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Bang",
+                "allianceLabel": "Liên minh",
+                "rankLabel": "Cấp bậc",
+                "rankAside": "Đủ quan trọng để trông như đang bận rộn.",
+                "disclaimer": "Lời khen có thể giúp phát triển nhanh hơn. Không bảo đảm kết quả. Hoa không được hoàn lại.",
+                "copySuccess": "Đã sao chép lời hối lộ.",
+                "copyFailed": "Không thể sao chép lời hối lộ."
             }
         }
     },
