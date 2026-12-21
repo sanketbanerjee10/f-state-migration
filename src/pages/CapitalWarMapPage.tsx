@@ -26,9 +26,13 @@ import {
   readTourStatus,
   writeTourStatus,
 } from '@/components/interactive-map/tutorial/tourStorage';
-import attackMapJson from '@/lib/attack_svs_map.json';
-import defenceMapJson from '@/lib/defence_svs_map.json';
-import { parseMapData, type MapExport } from '@/lib/interactiveMapData';
+import attackMapJson from '@/lib/maps/attack_svs_map.json';
+import defenceMapJson from '@/lib/maps/defence_svs_map.json';
+import {
+  fitMapCanvasToContent,
+  parseMapData,
+  type MapExport,
+} from '@/lib/interactiveMapData';
 import {
   acknowledgeCapitalMapDisclaimer,
   hasAcknowledgedCapitalMapDisclaimer,
@@ -51,37 +55,6 @@ import {
 import type { PersonalMapAlliance } from '@/lib/personalMapApi';
 import { getAssignableMapRegions, getCentralStructureAssignmentTargets } from '@/lib/mapStructureTargets';
 import { OfflineMapEditorPage, createInitialMapState } from './OfflineMapEditorPage';
-
-const MAP_CONTENT_PADDING = 4;
-
-function fitMapCanvasToContent(map: MapExport): MapExport {
-  const contentPoints = [
-    ...map.regions.flatMap(({ points }) => points),
-    ...map.cities.flatMap(({ x, y, width, height }) => [
-      { x: x - width / 2, y: y - height / 2 },
-      { x: x + width / 2, y: y + height / 2 },
-    ]),
-  ];
-  const minX = Math.min(...contentPoints.map(({ x }) => x)) - MAP_CONTENT_PADDING;
-  const minY = Math.min(...contentPoints.map(({ y }) => y)) - MAP_CONTENT_PADDING;
-  const maxX = Math.max(...contentPoints.map(({ x }) => x)) + MAP_CONTENT_PADDING;
-  const maxY = Math.max(...contentPoints.map(({ y }) => y)) + MAP_CONTENT_PADDING;
-
-  return {
-    ...map,
-    mapWidth: maxX - minX,
-    mapHeight: maxY - minY,
-    regions: map.regions.map((region) => ({
-      ...region,
-      points: region.points.map(({ x, y }) => ({ x: x - minX, y: y - minY })),
-    })),
-    cities: map.cities.map((city) => ({
-      ...city,
-      x: city.x - minX,
-      y: city.y - minY,
-    })),
-  };
-}
 
 const capitalWarAttackMap = fitMapCanvasToContent(parseMapData(attackMapJson, 'generic'));
 const capitalWarDefenceMap = parseMapData(defenceMapJson, 'generic');

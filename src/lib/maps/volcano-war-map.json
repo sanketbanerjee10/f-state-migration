@@ -1,0 +1,708 @@
+{
+  "version": 1,
+  "mapWidth": 1412,
+  "mapHeight": 1114,
+  "meta": {
+    "source": {
+      "image": "1797841775357_image.png",
+      "imageSizePx": {
+        "width": 400,
+        "height": 263
+      }
+    },
+    "frame": {
+      "description": "Full outer hexagon placed on a 1412x1114 canvas. The screenshot crops the outer corners and top/bottom edges, so those are reconstructed.",
+      "originPx": {
+        "x": 0,
+        "y": 0
+      },
+      "sizePx": {
+        "width": 1412,
+        "height": 1114
+      },
+      "aspectRatio": 1.2675
+    },
+    "coordinateSystem": {
+      "origin": "top-left",
+      "yAxis": "down",
+      "range": "x 0..1412, y 0..1114",
+      "toPixel": "px.x = x ; px.y = y",
+      "note": "Canvas units. Screenshot pixel = ((x - 707) / 2.6192 + 197.69, (y - 551) / 2.6192 + 133.00). touchesMapEdge means the region lies on the outer hexagon."
+    },
+    "regionGeometry": {
+      "method": "Central hexagon, a middle band split into 3 regions, and an outer band split into 6. Region numbers follow the labels on the source image. Shared borders use identical vertices.",
+      "partitionAreaCheck": 595841.0,
+      "expectedArea": 595841.01,
+      "simplificationTolerancePx": 0,
+      "borderConfidenceMeaning": "1.0: fitted to visible border lines. 0.9: outer edge partly reconstructed because the screenshot is cropped."
+    },
+    "terrain": {
+      "complete": false,
+      "note": "No terrain - this file contains region borders and central structures only."
+    }
+  },
+  "alliances": [],
+  "regions": [
+    {
+      "id": "region-001",
+      "name": "Capital",
+      "level": 7,
+      "points": [
+        {
+          "x": 626.46,
+          "y": 443.61
+        },
+        {
+          "x": 787.54,
+          "y": 443.61
+        },
+        {
+          "x": 866.93,
+          "y": 551.0
+        },
+        {
+          "x": 787.54,
+          "y": 658.39
+        },
+        {
+          "x": 626.46,
+          "y": 658.39
+        },
+        {
+          "x": 547.07,
+          "y": 551.0
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-001",
+      "centroid": {
+        "x": 707.0,
+        "y": 551.0
+      },
+      "bounds": {
+        "minX": 547.07,
+        "minY": 443.61,
+        "maxX": 866.93,
+        "maxY": 658.39
+      },
+      "area": 51648.15,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-002",
+        "region-003",
+        "region-004"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-002",
+      "name": "Region 2",
+      "level": 1,
+      "points": [
+        {
+          "x": 355.94,
+          "y": 551.0
+        },
+        {
+          "x": 530.21,
+          "y": 315.27
+        },
+        {
+          "x": 883.79,
+          "y": 315.27
+        },
+        {
+          "x": 787.54,
+          "y": 443.61
+        },
+        {
+          "x": 626.46,
+          "y": 443.61
+        },
+        {
+          "x": 547.07,
+          "y": 551.0
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-002",
+      "centroid": {
+        "x": 606.84,
+        "y": 416.17
+      },
+      "bounds": {
+        "minX": 355.94,
+        "minY": 315.27,
+        "maxX": 883.79,
+        "maxY": 551.0
+      },
+      "area": 65815.87,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-003",
+        "region-004",
+        "region-005",
+        "region-006"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-003",
+      "name": "Region 3",
+      "level": 1,
+      "points": [
+        {
+          "x": 883.79,
+          "y": 786.73
+        },
+        {
+          "x": 530.21,
+          "y": 786.73
+        },
+        {
+          "x": 355.94,
+          "y": 551.0
+        },
+        {
+          "x": 547.07,
+          "y": 551.0
+        },
+        {
+          "x": 626.46,
+          "y": 658.39
+        },
+        {
+          "x": 787.54,
+          "y": 658.39
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-003",
+      "centroid": {
+        "x": 606.84,
+        "y": 685.83
+      },
+      "bounds": {
+        "minX": 355.94,
+        "minY": 551.0,
+        "maxX": 883.79,
+        "maxY": 786.73
+      },
+      "area": 65815.87,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-002",
+        "region-004",
+        "region-007",
+        "region-008"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-004",
+      "name": "Region 4",
+      "level": 1,
+      "points": [
+        {
+          "x": 883.79,
+          "y": 315.27
+        },
+        {
+          "x": 1058.06,
+          "y": 551.0
+        },
+        {
+          "x": 883.79,
+          "y": 786.73
+        },
+        {
+          "x": 787.54,
+          "y": 658.39
+        },
+        {
+          "x": 866.93,
+          "y": 551.0
+        },
+        {
+          "x": 787.54,
+          "y": 443.61
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-004",
+      "centroid": {
+        "x": 908.04,
+        "y": 551.0
+      },
+      "bounds": {
+        "minX": 787.54,
+        "minY": 315.27,
+        "maxX": 1058.06,
+        "maxY": 786.73
+      },
+      "area": 65580.28,
+      "touchesMapEdge": false,
+      "neighbors": [
+        "region-001",
+        "region-002",
+        "region-003",
+        "region-009",
+        "region-010"
+      ],
+      "borderConfidence": 1.0,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-005",
+      "name": "Region 5",
+      "level": 1,
+      "points": [
+        {
+          "x": 433.44,
+          "y": 186.25
+        },
+        {
+          "x": 980.56,
+          "y": 186.25
+        },
+        {
+          "x": 883.79,
+          "y": 315.27
+        },
+        {
+          "x": 530.21,
+          "y": 315.27
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-005",
+      "centroid": {
+        "x": 707.0,
+        "y": 246.14
+      },
+      "bounds": {
+        "minX": 433.44,
+        "minY": 186.25,
+        "maxX": 980.56,
+        "maxY": 315.27
+      },
+      "area": 58104.16,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-002",
+        "region-006",
+        "region-010"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-006",
+      "name": "Region 6",
+      "level": 1,
+      "points": [
+        {
+          "x": 163.78,
+          "y": 551.0
+        },
+        {
+          "x": 433.44,
+          "y": 186.25
+        },
+        {
+          "x": 530.21,
+          "y": 315.27
+        },
+        {
+          "x": 355.94,
+          "y": 551.0
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-006",
+      "centroid": {
+        "x": 365.67,
+        "y": 398.57
+      },
+      "bounds": {
+        "minX": 163.78,
+        "minY": 186.25,
+        "maxX": 530.21,
+        "maxY": 551.0
+      },
+      "area": 57693.13,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-002",
+        "region-005",
+        "region-007"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-007",
+      "name": "Region 7",
+      "level": 1,
+      "points": [
+        {
+          "x": 433.44,
+          "y": 915.75
+        },
+        {
+          "x": 163.78,
+          "y": 551.0
+        },
+        {
+          "x": 355.94,
+          "y": 551.0
+        },
+        {
+          "x": 530.21,
+          "y": 786.73
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-007",
+      "centroid": {
+        "x": 365.67,
+        "y": 703.43
+      },
+      "bounds": {
+        "minX": 163.78,
+        "minY": 551.0,
+        "maxX": 530.21,
+        "maxY": 915.75
+      },
+      "area": 57693.13,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-003",
+        "region-006",
+        "region-008"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-008",
+      "name": "Region 8",
+      "level": 1,
+      "points": [
+        {
+          "x": 980.56,
+          "y": 915.75
+        },
+        {
+          "x": 433.44,
+          "y": 915.75
+        },
+        {
+          "x": 530.21,
+          "y": 786.73
+        },
+        {
+          "x": 883.79,
+          "y": 786.73
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-008",
+      "centroid": {
+        "x": 707.0,
+        "y": 855.86
+      },
+      "bounds": {
+        "minX": 433.44,
+        "minY": 786.73,
+        "maxX": 980.56,
+        "maxY": 915.75
+      },
+      "area": 58104.16,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-003",
+        "region-007",
+        "region-009"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-009",
+      "name": "Region 9",
+      "level": 1,
+      "points": [
+        {
+          "x": 1250.22,
+          "y": 551.0
+        },
+        {
+          "x": 980.56,
+          "y": 915.75
+        },
+        {
+          "x": 883.79,
+          "y": 786.73
+        },
+        {
+          "x": 1058.06,
+          "y": 551.0
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-009",
+      "centroid": {
+        "x": 1048.33,
+        "y": 703.43
+      },
+      "bounds": {
+        "minX": 883.79,
+        "minY": 551.0,
+        "maxX": 1250.22,
+        "maxY": 915.75
+      },
+      "area": 57693.13,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-004",
+        "region-008",
+        "region-010"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    },
+    {
+      "id": "region-010",
+      "name": "Region 10",
+      "level": 1,
+      "points": [
+        {
+          "x": 980.56,
+          "y": 186.25
+        },
+        {
+          "x": 1250.22,
+          "y": 551.0
+        },
+        {
+          "x": 1058.06,
+          "y": 551.0
+        },
+        {
+          "x": 883.79,
+          "y": 315.27
+        }
+      ],
+      "allianceId": null,
+      "visible": true,
+      "cityId": "city-010",
+      "centroid": {
+        "x": 1048.33,
+        "y": 398.57
+      },
+      "bounds": {
+        "minX": 883.79,
+        "minY": 186.25,
+        "maxX": 1250.22,
+        "maxY": 551.0
+      },
+      "area": 57693.13,
+      "touchesMapEdge": true,
+      "neighbors": [
+        "region-004",
+        "region-005",
+        "region-009"
+      ],
+      "borderConfidence": 0.9,
+      "tradeHubIds": []
+    }
+  ],
+  "cities": [
+    {
+      "id": "city-001",
+      "name": "Capital",
+      "type": "capital",
+      "level": 7,
+      "x": 706.5,
+      "y": 552.3,
+      "width": 118,
+      "height": 118,
+      "allianceId": null,
+      "regionId": "region-001",
+      "representation": "circle",
+      "pixel": {
+        "x": 706.5,
+        "y": 552.3
+      }
+    },
+    {
+      "id": "city-002",
+      "name": "Stronghold 1",
+      "type": "stronghold",
+      "level": 1,
+      "x": 578.2,
+      "y": 396.5,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-002",
+      "representation": "circle",
+      "pixel": {
+        "x": 578.2,
+        "y": 396.5
+      }
+    },
+    {
+      "id": "city-003",
+      "name": "Stronghold 2",
+      "type": "stronghold",
+      "level": 1,
+      "x": 574.2,
+      "y": 712.1,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-003",
+      "representation": "circle",
+      "pixel": {
+        "x": 574.2,
+        "y": 712.1
+      }
+    },
+    {
+      "id": "city-004",
+      "name": "Stronghold 3",
+      "type": "stronghold",
+      "level": 1,
+      "x": 934.4,
+      "y": 549.7,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-004",
+      "representation": "circle",
+      "pixel": {
+        "x": 934.4,
+        "y": 549.7
+      }
+    },
+    {
+      "id": "city-005",
+      "name": "Outpost 1",
+      "type": "outpost",
+      "level": 1,
+      "x": 697.3,
+      "y": 251.1,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-005",
+      "representation": "circle",
+      "pixel": {
+        "x": 697.3,
+        "y": 251.1
+      }
+    },
+    {
+      "id": "city-006",
+      "name": "Outpost 2",
+      "type": "outpost",
+      "level": 1,
+      "x": 369.9,
+      "y": 393.8,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-006",
+      "representation": "circle",
+      "pixel": {
+        "x": 369.9,
+        "y": 393.8
+      }
+    },
+    {
+      "id": "city-007",
+      "name": "Outpost 3",
+      "type": "outpost",
+      "level": 1,
+      "x": 368.6,
+      "y": 706.8,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-007",
+      "representation": "circle",
+      "pixel": {
+        "x": 368.6,
+        "y": 706.8
+      }
+    },
+    {
+      "id": "city-008",
+      "name": "Outpost 4",
+      "type": "outpost",
+      "level": 1,
+      "x": 703.9,
+      "y": 841.7,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-008",
+      "representation": "circle",
+      "pixel": {
+        "x": 703.9,
+        "y": 841.7
+      }
+    },
+    {
+      "id": "city-009",
+      "name": "Outpost 5",
+      "type": "outpost",
+      "level": 1,
+      "x": 1048.3,
+      "y": 699.0,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-009",
+      "representation": "circle",
+      "pixel": {
+        "x": 1048.3,
+        "y": 699.0
+      }
+    },
+    {
+      "id": "city-010",
+      "name": "Outpost 6",
+      "type": "outpost",
+      "level": 1,
+      "x": 1044.4,
+      "y": 393.8,
+      "width": 72,
+      "height": 72,
+      "allianceId": null,
+      "regionId": "region-010",
+      "representation": "circle",
+      "pixel": {
+        "x": 1044.4,
+        "y": 393.8
+      }
+    }
+  ],
+  "terrain": []
+}

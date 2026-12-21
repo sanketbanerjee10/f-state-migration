@@ -537,13 +537,20 @@
                     "eyebrow": "VOLCANO MAP",
                     "title": "Volcano Planner",
                     "description": "Plan volcano territory, routes, and alliance control.",
+                    "action": "Under consideration",
+                    "editorAction": "Open Volcano Map Editor"
+                },
+                "canyonClash": {
+                    "eyebrow": "CANYON CLASH MAP",
+                    "title": "Canyon Clash",
+                    "description": "Plan Canyon Clash routes and territory with your alliance.",
                     "action": "Under consideration"
                 }
             },
-            "volcanoDialog": {
-                "title": "🌋 Volcano Planner:\nCurrently Held Hostage by Laziness",
-                "subtitle": "The volcano isn't the only thing that's inactive.",
-                "message": "This feature is still under consideration. Translation: it exists in Sankeyyy's imagination, but nothing is happening yet.",
+            "canyonClashDialog": {
+                "title": "🏜️ Canyon Clash Map:\nCurrently Held Hostage by Laziness",
+                "subtitle": "The canyon is ready; its map editor isn't.",
+                "message": "The Canyon Clash map is still under consideration. Translation: it exists in Sankeyyy's imagination, but nothing is happening yet.",
                 "motivation": "Want to speed things up? Send Sankeyyy flowers or shower him with compliments. He's easily distracted, and apparently, that's how development works around here.",
                 "briberyTitle": "How to make this happen?",
                 "flowersTitle": "Flowers",

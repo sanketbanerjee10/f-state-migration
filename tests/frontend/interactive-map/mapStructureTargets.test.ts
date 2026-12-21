@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import svsMapJson from '@/lib/attack_svs_map.json';
-import defenceSvsMapJson from '@/lib/defence_svs_map.json';
+import svsMapJson from '@/lib/maps/attack_svs_map.json';
+import defenceSvsMapJson from '@/lib/maps/defence_svs_map.json';
 import { parseMapData } from '@/lib/interactiveMapData';
 import {
   getAssignableMapRegions,
@@ -110,5 +110,14 @@ describe('central structure assignment targets', () => {
       'structure-city-002',
       structureRegionIds,
     )).toEqual(['structure-city-002']);
+  });
+
+  it('limits assignment selection to one region when multi-region assignment is disabled', () => {
+    expect(getStructureAwareRegionSelection(
+      ['region-001', 'region-002'],
+      'region-003',
+      new Set(),
+      false,
+    )).toEqual(['region-003']);
   });
 });

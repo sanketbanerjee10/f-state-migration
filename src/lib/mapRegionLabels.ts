@@ -184,6 +184,113 @@ function pointInPolygon(point: Point, polygon: Point[]): boolean {
   return inside;
 }
 
+function distanceToSegment(point: Point, start: Point, end: Point): number {
+  const deltaX = end.x - start.x;
+  const deltaY = end.y - start.y;
+  const lengthSquared = deltaX * deltaX + deltaY * deltaY;
+  const projection = lengthSquared
+    ? Math.max(0, Math.min(1, ((point.x - start.x) * deltaX + (point.y - start.y) * deltaY) / lengthSquared))
+    : 0;
+  return Math.hypot(
+    point.x - (start.x + projection * deltaX),
+    point.y - (start.y + projection * deltaY),
+  );
+}
+
+function getBoundaryClearance(point: Point, segments: { start: Point; end: Point }[]): number {
+  return Math.min(...segments.map(({ start, end }) => distanceToSegment(point, start, end)));
+}
+
+export function getMostInteriorPoint(points: Point[]): Point {
+  const fallback = getPolygonAreaAndCentroid(points).center;
+  if (points.length < 3) return fallback;
+
+  const minX = Math.min(...points.map(({ x }) => x));
+  const maxX = Math.max(...points.map(({ x }) => x));
+  const minY = Math.min(...points.map(({ y }) => y));
+  const maxY = Math.max(...points.map(({ y }) => y));
+  const boundarySegments = points.map((start, index) => ({
+    start,
+    end: points[(index + 1) % points.length],
+  }));
+  const sampleCount = 36;
+  let bestPoint: Point | null = null;
+  let bestClearance = -1;
+  const consider = (candidate: Point) => {
+    if (!pointInPolygon(candidate, points)) return;
+    const clearance = getBoundaryClearance(candidate, boundarySegments);
+    if (clearance > bestClearance) {
+      bestPoint = candidate;
+      bestClearance = clearance;
+    }
+  };
+
+  consider(fallback);
+  for (let xIndex = 0; xIndex < sampleCount; xIndex += 1) {
+    for (let yIndex = 0; yIndex < sampleCount; yIndex += 1) {
+      consider({
+        x: minX + ((xIndex + 0.5) / sampleCount) * (maxX - minX),
+        y: minY + ((yIndex + 0.5) / sampleCount) * (maxY - minY),
+      });
+    }
+  }
+  return bestPoint ?? fallback;
+}
+
+export function getAllianceGroupLabelCenter(
+  group: RegionAllianceLabelGroup,
+  regions: Region[],
+  boundarySegments: { start: Point; end: Point }[],
+  obstacles: Array<{ point: Point; radius: number }>,
+): Point {
+  if (!obstacles.length || !boundarySegments.length) return group.center;
+  const groupRegions = regions.filter(({ id }) => group.regionIds.includes(id));
+  if (!groupRegions.length) return group.center;
+
+  const groupPoints = groupRegions.flatMap(({ points }) => points);
+  const minX = Math.min(...groupPoints.map(({ x }) => x));
+  const maxX = Math.max(...groupPoints.map(({ x }) => x));
+  const minY = Math.min(...groupPoints.map(({ y }) => y));
+  const maxY = Math.max(...groupPoints.map(({ y }) => y));
+  let bestInterior: Point | null = null;
+  let bestAny: Point | null = null;
+  let bestInteriorDistance = Number.POSITIVE_INFINITY;
+  let bestAnyDistance = Number.POSITIVE_INFINITY;
+  const consider = (candidate: Point) => {
+    if (!groupRegions.some(({ points }) => pointInPolygon(candidate, points))) return;
+    const centerDistance = Math.hypot(
+      candidate.x - group.center.x,
+      candidate.y - group.center.y,
+    );
+    const structureClearance = Math.min(...obstacles.map(({ point, radius }) =>
+      Math.hypot(candidate.x - point.x, candidate.y - point.y) - radius));
+    if (centerDistance < bestAnyDistance) {
+      bestAny = candidate;
+      bestAnyDistance = centerDistance;
+    }
+    if (
+      getBoundaryClearance(candidate, boundarySegments) >= 20
+      && structureClearance >= 20
+      && centerDistance < bestInteriorDistance
+    ) {
+      bestInterior = candidate;
+      bestInteriorDistance = centerDistance;
+    }
+  };
+
+  consider(group.center);
+  const sampleCount = 36;
+  for (let xIndex = 0; xIndex < sampleCount; xIndex += 1) {
+    for (let yIndex = 0; yIndex < sampleCount; yIndex += 1) {
+      consider({
+        x: minX + ((xIndex + 0.5) / sampleCount) * (maxX - minX),
+        y: minY + ((yIndex + 0.5) / sampleCount) * (maxY - minY),
+      });
+    }
+  }
+  return bestInterior ?? bestAny ?? group.center;
+}
+
 function findNearestInteriorPoint(target: Point, regions: Region[]): Point {
   let nearest: Point | null = null;
   let nearestDistance = Number.POSITIVE_INFINITY;

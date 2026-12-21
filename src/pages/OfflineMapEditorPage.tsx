@@ -51,6 +51,7 @@ interface OfflineMapEditorPageProps {
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
   assignmentPopupGap?: number;
+  allowMultiRegionAssignment?: boolean;
   showResetAssignments?: boolean;
   showImageDownload?: boolean;
   includeImageLegend?: boolean;
@@ -162,6 +163,7 @@ export function OfflineMapEditorPage({
   showAllianceOverlays = true,
   showCursorCoordinates = true,
   assignmentPopupGap = 12,
+  allowMultiRegionAssignment = true,
   showResetAssignments = false,
   showImageDownload = false,
   includeImageLegend = true,
@@ -614,6 +616,7 @@ export function OfflineMapEditorPage({
         showAllianceOverlays={showAllianceOverlays}
         showCursorCoordinates={showCursorCoordinates}
         assignmentPopupGap={assignmentPopupGap}
+        allowMultiRegionAssignment={allowMultiRegionAssignment}
         localOnly
         localDraftDirty={localDraftDirty}
         showMapModes={false}

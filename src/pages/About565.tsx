@@ -1,5 +1,4 @@
 
-import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
@@ -16,6 +15,7 @@ import {
   Flag,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { SiteFooter } from '../components/SiteFooter';
 
 const achievements = [
   {
@@ -262,44 +262,7 @@ export function About565() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer
-        className="footer-note about-footer"
-        style={{ fontSize: '0.78rem' }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            flexWrap: 'wrap',
-          }}
-        >
-          <span>{t('pages.about565.portal')}</span>
-          <span>·</span>
-          <Link href="/apply" className="about-inline-link">
-            {t('pages.about565.application')}
-          </Link>
-          <span>·</span>
-          <Link href="/apply" className="about-inline-link">
-            Migration
-          </Link>
-          <span>·</span>
-          <Link href="/about" className="about-inline-link">
-            About us
-          </Link>
-          <span>·</span>
-          <Link href="/game" className="about-inline-link">
-            Play the game
-          </Link>
-          <span>·</span>
-          <Link href="/map/city/editor" className="about-inline-link">
-            Map editor
-          </Link>
-        </div>
-
-        <span>{t('pages.about565.credit')}</span>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

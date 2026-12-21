@@ -1,4 +1,20 @@
-import mapJson from './alliance-map.json';
+import mapJson from './maps/alliance-map.json';
+
+export const VOLCANO_STRUCTURE_TYPES = [
+  'volcano',
+  'energy-tower',
+  'lava-furnace',
+  'radiation-warehouse',
+  'lava-pool',
+] as const;
+
+export type VolcanoStructureType = typeof VOLCANO_STRUCTURE_TYPES[number];
+
+const volcanoStructureTypeSet: ReadonlySet<string> = new Set(VOLCANO_STRUCTURE_TYPES);
+
+export function isVolcanoStructureType(type: CityType): type is VolcanoStructureType {
+  return volcanoStructureTypeSet.has(type);
+}
 
 export type CityType =
   | 'small-town'
@@ -8,7 +24,8 @@ export type CityType =
   | 'mega-city'
   | 'trade-hub'
   | 'capital'
-  | 'turret';
+  | 'turret'
+  | VolcanoStructureType;
 
 export interface Alliance {
   id: string;
@@ -56,6 +73,37 @@ export interface MapExport {
   terrain?: unknown;
 }
 
+const MAP_CONTENT_PADDING = 4;
+
+export function fitMapCanvasToContent(map: MapExport): MapExport {
+  const contentPoints = [
+    ...map.regions.flatMap(({ points }) => points),
+    ...map.cities.flatMap(({ x, y, width, height }) => [
+      { x: x - width / 2, y: y - height / 2 },
+      { x: x + width / 2, y: y + height / 2 },
+    ]),
+  ];
+  const minX = Math.min(...contentPoints.map(({ x }) => x)) - MAP_CONTENT_PADDING;
+  const minY = Math.min(...contentPoints.map(({ y }) => y)) - MAP_CONTENT_PADDING;
+  const maxX = Math.max(...contentPoints.map(({ x }) => x)) + MAP_CONTENT_PADDING;
+  const maxY = Math.max(...contentPoints.map(({ y }) => y)) + MAP_CONTENT_PADDING;
+
+  return {
+    ...map,
+    mapWidth: maxX - minX,
+    mapHeight: maxY - minY,
+    regions: map.regions.map((region) => ({
+      ...region,
+      points: region.points.map(({ x, y }) => ({ x: x - minX, y: y - minY })),
+    })),
+    cities: map.cities.map((city) => ({
+      ...city,
+      x: city.x - minX,
+      y: city.y - minY,
+    })),
+  };
+}
+
 export type MapValidationProfile = 'city' | 'generic';
 
 export const MAP_WIDTH = 1080;
@@ -72,6 +120,7 @@ const VALID_CITY_TYPES: CityType[] = [
   'trade-hub',
   'capital',
   'turret',
+  ...VOLCANO_STRUCTURE_TYPES,
 ];
 const LEVEL_TYPES: Record<number, CityType[]> = {
   1: ['small-town', 'trade-hub'],

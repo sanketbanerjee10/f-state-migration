@@ -4691,6 +4691,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   padding-bottom: 32px;
 }
 
+.about565 > .site-footer {
+  margin-top: 30px;
+}
+
 .about565 * {
   box-sizing: border-box;
 }
@@ -4954,20 +4958,6 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   line-height: 1.8;
   max-width: 650px;
   margin: 0 auto;
-}
-
-.about-inline-link {
-  color: var(--about-accent);
-  text-decoration: none;
-}
-
-.about-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
 }
 
 .manual-member-error {
@@ -6233,7 +6223,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-planner-card-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
   max-width: none;
 }
@@ -6251,6 +6241,32 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   background: rgba(20, 32, 48, 0.43);
 }
 
+.map-planner-card-grid .map-planner-city {
+  border-color: rgba(115, 193, 159, 0.22);
+}
+
+.map-planner-card-grid .map-planner-city:hover {
+  border-color: rgba(115, 193, 159, 0.62);
+}
+
+.map-planner-city .welcome-card-icon,
+.map-planner-city .welcome-card-action {
+  color: #9ed5c1;
+}
+
+.map-planner-city .welcome-card-icon {
+  border-color: rgba(115, 193, 159, 0.22);
+  background: rgba(80, 157, 125, 0.14);
+}
+
+.map-planner-card-grid .map-planner-capital {
+  border-color: rgba(228, 199, 140, 0.22);
+}
+
+.map-planner-card-grid .map-planner-capital:hover {
+  border-color: rgba(228, 199, 140, 0.62);
+}
+
 .map-planner-capital .welcome-card-icon,
 .map-planner-capital .welcome-card-action {
   color: #e4c78c;
@@ -6263,15 +6279,25 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-planner-volcano .welcome-card-icon,
 .map-planner-volcano .welcome-card-action {
-  color: #e99a72;
+  color: #c9a9ff;
 }
 
 .map-planner-volcano .welcome-card-icon {
-  border-color: rgba(233, 154, 114, 0.22);
-  background: rgba(184, 84, 48, 0.14);
+  border-color: rgba(151, 105, 226, 0.38);
+  background: rgba(103, 42, 208, 0.16);
 }
 
-.map-planner-card-grid .map-planner-volcano.is-unavailable {
+.map-planner-canyon-clash .welcome-card-icon,
+.map-planner-canyon-clash .welcome-card-action {
+  color: #f0b37e;
+}
+
+.map-planner-canyon-clash .welcome-card-icon {
+  border-color: rgba(218, 129, 66, 0.38);
+  background: rgba(160, 76, 29, 0.16);
+}
+
+.map-planner-card-grid .is-unavailable {
   align-items: stretch;
   color: inherit;
   font: inherit;
@@ -6281,13 +6307,13 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   filter: saturate(0.65);
 }
 
-.map-planner-card-grid .map-planner-volcano.is-unavailable:hover {
+.map-planner-card-grid .is-unavailable:hover {
   transform: none;
-  border-color: rgba(233, 154, 114, 0.35);
+  border-color: rgba(218, 129, 66, 0.7);
 }
 
-.map-planner-card-grid .map-planner-volcano.is-unavailable:focus-visible {
-  outline: 2px solid #e99a72;
+.map-planner-card-grid .is-unavailable:focus-visible {
+  outline: 2px solid #f0b37e;
   outline-offset: 3px;
 }
 
@@ -6297,9 +6323,9 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   max-height: min(88dvh, 780px);
   gap: 12px;
   padding: 24px;
-  border-color: rgba(103, 42, 208, 0.48);
+  border-color: rgba(218, 129, 66, 0.48);
   color: #f0edf5;
-  background: #111019;
+  background: #17120f;
 }
 
 .map-volcano-header {
@@ -6315,14 +6341,14 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-volcano-title {
-  color: #f4efff;
+  color: #fff1e5;
   font-size: 18px;
   line-height: 1.25;
   white-space: pre-line;
 }
 
 .map-volcano-subtitle {
-  color: #c7b5e5;
+  color: #e0b28f;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -6347,7 +6373,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-volcano-bribery h3 {
   margin: 0;
-  color: #e7dcf8;
+  color: #f2d4b8;
   font-size: 14px;
   font-weight: 650;
 }
@@ -6364,7 +6390,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   align-items: flex-start;
   gap: 9px;
   padding: 10px;
-  border: 1px solid rgba(155, 130, 185, 0.18);
+  border: 1px solid rgba(218, 160, 119, 0.18);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.025);
 }
@@ -6377,7 +6403,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .map-volcano-bribery-option strong {
   display: block;
   margin-bottom: 3px;
-  color: #e9e1f4;
+  color: #f4e3d4;
   font-size: 14px;
 }
 
@@ -6397,12 +6423,12 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-volcano-compliment-heading h3 {
   margin: 0;
-  color: #e7dcf8;
+  color: #f2d4b8;
   font-size: 14px;
   font-weight: 650;
 }
 
-.map-volcano-roll {
+.button.button-secondary.map-volcano-roll {
   display: grid;
   width: 32px;
   height: 32px;
@@ -6410,13 +6436,19 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   min-height: 32px;
   place-items: center;
   padding: 0;
-  border-color: rgba(151, 105, 226, 0.38);
-  color: #d7c3f6;
+  border-color: rgba(218, 129, 66, 0.38);
+  color: #f0b37e;
+  background: rgba(160, 76, 29, 0.16);
 }
 
-.map-volcano-roll:hover {
-  border-color: rgba(151, 105, 226, 0.7);
-  background: rgba(103, 42, 208, 0.12);
+.button.button-secondary.map-volcano-roll:hover:not(:disabled) {
+  border-color: rgba(218, 129, 66, 0.7);
+  background: rgba(160, 76, 29, 0.24);
+}
+
+.button.button-secondary.map-volcano-roll:focus-visible {
+  outline: 2px solid #f0b37e;
+  outline-offset: 2px;
 }
 
 .map-volcano-compliment-display {
@@ -6427,10 +6459,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid rgba(103, 42, 208, 0.32);
+  border: 1px solid rgba(218, 129, 66, 0.32);
   border-radius: 8px;
   color: inherit;
-  background: rgba(103, 42, 208, 0.07);
+  background: rgba(160, 76, 29, 0.07);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -6439,29 +6471,29 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-volcano-compliment-display span {
   flex: 1 1 auto;
-  color: #e1d6f1;
+  color: #ead1bc;
   font-size: 14px;
   line-height: 1.5;
 }
 
 .map-volcano-compliment-display svg {
   flex: 0 0 auto;
-  color: #c9a9ff;
+  color: #f0b37e;
 }
 
 .map-volcano-compliment-display:hover:not(:disabled) {
-  border-color: rgba(151, 105, 226, 0.65);
-  background: rgba(103, 42, 208, 0.12);
+  border-color: rgba(218, 129, 66, 0.65);
+  background: rgba(160, 76, 29, 0.12);
 }
 
 .map-volcano-compliment-display.is-rolling {
-  border-color: rgba(151, 105, 226, 0.7);
+  border-color: rgba(218, 129, 66, 0.7);
   animation: map-volcano-roll-pulse 220ms ease-in-out infinite alternate;
 }
 
 @keyframes map-volcano-roll-pulse {
   to {
-    background-color: rgba(103, 42, 208, 0.16);
+    background-color: rgba(160, 76, 29, 0.16);
   }
 }
 
@@ -6471,9 +6503,9 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   align-items: center;
   gap: 3px 9px;
   padding: 9px 10px;
-  border: 1px solid rgba(103, 42, 208, 0.28);
+  border: 1px solid rgba(218, 129, 66, 0.28);
   border-radius: 8px;
-  background: rgba(103, 42, 208, 0.07);
+  background: rgba(160, 76, 29, 0.07);
 }
 
 .map-volcano-profile-avatar {
@@ -6482,10 +6514,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   height: 30px;
   grid-row: span 2;
   place-items: center;
-  border: 1px solid rgba(175, 137, 236, 0.4);
+  border: 1px solid rgba(218, 160, 119, 0.4);
   border-radius: 50%;
-  color: #e4d4ff;
-  background: rgba(103, 42, 208, 0.24);
+  color: #f8dfc7;
+  background: rgba(160, 76, 29, 0.24);
   font-size: 14px;
   font-weight: 700;
 }
@@ -6498,7 +6530,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-volcano-profile-main strong {
-  color: #f0e9fb;
+  color: #f5e8dc;
   font-size: 13px;
 }
 
@@ -6516,7 +6548,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 }
 
 .map-volcano-profile-details strong {
-  color: #ded0f4;
+  color: #ead1bc;
   font-weight: 600;
 }
 
@@ -6915,6 +6947,12 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 @media (min-width: 761px) and (max-width: 900px) {
   .welcome-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .map-planner-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

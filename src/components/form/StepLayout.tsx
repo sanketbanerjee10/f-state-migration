@@ -8,6 +8,7 @@ import { useApplicationDraft } from '../../hooks/useApplicationDraft';
 import { Modal } from '../Dialogs';
 import { getTrackedApplications, TrackedApplicationMeta } from '../../lib/trackedApplications'
 import { useTranslation } from 'react-i18next';
+import { SiteFooter } from '../SiteFooter';
 
 export interface StepLayoutProps {
   children: ReactNode;
@@ -166,26 +167,7 @@ export function StepLayout({
         </p>
       </form>
 
-      <footer className="footer-note">
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
-          <Link href="/apply" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Migration
-          </Link>
-          <span>·</span>
-          <Link href="/about" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            {t('common.navigation.about')}
-          </Link>
-          <span>·</span>
-          <Link href="/game" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Play the game
-          </Link>
-          <span>·</span>
-          <Link href="/map/city/editor" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Map editor
-          </Link>
-        </div>
-        <div style={{ textAlign: 'center' }}>{t('wizard.layout.credit')}</div>
-      </footer>
+      <SiteFooter />
 
       {ocrAccuracyNoticeOpen && (
         <Modal

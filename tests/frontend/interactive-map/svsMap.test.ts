@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import attackMapJson from '@/lib/attack_svs_map.json';
-import defenceMapJson from '@/lib/defence_svs_map.json';
+import attackMapJson from '@/lib/maps/attack_svs_map.json';
+import defenceMapJson from '@/lib/maps/defence_svs_map.json';
 import { parseMapData } from '@/lib/interactiveMapData';
 import {
   createEmptyLocalPersonalMap,

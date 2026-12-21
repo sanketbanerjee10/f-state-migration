@@ -1,9 +1,10 @@
-import type { City, Point, Region } from './interactiveMapData';
+import { isVolcanoStructureType, type City, type Point, type Region } from './interactiveMapData';
 
 export interface MapStructureAssignmentTarget {
-  centralRegionId: string;
+  centralRegionId?: string;
   city: City;
   region: Region;
+  hitScale?: number;
 }
 
 export function getTurretHeadingAngle(turret: Point, capital: Point): number {
@@ -51,11 +52,34 @@ export function getCentralStructureAssignmentTargets(
     });
 }
 
+export function getVolcanoStructureAssignmentTargets(
+  regions: Region[],
+  cities: City[],
+): MapStructureAssignmentTarget[] {
+  return cities.flatMap((city) => {
+    if (!isVolcanoStructureType(city.type) || !city.regionId) return [];
+    if (!regions.some(({ id }) => id === city.regionId)) return [];
+
+    return [{
+      city,
+      hitScale: 0.6,
+      region: {
+        id: `structure-${city.id}`,
+        name: city.name,
+        points: [{ x: city.x, y: city.y }],
+        allianceId: null,
+        visible: true,
+        cityId: city.id,
+      },
+    }];
+  });
+}
+
 export function getAssignableMapRegions(
   regions: Region[],
   structureTargets: MapStructureAssignmentTarget[],
 ): Region[] {
-  const centralRegionId = structureTargets[0]?.centralRegionId;
+  const centralRegionId = structureTargets.find(({ centralRegionId: id }) => id)?.centralRegionId;
   return [
     ...regions.filter((region) => region.id !== centralRegionId),
     ...structureTargets.map(({ region }) => region),
@@ -64,8 +88,9 @@ export function getAssignableMapRegions(
 
 export function isPointInStructureTarget(point: Point, target: MapStructureAssignmentTarget): boolean {
   const { city } = target;
-  const x = (point.x - city.x) / (city.width / 2);
-  const y = (point.y - city.y) / (city.height / 2);
+  const hitScale = target.hitScale ?? 1;
+  const x = (point.x - city.x) / (city.width * hitScale / 2);
+  const y = (point.y - city.y) / (city.height * hitScale / 2);
   return x * x + y * y <= 1;
 }
 
@@ -76,11 +101,21 @@ export function getStructureAssignmentLabel(
   return allianceTags.length ? `${structureName}: ${allianceTags.join(' / ')}` : structureName;
 }
 
+export function toggleStructureAllianceAssignment(
+  currentAllianceTags: readonly string[],
+  allianceTag: string | null,
+): string[] {
+  if (allianceTag === null || currentAllianceTags[0] === allianceTag) return [];
+  return [allianceTag];
+}
+
 export function getStructureAwareRegionSelection(
   selectedRegionIds: readonly string[],
   regionId: string,
   structureRegionIds: ReadonlySet<string>,
+  allowMultiple = true,
 ): string[] {
+  if (!allowMultiple) return [regionId];
   if (structureRegionIds.has(regionId)
     || selectedRegionIds.some((selectedRegionId) => structureRegionIds.has(selectedRegionId))) {
     return [regionId];

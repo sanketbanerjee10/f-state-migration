@@ -7,6 +7,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { useApplicationDetails } from '../../lib/applicationDetailsCache';
 import { getReferenceCode } from '../../components/application-tracker/trackerUtils';
 import { NotFound } from '../NotFound';
+import { SiteFooter } from '../../components/SiteFooter';
 
 function SubmittedApplicationLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
@@ -30,26 +31,7 @@ function SubmittedApplicationLayout({ children }: { children: React.ReactNode })
 
       {children}
 
-      <footer className="footer-note">
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10 }}>
-          <Link href="/apply" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Migration
-          </Link>
-          <span>·</span>
-          <Link href="/about" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            {t('common.navigation.about')}
-          </Link>
-          <span>·</span>
-          <Link href="/game" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Play the game
-          </Link>
-          <span>·</span>
-          <Link href="/map/city/editor" style={{ color: '#94c4f2', textDecoration: 'none' }}>
-            Map editor
-          </Link>
-        </div>
-        <div style={{ textAlign: 'center' }}>{t('wizard.layout.credit')}</div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

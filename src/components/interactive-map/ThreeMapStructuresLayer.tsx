@@ -7,8 +7,13 @@ import {
   type Ref,
 } from 'react';
 import * as THREE from 'three';
-import type { City, Point } from '@/lib/interactiveMapData';
+import { isVolcanoStructureType, type City, type Point } from '@/lib/interactiveMapData';
 import { getTurretHeadingAngle } from '@/lib/mapStructureTargets';
+import {
+  createVolcanoStructureFactory,
+  type VolcanoStructureFactory,
+  type VolcanoStructureModel,
+} from '@/lib/volcanoStructureModels';
 import {
   applyOwnership,
   buildStructure,
@@ -49,6 +54,8 @@ interface StructureScene {
   structures: Map<string, THREE.Group>;
   hitTargets: THREE.Mesh[];
   structureModels: Map<string, StructureModel>;
+  volcanoModels: Map<string, VolcanoStructureModel>;
+  volcanoFactory: VolcanoStructureFactory | null;
   ownershipRigs: Map<string, OwnershipRig>;
   appliedAllianceColors: Map<string, string | null>;
   raycaster: THREE.Raycaster;
@@ -81,6 +88,8 @@ function createStructureScene(
     structures: new Map(),
     hitTargets: [],
     structureModels: new Map(),
+    volcanoModels: new Map(),
+    volcanoFactory: null,
     ownershipRigs: new Map(),
     appliedAllianceColors: new Map(),
     raycaster: new THREE.Raycaster(),
@@ -96,27 +105,43 @@ function createStructureScene(
   scene.add(fillLight);
 
   const capital = cities.find((city) => city.type === 'capital');
-  if (!capital) return structureScene;
-  const capitalModel = buildStructure('capital');
-  capitalModel.group.userData.structureId = capital.id;
-  scene.add(capitalModel.group);
-  structureScene.structureModels.set(capital.id, capitalModel);
-  structureScene.ownershipRigs.set(capital.id, capitalModel.rig);
-  structureScene.structures.set(capital.id, capitalModel.group);
+  if (capital) {
+    const capitalModel = buildStructure('capital');
+    capitalModel.group.userData.structureId = capital.id;
+    scene.add(capitalModel.group);
+    structureScene.structureModels.set(capital.id, capitalModel);
+    structureScene.ownershipRigs.set(capital.id, capitalModel.rig);
+    structureScene.structures.set(capital.id, capitalModel.group);
 
-  for (const city of cities.filter((item) => item.type === 'turret')) {
-    const turretModel = buildStructure('turret');
-    turretModel.group.userData.structureId = city.id;
-    turretModel.group.rotation.z = getTurretHeadingAngle(city, capital);
-    scene.add(turretModel.group);
-    structureScene.structureModels.set(city.id, turretModel);
-    structureScene.ownershipRigs.set(city.id, turretModel.rig);
-    structureScene.structures.set(city.id, turretModel.group);
+    for (const city of cities.filter((item) => item.type === 'turret')) {
+      const turretModel = buildStructure('turret');
+      turretModel.group.userData.structureId = city.id;
+      turretModel.group.rotation.z = getTurretHeadingAngle(city, capital);
+      scene.add(turretModel.group);
+      structureScene.structureModels.set(city.id, turretModel);
+      structureScene.ownershipRigs.set(city.id, turretModel.rig);
+      structureScene.structures.set(city.id, turretModel.group);
+    }
+  }
+
+  const volcanoCities = cities.filter(({ type }) => isVolcanoStructureType(type));
+  if (volcanoCities.length) {
+    const factory = createVolcanoStructureFactory();
+    structureScene.volcanoFactory = factory;
+    for (const city of volcanoCities) {
+      const model = factory.build(city);
+      model.group.userData.structureId = city.id;
+      scene.add(model.group);
+      structureScene.volcanoModels.set(city.id, model);
+      structureScene.structures.set(city.id, model.group);
+      structureScene.hitTargets.push(model.hit);
+    }
   }
 
   const hitMaterial = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   structureScene.materials.add(hitMaterial);
-  for (const city of cities.filter((item) => structureScene.structures.has(item.id))) {
+  for (const city of cities.filter((item) =>
+    structureScene.structures.has(item.id) && !structureScene.volcanoModels.has(item.id))) {
     const group = structureScene.structures.get(city.id)!;
     const hitGeometry = new THREE.CylinderGeometry(
       Math.max(city.width, city.height) / 2,
@@ -177,7 +202,7 @@ function renderStructureScene(
       -(offsetY + city.y * scale - height / 2) / cosElevation,
       0,
     );
-    const modelScale = city.type === 'capital' ? 1.08 : 1.15;
+    const modelScale = isVolcanoStructureType(city.type) ? 1 : city.type === 'capital' ? 1.08 : 1.15;
     group.scale.set(
       scale * modelScale,
       (scale * modelScale) / cosElevation,
@@ -188,11 +213,22 @@ function renderStructureScene(
       ? ownershipColors
       : ownershipColors?.join('\u001f') ?? null;
     if (sceneState.appliedAllianceColors.get(city.id) !== ownershipKey) {
+      const volcanoModel = sceneState.volcanoModels.get(city.id);
       const rig = sceneState.ownershipRigs.get(city.id);
-      if (rig) applyOwnership(rig, ownershipColors);
+      if (volcanoModel) {
+        volcanoModel.setOwner(
+          typeof ownershipColors === 'string'
+            ? [ownershipColors]
+            : ownershipColors ?? [],
+        );
+      } else if (rig) {
+        applyOwnership(rig, ownershipColors);
+      }
       sceneState.appliedAllianceColors.set(city.id, ownershipKey);
     }
   }
+  const seconds = performance.now() / 1000;
+  sceneState.volcanoModels.forEach((model) => model.animate(seconds));
   sceneState.renderer.render(sceneState.scene, sceneState.camera);
 }
 
@@ -200,6 +236,8 @@ function disposeStructureScene(sceneState: StructureScene): void {
   for (const geometry of sceneState.geometries) geometry.dispose();
   for (const material of sceneState.materials) material.dispose();
   for (const model of sceneState.structureModels.values()) model.dispose();
+  for (const model of sceneState.volcanoModels.values()) model.dispose();
+  sceneState.volcanoFactory?.dispose();
   if (sceneState.exportScene) disposeStructureScene(sceneState.exportScene);
   sceneState.renderer.dispose();
   if (!sceneState.exportScene) disposeSharedStructureMaterials();
@@ -346,8 +384,29 @@ function ThreeMapStructuresLayerComponent(
       );
     });
     resizeObserver.observe(canvas);
+    let animationFrame = 0;
+    if (sceneRef.current.volcanoModels.size) {
+      const animate = () => {
+        const sceneState = sceneRef.current;
+        if (!sceneState) return;
+        const current = propsRef.current;
+        renderStructureScene(
+          sceneState,
+          canvas,
+          current.cities,
+          current.mapWidth,
+          current.mapHeight,
+          current.zoom,
+          current.pan,
+          current.allianceColors,
+        );
+        animationFrame = window.requestAnimationFrame(animate);
+      };
+      animationFrame = window.requestAnimationFrame(animate);
+    }
     return () => {
       resizeObserver.disconnect();
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
       if (sceneRef.current) disposeStructureScene(sceneRef.current);
       sceneRef.current = null;
     };

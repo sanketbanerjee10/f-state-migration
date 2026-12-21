@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Copy, Dices, Map, Swords } from 'lucide-react';
-import { GiVolcano } from 'react-icons/gi';
+import { MdOutlineFort } from 'react-icons/md';
+import { TbVolcano } from 'react-icons/tb';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import { toast } from 'sonner';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { SiteFooter } from '../components/SiteFooter';
 import {
   Dialog,
   DialogContent,
@@ -32,18 +34,40 @@ const planners = [
   {
     number: '03',
     key: 'volcano',
-    href: '/map/city/editor',
-    icon: GiVolcano,
+    href: '/map/volcano-war/editor',
+    icon: TbVolcano,
     className: 'map-planner-volcano',
+  },
+  {
+    number: '04',
+    key: 'canyonClash',
+    href: null,
+    icon: MdOutlineFort,
+    className: 'map-planner-canyon-clash',
   },
 ];
 
+function shuffle<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
 export function MapPlannerPage() {
   const { t } = useTranslation();
-  const [volcanoDialogOpen, setVolcanoDialogOpen] = useState(false);
+  const [canyonClashDialogOpen, setCanyonClashDialogOpen] = useState(false);
   const [complimentIndex, setComplimentIndex] = useState(0);
   const [isRollingCompliment, setIsRollingCompliment] = useState(false);
-  const compliments = t('pages.mapPlanner.volcanoDialog.compliments', {
+  const complimentCycle = useRef<{
+    signature: string;
+    remaining: string[];
+    lastShown: string;
+  } | null>(null);
+  const nextComplimentIndex = useRef(0);
+  const compliments = t('pages.mapPlanner.canyonClashDialog.compliments', {
     returnObjects: true,
   }) as string[];
 
@@ -58,7 +82,7 @@ export function MapPlannerPage() {
         return;
       }
 
-      setComplimentIndex(Math.floor(Math.random() * compliments.length));
+      setComplimentIndex(nextComplimentIndex.current);
       setIsRollingCompliment(false);
     }, 95);
 
@@ -66,7 +90,40 @@ export function MapPlannerPage() {
   }, [compliments.length, isRollingCompliment]);
 
   const rollCompliment = () => {
-    if (!isRollingCompliment) setIsRollingCompliment(true);
+    if (isRollingCompliment) return;
+
+    const uniqueCompliments = [...new Set(compliments)];
+    const signature = JSON.stringify(uniqueCompliments);
+    let cycle = complimentCycle.current;
+
+    if (!cycle || cycle.signature !== signature) {
+      cycle = {
+        signature,
+        remaining: shuffle(uniqueCompliments.filter(
+          (compliment) => compliment !== compliments[complimentIndex],
+        )),
+        lastShown: compliments[complimentIndex],
+      };
+      complimentCycle.current = cycle;
+    }
+
+    if (cycle.remaining.length === 0) {
+      cycle.remaining = shuffle(uniqueCompliments);
+      if (cycle.remaining.length > 1 && cycle.remaining[0] === cycle.lastShown) {
+        const swapIndex = 1 + Math.floor(Math.random() * (cycle.remaining.length - 1));
+        [cycle.remaining[0], cycle.remaining[swapIndex]] = [
+          cycle.remaining[swapIndex],
+          cycle.remaining[0],
+        ];
+      }
+    }
+
+    const nextCompliment = cycle.remaining.shift();
+    if (!nextCompliment) return;
+
+    cycle.lastShown = nextCompliment;
+    nextComplimentIndex.current = compliments.indexOf(nextCompliment);
+    setIsRollingCompliment(true);
   };
 
   const copyCompliment = async () => {
@@ -75,10 +132,10 @@ export function MapPlannerPage() {
         throw new Error('Clipboard access is unavailable.');
       }
       await navigator.clipboard.writeText(compliments[complimentIndex]);
-      toast.success(t('pages.mapPlanner.volcanoDialog.copySuccess'));
+      toast.success(t('pages.mapPlanner.canyonClashDialog.copySuccess'));
     } catch (error) {
-      console.error('Unable to copy the volcano planner compliment.', error);
-      toast.error(t('pages.mapPlanner.volcanoDialog.copyFailed'));
+      console.error('Unable to copy the Canyon Clash planner compliment.', error);
+      toast.error(t('pages.mapPlanner.canyonClashDialog.copyFailed'));
     }
   };
 
@@ -134,7 +191,10 @@ export function MapPlannerPage() {
             const optionKey = `pages.mapPlanner.options.${planner.key}`;
             const title = t(`${optionKey}.title`);
             const description = t(`${optionKey}.description`);
-            const isUnavailable = planner.key === 'volcano';
+            const isUnavailable = planner.href === null;
+            const action = planner.key === 'volcano'
+              ? t('pages.mapPlanner.options.volcano.editorAction')
+              : t(`${optionKey}.action`);
             const cardContent = (
               <>
                 <div className="welcome-card-top">
@@ -145,7 +205,7 @@ export function MapPlannerPage() {
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <span className="welcome-card-action">
-                  {t(`${optionKey}.action`)}
+                  {action}
                   {!isUnavailable && <ArrowUpRight size={16} />}
                 </span>
               </>
@@ -157,10 +217,10 @@ export function MapPlannerPage() {
                   key={planner.number}
                   type="button"
                   className={`welcome-card ${planner.className} is-unavailable`}
-                  aria-label={`${title}: ${t(`${optionKey}.action`)}`}
+                  aria-label={`${title}: ${action}`}
                   aria-disabled="true"
                   aria-haspopup="dialog"
-                  onClick={() => setVolcanoDialogOpen(true)}
+                  onClick={() => setCanyonClashDialogOpen(true)}
                 >
                   {cardContent}
                 </button>
@@ -179,62 +239,62 @@ export function MapPlannerPage() {
         </div>
       </section>
 
-      <Dialog open={volcanoDialogOpen} onOpenChange={setVolcanoDialogOpen}>
+      <Dialog open={canyonClashDialogOpen} onOpenChange={setCanyonClashDialogOpen}>
         <DialogContent className="map-volcano-dialog">
           <DialogHeader className="map-volcano-header">
             <div className="map-volcano-heading-row">
               <DialogTitle className="map-volcano-title">
-                {t('pages.mapPlanner.volcanoDialog.title')}
+                {t('pages.mapPlanner.canyonClashDialog.title')}
               </DialogTitle>
             </div>
             <DialogDescription className="map-volcano-subtitle">
-              {t('pages.mapPlanner.volcanoDialog.subtitle')}
+              {t('pages.mapPlanner.canyonClashDialog.subtitle')}
             </DialogDescription>
           </DialogHeader>
           <div className="map-volcano-announcement">
-            <p>{t('pages.mapPlanner.volcanoDialog.message')}</p>
-            <p>{t('pages.mapPlanner.volcanoDialog.motivation')}</p>
+            <p>{t('pages.mapPlanner.canyonClashDialog.message')}</p>
+            <p>{t('pages.mapPlanner.canyonClashDialog.motivation')}</p>
           </div>
           <section className="map-volcano-bribery" aria-labelledby="map-volcano-bribery-title">
             <h3 id="map-volcano-bribery-title">
-              {t('pages.mapPlanner.volcanoDialog.briberyTitle')}
+              {t('pages.mapPlanner.canyonClashDialog.briberyTitle')}
             </h3>
             <div className="map-volcano-bribery-options">
               <div className="map-volcano-bribery-option">
                 <span aria-hidden="true">💐</span>
                 <div>
-                  <strong>{t('pages.mapPlanner.volcanoDialog.flowersTitle')}</strong>
+                  <strong>{t('pages.mapPlanner.canyonClashDialog.flowersTitle')}</strong>
                 </div>
               </div>
               <div className="map-volcano-bribery-option">
                 <span aria-hidden="true">💬</span>
                 <div>
-                  <strong>{t('pages.mapPlanner.volcanoDialog.complimentsTitle')}</strong>
+                  <strong>{t('pages.mapPlanner.canyonClashDialog.complimentsTitle')}</strong>
                 </div>
               </div>
             </div>
           </section>
-          <section className="map-volcano-profile" aria-label={t('pages.mapPlanner.volcanoDialog.profileLabel')}>
+          <section className="map-volcano-profile" aria-label={t('pages.mapPlanner.canyonClashDialog.profileLabel')}>
             <div className="map-volcano-profile-avatar" aria-hidden="true">S</div>
             <div className="map-volcano-profile-main">
-              <strong>{t('pages.mapPlanner.volcanoDialog.developerName')}</strong>
-              <span>{t('pages.mapPlanner.volcanoDialog.stateLabel')} 565</span>
+              <strong>{t('pages.mapPlanner.canyonClashDialog.developerName')}</strong>
+              <span>{t('pages.mapPlanner.canyonClashDialog.stateLabel')} 565</span>
             </div>
             <div className="map-volcano-profile-details">
-              <span>{t('pages.mapPlanner.volcanoDialog.allianceLabel')}: <strong>Tutu</strong></span>
-              <span>{t('pages.mapPlanner.volcanoDialog.rankLabel')}: <strong>R4</strong></span>
-              <small>{t('pages.mapPlanner.volcanoDialog.rankAside')}</small>
+              <span>{t('pages.mapPlanner.canyonClashDialog.allianceLabel')}: <strong>Tutu</strong></span>
+              <span>{t('pages.mapPlanner.canyonClashDialog.rankLabel')}: <strong>R4</strong></span>
+              <small>{t('pages.mapPlanner.canyonClashDialog.rankAside')}</small>
             </div>
           </section>
           <section className="map-volcano-compliment-picker" aria-labelledby="map-volcano-compliment-title">
             <div className="map-volcano-compliment-heading">
               <h3 id="map-volcano-compliment-title">
-                {t('pages.mapPlanner.volcanoDialog.complimentPickerTitle')}
+                {t('pages.mapPlanner.canyonClashDialog.complimentPickerTitle')}
               </h3>
               <button
                 type="button"
                 className="button button-secondary map-volcano-roll"
-                aria-label={t('pages.mapPlanner.volcanoDialog.roll')}
+                aria-label={t('pages.mapPlanner.canyonClashDialog.roll')}
                 disabled={isRollingCompliment}
                 onClick={rollCompliment}
               >
@@ -247,11 +307,11 @@ export function MapPlannerPage() {
               aria-live={isRollingCompliment ? 'off' : 'polite'}
               aria-atomic="true"
               aria-label={isRollingCompliment
-                ? t('pages.mapPlanner.volcanoDialog.rolling')
-                : `${t('pages.mapPlanner.volcanoDialog.copyCompliment')}: ${compliments[complimentIndex]}`}
+                ? t('pages.mapPlanner.canyonClashDialog.rolling')
+                : `${t('pages.mapPlanner.canyonClashDialog.copyCompliment')}: ${compliments[complimentIndex]}`}
               title={isRollingCompliment
                 ? undefined
-                : t('pages.mapPlanner.volcanoDialog.copyCompliment')}
+                : t('pages.mapPlanner.canyonClashDialog.copyCompliment')}
               disabled={isRollingCompliment}
               onClick={() => { void copyCompliment(); }}
             >
@@ -261,24 +321,13 @@ export function MapPlannerPage() {
           </section>
           <DialogFooter className="map-volcano-footer">
             <div className="map-volcano-footer-copy">
-              <p>{t('pages.mapPlanner.volcanoDialog.disclaimer')}</p>
+              <p>{t('pages.mapPlanner.canyonClashDialog.disclaimer')}</p>
             </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      <footer className="footer-note welcome-footer">
-        <div className="welcome-footer-links">
-          <Link href="/apply">Migration</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/about">{t('common.navigation.about')}</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/game">Play the game</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/map">Map editor</Link>
-        </div>
-        <div>{t('wizard.layout.credit')}</div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

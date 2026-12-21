@@ -9,6 +9,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { SiteFooter } from '../components/SiteFooter';
 
 const destinations = [
   {
@@ -128,18 +129,7 @@ export function WelcomePage() {
         </div>
       </section>
 
-      <footer className="footer-note welcome-footer">
-        <div className="welcome-footer-links">
-          <Link href="/apply">Migration</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/about">{t('common.navigation.about')}</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/game">Play the game</Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/map">Map editor</Link>
-        </div>
-        <div>{t('wizard.layout.credit')}</div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
