@@ -9,6 +9,7 @@
             "copy": "複製",
             "copied": "已複製！",
             "edit": "編輯",
+            "save": "儲存",
             "retry": "重試",
             "remove": "移除",
             "saving": "儲存中…",
@@ -18,13 +19,16 @@
             "submitApplication": "提交申請",
             "closeDialog": "關閉對話框",
             "startNew": "開始新申請",
+            "loading": "載入中",
             "pending": "設為待審核",
             "approve": "核准",
             "reject": "拒絕",
             "approved": "✓ 已核准",
-            "rejected": "✕ 已拒絕",
-            "save": "儲存",
-            "loading": "載入中"
+            "rejected": "✕ 已拒絕"
+        },
+        "confirmations": {
+            "signOutTitle": "登出？",
+            "signOutDescription": "確定要登出嗎？"
         },
         "status": {
             "loading": "載入中",
@@ -65,13 +69,521 @@
             "applications": "申請列表",
             "applicationsDashboard": "申請管理面板",
             "backToApplication": "返回申請頁面"
+        }
+    },
+    "personalMap": {
+        "title": "遊戲地圖",
+        "defaultMapName": "我的地圖",
+        "selectMap": "選擇地圖",
+        "noMaps": "目前沒有地圖",
+        "createMap": "建立地圖",
+        "createMapTitle": "建立地圖",
+        "createMapDescription": "在帳戶中建立另一張地圖。每張地圖都有自己的聯盟與指派。",
+        "deleteMap": "刪除地圖",
+        "deleteMapConfirmTitle": "刪除 {{name}}？",
+        "deleteMapConfirmDescription": "這會永久刪除此地圖及其所有分配。此操作無法復原。",
+        "deleteMapFailed": "無法刪除地圖，請再試一次。",
+        "accountSettings": "帳戶設定",
+        "signedIn": "已登入",
+        "changeAvatar": "更換頭像",
+        "avatarChangeHelper": "繼續切換，直到找到喜歡的頭像。儲存前不會套用變更。",
+        "accountAvatar": "個人資料頭像",
+        "saveAvatar": "儲存頭像",
+        "avatarSaved": "頭像已更新。",
+        "changePassword": "變更密碼",
+        "changePasswordDescription": "輸入目前密碼以確認身分。你仍會保持登入狀態。",
+        "currentPassword": "目前密碼",
+        "currentPasswordRequired": "請輸入目前密碼。",
+        "newPassword": "新密碼",
+        "newPasswordHint": "至少 8 個字元",
+        "newPasswordLengthError": "請輸入 8 到 128 個字元。",
+        "confirmNewPassword": "確認新密碼",
+        "confirmPasswordRequired": "請確認新密碼。",
+        "updatePassword": "更新密碼",
+        "currentPasswordIncorrect": "目前密碼不正確。",
+        "passwordsDoNotMatch": "兩次新密碼不相符。",
+        "passwordChanged": "密碼已更新。",
+        "staySignedIn": "保持登入",
+        "signOutDescription": "再次登入後才能編輯地圖。",
+        "mapName": "地圖名稱",
+        "renameMap": "重新命名地圖",
+        "resetAssignments": "重置分配",
+        "resetAssignmentsTitle": "重置所有分配？",
+        "resetAssignmentsDescription": "這會移除此地圖中的所有區域分配。聯盟設定和地圖版面會保留。",
+        "renameMapFailed": "無法重新命名地圖，請再試一次。",
+        "createMapFailed": "無法建立地圖，請再試一次。",
+        "mapNotSelected": "儲存變更前請先選擇地圖。",
+        "signInTitle": "登入地圖帳戶",
+        "signInRequiredToShare": "請登入以分享此地圖。",
+        "mapAccountTitle": "地圖帳戶",
+        "sessionCheckFailed": "無法檢查帳戶工作階段，請重試。",
+        "allianceName": "聯盟名稱",
+        "allianceNameOptional": "聯盟名稱（選填）",
+        "allianceTag": "聯盟標籤",
+        "allianceColor": "聯盟顏色",
+        "chooseColor": "選擇聯盟顏色",
+        "customColor": "自訂十六進位色碼",
+        "randomizeColor": "隨機設定聯盟顏色",
+        "addAlliance": "新增聯盟",
+        "save": "儲存",
+        "alreadySaved": "地圖已儲存。",
+        "autoSavingMap": "正在自動儲存地圖…",
+        "allianceLimit": "地圖最多可有10個聯盟。",
+        "emptyAlliancePrompt": "新增聯盟以開始使用。",
+        "playModes": "依序播放模式",
+        "pauseModePlayback": "暫停播放",
+        "resumeModePlayback": "繼續播放",
+        "modeManager": {
+            "editorDescription": "選擇名稱、視覺圖樣，並可選擇設定日期範圍。",
+            "availablePatterns": "可用的地圖表示圖樣",
+            "previousPatterns": "捲動至上一個圖樣",
+            "nextPatterns": "捲動至下一個圖樣",
+            "dateRange": "{{start}} 至 {{end}}",
+            "dateRangePicker": "日期範圍（選填）",
+            "chooseDateRange": "選擇日期",
+            "clearDateRange": "清除日期範圍",
+            "addMode": "新增模式",
+            "editMode": "編輯階段",
+            "name": "模式名稱",
+            "nameHint": "請輸入 1 到 16 個字元。",
+            "nameLengthError": "模式名稱長度須為 1 到 16 個字元。",
+            "duplicateNameError": "每個地圖模式的名稱都必須唯一。",
+            "reservedNameError": "Both 和 Compare 是保留名稱。",
+            "duplicatePatternError": "每個地圖模式都必須使用不同圖樣。",
+            "dateRangeError": "結束日期必須等於或晚於開始日期。",
+            "pattern": "表示圖樣",
+            "patternOption": "{{name}}（圖樣 {{number}}）",
+            "patternNames": {
+                "pattern-01": "實心",
+                "pattern-02": "對角線",
+                "pattern-03": "水平線",
+                "pattern-04": "垂直線",
+                "pattern-05": "交叉線",
+                "pattern-06": "點狀",
+                "pattern-07": "反向對角線",
+                "pattern-08": "棋盤格",
+                "pattern-09": "水平虛線",
+                "pattern-10": "垂直虛線"
+            },
+            "saveMode": "儲存模式",
+            "saveFailed": "無法儲存地圖模式。",
+            "deleteWarningTitle": "危險操作",
+            "deleteWarning": "刪除此階段會將其從地圖移除，並刪除其指派。",
+            "deleteConfirmTitle": "刪除 {{name}}？",
+            "deleteConfirm": "此階段有 {{count}} 項指派。刪除後，階段及其指派都會移除。",
+            "deleteFailed": "無法刪除地圖階段。",
+            "orderFailed": "無法儲存地圖模式順序。",
+            "deleting": "正在刪除…",
+            "actionUnavailable": "無法變更地圖模式。",
+            "unsavedAssignmentsError": "刪除前請先儲存此模式尚未儲存的指派。",
+            "modeUnavailable": "所選地圖階段已無法使用。"
         },
-        "confirmations": {
-            "signOutDescription": "確定要登出嗎？",
-            "signOutTitle": "登出？"
+        "stageControl": {
+            "mapStages": "地圖階段",
+            "compare": "比較",
+            "compareLegend": "比較圖例",
+            "includedInCompare": "已納入比較。",
+            "initialPattern": "初始階段圖樣",
+            "finalPattern": "最終階段圖樣",
+            "editStage": "編輯階段",
+            "dragToReorder": "拖曳{{name}}以重新排序",
+            "addStage": "新增階段",
+            "noPatterns": "沒有可用圖樣。",
+            "limitReached": "已達到 10 個階段的上限。",
+            "reorderComplete": "階段順序已更新。",
+            "reorderAnnouncement": "已將 {{name}} 移至第 {{position}} 位，共 {{count}} 項。",
+            "reorderFailed": "無法儲存階段順序。",
+            "deleteAssignments": "刪除 {{name}}？其 {{count}} 項指派將永久移除。",
+            "delete": "刪除階段",
+            "deleted": "已刪除 {{name}}。",
+            "undo": "復原",
+            "deleteFailed": "無法刪除階段。"
+        },
+        "editAlliance": "編輯{{name}}",
+        "addAllianceTitle": "新增聯盟",
+        "editAllianceTitle": "編輯聯盟",
+        "allianceEditDescription": "選擇聯盟名稱和地圖顏色。",
+        "allianceAddDescription": "輸入必填標籤、選擇顏色，也可新增名稱。",
+        "importAlliances": "匯入聯盟",
+        "importAlliancesTitle": "匯入聯盟",
+        "importAlliancesDescription": "選擇地圖，再挑選要匯入的聯盟。",
+        "importAlliancesSourceMap": "你的地圖",
+        "importAlliancesChooseMap": "選擇地圖",
+        "importAlliancesChooseMapHint": "選取上方其中一張地圖以查看其聯盟。",
+        "importAlliancesLoading": "正在載入聯盟…",
+        "importAlliancesLoadFailed": "無法載入該地圖中的聯盟。",
+        "importAlliancesNoSourceMaps": "沒有其他地圖可供匯入。",
+        "importAlliancesEmpty": "此地圖沒有聯盟。",
+        "importAlliancesListLabel": "要匯入的聯盟",
+        "importAlliancesCapacity": "此地圖最多還能新增 {{count}} 個聯盟。",
+        "importAlliancesAlreadyExists": "已在此地圖中",
+        "importAlliancesButton": "匯入所選項目 ({{count}})",
+        "importAlliancesSuccess": "匯入完成：已將 {{count}} {{unit}} 新增至此地圖。",
+        "importAlliancesFailed": "無法匯入聯盟。",
+        "importAlliancesPartialFailed": "已匯入 {{total}} 個聯盟中的 {{imported}} 個。其餘未新增：{{error}}",
+        "deleteAllianceWarningTitle": "危險操作",
+        "deleteAllianceWarning": "刪除聯盟會將其從地圖移除，並取消其區域指派。",
+        "deleteAllianceConfirmTitle": "刪除{{name}}？",
+        "deleteAllianceConfirm": "此聯盟已指派至{{regionCount}}個區域。刪除時會先取消這些區域的指派，再刪除聯盟。",
+        "deleteAllianceUnassignFailed": "無法取消這些區域的聯盟指派。請先解決地圖儲存錯誤，再重試。",
+        "saveUnavailable": "目前無法儲存地圖。變更仍保留在此頁面。",
+        "autoSaveFailed": "無法儲存地圖。變更仍在，可重新嘗試。",
+        "allianceSaveUnavailable": "目前無法變更聯盟。",
+        "allianceSaveFailed": "無法儲存聯盟。",
+        "allianceDeleteFailed": "無法刪除聯盟。",
+        "cloudLoadFailed": "無法載入帳戶地圖，本機草稿仍可使用。",
+        "mapSyncConflictTitle": "選擇要保留的地圖",
+        "mapSyncConflictDescription": "此裝置和帳戶中各有一張地圖。選擇帳戶地圖會捨棄此裝置的地圖；套用此裝置的地圖則會取代帳戶地圖。",
+        "mapSyncDeviceHeading": "此裝置上的地圖",
+        "mapSyncDeviceBadge": "此裝置",
+        "mapSyncDeviceTitle": "本機儲存的地圖",
+        "mapSyncDeviceDescription": "變更已儲存在此瀏覽器／裝置。",
+        "mapSyncDeviceConsequence": "保留此版本會覆寫帳戶中儲存的地圖。",
+        "mapSyncKeepDevice": "保留此裝置上的地圖",
+        "mapSyncAccountHeading": "帳戶地圖",
+        "mapSyncAccountBadge": "已儲存至雲端",
+        "mapSyncAccountTitle": "帳戶中儲存的地圖",
+        "mapSyncAccountDescription": "可在所有裝置上使用。",
+        "mapSyncAccountConsequence": "保留此版本會捨棄此裝置上儲存的地圖。",
+        "mapSyncKeepAccount": "保留帳戶地圖",
+        "mapSyncDiscardWarning": "未保留的版本將永久捨棄。",
+        "mapSyncingTitle": "正在將本機地圖儲存至帳戶",
+        "mapSyncingDescription": "正在同步地圖資料。請保持此頁面開啟，直到同步完成。",
+        "mapSyncFailedTitle": "地圖同步未完成",
+        "mapSyncFailedDescription": "此裝置上的地圖仍已儲存，請重新同步。",
+        "mapSyncPending": "請先解決本機地圖與帳戶地圖的同步問題，再建立分享連結。",
+        "mapSyncBeforeCreate": "建立另一張地圖前，請先解決本機與帳戶地圖的同步問題。",
+        "retryMapSync": "重新同步",
+        "accountWelcomeCopy": "無需帳戶，即可在此裝置編輯並儲存地圖。準備好分享時再登入。",
+        "createAccountTitle": "建立地圖帳戶",
+        "accountUsernameHint": "使用3–32個字母、數字、底線或連字號。",
+        "checkingAccount": "正在檢查帳戶",
+        "share": "分享",
+        "shareTitle": "分享地圖",
+        "mapTransfer": "地圖傳輸",
+        "importMap": "匯入地圖檔案",
+        "exportMap": "匯出地圖檔案",
+        "mapImportSuccess": "地圖匯入成功。",
+        "mapExportSuccess": "地圖已成功匯出並開始下載。",
+        "or": "或",
+        "shareLink": "地圖分享連結",
+        "shareLinkExplanation": "任何取得此連結的人都能查看你的地圖。",
+        "sharePasswordPrompt": "要新增密碼嗎？",
+        "sharePasswordYes": "是",
+        "sharePasswordNo": "否",
+        "sharePasswordLabel": "地圖密碼",
+        "sharePasswordPlaceholder": "輸入密碼",
+        "sharePasswordRequirements": "請使用 4–32 個字元。",
+        "sharePasswordSave": "設定密碼",
+        "sharePasswordSet": "已設密碼",
+        "sharePasswordNotSet": "未設密碼",
+        "sharePasswordSaveFailed": "無法儲存地圖密碼，請再試一次。",
+        "sharePasswordRemoveFailed": "無法移除地圖密碼，請再試一次。",
+        "sharePasswordAdd": "新增密碼",
+        "sharePasswordChange": "變更密碼",
+        "sharePasswordCancel": "取消變更密碼",
+        "sharePasswordUpdate": "更新密碼",
+        "sharePasswordRemove": "移除密碼",
+        "sharePasswordRemoveTitle": "要移除密碼保護嗎？",
+        "sharePasswordRemoveDescription": "任何取得分享連結的人都能在不輸入密碼的情況下查看此地圖。",
+        "sharePasswordRemoveConfirm": "移除密碼",
+        "copyLink": "複製連結",
+        "editShareUrl": "編輯網址",
+        "cancelShareUrlEdit": "返回連結",
+        "confirmShareUrl": "儲存分享網址",
+        "shareSlugChecking": "正在檢查是否可用…",
+        "shareSlugTaken": "此網址已被使用，請換一個。",
+        "shareSlugInvalid": "請使用 3–30 個小寫字母或數字；單一連字號只能出現在中間。",
+        "shareSlugNetworkError": "無法檢查是否可用，請確認網路連線後再試。",
+        "shareSlugSaveError": "無法儲存此網址，請再試一次。",
+        "copyFailed": "無法複製分享連結，請手動選取並複製。",
+        "shareFailed": "無法更新分享連結，地圖仍儲存在帳戶中。",
+        "sharedMapTitle": "分享地圖",
+        "mapLookupTitle": "尋找共用地圖",
+        "mapLookupDescription": "輸入地圖 ID、分享 ID 或地圖 slug，以檢視共用地圖。",
+        "mapLookupLabel": "地圖 ID、分享 ID 或 slug",
+        "mapLookupPlaceholder": "輸入地圖參照",
+        "mapLookupSubmit": "檢視地圖",
+        "sharedMapPasswordTitle": "此地圖受密碼保護",
+        "sharedMapPasswordDescription": "輸入地圖擁有者提供的密碼以查看此地圖。",
+        "sharedMapUnlock": "解鎖地圖",
+        "sharedMapPasswordIncorrect": "密碼錯誤，請再試一次。",
+        "sharedMapUnlockFailed": "無法解鎖地圖，請再試一次。",
+        "sharedMapNotFoundTitle": "連結可能無效、已過期或已撤銷。",
+        "sharedMapNotFoundDescription": "此地圖連結無法使用",
+        "sharedMapUnavailableStatus": "分享連結無法使用",
+        "sharedMapUnavailableCaption": "此連結找不到地圖",
+        "validation": {
+            "required_tag": "請輸入每個聯盟的標籤。",
+            "too_long_tag": "聯盟標籤不得超過4個字元。",
+            "required": "請輸入每個聯盟的名稱。",
+            "too_long": "聯盟名稱不得超過12個字元。",
+            "invalid_color": "請選擇有效的聯盟顏色。",
+            "duplicate_name": "聯盟名稱不得重複。",
+            "duplicate_tag": "聯盟標籤不得重複。",
+            "minimum": "請至少新增一個聯盟。",
+            "maximum": "地圖最多可有10個聯盟。"
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "地圖說明",
+            "tooltip": "地圖功能說明"
+        },
+        "picker": {
+            "title": "需要什麼協助？",
+            "description": "選擇功能查看簡短教學，或完整了解地圖操作。",
+            "featuredLabel": "完整指南",
+            "startTour": "開始導覽",
+            "categories": {
+                "mapBasics": "地圖基本操作",
+                "alliances": "聯盟",
+                "regionManagement": "區域管理",
+                "sharingExport": "分享與匯出"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "完整地圖導覽",
+                "description": "探索地圖及其主要功能。"
+            },
+            "navigate": {
+                "title": "移動地圖",
+                "description": "學習移動及縮放地圖。"
+            },
+            "stageSelector": {
+                "title": "瞭解階段選取器",
+                "description": "瞭解各階段顯示的內容，以及初始／最終比較的運作方式。"
+            },
+            "mapManagement": {
+                "title": "切換或建立地圖",
+                "description": "從帳戶選擇地圖，或建立另一張地圖。"
+            },
+            "alliances": {
+                "title": "查看聯盟區域",
+                "description": "選擇聯盟以查看其區域與摘要。"
+            },
+            "importAlliances": {
+                "title": "匯入聯盟",
+                "description": "將其他地圖中所選的聯盟複製到此地圖。",
+                "unavailable": "請先建立另一張地圖，才能匯入聯盟。"
+            },
+            "addAlliance": {
+                "title": "新增聯盟",
+                "description": "了解如何新增聯盟。",
+                "unavailable": "聯盟數量已達上限。"
+            },
+            "assign": {
+                "title": "指派區域",
+                "description": "為地圖上的區域選擇聯盟。",
+                "unavailable": "請先新增聯盟，才能指派區域。"
+            },
+            "unassigned": {
+                "title": "尋找未指派區域",
+                "description": "使用等級摘要尋找尚未加入聯盟的區域。"
+            },
+            "saveShare": {
+                "title": "儲存、下載或分享",
+                "description": "儲存變更、下載 PNG 或分享連結。"
+            }
+        },
+        "prompt": {
+            "title": "快速了解地圖？",
+            "body": "學習檢視地圖、將區域指派給聯盟，以及儲存或分享計畫。大約只需一分鐘。",
+            "start": "開始導覽",
+            "skip": "略過導覽"
+        },
+        "controls": {
+            "next": "下一步",
+            "back": "上一步",
+            "skipTour": "略過導覽",
+            "skipStep": "略過此步驟",
+            "finish": "完成",
+            "progress": "第 {{current}} 項，共 {{total}} 項",
+            "stepAnnouncement": "第 {{current}} 步，共 {{total}} 步：{{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "規劃聯盟地圖",
+                "body": "地圖上已標示區域與城市。了解如何新增聯盟、指派區域、比較 Initial 與 Final，以及儲存或分享計畫。"
+            },
+            "navigate": {
+                "title": "移動地圖",
+                "bodyDesktop": "拖曳空白處即可移動地圖。使用滑鼠滾輪縮放，或透過縮放控制項將比例設為 {{min}}% 至 {{max}}%。將游標移至地圖上即可查看座標。",
+                "bodyTouch": "拖曳空白處即可移動地圖。以雙指捏合縮放，或透過縮放控制項將比例設為 {{min}}% 至 {{max}}%。"
+            },
+            "stageList": {
+                "title": "此地圖的階段",
+                "bodyDesktop": "索引標籤會依序顯示地圖已儲存的指派階段。Initial 和 Final 是首尾階段；中間命名的階段則是自訂階段。選取索引標籤即可查看該階段儲存的指派。",
+                "bodyMobile": "點選地圖頂端目前的階段名稱即可開啟清單。Initial 和 Final 是首尾階段；中間命名的階段是自訂階段。選取階段即可查看其已儲存的指派。"
+            },
+            "stageDetails": {
+                "title": "階段名稱與詳細資料",
+                "bodyDesktop": "每個階段都有圖樣標記以便區分。選取的階段若有日期，日期範圍會顯示在名稱下方。如有編輯控制項，可用鉛筆編輯所選階段，拖曳自訂階段則可調整順序。",
+                "bodyMobile": "每列會顯示階段名稱和圖樣標記；若所選階段已設定日期，也會顯示日期範圍。如有編輯控制項，可用鉛筆編輯階段，拖曳自訂階段以調整順序。"
+            },
+            "stageCompare": {
+                "title": "比較 Initial 與 Final",
+                "bodyDesktop": "Compare 會同時顯示 Initial 和 Final 指派：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉 Compare 即可返回所選階段。",
+                "bodyMobile": "開啟階段選取器即可找到 Compare。它會同時顯示 Initial 和 Final：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉比較即可返回所選階段。"
+            },
+            "stageAdd": {
+                "title": "新增階段",
+                "bodyDesktop": "選取階段列末端的 +。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」以建立階段，或選取「取消」以保持地圖不變。達到 10 個階段或沒有可用圖樣時，+ 會停用。本指南不會開啟或提交表單。",
+                "bodyMobile": "從目前階段名稱開啟清單，再點選「新增階段」。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」或「取消」。達到 10 個階段或沒有可用圖樣時，新增選項會停用。本指南不會開啟或提交表單。"
+            },
+            "mapManagement": {
+                "title": "你的地圖",
+                "body": "使用地圖選擇器切換帳戶中的地圖。選取「建立地圖」即可建立有獨立聯盟與指派的新地圖。"
+            },
+            "alliances": {
+                "title": "聯盟",
+                "body": "選擇聯盟以醒目標示其區域並查看各等級摘要。再次選取即可取消醒目標示。「更多詳細資料」會列出所有區域。",
+                "bodyEmpty": "新增的聯盟會顯示於此。選擇聯盟即可醒目標示其區域並查看各等級摘要。"
+            },
+            "importAlliances": {
+                "title": "從其他地圖匯入聯盟",
+                "body": "在聯盟清單中選取「匯入聯盟」，選擇來源地圖，再挑選要複製的聯盟。此地圖已有的聯盟無法選取，也可在匯入前取消勾選。匯入的聯盟會保留標籤、名稱和顏色，但不會複製區域指派。"
+            },
+            "assign": {
+                "title": "指派區域",
+                "bodyWaiting": "範例區域已醒目標示。選擇任一區域即可開啟指派選單；若不想變更內容，請略過此步驟。",
+                "bodyNoAlliances": "範例區域已醒目標示。選擇任一區域即可開啟指派選單。指派區域前必須先有聯盟。您可以先返回「新增聯盟」步驟。",
+                "bodyPopup": "在 Both 檢視中，請先選擇 Initial 或 Final。接著選擇聯盟，或選擇「未指派」以清除指派。地圖會依選擇更新。"
+            },
+            "unassigned": {
+                "title": "尋找未指派區域",
+                "body": "這些列會依等級統計未指派區域。選擇等級以醒目標示區域，再次選取即可取消。在 Both 檢視中，只會計算兩組都未指派的區域；在 Initial 或 Final 檢視中，只會計算所選組別。"
+            },
+            "manage": {
+                "title": "管理聯盟",
+                "body": "您最多可在此新增 {{max}} 個聯盟。每個聯盟都需要不超過 {{tagMax}} 個字元的簡短標籤及一種顏色。名稱為選填，最多 {{nameMax}} 個字元。",
+                "bodyEdit": "選擇鉛筆圖示即可編輯聯盟。",
+                "bodyDelete": "刪除聯盟會清除其在 Initial 與 Final 中的所有指派。"
+            },
+            "addAlliance": {
+                "title": "新增聯盟",
+                "body": "「新增聯盟」表單已開啟。請依照指南輸入資料，再選擇「儲存」或「取消」。教學不會代您填寫或送出表單。"
+            },
+            "saveChanges": {
+                "title": "儲存變更",
+                "owner": "變更會儲存至帳戶。選取「儲存」即可立即儲存。",
+                "guest": "變更會自動儲存在此瀏覽器。選取「儲存」即可立即儲存。"
+            },
+            "downloadMap": {
+                "title": "下載地圖",
+                "body": "選取「下載」即可將地圖匯出為 PNG 圖片。",
+                "bodyViaShare": "在較小的螢幕上，開啟「分享」並選取「下載」即可匯出 PNG 圖片。"
+            },
+            "shareMap": {
+                "title": "分享地圖",
+                "guest": "分享連結需要帳戶。分享後會建立唯讀頁面，其他人可查看但無法編輯。",
+                "owner": "開啟「分享」並選取「編輯網址」以自訂連結代稱。使用 3–30 個小寫字母或數字，單一連字號只能出現在中間；儲存可用的代稱後再複製連結。檢視者可移動和縮放地圖，但無法編輯。"
+            },
+            "restartTutorial": {
+                "title": "再次觀看導覽",
+                "body": "選擇頁首的「說明」，再選擇功能教學或重新觀看完整地圖導覽。"
+            }
+        },
+        "addAllianceGuide": {
+            "label": "新增聯盟表單指南",
+            "progress": "表單指南：第 {{current}} 項，共 {{total}} 項",
+            "back": "上一步",
+            "next": "下一步",
+            "done": "完成",
+            "steps": {
+                "tag": {
+                    "title": "選擇簡短標籤",
+                    "body": "輸入聯盟標籤。此欄為必填，最多 {{tagMax}} 個字元。"
+                },
+                "name": {
+                    "title": "新增聯盟名稱",
+                    "body": "聯盟名稱為選填，最多 {{nameMax}} 個字元。"
+                },
+                "color": {
+                    "title": "選擇顏色",
+                    "body": "選擇顏色，以便在地圖上識別此聯盟及其區域。"
+                },
+                "save": {
+                    "title": "準備好後儲存",
+                    "body": "選擇「儲存」即可將聯盟新增至地圖。這會實際變更地圖，教學不會代您儲存。選擇「取消」即可關閉表單而不新增聯盟。"
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "選擇地圖",
+            "title": "你想規劃什麼？",
+            "description": "選擇適合你計畫的地圖。隨時可以回到這裡切換規劃工具。",
+            "backHome": "返回首頁",
+            "caption": "選擇規劃空間",
+            "sectionKicker": "地圖規劃工具",
+            "sectionTitle": "選擇規劃工具以開始",
+            "options": {
+                "city": {
+                    "eyebrow": "城市地圖",
+                    "title": "城市規劃器",
+                    "description": "建立和管理城市地圖，整理聯盟，並一起規劃領地。",
+                    "action": "開啟城市規劃器"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS 地圖",
+                    "title": "首都/SVS規劃器",
+                    "description": "使用專用活動地圖編輯器規劃首都或SVS領地。",
+                    "action": "開啟首都/SVS規劃器"
+                },
+                "volcano": {
+                    "eyebrow": "火山地圖",
+                    "title": "火山規劃器",
+                    "description": "規劃火山區域、路線及聯盟控制。",
+                    "action": "正在考慮",
+                    "editorAction": "開啟火山地圖編輯器"
+                },
+                "canyonClash": {
+                    "eyebrow": "峽谷衝突地圖",
+                    "title": "峽谷衝突",
+                    "description": "與聯盟一起規劃峽谷衝突的路線和領地。",
+                    "action": "正在考慮"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ 峽谷衝突地圖：\n目前正被懶惰挾持",
+                "subtitle": "峽谷已經準備好了，但地圖編輯器還沒有。",
+                "message": "峽谷衝突地圖仍在考慮中。翻成白話：它只存在於Sankeyyy的想像裡，目前還沒有進展。",
+                "motivation": "想讓進度快一點？送Sankeyyy鮮花，或是多稱讚他幾句。他很容易分心，開發進度好像就是靠這個推動的。",
+                "briberyTitle": "要怎麼讓它實現？",
+                "flowersTitle": "鮮花",
+                "complimentsTitle": "讚美",
+                "complimentPickerTitle": "為Sankeyyy選一句讚美",
+                "roll": "隨機選一句讚美",
+                "rolling": "抽取中…",
+                "copyCompliment": "複製這句讚美",
+                "compliments": [
+                    "Sankeyyy，你是傳奇英雄嗎？有你在，整個州都更強。",
+                    "連殭屍也會停下來欣賞你。",
+                    "你的微笑比滿級英雄的屬性還厲害。",
+                    "你是大家上線的真正理由。",
+                    "有你在，首都都顯得普通了。",
+                    "我願意把最後一個補給箱讓給你。",
+                    "你的存在比一次完整的聯盟集結更強。",
+                    "你比565州的和平日子還稀有。",
+                    "如果魅力也是兵種，你就是一支滿編部隊。",
+                    "不管你去哪裡，我都會跟隨你的行軍。",
+                    "Sankeyyy，你就是傳說級掉落。",
+                    "有你在，整個伺服器都閃閃發光。"
+                ],
+                "profileLabel": "開發者資料",
+                "developerName": "Sankeyyy",
+                "stateLabel": "州",
+                "allianceLabel": "聯盟",
+                "rankLabel": "段位",
+                "rankAside": "重要到看起來總像很忙。",
+                "disclaimer": "讚美可能加快開發速度，但不保證有結果。鮮花恕不退款。",
+                "copySuccess": "已複製賄賂訊息。",
+                "copyFailed": "無法複製賄賂訊息。"
+            }
+        },
         "welcome": {
             "heroEyebrow": "全新篇章，從這裡開始",
             "titleLead": "歡迎來到",
@@ -101,10 +613,10 @@
                     "action": "進入遊戲"
                 },
                 "map": {
-                    "action": "開始規劃",
-                    "description": "建立並探索互動式遷移地圖、整理聯盟並規劃領地。",
                     "eyebrow": "規劃你的地圖",
-                    "title": "開啟地圖編輯器"
+                    "title": "開啟地圖編輯器",
+                    "description": "建立並探索互動式遷移地圖、整理聯盟並規劃領地。",
+                    "action": "開始規劃"
                 }
             }
         },
@@ -129,6 +641,54 @@
             "sessionSignInAgain": "請重新登入以繼續。",
             "signIn": "登入",
             "signOut": "登出",
+            "map": {
+                "title": "互動式聯盟地圖",
+                "collapseSidebar": "收合地圖側邊欄",
+                "expandSidebar": "展開地圖側邊欄",
+                "zoomIn": "放大",
+                "zoomOut": "縮小",
+                "downloadImage": "下載 PNG 格式地圖",
+                "downloadImageSuccess": "地圖圖片已成功下載。",
+                "downloadImageFailed": "無法下載地圖圖片。",
+                "shareMap": "分享地圖",
+                "shareMapDescription": "複製此連結即可分享目前的地圖檢視。",
+                "shareLinkCopied": "連結已複製到剪貼簿。",
+                "shareLinkCopyFailed": "無法複製連結。你可以選取連結並手動複製。",
+                "alliances": "聯盟",
+                "regionCount": "{{count}} 個地區",
+                "noAssignedRegions": "此聯盟尚未分配任何地區。",
+                "moreDetail": "更多詳情 →",
+                "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
+                "levelCity": "等級 {{level}} · {{city}}",
+                "coordinates": "座標：X {{x}}，Y {{y}}",
+                "captureBuffs": {
+                    "total": "最終總增益",
+                    "foodProductionSpeed": "食物生產速度 +{{percent}}%",
+                    "zentYieldsBonus": "Zent產量加成 +{{percent}}%",
+                    "constructionSpeed": "建造速度 +{{percent}}%",
+                    "troopAtk": "部隊攻擊力 +{{percent}}%"
+                },
+                "zoomPercent": "{{percent}}%",
+                "level": "等級",
+                "alliance": "聯盟",
+                "region": "地區",
+                "unassigned": "未分配",
+                "cities": "城市",
+                "regionName": "地區 {{number}}",
+                "assignmentModes": {
+                    "label": "地圖分配模式",
+                    "initial": "初始",
+                    "final": "最終",
+                    "startName": "開始",
+                    "endName": "結束",
+                    "both": "兩者"
+                },
+                "loadingSavedMap": "正在載入已儲存的地圖…",
+                "savedMapLoadFailed": "無法載入已儲存的地圖。",
+                "savedMapSaveFailed": "無法儲存地圖變更。",
+                "savingMap": "正在儲存地圖…",
+                "mapSaved": "地圖已儲存"
+            },
             "reviewAccess": "審核存取權限",
             "tokenPlaceholder": "貼上你的私密 UUID 或權杖",
             "tokenVerifyError": "無法驗證存取權杖。請檢查連結或金鑰後再試一次。",
@@ -139,55 +699,7 @@
             "tokenLabel": "管理團隊存取權杖或 UUID",
             "verifying": "驗證中…",
             "authenticate": "驗證身分",
-            "loginPrivacy": "僅供管理團隊存取。工作階段會自動逾期，州管理員也可撤銷存取權限。",
-            "map": {
-                "title": "互動式聯盟地圖",
-                "zoomIn": "放大",
-                "zoomOut": "縮小",
-                "alliances": "聯盟",
-                "regionCount": "{{count}} 個地區",
-                "noAssignedRegions": "此聯盟尚未分配任何地區。",
-                "moreDetail": "更多詳情 →",
-                "levelCity": "等級 {{level}} · {{city}}",
-                "zoomPercent": "{{percent}}%",
-                "level": "等級",
-                "alliance": "聯盟",
-                "region": "地區",
-                "unassigned": "未分配",
-                "cities": "城市",
-                "regionName": "地區 {{number}}",
-                "loadingSavedMap": "正在載入已儲存的地圖…",
-                "savedMapLoadFailed": "無法載入已儲存的地圖。",
-                "savedMapSaveFailed": "無法儲存地圖變更。",
-                "savingMap": "正在儲存地圖…",
-                "mapSaved": "地圖已儲存",
-                "captureBuffs": {
-                    "total": "最終總增益",
-                    "foodProductionSpeed": "食物生產速度 +{{percent}}%",
-                    "zentYieldsBonus": "Zent產量加成 +{{percent}}%",
-                    "constructionSpeed": "建造速度 +{{percent}}%",
-                    "troopAtk": "部隊攻擊力 +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "地圖分配模式",
-                    "initial": "初始",
-                    "final": "最終",
-                    "startName": "開始",
-                    "endName": "結束",
-                    "both": "兩者"
-                },
-                "downloadImage": "下載 PNG 格式地圖",
-                "downloadImageFailed": "無法下載地圖圖片。",
-                "downloadImageSuccess": "地圖圖片已成功下載。",
-                "shareMap": "分享地圖",
-                "shareMapDescription": "複製此連結即可分享目前的地圖檢視。",
-                "shareLinkCopied": "連結已複製到剪貼簿。",
-                "shareLinkCopyFailed": "無法複製連結。你可以選取連結並手動複製。",
-                "finalModeNote": "僅顯示最終區域；增益依最終分配計算。",
-                "coordinates": "座標：X {{x}}，Y {{y}}",
-                "collapseSidebar": "收合地圖側邊欄",
-                "expandSidebar": "展開地圖側邊欄"
-            }
+            "loginPrivacy": "僅供管理團隊存取。工作階段會自動逾期，州管理員也可撤銷存取權限。"
         },
         "about565": {
             "state": "565州",
@@ -255,71 +767,6 @@
                 "banterDescription": "我們會開玩笑、互相調侃，也會競爭。但享受樂趣和讓別人感到不受歡迎是兩回事。我們相信，這個界線很重要。",
                 "peopleTitle": "人比排名重要",
                 "peopleDescription": "我們追求勝利，但絕不以犧牲社群為代價。遊戲本該帶來樂趣，沒有任何活動或排名值得讓玩家因此受苦。"
-            }
-        },
-        "mapPlanner": {
-            "eyebrow": "選擇地圖",
-            "title": "你想規劃什麼？",
-            "description": "選擇適合你計畫的地圖。隨時可以回到這裡切換規劃工具。",
-            "backHome": "返回首頁",
-            "caption": "選擇規劃空間",
-            "sectionKicker": "地圖規劃工具",
-            "sectionTitle": "選擇規劃工具以開始",
-            "options": {
-                "city": {
-                    "eyebrow": "城市地圖",
-                    "title": "城市規劃器",
-                    "description": "建立和管理城市地圖，整理聯盟，並一起規劃領地。",
-                    "action": "開啟城市規劃器"
-                },
-                "capital": {
-                    "eyebrow": "首都 / SVS 地圖",
-                    "title": "首都/SVS規劃器",
-                    "description": "使用專用活動地圖編輯器規劃首都或SVS領地。",
-                    "action": "開啟首都/SVS規劃器"
-                },
-                "volcano": {
-                    "eyebrow": "火山地圖",
-                    "title": "火山規劃器",
-                    "description": "規劃火山區域、路線及聯盟控制。",
-                    "action": "正在考慮"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 火山規劃器：目前遭懶惰挾持",
-                "subtitle": "不只有火山在休眠。",
-                "message": "此功能仍在考慮中。說穿了：它只存在於Sankeyyy的想像裡，目前還沒有任何進展。",
-                "motivation": "想加快進度？送花給Sankeyyy，或是把讚美砸向他。他很容易分心，而且顯然這就是這裡的開發方式。",
-                "briberyTitle": "要怎麼讓它實現？",
-                "flowersTitle": "鮮花",
-                "complimentsTitle": "讚美",
-                "complimentPickerTitle": "為Sankeyyy選一句讚美",
-                "roll": "隨機選一句讚美",
-                "rolling": "抽取中…",
-                "copyCompliment": "複製這句讚美",
-                "compliments": [
-                    "Sankeyyy，你是傳奇英雄嗎？有你在，整個州都更強。",
-                    "連殭屍也會停下來欣賞你。",
-                    "你的微笑比滿級英雄的屬性還厲害。",
-                    "你是大家上線的真正理由。",
-                    "有你在，首都都顯得普通了。",
-                    "我願意把最後一個補給箱讓給你。",
-                    "你的存在比一次完整的聯盟集結更強。",
-                    "你比565州的和平日子還稀有。",
-                    "如果魅力也是兵種，你就是一支滿編部隊。",
-                    "不管你去哪裡，我都會跟隨你的行軍。",
-                    "Sankeyyy，你就是傳說級掉落。",
-                    "有你在，整個伺服器都閃閃發光。"
-                ],
-                "profileLabel": "開發者資料",
-                "developerName": "Sankeyyy",
-                "stateLabel": "州",
-                "allianceLabel": "聯盟",
-                "rankLabel": "段位",
-                "rankAside": "重要到看起來總像很忙。",
-                "disclaimer": "讚美可能加快開發速度，但不保證有結果。鮮花恕不退款。",
-                "copySuccess": "已複製賄賂訊息。",
-                "copyFailed": "無法複製賄賂訊息。"
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "已取消辨識。你仍可在下方手動輸入資料。",
             "invalidScore": "未接受此申請人的資料，因為計算出的遷州分數必須介於 10 到 1000 之間；資料可能有誤。",
             "continue": "繼續填寫戰力資料",
+            "clearForm": "重新開始",
+            "clearFormTitle": "清除所有表單資料？",
+            "clearFormConfirmation": "這將刪除在每個應用程式步驟中輸入的所有值。此操作無法撤銷。",
             "screenshotOptional": "戰力明細截圖（選填）",
             "intro": "上傳截圖即可自動填入下方欄位；也可以略過此步驟，改為手動輸入。",
             "title": "戰力明細截圖",
@@ -513,10 +963,7 @@
             "techPlaceholder": "例如 19,187,725",
             "troopPlaceholder": "例如 66,198,020",
             "heroPlaceholder": "例如 62,634,222",
-            "vehiclePlaceholder": "例如 9,436,786",
-            "clearForm": "重新開始",
-            "clearFormTitle": "清除所有表單資料？",
-            "clearFormConfirmation": "這將刪除在每個應用程式步驟中輸入的所有值。此操作無法撤銷。"
+            "vehiclePlaceholder": "例如 9,436,786"
         },
         "groupUpload": {
             "invalidType": "請選擇 PNG 或 JPG/JPEG 格式的圖片檔。",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "例如 45,000,000",
             "vehiclePlaceholder": "例如 8,000,000"
         },
+        "groupT10": {
+            "label": "T10研究",
+            "complete": "完成",
+            "incomplete": "進行中",
+            "percent": "研究完成度（0-99%）",
+            "autoComplete": "由於 Tech Power 大於 25M，因此自動標記為完成。",
+            "resolveMember": "在繼續之前添加 {{name}} 的 T10 研究狀態和進展。"
+        },
         "review": {
             "updateFailed": "更新申請失敗",
             "deleted": "此申請已遭刪除，無法再更新。尚未儲存的內容仍保留在此；請開始新申請並重新提交。",
@@ -667,22 +1122,14 @@
             "f1": "請輸入大於 0 的 F1 競技場戰力。",
             "f2": "請輸入大於 0 的 F2 競技場戰力。",
             "f3": "請輸入大於 0 的 F3 競技場戰力。",
+            "t10Research": "選擇T10研究是否完成。",
+            "t10ResearchPercent": "輸入 0 到 99 之間的整數完成百分比。",
             "migrationType": "請選擇個人遷州或團體遷州。",
             "representative": "請輸入團體代表的遊戲名稱。",
             "destinations": "請選擇「任意聯盟」或至少一個目標聯盟。",
             "reason": "請至少用 10 個字說明你想遷州的原因。",
             "reasonMax": "遷州原因請勿超過 1,000 個字。",
-            "commentsMax": "補充說明請勿超過 1,000 個字。",
-            "t10Research": "選擇T10研究是否完成。",
-            "t10ResearchPercent": "輸入 0 到 99 之間的整數完成百分比。"
-        },
-        "groupT10": {
-            "label": "T10研究",
-            "complete": "完成",
-            "incomplete": "進行中",
-            "percent": "研究完成度（0-99%）",
-            "autoComplete": "由於 Tech Power 大於 25M，因此自動標記為完成。",
-            "resolveMember": "在繼續之前添加 {{name}} 的 T10 研究狀態和進展。"
+            "commentsMax": "補充說明請勿超過 1,000 個字。"
         }
     },
     "components": {
@@ -1029,11 +1476,11 @@
             "leaderboard": "排行榜",
             "secondaryNavigation": "遊戲選單",
             "settings": "設定",
-            "closeAccount": "關閉玩家帳戶",
             "communityLead": "社群",
             "communityTail": "共同創作",
             "backToMenu": "返回選單",
             "backToPauseMenu": "返回暫停選單",
+            "closeAccount": "關閉玩家帳戶",
             "stagesReached": "已到達關卡",
             "statPoints": "屬性點",
             "area": "區域 {{number}}",
@@ -1150,7 +1597,31 @@
             "chooseLanguage": "選擇語言",
             "touchControls": "觸控操作",
             "joysticksQuestion": "何時顯示虛擬搖桿？",
+            "touchControlsTitle": "觸控控制",
             "touchControlsVisibility": "觸控操作顯示方式",
+            "controlLayout": "控制佈局",
+            "controlLayoutHint": "選擇哪一隻手控制運動。",
+            "rightHanded": "右手",
+            "leftHanded": "左撇子",
+            "joystickAppearance": "搖桿外觀",
+            "joystickAppearanceHint": "自訂兩個浮動棒。",
+            "baseOpacity": "基礎和輝光不透明度",
+            "thumbOpacity": "大拇指不透明",
+            "joystickSize": "搖桿尺寸",
+            "small": "小號",
+            "medium": "中等",
+            "large": "大號",
+            "joystickPreview": "運動和瞄準桿的即時預覽",
+            "joystickBehaviour": "搖桿行為",
+            "joystickBehaviourHint": "選擇移動桿的顯示方式。",
+            "fixed": "固定",
+            "floating": "浮動",
+            "joystickPosition": "職位",
+            "edgePosition": "邊緣（{{side}}）",
+            "innerPosition": "內（{{side}}）",
+            "middlePositionMiddle": "中",
+            "leftSide": "左",
+            "rightSide": "對",
             "auto": "自動",
             "always": "始終",
             "never": "從不",
@@ -1161,12 +1632,6 @@
             "battlefieldView": "選擇戰場檢視。",
             "standard": "標準",
             "compact": "緊湊",
-            "fullscreen": "全屏",
-            "fullscreenDescription": "選擇遊戲預設的開啟方式。",
-            "fullscreenOn": "全屏",
-            "fullscreenOnHint": "沉浸式檢視",
-            "fullscreenOff": "視窗模式",
-            "fullscreenOffHint": "保留瀏覽器控制元件",
             "pauseGame": "暫停遊戲",
             "keyBindings": "按鍵繫結",
             "pressKey": "按下一個鍵",
@@ -1200,31 +1665,7 @@
             "soundEffects": "音效",
             "littleThings": "細節也重要",
             "effectsVolume": "音效音量",
-            "soundEffectFootnote": "拾取物品、受傷和戰鬥提示音。",
-            "touchControlsTitle": "觸控控制",
-            "controlLayout": "控制佈局",
-            "controlLayoutHint": "選擇哪一隻手控制運動。",
-            "rightHanded": "右手",
-            "leftHanded": "左撇子",
-            "joystickAppearance": "搖桿外觀",
-            "joystickAppearanceHint": "自訂兩個浮動棒。",
-            "baseOpacity": "基礎和輝光不透明度",
-            "thumbOpacity": "大拇指不透明",
-            "joystickSize": "搖桿尺寸",
-            "small": "小號",
-            "medium": "中等",
-            "large": "大號",
-            "joystickPreview": "運動和瞄準桿的即時預覽",
-            "joystickBehaviour": "搖桿行為",
-            "joystickBehaviourHint": "選擇移動桿的顯示方式。",
-            "fixed": "固定",
-            "floating": "浮動",
-            "joystickPosition": "職位",
-            "edgePosition": "邊緣（{{side}}）",
-            "innerPosition": "內（{{side}}）",
-            "middlePositionMiddle": "中",
-            "leftSide": "左",
-            "rightSide": "對"
+            "soundEffectFootnote": "拾取物品、受傷和戰鬥提示音。"
         },
         "hud": {
             "runStatus": "本局狀態",
@@ -1278,6 +1719,9 @@
             "pauseDetails": "暫停選單詳情",
             "coreAttributes": "核心屬性",
             "fineTuneBuild": "調整你的角色配置。",
+            "firingRange": "射程",
+            "firingRangeDescription": "彈體的最大飛行距離。",
+            "rangeUnit": "單位",
             "unlimitedStatsDev": "測試模式：屬性點無限",
             "unusedStatPoints": "未使用屬性點：{{count}}",
             "rareAbilities": "稀有能力",
@@ -1308,10 +1752,7 @@
             "resumeWhenReady": "準備好後即可繼續。",
             "resume": "繼續",
             "backToGame": "返回遊戲",
-            "guides": "指南",
-            "firingRange": "射程",
-            "firingRangeDescription": "彈體的最大飛行距離。",
-            "rangeUnit": "單位"
+            "guides": "指南"
         },
         "effects": {
             "active": "生效中的效果",
@@ -1393,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "生存模式",
+            "siegeImpossible": "不可能難度攻城戰",
+            "siegeImpossibleSubmissionFailed": "無法提交不可能難度攻城戰的分數，請在下一場遊戲中再試一次。",
+            "siegeImpossibleSignIn": "開始不可能難度的遊戲前，請先登入以將分數提交至排行榜。",
             "loading": "正在載入排行榜…",
             "loadFailed": "暫時無法載入排行榜。",
             "retrying": "正在重試…",
@@ -1402,12 +1847,6 @@
             "score": "得分",
             "time": "用時",
             "title": "排行榜",
-            "previous": "上一頁",
-            "next": "下一頁",
-            "survival": "生存模式",
-            "siegeImpossible": "不可能難度攻城戰",
-            "siegeImpossibleSubmissionFailed": "無法提交不可能難度攻城戰的分數，請在下一場遊戲中再試一次。",
-            "siegeImpossibleSignIn": "開始不可能難度的遊戲前，請先登入以將分數提交至排行榜。",
             "topThree": "前三名玩家",
             "you": "你",
             "yourRank": "你的排名",
@@ -1415,7 +1854,9 @@
             "pointsToPass": "再得 {{points}} 分即可超越第 #{{rank}} 名",
             "onTop": "你已名列前茅！",
             "pointsToReachTop": "再得 {{points}} 分即可進入前 {{topN}} 名",
-            "pointsLabel": "{{score}} 分"
+            "pointsLabel": "{{score}} 分",
+            "previous": "上一頁",
+            "next": "下一頁"
         },
         "account": {
             "title": "玩家帳戶",
@@ -1449,14 +1890,7 @@
             "hidePassword": "隱藏密碼",
             "randomizeAvatar": "隨機更換頭像"
         },
-        "submission": {
-            "name": "排行榜名稱",
-            "enterName": "輸入名稱以提交成績。"
-        },
         "results": {
-            "newHighScore": "新高分！",
-            "newHighScoreRecorded": "已記錄新高分！",
-            "personalBest": "個人最佳",
             "practice": "練習對局",
             "tutorialOver": "教程對局結束",
             "practiceNotSubmitted": "練習對局不會提交到排行榜。",
@@ -1486,6 +1920,9 @@
             "nextRun": "下一場由你書寫",
             "retryLevel": "重試本關",
             "finalScore": "最終得分",
+            "newHighScore": "新高分！",
+            "newHighScoreRecorded": "已記錄新高分！",
+            "personalBest": "個人最佳",
             "campaignRunsSeparate": "戰役對局與標準生存模式記錄分開計算。",
             "campaignRun": "戰役對局",
             "notThisTimeLead": "這次",
@@ -1572,18 +2009,18 @@
             "rareGoldDetails": "獲得 1 點稀有點數。"
         },
         "notifications": {
-            "scoreSubmissionFailed": "無法儲存你的新高分，請稍後再試。",
             "discovered": "已發現{{name}}",
             "firstEncounter": "已記錄首次遭遇。保持警惕。",
             "campaignLocked": "該戰役關卡已鎖定或不可用。",
             "renderInitFailed": "無法初始化遊戲畫面。",
             "fullscreenExitFailed": "無法退出全屏模式。",
+            "fullscreenHoldEscape": "按住 Esc 退出全螢幕。",
+            "fullscreenPauseShortcut": "按 {{key}} 可在全螢幕模式下暫停遊戲。",
+            "scoreSubmissionFailed": "無法儲存你的新高分，請稍後再試。",
             "campaignProgressSaveFailed": "無法儲存戰役進度：{{error}}",
             "campaignProgressSaveFailedSimple": "無法儲存戰役進度。",
             "campaignPointsSaveFailed": "無法儲存戰役屬性點：{{error}}",
-            "campaignPointsSaveFailedSimple": "無法儲存戰役屬性點。",
-            "fullscreenHoldEscape": "按住 Esc 退出全螢幕。",
-            "fullscreenPauseShortcut": "按 {{key}} 可在全螢幕模式下暫停遊戲。"
+            "campaignPointsSaveFailedSimple": "無法儲存戰役屬性點。"
         },
         "canvas": {
             "ariaLabel": "565 殭屍生存。使用設定的移動按鍵或觸控操作來移動。用滑鼠或瞄準搖桿瞄準，武器會自動朝選定方向射擊。拾取炸彈後，按設定的炸彈鍵或觸控按鈕使用。最多拾取五座炮塔，然後在競技場空地右鍵或雙擊放置。",
@@ -1612,6 +2049,10 @@
             "ariaLabel": "暫停遊戲。按 Esc 或 P。",
             "title": "暫停（Esc）",
             "label": "暫停（Esc）"
+        },
+        "fullscreenButton": {
+            "enter": "進入全螢幕",
+            "exit": "退出全螢幕"
         },
         "bosses": {
             "charger": "衝鋒者",
@@ -1896,504 +2337,7 @@
                 "name": "工業箱",
                 "description": "帶有耐用金屬護板、可能掉落戰利品的加固儲物箱。"
             }
-        },
-        "fullscreenButton": {
-            "enter": "進入全螢幕",
-            "exit": "退出全螢幕"
         }
-    },
-    "capitalMapDisclaimer": {
-        "title": "進入首都地圖前",
-        "intro": "繼續之前，請先了解以下事項。",
-        "sensitivity": "首都戰略屬於敏感資訊。在此做出的決策可能直接影響您所在州的勝負。",
-        "securityLead": "基於安全考量，",
-        "localData": "所有地圖資料僅儲存在您的裝置上。我們不會將資料上傳至伺服器、進行追蹤或替您備份。",
-        "responsibility": "這也代表一項重要取捨：您必須為自己的資料負全責。清除瀏覽器資料、更換裝置、瀏覽器故障或意外刪除資料，都可能造成資料永久遺失。",
-        "recovery": "我們不會監控或復原您的地圖資料，也不保證資料安全。如果您的策略很重要，請務必自行備份。",
-        "acknowledgment": "繼續即表示您確認資料僅儲存在自己的裝置上，並由您負責妥善保管。",
-        "continue": "我已瞭解，繼續",
-        "goBack": "返回"
-    },
-    "ui": {
-        "dialogClose": "關閉",
-        "sheetClose": "關閉",
-        "sidebar": "側邊欄",
-        "sidebarDescription": "顯示行動版側邊欄。",
-        "toggleSidebar": "切換側邊欄",
-        "pagination": "分頁",
-        "previousPage": "前往上一頁",
-        "previous": "上一個",
-        "nextPage": "前往下一頁",
-        "next": "下一個",
-        "morePages": "更多頁面",
-        "breadcrumb": "導覽路徑",
-        "more": "更多",
-        "previousSlide": "上一張投影片",
-        "nextSlide": "下一張投影片",
-        "spinnerLoading": "載入中",
-        "carousel": "輪播",
-        "slide": "投影片"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "地圖說明",
-            "tooltip": "地圖功能說明"
-        },
-        "picker": {
-            "title": "需要什麼協助？",
-            "description": "選擇功能查看簡短教學，或完整了解地圖操作。",
-            "featuredLabel": "完整指南",
-            "startTour": "開始導覽",
-            "categories": {
-                "mapBasics": "地圖基本操作",
-                "alliances": "聯盟",
-                "regionManagement": "區域管理",
-                "sharingExport": "分享與匯出"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "完整地圖導覽",
-                "description": "探索地圖及其主要功能。"
-            },
-            "navigate": {
-                "title": "移動地圖",
-                "description": "學習移動及縮放地圖。"
-            },
-            "modes": {
-                "title": "比較 Initial 與 Final",
-                "description": "了解 Initial、Final 與 Both 檢視模式。"
-            },
-            "alliances": {
-                "title": "查看聯盟區域",
-                "description": "選擇聯盟以查看其區域與摘要。"
-            },
-            "addAlliance": {
-                "title": "新增聯盟",
-                "description": "了解如何新增聯盟。",
-                "unavailable": "聯盟數量已達上限。"
-            },
-            "assign": {
-                "title": "指派區域",
-                "description": "為地圖上的區域選擇聯盟。",
-                "unavailable": "請先新增聯盟，才能指派區域。"
-            },
-            "unassigned": {
-                "title": "尋找未指派區域",
-                "description": "使用等級摘要尋找尚未加入聯盟的區域。"
-            },
-            "manage": {
-                "title": "管理聯盟",
-                "description": "了解如何編輯或刪除聯盟。"
-            },
-            "saveShare": {
-                "title": "儲存、下載或分享",
-                "description": "儲存變更、下載 PNG 或分享連結。"
-            },
-            "mapManagement": {
-                "title": "切換或建立地圖",
-                "description": "從帳戶選擇地圖，或建立另一張地圖。"
-            },
-            "importAlliances": {
-                "title": "匯入聯盟",
-                "description": "將其他地圖中所選的聯盟複製到此地圖。",
-                "unavailable": "請先建立另一張地圖，才能匯入聯盟。"
-            },
-            "stageSelector": {
-                "title": "瞭解階段選取器",
-                "description": "瞭解各階段顯示的內容，以及初始／最終比較的運作方式。"
-            }
-        },
-        "prompt": {
-            "title": "快速了解地圖？",
-            "body": "學習檢視地圖、將區域指派給聯盟，以及儲存或分享計畫。大約只需一分鐘。",
-            "start": "開始導覽",
-            "skip": "略過導覽"
-        },
-        "controls": {
-            "next": "下一步",
-            "back": "上一步",
-            "skipTour": "略過導覽",
-            "skipStep": "略過此步驟",
-            "finish": "完成",
-            "progress": "第 {{current}} 項，共 {{total}} 項",
-            "stepAnnouncement": "第 {{current}} 步，共 {{total}} 步：{{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "規劃聯盟地圖",
-                "body": "地圖上已標示區域與城市。了解如何新增聯盟、指派區域、比較 Initial 與 Final，以及儲存或分享計畫。"
-            },
-            "navigate": {
-                "title": "移動地圖",
-                "bodyDesktop": "拖曳空白處即可移動地圖。使用滑鼠滾輪縮放，或透過縮放控制項將比例設為 {{min}}% 至 {{max}}%。將游標移至地圖上即可查看座標。",
-                "bodyTouch": "拖曳空白處即可移動地圖。以雙指捏合縮放，或透過縮放控制項將比例設為 {{min}}% 至 {{max}}%。"
-            },
-            "modes": {
-                "title": "Initial、Final 或 Both",
-                "body": "Initial 與 Final 是兩組不同的指派。Both 檢視會同時顯示兩組：純色代表 Final，條紋代表 Initial。Both 僅供檢視。指派區域時，請選擇要變更的組別。"
-            },
-            "alliances": {
-                "title": "聯盟",
-                "body": "選擇聯盟以醒目標示其區域並查看各等級摘要。再次選取即可取消醒目標示。「更多詳細資料」會列出所有區域。",
-                "bodyEmpty": "新增的聯盟會顯示於此。選擇聯盟即可醒目標示其區域並查看各等級摘要。"
-            },
-            "assign": {
-                "title": "指派區域",
-                "bodyWaiting": "範例區域已醒目標示。選擇任一區域即可開啟指派選單；若不想變更內容，請略過此步驟。",
-                "bodyNoAlliances": "範例區域已醒目標示。選擇任一區域即可開啟指派選單。指派區域前必須先有聯盟。您可以先返回「新增聯盟」步驟。",
-                "bodyPopup": "在 Both 檢視中，請先選擇 Initial 或 Final。接著選擇聯盟，或選擇「未指派」以清除指派。地圖會依選擇更新。"
-            },
-            "unassigned": {
-                "title": "尋找未指派區域",
-                "body": "這些列會依等級統計未指派區域。選擇等級以醒目標示區域，再次選取即可取消。在 Both 檢視中，只會計算兩組都未指派的區域；在 Initial 或 Final 檢視中，只會計算所選組別。"
-            },
-            "manage": {
-                "title": "管理聯盟",
-                "body": "您最多可在此新增 {{max}} 個聯盟。每個聯盟都需要不超過 {{tagMax}} 個字元的簡短標籤及一種顏色。名稱為選填，最多 {{nameMax}} 個字元。",
-                "bodyEdit": "選擇鉛筆圖示即可編輯聯盟。",
-                "bodyDelete": "刪除聯盟會清除其在 Initial 與 Final 中的所有指派。"
-            },
-            "addAlliance": {
-                "title": "新增聯盟",
-                "body": "「新增聯盟」表單已開啟。請依照指南輸入資料，再選擇「儲存」或「取消」。教學不會代您填寫或送出表單。"
-            },
-            "saveShare": {
-                "title": "儲存、下載或分享",
-                "saveGuest": "變更會自動儲存至此瀏覽器。選擇「儲存」即可立即儲存。",
-                "saveOwner": "變更會儲存至您的帳戶。選擇「儲存」即可立即儲存。",
-                "download": "選擇「下載」即可將地圖匯出為 PNG 圖片。",
-                "downloadViaShare": "開啟「分享」並選擇「下載」即可匯出 PNG 圖片。",
-                "shareGuest": "分享連結需要帳戶。系統會建立唯讀頁面，其他人可檢視但無法編輯。",
-                "shareOwner": "「分享」會建立唯讀連結。訪客可以移動及縮放地圖，但無法編輯。"
-            },
-            "restartTutorial": {
-                "title": "再次觀看導覽",
-                "body": "選擇頁首的「說明」，再選擇功能教學或重新觀看完整地圖導覽。"
-            },
-            "mapManagement": {
-                "title": "你的地圖",
-                "body": "使用地圖選擇器切換帳戶中的地圖。選取「建立地圖」即可建立有獨立聯盟與指派的新地圖。"
-            },
-            "importAlliances": {
-                "title": "從其他地圖匯入聯盟",
-                "body": "在聯盟清單中選取「匯入聯盟」，選擇來源地圖，再挑選要複製的聯盟。此地圖已有的聯盟無法選取，也可在匯入前取消勾選。匯入的聯盟會保留標籤、名稱和顏色，但不會複製區域指派。"
-            },
-            "saveChanges": {
-                "title": "儲存變更",
-                "owner": "變更會儲存至帳戶。選取「儲存」即可立即儲存。",
-                "guest": "變更會自動儲存在此瀏覽器。選取「儲存」即可立即儲存。"
-            },
-            "downloadMap": {
-                "title": "下載地圖",
-                "body": "選取「下載」即可將地圖匯出為 PNG 圖片。",
-                "bodyViaShare": "在較小的螢幕上，開啟「分享」並選取「下載」即可匯出 PNG 圖片。"
-            },
-            "shareMap": {
-                "title": "分享地圖",
-                "guest": "分享連結需要帳戶。分享後會建立唯讀頁面，其他人可查看但無法編輯。",
-                "owner": "開啟「分享」並選取「編輯網址」以自訂連結代稱。使用 3–30 個小寫字母或數字，單一連字號只能出現在中間；儲存可用的代稱後再複製連結。檢視者可移動和縮放地圖，但無法編輯。"
-            },
-            "stageList": {
-                "title": "此地圖的階段",
-                "bodyDesktop": "索引標籤會依序顯示地圖已儲存的指派階段。Initial 和 Final 是首尾階段；中間命名的階段則是自訂階段。選取索引標籤即可查看該階段儲存的指派。",
-                "bodyMobile": "點選地圖頂端目前的階段名稱即可開啟清單。Initial 和 Final 是首尾階段；中間命名的階段是自訂階段。選取階段即可查看其已儲存的指派。"
-            },
-            "stageDetails": {
-                "title": "階段名稱與詳細資料",
-                "bodyDesktop": "每個階段都有圖樣標記以便區分。選取的階段若有日期，日期範圍會顯示在名稱下方。如有編輯控制項，可用鉛筆編輯所選階段，拖曳自訂階段則可調整順序。",
-                "bodyMobile": "每列會顯示階段名稱和圖樣標記；若所選階段已設定日期，也會顯示日期範圍。如有編輯控制項，可用鉛筆編輯階段，拖曳自訂階段以調整順序。"
-            },
-            "stageCompare": {
-                "title": "比較 Initial 與 Final",
-                "bodyDesktop": "Compare 會同時顯示 Initial 和 Final 指派：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉 Compare 即可返回所選階段。",
-                "bodyMobile": "開啟階段選取器即可找到 Compare。它會同時顯示 Initial 和 Final：條紋代表 Initial，實心填色代表 Final。不包含自訂階段。關閉比較即可返回所選階段。"
-            },
-            "stageAdd": {
-                "title": "新增階段",
-                "bodyDesktop": "選取階段列末端的 +。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」以建立階段，或選取「取消」以保持地圖不變。達到 10 個階段或沒有可用圖樣時，+ 會停用。本指南不會開啟或提交表單。",
-                "bodyMobile": "從目前階段名稱開啟清單，再點選「新增階段」。輸入唯一名稱（1 到 16 個字元）、選擇未使用的圖樣，並可選擇設定日期範圍；結束日期不得早於開始日期。選取「新增模式」或「取消」。達到 10 個階段或沒有可用圖樣時，新增選項會停用。本指南不會開啟或提交表單。"
-            }
-        },
-        "addAllianceGuide": {
-            "label": "新增聯盟表單指南",
-            "progress": "表單指南：第 {{current}} 項，共 {{total}} 項",
-            "back": "上一步",
-            "next": "下一步",
-            "done": "完成",
-            "steps": {
-                "tag": {
-                    "title": "選擇簡短標籤",
-                    "body": "輸入聯盟標籤。此欄為必填，最多 {{tagMax}} 個字元。"
-                },
-                "name": {
-                    "title": "新增聯盟名稱",
-                    "body": "聯盟名稱為選填，最多 {{nameMax}} 個字元。"
-                },
-                "color": {
-                    "title": "選擇顏色",
-                    "body": "選擇顏色，以便在地圖上識別此聯盟及其區域。"
-                },
-                "save": {
-                    "title": "準備好後儲存",
-                    "body": "選擇「儲存」即可將聯盟新增至地圖。這會實際變更地圖，教學不會代您儲存。選擇「取消」即可關閉表單而不新增聯盟。"
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "使用3–32個字母、數字、底線或連字號。",
-        "accountWelcomeCopy": "無需帳戶，即可在此裝置編輯並儲存地圖。準備好分享時再登入。",
-        "addAlliance": "新增聯盟",
-        "addAllianceTitle": "新增聯盟",
-        "allianceColor": "聯盟顏色",
-        "allianceDeleteFailed": "無法刪除聯盟。",
-        "allianceEditDescription": "選擇聯盟名稱和地圖顏色。",
-        "allianceAddDescription": "輸入必填標籤、選擇顏色，也可新增名稱。",
-        "allianceLimit": "地圖最多可有10個聯盟。",
-        "emptyAlliancePrompt": "新增聯盟以開始使用。",
-        "playModes": "依序播放模式",
-        "pauseModePlayback": "暫停播放",
-        "resumeModePlayback": "繼續播放",
-        "allianceName": "聯盟名稱",
-        "allianceNameOptional": "聯盟名稱（選填）",
-        "allianceSaveFailed": "無法儲存聯盟。",
-        "allianceSaveUnavailable": "目前無法變更聯盟。",
-        "allianceTag": "聯盟標籤",
-        "alreadySaved": "地圖已儲存。",
-        "autoSaveFailed": "無法儲存地圖。變更仍在，可重新嘗試。",
-        "autoSavingMap": "正在自動儲存地圖…",
-        "checkingAccount": "正在檢查帳戶",
-        "chooseColor": "選擇聯盟顏色",
-        "cloudLoadFailed": "無法載入帳戶地圖，本機草稿仍可使用。",
-        "copyFailed": "無法複製分享連結，請手動選取並複製。",
-        "copyLink": "複製連結",
-        "createAccountTitle": "建立地圖帳戶",
-        "customColor": "自訂十六進位色碼",
-        "deleteAllianceConfirm": "此聯盟已指派至{{regionCount}}個區域。刪除時會先取消這些區域的指派，再刪除聯盟。",
-        "deleteAllianceConfirmTitle": "刪除{{name}}？",
-        "deleteAllianceUnassignFailed": "無法取消這些區域的聯盟指派。請先解決地圖儲存錯誤，再重試。",
-        "deleteAllianceWarning": "刪除聯盟會將其從地圖移除，並取消其區域指派。",
-        "deleteAllianceWarningTitle": "危險操作",
-        "editAlliance": "編輯{{name}}",
-        "editAllianceTitle": "編輯聯盟",
-        "mapAccountTitle": "地圖帳戶",
-        "mapSyncConflictDescription": "此裝置和帳戶中各有一張地圖。選擇帳戶地圖會捨棄此裝置的地圖；套用此裝置的地圖則會取代帳戶地圖。",
-        "mapSyncConflictTitle": "選擇要保留的地圖",
-        "mapSyncFailedDescription": "此裝置上的地圖仍已儲存，請重新同步。",
-        "mapSyncFailedTitle": "地圖同步未完成",
-        "mapSyncPending": "請先解決本機地圖與帳戶地圖的同步問題，再建立分享連結。",
-        "mapSyncingDescription": "正在同步地圖資料。請保持此頁面開啟，直到同步完成。",
-        "mapSyncingTitle": "正在將本機地圖儲存至帳戶",
-        "or": "或",
-        "randomizeColor": "隨機設定聯盟顏色",
-        "retryMapSync": "重新同步",
-        "save": "儲存",
-        "saveUnavailable": "目前無法儲存地圖。變更仍保留在此頁面。",
-        "sessionCheckFailed": "無法檢查帳戶工作階段，請重試。",
-        "share": "分享",
-        "shareFailed": "無法更新分享連結，地圖仍儲存在帳戶中。",
-        "shareLink": "地圖分享連結",
-        "shareTitle": "分享地圖",
-        "sharedMapNotFoundDescription": "此地圖連結無法使用",
-        "sharedMapNotFoundTitle": "連結可能無效、已過期或已撤銷。",
-        "sharedMapTitle": "分享地圖",
-        "sharedMapUnavailableCaption": "此連結找不到地圖",
-        "sharedMapUnavailableStatus": "分享連結無法使用",
-        "signInTitle": "登入地圖帳戶",
-        "title": "遊戲地圖",
-        "validation": {
-            "duplicate_name": "聯盟名稱不得重複。",
-            "duplicate_tag": "聯盟標籤不得重複。",
-            "invalid_color": "請選擇有效的聯盟顏色。",
-            "maximum": "地圖最多可有10個聯盟。",
-            "minimum": "請至少新增一個聯盟。",
-            "required": "請輸入每個聯盟的名稱。",
-            "required_tag": "請輸入每個聯盟的標籤。",
-            "too_long": "聯盟名稱不得超過12個字元。",
-            "too_long_tag": "聯盟標籤不得超過4個字元。"
-        },
-        "defaultMapName": "我的地圖",
-        "selectMap": "選擇地圖",
-        "noMaps": "目前沒有地圖",
-        "createMap": "建立地圖",
-        "createMapTitle": "建立地圖",
-        "createMapDescription": "在帳戶中建立另一張地圖。每張地圖都有自己的聯盟與指派。",
-        "mapName": "地圖名稱",
-        "createMapFailed": "無法建立地圖，請再試一次。",
-        "mapNotSelected": "儲存變更前請先選擇地圖。",
-        "importAlliances": "匯入聯盟",
-        "importAlliancesTitle": "匯入聯盟",
-        "importAlliancesDescription": "選擇地圖，再挑選要匯入的聯盟。",
-        "importAlliancesSourceMap": "你的地圖",
-        "importAlliancesChooseMap": "選擇地圖",
-        "importAlliancesChooseMapHint": "選取上方其中一張地圖以查看其聯盟。",
-        "importAlliancesLoading": "正在載入聯盟…",
-        "importAlliancesLoadFailed": "無法載入該地圖中的聯盟。",
-        "importAlliancesNoSourceMaps": "沒有其他地圖可供匯入。",
-        "importAlliancesEmpty": "此地圖沒有聯盟。",
-        "importAlliancesListLabel": "要匯入的聯盟",
-        "importAlliancesCapacity": "此地圖最多還能新增 {{count}} 個聯盟。",
-        "importAlliancesAlreadyExists": "已在此地圖中",
-        "importAlliancesButton": "匯入所選項目 ({{count}})",
-        "importAlliancesSuccess": "匯入完成：已將 {{count}} {{unit}} 新增至此地圖。",
-        "importAlliancesFailed": "無法匯入聯盟。",
-        "importAlliancesPartialFailed": "已匯入 {{total}} 個聯盟中的 {{imported}} 個。其餘未新增：{{error}}",
-        "mapSyncDeviceHeading": "此裝置上的地圖",
-        "mapSyncDeviceBadge": "此裝置",
-        "mapSyncDeviceTitle": "本機儲存的地圖",
-        "mapSyncDeviceDescription": "變更已儲存在此瀏覽器／裝置。",
-        "mapSyncDeviceConsequence": "保留此版本會覆寫帳戶中儲存的地圖。",
-        "mapSyncKeepDevice": "保留此裝置上的地圖",
-        "mapSyncAccountHeading": "帳戶地圖",
-        "mapSyncAccountBadge": "已儲存至雲端",
-        "mapSyncAccountTitle": "帳戶中儲存的地圖",
-        "mapSyncAccountDescription": "可在所有裝置上使用。",
-        "mapSyncAccountConsequence": "保留此版本會捨棄此裝置上儲存的地圖。",
-        "mapSyncKeepAccount": "保留帳戶地圖",
-        "mapSyncDiscardWarning": "未保留的版本將永久捨棄。",
-        "mapSyncBeforeCreate": "建立另一張地圖前，請先解決本機與帳戶地圖的同步問題。",
-        "shareLinkExplanation": "任何取得此連結的人都能查看你的地圖。",
-        "sharePasswordPrompt": "要新增密碼嗎？",
-        "sharePasswordYes": "是",
-        "sharePasswordNo": "否",
-        "sharePasswordLabel": "地圖密碼",
-        "sharePasswordPlaceholder": "輸入密碼",
-        "sharePasswordRequirements": "請使用 4–32 個字元。",
-        "sharePasswordSave": "設定密碼",
-        "sharePasswordSet": "已設密碼",
-        "sharePasswordNotSet": "未設密碼",
-        "sharePasswordSaveFailed": "無法儲存地圖密碼，請再試一次。",
-        "sharePasswordRemoveFailed": "無法移除地圖密碼，請再試一次。",
-        "sharePasswordAdd": "新增密碼",
-        "sharePasswordChange": "變更密碼",
-        "sharePasswordCancel": "取消變更密碼",
-        "sharePasswordUpdate": "更新密碼",
-        "sharePasswordRemove": "移除密碼",
-        "sharePasswordRemoveTitle": "要移除密碼保護嗎？",
-        "sharePasswordRemoveDescription": "任何取得分享連結的人都能在不輸入密碼的情況下查看此地圖。",
-        "sharePasswordRemoveConfirm": "移除密碼",
-        "editShareUrl": "編輯網址",
-        "cancelShareUrlEdit": "返回連結",
-        "confirmShareUrl": "儲存分享網址",
-        "shareSlugChecking": "正在檢查是否可用…",
-        "shareSlugTaken": "此網址已被使用，請換一個。",
-        "shareSlugInvalid": "請使用 3–30 個小寫字母或數字；單一連字號只能出現在中間。",
-        "shareSlugNetworkError": "無法檢查是否可用，請確認網路連線後再試。",
-        "shareSlugSaveError": "無法儲存此網址，請再試一次。",
-        "sharedMapPasswordTitle": "此地圖受密碼保護",
-        "sharedMapPasswordDescription": "輸入地圖擁有者提供的密碼以查看此地圖。",
-        "sharedMapUnlock": "解鎖地圖",
-        "sharedMapPasswordIncorrect": "密碼錯誤，請再試一次。",
-        "sharedMapUnlockFailed": "無法解鎖地圖，請再試一次。",
-        "accountSettings": "帳戶設定",
-        "signedIn": "已登入",
-        "changeAvatar": "更換頭像",
-        "avatarChangeHelper": "繼續切換，直到找到喜歡的頭像。儲存前不會套用變更。",
-        "accountAvatar": "個人資料頭像",
-        "saveAvatar": "儲存頭像",
-        "avatarSaved": "頭像已更新。",
-        "changePassword": "變更密碼",
-        "changePasswordDescription": "輸入目前密碼以確認身分。你仍會保持登入狀態。",
-        "currentPassword": "目前密碼",
-        "currentPasswordRequired": "請輸入目前密碼。",
-        "newPassword": "新密碼",
-        "newPasswordHint": "至少 8 個字元",
-        "newPasswordLengthError": "請輸入 8 到 128 個字元。",
-        "confirmNewPassword": "確認新密碼",
-        "confirmPasswordRequired": "請確認新密碼。",
-        "updatePassword": "更新密碼",
-        "currentPasswordIncorrect": "目前密碼不正確。",
-        "passwordsDoNotMatch": "兩次新密碼不相符。",
-        "passwordChanged": "密碼已更新。",
-        "staySignedIn": "保持登入",
-        "signOutDescription": "再次登入後才能編輯地圖。",
-        "modeManager": {
-            "editorDescription": "選擇名稱、視覺圖樣，並可選擇設定日期範圍。",
-            "availablePatterns": "可用的地圖表示圖樣",
-            "previousPatterns": "捲動至上一個圖樣",
-            "nextPatterns": "捲動至下一個圖樣",
-            "dateRange": "{{start}} 至 {{end}}",
-            "dateRangePicker": "日期範圍（選填）",
-            "chooseDateRange": "選擇日期",
-            "clearDateRange": "清除日期範圍",
-            "addMode": "新增模式",
-            "editMode": "編輯階段",
-            "name": "模式名稱",
-            "nameHint": "請輸入 1 到 16 個字元。",
-            "nameLengthError": "模式名稱長度須為 1 到 16 個字元。",
-            "duplicateNameError": "每個地圖模式的名稱都必須唯一。",
-            "reservedNameError": "Both 和 Compare 是保留名稱。",
-            "duplicatePatternError": "每個地圖模式都必須使用不同圖樣。",
-            "dateRangeError": "結束日期必須等於或晚於開始日期。",
-            "pattern": "表示圖樣",
-            "patternOption": "{{name}}（圖樣 {{number}}）",
-            "patternNames": {
-                "pattern-01": "實心",
-                "pattern-02": "對角線",
-                "pattern-03": "水平線",
-                "pattern-04": "垂直線",
-                "pattern-05": "交叉線",
-                "pattern-06": "點狀",
-                "pattern-07": "反向對角線",
-                "pattern-08": "棋盤格",
-                "pattern-09": "水平虛線",
-                "pattern-10": "垂直虛線"
-            },
-            "saveMode": "儲存模式",
-            "saveFailed": "無法儲存地圖模式。",
-            "deleteWarningTitle": "危險操作",
-            "deleteWarning": "刪除此階段會將其從地圖移除，並刪除其指派。",
-            "deleteConfirmTitle": "刪除 {{name}}？",
-            "deleteConfirm": "此階段有 {{count}} 項指派。刪除後，階段及其指派都會移除。",
-            "deleteFailed": "無法刪除地圖階段。",
-            "orderFailed": "無法儲存地圖模式順序。",
-            "deleting": "正在刪除…",
-            "actionUnavailable": "無法變更地圖模式。",
-            "unsavedAssignmentsError": "刪除前請先儲存此模式尚未儲存的指派。",
-            "modeUnavailable": "所選地圖階段已無法使用。"
-        },
-        "stageControl": {
-            "mapStages": "地圖階段",
-            "compare": "比較",
-            "compareLegend": "比較圖例",
-            "includedInCompare": "已納入比較。",
-            "initialPattern": "初始階段圖樣",
-            "finalPattern": "最終階段圖樣",
-            "editStage": "編輯階段",
-            "dragToReorder": "拖曳{{name}}以重新排序",
-            "addStage": "新增階段",
-            "noPatterns": "沒有可用圖樣。",
-            "limitReached": "已達到 10 個階段的上限。",
-            "reorderComplete": "階段順序已更新。",
-            "reorderAnnouncement": "已將 {{name}} 移至第 {{position}} 位，共 {{count}} 項。",
-            "reorderFailed": "無法儲存階段順序。",
-            "deleteAssignments": "刪除 {{name}}？其 {{count}} 項指派將永久移除。",
-            "delete": "刪除階段",
-            "deleted": "已刪除 {{name}}。",
-            "undo": "復原",
-            "deleteFailed": "無法刪除階段。"
-        },
-        "mapLookupTitle": "尋找共用地圖",
-        "mapLookupDescription": "輸入地圖 ID、分享 ID 或地圖 slug，以檢視共用地圖。",
-        "mapLookupLabel": "地圖 ID、分享 ID 或 slug",
-        "mapLookupPlaceholder": "輸入地圖參照",
-        "mapLookupSubmit": "檢視地圖",
-        "deleteMap": "刪除地圖",
-        "deleteMapConfirmTitle": "刪除 {{name}}？",
-        "deleteMapConfirmDescription": "這會永久刪除此地圖及其所有分配。此操作無法復原。",
-        "deleteMapFailed": "無法刪除地圖，請再試一次。",
-        "renameMap": "重新命名地圖",
-        "renameMapFailed": "無法重新命名地圖，請再試一次。",
-        "resetAssignments": "重置分配",
-        "resetAssignmentsTitle": "重置所有分配？",
-        "resetAssignmentsDescription": "這會移除此地圖中的所有區域分配。聯盟設定和地圖版面會保留。",
-        "mapTransfer": "地圖傳輸",
-        "importMap": "匯入地圖檔案",
-        "exportMap": "匯出地圖檔案",
-        "mapImportSuccess": "地圖匯入成功。",
-        "mapExportSuccess": "地圖已成功匯出並開始下載。",
-        "signInRequiredToShare": "請登入以分享此地圖。"
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2526,5 +2470,37 @@
                 "body": "需要重新瞭解設定聯盟、規劃進攻與防守、分配區域與建築或使用工具列時，可隨時開啟說明。"
             }
         }
+    },
+    "capitalMapDisclaimer": {
+        "title": "進入首都地圖前",
+        "intro": "繼續之前，請先了解以下事項。",
+        "sensitivity": "首都戰略屬於敏感資訊。在此做出的決策可能直接影響您所在州的勝負。",
+        "securityLead": "基於安全考量，",
+        "localData": "所有地圖資料僅儲存在您的裝置上。我們不會將資料上傳至伺服器、進行追蹤或替您備份。",
+        "responsibility": "這也代表一項重要取捨：您必須為自己的資料負全責。清除瀏覽器資料、更換裝置、瀏覽器故障或意外刪除資料，都可能造成資料永久遺失。",
+        "recovery": "我們不會監控或復原您的地圖資料，也不保證資料安全。如果您的策略很重要，請務必自行備份。",
+        "acknowledgment": "繼續即表示您確認資料僅儲存在自己的裝置上，並由您負責妥善保管。",
+        "continue": "我已瞭解，繼續",
+        "goBack": "返回"
+    },
+    "ui": {
+        "dialogClose": "關閉",
+        "sheetClose": "關閉",
+        "sidebar": "側邊欄",
+        "sidebarDescription": "顯示行動版側邊欄。",
+        "toggleSidebar": "切換側邊欄",
+        "pagination": "分頁",
+        "previousPage": "前往上一頁",
+        "previous": "上一個",
+        "nextPage": "前往下一頁",
+        "next": "下一個",
+        "morePages": "更多頁面",
+        "breadcrumb": "導覽路徑",
+        "more": "更多",
+        "previousSlide": "上一張投影片",
+        "nextSlide": "下一張投影片",
+        "spinnerLoading": "載入中",
+        "carousel": "輪播",
+        "slide": "投影片"
     }
 }

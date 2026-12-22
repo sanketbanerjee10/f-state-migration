@@ -40,6 +40,11 @@ describe('Volcano War map definition', () => {
       ['Lava Pool 9', 'lava-pool'],
       ['Lava Pool 10', 'lava-pool'],
     ]);
+    const lavaPools = volcanoWarMapDefinition.cities.filter(({ type }) => type === 'lava-pool');
+    expect(lavaPools).toHaveLength(6);
+    expect(new Set(lavaPools.map(({ width }) => width)).size).toBe(1);
+    expect(new Set(lavaPools.map(({ height }) => height)).size).toBe(1);
+    expect(lavaPools.every(({ width, height }) => width === 81 && height === 81)).toBe(true);
     expect(Object.fromEntries(volcanoWarMapDefinition.cities.map(({ regionId, type }) => [
       regionId,
       type,
@@ -120,10 +125,26 @@ describe('Volcano War map definition', () => {
     expect(volcanoWarMapDefinition.cities.every((city) =>
       city.labelPoint !== undefined &&
       Number.isFinite(city.labelPoint.x) &&
-      Number.isFinite(city.labelPoint.y),
+      Number.isFinite(city.labelPoint.y) &&
+      city.labelPoint.z !== undefined &&
+      Number.isFinite(city.labelPoint.z),
     )).toBe(true);
     expect(volcanoWarMapDefinition.cities.find(({ id }) => id === 'pool-5')?.labelPoint)
-      .toEqual({ x: 547, y: 170 });
+      .toEqual({ x: 665, y: 115, z: 0 });
+    expect(structureTargets.every(({ city, hitScale, sectorRegions }) => {
+      if (!sectorRegions?.length) return false;
+      const structureRadius = Math.max(city.width, city.height) * (hitScale ?? 1) / 2;
+      const requiredGap = city.type === 'lava-pool'
+        ? 4
+        : city.type === 'volcano'
+          ? 12
+          : 10;
+      return sectorRegions.every((sector) => {
+        const innerEdgeDistances = sector.points.map((point) =>
+          Math.hypot(point.x - city.x, point.y - city.y));
+        return Math.min(...innerEdgeDistances) >= structureRadius + requiredGap - 1e-6;
+      });
+    })).toBe(true);
     expect(structureTargets.every(({ city, labelPoint }) => {
       const sourceRegion = volcanoWarMapDefinition.regions.find(({ id }) => id === city.regionId);
       return Boolean(sourceRegion && labelPoint && containsPoint(labelPoint, sourceRegion.points));

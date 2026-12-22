@@ -459,42 +459,49 @@ function drawStructureLabel(
   visualScale = 1,
   gap = 11,
   fixedPoint?: Point,
+  devicePixelRatio = 1,
 ): void {
   ctx.save();
-  ctx.font = `700 ${fontSize / viewScale}px Inter, Arial, sans-serif`;
+  const screenCompensatedScale = viewScale * devicePixelRatio;
+  ctx.font = `400 ${fontSize / screenCompensatedScale}px Inter, Arial, sans-serif`;
   ctx.textAlign = position === 'top-left' ? 'right' : 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#263747';
-  ctx.lineWidth = 2.5 / viewScale;
+  ctx.lineWidth = 2.5 / screenCompensatedScale;
   const halfWidth = city.width * visualScale / 2;
   const halfHeight = city.height * visualScale / 2;
   const labelX = position === 'top-left'
-    ? city.x - halfWidth + 28 / viewScale
+    ? city.x - halfWidth + 28 / screenCompensatedScale
     : city.x;
   const topLabelOffset = position === 'top' ? 20 : 11;
   const labelY = position === 'bottom'
-    ? city.y + halfHeight + gap / viewScale
-    : city.y - halfHeight - topLabelOffset / viewScale;
+    ? city.y + halfHeight + gap / screenCompensatedScale
+    : city.y - halfHeight - topLabelOffset / screenCompensatedScale;
   const textX = fixedPoint?.x ?? labelX;
   const textY = fixedPoint?.y ?? labelY;
+  if (fixedPoint?.z) {
+    ctx.translate(textX, textY);
+    ctx.rotate(fixedPoint.z);
+    ctx.translate(-textX, -textY);
+  }
   if (fixedPoint) {
-    const paddingX = 7 / viewScale;
-    const paddingY = 4 / viewScale;
+    const paddingX = 7 / screenCompensatedScale;
+    const paddingY = 4 / screenCompensatedScale;
     const textWidth = ctx.measureText(label).width;
-    const textHeight = fontSize / viewScale * 1.25;
+    const textHeight = fontSize / screenCompensatedScale * 1.25;
     ctx.beginPath();
     ctx.roundRect(
       textX - textWidth / 2 - paddingX,
       textY - textHeight / 2 - paddingY,
       textWidth + paddingX * 2,
       textHeight + paddingY * 2,
-      5 / viewScale,
+      5 / screenCompensatedScale,
     );
     ctx.fillStyle = 'rgba(12, 23, 36, 0.92)';
     ctx.fill();
     ctx.strokeStyle = '#263747';
-    ctx.lineWidth = 1.5 / viewScale;
+    ctx.lineWidth = 1.5 / screenCompensatedScale;
     ctx.stroke();
   }
   ctx.strokeText(label, textX, textY);
@@ -742,6 +749,8 @@ export interface InteractiveMapEditorProps {
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
+  regionAllianceLabelMaxScale?: number;
+  regionAllianceLabelStructureClearance?: number;
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
   showSelectedCityCoordinates?: boolean;
@@ -812,6 +821,8 @@ export function InteractiveMapEditor({
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
+  regionAllianceLabelMaxScale = 2.5,
+  regionAllianceLabelStructureClearance = 20,
   showAllianceOverlays = true,
   showCursorCoordinates = true,
   showSelectedCityCoordinates = true,
@@ -1531,11 +1542,14 @@ export function InteractiveMapEditor({
     const centers = new Map<string, Point>();
     for (const group of capitalMapAllianceGroups) {
       const regionIds = new Set(group.regionIds);
+      const volcanoStructureMode = regionAllianceLabelStructureClearance > 20;
       const obstacles = structureCities
-        .filter((city) => city.regionId && regionIds.has(city.regionId))
+        .filter((city) => volcanoStructureMode
+          ? Boolean(city.regionId)
+          : Boolean(city.regionId && regionIds.has(city.regionId)))
         .map((city) => ({
           point: city,
-          radius: Math.max(city.width, city.height) * 0.3,
+          radius: Math.max(city.width, city.height) * (volcanoStructureMode ? 0.5 : 0.3),
         }));
       const key = group.regionIds.join('\u001f');
       centers.set(key, getAllianceGroupLabelCenter(
@@ -1543,6 +1557,7 @@ export function InteractiveMapEditor({
         assignmentRegions,
         boundariesByGroup.get(key) ?? [],
         obstacles,
+        regionAllianceLabelStructureClearance,
       ));
     }
     return centers;
@@ -1551,6 +1566,7 @@ export function InteractiveMapEditor({
     capitalMapAllianceGroupBoundaries,
     capitalMapAllianceGroups,
     structureCities,
+    regionAllianceLabelStructureClearance,
   ]);
   const regionsById = useMemo(
     () => new Map(assignmentRegions.map((region) => [region.id, region])),
@@ -2089,6 +2105,7 @@ export function InteractiveMapEditor({
         target.hitScale ?? 1,
         target.hitScale ? 3 : 11,
         target.labelPoint,
+        dpr,
       );
     }
 
@@ -2108,7 +2125,7 @@ export function InteractiveMapEditor({
         const groupHeight = Math.max(...groupPoints.map(({ y }) => y))
           - Math.min(...groupPoints.map(({ y }) => y));
         const desiredFontSize = allianceTagFontSize
-          * Math.min(2.5, 1 + 0.3 * Math.log2(group.regionIds.length));
+          * Math.min(regionAllianceLabelMaxScale, 1 + 0.3 * Math.log2(group.regionIds.length));
         ctx.font = `700 ${desiredFontSize / view.scale}px Inter, Arial, sans-serif`;
         const measuredWidth = ctx.measureText(label).width * view.scale;
         const availableWidth = groupWidth * view.scale * 0.85;
@@ -2142,7 +2159,7 @@ export function InteractiveMapEditor({
         ctx.restore();
       }
     }
-  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionsById, selectedPersonalMode, selectedRegionIds, selectedStageMode, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, structureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionAllianceLabelMaxScale, regionsById, selectedPersonalMode, selectedRegionIds, selectedStageMode, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, structureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;

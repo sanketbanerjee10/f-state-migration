@@ -258,6 +258,8 @@ export function SharedPersonalMapPage() {
           canvasRef={canvasRef}
           legendRef={legendRef}
           exportCanvasRef={exportCanvasRef}
+          mapName={query.data.mapName}
+          defaultMapName="Personal Map"
         />
         <LanguageSelector />
       </div>

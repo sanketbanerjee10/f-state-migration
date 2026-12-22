@@ -9,6 +9,7 @@
             "copy": "复制",
             "copied": "已复制！",
             "edit": "编辑",
+            "save": "保存",
             "retry": "重试",
             "remove": "移除",
             "saving": "正在保存…",
@@ -18,13 +19,16 @@
             "submitApplication": "提交申请",
             "closeDialog": "关闭对话框",
             "startNew": "开始新申请",
+            "loading": "加载中",
             "pending": "设为待审核",
             "approve": "批准",
             "reject": "拒绝",
             "approved": "✓ 已批准",
-            "rejected": "✕ 已拒绝",
-            "save": "保存",
-            "loading": "加载中"
+            "rejected": "✕ 已拒绝"
+        },
+        "confirmations": {
+            "signOutTitle": "退出登录？",
+            "signOutDescription": "确定要退出登录吗？"
         },
         "status": {
             "loading": "正在加载",
@@ -65,13 +69,521 @@
             "applications": "申请列表",
             "applicationsDashboard": "申请管理面板",
             "backToApplication": "返回申请页面"
+        }
+    },
+    "personalMap": {
+        "title": "游戏地图",
+        "defaultMapName": "我的地图",
+        "selectMap": "选择地图",
+        "noMaps": "暂无地图",
+        "createMap": "创建地图",
+        "createMapTitle": "创建地图",
+        "createMapDescription": "在账号中创建另一张地图。每张地图都有独立的同盟和分配。",
+        "deleteMap": "删除地图",
+        "deleteMapConfirmTitle": "删除 {{name}}？",
+        "deleteMapConfirmDescription": "这会永久删除此地图及其所有分配。此操作无法撤销。",
+        "deleteMapFailed": "无法删除地图，请重试。",
+        "accountSettings": "账户设置",
+        "signedIn": "已登录",
+        "changeAvatar": "更换头像",
+        "avatarChangeHelper": "继续切换，直到找到喜欢的头像。保存前不会应用更改。",
+        "accountAvatar": "个人资料头像",
+        "saveAvatar": "保存头像",
+        "avatarSaved": "头像已更新。",
+        "changePassword": "更改密码",
+        "changePasswordDescription": "输入当前密码以确认身份。你仍会保持登录状态。",
+        "currentPassword": "当前密码",
+        "currentPasswordRequired": "请输入当前密码。",
+        "newPassword": "新密码",
+        "newPasswordHint": "至少 8 个字符",
+        "newPasswordLengthError": "请输入 8 到 128 个字符。",
+        "confirmNewPassword": "确认新密码",
+        "confirmPasswordRequired": "请确认新密码。",
+        "updatePassword": "更新密码",
+        "currentPasswordIncorrect": "当前密码不正确。",
+        "passwordsDoNotMatch": "两次新密码不一致。",
+        "passwordChanged": "密码已更新。",
+        "staySignedIn": "保持登录",
+        "signOutDescription": "再次登录后才能编辑地图。",
+        "mapName": "地图名称",
+        "renameMap": "重命名地图",
+        "resetAssignments": "重置分配",
+        "resetAssignmentsTitle": "重置全部分配？",
+        "resetAssignmentsDescription": "这会移除地图中的所有区域分配。联盟设置和地图布局会保留。",
+        "renameMapFailed": "无法重命名地图，请重试。",
+        "createMapFailed": "无法创建地图，请重试。",
+        "mapNotSelected": "保存更改前，请先选择地图。",
+        "signInTitle": "登录地图账号",
+        "signInRequiredToShare": "请登录后分享此地图。",
+        "mapAccountTitle": "地图账号",
+        "sessionCheckFailed": "无法检查账号会话，请重试。",
+        "allianceName": "联盟名称",
+        "allianceNameOptional": "联盟名称（可选）",
+        "allianceTag": "联盟标签",
+        "allianceColor": "联盟颜色",
+        "chooseColor": "选择联盟颜色",
+        "customColor": "自定义十六进制颜色",
+        "randomizeColor": "随机设置联盟颜色",
+        "addAlliance": "添加联盟",
+        "save": "保存",
+        "alreadySaved": "地图已保存。",
+        "autoSavingMap": "正在自动保存地图…",
+        "allianceLimit": "地图最多可添加10个联盟。",
+        "emptyAlliancePrompt": "添加一个联盟以开始使用。",
+        "playModes": "播放各个模式",
+        "pauseModePlayback": "暂停播放",
+        "resumeModePlayback": "继续播放",
+        "modeManager": {
+            "editorDescription": "选择名称、视觉图案，并可选设置日期范围。",
+            "availablePatterns": "可用的地图表示图案",
+            "previousPatterns": "滚动到上一个图案",
+            "nextPatterns": "滚动到下一个图案",
+            "dateRange": "{{start}} 至 {{end}}",
+            "dateRangePicker": "日期范围（可选）",
+            "chooseDateRange": "选择日期",
+            "clearDateRange": "清除日期范围",
+            "addMode": "添加模式",
+            "editMode": "编辑阶段",
+            "name": "模式名称",
+            "nameHint": "请输入 1 到 16 个字符。",
+            "nameLengthError": "模式名称长度须为 1 到 16 个字符。",
+            "duplicateNameError": "每个地图模式的名称必须唯一。",
+            "reservedNameError": "Both 和 Compare 是保留名称。",
+            "duplicatePatternError": "每个地图模式必须使用不同图案。",
+            "dateRangeError": "结束日期必须等于或晚于开始日期。",
+            "pattern": "表示图案",
+            "patternOption": "{{name}}（图案 {{number}}）",
+            "patternNames": {
+                "pattern-01": "纯色",
+                "pattern-02": "对角线",
+                "pattern-03": "水平线",
+                "pattern-04": "垂直线",
+                "pattern-05": "交叉线",
+                "pattern-06": "点状",
+                "pattern-07": "反向对角线",
+                "pattern-08": "棋盘格",
+                "pattern-09": "水平虚线",
+                "pattern-10": "垂直虚线"
+            },
+            "saveMode": "保存模式",
+            "saveFailed": "无法保存地图模式。",
+            "deleteWarningTitle": "危险操作",
+            "deleteWarning": "删除此阶段会将其从地图中移除，并删除其分配。",
+            "deleteConfirmTitle": "删除 {{name}}？",
+            "deleteConfirm": "此阶段有 {{count}} 项分配。删除后，阶段及其分配都会移除。",
+            "deleteFailed": "无法删除地图阶段。",
+            "orderFailed": "无法保存地图模式顺序。",
+            "deleting": "正在删除…",
+            "actionUnavailable": "地图模式更改不可用。",
+            "unsavedAssignmentsError": "请先保存此模式尚未保存的分配，再删除它。",
+            "modeUnavailable": "所选地图阶段已不可用。"
         },
-        "confirmations": {
-            "signOutDescription": "确定要退出登录吗？",
-            "signOutTitle": "退出登录？"
+        "stageControl": {
+            "mapStages": "地图阶段",
+            "compare": "比较",
+            "compareLegend": "比较图例",
+            "includedInCompare": "已包含在比较中。",
+            "initialPattern": "初始阶段图案",
+            "finalPattern": "最终阶段图案",
+            "editStage": "编辑阶段",
+            "dragToReorder": "拖动{{name}}以重新排序",
+            "addStage": "添加阶段",
+            "noPatterns": "没有可用图案。",
+            "limitReached": "已达到 10 个阶段的上限。",
+            "reorderComplete": "阶段顺序已更新。",
+            "reorderAnnouncement": "已将 {{name}} 移至第 {{position}} 位，共 {{count}} 项。",
+            "reorderFailed": "无法保存阶段顺序。",
+            "deleteAssignments": "删除 {{name}}？其 {{count}} 项分配将被永久删除。",
+            "delete": "删除阶段",
+            "deleted": "已删除 {{name}}。",
+            "undo": "撤销",
+            "deleteFailed": "无法删除阶段。"
+        },
+        "editAlliance": "编辑{{name}}",
+        "addAllianceTitle": "添加联盟",
+        "editAllianceTitle": "编辑联盟",
+        "allianceEditDescription": "选择联盟名称和地图颜色。",
+        "allianceAddDescription": "输入必填标签，选择颜色，也可以添加名称。",
+        "importAlliances": "导入同盟",
+        "importAlliancesTitle": "导入同盟",
+        "importAlliancesDescription": "先选择地图，再选择要导入的同盟。",
+        "importAlliancesSourceMap": "你的地图",
+        "importAlliancesChooseMap": "选择地图",
+        "importAlliancesChooseMapHint": "选择上方的一张地图即可查看其中的同盟。",
+        "importAlliancesLoading": "正在加载同盟…",
+        "importAlliancesLoadFailed": "无法从该地图加载同盟。",
+        "importAlliancesNoSourceMaps": "没有可供导入的其他地图。",
+        "importAlliancesEmpty": "此地图中没有同盟。",
+        "importAlliancesListLabel": "要导入的同盟",
+        "importAlliancesCapacity": "此地图还可添加 {{count}} 个同盟。",
+        "importAlliancesAlreadyExists": "已在此地图中",
+        "importAlliancesButton": "导入所选项（{{count}}）",
+        "importAlliancesSuccess": "导入完成：已向此地图添加 {{count}}{{unit}}。",
+        "importAlliancesFailed": "无法导入该同盟。",
+        "importAlliancesPartialFailed": "已导入 {{total}} 个同盟中的 {{imported}} 个。其余同盟未添加：{{error}}",
+        "deleteAllianceWarningTitle": "危险操作",
+        "deleteAllianceWarning": "删除联盟会将其从地图中移除，并取消其区域分配。",
+        "deleteAllianceConfirmTitle": "删除{{name}}？",
+        "deleteAllianceConfirm": "此联盟分配给了{{regionCount}}个区域。删除时会先取消这些区域的分配，再删除联盟。",
+        "deleteAllianceUnassignFailed": "无法取消这些区域的联盟分配。请先解决地图保存错误，然后重试。",
+        "saveUnavailable": "暂时无法保存地图。更改仍保留在此页面。",
+        "autoSaveFailed": "无法保存地图。更改仍在，可重试保存。",
+        "allianceSaveUnavailable": "暂时无法更改联盟。",
+        "allianceSaveFailed": "无法保存联盟。",
+        "allianceDeleteFailed": "无法删除联盟。",
+        "cloudLoadFailed": "无法加载账号地图，本地草稿仍可使用。",
+        "mapSyncConflictTitle": "选择要保留的地图",
+        "mapSyncConflictDescription": "此设备和账号中各有一张地图。选择账号地图会丢弃此设备上的地图；应用此设备上的地图则会替换账号地图。",
+        "mapSyncDeviceHeading": "此设备上的地图",
+        "mapSyncDeviceBadge": "此设备",
+        "mapSyncDeviceTitle": "本地保存的地图",
+        "mapSyncDeviceDescription": "更改已保存到此浏览器/设备。",
+        "mapSyncDeviceConsequence": "保留此版本将覆盖账号中保存的地图。",
+        "mapSyncKeepDevice": "保留此设备上的地图",
+        "mapSyncAccountHeading": "账号地图",
+        "mapSyncAccountBadge": "已保存到云端",
+        "mapSyncAccountTitle": "账号中保存的地图",
+        "mapSyncAccountDescription": "可在你的所有设备上使用。",
+        "mapSyncAccountConsequence": "保留此版本将丢弃此设备上保存的地图。",
+        "mapSyncKeepAccount": "保留账号地图",
+        "mapSyncDiscardWarning": "未保留的版本将被永久丢弃。",
+        "mapSyncingTitle": "正在将本地地图保存到账号",
+        "mapSyncingDescription": "正在同步地图数据。请保持此页面打开，直到同步完成。",
+        "mapSyncFailedTitle": "地图同步未完成",
+        "mapSyncFailedDescription": "此设备上的地图仍已保存，请重试同步。",
+        "mapSyncPending": "请先解决本地地图与账号地图的同步问题，再生成分享链接。",
+        "mapSyncBeforeCreate": "创建另一张地图前，请先解决本地地图与账号地图的同步问题。",
+        "retryMapSync": "重试同步",
+        "accountWelcomeCopy": "无需账号，即可在此设备上编辑并保存地图。准备好分享时再登录。",
+        "createAccountTitle": "创建地图账号",
+        "accountUsernameHint": "使用3–32个字母、数字、下划线或连字符。",
+        "checkingAccount": "正在检查账号",
+        "share": "分享",
+        "shareTitle": "分享地图",
+        "mapTransfer": "地图传输",
+        "importMap": "导入地图文件",
+        "exportMap": "导出地图文件",
+        "mapImportSuccess": "地图导入成功。",
+        "mapExportSuccess": "地图已成功导出并开始下载。",
+        "or": "或",
+        "shareLink": "地图分享链接",
+        "shareLinkExplanation": "任何拥有此链接的人都可以查看你的地图。",
+        "sharePasswordPrompt": "要设置密码吗？",
+        "sharePasswordYes": "是",
+        "sharePasswordNo": "否",
+        "sharePasswordLabel": "地图密码",
+        "sharePasswordPlaceholder": "输入密码",
+        "sharePasswordRequirements": "请输入 4–32 个字符。",
+        "sharePasswordSave": "设置密码",
+        "sharePasswordSet": "已设密码",
+        "sharePasswordNotSet": "未设密码",
+        "sharePasswordSaveFailed": "无法保存地图密码，请重试。",
+        "sharePasswordRemoveFailed": "无法移除地图密码，请重试。",
+        "sharePasswordAdd": "添加密码",
+        "sharePasswordChange": "更改密码",
+        "sharePasswordCancel": "取消更改密码",
+        "sharePasswordUpdate": "更新密码",
+        "sharePasswordRemove": "移除密码",
+        "sharePasswordRemoveTitle": "要移除密码保护吗？",
+        "sharePasswordRemoveDescription": "任何拥有分享链接的人都可以不输入密码查看此地图。",
+        "sharePasswordRemoveConfirm": "移除密码",
+        "copyLink": "复制链接",
+        "editShareUrl": "编辑分享链接",
+        "cancelShareUrlEdit": "返回链接",
+        "confirmShareUrl": "保存分享链接",
+        "shareSlugChecking": "正在检查是否可用…",
+        "shareSlugTaken": "此链接已被占用，请尝试其他链接。",
+        "shareSlugInvalid": "请使用 3–30 个小写字母或数字，连字符只能单独出现在中间。",
+        "shareSlugNetworkError": "无法检查链接是否可用，请检查网络连接后重试。",
+        "shareSlugSaveError": "无法保存此链接，请重试。",
+        "copyFailed": "无法复制分享链接，请手动选择并复制。",
+        "shareFailed": "无法更新分享链接，地图仍保存在账号中。",
+        "sharedMapTitle": "共享地图",
+        "mapLookupTitle": "查找共享地图",
+        "mapLookupDescription": "输入地图 ID、分享 ID 或地图 slug 以查看共享地图。",
+        "mapLookupLabel": "地图 ID、分享 ID 或 slug",
+        "mapLookupPlaceholder": "输入地图引用",
+        "mapLookupSubmit": "查看地图",
+        "sharedMapPasswordTitle": "此地图受密码保护",
+        "sharedMapPasswordDescription": "请输入地图所有者提供的密码以查看地图。",
+        "sharedMapUnlock": "解锁地图",
+        "sharedMapPasswordIncorrect": "密码错误，请重试。",
+        "sharedMapUnlockFailed": "无法解锁地图，请重试。",
+        "sharedMapNotFoundTitle": "链接可能无效、已过期或已撤销。",
+        "sharedMapNotFoundDescription": "此地图链接不可用",
+        "sharedMapUnavailableStatus": "分享链接不可用",
+        "sharedMapUnavailableCaption": "此链接中没有地图",
+        "validation": {
+            "required_tag": "请填写每个联盟的标签。",
+            "too_long_tag": "联盟标签最多4个字符。",
+            "required": "请填写每个联盟的名称。",
+            "too_long": "联盟名称最多12个字符。",
+            "invalid_color": "请选择有效的联盟颜色。",
+            "duplicate_name": "联盟名称不能重复。",
+            "duplicate_tag": "联盟标签不能重复。",
+            "minimum": "请至少添加一个联盟。",
+            "maximum": "地图最多可添加10个联盟。"
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "地图帮助",
+            "tooltip": "地图功能帮助"
+        },
+        "picker": {
+            "title": "需要什么帮助？",
+            "description": "选择一项功能查看简短教程，或完整了解地图操作。",
+            "featuredLabel": "完整指南",
+            "startTour": "开始导览",
+            "categories": {
+                "mapBasics": "地图基础",
+                "alliances": "联盟",
+                "regionManagement": "区域管理",
+                "sharingExport": "分享与导出"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "完整地图导览",
+                "description": "了解地图及其主要功能。"
+            },
+            "navigate": {
+                "title": "移动地图",
+                "description": "学习移动和缩放地图。"
+            },
+            "stageSelector": {
+                "title": "了解阶段选择器",
+                "description": "了解每个阶段显示的内容，以及初始/最终比较的工作方式。"
+            },
+            "mapManagement": {
+                "title": "切换或创建地图",
+                "description": "从账号中选择地图，或创建新地图。"
+            },
+            "alliances": {
+                "title": "查看联盟区域",
+                "description": "选择联盟以查看其区域和摘要。"
+            },
+            "importAlliances": {
+                "title": "导入同盟",
+                "description": "将其他地图中选定的同盟复制到此地图。",
+                "unavailable": "请先创建另一张地图，再导入同盟。"
+            },
+            "addAlliance": {
+                "title": "添加联盟",
+                "description": "了解如何添加联盟。",
+                "unavailable": "联盟数量已达上限。"
+            },
+            "assign": {
+                "title": "分配区域",
+                "description": "为地图上的区域选择联盟。",
+                "unavailable": "请先添加联盟，再分配区域。"
+            },
+            "unassigned": {
+                "title": "查找未分配区域",
+                "description": "通过等级摘要查找尚未加入联盟的区域。"
+            },
+            "saveShare": {
+                "title": "保存、下载或分享",
+                "description": "保存更改、下载 PNG 或分享链接。"
+            }
+        },
+        "prompt": {
+            "title": "快速了解地图？",
+            "body": "学习查看地图、为联盟分配区域，以及保存或分享计划。整个过程约需一分钟。",
+            "start": "开始导览",
+            "skip": "跳过导览"
+        },
+        "controls": {
+            "next": "下一步",
+            "back": "上一步",
+            "skipTour": "跳过导览",
+            "skipStep": "跳过此步骤",
+            "finish": "完成",
+            "progress": "第 {{current}} 项，共 {{total}} 项",
+            "stepAnnouncement": "第 {{current}} 步，共 {{total}} 步：{{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "规划联盟地图",
+                "body": "地图上已标出区域和城市。学习添加联盟、分配区域、比较 Initial 和 Final，以及保存或分享计划。"
+            },
+            "navigate": {
+                "title": "移动地图",
+                "bodyDesktop": "拖动空白处可移动地图。使用鼠标滚轮缩放，或通过缩放控件将级别设为 {{min}}% 至 {{max}}%。将鼠标悬停在地图上可查看坐标。",
+                "bodyTouch": "拖动空白处可移动地图。双指捏合可缩放，也可通过缩放控件将级别设为 {{min}}% 至 {{max}}%。"
+            },
+            "stageList": {
+                "title": "此地图上的阶段",
+                "bodyDesktop": "标签页按顺序显示地图已保存的分配阶段。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择标签页即可查看该阶段保存的分配。",
+                "bodyMobile": "点击地图顶部当前阶段名称可打开列表。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择阶段即可查看其已保存的分配。"
+            },
+            "stageDetails": {
+                "title": "阶段名称和详情",
+                "bodyDesktop": "每个阶段都有图案标记以便区分。选中阶段设有日期时，日期范围会显示在名称下方。如果有编辑控件，可用铅笔编辑所选阶段，拖动自定义阶段可调整顺序。",
+                "bodyMobile": "每行显示阶段名称和图案标记；如果所选阶段设有日期，也会显示日期范围。如有编辑控件，可用铅笔编辑阶段，拖动自定义阶段可调整顺序。"
+            },
+            "stageCompare": {
+                "title": "比较 Initial 和 Final",
+                "bodyDesktop": "Compare 会同时显示 Initial 和 Final 的分配：条纹代表 Initial，纯色填充代表 Final。不包含自定义阶段。关闭 Compare 可返回所选阶段。",
+                "bodyMobile": "打开阶段选择器即可找到 Compare。它会同时显示 Initial 和 Final：条纹代表 Initial，纯色代表 Final。不包含自定义阶段。关闭比较可返回所选阶段。"
+            },
+            "stageAdd": {
+                "title": "添加阶段",
+                "bodyDesktop": "选择阶段栏末尾的 +。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”创建阶段，或选择“取消”以保持地图不变。达到 10 个阶段或没有可用图案时，+ 会禁用。本指南不会为你打开或提交表单。",
+                "bodyMobile": "从当前阶段名称打开列表，然后点按“添加阶段”。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”或“取消”。达到 10 个阶段或没有可用图案时，添加选项会禁用。本指南不会为你打开或提交表单。"
+            },
+            "mapManagement": {
+                "title": "你的地图",
+                "body": "使用地图选择器切换账号中的地图。选择“创建地图”即可创建一张同盟和分配独立管理的新地图。"
+            },
+            "alliances": {
+                "title": "联盟",
+                "body": "选择联盟可突出显示其区域并查看各等级摘要。再次选择可取消突出显示。“更多详情”会列出其所有区域。",
+                "bodyEmpty": "添加的联盟会显示在这里。选择联盟可突出显示其区域并查看各等级摘要。"
+            },
+            "importAlliances": {
+                "title": "从其他地图导入同盟",
+                "body": "在同盟列表中选择“导入同盟”，选定来源地图，再选择要复制的同盟。此地图中已有的同盟不可选；导入前也可以取消勾选。导入后会保留同盟的标签、名称和颜色，但不会复制区域分配。"
+            },
+            "assign": {
+                "title": "分配区域",
+                "bodyWaiting": "示例区域已突出显示。选择任意区域可打开分配菜单；若不想更改内容，可跳过此步骤。",
+                "bodyNoAlliances": "示例区域已突出显示。选择任意区域可打开分配菜单。分配区域前需要先添加联盟。你可以先返回“添加联盟”步骤。",
+                "bodyPopup": "在 Both 视图中，请先选择 Initial 或 Final。然后选择联盟，或选择“未分配”以清除分配。地图会随选择更新。"
+            },
+            "unassigned": {
+                "title": "查找未分配区域",
+                "body": "这些行按等级统计未分配区域。选择等级可突出显示对应区域，再次选择可取消突出显示。在 Both 视图中，只统计两组中都未分配的区域。在 Initial 或 Final 视图中，只统计所选组。"
+            },
+            "manage": {
+                "title": "管理联盟",
+                "body": "你最多可在此添加 {{max}} 个联盟。每个联盟都需要一个不超过 {{tagMax}} 个字符的短标签和一种颜色。名称为可选项，最多 {{nameMax}} 个字符。",
+                "bodyEdit": "选择铅笔图标可编辑联盟。",
+                "bodyDelete": "删除联盟会清除其在 Initial 和 Final 中的所有区域分配。"
+            },
+            "addAlliance": {
+                "title": "添加联盟",
+                "body": "“添加联盟”表单已打开。按照指南填写信息，然后选择“保存”或“取消”。教程不会代你填写或提交表单。"
+            },
+            "saveChanges": {
+                "title": "保存更改",
+                "owner": "更改会保存到你的账号。选择“保存”可立即保存。",
+                "guest": "更改会自动保存到此浏览器。选择“保存”可立即保存。"
+            },
+            "downloadMap": {
+                "title": "下载地图",
+                "body": "选择“下载”将地图导出为 PNG 图片。",
+                "bodyViaShare": "在较小屏幕上，打开“分享”并选择“下载”，即可导出 PNG 图片。"
+            },
+            "shareMap": {
+                "title": "分享地图",
+                "guest": "分享链接需要账号。链接会创建只读页面，其他人可以查看地图但无法编辑。",
+                "owner": "打开“分享”并选择“编辑链接”来自定义链接后缀。请使用 3–30 个小写字母或数字，连字符只能单独出现在中间；保存可用后缀后再复制链接。查看者可以移动和缩放地图，但不能编辑。"
+            },
+            "restartTutorial": {
+                "title": "再次查看导览",
+                "body": "选择页眉中的“帮助”，然后选择功能教程或再次开始完整地图导览。"
+            }
+        },
+        "addAllianceGuide": {
+            "label": "添加联盟表单指南",
+            "progress": "表单指南：第 {{current}} 项，共 {{total}} 项",
+            "back": "上一步",
+            "next": "下一步",
+            "done": "完成",
+            "steps": {
+                "tag": {
+                    "title": "选择短标签",
+                    "body": "输入联盟标签。此项必填，最多 {{tagMax}} 个字符。"
+                },
+                "name": {
+                    "title": "添加联盟名称",
+                    "body": "联盟名称为可选项，最多 {{nameMax}} 个字符。"
+                },
+                "color": {
+                    "title": "选择颜色",
+                    "body": "选择一种颜色，在地图上标识此联盟及其区域。"
+                },
+                "save": {
+                    "title": "准备好后保存",
+                    "body": "选择“保存”可将联盟添加到地图。这会实际修改地图，教程不会代你保存。选择“取消”可关闭表单且不添加联盟。"
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "选择地图",
+            "title": "你想规划什么？",
+            "description": "选择适合你计划的地图。随时可以返回这里切换规划工具。",
+            "backHome": "返回首页",
+            "caption": "选择规划空间",
+            "sectionKicker": "地图规划工具",
+            "sectionTitle": "选择一个规划工具",
+            "options": {
+                "city": {
+                    "eyebrow": "城市地图",
+                    "title": "城市规划器",
+                    "description": "创建和管理城市地图，整理联盟，并一起规划领地。",
+                    "action": "打开城市规划器"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS 地图",
+                    "title": "首都/SVS规划器",
+                    "description": "使用专用活动地图编辑器规划首都或SVS领地。",
+                    "action": "打开首都/SVS规划器"
+                },
+                "volcano": {
+                    "eyebrow": "火山地图",
+                    "title": "火山规划器",
+                    "description": "规划火山区域、路线及联盟控制。",
+                    "action": "正在考虑",
+                    "editorAction": "打开火山地图编辑器"
+                },
+                "canyonClash": {
+                    "eyebrow": "峡谷冲突地图",
+                    "title": "峡谷冲突",
+                    "description": "与联盟一起规划峡谷冲突的路线和领地。",
+                    "action": "正在考虑"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ 峡谷冲突地图：\n目前正被懒惰劫持",
+                "subtitle": "峡谷已经准备好了，但地图编辑器还没好。",
+                "message": "峡谷冲突地图仍在考虑中。翻译一下：它只存在于Sankeyyy的想象里，目前还没有进展。",
+                "motivation": "想让进度快一点？送Sankeyyy鲜花，或者夸夸他。他很容易分心，开发工作好像就是靠这个推进的。",
+                "briberyTitle": "要怎么才能实现？",
+                "flowersTitle": "鲜花",
+                "complimentsTitle": "夸赞",
+                "complimentPickerTitle": "为Sankeyyy挑一句夸赞",
+                "roll": "随机一条夸赞",
+                "rolling": "抽取中…",
+                "copyCompliment": "复制这条夸赞",
+                "compliments": [
+                    "Sankeyyy，你是传奇英雄吗？有你在，整个州都会更强。",
+                    "连僵尸都会停下来欣赏你。",
+                    "你的微笑比满级英雄的属性还厉害。",
+                    "你是大家上线的真正理由。",
+                    "有你在，首都都显得普通了。",
+                    "我愿意把最后一个补给箱让给你。",
+                    "你的存在比一次完整的联盟集结更强。",
+                    "你比565州的和平日子还稀有。",
+                    "如果魅力也是兵种，你就是一支满编部队。",
+                    "无论你去哪里，我都会跟随你的行军。",
+                    "Sankeyyy，你就是传说级掉落。",
+                    "有你在，整个服务器都会闪闪发光。"
+                ],
+                "profileLabel": "开发者资料",
+                "developerName": "Sankeyyy",
+                "stateLabel": "州",
+                "allianceLabel": "联盟",
+                "rankLabel": "段位",
+                "rankAside": "重要到看起来总像很忙。",
+                "disclaimer": "夸赞可能加快开发速度，但不保证有结果。鲜花概不退款。",
+                "copySuccess": "贿赂信息已复制。",
+                "copyFailed": "无法复制贿赂信息。"
+            }
+        },
         "welcome": {
             "heroEyebrow": "全新篇章，由此开启",
             "titleLead": "欢迎来到",
@@ -101,12 +613,15 @@
                     "action": "进入游戏"
                 },
                 "map": {
-                    "action": "开始规划",
-                    "description": "创建并探索交互式迁移地图，整理联盟并规划领地。",
                     "eyebrow": "规划你的地图",
-                    "title": "打开地图编辑器"
+                    "title": "打开地图编辑器",
+                    "description": "创建并探索交互式迁移地图，整理联盟并规划领地。",
+                    "action": "开始规划"
                 }
             }
+        },
+        "confirmation": {
+            "breadcrumb": "确认"
         },
         "tracker": {
             "eyebrow": "565州 / 申请追踪",
@@ -126,6 +641,54 @@
             "sessionSignInAgain": "请重新登录以继续。",
             "signIn": "登录",
             "signOut": "退出登录",
+            "map": {
+                "title": "互动联盟地图",
+                "collapseSidebar": "折叠地图侧边栏",
+                "expandSidebar": "展开地图侧边栏",
+                "zoomIn": "放大",
+                "zoomOut": "缩小",
+                "downloadImage": "下载 PNG 格式地图",
+                "downloadImageSuccess": "地图图片已成功下载。",
+                "downloadImageFailed": "无法下载地图图片。",
+                "shareMap": "分享地图",
+                "shareMapDescription": "复制此链接即可分享当前地图视图。",
+                "shareLinkCopied": "链接已复制到剪贴板。",
+                "shareLinkCopyFailed": "无法复制链接。你可以选中链接并手动复制。",
+                "alliances": "联盟",
+                "regionCount": "{{count}} 个地区",
+                "noAssignedRegions": "该联盟尚未分配任何地区。",
+                "moreDetail": "更多详情 →",
+                "finalModeNote": "仅显示最终区域；增益按最终分配计算。",
+                "levelCity": "等级 {{level}} · {{city}}",
+                "coordinates": "坐标：X {{x}}，Y {{y}}",
+                "captureBuffs": {
+                    "total": "最终总增益",
+                    "foodProductionSpeed": "食物生产速度 +{{percent}}%",
+                    "zentYieldsBonus": "Zent产量加成 +{{percent}}%",
+                    "constructionSpeed": "建造速度 +{{percent}}%",
+                    "troopAtk": "部队攻击力 +{{percent}}%"
+                },
+                "zoomPercent": "{{percent}}%",
+                "level": "水平",
+                "alliance": "联盟",
+                "region": "地区",
+                "unassigned": "未分配",
+                "cities": "城市",
+                "regionName": "区域 {{number}}",
+                "assignmentModes": {
+                    "label": "地图分配模式",
+                    "initial": "初始",
+                    "final": "最终",
+                    "startName": "开始",
+                    "endName": "结束",
+                    "both": "两者"
+                },
+                "loadingSavedMap": "正在加载已保存的地图…",
+                "savedMapLoadFailed": "无法加载已保存的地图。",
+                "savedMapSaveFailed": "无法保存地图更改。",
+                "savingMap": "正在保存地图…",
+                "mapSaved": "地图已保存"
+            },
             "reviewAccess": "验证访问权限",
             "tokenPlaceholder": "粘贴你的私密 UUID 或令牌",
             "tokenVerifyError": "无法验证访问令牌。请检查链接或密钥后重试。",
@@ -136,55 +699,7 @@
             "tokenLabel": "领导团队访问令牌或 UUID",
             "verifying": "正在验证…",
             "authenticate": "验证身份",
-            "loginPrivacy": "仅限领导团队访问。会话会自动过期，也可由州管理人员撤销。",
-            "map": {
-                "title": "互动联盟地图",
-                "zoomIn": "放大",
-                "zoomOut": "缩小",
-                "alliances": "联盟",
-                "regionCount": "{{count}} 个地区",
-                "noAssignedRegions": "该联盟尚未分配任何地区。",
-                "moreDetail": "更多详情 →",
-                "levelCity": "等级 {{level}} · {{city}}",
-                "zoomPercent": "{{percent}}%",
-                "level": "水平",
-                "alliance": "联盟",
-                "region": "地区",
-                "unassigned": "未分配",
-                "cities": "城市",
-                "regionName": "区域 {{number}}",
-                "loadingSavedMap": "正在加载已保存的地图…",
-                "savedMapLoadFailed": "无法加载已保存的地图。",
-                "savedMapSaveFailed": "无法保存地图更改。",
-                "savingMap": "正在保存地图…",
-                "mapSaved": "地图已保存",
-                "captureBuffs": {
-                    "total": "最终总增益",
-                    "foodProductionSpeed": "食物生产速度 +{{percent}}%",
-                    "zentYieldsBonus": "Zent产量加成 +{{percent}}%",
-                    "constructionSpeed": "建造速度 +{{percent}}%",
-                    "troopAtk": "部队攻击力 +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "地图分配模式",
-                    "initial": "初始",
-                    "final": "最终",
-                    "startName": "开始",
-                    "endName": "结束",
-                    "both": "两者"
-                },
-                "downloadImage": "下载 PNG 格式地图",
-                "downloadImageFailed": "无法下载地图图片。",
-                "downloadImageSuccess": "地图图片已成功下载。",
-                "shareMap": "分享地图",
-                "shareMapDescription": "复制此链接即可分享当前地图视图。",
-                "shareLinkCopied": "链接已复制到剪贴板。",
-                "shareLinkCopyFailed": "无法复制链接。你可以选中链接并手动复制。",
-                "finalModeNote": "仅显示最终区域；增益按最终分配计算。",
-                "coordinates": "坐标：X {{x}}，Y {{y}}",
-                "collapseSidebar": "折叠地图侧边栏",
-                "expandSidebar": "展开地图侧边栏"
-            }
+            "loginPrivacy": "仅限领导团队访问。会话会自动过期，也可由州管理人员撤销。"
         },
         "about565": {
             "state": "565州",
@@ -252,74 +767,6 @@
                 "banterDescription": "我们会开玩笑、互相调侃，也会竞争。但娱乐和让别人感到不受欢迎是两回事。我们认为，这个区别很重要。",
                 "peopleTitle": "玩家比排名重要",
                 "peopleDescription": "我们渴望胜利，但绝不会以牺牲社区为代价。任何活动或排名，都不值得让玩家在本应享受的游戏中感到痛苦。"
-            }
-        },
-        "confirmation": {
-            "breadcrumb": "确认"
-        },
-        "mapPlanner": {
-            "eyebrow": "选择地图",
-            "title": "你想规划什么？",
-            "description": "选择适合你计划的地图。随时可以返回这里切换规划工具。",
-            "backHome": "返回首页",
-            "caption": "选择规划空间",
-            "sectionKicker": "地图规划工具",
-            "sectionTitle": "选择一个规划工具",
-            "options": {
-                "city": {
-                    "eyebrow": "城市地图",
-                    "title": "城市规划器",
-                    "description": "创建和管理城市地图，整理联盟，并一起规划领地。",
-                    "action": "打开城市规划器"
-                },
-                "capital": {
-                    "eyebrow": "首都 / SVS 地图",
-                    "title": "首都/SVS规划器",
-                    "description": "使用专用活动地图编辑器规划首都或SVS领地。",
-                    "action": "打开首都/SVS规划器"
-                },
-                "volcano": {
-                    "eyebrow": "火山地图",
-                    "title": "火山规划器",
-                    "description": "规划火山区域、路线及联盟控制。",
-                    "action": "正在考虑"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 火山规划器：目前被懒惰劫持",
-                "subtitle": "不只是火山在休眠。",
-                "message": "此功能仍在考虑中。换句话说：它只存在于Sankeyyy的想象里，目前还没有任何进展。",
-                "motivation": "想加快进度？给Sankeyyy送花，或夸夸他。他很容易分心，显然这就是这里的开发方式。",
-                "briberyTitle": "要怎么才能实现？",
-                "flowersTitle": "鲜花",
-                "complimentsTitle": "夸赞",
-                "complimentPickerTitle": "为Sankeyyy挑一句夸赞",
-                "roll": "随机一条夸赞",
-                "rolling": "抽取中…",
-                "copyCompliment": "复制这条夸赞",
-                "compliments": [
-                    "Sankeyyy，你是传奇英雄吗？有你在，整个州都会更强。",
-                    "连僵尸都会停下来欣赏你。",
-                    "你的微笑比满级英雄的属性还厉害。",
-                    "你是大家上线的真正理由。",
-                    "有你在，首都都显得普通了。",
-                    "我愿意把最后一个补给箱让给你。",
-                    "你的存在比一次完整的联盟集结更强。",
-                    "你比565州的和平日子还稀有。",
-                    "如果魅力也是兵种，你就是一支满编部队。",
-                    "无论你去哪里，我都会跟随你的行军。",
-                    "Sankeyyy，你就是传说级掉落。",
-                    "有你在，整个服务器都会闪闪发光。"
-                ],
-                "profileLabel": "开发者资料",
-                "developerName": "Sankeyyy",
-                "stateLabel": "州",
-                "allianceLabel": "联盟",
-                "rankLabel": "段位",
-                "rankAside": "重要到看起来总像很忙。",
-                "disclaimer": "夸赞可能加快开发速度，但不保证有结果。鲜花概不退款。",
-                "copySuccess": "贿赂信息已复制。",
-                "copyFailed": "无法复制贿赂信息。"
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "识别已取消。你可以在下方手动填写详情。",
             "invalidScore": "未接受该申请人的数据，因为计算出的迁州评分必须介于10至1000之间。数据可能无效。",
             "continue": "继续填写战斗战力",
+            "clearForm": "重新开始",
+            "clearFormTitle": "清除所有表单数据？",
+            "clearFormConfirmation": "这将删除在每个应用程序步骤中输入的所有值。此操作无法撤消。",
             "screenshotOptional": "战力详情截图（可选）",
             "intro": "上传截图以自动填充下方字段，或跳过此步骤并手动填写。",
             "title": "战力详情截图",
@@ -513,10 +963,7 @@
             "techPlaceholder": "例如 19,187,725",
             "troopPlaceholder": "例如 66,198,020",
             "heroPlaceholder": "例如 62,634,222",
-            "vehiclePlaceholder": "例如 9,436,786",
-            "clearForm": "重新开始",
-            "clearFormTitle": "清除所有表单数据？",
-            "clearFormConfirmation": "这将删除在每个应用程序步骤中输入的所有值。此操作无法撤消。"
+            "vehiclePlaceholder": "例如 9,436,786"
         },
         "groupUpload": {
             "invalidType": "请选择 PNG 或 JPG/JPEG 图片。",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "例如 45,000,000",
             "vehiclePlaceholder": "例如 8,000,000"
         },
+        "groupT10": {
+            "label": "T10研究",
+            "complete": "完成",
+            "incomplete": "进行中",
+            "percent": "研究完成度（0-99%）",
+            "autoComplete": "由于 Tech Power 大于 25M，因此自动标记为完成。",
+            "resolveMember": "在继续之前添加 {{name}} 的 T10 研究状态和进展。"
+        },
         "review": {
             "updateFailed": "更新申请失败",
             "deleted": "此申请已被删除，无法再更新。未保存的内容仍会保留；请开始新申请以提交这些内容。",
@@ -667,22 +1122,14 @@
             "f1": "请输入大于零的F1竞技场战力。",
             "f2": "请输入大于零的F2竞技场战力。",
             "f3": "请输入大于零的F3竞技场战力。",
+            "t10Research": "选择T10研究是否完成。",
+            "t10ResearchPercent": "输入 0 到 99 之间的整数完成百分比。",
             "migrationType": "请选择个人迁州或团队迁州。",
             "representative": "请输入团队代表的游戏内名称。",
             "destinations": "请选择“任意联盟”或至少一个目标联盟。",
             "reason": "请至少用10个字符说明你想迁州的原因。",
             "reasonMax": "迁州原因不得超过1,000个字符。",
-            "commentsMax": "补充说明不得超过1,000个字符。",
-            "t10Research": "选择T10研究是否完成。",
-            "t10ResearchPercent": "输入 0 到 99 之间的整数完成百分比。"
-        },
-        "groupT10": {
-            "label": "T10研究",
-            "complete": "完成",
-            "incomplete": "进行中",
-            "percent": "研究完成度（0-99%）",
-            "autoComplete": "由于 Tech Power 大于 25M，因此自动标记为完成。",
-            "resolveMember": "在继续之前添加 {{name}} 的 T10 研究状态和进展。"
+            "commentsMax": "补充说明不得超过1,000个字符。"
         }
     },
     "components": {
@@ -1018,15 +1465,22 @@
             "taglineLead": "外表平静。",
             "taglineEmphasis": "内心混乱。",
             "survival": "生存模式",
+            "survivalDescription": "幸存下波浪.",
             "campaign": "战役模式",
+            "campaignDescription": "完成任务.",
+            "siege": "包围",
+            "siegeDescription": "捍卫自己的领土.",
             "howToPlay": "玩法说明",
             "fieldGuides": "战场指南",
+            "guides": "导游",
             "leaderboard": "排行榜",
+            "secondaryNavigation": "游戏菜单",
             "settings": "设置",
             "communityLead": "社区",
             "communityTail": "共同创作",
             "backToMenu": "返回菜单",
             "backToPauseMenu": "返回暂停菜单",
+            "closeAccount": "关闭玩家账户",
             "stagesReached": "已到达关卡",
             "statPoints": "属性点",
             "area": "区域 {{number}}",
@@ -1089,14 +1543,42 @@
             "closeCampaign": "关闭战役选择",
             "closeLeaderboard": "关闭排行榜",
             "closeGuides": "关闭指南",
-            "closeSettings": "关闭设置",
-            "survivalDescription": "幸存下波浪.",
-            "campaignDescription": "完成任务.",
-            "siege": "包围",
-            "siegeDescription": "捍卫自己的领土.",
-            "guides": "导游",
-            "secondaryNavigation": "游戏菜单",
-            "closeAccount": "关闭玩家账户"
+            "closeSettings": "关闭设置"
+        },
+        "siege": {
+            "title": "包围",
+            "difficulty": {
+                "easy": "简单的",
+                "medium": "平均值",
+                "difficult": "困难",
+                "impossible": "这是不可能的."
+            },
+            "locked": "锁定",
+            "unlocked": "没有锁定",
+            "levels": "水平",
+            "level": "级别 {{number}}",
+            "levelNotCleared": "没有清除",
+            "back": "返回",
+            "mainMenu": "主要菜单",
+            "troops": "军队",
+            "survivors": "剩余 {{count}} 名部队",
+            "score": "评分",
+            "bestScore": "个人最好的",
+            "lost": "失败",
+            "won": "清除级别",
+            "stars": "{{count}} 颗星",
+            "best": "最佳：{{count}} 名部队",
+            "playAgain": "再一次玩.",
+            "continue": "选择另一个级别",
+            "paused": "暂停",
+            "preparingTitle": "准备战场",
+            "preparingDescription": "为 {{level}}的装载场景和防御.",
+            "canvasLabel": "攻城战游戏：{{level}}。可向任意方向自由移动。",
+            "loading": "装载包围级别...",
+            "loadError": "包围水平无法加载: {{error}}",
+            "engineError": "无法开始攻城战：{{error}}",
+            "retry": "再试一次",
+            "progressSaveError": "无法保存进度：{{error}}"
         },
         "settings": {
             "title": "设置",
@@ -1115,7 +1597,31 @@
             "chooseLanguage": "选择语言",
             "touchControls": "触控操作",
             "joysticksQuestion": "何时显示虚拟摇杆？",
+            "touchControlsTitle": "触摸控制",
             "touchControlsVisibility": "触控操作显示方式",
+            "controlLayout": "控制布局",
+            "controlLayoutHint": "选择哪只手控制运动。",
+            "rightHanded": "右手",
+            "leftHanded": "左撇子",
+            "joystickAppearance": "摇杆外观",
+            "joystickAppearanceHint": "自定义两个浮动棒。",
+            "baseOpacity": "基础和辉光不透明度",
+            "thumbOpacity": "拇指不透明",
+            "joystickSize": "操纵杆尺寸",
+            "small": "小号",
+            "medium": "中等",
+            "large": "大号",
+            "joystickPreview": "运动和瞄准杆的实时预览",
+            "joystickBehaviour": "操纵杆行为",
+            "joystickBehaviourHint": "选择移动杆的显示方式。",
+            "fixed": "固定",
+            "floating": "浮动",
+            "joystickPosition": "职位",
+            "edgePosition": "边缘（{{side}}）",
+            "innerPosition": "内（{{side}}）",
+            "middlePositionMiddle": "中",
+            "leftSide": "左",
+            "rightSide": "对",
             "auto": "自动",
             "always": "始终",
             "never": "从不",
@@ -1126,12 +1632,6 @@
             "battlefieldView": "选择战场视图。",
             "standard": "标准",
             "compact": "紧凑",
-            "fullscreen": "全屏",
-            "fullscreenDescription": "选择游戏默认的打开方式。",
-            "fullscreenOn": "全屏",
-            "fullscreenOnHint": "沉浸式视图",
-            "fullscreenOff": "窗口模式",
-            "fullscreenOffHint": "保留浏览器控件",
             "pauseGame": "暂停游戏",
             "keyBindings": "按键绑定",
             "pressKey": "按下一个键",
@@ -1165,31 +1665,7 @@
             "soundEffects": "音效",
             "littleThings": "细节也重要",
             "effectsVolume": "音效音量",
-            "soundEffectFootnote": "拾取物品、受伤和战斗提示音。",
-            "touchControlsTitle": "触摸控制",
-            "controlLayout": "控制布局",
-            "controlLayoutHint": "选择哪只手控制运动。",
-            "rightHanded": "右手",
-            "leftHanded": "左撇子",
-            "joystickAppearance": "摇杆外观",
-            "joystickAppearanceHint": "自定义两个浮动棒。",
-            "baseOpacity": "基础和辉光不透明度",
-            "thumbOpacity": "拇指不透明",
-            "joystickSize": "操纵杆尺寸",
-            "small": "小号",
-            "medium": "中等",
-            "large": "大号",
-            "joystickPreview": "运动和瞄准杆的实时预览",
-            "joystickBehaviour": "操纵杆行为",
-            "joystickBehaviourHint": "选择移动杆的显示方式。",
-            "fixed": "固定",
-            "floating": "浮动",
-            "joystickPosition": "职位",
-            "edgePosition": "边缘（{{side}}）",
-            "innerPosition": "内（{{side}}）",
-            "middlePositionMiddle": "中",
-            "leftSide": "左",
-            "rightSide": "对"
+            "soundEffectFootnote": "拾取物品、受伤和战斗提示音。"
         },
         "hud": {
             "runStatus": "本局状态",
@@ -1243,6 +1719,9 @@
             "pauseDetails": "暂停菜单详情",
             "coreAttributes": "核心属性",
             "fineTuneBuild": "调整你的角色配置。",
+            "firingRange": "射程",
+            "firingRangeDescription": "射弹的最大飞行距离。",
+            "rangeUnit": "单位",
             "unlimitedStatsDev": "测试模式：属性点无限",
             "unusedStatPoints": "未使用属性点：{{count}}",
             "rareAbilities": "稀有能力",
@@ -1273,10 +1752,7 @@
             "resumeWhenReady": "准备好后即可继续。",
             "resume": "继续",
             "backToGame": "返回游戏",
-            "guides": "指南",
-            "firingRange": "射程",
-            "firingRangeDescription": "射弹的最大飞行距离。",
-            "rangeUnit": "单位"
+            "guides": "指南"
         },
         "effects": {
             "active": "生效中的效果",
@@ -1358,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "幸存下来",
+            "siegeImpossible": "包围是不可能的",
+            "siegeImpossibleSubmissionFailed": "您不能提交您的包围不可能的分数,请在稍后再次尝试.",
+            "siegeImpossibleSignIn": "在开始\"不可能\"之前登录,将其分数提交到排名榜上.",
             "loading": "正在加载排行榜…",
             "loadFailed": "暂时无法加载排行榜。",
             "retrying": "正在重试…",
@@ -1367,12 +1847,6 @@
             "score": "得分",
             "time": "用时",
             "title": "排行榜",
-            "previous": "上一页",
-            "next": "下一页",
-            "survival": "幸存下来",
-            "siegeImpossible": "包围是不可能的",
-            "siegeImpossibleSubmissionFailed": "您不能提交您的包围不可能的分数,请在稍后再次尝试.",
-            "siegeImpossibleSignIn": "在开始\"不可能\"之前登录,将其分数提交到排名榜上.",
             "topThree": "最前三名球员",
             "you": "你",
             "yourRank": "你的等级",
@@ -1380,11 +1854,41 @@
             "pointsToPass": "再得 {{points}} 分即可超过第 #{{rank}} 名",
             "onTop": "你在顶部!",
             "pointsToReachTop": "再得 {{points}} 分即可进入前 {{topN}} 名",
-            "pointsLabel": "{{score}} 分"
+            "pointsLabel": "{{score}} 分",
+            "previous": "上一页",
+            "next": "下一页"
         },
-        "submission": {
-            "name": "排行榜名称",
-            "enterName": "输入名称以提交成绩。"
+        "account": {
+            "title": "玩家账户",
+            "checking": "查看玩家的账户...",
+            "signedInAs": "已签署为 {{username}}.",
+            "recordsTitle": "排名表记录",
+            "rank": "级别",
+            "highScore": "高分",
+            "unranked": "没有排列",
+            "noScore": "没有得分.",
+            "signIn": "登录",
+            "signOut": "报名",
+            "signingOut": "签署了...",
+            "createAccount": "创建帐户",
+            "username": "用户名",
+            "password": "密码",
+            "working": "请等待...",
+            "requestFailed": "账户请求无法填写,请再试一次.",
+            "invalidCredentials": "用户名或密码是错误的.",
+            "usernameConflict": "那个用户名已经被取了,尝试另一个.",
+            "invalidInput": "检查您的用户名和密码,然后再试一次.",
+            "tooManyRequests": "请等一会儿,再试一次.",
+            "serviceUnavailable": "帐户服务暂时无法使用,请稍后再尝试.",
+            "statusCheckFailed": "我们无法检查你的账户状态,请刷新,再试一次.",
+            "usernameChecking": "检查用户名可用性",
+            "usernameAvailable": "用户名可用",
+            "usernameUnavailable": "使用者名不可",
+            "usernameError": "无法检查用户名可用性",
+            "usernameTakenHint": "用户名已被取消,尝试另一个.",
+            "showPassword": "显示密码",
+            "hidePassword": "隐藏密码",
+            "randomizeAvatar": "随机化器"
         },
         "results": {
             "practice": "练习对局",
@@ -1416,6 +1920,9 @@
             "nextRun": "下一场由你书写",
             "retryLevel": "重试本关",
             "finalScore": "最终得分",
+            "newHighScore": "新的高分!",
+            "newHighScoreRecorded": "新的高分记录!",
+            "personalBest": "个人最好的",
             "campaignRunsSeparate": "战役对局与标准生存模式记录分开计算。",
             "campaignRun": "战役对局",
             "notThisTimeLead": "这次",
@@ -1427,10 +1934,7 @@
             "wavesCleared": "通关波次",
             "zombiesEliminated": "击杀僵尸",
             "timeSurvived": "生存时间",
-            "playAgain": "再玩一次",
-            "newHighScore": "新的高分!",
-            "newHighScoreRecorded": "新的高分记录!",
-            "personalBest": "个人最好的"
+            "playAgain": "再玩一次"
         },
         "guides": {
             "closeDetails": "关闭指南详情",
@@ -1510,13 +2014,13 @@
             "campaignLocked": "该战役关卡已锁定或不可用。",
             "renderInitFailed": "无法初始化游戏画面。",
             "fullscreenExitFailed": "无法退出全屏模式。",
+            "fullscreenHoldEscape": "按住 Esc 退出全屏。",
+            "fullscreenPauseShortcut": "按 {{key}} 可在全屏模式下暂停游戏。",
+            "scoreSubmissionFailed": "你的新高分数无法保存,请稍后再试一次.",
             "campaignProgressSaveFailed": "无法保存战役进度：{{error}}",
             "campaignProgressSaveFailedSimple": "无法保存战役进度。",
             "campaignPointsSaveFailed": "无法保存战役属性点：{{error}}",
-            "campaignPointsSaveFailedSimple": "无法保存战役属性点。",
-            "fullscreenHoldEscape": "按住 Esc 退出全屏。",
-            "fullscreenPauseShortcut": "按 {{key}} 可在全屏模式下暂停游戏。",
-            "scoreSubmissionFailed": "你的新高分数无法保存,请稍后再试一次."
+            "campaignPointsSaveFailedSimple": "无法保存战役属性点。"
         },
         "canvas": {
             "ariaLabel": "565 僵尸生存。使用设置的移动按键或触控操作来移动。用鼠标或瞄准摇杆瞄准，武器会自动朝选定方向射击。拾取炸弹后，按设置的炸弹键或触控按钮使用。最多拾取五座炮塔，然后在竞技场空地右键或双击放置。",
@@ -1545,6 +2049,10 @@
             "ariaLabel": "暂停游戏。按 Esc 或 P。",
             "title": "暂停（Esc）",
             "label": "暂停（Esc）"
+        },
+        "fullscreenButton": {
+            "enter": "进入全屏",
+            "exit": "退出全屏"
         },
         "bosses": {
             "charger": "冲锋者",
@@ -1829,571 +2337,7 @@
                 "name": "工业箱",
                 "description": "带有耐用金属护板、可能掉落战利品的加固储物箱。"
             }
-        },
-        "fullscreenButton": {
-            "enter": "进入全屏",
-            "exit": "退出全屏"
-        },
-        "siege": {
-            "title": "包围",
-            "difficulty": {
-                "easy": "简单的",
-                "medium": "平均值",
-                "difficult": "困难",
-                "impossible": "这是不可能的."
-            },
-            "locked": "锁定",
-            "unlocked": "没有锁定",
-            "levels": "水平",
-            "level": "级别 {{number}}",
-            "levelNotCleared": "没有清除",
-            "back": "返回",
-            "mainMenu": "主要菜单",
-            "troops": "军队",
-            "survivors": "剩余 {{count}} 名部队",
-            "score": "评分",
-            "bestScore": "个人最好的",
-            "lost": "失败",
-            "won": "清除级别",
-            "stars": "{{count}} 颗星",
-            "best": "最佳：{{count}} 名部队",
-            "playAgain": "再一次玩.",
-            "continue": "选择另一个级别",
-            "paused": "暂停",
-            "preparingTitle": "准备战场",
-            "preparingDescription": "为 {{level}}的装载场景和防御.",
-            "canvasLabel": "攻城战游戏：{{level}}。可向任意方向自由移动。",
-            "loading": "装载包围级别...",
-            "loadError": "包围水平无法加载: {{error}}",
-            "engineError": "无法开始攻城战：{{error}}",
-            "retry": "再试一次",
-            "progressSaveError": "无法保存进度：{{error}}"
-        },
-        "account": {
-            "title": "玩家账户",
-            "checking": "查看玩家的账户...",
-            "signedInAs": "已签署为 {{username}}.",
-            "recordsTitle": "排名表记录",
-            "rank": "级别",
-            "highScore": "高分",
-            "unranked": "没有排列",
-            "noScore": "没有得分.",
-            "signIn": "登录",
-            "signOut": "报名",
-            "signingOut": "签署了...",
-            "createAccount": "创建帐户",
-            "username": "用户名",
-            "password": "密码",
-            "working": "请等待...",
-            "requestFailed": "账户请求无法填写,请再试一次.",
-            "invalidCredentials": "用户名或密码是错误的.",
-            "usernameConflict": "那个用户名已经被取了,尝试另一个.",
-            "invalidInput": "检查您的用户名和密码,然后再试一次.",
-            "tooManyRequests": "请等一会儿,再试一次.",
-            "serviceUnavailable": "帐户服务暂时无法使用,请稍后再尝试.",
-            "statusCheckFailed": "我们无法检查你的账户状态,请刷新,再试一次.",
-            "usernameChecking": "检查用户名可用性",
-            "usernameAvailable": "用户名可用",
-            "usernameUnavailable": "使用者名不可",
-            "usernameError": "无法检查用户名可用性",
-            "usernameTakenHint": "用户名已被取消,尝试另一个.",
-            "showPassword": "显示密码",
-            "hidePassword": "隐藏密码",
-            "randomizeAvatar": "随机化器"
         }
-    },
-    "capitalMapDisclaimer": {
-        "title": "进入首都地图前",
-        "intro": "继续之前，请先了解以下事项。",
-        "sensitivity": "首都战略属于敏感信息。在此做出的决策可能直接影响您所在州的胜负。",
-        "securityLead": "出于安全考虑，",
-        "localData": "所有地图数据仅保存在您的设备上。我们不会将数据上传到服务器、进行跟踪或为您备份。",
-        "responsibility": "这也意味着一个重要的取舍：您需要对自己的数据承担全部责任。清除浏览器数据、更换设备、浏览器故障或意外删除数据，都可能导致数据永久丢失。",
-        "recovery": "我们不会监控或恢复您的地图数据，也不保证数据安全。如果您的策略很重要，请务必自行备份。",
-        "acknowledgment": "继续即表示您确认数据仅存储在自己的设备上，并且由您负责妥善保管。",
-        "continue": "我已了解，继续",
-        "goBack": "返回"
-    },
-    "ui": {
-        "dialogClose": "关闭",
-        "sheetClose": "关闭",
-        "sidebar": "侧边栏",
-        "sidebarDescription": "显示移动端侧边栏。",
-        "toggleSidebar": "切换侧边栏",
-        "pagination": "分页",
-        "previousPage": "前往上一页",
-        "previous": "上一页",
-        "nextPage": "前往下一页",
-        "next": "下一页",
-        "morePages": "更多页面",
-        "breadcrumb": "面包屑导航",
-        "more": "更多",
-        "previousSlide": "上一张幻灯片",
-        "nextSlide": "下一张幻灯片",
-        "spinnerLoading": "正在加载",
-        "carousel": "轮播",
-        "slide": "幻灯片"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "地图帮助",
-            "tooltip": "地图功能帮助"
-        },
-        "picker": {
-            "title": "需要什么帮助？",
-            "description": "选择一项功能查看简短教程，或完整了解地图操作。",
-            "featuredLabel": "完整指南",
-            "startTour": "开始导览",
-            "categories": {
-                "mapBasics": "地图基础",
-                "alliances": "联盟",
-                "regionManagement": "区域管理",
-                "sharingExport": "分享与导出"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "完整地图导览",
-                "description": "了解地图及其主要功能。"
-            },
-            "navigate": {
-                "title": "移动地图",
-                "description": "学习移动和缩放地图。"
-            },
-            "modes": {
-                "title": "比较 Initial 和 Final",
-                "description": "了解 Initial、Final 和 Both 视图。"
-            },
-            "alliances": {
-                "title": "查看联盟区域",
-                "description": "选择联盟以查看其区域和摘要。"
-            },
-            "addAlliance": {
-                "title": "添加联盟",
-                "description": "了解如何添加联盟。",
-                "unavailable": "联盟数量已达上限。"
-            },
-            "assign": {
-                "title": "分配区域",
-                "description": "为地图上的区域选择联盟。",
-                "unavailable": "请先添加联盟，再分配区域。"
-            },
-            "unassigned": {
-                "title": "查找未分配区域",
-                "description": "通过等级摘要查找尚未加入联盟的区域。"
-            },
-            "manage": {
-                "title": "管理联盟",
-                "description": "了解如何编辑或删除联盟。"
-            },
-            "saveShare": {
-                "title": "保存、下载或分享",
-                "description": "保存更改、下载 PNG 或分享链接。"
-            },
-            "mapManagement": {
-                "title": "切换或创建地图",
-                "description": "从账号中选择地图，或创建新地图。"
-            },
-            "importAlliances": {
-                "title": "导入同盟",
-                "description": "将其他地图中选定的同盟复制到此地图。",
-                "unavailable": "请先创建另一张地图，再导入同盟。"
-            },
-            "stageSelector": {
-                "title": "了解阶段选择器",
-                "description": "了解每个阶段显示的内容，以及初始/最终比较的工作方式。"
-            }
-        },
-        "prompt": {
-            "title": "快速了解地图？",
-            "body": "学习查看地图、为联盟分配区域，以及保存或分享计划。整个过程约需一分钟。",
-            "start": "开始导览",
-            "skip": "跳过导览"
-        },
-        "controls": {
-            "next": "下一步",
-            "back": "上一步",
-            "skipTour": "跳过导览",
-            "skipStep": "跳过此步骤",
-            "finish": "完成",
-            "progress": "第 {{current}} 项，共 {{total}} 项",
-            "stepAnnouncement": "第 {{current}} 步，共 {{total}} 步：{{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "规划联盟地图",
-                "body": "地图上已标出区域和城市。学习添加联盟、分配区域、比较 Initial 和 Final，以及保存或分享计划。"
-            },
-            "navigate": {
-                "title": "移动地图",
-                "bodyDesktop": "拖动空白处可移动地图。使用鼠标滚轮缩放，或通过缩放控件将级别设为 {{min}}% 至 {{max}}%。将鼠标悬停在地图上可查看坐标。",
-                "bodyTouch": "拖动空白处可移动地图。双指捏合可缩放，也可通过缩放控件将级别设为 {{min}}% 至 {{max}}%。"
-            },
-            "modes": {
-                "title": "Initial、Final 或 Both",
-                "body": "Initial 和 Final 是两组独立的分配。Both 视图会同时显示两组：纯色表示 Final，条纹表示 Initial。Both 仅用于查看。分配区域时，请选择要修改的组。"
-            },
-            "alliances": {
-                "title": "联盟",
-                "body": "选择联盟可突出显示其区域并查看各等级摘要。再次选择可取消突出显示。“更多详情”会列出其所有区域。",
-                "bodyEmpty": "添加的联盟会显示在这里。选择联盟可突出显示其区域并查看各等级摘要。"
-            },
-            "assign": {
-                "title": "分配区域",
-                "bodyWaiting": "示例区域已突出显示。选择任意区域可打开分配菜单；若不想更改内容，可跳过此步骤。",
-                "bodyNoAlliances": "示例区域已突出显示。选择任意区域可打开分配菜单。分配区域前需要先添加联盟。你可以先返回“添加联盟”步骤。",
-                "bodyPopup": "在 Both 视图中，请先选择 Initial 或 Final。然后选择联盟，或选择“未分配”以清除分配。地图会随选择更新。"
-            },
-            "unassigned": {
-                "title": "查找未分配区域",
-                "body": "这些行按等级统计未分配区域。选择等级可突出显示对应区域，再次选择可取消突出显示。在 Both 视图中，只统计两组中都未分配的区域。在 Initial 或 Final 视图中，只统计所选组。"
-            },
-            "manage": {
-                "title": "管理联盟",
-                "body": "你最多可在此添加 {{max}} 个联盟。每个联盟都需要一个不超过 {{tagMax}} 个字符的短标签和一种颜色。名称为可选项，最多 {{nameMax}} 个字符。",
-                "bodyEdit": "选择铅笔图标可编辑联盟。",
-                "bodyDelete": "删除联盟会清除其在 Initial 和 Final 中的所有区域分配。"
-            },
-            "addAlliance": {
-                "title": "添加联盟",
-                "body": "“添加联盟”表单已打开。按照指南填写信息，然后选择“保存”或“取消”。教程不会代你填写或提交表单。"
-            },
-            "saveShare": {
-                "title": "保存、下载或分享",
-                "saveGuest": "更改会自动保存在此浏览器中。选择“保存”可立即保存。",
-                "saveOwner": "更改会保存到你的账户。选择“保存”可立即保存。",
-                "download": "选择“下载”可将地图导出为 PNG 图片。",
-                "downloadViaShare": "打开“分享”并选择“下载”可导出 PNG 图片。",
-                "shareGuest": "分享链接需要账户。生成的页面仅供查看，其他人可以查看但不能编辑。",
-                "shareOwner": "“分享”会创建只读链接。访问者可以移动和缩放地图，但不能编辑。"
-            },
-            "restartTutorial": {
-                "title": "再次查看导览",
-                "body": "选择页眉中的“帮助”，然后选择功能教程或再次开始完整地图导览。"
-            },
-            "mapManagement": {
-                "title": "你的地图",
-                "body": "使用地图选择器切换账号中的地图。选择“创建地图”即可创建一张同盟和分配独立管理的新地图。"
-            },
-            "importAlliances": {
-                "title": "从其他地图导入同盟",
-                "body": "在同盟列表中选择“导入同盟”，选定来源地图，再选择要复制的同盟。此地图中已有的同盟不可选；导入前也可以取消勾选。导入后会保留同盟的标签、名称和颜色，但不会复制区域分配。"
-            },
-            "saveChanges": {
-                "title": "保存更改",
-                "owner": "更改会保存到你的账号。选择“保存”可立即保存。",
-                "guest": "更改会自动保存到此浏览器。选择“保存”可立即保存。"
-            },
-            "downloadMap": {
-                "title": "下载地图",
-                "body": "选择“下载”将地图导出为 PNG 图片。",
-                "bodyViaShare": "在较小屏幕上，打开“分享”并选择“下载”，即可导出 PNG 图片。"
-            },
-            "shareMap": {
-                "title": "分享地图",
-                "guest": "分享链接需要账号。链接会创建只读页面，其他人可以查看地图但无法编辑。",
-                "owner": "打开“分享”并选择“编辑链接”来自定义链接后缀。请使用 3–30 个小写字母或数字，连字符只能单独出现在中间；保存可用后缀后再复制链接。查看者可以移动和缩放地图，但不能编辑。"
-            },
-            "stageList": {
-                "title": "此地图上的阶段",
-                "bodyDesktop": "标签页按顺序显示地图已保存的分配阶段。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择标签页即可查看该阶段保存的分配。",
-                "bodyMobile": "点击地图顶部当前阶段名称可打开列表。Initial 和 Final 是首尾阶段；中间命名的阶段为自定义阶段。选择阶段即可查看其已保存的分配。"
-            },
-            "stageDetails": {
-                "title": "阶段名称和详情",
-                "bodyDesktop": "每个阶段都有图案标记以便区分。选中阶段设有日期时，日期范围会显示在名称下方。如果有编辑控件，可用铅笔编辑所选阶段，拖动自定义阶段可调整顺序。",
-                "bodyMobile": "每行显示阶段名称和图案标记；如果所选阶段设有日期，也会显示日期范围。如有编辑控件，可用铅笔编辑阶段，拖动自定义阶段可调整顺序。"
-            },
-            "stageCompare": {
-                "title": "比较 Initial 和 Final",
-                "bodyDesktop": "Compare 会同时显示 Initial 和 Final 的分配：条纹代表 Initial，纯色填充代表 Final。不包含自定义阶段。关闭 Compare 可返回所选阶段。",
-                "bodyMobile": "打开阶段选择器即可找到 Compare。它会同时显示 Initial 和 Final：条纹代表 Initial，纯色代表 Final。不包含自定义阶段。关闭比较可返回所选阶段。"
-            },
-            "stageAdd": {
-                "title": "添加阶段",
-                "bodyDesktop": "选择阶段栏末尾的 +。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”创建阶段，或选择“取消”以保持地图不变。达到 10 个阶段或没有可用图案时，+ 会禁用。本指南不会为你打开或提交表单。",
-                "bodyMobile": "从当前阶段名称打开列表，然后点按“添加阶段”。输入唯一名称（1 到 16 个字符），选择未使用的图案，并可选设置日期范围；结束日期不得早于开始日期。选择“添加模式”或“取消”。达到 10 个阶段或没有可用图案时，添加选项会禁用。本指南不会为你打开或提交表单。"
-            }
-        },
-        "addAllianceGuide": {
-            "label": "添加联盟表单指南",
-            "progress": "表单指南：第 {{current}} 项，共 {{total}} 项",
-            "back": "上一步",
-            "next": "下一步",
-            "done": "完成",
-            "steps": {
-                "tag": {
-                    "title": "选择短标签",
-                    "body": "输入联盟标签。此项必填，最多 {{tagMax}} 个字符。"
-                },
-                "name": {
-                    "title": "添加联盟名称",
-                    "body": "联盟名称为可选项，最多 {{nameMax}} 个字符。"
-                },
-                "color": {
-                    "title": "选择颜色",
-                    "body": "选择一种颜色，在地图上标识此联盟及其区域。"
-                },
-                "save": {
-                    "title": "准备好后保存",
-                    "body": "选择“保存”可将联盟添加到地图。这会实际修改地图，教程不会代你保存。选择“取消”可关闭表单且不添加联盟。"
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "使用3–32个字母、数字、下划线或连字符。",
-        "accountWelcomeCopy": "无需账号，即可在此设备上编辑并保存地图。准备好分享时再登录。",
-        "addAlliance": "添加联盟",
-        "addAllianceTitle": "添加联盟",
-        "allianceColor": "联盟颜色",
-        "allianceDeleteFailed": "无法删除联盟。",
-        "allianceEditDescription": "选择联盟名称和地图颜色。",
-        "allianceAddDescription": "输入必填标签，选择颜色，也可以添加名称。",
-        "allianceLimit": "地图最多可添加10个联盟。",
-        "emptyAlliancePrompt": "添加一个联盟以开始使用。",
-        "playModes": "播放各个模式",
-        "pauseModePlayback": "暂停播放",
-        "resumeModePlayback": "继续播放",
-        "allianceName": "联盟名称",
-        "allianceNameOptional": "联盟名称（可选）",
-        "allianceSaveFailed": "无法保存联盟。",
-        "allianceSaveUnavailable": "暂时无法更改联盟。",
-        "allianceTag": "联盟标签",
-        "alreadySaved": "地图已保存。",
-        "autoSaveFailed": "无法保存地图。更改仍在，可重试保存。",
-        "autoSavingMap": "正在自动保存地图…",
-        "checkingAccount": "正在检查账号",
-        "chooseColor": "选择联盟颜色",
-        "cloudLoadFailed": "无法加载账号地图，本地草稿仍可使用。",
-        "copyFailed": "无法复制分享链接，请手动选择并复制。",
-        "copyLink": "复制链接",
-        "createAccountTitle": "创建地图账号",
-        "customColor": "自定义十六进制颜色",
-        "deleteAllianceConfirm": "此联盟分配给了{{regionCount}}个区域。删除时会先取消这些区域的分配，再删除联盟。",
-        "deleteAllianceConfirmTitle": "删除{{name}}？",
-        "deleteAllianceUnassignFailed": "无法取消这些区域的联盟分配。请先解决地图保存错误，然后重试。",
-        "deleteAllianceWarning": "删除联盟会将其从地图中移除，并取消其区域分配。",
-        "deleteAllianceWarningTitle": "危险操作",
-        "editAlliance": "编辑{{name}}",
-        "editAllianceTitle": "编辑联盟",
-        "mapAccountTitle": "地图账号",
-        "mapSyncConflictDescription": "此设备和账号中各有一张地图。选择账号地图会丢弃此设备上的地图；应用此设备上的地图则会替换账号地图。",
-        "mapSyncConflictTitle": "选择要保留的地图",
-        "mapSyncFailedDescription": "此设备上的地图仍已保存，请重试同步。",
-        "mapSyncFailedTitle": "地图同步未完成",
-        "mapSyncPending": "请先解决本地地图与账号地图的同步问题，再生成分享链接。",
-        "mapSyncingDescription": "正在同步地图数据。请保持此页面打开，直到同步完成。",
-        "mapSyncingTitle": "正在将本地地图保存到账号",
-        "or": "或",
-        "randomizeColor": "随机设置联盟颜色",
-        "retryMapSync": "重试同步",
-        "save": "保存",
-        "saveUnavailable": "暂时无法保存地图。更改仍保留在此页面。",
-        "sessionCheckFailed": "无法检查账号会话，请重试。",
-        "share": "分享",
-        "shareFailed": "无法更新分享链接，地图仍保存在账号中。",
-        "shareLink": "地图分享链接",
-        "shareTitle": "分享地图",
-        "sharedMapNotFoundDescription": "此地图链接不可用",
-        "sharedMapNotFoundTitle": "链接可能无效、已过期或已撤销。",
-        "sharedMapTitle": "共享地图",
-        "sharedMapUnavailableCaption": "此链接中没有地图",
-        "sharedMapUnavailableStatus": "分享链接不可用",
-        "signInTitle": "登录地图账号",
-        "title": "游戏地图",
-        "validation": {
-            "duplicate_name": "联盟名称不能重复。",
-            "duplicate_tag": "联盟标签不能重复。",
-            "invalid_color": "请选择有效的联盟颜色。",
-            "maximum": "地图最多可添加10个联盟。",
-            "minimum": "请至少添加一个联盟。",
-            "required": "请填写每个联盟的名称。",
-            "required_tag": "请填写每个联盟的标签。",
-            "too_long": "联盟名称最多12个字符。",
-            "too_long_tag": "联盟标签最多4个字符。"
-        },
-        "defaultMapName": "我的地图",
-        "selectMap": "选择地图",
-        "noMaps": "暂无地图",
-        "createMap": "创建地图",
-        "createMapTitle": "创建地图",
-        "createMapDescription": "在账号中创建另一张地图。每张地图都有独立的同盟和分配。",
-        "mapName": "地图名称",
-        "createMapFailed": "无法创建地图，请重试。",
-        "mapNotSelected": "保存更改前，请先选择地图。",
-        "importAlliances": "导入同盟",
-        "importAlliancesTitle": "导入同盟",
-        "importAlliancesDescription": "先选择地图，再选择要导入的同盟。",
-        "importAlliancesSourceMap": "你的地图",
-        "importAlliancesChooseMap": "选择地图",
-        "importAlliancesChooseMapHint": "选择上方的一张地图即可查看其中的同盟。",
-        "importAlliancesLoading": "正在加载同盟…",
-        "importAlliancesLoadFailed": "无法从该地图加载同盟。",
-        "importAlliancesNoSourceMaps": "没有可供导入的其他地图。",
-        "importAlliancesEmpty": "此地图中没有同盟。",
-        "importAlliancesListLabel": "要导入的同盟",
-        "importAlliancesCapacity": "此地图还可添加 {{count}} 个同盟。",
-        "importAlliancesAlreadyExists": "已在此地图中",
-        "importAlliancesButton": "导入所选项（{{count}}）",
-        "importAlliancesSuccess": "导入完成：已向此地图添加 {{count}}{{unit}}。",
-        "importAlliancesFailed": "无法导入该同盟。",
-        "importAlliancesPartialFailed": "已导入 {{total}} 个同盟中的 {{imported}} 个。其余同盟未添加：{{error}}",
-        "mapSyncDeviceHeading": "此设备上的地图",
-        "mapSyncDeviceBadge": "此设备",
-        "mapSyncDeviceTitle": "本地保存的地图",
-        "mapSyncDeviceDescription": "更改已保存到此浏览器/设备。",
-        "mapSyncDeviceConsequence": "保留此版本将覆盖账号中保存的地图。",
-        "mapSyncKeepDevice": "保留此设备上的地图",
-        "mapSyncAccountHeading": "账号地图",
-        "mapSyncAccountBadge": "已保存到云端",
-        "mapSyncAccountTitle": "账号中保存的地图",
-        "mapSyncAccountDescription": "可在你的所有设备上使用。",
-        "mapSyncAccountConsequence": "保留此版本将丢弃此设备上保存的地图。",
-        "mapSyncKeepAccount": "保留账号地图",
-        "mapSyncDiscardWarning": "未保留的版本将被永久丢弃。",
-        "mapSyncBeforeCreate": "创建另一张地图前，请先解决本地地图与账号地图的同步问题。",
-        "shareLinkExplanation": "任何拥有此链接的人都可以查看你的地图。",
-        "sharePasswordPrompt": "要设置密码吗？",
-        "sharePasswordYes": "是",
-        "sharePasswordNo": "否",
-        "sharePasswordLabel": "地图密码",
-        "sharePasswordPlaceholder": "输入密码",
-        "sharePasswordRequirements": "请输入 4–32 个字符。",
-        "sharePasswordSave": "设置密码",
-        "sharePasswordSet": "已设密码",
-        "sharePasswordNotSet": "未设密码",
-        "sharePasswordSaveFailed": "无法保存地图密码，请重试。",
-        "sharePasswordRemoveFailed": "无法移除地图密码，请重试。",
-        "sharePasswordAdd": "添加密码",
-        "sharePasswordChange": "更改密码",
-        "sharePasswordCancel": "取消更改密码",
-        "sharePasswordUpdate": "更新密码",
-        "sharePasswordRemove": "移除密码",
-        "sharePasswordRemoveTitle": "要移除密码保护吗？",
-        "sharePasswordRemoveDescription": "任何拥有分享链接的人都可以不输入密码查看此地图。",
-        "sharePasswordRemoveConfirm": "移除密码",
-        "editShareUrl": "编辑分享链接",
-        "cancelShareUrlEdit": "返回链接",
-        "confirmShareUrl": "保存分享链接",
-        "shareSlugChecking": "正在检查是否可用…",
-        "shareSlugTaken": "此链接已被占用，请尝试其他链接。",
-        "shareSlugInvalid": "请使用 3–30 个小写字母或数字，连字符只能单独出现在中间。",
-        "shareSlugNetworkError": "无法检查链接是否可用，请检查网络连接后重试。",
-        "shareSlugSaveError": "无法保存此链接，请重试。",
-        "sharedMapPasswordTitle": "此地图受密码保护",
-        "sharedMapPasswordDescription": "请输入地图所有者提供的密码以查看地图。",
-        "sharedMapUnlock": "解锁地图",
-        "sharedMapPasswordIncorrect": "密码错误，请重试。",
-        "sharedMapUnlockFailed": "无法解锁地图，请重试。",
-        "accountSettings": "账户设置",
-        "signedIn": "已登录",
-        "changeAvatar": "更换头像",
-        "avatarChangeHelper": "继续切换，直到找到喜欢的头像。保存前不会应用更改。",
-        "accountAvatar": "个人资料头像",
-        "saveAvatar": "保存头像",
-        "avatarSaved": "头像已更新。",
-        "changePassword": "更改密码",
-        "changePasswordDescription": "输入当前密码以确认身份。你仍会保持登录状态。",
-        "currentPassword": "当前密码",
-        "currentPasswordRequired": "请输入当前密码。",
-        "newPassword": "新密码",
-        "newPasswordHint": "至少 8 个字符",
-        "newPasswordLengthError": "请输入 8 到 128 个字符。",
-        "confirmNewPassword": "确认新密码",
-        "confirmPasswordRequired": "请确认新密码。",
-        "updatePassword": "更新密码",
-        "currentPasswordIncorrect": "当前密码不正确。",
-        "passwordsDoNotMatch": "两次新密码不一致。",
-        "passwordChanged": "密码已更新。",
-        "staySignedIn": "保持登录",
-        "signOutDescription": "再次登录后才能编辑地图。",
-        "modeManager": {
-            "editorDescription": "选择名称、视觉图案，并可选设置日期范围。",
-            "availablePatterns": "可用的地图表示图案",
-            "previousPatterns": "滚动到上一个图案",
-            "nextPatterns": "滚动到下一个图案",
-            "dateRange": "{{start}} 至 {{end}}",
-            "dateRangePicker": "日期范围（可选）",
-            "chooseDateRange": "选择日期",
-            "clearDateRange": "清除日期范围",
-            "addMode": "添加模式",
-            "editMode": "编辑阶段",
-            "name": "模式名称",
-            "nameHint": "请输入 1 到 16 个字符。",
-            "nameLengthError": "模式名称长度须为 1 到 16 个字符。",
-            "duplicateNameError": "每个地图模式的名称必须唯一。",
-            "reservedNameError": "Both 和 Compare 是保留名称。",
-            "duplicatePatternError": "每个地图模式必须使用不同图案。",
-            "dateRangeError": "结束日期必须等于或晚于开始日期。",
-            "pattern": "表示图案",
-            "patternOption": "{{name}}（图案 {{number}}）",
-            "patternNames": {
-                "pattern-01": "纯色",
-                "pattern-02": "对角线",
-                "pattern-03": "水平线",
-                "pattern-04": "垂直线",
-                "pattern-05": "交叉线",
-                "pattern-06": "点状",
-                "pattern-07": "反向对角线",
-                "pattern-08": "棋盘格",
-                "pattern-09": "水平虚线",
-                "pattern-10": "垂直虚线"
-            },
-            "saveMode": "保存模式",
-            "saveFailed": "无法保存地图模式。",
-            "deleteWarningTitle": "危险操作",
-            "deleteWarning": "删除此阶段会将其从地图中移除，并删除其分配。",
-            "deleteConfirmTitle": "删除 {{name}}？",
-            "deleteConfirm": "此阶段有 {{count}} 项分配。删除后，阶段及其分配都会移除。",
-            "deleteFailed": "无法删除地图阶段。",
-            "orderFailed": "无法保存地图模式顺序。",
-            "deleting": "正在删除…",
-            "actionUnavailable": "地图模式更改不可用。",
-            "unsavedAssignmentsError": "请先保存此模式尚未保存的分配，再删除它。",
-            "modeUnavailable": "所选地图阶段已不可用。"
-        },
-        "stageControl": {
-            "mapStages": "地图阶段",
-            "compare": "比较",
-            "compareLegend": "比较图例",
-            "includedInCompare": "已包含在比较中。",
-            "initialPattern": "初始阶段图案",
-            "finalPattern": "最终阶段图案",
-            "editStage": "编辑阶段",
-            "dragToReorder": "拖动{{name}}以重新排序",
-            "addStage": "添加阶段",
-            "noPatterns": "没有可用图案。",
-            "limitReached": "已达到 10 个阶段的上限。",
-            "reorderComplete": "阶段顺序已更新。",
-            "reorderAnnouncement": "已将 {{name}} 移至第 {{position}} 位，共 {{count}} 项。",
-            "reorderFailed": "无法保存阶段顺序。",
-            "deleteAssignments": "删除 {{name}}？其 {{count}} 项分配将被永久删除。",
-            "delete": "删除阶段",
-            "deleted": "已删除 {{name}}。",
-            "undo": "撤销",
-            "deleteFailed": "无法删除阶段。"
-        },
-        "mapLookupTitle": "查找共享地图",
-        "mapLookupDescription": "输入地图 ID、分享 ID 或地图 slug 以查看共享地图。",
-        "mapLookupLabel": "地图 ID、分享 ID 或 slug",
-        "mapLookupPlaceholder": "输入地图引用",
-        "mapLookupSubmit": "查看地图",
-        "deleteMap": "删除地图",
-        "deleteMapConfirmTitle": "删除 {{name}}？",
-        "deleteMapConfirmDescription": "这会永久删除此地图及其所有分配。此操作无法撤销。",
-        "deleteMapFailed": "无法删除地图，请重试。",
-        "renameMap": "重命名地图",
-        "renameMapFailed": "无法重命名地图，请重试。",
-        "resetAssignments": "重置分配",
-        "resetAssignmentsTitle": "重置全部分配？",
-        "resetAssignmentsDescription": "这会移除地图中的所有区域分配。联盟设置和地图布局会保留。",
-        "mapTransfer": "地图传输",
-        "importMap": "导入地图文件",
-        "exportMap": "导出地图文件",
-        "mapImportSuccess": "地图导入成功。",
-        "mapExportSuccess": "地图已成功导出并开始下载。",
-        "signInRequiredToShare": "请登录后分享此地图。"
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2526,5 +2470,37 @@
                 "body": "需要了解设置联盟、规划进攻和防守、分配区域和建筑或使用工具栏时，可随时打开帮助。"
             }
         }
+    },
+    "capitalMapDisclaimer": {
+        "title": "进入首都地图前",
+        "intro": "继续之前，请先了解以下事项。",
+        "sensitivity": "首都战略属于敏感信息。在此做出的决策可能直接影响您所在州的胜负。",
+        "securityLead": "出于安全考虑，",
+        "localData": "所有地图数据仅保存在您的设备上。我们不会将数据上传到服务器、进行跟踪或为您备份。",
+        "responsibility": "这也意味着一个重要的取舍：您需要对自己的数据承担全部责任。清除浏览器数据、更换设备、浏览器故障或意外删除数据，都可能导致数据永久丢失。",
+        "recovery": "我们不会监控或恢复您的地图数据，也不保证数据安全。如果您的策略很重要，请务必自行备份。",
+        "acknowledgment": "继续即表示您确认数据仅存储在自己的设备上，并且由您负责妥善保管。",
+        "continue": "我已了解，继续",
+        "goBack": "返回"
+    },
+    "ui": {
+        "dialogClose": "关闭",
+        "sheetClose": "关闭",
+        "sidebar": "侧边栏",
+        "sidebarDescription": "显示移动端侧边栏。",
+        "toggleSidebar": "切换侧边栏",
+        "pagination": "分页",
+        "previousPage": "前往上一页",
+        "previous": "上一页",
+        "nextPage": "前往下一页",
+        "next": "下一页",
+        "morePages": "更多页面",
+        "breadcrumb": "面包屑导航",
+        "more": "更多",
+        "previousSlide": "上一张幻灯片",
+        "nextSlide": "下一张幻灯片",
+        "spinnerLoading": "正在加载",
+        "carousel": "轮播",
+        "slide": "幻灯片"
     }
 }

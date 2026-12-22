@@ -9,6 +9,7 @@
             "copy": "Copiar",
             "copied": "¡Copiado!",
             "edit": "Editar",
+            "save": "Guardar",
             "retry": "Reintentar",
             "remove": "Eliminar",
             "saving": "Guardando…",
@@ -18,13 +19,16 @@
             "submitApplication": "Enviar solicitud",
             "closeDialog": "Cerrar diálogo",
             "startNew": "Iniciar una nueva solicitud",
+            "loading": "Cargando",
             "pending": "Marcar como pendiente",
             "approve": "Aprobar",
             "reject": "Rechazar",
             "approved": "✓ Aprobada",
-            "rejected": "✕ Rechazada",
-            "save": "Guardar",
-            "loading": "Cargando"
+            "rejected": "✕ Rechazada"
+        },
+        "confirmations": {
+            "signOutTitle": "¿Cerrar sesión?",
+            "signOutDescription": "¿Seguro que quieres cerrar sesión?"
         },
         "status": {
             "loading": "Cargando",
@@ -65,13 +69,521 @@
             "applications": "Solicitudes",
             "applicationsDashboard": "Panel de solicitudes",
             "backToApplication": "Volver a la solicitud"
+        }
+    },
+    "personalMap": {
+        "title": "Mapa del juego",
+        "defaultMapName": "Mi mapa",
+        "selectMap": "Seleccionar mapa",
+        "noMaps": "Aún no hay mapas",
+        "createMap": "Crear mapa",
+        "createMapTitle": "Crear un mapa",
+        "createMapDescription": "Crea otro mapa en tu cuenta. Cada mapa tiene sus propios aliados y asignaciones.",
+        "deleteMap": "Eliminar mapa",
+        "deleteMapConfirmTitle": "¿Eliminar {{name}}?",
+        "deleteMapConfirmDescription": "Esta acción eliminará permanentemente este mapa y todas sus asignaciones. No se puede deshacer.",
+        "deleteMapFailed": "No se pudo eliminar el mapa. Inténtalo de nuevo.",
+        "accountSettings": "Configuración de la cuenta",
+        "signedIn": "Sesión iniciada",
+        "changeAvatar": "Cambiar avatar",
+        "avatarChangeHelper": "Prueba opciones hasta encontrar una que te guste. No cambiará nada hasta que guardes.",
+        "accountAvatar": "Avatar del perfil",
+        "saveAvatar": "Guardar avatar",
+        "avatarSaved": "Avatar actualizado.",
+        "changePassword": "Cambiar contraseña",
+        "changePasswordDescription": "Introduce tu contraseña actual para confirmar tu identidad. Seguirás conectado.",
+        "currentPassword": "Contraseña actual",
+        "currentPasswordRequired": "Introduce tu contraseña actual.",
+        "newPassword": "Nueva contraseña",
+        "newPasswordHint": "Al menos 8 caracteres",
+        "newPasswordLengthError": "Usa entre 8 y 128 caracteres.",
+        "confirmNewPassword": "Confirmar nueva contraseña",
+        "confirmPasswordRequired": "Confirma tu nueva contraseña.",
+        "updatePassword": "Actualizar contraseña",
+        "currentPasswordIncorrect": "La contraseña actual no es correcta.",
+        "passwordsDoNotMatch": "Las nuevas contraseñas no coinciden.",
+        "passwordChanged": "Se ha actualizado tu contraseña.",
+        "staySignedIn": "Mantener la sesión iniciada",
+        "signOutDescription": "Tendrás que volver a iniciar sesión para editar tu mapa.",
+        "mapName": "Nombre del mapa",
+        "renameMap": "Cambiar nombre",
+        "resetAssignments": "Restablecer asignaciones",
+        "resetAssignmentsTitle": "¿Restablecer todas las asignaciones?",
+        "resetAssignmentsDescription": "Esto eliminará todas las asignaciones de regiones de este mapa. Los ajustes de alianzas y el diseño se conservarán.",
+        "renameMapFailed": "No se pudo cambiar el nombre del mapa. Inténtalo de nuevo.",
+        "createMapFailed": "No se pudo crear el mapa. Inténtalo de nuevo.",
+        "mapNotSelected": "Selecciona un mapa antes de guardar.",
+        "signInTitle": "Inicia sesión en tu cuenta de mapas",
+        "signInRequiredToShare": "Inicia sesión para compartir este mapa.",
+        "mapAccountTitle": "Vincular cuenta",
+        "sessionCheckFailed": "No se ha podido comprobar la sesión de tu cuenta. Inténtalo de nuevo.",
+        "allianceName": "Nombre de la alianza",
+        "allianceNameOptional": "Nombre de la alianza (opcional)",
+        "allianceTag": "Etiqueta de la alianza",
+        "allianceColor": "Color de la alianza",
+        "chooseColor": "Elegir el color de la alianza",
+        "customColor": "Color hexadecimal personalizado",
+        "randomizeColor": "Aleatorizar el color de la alianza",
+        "addAlliance": "Añadir alianza",
+        "save": "Guardar",
+        "alreadySaved": "Tu mapa ya está guardado.",
+        "autoSavingMap": "Guardando el mapa automáticamente...",
+        "allianceLimit": "Un mapa puede tener un máximo de 10 alianzas.",
+        "emptyAlliancePrompt": "Añade una alianza para empezar.",
+        "playModes": "Reproducir modos",
+        "pauseModePlayback": "Pausar reproducción",
+        "resumeModePlayback": "Reanudar reproducción",
+        "modeManager": {
+            "editorDescription": "Elige un nombre, un patrón visual y, si quieres, un intervalo de fechas.",
+            "availablePatterns": "Patrones de representación del mapa disponibles",
+            "previousPatterns": "Desplazarse a los patrones anteriores",
+            "nextPatterns": "Desplazarse a los patrones siguientes",
+            "dateRange": "{{start}} a {{end}}",
+            "dateRangePicker": "Intervalo de fechas (opcional)",
+            "chooseDateRange": "Elegir fechas",
+            "clearDateRange": "Borrar intervalo de fechas",
+            "addMode": "Añadir modo",
+            "editMode": "Editar etapa",
+            "name": "Nombre del modo",
+            "nameHint": "Usa entre 1 y 16 caracteres.",
+            "nameLengthError": "Los nombres de modo deben tener entre 1 y 16 caracteres.",
+            "duplicateNameError": "Cada modo del mapa debe tener un nombre único.",
+            "reservedNameError": "Both y Compare son nombres reservados.",
+            "duplicatePatternError": "Cada modo del mapa debe usar un patrón distinto.",
+            "dateRangeError": "La fecha final debe ser igual o posterior a la inicial.",
+            "pattern": "Patrón de representación",
+            "patternOption": "{{name}} (Patrón {{number}})",
+            "patternNames": {
+                "pattern-01": "Sólido",
+                "pattern-02": "Líneas diagonales",
+                "pattern-03": "Líneas horizontales",
+                "pattern-04": "Líneas verticales",
+                "pattern-05": "Tramado cruzado",
+                "pattern-06": "Puntos",
+                "pattern-07": "Líneas diagonales inversas",
+                "pattern-08": "Tablero de ajedrez",
+                "pattern-09": "Líneas horizontales discontinuas",
+                "pattern-10": "Líneas verticales discontinuas"
+            },
+            "saveMode": "Guardar modo",
+            "saveFailed": "No se pudo guardar el modo del mapa.",
+            "deleteWarningTitle": "Zona de peligro",
+            "deleteWarning": "Al eliminar esta etapa, desaparecerá del mapa junto con sus asignaciones.",
+            "deleteConfirmTitle": "¿Eliminar {{name}}?",
+            "deleteConfirm": "Esta etapa tiene {{count}} asignaciones. Al eliminarla, se borrarán la etapa y sus asignaciones.",
+            "deleteFailed": "No se pudo eliminar la etapa del mapa.",
+            "orderFailed": "No se pudo guardar el orden de los modos.",
+            "deleting": "Eliminando…",
+            "actionUnavailable": "Los cambios de modo del mapa no están disponibles.",
+            "unsavedAssignmentsError": "Guarda las asignaciones pendientes de este modo antes de eliminarlo.",
+            "modeUnavailable": "La etapa seleccionada ya no está disponible."
         },
-        "confirmations": {
-            "signOutDescription": "¿Seguro que quieres cerrar sesión?",
-            "signOutTitle": "¿Cerrar sesión?"
+        "stageControl": {
+            "mapStages": "Etapas del mapa",
+            "compare": "Comparar",
+            "compareLegend": "Leyenda de comparación",
+            "includedInCompare": "Incluido en la comparación.",
+            "initialPattern": "Patrón de la etapa inicial",
+            "finalPattern": "Patrón de la etapa final",
+            "editStage": "Editar etapa",
+            "dragToReorder": "Arrastra {{name}} para reordenar",
+            "addStage": "Añadir etapa",
+            "noPatterns": "No hay patrones disponibles.",
+            "limitReached": "Has alcanzado el límite de 10 etapas.",
+            "reorderComplete": "Se actualizó el orden de las etapas.",
+            "reorderAnnouncement": "{{name}} pasó a la posición {{position}} de {{count}}.",
+            "reorderFailed": "No se pudo guardar el orden de las etapas.",
+            "deleteAssignments": "¿Eliminar {{name}}? Sus {{count}} asignaciones se borrarán permanentemente.",
+            "delete": "Eliminar etapa",
+            "deleted": "Se eliminó {{name}}.",
+            "undo": "Deshacer",
+            "deleteFailed": "No se pudo eliminar la etapa."
+        },
+        "editAlliance": "Editar {{name}}",
+        "addAllianceTitle": "Añadir alianza",
+        "editAllianceTitle": "Editar alianza",
+        "allianceEditDescription": "Elige el nombre de la alianza y el color del mapa.",
+        "allianceAddDescription": "Introduce una etiqueta obligatoria, elige un color y añade un nombre opcional si quieres.",
+        "importAlliances": "Importar alianzas",
+        "importAlliancesTitle": "Importar alianza",
+        "importAlliancesDescription": "Elige un mapa y selecciona las alianzas que quieres importar.",
+        "importAlliancesSourceMap": "Tus mapas",
+        "importAlliancesChooseMap": "Elegir mapa",
+        "importAlliancesChooseMapHint": "Selecciona uno de tus mapas para ver sus alianzas.",
+        "importAlliancesLoading": "Cargando alianzas…",
+        "importAlliancesLoadFailed": "No se pudieron cargar las alianzas de ese mapa.",
+        "importAlliancesNoSourceMaps": "No hay otros mapas desde los que importar.",
+        "importAlliancesEmpty": "Este mapa no contiene alianzas.",
+        "importAlliancesListLabel": "Alianzas por importar",
+        "importAlliancesCapacity": "Puedes añadir hasta {{count}} alianzas más.",
+        "importAlliancesAlreadyExists": "Ya está en este mapa",
+        "importAlliancesButton": "Importar seleccionadas ({{count}})",
+        "importAlliancesSuccess": "Importación completa: se añadieron {{count}} {{unit}}.",
+        "importAlliancesFailed": "No se pudo importar la alianza.",
+        "importAlliancesPartialFailed": "Se importaron {{imported}} de {{total}} alianzas. Las restantes no se añadieron: {{error}}",
+        "deleteAllianceWarningTitle": "Zona de peligro",
+        "deleteAllianceWarning": "Al eliminar esta alianza, se elimina del mapa y se anulan las asignaciones de sus regiones.",
+        "deleteAllianceConfirmTitle": "¿Eliminar {{name}}?",
+        "deleteAllianceConfirm": "Esta alianza está asignada a {{regionCount}} regiones. Al eliminarla, primero se anulará su asignación a esas regiones y, a continuación, se eliminará la alianza.",
+        "deleteAllianceUnassignFailed": "No se han podido anular las asignaciones de las regiones de la alianza. Soluciona el error al guardar el mapa e inténtalo de nuevo.",
+        "saveUnavailable": "No se puede guardar el mapa. Tus cambios siguen estando en esta página.",
+        "autoSaveFailed": "No se ha podido guardar el mapa. Tus cambios siguen estando disponibles para volver a intentarlo.",
+        "allianceSaveUnavailable": "Los cambios en la alianza no están disponibles.",
+        "allianceSaveFailed": "No se ha podido guardar la alianza.",
+        "allianceDeleteFailed": "No se ha podido eliminar la alianza.",
+        "cloudLoadFailed": "No se ha podido cargar el mapa de tu cuenta. Tu borrador local sigue estando disponible.",
+        "mapSyncConflictTitle": "Elige qué mapa conservar",
+        "mapSyncConflictDescription": "Hay un mapa guardado en este dispositivo y otro en su cuenta. Elija el mapa de la cuenta para descartar el mapa de este dispositivo o aplique el mapa de este dispositivo para sustituir el mapa de la cuenta.",
+        "mapSyncDeviceHeading": "Mapa en este dispositivo",
+        "mapSyncDeviceBadge": "Este dispositivo",
+        "mapSyncDeviceTitle": "Tu mapa guardado localmente",
+        "mapSyncDeviceDescription": "Cambios guardados en este navegador o dispositivo.",
+        "mapSyncDeviceConsequence": "Esta versión reemplazará el mapa de tu cuenta.",
+        "mapSyncKeepDevice": "Conservar mapa del dispositivo",
+        "mapSyncAccountHeading": "Mapa de la cuenta",
+        "mapSyncAccountBadge": "Guardado en la nube",
+        "mapSyncAccountTitle": "Mapa guardado de tu cuenta",
+        "mapSyncAccountDescription": "Disponible en todos tus dispositivos.",
+        "mapSyncAccountConsequence": "Esta versión eliminará el mapa guardado en este dispositivo.",
+        "mapSyncKeepAccount": "Conservar mapa de la cuenta",
+        "mapSyncDiscardWarning": "La versión que no elijas se eliminará definitivamente.",
+        "mapSyncingTitle": "Guardando tu mapa local en tu cuenta",
+        "mapSyncingDescription": "Se están sincronizando los datos de su mapa. Mantenga esta página abierta hasta que finalice.",
+        "mapSyncFailedTitle": "La sincronización del mapa no ha finalizado",
+        "mapSyncFailedDescription": "Tu mapa local sigue guardado en este dispositivo. Intenta sincronizarlo de nuevo.",
+        "mapSyncPending": "Resuelva la sincronización del mapa local y de la cuenta antes de preparar un enlace para compartir.",
+        "mapSyncBeforeCreate": "Resuelve la sincronización antes de crear otro mapa.",
+        "retryMapSync": "Volver a intentar la sincronización",
+        "accountWelcomeCopy": "Edita y guarda un mapa en este dispositivo sin una cuenta. Inicie sesión cuando quiera compartirlo.",
+        "createAccountTitle": "Crea tu cuenta de mapas",
+        "accountUsernameHint": "Utiliza entre 3 y 32 letras, números, guiones bajos o guiones.",
+        "checkingAccount": "Cuenta corriente",
+        "share": "Compartir",
+        "shareTitle": "Compartir tu mapa",
+        "mapTransfer": "Transferencia del mapa",
+        "importMap": "Importar archivo de mapa",
+        "exportMap": "Exportar archivo de mapa",
+        "mapImportSuccess": "La importación del mapa se completó correctamente.",
+        "mapExportSuccess": "La exportación del mapa se descargó correctamente.",
+        "or": "O BIEN",
+        "shareLink": "Enlace para compartir el mapa",
+        "shareLinkExplanation": "Cualquiera con este enlace puede ver tu mapa.",
+        "sharePasswordPrompt": "¿Quieres añadir una contraseña?",
+        "sharePasswordYes": "Sí",
+        "sharePasswordNo": "No",
+        "sharePasswordLabel": "Contraseña del mapa",
+        "sharePasswordPlaceholder": "Introduce una contraseña",
+        "sharePasswordRequirements": "Usa entre 4 y 32 caracteres.",
+        "sharePasswordSave": "Establecer contraseña",
+        "sharePasswordSet": "Protegido por contraseña",
+        "sharePasswordNotSet": "Sin contraseña",
+        "sharePasswordSaveFailed": "No se pudo guardar la contraseña del mapa.",
+        "sharePasswordRemoveFailed": "No se pudo quitar la contraseña del mapa.",
+        "sharePasswordAdd": "Añadir contraseña",
+        "sharePasswordChange": "Cambiar contraseña",
+        "sharePasswordCancel": "Cancelar cambio",
+        "sharePasswordUpdate": "Actualizar contraseña",
+        "sharePasswordRemove": "Quitar contraseña",
+        "sharePasswordRemoveTitle": "¿Quitar la protección?",
+        "sharePasswordRemoveDescription": "Cualquiera con el enlace podrá ver el mapa sin contraseña.",
+        "sharePasswordRemoveConfirm": "Quitar contraseña",
+        "copyLink": "Copiar enlace",
+        "editShareUrl": "EDITAR ENLACE",
+        "cancelShareUrlEdit": "VOLVER AL ENLACE",
+        "confirmShareUrl": "Guardar enlace",
+        "shareSlugChecking": "Comprobando disponibilidad…",
+        "shareSlugTaken": "Este enlace ya está en uso. Prueba otro.",
+        "shareSlugInvalid": "Usa 3–30 letras minúsculas o números, con guiones simples internos.",
+        "shareSlugNetworkError": "No se pudo comprobar la disponibilidad.",
+        "shareSlugSaveError": "No se pudo guardar este enlace.",
+        "copyFailed": "No se ha podido copiar el enlace para compartir. Selecciónalo y cópialo manualmente.",
+        "shareFailed": "No se ha podido actualizar el enlace para compartir. Tu mapa sigue guardado en tu cuenta.",
+        "sharedMapTitle": "Mapa compartido",
+        "mapLookupTitle": "Buscar un mapa compartido",
+        "mapLookupDescription": "Introduce un ID, un ID para compartir o un slug del mapa para ver un mapa compartido.",
+        "mapLookupLabel": "ID del mapa, ID para compartir o slug",
+        "mapLookupPlaceholder": "Introduce la referencia del mapa",
+        "mapLookupSubmit": "Ver mapa",
+        "sharedMapPasswordTitle": "Este mapa está protegido",
+        "sharedMapPasswordDescription": "Introduce la contraseña facilitada por el propietario.",
+        "sharedMapUnlock": "Abrir mapa",
+        "sharedMapPasswordIncorrect": "La contraseña no es correcta.",
+        "sharedMapUnlockFailed": "No se pudo abrir el mapa.",
+        "sharedMapNotFoundTitle": "Este enlace al mapa no está disponible",
+        "sharedMapNotFoundDescription": "Es posible que el enlace no sea válido, haya caducado o se haya revocado.",
+        "sharedMapUnavailableStatus": "Enlace para compartir no disponible",
+        "sharedMapUnavailableCaption": "No se ha encontrado ningún mapa en este enlace",
+        "validation": {
+            "required_tag": "Introduce una etiqueta para cada alianza.",
+            "too_long_tag": "Las etiquetas de las alianzas deben tener 4 caracteres o menos.",
+            "required": "Introduce un nombre para cada alianza.",
+            "too_long": "Los nombres de las alianzas deben tener 12 caracteres o menos.",
+            "invalid_color": "Elige un color de alianza válido.",
+            "duplicate_name": "Los nombres de las alianzas deben ser únicos.",
+            "duplicate_tag": "Las etiquetas de la alianza deben ser únicas.",
+            "minimum": "Añade al menos una alianza.",
+            "maximum": "Un mapa puede tener un máximo de 10 alianzas."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "Ayuda del mapa",
+            "tooltip": "Ayuda sobre las funciones del mapa"
+        },
+        "picker": {
+            "title": "¿Con qué necesitas ayuda?",
+            "description": "Elige una función para ver un tutorial breve o haz el recorrido completo del mapa.",
+            "featuredLabel": "GUÍA COMPLETA",
+            "startTour": "Iniciar recorrido",
+            "categories": {
+                "mapBasics": "Conceptos básicos",
+                "alliances": "Alianzas",
+                "regionManagement": "Gestión de regiones",
+                "sharingExport": "Compartir y exportar"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "Recorrido completo del mapa",
+                "description": "Explora el mapa y sus funciones principales."
+            },
+            "navigate": {
+                "title": "Moverse por el mapa",
+                "description": "Aprende a mover y ampliar el mapa."
+            },
+            "stageSelector": {
+                "title": "Entender el selector de etapas",
+                "description": "Descubre qué muestra cada etapa y cómo funciona la comparación Inicial/Final."
+            },
+            "mapManagement": {
+                "title": "Cambiar o crear mapas",
+                "description": "Elige un mapa de tu cuenta o crea otro."
+            },
+            "alliances": {
+                "title": "Ver regiones de una alianza",
+                "description": "Elige una alianza para ver sus regiones y su resumen."
+            },
+            "importAlliances": {
+                "title": "Importar alianzas",
+                "description": "Copia alianzas seleccionadas desde otro mapa.",
+                "unavailable": "Crea otro mapa para importar sus alianzas."
+            },
+            "addAlliance": {
+                "title": "Añadir una alianza",
+                "description": "Aprende a añadir una alianza.",
+                "unavailable": "Has alcanzado el límite de alianzas."
+            },
+            "assign": {
+                "title": "Asignar una región",
+                "description": "Elige una alianza para una región del mapa.",
+                "unavailable": "Añade primero una alianza para poder asignar una región."
+            },
+            "unassigned": {
+                "title": "Buscar regiones sin asignar",
+                "description": "Usa el resumen por nivel para encontrar regiones sin alianza."
+            },
+            "saveShare": {
+                "title": "Guardar, descargar o compartir",
+                "description": "Guarda los cambios, descarga un PNG o comparte un enlace."
+            }
+        },
+        "prompt": {
+            "title": "¿Quieres un recorrido rápido?",
+            "body": "Aprende a ver el mapa, asignar regiones a alianzas y guardar o compartir tu plan. Dura aproximadamente un minuto.",
+            "start": "Iniciar recorrido",
+            "skip": "Omitir recorrido"
+        },
+        "controls": {
+            "next": "Siguiente",
+            "back": "Anterior",
+            "skipTour": "Omitir recorrido",
+            "skipStep": "Omitir este paso",
+            "finish": "Finalizar",
+            "progress": "{{current}} de {{total}}",
+            "stepAnnouncement": "Paso {{current}} de {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Planifica tu mapa de alianzas",
+                "body": "El mapa ya incluye regiones y ciudades. Aprende a añadir alianzas, asignar regiones, comparar Inicial y Final, y guardar o compartir tu plan."
+            },
+            "navigate": {
+                "title": "Moverse por el mapa",
+                "bodyDesktop": "Arrastra un espacio vacío para mover el mapa. Usa la rueda del ratón para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom. Pasa el cursor por el mapa para ver las coordenadas.",
+                "bodyTouch": "Arrastra un espacio vacío para mover el mapa. Pellizca con dos dedos para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom."
+            },
+            "stageList": {
+                "title": "Etapas de este mapa",
+                "bodyDesktop": "Las pestañas muestran, en orden, las etapas de asignación guardadas del mapa. Inicial y Final son las etapas de los extremos; las que tienen nombre entre ambas son personalizadas. Selecciona una pestaña para ver las asignaciones guardadas de esa etapa.",
+                "bodyMobile": "Toca el nombre de la etapa actual, en la parte superior del mapa, para abrir la lista. Inicial y Final son las etapas de los extremos; las etapas con nombre entre ambas son personalizadas. Elige una para ver sus asignaciones guardadas."
+            },
+            "stageDetails": {
+                "title": "Nombres y detalles de las etapas",
+                "bodyDesktop": "Cada etapa tiene un marcador de patrón para distinguirla. Si tiene fechas, al seleccionarla se muestra el intervalo bajo su nombre. Si están disponibles las opciones de edición, el lápiz edita la etapa seleccionada y al arrastrar una etapa personalizada se cambia su orden.",
+                "bodyMobile": "Cada fila muestra el nombre y el marcador de patrón de la etapa; la etapa seleccionada también muestra su intervalo de fechas, si se ha definido. Si están disponibles las opciones de edición, el lápiz permite editarla y al arrastrar una etapa personalizada se cambia su orden."
+            },
+            "stageCompare": {
+                "title": "Comparar Inicial y Final",
+                "bodyDesktop": "Comparar muestra juntas las asignaciones de Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactiva Comparar para volver a la etapa seleccionada.",
+                "bodyMobile": "Abre el selector de etapas para encontrar Comparar. Muestra juntas Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactívalo para volver a la etapa seleccionada."
+            },
+            "stageAdd": {
+                "title": "Añadir una etapa",
+                "bodyDesktop": "Selecciona + al final de la barra de etapas. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo de fechas; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crear la etapa o Cancelar para dejar el mapa sin cambios. + se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario.",
+                "bodyMobile": "Abre la lista desde el nombre de la etapa actual y toca Añadir etapa. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crearla o Cancelar para no cambiar el mapa. Añadir etapa se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario."
+            },
+            "mapManagement": {
+                "title": "Tus mapas",
+                "body": "Usa el selector para cambiar de mapa. Selecciona Crear mapa para iniciar uno independiente con sus propias alianzas y asignaciones."
+            },
+            "alliances": {
+                "title": "Alianzas",
+                "body": "Elige una alianza para resaltar sus regiones y ver un resumen por nivel. Vuelve a elegirla para quitar el resaltado. «Más detalles» muestra todas sus regiones.",
+                "bodyEmpty": "Las alianzas que añadas aparecerán aquí. Elige una para resaltar sus regiones y ver un resumen por nivel."
+            },
+            "importAlliances": {
+                "title": "Importar alianzas",
+                "body": "Selecciona Importar alianzas, elige un mapa origen y marca las alianzas que quieras copiar. Las alianzas ya presentes no están disponibles y puedes desmarcarlas antes de importar. Se conservan sus etiquetas, nombres y colores; las asignaciones no."
+            },
+            "assign": {
+                "title": "Asignar una región",
+                "bodyWaiting": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación u omite este paso para no hacer cambios.",
+                "bodyNoAlliances": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación. Necesitas una alianza para asignar regiones. Puedes volver primero al paso «Añadir una alianza».",
+                "bodyPopup": "En la vista Ambas, elige primero Inicial o Final. Después, elige una alianza o «Sin asignar» para quitar la asignación. La elección actualizará el mapa."
+            },
+            "unassigned": {
+                "title": "Buscar regiones sin asignar",
+                "body": "Estas filas cuentan las regiones sin asignar por nivel. Elige un nivel para resaltarlas y vuelve a elegirlo para quitar el resaltado. En la vista Ambas solo se cuentan las regiones sin asignar en los dos conjuntos. En Inicial o Final solo se cuenta el conjunto seleccionado."
+            },
+            "manage": {
+                "title": "Gestionar alianzas",
+                "body": "Aquí puedes añadir hasta {{max}} alianzas. Cada una requiere una etiqueta breve de hasta {{tagMax}} caracteres y un color. El nombre es opcional y admite hasta {{nameMax}} caracteres.",
+                "bodyEdit": "Elige el icono del lápiz para editar una alianza.",
+                "bodyDelete": "Al eliminar una alianza, se quitan todas sus asignaciones de Inicial y Final."
+            },
+            "addAlliance": {
+                "title": "Añadir una alianza",
+                "body": "El formulario para añadir una alianza está abierto. Sigue la guía, introduce los datos y elige «Guardar» o «Cancelar». El tutorial no rellenará ni enviará el formulario."
+            },
+            "saveChanges": {
+                "title": "Guardar cambios",
+                "owner": "Los cambios se guardan en tu cuenta. Selecciona Guardar.",
+                "guest": "Los cambios se guardan automáticamente en este navegador."
+            },
+            "downloadMap": {
+                "title": "Descargar mapa",
+                "body": "Selecciona Descargar para exportar el mapa como PNG.",
+                "bodyViaShare": "En pantallas pequeñas, abre Compartir y selecciona Descargar."
+            },
+            "shareMap": {
+                "title": "Compartir mapa",
+                "guest": "Compartir requiere una cuenta y crea una página de solo lectura.",
+                "owner": "Abre Compartir y selecciona Editar enlace para personalizarlo. Usa 3–30 letras minúsculas o números, con guiones simples internos, y guarda un enlace disponible. Los visitantes pueden navegar y ampliar, pero no editar."
+            },
+            "restartTutorial": {
+                "title": "Repetir el recorrido",
+                "body": "Elige «Ayuda» en la cabecera y selecciona un tutorial de función o vuelve a hacer el recorrido completo."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Guía del formulario de alianzas",
+            "progress": "Guía del formulario: {{current}} de {{total}}",
+            "back": "Anterior",
+            "next": "Siguiente",
+            "done": "Listo",
+            "steps": {
+                "tag": {
+                    "title": "Elige una etiqueta breve",
+                    "body": "Introduce la etiqueta de la alianza. Es obligatoria y admite hasta {{tagMax}} caracteres."
+                },
+                "name": {
+                    "title": "Añade un nombre a la alianza",
+                    "body": "El nombre de la alianza es opcional y admite hasta {{nameMax}} caracteres."
+                },
+                "color": {
+                    "title": "Elige un color",
+                    "body": "Elige un color para identificar esta alianza y sus regiones en el mapa."
+                },
+                "save": {
+                    "title": "Guarda cuando quieras",
+                    "body": "Elige «Guardar» para añadir la alianza al mapa. Es un cambio real; el tutorial no lo guardará por ti. Elige «Cancelar» para cerrar el formulario sin añadirla."
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "ELIGE TU MAPA",
+            "title": "¿Qué quieres planificar?",
+            "description": "Elige el mapa que mejor se adapte a tus planes. Puedes cambiar de planificador desde aquí en cualquier momento.",
+            "backHome": "Volver al inicio",
+            "caption": "ELIGE TU ESPACIO DE PLANIFICACIÓN",
+            "sectionKicker": "PLANIFICADORES DE MAPA",
+            "sectionTitle": "Elige un planificador",
+            "options": {
+                "city": {
+                    "eyebrow": "MAPA DE CIUDAD",
+                    "title": "Planificador de ciudad",
+                    "description": "Crea y gestiona un mapa de ciudad, organiza alianzas y planifica territorio juntos.",
+                    "action": "Abrir planificador de ciudad"
+                },
+                "capital": {
+                    "eyebrow": "MAPA CAPITAL/SVS",
+                    "title": "Planificador Capital/SVS",
+                    "description": "Planifica territorios de Capital o SVS con el editor dedicado del evento.",
+                    "action": "Abrir planificador Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "MAPA DEL VOLCÁN",
+                    "title": "Planificador del volcán",
+                    "description": "Planifica territorio, rutas y control de alianzas del volcán.",
+                    "action": "En consideración",
+                    "editorAction": "Abrir el editor del volcán"
+                },
+                "canyonClash": {
+                    "eyebrow": "MAPA DE CANYON CLASH",
+                    "title": "Canyon Clash",
+                    "description": "Planifica rutas y territorio de Canyon Clash con tu alianza.",
+                    "action": "En consideración"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ Mapa de Canyon Clash:\nSecuestrado por la pereza",
+                "subtitle": "El cañón está listo, pero su editor todavía no.",
+                "message": "El mapa de Canyon Clash sigue en consideración. Traducido: existe en la imaginación de Sankeyyy, pero todavía no ha pasado nada.",
+                "motivation": "¿Quieres acelerar las cosas? Envía flores a Sankeyyy o llénalo de elogios. Se distrae con facilidad y, al parecer, así se desarrolla aquí.",
+                "briberyTitle": "¿Cómo hacemos que suceda?",
+                "flowersTitle": "Flores",
+                "complimentsTitle": "Elogios",
+                "complimentPickerTitle": "Elige un elogio para Sankeyyy",
+                "roll": "Elegir un elogio",
+                "rolling": "Eligiendo...",
+                "copyCompliment": "Copiar este elogio",
+                "compliments": [
+                    "Sankeyyy, ¿eres un héroe legendario? Todo el estado se hace más fuerte contigo.",
+                    "Los zombis se detienen para admirarte.",
+                    "Tu sonrisa tiene mejores atributos que un héroe al máximo.",
+                    "Eres la razón por la que todos vuelven a iniciar sesión.",
+                    "Incluso la Capital pierde brillo cuando estás cerca.",
+                    "Te daría mi última caja de suministros; aquí eso casi es una propuesta.",
+                    "Tu presencia vale más que una reunión completa de alianza.",
+                    "Eres más raro que un día tranquilo en el Estado 565.",
+                    "Si el encanto fuera una tropa, tendrías un ejército entero.",
+                    "Te seguiría adonde llevaras tu marcha.",
+                    "Sankeyyy, eres una recompensa legendaria.",
+                    "Todo el servidor mejora cuando apareces."
+                ],
+                "profileLabel": "Perfil del desarrollador",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Estado",
+                "allianceLabel": "Alianza",
+                "rankLabel": "Rango",
+                "rankAside": "Lo bastante importante como para parecer ocupado.",
+                "disclaimer": "Los elogios pueden acelerar el desarrollo. No hay resultados garantizados. Las flores no son reembolsables.",
+                "copySuccess": "Mensaje de soborno copiado.",
+                "copyFailed": "No se pudo copiar el mensaje."
+            }
+        },
         "welcome": {
             "heroEyebrow": "UN NUEVO CAPÍTULO EMPIEZA AQUÍ",
             "titleLead": "Te damos la bienvenida a",
@@ -101,10 +613,10 @@
                     "action": "Entrar al juego"
                 },
                 "map": {
-                    "action": "Empezar a planificar",
-                    "description": "Crea y explora mapas interactivos de migración, organiza alianzas y planifica territorios.",
                     "eyebrow": "PLANIFICA TU MAPA",
-                    "title": "Abre el editor de mapas"
+                    "title": "Abre el editor de mapas",
+                    "description": "Crea y explora mapas interactivos de migración, organiza alianzas y planifica territorios.",
+                    "action": "Empezar a planificar"
                 }
             }
         },
@@ -131,25 +643,24 @@
             "signOut": "Cerrar sesión",
             "map": {
                 "title": "Mapa interactivo de la Alianza",
+                "collapseSidebar": "Contraer la barra lateral del mapa",
+                "expandSidebar": "Expandir la barra lateral del mapa",
                 "zoomIn": "Hacer zoom",
                 "zoomOut": "Quitar zoom",
+                "downloadImage": "Descargar mapa como PNG",
+                "downloadImageSuccess": "La imagen del mapa se descargó correctamente.",
+                "downloadImageFailed": "No se pudo descargar la imagen del mapa.",
+                "shareMap": "Compartir mapa",
+                "shareMapDescription": "Copia este enlace para compartir la vista actual del mapa.",
+                "shareLinkCopied": "Enlace copiado al portapapeles.",
+                "shareLinkCopyFailed": "No se pudo copiar el enlace. Puedes seleccionarlo y copiarlo manualmente.",
                 "alliances": "Alianzas",
                 "regionCount": "Regiones de {{count}}",
                 "noAssignedRegions": "No hay regiones asignadas a esta alianza.",
                 "moreDetail": "Más detalles →",
+                "finalModeNote": "Solo se muestran las regiones finales; las bonificaciones usan las asignaciones finales.",
                 "levelCity": "Niv. {{level}} - {{city}}",
-                "zoomPercent": "{{percent}} %",
-                "level": "Nivel",
-                "alliance": "Alliance",
-                "region": "Región",
-                "unassigned": "Sin asignar",
-                "cities": "Ciudades",
-                "regionName": "Región {{number}}",
-                "loadingSavedMap": "Cargando mapa guardado...",
-                "savedMapLoadFailed": "No se ha podido cargar el mapa guardado.",
-                "savedMapSaveFailed": "No se han podido guardar los cambios.",
-                "savingMap": "Guardando el mapa...",
-                "mapSaved": "Mapa guardado",
+                "coordinates": "Coordenadas: X {{x}}, Y {{y}}",
                 "captureBuffs": {
                     "total": "Bonificación total final",
                     "foodProductionSpeed": "Velocidad de producción de alimentos +{{percent}}%",
@@ -157,6 +668,13 @@
                     "constructionSpeed": "Velocidad de construcción +{{percent}}%",
                     "troopAtk": "ATQ de tropas +{{percent}}%"
                 },
+                "zoomPercent": "{{percent}} %",
+                "level": "Nivel",
+                "alliance": "Alliance",
+                "region": "Región",
+                "unassigned": "Sin asignar",
+                "cities": "Ciudades",
+                "regionName": "Región {{number}}",
                 "assignmentModes": {
                     "label": "Modo de asignación del mapa",
                     "initial": "Inicial",
@@ -165,17 +683,11 @@
                     "endName": "Fin",
                     "both": "Ambos"
                 },
-                "downloadImage": "Descargar mapa como PNG",
-                "downloadImageFailed": "No se pudo descargar la imagen del mapa.",
-                "downloadImageSuccess": "La imagen del mapa se descargó correctamente.",
-                "shareMap": "Compartir mapa",
-                "shareMapDescription": "Copia este enlace para compartir la vista actual del mapa.",
-                "shareLinkCopied": "Enlace copiado al portapapeles.",
-                "shareLinkCopyFailed": "No se pudo copiar el enlace. Puedes seleccionarlo y copiarlo manualmente.",
-                "finalModeNote": "Solo se muestran las regiones finales; las bonificaciones usan las asignaciones finales.",
-                "coordinates": "Coordenadas: X {{x}}, Y {{y}}",
-                "collapseSidebar": "Contraer la barra lateral del mapa",
-                "expandSidebar": "Expandir la barra lateral del mapa"
+                "loadingSavedMap": "Cargando mapa guardado...",
+                "savedMapLoadFailed": "No se ha podido cargar el mapa guardado.",
+                "savedMapSaveFailed": "No se han podido guardar los cambios.",
+                "savingMap": "Guardando el mapa...",
+                "mapSaved": "Mapa guardado"
             },
             "reviewAccess": "Acceder a la revisión",
             "tokenPlaceholder": "Pega tu UUID secreto o token",
@@ -255,71 +767,6 @@
                 "banterDescription": "Bromeamos, nos tomamos el pelo y competimos. Pero divertirse no es lo mismo que hacer que alguien se sienta excluido. Creemos que esa diferencia importa.",
                 "peopleTitle": "Las personas antes que las clasificaciones",
                 "peopleDescription": "Queremos ganar, pero nunca a costa de la comunidad. Ningún evento ni clasificación vale la pena si hace sufrir a la gente en un juego pensado para disfrutar."
-            }
-        },
-        "mapPlanner": {
-            "eyebrow": "ELIGE TU MAPA",
-            "title": "¿Qué quieres planificar?",
-            "description": "Elige el mapa que mejor se adapte a tus planes. Puedes cambiar de planificador desde aquí en cualquier momento.",
-            "backHome": "Volver al inicio",
-            "caption": "ELIGE TU ESPACIO DE PLANIFICACIÓN",
-            "sectionKicker": "PLANIFICADORES DE MAPA",
-            "sectionTitle": "Elige un planificador",
-            "options": {
-                "city": {
-                    "eyebrow": "MAPA DE CIUDAD",
-                    "title": "Planificador de ciudad",
-                    "description": "Crea y gestiona un mapa de ciudad, organiza alianzas y planifica territorio juntos.",
-                    "action": "Abrir planificador de ciudad"
-                },
-                "capital": {
-                    "eyebrow": "MAPA CAPITAL/SVS",
-                    "title": "Planificador Capital/SVS",
-                    "description": "Planifica territorios de Capital o SVS con el editor dedicado del evento.",
-                    "action": "Abrir planificador Capital/SVS"
-                },
-                "volcano": {
-                    "eyebrow": "MAPA DEL VOLCÁN",
-                    "title": "Planificador del volcán",
-                    "description": "Planifica territorio, rutas y control de alianzas del volcán.",
-                    "action": "En consideración"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 Planificador del volcán: secuestrado por la pereza",
-                "subtitle": "El volcán no es lo único que está inactivo.",
-                "message": "Esta función sigue en consideración. Traducido: existe en la imaginación de Sankeyyy, pero todavía no ha pasado nada.",
-                "motivation": "¿Quieres acelerar las cosas? Envía flores a Sankeyyy o llénalo de elogios. Se distrae con facilidad y, al parecer, así se desarrolla aquí.",
-                "briberyTitle": "¿Cómo hacemos que suceda?",
-                "flowersTitle": "Flores",
-                "complimentsTitle": "Elogios",
-                "complimentPickerTitle": "Elige un elogio para Sankeyyy",
-                "roll": "Elegir un elogio",
-                "rolling": "Eligiendo...",
-                "copyCompliment": "Copiar este elogio",
-                "compliments": [
-                    "Sankeyyy, ¿eres un héroe legendario? Todo el estado se hace más fuerte contigo.",
-                    "Los zombis se detienen para admirarte.",
-                    "Tu sonrisa tiene mejores atributos que un héroe al máximo.",
-                    "Eres la razón por la que todos vuelven a iniciar sesión.",
-                    "Incluso la Capital pierde brillo cuando estás cerca.",
-                    "Te daría mi última caja de suministros; aquí eso casi es una propuesta.",
-                    "Tu presencia vale más que una reunión completa de alianza.",
-                    "Eres más raro que un día tranquilo en el Estado 565.",
-                    "Si el encanto fuera una tropa, tendrías un ejército entero.",
-                    "Te seguiría adonde llevaras tu marcha.",
-                    "Sankeyyy, eres una recompensa legendaria.",
-                    "Todo el servidor mejora cuando apareces."
-                ],
-                "profileLabel": "Perfil del desarrollador",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Estado",
-                "allianceLabel": "Alianza",
-                "rankLabel": "Rango",
-                "rankAside": "Lo bastante importante como para parecer ocupado.",
-                "disclaimer": "Los elogios pueden acelerar el desarrollo. No hay resultados garantizados. Las flores no son reembolsables.",
-                "copySuccess": "Mensaje de soborno copiado.",
-                "copyFailed": "No se pudo copiar el mensaje."
             }
         }
     },
@@ -2055,466 +2502,5 @@
         "spinnerLoading": "Cargando",
         "carousel": "carrusel",
         "slide": "diapositiva"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "Ayuda del mapa",
-            "tooltip": "Ayuda sobre las funciones del mapa"
-        },
-        "picker": {
-            "title": "¿Con qué necesitas ayuda?",
-            "description": "Elige una función para ver un tutorial breve o haz el recorrido completo del mapa.",
-            "featuredLabel": "GUÍA COMPLETA",
-            "startTour": "Iniciar recorrido",
-            "categories": {
-                "mapBasics": "Conceptos básicos",
-                "alliances": "Alianzas",
-                "regionManagement": "Gestión de regiones",
-                "sharingExport": "Compartir y exportar"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "Recorrido completo del mapa",
-                "description": "Explora el mapa y sus funciones principales."
-            },
-            "navigate": {
-                "title": "Moverse por el mapa",
-                "description": "Aprende a mover y ampliar el mapa."
-            },
-            "modes": {
-                "title": "Comparar Inicial y Final",
-                "description": "Conoce las vistas Inicial, Final y Ambas."
-            },
-            "alliances": {
-                "title": "Ver regiones de una alianza",
-                "description": "Elige una alianza para ver sus regiones y su resumen."
-            },
-            "addAlliance": {
-                "title": "Añadir una alianza",
-                "description": "Aprende a añadir una alianza.",
-                "unavailable": "Has alcanzado el límite de alianzas."
-            },
-            "assign": {
-                "title": "Asignar una región",
-                "description": "Elige una alianza para una región del mapa.",
-                "unavailable": "Añade primero una alianza para poder asignar una región."
-            },
-            "unassigned": {
-                "title": "Buscar regiones sin asignar",
-                "description": "Usa el resumen por nivel para encontrar regiones sin alianza."
-            },
-            "manage": {
-                "title": "Gestionar alianzas",
-                "description": "Aprende a editar o eliminar una alianza."
-            },
-            "saveShare": {
-                "title": "Guardar, descargar o compartir",
-                "description": "Guarda los cambios, descarga un PNG o comparte un enlace."
-            },
-            "mapManagement": {
-                "title": "Cambiar o crear mapas",
-                "description": "Elige un mapa de tu cuenta o crea otro."
-            },
-            "importAlliances": {
-                "title": "Importar alianzas",
-                "description": "Copia alianzas seleccionadas desde otro mapa.",
-                "unavailable": "Crea otro mapa para importar sus alianzas."
-            },
-            "stageSelector": {
-                "title": "Entender el selector de etapas",
-                "description": "Descubre qué muestra cada etapa y cómo funciona la comparación Inicial/Final."
-            }
-        },
-        "prompt": {
-            "title": "¿Quieres un recorrido rápido?",
-            "body": "Aprende a ver el mapa, asignar regiones a alianzas y guardar o compartir tu plan. Dura aproximadamente un minuto.",
-            "start": "Iniciar recorrido",
-            "skip": "Omitir recorrido"
-        },
-        "controls": {
-            "next": "Siguiente",
-            "back": "Anterior",
-            "skipTour": "Omitir recorrido",
-            "skipStep": "Omitir este paso",
-            "finish": "Finalizar",
-            "progress": "{{current}} de {{total}}",
-            "stepAnnouncement": "Paso {{current}} de {{total}}: {{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "Planifica tu mapa de alianzas",
-                "body": "El mapa ya incluye regiones y ciudades. Aprende a añadir alianzas, asignar regiones, comparar Inicial y Final, y guardar o compartir tu plan."
-            },
-            "navigate": {
-                "title": "Moverse por el mapa",
-                "bodyDesktop": "Arrastra un espacio vacío para mover el mapa. Usa la rueda del ratón para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom. Pasa el cursor por el mapa para ver las coordenadas.",
-                "bodyTouch": "Arrastra un espacio vacío para mover el mapa. Pellizca con dos dedos para ampliar o ajusta el nivel entre {{min}}% y {{max}}% con el control de zoom."
-            },
-            "modes": {
-                "title": "Inicial, Final o Ambas",
-                "body": "Inicial y Final son conjuntos de asignaciones distintos. La vista Ambas los muestra juntos: los colores sólidos representan Final y las franjas, Inicial. Ambas es solo una vista. Al asignar una región, elige qué conjunto quieres cambiar."
-            },
-            "alliances": {
-                "title": "Alianzas",
-                "body": "Elige una alianza para resaltar sus regiones y ver un resumen por nivel. Vuelve a elegirla para quitar el resaltado. «Más detalles» muestra todas sus regiones.",
-                "bodyEmpty": "Las alianzas que añadas aparecerán aquí. Elige una para resaltar sus regiones y ver un resumen por nivel."
-            },
-            "assign": {
-                "title": "Asignar una región",
-                "bodyWaiting": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación u omite este paso para no hacer cambios.",
-                "bodyNoAlliances": "Hay una región de ejemplo resaltada. Elige cualquier región para abrir el menú de asignación. Necesitas una alianza para asignar regiones. Puedes volver primero al paso «Añadir una alianza».",
-                "bodyPopup": "En la vista Ambas, elige primero Inicial o Final. Después, elige una alianza o «Sin asignar» para quitar la asignación. La elección actualizará el mapa."
-            },
-            "unassigned": {
-                "title": "Buscar regiones sin asignar",
-                "body": "Estas filas cuentan las regiones sin asignar por nivel. Elige un nivel para resaltarlas y vuelve a elegirlo para quitar el resaltado. En la vista Ambas solo se cuentan las regiones sin asignar en los dos conjuntos. En Inicial o Final solo se cuenta el conjunto seleccionado."
-            },
-            "manage": {
-                "title": "Gestionar alianzas",
-                "body": "Aquí puedes añadir hasta {{max}} alianzas. Cada una requiere una etiqueta breve de hasta {{tagMax}} caracteres y un color. El nombre es opcional y admite hasta {{nameMax}} caracteres.",
-                "bodyEdit": "Elige el icono del lápiz para editar una alianza.",
-                "bodyDelete": "Al eliminar una alianza, se quitan todas sus asignaciones de Inicial y Final."
-            },
-            "addAlliance": {
-                "title": "Añadir una alianza",
-                "body": "El formulario para añadir una alianza está abierto. Sigue la guía, introduce los datos y elige «Guardar» o «Cancelar». El tutorial no rellenará ni enviará el formulario."
-            },
-            "saveShare": {
-                "title": "Guardar, descargar o compartir",
-                "saveGuest": "Los cambios se guardan automáticamente en este navegador. Elige «Guardar» para guardarlos ahora.",
-                "saveOwner": "Los cambios se guardan en tu cuenta. Elige «Guardar» para guardarlos ahora.",
-                "download": "Elige «Descargar» para exportar el mapa como imagen PNG.",
-                "downloadViaShare": "Abre «Compartir» y elige «Descargar» para exportar una imagen PNG.",
-                "shareGuest": "Para compartir un enlace necesitas una cuenta. El enlace crea una página de solo lectura que otros pueden ver, pero no editar.",
-                "shareOwner": "«Compartir» crea un enlace de solo lectura. Los visitantes pueden desplazarse y ampliar el mapa, pero no editarlo."
-            },
-            "restartTutorial": {
-                "title": "Repetir el recorrido",
-                "body": "Elige «Ayuda» en la cabecera y selecciona un tutorial de función o vuelve a hacer el recorrido completo."
-            },
-            "mapManagement": {
-                "title": "Tus mapas",
-                "body": "Usa el selector para cambiar de mapa. Selecciona Crear mapa para iniciar uno independiente con sus propias alianzas y asignaciones."
-            },
-            "importAlliances": {
-                "title": "Importar alianzas",
-                "body": "Selecciona Importar alianzas, elige un mapa origen y marca las alianzas que quieras copiar. Las alianzas ya presentes no están disponibles y puedes desmarcarlas antes de importar. Se conservan sus etiquetas, nombres y colores; las asignaciones no."
-            },
-            "saveChanges": {
-                "title": "Guardar cambios",
-                "owner": "Los cambios se guardan en tu cuenta. Selecciona Guardar.",
-                "guest": "Los cambios se guardan automáticamente en este navegador."
-            },
-            "downloadMap": {
-                "title": "Descargar mapa",
-                "body": "Selecciona Descargar para exportar el mapa como PNG.",
-                "bodyViaShare": "En pantallas pequeñas, abre Compartir y selecciona Descargar."
-            },
-            "shareMap": {
-                "title": "Compartir mapa",
-                "guest": "Compartir requiere una cuenta y crea una página de solo lectura.",
-                "owner": "Abre Compartir y selecciona Editar enlace para personalizarlo. Usa 3–30 letras minúsculas o números, con guiones simples internos, y guarda un enlace disponible. Los visitantes pueden navegar y ampliar, pero no editar."
-            },
-            "stageList": {
-                "title": "Etapas de este mapa",
-                "bodyDesktop": "Las pestañas muestran, en orden, las etapas de asignación guardadas del mapa. Inicial y Final son las etapas de los extremos; las que tienen nombre entre ambas son personalizadas. Selecciona una pestaña para ver las asignaciones guardadas de esa etapa.",
-                "bodyMobile": "Toca el nombre de la etapa actual, en la parte superior del mapa, para abrir la lista. Inicial y Final son las etapas de los extremos; las etapas con nombre entre ambas son personalizadas. Elige una para ver sus asignaciones guardadas."
-            },
-            "stageDetails": {
-                "title": "Nombres y detalles de las etapas",
-                "bodyDesktop": "Cada etapa tiene un marcador de patrón para distinguirla. Si tiene fechas, al seleccionarla se muestra el intervalo bajo su nombre. Si están disponibles las opciones de edición, el lápiz edita la etapa seleccionada y al arrastrar una etapa personalizada se cambia su orden.",
-                "bodyMobile": "Cada fila muestra el nombre y el marcador de patrón de la etapa; la etapa seleccionada también muestra su intervalo de fechas, si se ha definido. Si están disponibles las opciones de edición, el lápiz permite editarla y al arrastrar una etapa personalizada se cambia su orden."
-            },
-            "stageCompare": {
-                "title": "Comparar Inicial y Final",
-                "bodyDesktop": "Comparar muestra juntas las asignaciones de Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactiva Comparar para volver a la etapa seleccionada.",
-                "bodyMobile": "Abre el selector de etapas para encontrar Comparar. Muestra juntas Inicial y Final: las franjas indican Inicial y los rellenos sólidos, Final. No se incluyen las etapas personalizadas. Desactívalo para volver a la etapa seleccionada."
-            },
-            "stageAdd": {
-                "title": "Añadir una etapa",
-                "bodyDesktop": "Selecciona + al final de la barra de etapas. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo de fechas; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crear la etapa o Cancelar para dejar el mapa sin cambios. + se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario.",
-                "bodyMobile": "Abre la lista desde el nombre de la etapa actual y toca Añadir etapa. Escribe un nombre único (de 1 a 16 caracteres), elige un patrón sin usar y, si quieres, establece un intervalo; la fecha final no puede ser anterior a la inicial. Selecciona Añadir modo para crearla o Cancelar para no cambiar el mapa. Añadir etapa se desactiva al alcanzar 10 etapas o si no quedan patrones. Esta guía no abrirá ni enviará el formulario."
-            }
-        },
-        "addAllianceGuide": {
-            "label": "Guía del formulario de alianzas",
-            "progress": "Guía del formulario: {{current}} de {{total}}",
-            "back": "Anterior",
-            "next": "Siguiente",
-            "done": "Listo",
-            "steps": {
-                "tag": {
-                    "title": "Elige una etiqueta breve",
-                    "body": "Introduce la etiqueta de la alianza. Es obligatoria y admite hasta {{tagMax}} caracteres."
-                },
-                "name": {
-                    "title": "Añade un nombre a la alianza",
-                    "body": "El nombre de la alianza es opcional y admite hasta {{nameMax}} caracteres."
-                },
-                "color": {
-                    "title": "Elige un color",
-                    "body": "Elige un color para identificar esta alianza y sus regiones en el mapa."
-                },
-                "save": {
-                    "title": "Guarda cuando quieras",
-                    "body": "Elige «Guardar» para añadir la alianza al mapa. Es un cambio real; el tutorial no lo guardará por ti. Elige «Cancelar» para cerrar el formulario sin añadirla."
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "Utiliza entre 3 y 32 letras, números, guiones bajos o guiones.",
-        "accountWelcomeCopy": "Edita y guarda un mapa en este dispositivo sin una cuenta. Inicie sesión cuando quiera compartirlo.",
-        "addAlliance": "Añadir alianza",
-        "addAllianceTitle": "Añadir alianza",
-        "allianceColor": "Color de la alianza",
-        "allianceDeleteFailed": "No se ha podido eliminar la alianza.",
-        "allianceEditDescription": "Elige el nombre de la alianza y el color del mapa.",
-        "allianceAddDescription": "Introduce una etiqueta obligatoria, elige un color y añade un nombre opcional si quieres.",
-        "allianceLimit": "Un mapa puede tener un máximo de 10 alianzas.",
-        "emptyAlliancePrompt": "Añade una alianza para empezar.",
-        "playModes": "Reproducir modos",
-        "pauseModePlayback": "Pausar reproducción",
-        "resumeModePlayback": "Reanudar reproducción",
-        "allianceName": "Nombre de la alianza",
-        "allianceNameOptional": "Nombre de la alianza (opcional)",
-        "allianceSaveFailed": "No se ha podido guardar la alianza.",
-        "allianceSaveUnavailable": "Los cambios en la alianza no están disponibles.",
-        "allianceTag": "Etiqueta de la alianza",
-        "alreadySaved": "Tu mapa ya está guardado.",
-        "autoSaveFailed": "No se ha podido guardar el mapa. Tus cambios siguen estando disponibles para volver a intentarlo.",
-        "autoSavingMap": "Guardando el mapa automáticamente...",
-        "checkingAccount": "Cuenta corriente",
-        "chooseColor": "Elegir el color de la alianza",
-        "cloudLoadFailed": "No se ha podido cargar el mapa de tu cuenta. Tu borrador local sigue estando disponible.",
-        "copyFailed": "No se ha podido copiar el enlace para compartir. Selecciónalo y cópialo manualmente.",
-        "copyLink": "Copiar enlace",
-        "createAccountTitle": "Crea tu cuenta de mapas",
-        "customColor": "Color hexadecimal personalizado",
-        "deleteAllianceConfirm": "Esta alianza está asignada a {{regionCount}} regiones. Al eliminarla, primero se anulará su asignación a esas regiones y, a continuación, se eliminará la alianza.",
-        "deleteAllianceConfirmTitle": "¿Eliminar {{name}}?",
-        "deleteAllianceUnassignFailed": "No se han podido anular las asignaciones de las regiones de la alianza. Soluciona el error al guardar el mapa e inténtalo de nuevo.",
-        "deleteAllianceWarning": "Al eliminar esta alianza, se elimina del mapa y se anulan las asignaciones de sus regiones.",
-        "deleteAllianceWarningTitle": "Zona de peligro",
-        "editAlliance": "Editar {{name}}",
-        "editAllianceTitle": "Editar alianza",
-        "mapAccountTitle": "Vincular cuenta",
-        "mapSyncConflictDescription": "Hay un mapa guardado en este dispositivo y otro en su cuenta. Elija el mapa de la cuenta para descartar el mapa de este dispositivo o aplique el mapa de este dispositivo para sustituir el mapa de la cuenta.",
-        "mapSyncConflictTitle": "Elige qué mapa conservar",
-        "mapSyncFailedDescription": "Tu mapa local sigue guardado en este dispositivo. Intenta sincronizarlo de nuevo.",
-        "mapSyncFailedTitle": "La sincronización del mapa no ha finalizado",
-        "mapSyncPending": "Resuelva la sincronización del mapa local y de la cuenta antes de preparar un enlace para compartir.",
-        "mapSyncingDescription": "Se están sincronizando los datos de su mapa. Mantenga esta página abierta hasta que finalice.",
-        "mapSyncingTitle": "Guardando tu mapa local en tu cuenta",
-        "or": "O BIEN",
-        "randomizeColor": "Aleatorizar el color de la alianza",
-        "retryMapSync": "Volver a intentar la sincronización",
-        "save": "Guardar",
-        "saveUnavailable": "No se puede guardar el mapa. Tus cambios siguen estando en esta página.",
-        "sessionCheckFailed": "No se ha podido comprobar la sesión de tu cuenta. Inténtalo de nuevo.",
-        "share": "Compartir",
-        "shareFailed": "No se ha podido actualizar el enlace para compartir. Tu mapa sigue guardado en tu cuenta.",
-        "shareLink": "Enlace para compartir el mapa",
-        "shareTitle": "Compartir tu mapa",
-        "sharedMapNotFoundDescription": "Es posible que el enlace no sea válido, haya caducado o se haya revocado.",
-        "sharedMapNotFoundTitle": "Este enlace al mapa no está disponible",
-        "sharedMapTitle": "Mapa compartido",
-        "sharedMapUnavailableCaption": "No se ha encontrado ningún mapa en este enlace",
-        "sharedMapUnavailableStatus": "Enlace para compartir no disponible",
-        "signInTitle": "Inicia sesión en tu cuenta de mapas",
-        "title": "Mapa del juego",
-        "validation": {
-            "duplicate_name": "Los nombres de las alianzas deben ser únicos.",
-            "duplicate_tag": "Las etiquetas de la alianza deben ser únicas.",
-            "invalid_color": "Elige un color de alianza válido.",
-            "maximum": "Un mapa puede tener un máximo de 10 alianzas.",
-            "minimum": "Añade al menos una alianza.",
-            "required": "Introduce un nombre para cada alianza.",
-            "required_tag": "Introduce una etiqueta para cada alianza.",
-            "too_long": "Los nombres de las alianzas deben tener 12 caracteres o menos.",
-            "too_long_tag": "Las etiquetas de las alianzas deben tener 4 caracteres o menos."
-        },
-        "defaultMapName": "Mi mapa",
-        "selectMap": "Seleccionar mapa",
-        "noMaps": "Aún no hay mapas",
-        "createMap": "Crear mapa",
-        "createMapTitle": "Crear un mapa",
-        "createMapDescription": "Crea otro mapa en tu cuenta. Cada mapa tiene sus propios aliados y asignaciones.",
-        "mapName": "Nombre del mapa",
-        "createMapFailed": "No se pudo crear el mapa. Inténtalo de nuevo.",
-        "mapNotSelected": "Selecciona un mapa antes de guardar.",
-        "importAlliances": "Importar alianzas",
-        "importAlliancesTitle": "Importar alianza",
-        "importAlliancesDescription": "Elige un mapa y selecciona las alianzas que quieres importar.",
-        "importAlliancesSourceMap": "Tus mapas",
-        "importAlliancesChooseMap": "Elegir mapa",
-        "importAlliancesChooseMapHint": "Selecciona uno de tus mapas para ver sus alianzas.",
-        "importAlliancesLoading": "Cargando alianzas…",
-        "importAlliancesLoadFailed": "No se pudieron cargar las alianzas de ese mapa.",
-        "importAlliancesNoSourceMaps": "No hay otros mapas desde los que importar.",
-        "importAlliancesEmpty": "Este mapa no contiene alianzas.",
-        "importAlliancesListLabel": "Alianzas por importar",
-        "importAlliancesCapacity": "Puedes añadir hasta {{count}} alianzas más.",
-        "importAlliancesAlreadyExists": "Ya está en este mapa",
-        "importAlliancesButton": "Importar seleccionadas ({{count}})",
-        "importAlliancesSuccess": "Importación completa: se añadieron {{count}} {{unit}}.",
-        "importAlliancesFailed": "No se pudo importar la alianza.",
-        "importAlliancesPartialFailed": "Se importaron {{imported}} de {{total}} alianzas. Las restantes no se añadieron: {{error}}",
-        "mapSyncDeviceHeading": "Mapa en este dispositivo",
-        "mapSyncDeviceBadge": "Este dispositivo",
-        "mapSyncDeviceTitle": "Tu mapa guardado localmente",
-        "mapSyncDeviceDescription": "Cambios guardados en este navegador o dispositivo.",
-        "mapSyncDeviceConsequence": "Esta versión reemplazará el mapa de tu cuenta.",
-        "mapSyncKeepDevice": "Conservar mapa del dispositivo",
-        "mapSyncAccountHeading": "Mapa de la cuenta",
-        "mapSyncAccountBadge": "Guardado en la nube",
-        "mapSyncAccountTitle": "Mapa guardado de tu cuenta",
-        "mapSyncAccountDescription": "Disponible en todos tus dispositivos.",
-        "mapSyncAccountConsequence": "Esta versión eliminará el mapa guardado en este dispositivo.",
-        "mapSyncKeepAccount": "Conservar mapa de la cuenta",
-        "mapSyncDiscardWarning": "La versión que no elijas se eliminará definitivamente.",
-        "mapSyncBeforeCreate": "Resuelve la sincronización antes de crear otro mapa.",
-        "shareLinkExplanation": "Cualquiera con este enlace puede ver tu mapa.",
-        "sharePasswordPrompt": "¿Quieres añadir una contraseña?",
-        "sharePasswordYes": "Sí",
-        "sharePasswordNo": "No",
-        "sharePasswordLabel": "Contraseña del mapa",
-        "sharePasswordPlaceholder": "Introduce una contraseña",
-        "sharePasswordRequirements": "Usa entre 4 y 32 caracteres.",
-        "sharePasswordSave": "Establecer contraseña",
-        "sharePasswordSet": "Protegido por contraseña",
-        "sharePasswordNotSet": "Sin contraseña",
-        "sharePasswordSaveFailed": "No se pudo guardar la contraseña del mapa.",
-        "sharePasswordRemoveFailed": "No se pudo quitar la contraseña del mapa.",
-        "sharePasswordAdd": "Añadir contraseña",
-        "sharePasswordChange": "Cambiar contraseña",
-        "sharePasswordCancel": "Cancelar cambio",
-        "sharePasswordUpdate": "Actualizar contraseña",
-        "sharePasswordRemove": "Quitar contraseña",
-        "sharePasswordRemoveTitle": "¿Quitar la protección?",
-        "sharePasswordRemoveDescription": "Cualquiera con el enlace podrá ver el mapa sin contraseña.",
-        "sharePasswordRemoveConfirm": "Quitar contraseña",
-        "editShareUrl": "EDITAR ENLACE",
-        "cancelShareUrlEdit": "VOLVER AL ENLACE",
-        "confirmShareUrl": "Guardar enlace",
-        "shareSlugChecking": "Comprobando disponibilidad…",
-        "shareSlugTaken": "Este enlace ya está en uso. Prueba otro.",
-        "shareSlugInvalid": "Usa 3–30 letras minúsculas o números, con guiones simples internos.",
-        "shareSlugNetworkError": "No se pudo comprobar la disponibilidad.",
-        "shareSlugSaveError": "No se pudo guardar este enlace.",
-        "sharedMapPasswordTitle": "Este mapa está protegido",
-        "sharedMapPasswordDescription": "Introduce la contraseña facilitada por el propietario.",
-        "sharedMapUnlock": "Abrir mapa",
-        "sharedMapPasswordIncorrect": "La contraseña no es correcta.",
-        "sharedMapUnlockFailed": "No se pudo abrir el mapa.",
-        "accountSettings": "Configuración de la cuenta",
-        "signedIn": "Sesión iniciada",
-        "changeAvatar": "Cambiar avatar",
-        "avatarChangeHelper": "Prueba opciones hasta encontrar una que te guste. No cambiará nada hasta que guardes.",
-        "accountAvatar": "Avatar del perfil",
-        "saveAvatar": "Guardar avatar",
-        "avatarSaved": "Avatar actualizado.",
-        "changePassword": "Cambiar contraseña",
-        "changePasswordDescription": "Introduce tu contraseña actual para confirmar tu identidad. Seguirás conectado.",
-        "currentPassword": "Contraseña actual",
-        "currentPasswordRequired": "Introduce tu contraseña actual.",
-        "newPassword": "Nueva contraseña",
-        "newPasswordHint": "Al menos 8 caracteres",
-        "newPasswordLengthError": "Usa entre 8 y 128 caracteres.",
-        "confirmNewPassword": "Confirmar nueva contraseña",
-        "confirmPasswordRequired": "Confirma tu nueva contraseña.",
-        "updatePassword": "Actualizar contraseña",
-        "currentPasswordIncorrect": "La contraseña actual no es correcta.",
-        "passwordsDoNotMatch": "Las nuevas contraseñas no coinciden.",
-        "passwordChanged": "Se ha actualizado tu contraseña.",
-        "staySignedIn": "Mantener la sesión iniciada",
-        "signOutDescription": "Tendrás que volver a iniciar sesión para editar tu mapa.",
-        "modeManager": {
-            "editorDescription": "Elige un nombre, un patrón visual y, si quieres, un intervalo de fechas.",
-            "availablePatterns": "Patrones de representación del mapa disponibles",
-            "previousPatterns": "Desplazarse a los patrones anteriores",
-            "nextPatterns": "Desplazarse a los patrones siguientes",
-            "dateRange": "{{start}} a {{end}}",
-            "dateRangePicker": "Intervalo de fechas (opcional)",
-            "chooseDateRange": "Elegir fechas",
-            "clearDateRange": "Borrar intervalo de fechas",
-            "addMode": "Añadir modo",
-            "editMode": "Editar etapa",
-            "name": "Nombre del modo",
-            "nameHint": "Usa entre 1 y 16 caracteres.",
-            "nameLengthError": "Los nombres de modo deben tener entre 1 y 16 caracteres.",
-            "duplicateNameError": "Cada modo del mapa debe tener un nombre único.",
-            "reservedNameError": "Both y Compare son nombres reservados.",
-            "duplicatePatternError": "Cada modo del mapa debe usar un patrón distinto.",
-            "dateRangeError": "La fecha final debe ser igual o posterior a la inicial.",
-            "pattern": "Patrón de representación",
-            "patternOption": "{{name}} (Patrón {{number}})",
-            "patternNames": {
-                "pattern-01": "Sólido",
-                "pattern-02": "Líneas diagonales",
-                "pattern-03": "Líneas horizontales",
-                "pattern-04": "Líneas verticales",
-                "pattern-05": "Tramado cruzado",
-                "pattern-06": "Puntos",
-                "pattern-07": "Líneas diagonales inversas",
-                "pattern-08": "Tablero de ajedrez",
-                "pattern-09": "Líneas horizontales discontinuas",
-                "pattern-10": "Líneas verticales discontinuas"
-            },
-            "saveMode": "Guardar modo",
-            "saveFailed": "No se pudo guardar el modo del mapa.",
-            "deleteWarningTitle": "Zona de peligro",
-            "deleteWarning": "Al eliminar esta etapa, desaparecerá del mapa junto con sus asignaciones.",
-            "deleteConfirmTitle": "¿Eliminar {{name}}?",
-            "deleteConfirm": "Esta etapa tiene {{count}} asignaciones. Al eliminarla, se borrarán la etapa y sus asignaciones.",
-            "deleteFailed": "No se pudo eliminar la etapa del mapa.",
-            "orderFailed": "No se pudo guardar el orden de los modos.",
-            "deleting": "Eliminando…",
-            "actionUnavailable": "Los cambios de modo del mapa no están disponibles.",
-            "unsavedAssignmentsError": "Guarda las asignaciones pendientes de este modo antes de eliminarlo.",
-            "modeUnavailable": "La etapa seleccionada ya no está disponible."
-        },
-        "stageControl": {
-            "mapStages": "Etapas del mapa",
-            "compare": "Comparar",
-            "compareLegend": "Leyenda de comparación",
-            "includedInCompare": "Incluido en la comparación.",
-            "initialPattern": "Patrón de la etapa inicial",
-            "finalPattern": "Patrón de la etapa final",
-            "editStage": "Editar etapa",
-            "dragToReorder": "Arrastra {{name}} para reordenar",
-            "addStage": "Añadir etapa",
-            "noPatterns": "No hay patrones disponibles.",
-            "limitReached": "Has alcanzado el límite de 10 etapas.",
-            "reorderComplete": "Se actualizó el orden de las etapas.",
-            "reorderAnnouncement": "{{name}} pasó a la posición {{position}} de {{count}}.",
-            "reorderFailed": "No se pudo guardar el orden de las etapas.",
-            "deleteAssignments": "¿Eliminar {{name}}? Sus {{count}} asignaciones se borrarán permanentemente.",
-            "delete": "Eliminar etapa",
-            "deleted": "Se eliminó {{name}}.",
-            "undo": "Deshacer",
-            "deleteFailed": "No se pudo eliminar la etapa."
-        },
-        "mapLookupTitle": "Buscar un mapa compartido",
-        "mapLookupDescription": "Introduce un ID, un ID para compartir o un slug del mapa para ver un mapa compartido.",
-        "mapLookupLabel": "ID del mapa, ID para compartir o slug",
-        "mapLookupPlaceholder": "Introduce la referencia del mapa",
-        "mapLookupSubmit": "Ver mapa",
-        "deleteMap": "Eliminar mapa",
-        "deleteMapConfirmTitle": "¿Eliminar {{name}}?",
-        "deleteMapConfirmDescription": "Esta acción eliminará permanentemente este mapa y todas sus asignaciones. No se puede deshacer.",
-        "deleteMapFailed": "No se pudo eliminar el mapa. Inténtalo de nuevo.",
-        "renameMap": "Cambiar nombre",
-        "renameMapFailed": "No se pudo cambiar el nombre del mapa. Inténtalo de nuevo.",
-        "resetAssignments": "Restablecer asignaciones",
-        "resetAssignmentsTitle": "¿Restablecer todas las asignaciones?",
-        "resetAssignmentsDescription": "Esto eliminará todas las asignaciones de regiones de este mapa. Los ajustes de alianzas y el diseño se conservarán.",
-        "mapTransfer": "Transferencia del mapa",
-        "importMap": "Importar archivo de mapa",
-        "exportMap": "Exportar archivo de mapa",
-        "mapImportSuccess": "La importación del mapa se completó correctamente.",
-        "mapExportSuccess": "La exportación del mapa se descargó correctamente.",
-        "signInRequiredToShare": "Inicia sesión para compartir este mapa."
     }
 }

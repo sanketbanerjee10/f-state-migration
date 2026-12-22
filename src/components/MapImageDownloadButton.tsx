@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { getPersonalMapImageExportFilename } from '@/lib/personalMapFile';
 
 export interface MapImageLegendEntry {
   tag: string;
@@ -18,6 +19,8 @@ export function MapImageDownloadButton({
   buttonLabel,
   className,
   onDownloaded,
+  mapName,
+  defaultMapName,
 }: {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   legendRef: RefObject<HTMLElement | null>;
@@ -27,6 +30,8 @@ export function MapImageDownloadButton({
   buttonLabel?: string;
   className?: string;
   onDownloaded?: () => void;
+  mapName?: string;
+  defaultMapName?: string;
 }) {
   const { t } = useTranslation();
   const downloadImage = () => {
@@ -122,7 +127,7 @@ export function MapImageDownloadButton({
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = 'state-565-map.png';
+        anchor.download = getPersonalMapImageExportFilename(mapName, defaultMapName);
         anchor.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 0);
         toast.success(t('pages.leadership.map.downloadImageSuccess'));

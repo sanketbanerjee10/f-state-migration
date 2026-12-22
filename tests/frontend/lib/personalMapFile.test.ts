@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { PersonalMapData } from '@/lib/personalMapApi';
 import {
   getPersonalMapExportFilename,
+  getPersonalMapImageExportFilename,
   parsePersonalMapBundleFile,
   parsePersonalMapFile,
   serializePersonalMapBundleFile,
@@ -76,6 +77,13 @@ describe('personal map file', () => {
 
     expect(getPersonalMapExportFilename('Capital War', exportedAt))
       .toBe('Capital-War_2026-12-19_14-05-06.json');
+  });
+
+  it('uses the map name or a map-specific fallback for image downloads', () => {
+    expect(getPersonalMapImageExportFilename('Night Assault'))
+      .toBe('Night-Assault.png');
+    expect(getPersonalMapImageExportFilename(undefined, 'Volcano War'))
+      .toBe('Volcano-War.png');
   });
 
   it('round-trips only the selected Attack and Defence maps in a bundle', () => {

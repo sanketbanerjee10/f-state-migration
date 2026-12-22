@@ -9,6 +9,7 @@
             "copy": "Salin",
             "copied": "Berhasil disalin!",
             "edit": "Ubah",
+            "save": "Simpan",
             "retry": "Coba lagi",
             "remove": "Hapus",
             "saving": "Menyimpan…",
@@ -18,13 +19,16 @@
             "submitApplication": "Kirim pengajuan",
             "closeDialog": "Tutup dialog",
             "startNew": "Buat pengajuan baru",
+            "loading": "Memuat",
             "pending": "Atur menjadi Menunggu",
             "approve": "Setujui",
             "reject": "Tolak",
             "approved": "✓ Disetujui",
-            "rejected": "✕ Ditolak",
-            "save": "Simpan",
-            "loading": "Memuat"
+            "rejected": "✕ Ditolak"
+        },
+        "confirmations": {
+            "signOutTitle": "Keluar?",
+            "signOutDescription": "Anda yakin ingin keluar?"
         },
         "status": {
             "loading": "Memuat",
@@ -65,13 +69,521 @@
             "applications": "Pengajuan",
             "applicationsDashboard": "Dasbor Pengajuan",
             "backToApplication": "Kembali ke Pengajuan"
+        }
+    },
+    "personalMap": {
+        "title": "Peta Game",
+        "defaultMapName": "Peta saya",
+        "selectMap": "Pilih peta",
+        "noMaps": "Belum ada peta",
+        "createMap": "Buat peta",
+        "createMapTitle": "Buat peta",
+        "createMapDescription": "Buat peta lain di akun Anda. Setiap peta memiliki aliansi dan penetapan wilayah sendiri.",
+        "deleteMap": "Hapus peta",
+        "deleteMapConfirmTitle": "Hapus {{name}}?",
+        "deleteMapConfirmDescription": "Ini akan menghapus peta beserta semua penugasannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
+        "deleteMapFailed": "Peta tidak dapat dihapus. Silakan coba lagi.",
+        "accountSettings": "Pengaturan akun",
+        "signedIn": "Sudah masuk",
+        "changeAvatar": "Ubah avatar",
+        "avatarChangeHelper": "Ganti pilihan sampai menemukan yang disukai. Perubahan baru berlaku setelah disimpan.",
+        "accountAvatar": "Avatar profil",
+        "saveAvatar": "Simpan avatar",
+        "avatarSaved": "Avatar diperbarui.",
+        "changePassword": "Ubah kata sandi",
+        "changePasswordDescription": "Masukkan kata sandi saat ini untuk memastikan identitas Anda. Anda tetap masuk.",
+        "currentPassword": "Kata sandi saat ini",
+        "currentPasswordRequired": "Masukkan kata sandi saat ini.",
+        "newPassword": "Kata sandi baru",
+        "newPasswordHint": "Minimal 8 karakter",
+        "newPasswordLengthError": "Gunakan 8 hingga 128 karakter.",
+        "confirmNewPassword": "Konfirmasi kata sandi baru",
+        "confirmPasswordRequired": "Konfirmasikan kata sandi baru.",
+        "updatePassword": "Perbarui kata sandi",
+        "currentPasswordIncorrect": "Kata sandi saat ini salah.",
+        "passwordsDoNotMatch": "Kata sandi baru tidak cocok.",
+        "passwordChanged": "Kata sandi Anda telah diperbarui.",
+        "staySignedIn": "Tetap masuk",
+        "signOutDescription": "Anda harus masuk lagi untuk mengedit peta.",
+        "mapName": "Nama peta",
+        "renameMap": "Ganti nama peta",
+        "resetAssignments": "Reset penugasan",
+        "resetAssignmentsTitle": "Reset semua penugasan?",
+        "resetAssignmentsDescription": "Ini akan menghapus semua penugasan wilayah dari peta. Pengaturan aliansi dan tata letak peta tetap ada.",
+        "renameMapFailed": "Nama peta tidak dapat diubah. Silakan coba lagi.",
+        "createMapFailed": "Peta tidak dapat dibuat. Silakan coba lagi.",
+        "mapNotSelected": "Pilih peta sebelum menyimpan perubahan.",
+        "signInTitle": "Masuk ke akun peta Anda",
+        "signInRequiredToShare": "Masuk untuk berbagi peta ini.",
+        "mapAccountTitle": "Peta akun",
+        "sessionCheckFailed": "Sesi akun Anda tidak dapat diperiksa. Coba lagi.",
+        "allianceName": "Nama aliansi",
+        "allianceNameOptional": "Nama aliansi (opsional)",
+        "allianceTag": "Tag aliansi",
+        "allianceColor": "Warna aliansi",
+        "chooseColor": "Pilih warna aliansi",
+        "customColor": "Warna heksadesimal kustom",
+        "randomizeColor": "Acak warna aliansi",
+        "addAlliance": "Tambahkan aliansi",
+        "save": "Simpan",
+        "alreadySaved": "Peta Anda sudah disimpan.",
+        "autoSavingMap": "Menyimpan peta secara otomatis…",
+        "allianceLimit": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
+        "emptyAlliancePrompt": "Tambahkan aliansi untuk memulai.",
+        "playModes": "Putar mode",
+        "pauseModePlayback": "Jeda pemutaran",
+        "resumeModePlayback": "Lanjutkan pemutaran",
+        "modeManager": {
+            "editorDescription": "Pilih nama, pola visual, dan rentang tanggal opsional.",
+            "availablePatterns": "Pola representasi peta yang tersedia",
+            "previousPatterns": "Gulir ke pola sebelumnya",
+            "nextPatterns": "Gulir ke pola berikutnya",
+            "dateRange": "{{start}} hingga {{end}}",
+            "dateRangePicker": "Rentang tanggal (opsional)",
+            "chooseDateRange": "Pilih tanggal",
+            "clearDateRange": "Hapus rentang tanggal",
+            "addMode": "Tambah mode",
+            "editMode": "Edit tahap",
+            "name": "Nama mode",
+            "nameHint": "Gunakan 1 hingga 16 karakter.",
+            "nameLengthError": "Nama mode harus terdiri dari 1 hingga 16 karakter.",
+            "duplicateNameError": "Setiap mode peta harus memiliki nama unik.",
+            "reservedNameError": "Both dan Compare adalah nama khusus.",
+            "duplicatePatternError": "Setiap mode peta harus menggunakan pola berbeda.",
+            "dateRangeError": "Tanggal akhir harus sama dengan atau setelah tanggal mulai.",
+            "pattern": "Pola representasi",
+            "patternOption": "{{name}} (Pola {{number}})",
+            "patternNames": {
+                "pattern-01": "Solid",
+                "pattern-02": "Garis diagonal",
+                "pattern-03": "Garis horizontal",
+                "pattern-04": "Garis vertikal",
+                "pattern-05": "Arsir silang",
+                "pattern-06": "Titik",
+                "pattern-07": "Garis diagonal terbalik",
+                "pattern-08": "Papan catur",
+                "pattern-09": "Garis horizontal putus-putus",
+                "pattern-10": "Garis vertikal putus-putus"
+            },
+            "saveMode": "Simpan mode",
+            "saveFailed": "Mode peta gagal disimpan.",
+            "deleteWarningTitle": "Area berbahaya",
+            "deleteWarning": "Menghapus tahap ini akan menghilangkannya dari peta beserta penugasannya.",
+            "deleteConfirmTitle": "Hapus {{name}}?",
+            "deleteConfirm": "Tahap ini memiliki {{count}} penugasan. Penghapusan akan menghapus tahap dan penugasannya.",
+            "deleteFailed": "Tahap peta gagal dihapus.",
+            "orderFailed": "Urutan mode peta gagal disimpan.",
+            "deleting": "Menghapus…",
+            "actionUnavailable": "Perubahan mode peta tidak tersedia.",
+            "unsavedAssignmentsError": "Simpan penugasan tertunda mode ini sebelum menghapusnya.",
+            "modeUnavailable": "Tahap peta yang dipilih sudah tidak tersedia."
         },
-        "confirmations": {
-            "signOutDescription": "Anda yakin ingin keluar?",
-            "signOutTitle": "Keluar?"
+        "stageControl": {
+            "mapStages": "Tahap peta",
+            "compare": "Bandingkan",
+            "compareLegend": "Legenda perbandingan",
+            "includedInCompare": "Disertakan dalam perbandingan.",
+            "initialPattern": "Pola tahap Awal",
+            "finalPattern": "Pola tahap Akhir",
+            "editStage": "Edit tahap",
+            "dragToReorder": "Seret {{name}} untuk mengurutkan ulang",
+            "addStage": "Tambah tahap",
+            "noPatterns": "Tidak ada pola yang tersedia.",
+            "limitReached": "Batas 10 tahap telah tercapai.",
+            "reorderComplete": "Urutan tahap diperbarui.",
+            "reorderAnnouncement": "{{name}} dipindahkan ke posisi {{position}} dari {{count}}.",
+            "reorderFailed": "Urutan tahap gagal disimpan.",
+            "deleteAssignments": "Hapus {{name}}? {{count}} penugasannya akan dihapus permanen.",
+            "delete": "Hapus tahap",
+            "deleted": "{{name}} dihapus.",
+            "undo": "Urungkan",
+            "deleteFailed": "Tahap gagal dihapus."
+        },
+        "editAlliance": "Edit {{name}}",
+        "addAllianceTitle": "Tambahkan aliansi",
+        "editAllianceTitle": "Edit aliansi",
+        "allianceEditDescription": "Pilih nama aliansi dan warna peta.",
+        "allianceAddDescription": "Masukkan tag wajib, pilih warna, dan tambahkan nama jika perlu.",
+        "importAlliances": "Impor aliansi",
+        "importAlliancesTitle": "Impor aliansi",
+        "importAlliancesDescription": "Pilih peta, lalu pilih aliansi yang akan diimpor.",
+        "importAlliancesSourceMap": "Peta Anda",
+        "importAlliancesChooseMap": "Pilih peta",
+        "importAlliancesChooseMapHint": "Pilih salah satu peta Anda untuk melihat aliansinya.",
+        "importAlliancesLoading": "Memuat aliansi…",
+        "importAlliancesLoadFailed": "Aliansi dari peta itu tidak dapat dimuat.",
+        "importAlliancesNoSourceMaps": "Tidak ada peta lain untuk diimpor.",
+        "importAlliancesEmpty": "Peta ini tidak berisi aliansi.",
+        "importAlliancesListLabel": "Aliansi yang akan diimpor",
+        "importAlliancesCapacity": "Anda dapat menambah hingga {{count}} aliansi lagi.",
+        "importAlliancesAlreadyExists": "Sudah ada di peta ini",
+        "importAlliancesButton": "Impor pilihan ({{count}})",
+        "importAlliancesSuccess": "Impor selesai: {{count}} {{unit}} ditambahkan.",
+        "importAlliancesFailed": "Aliansi tidak dapat diimpor.",
+        "importAlliancesPartialFailed": "Mengimpor {{imported}} dari {{total}} aliansi. Sisanya tidak ditambahkan: {{error}}",
+        "deleteAllianceWarningTitle": "Zona bahaya",
+        "deleteAllianceWarning": "Menghapus aliansi ini akan menyingkirkannya dari peta dan membatalkan penetapan wilayahnya.",
+        "deleteAllianceConfirmTitle": "Hapus {{name}}?",
+        "deleteAllianceConfirm": "Aliansi ini ditetapkan ke {{regionCount}} wilayah. Menghapusnya akan terlebih dahulu membatalkan penetapannya dari wilayah-wilayah tersebut, lalu menghapus aliansi tersebut.",
+        "deleteAllianceUnassignFailed": "Penugasan wilayah aliansi tidak dapat dibatalkan. Atasi kesalahan penyimpanan peta dan coba lagi.",
+        "saveUnavailable": "Penyimpanan peta tidak tersedia. Perubahan Anda masih ada di halaman ini.",
+        "autoSaveFailed": "Peta tidak dapat disimpan. Perubahan Anda masih tersedia untuk dicoba lagi.",
+        "allianceSaveUnavailable": "Perubahan aliansi tidak tersedia.",
+        "allianceSaveFailed": "Aliansi tidak dapat disimpan.",
+        "allianceDeleteFailed": "Aliansi tidak dapat dihapus.",
+        "cloudLoadFailed": "Peta akun Anda tidak dapat dimuat. Draf lokal Anda masih tersedia.",
+        "mapSyncConflictTitle": "Pilih peta mana yang akan disimpan",
+        "mapSyncConflictDescription": "Ada peta yang disimpan di perangkat ini dan peta lain di akun Anda. Pilih peta akun untuk membuang peta perangkat ini, atau terapkan peta perangkat ini untuk menggantikan peta akun.",
+        "mapSyncDeviceHeading": "Peta di perangkat ini",
+        "mapSyncDeviceBadge": "Perangkat ini",
+        "mapSyncDeviceTitle": "Peta tersimpan lokal",
+        "mapSyncDeviceDescription": "Perubahan disimpan di browser/perangkat ini.",
+        "mapSyncDeviceConsequence": "Versi ini akan mengganti peta tersimpan di akun Anda.",
+        "mapSyncKeepDevice": "Pertahankan peta perangkat",
+        "mapSyncAccountHeading": "Peta akun",
+        "mapSyncAccountBadge": "Tersimpan di cloud",
+        "mapSyncAccountTitle": "Peta tersimpan akun Anda",
+        "mapSyncAccountDescription": "Tersedia di semua perangkat Anda.",
+        "mapSyncAccountConsequence": "Versi ini akan membuang peta yang tersimpan di perangkat ini.",
+        "mapSyncKeepAccount": "Pertahankan peta akun",
+        "mapSyncDiscardWarning": "Versi yang tidak dipilih akan dihapus permanen.",
+        "mapSyncingTitle": "Menyimpan peta lokal Anda ke akun Anda",
+        "mapSyncingDescription": "Data peta Anda sedang disinkronkan. Biarkan halaman ini terbuka sampai proses selesai.",
+        "mapSyncFailedTitle": "Sinkronisasi peta tidak selesai",
+        "mapSyncFailedDescription": "Peta lokal Anda masih disimpan di perangkat ini. Coba sinkronkan lagi.",
+        "mapSyncPending": "Selesaikan sinkronisasi peta lokal dan akun sebelum menyiapkan tautan berbagi.",
+        "mapSyncBeforeCreate": "Selesaikan sinkronisasi sebelum membuat peta lain.",
+        "retryMapSync": "Coba sinkronkan lagi",
+        "accountWelcomeCopy": "Edit dan simpan peta di perangkat ini tanpa akun. Masuk saat Anda siap untuk membagikannya.",
+        "createAccountTitle": "Buat akun peta Anda",
+        "accountUsernameHint": "Gunakan 3–32 huruf, angka, garis bawah, atau tanda hubung.",
+        "checkingAccount": "Rekening giro",
+        "share": "Bagikan",
+        "shareTitle": "Bagikan peta Anda",
+        "mapTransfer": "Pemindahan peta",
+        "importMap": "Impor file peta",
+        "exportMap": "Ekspor file peta",
+        "mapImportSuccess": "Impor peta berhasil diselesaikan.",
+        "mapExportSuccess": "Ekspor peta berhasil diunduh.",
+        "or": "ATAU",
+        "shareLink": "Tautan berbagi peta",
+        "shareLinkExplanation": "Siapa pun dengan tautan ini dapat melihat peta Anda.",
+        "sharePasswordPrompt": "Tambahkan kata sandi?",
+        "sharePasswordYes": "Ya",
+        "sharePasswordNo": "Tidak",
+        "sharePasswordLabel": "Kata sandi peta",
+        "sharePasswordPlaceholder": "Masukkan kata sandi",
+        "sharePasswordRequirements": "Gunakan 4–32 karakter.",
+        "sharePasswordSave": "Tetapkan kata sandi",
+        "sharePasswordSet": "Dilindungi kata sandi",
+        "sharePasswordNotSet": "Tanpa kata sandi",
+        "sharePasswordSaveFailed": "Kata sandi peta tidak dapat disimpan.",
+        "sharePasswordRemoveFailed": "Kata sandi peta tidak dapat dihapus.",
+        "sharePasswordAdd": "Tambahkan kata sandi",
+        "sharePasswordChange": "Ubah kata sandi",
+        "sharePasswordCancel": "Batalkan perubahan",
+        "sharePasswordUpdate": "Perbarui kata sandi",
+        "sharePasswordRemove": "Hapus kata sandi",
+        "sharePasswordRemoveTitle": "Hapus perlindungan kata sandi?",
+        "sharePasswordRemoveDescription": "Siapa pun dengan tautan dapat melihat peta tanpa kata sandi.",
+        "sharePasswordRemoveConfirm": "Hapus kata sandi",
+        "copyLink": "Salin tautan",
+        "editShareUrl": "EDIT TAUTAN",
+        "cancelShareUrlEdit": "KEMBALI KE TAUTAN",
+        "confirmShareUrl": "Simpan tautan",
+        "shareSlugChecking": "Memeriksa ketersediaan…",
+        "shareSlugTaken": "URL ini sudah digunakan. Coba yang lain.",
+        "shareSlugInvalid": "Gunakan 3–30 huruf kecil atau angka, dengan tanda hubung tunggal di tengah.",
+        "shareSlugNetworkError": "Ketersediaan tidak dapat diperiksa.",
+        "shareSlugSaveError": "URL tidak dapat disimpan.",
+        "copyFailed": "Tidak dapat menyalin tautan berbagi. Pilih dan salin secara manual.",
+        "shareFailed": "Tautan berbagi tidak dapat diperbarui. Peta Anda masih tersimpan di akun Anda.",
+        "sharedMapTitle": "Peta yang dibagikan",
+        "mapLookupTitle": "Temukan peta bersama",
+        "mapLookupDescription": "Masukkan ID peta, ID berbagi, atau slug untuk melihat peta bersama.",
+        "mapLookupLabel": "ID peta, ID berbagi, atau slug",
+        "mapLookupPlaceholder": "Masukkan referensi peta",
+        "mapLookupSubmit": "Lihat peta",
+        "sharedMapPasswordTitle": "Peta ini dilindungi kata sandi",
+        "sharedMapPasswordDescription": "Masukkan kata sandi dari pemilik peta.",
+        "sharedMapUnlock": "Buka peta",
+        "sharedMapPasswordIncorrect": "Kata sandi salah.",
+        "sharedMapUnlockFailed": "Peta tidak dapat dibuka.",
+        "sharedMapNotFoundTitle": "Tautan peta ini tidak tersedia",
+        "sharedMapNotFoundDescription": "Tautan mungkin tidak valid, kedaluwarsa, atau dicabut.",
+        "sharedMapUnavailableStatus": "Tautan berbagi tidak tersedia",
+        "sharedMapUnavailableCaption": "Tidak ada peta yang ditemukan di tautan ini",
+        "validation": {
+            "required_tag": "Masukkan tag untuk setiap aliansi.",
+            "too_long_tag": "Tag aliansi harus terdiri dari 4 karakter atau kurang.",
+            "required": "Masukkan nama untuk setiap aliansi.",
+            "too_long": "Nama aliansi harus terdiri dari 12 karakter atau kurang.",
+            "invalid_color": "Pilih warna aliansi yang valid.",
+            "duplicate_name": "Nama aliansi harus unik.",
+            "duplicate_tag": "Tag aliansi harus unik.",
+            "minimum": "Tambahkan setidaknya satu aliansi.",
+            "maximum": "Sebuah peta dapat memiliki paling banyak 10 aliansi."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "Panduan peta",
+            "tooltip": "Bantuan fitur peta"
+        },
+        "picker": {
+            "title": "Apa yang ingin Anda ketahui?",
+            "description": "Pilih fitur untuk tutorial singkat atau ikuti panduan peta lengkap.",
+            "featuredLabel": "PANDUAN LENGKAP",
+            "startTour": "Mulai panduan",
+            "categories": {
+                "mapBasics": "Dasar peta",
+                "alliances": "Aliansi",
+                "regionManagement": "Pengelolaan wilayah",
+                "sharingExport": "Berbagi & ekspor"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "Panduan peta lengkap",
+                "description": "Jelajahi peta dan fitur utamanya."
+            },
+            "navigate": {
+                "title": "Menjelajahi peta",
+                "description": "Pelajari cara menggeser dan memperbesar peta."
+            },
+            "stageSelector": {
+                "title": "Memahami pemilih tahap",
+                "description": "Pelajari tampilan setiap tahap dan cara kerja perbandingan Awal/Akhir."
+            },
+            "mapManagement": {
+                "title": "Ganti atau buat peta",
+                "description": "Pilih peta dari akun Anda atau buat yang baru."
+            },
+            "alliances": {
+                "title": "Melihat wilayah aliansi",
+                "description": "Pilih aliansi untuk melihat wilayah dan ringkasannya."
+            },
+            "importAlliances": {
+                "title": "Impor aliansi",
+                "description": "Salin aliansi terpilih dari peta lain.",
+                "unavailable": "Buat peta lain terlebih dahulu untuk mengimpor aliansinya."
+            },
+            "addAlliance": {
+                "title": "Menambahkan aliansi",
+                "description": "Pelajari cara menambahkan aliansi.",
+                "unavailable": "Jumlah aliansi sudah mencapai batas."
+            },
+            "assign": {
+                "title": "Menetapkan wilayah",
+                "description": "Pilih aliansi untuk wilayah di peta.",
+                "unavailable": "Tambahkan aliansi terlebih dahulu untuk menetapkan wilayah."
+            },
+            "unassigned": {
+                "title": "Mencari wilayah tanpa aliansi",
+                "description": "Gunakan ringkasan level untuk menemukan wilayah tanpa aliansi."
+            },
+            "saveShare": {
+                "title": "Menyimpan, mengunduh, atau berbagi",
+                "description": "Simpan perubahan, unduh PNG, atau bagikan tautan."
+            }
+        },
+        "prompt": {
+            "title": "Ikuti panduan singkat?",
+            "body": "Pelajari cara melihat peta, menetapkan wilayah ke aliansi, serta menyimpan atau membagikan rencana. Panduan ini memerlukan sekitar satu menit.",
+            "start": "Mulai panduan",
+            "skip": "Lewati panduan"
+        },
+        "controls": {
+            "next": "Berikutnya",
+            "back": "Kembali",
+            "skipTour": "Lewati panduan",
+            "skipStep": "Lewati langkah ini",
+            "finish": "Selesai",
+            "progress": "{{current}} dari {{total}}",
+            "stepAnnouncement": "Langkah {{current}} dari {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Rencanakan peta aliansi",
+                "body": "Wilayah dan kota sudah ada di peta. Pelajari cara menambahkan aliansi, menetapkan wilayah, membandingkan Initial dan Final, serta menyimpan atau membagikan rencana."
+            },
+            "navigate": {
+                "title": "Menjelajahi peta",
+                "bodyDesktop": "Seret area kosong untuk menggeser peta. Gunakan roda mouse untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%. Arahkan kursor ke peta untuk melihat koordinat.",
+                "bodyTouch": "Seret area kosong untuk menggeser peta. Cubit dengan dua jari untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%."
+            },
+            "stageList": {
+                "title": "Tahap pada peta ini",
+                "bodyDesktop": "Tab menampilkan tahap penugasan tersimpan pada peta secara berurutan. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tab untuk melihat penugasan tersimpan tahap tersebut.",
+                "bodyMobile": "Ketuk nama tahap saat ini di bagian atas peta untuk membuka daftar. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tahap untuk melihat penugasannya."
+            },
+            "stageDetails": {
+                "title": "Nama dan detail tahap",
+                "bodyDesktop": "Setiap tahap memiliki penanda pola agar mudah dibedakan. Jika tahap memiliki tanggal, rentangnya muncul di bawah nama saat dipilih. Jika kontrol edit tersedia, ikon pensil mengedit tahap terpilih dan menyeret tahap khusus mengubah urutannya.",
+                "bodyMobile": "Setiap baris menampilkan nama dan penanda pola; rentang tanggal juga muncul untuk tahap terpilih jika tersedia. Jika kontrol edit ada, ikon pensil mengedit tahap dan menyeret tahap khusus mengubah urutannya."
+            },
+            "stageCompare": {
+                "title": "Bandingkan Awal dan Akhir",
+                "bodyDesktop": "Bandingkan menampilkan penugasan Awal dan Akhir bersama: garis menandai Awal, isian solid menandai Akhir. Tahap khusus tidak disertakan. Matikan Bandingkan untuk kembali ke tahap terpilih.",
+                "bodyMobile": "Buka pemilih tahap untuk menemukan Bandingkan. Tampilan ini memadukan Awal dan Akhir: garis untuk Awal dan isian solid untuk Akhir. Tahap khusus tidak disertakan. Matikan perbandingan untuk kembali ke tahap terpilih."
+            },
+            "stageAdd": {
+                "title": "Menambahkan tahap",
+                "bodyDesktop": "Pilih + di ujung bilah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang belum dipakai, dan rentang tanggal opsional; tanggal akhir harus sama dengan atau setelah tanggal mulai. Pilih Tambah mode untuk membuat tahap atau Batal agar peta tetap. Tombol + dinonaktifkan saat mencapai 10 tahap atau tidak ada pola tersisa. Panduan ini tidak membuka atau mengirim formulir.",
+                "bodyMobile": "Buka daftar dari nama tahap saat ini, lalu ketuk Tambah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang tersedia dan rentang opsional; tanggal akhir tidak boleh sebelum tanggal mulai. Pilih Tambah mode atau Batal. Tambah tahap dinonaktifkan pada batas 10 tahap atau tanpa pola. Panduan ini tidak membuka atau mengirim formulir."
+            },
+            "mapManagement": {
+                "title": "Peta Anda",
+                "body": "Gunakan pemilih peta untuk berpindah antar peta. Pilih Buat peta untuk memulai peta terpisah dengan aliansi dan penetapan sendiri."
+            },
+            "alliances": {
+                "title": "Aliansi",
+                "body": "Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level. Pilih lagi untuk menghapus sorotan. «Detail lainnya» menampilkan semua wilayahnya.",
+                "bodyEmpty": "Aliansi yang ditambahkan akan muncul di sini. Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level."
+            },
+            "importAlliances": {
+                "title": "Impor aliansi",
+                "body": "Pilih Impor aliansi, pilih peta sumber, lalu aliansi yang akan disalin. Aliansi yang sudah ada tidak dapat dipilih, dan Anda dapat melepas pilihan sebelum mengimpor. Tag, nama, dan warna tetap disimpan; penetapan wilayah tidak."
+            },
+            "assign": {
+                "title": "Menetapkan wilayah",
+                "bodyWaiting": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan, atau lewati langkah ini agar tidak mengubah apa pun.",
+                "bodyNoAlliances": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan. Anda perlu menambahkan aliansi terlebih dahulu. Anda dapat kembali ke langkah Tambahkan aliansi.",
+                "bodyPopup": "Dalam tampilan Keduanya, pilih Initial atau Final terlebih dahulu. Lalu pilih aliansi atau «Tanpa aliansi» untuk menghapus penetapan. Pilihan Anda akan memperbarui peta."
+            },
+            "unassigned": {
+                "title": "Mencari wilayah tanpa aliansi",
+                "body": "Baris ini menghitung wilayah tanpa aliansi berdasarkan level. Pilih level untuk menyorot wilayahnya, lalu pilih lagi untuk menghapus sorotan. Dalam tampilan Keduanya, hanya wilayah tanpa aliansi di kedua kumpulan yang dihitung. Dalam tampilan Initial atau Final, hanya kumpulan terpilih yang dihitung."
+            },
+            "manage": {
+                "title": "Mengelola aliansi",
+                "body": "Tambahkan hingga {{max}} aliansi di sini. Setiap aliansi memerlukan tag singkat maksimal {{tagMax}} karakter dan warna. Nama bersifat opsional, maksimal {{nameMax}} karakter.",
+                "bodyEdit": "Pilih ikon pensil untuk mengedit aliansi.",
+                "bodyDelete": "Menghapus aliansi akan menghapus semua penetapannya di Initial dan Final."
+            },
+            "addAlliance": {
+                "title": "Menambahkan aliansi",
+                "body": "Formulir Tambahkan aliansi terbuka. Ikuti panduan dan masukkan detail, lalu pilih Simpan atau Batal. Tutorial tidak akan mengisi atau mengirim formulir untuk Anda."
+            },
+            "saveChanges": {
+                "title": "Simpan perubahan",
+                "owner": "Perubahan disimpan ke akun Anda. Pilih Simpan.",
+                "guest": "Perubahan disimpan otomatis di browser ini."
+            },
+            "downloadMap": {
+                "title": "Unduh peta",
+                "body": "Pilih Unduh untuk mengekspor peta sebagai PNG.",
+                "bodyViaShare": "Di layar kecil, buka Bagikan lalu pilih Unduh."
+            },
+            "shareMap": {
+                "title": "Bagikan peta",
+                "guest": "Berbagi memerlukan akun dan membuat halaman hanya-baca.",
+                "owner": "Buka Bagikan lalu pilih Edit tautan untuk menyesuaikannya. Gunakan 3–30 huruf kecil atau angka, dengan satu tanda hubung internal, lalu simpan tautan yang tersedia. Pengunjung dapat melihat dan memperbesar, tetapi tidak mengedit."
+            },
+            "restartTutorial": {
+                "title": "Ulangi panduan",
+                "body": "Pilih Bantuan di bagian atas, lalu pilih tutorial fitur atau ikuti lagi panduan peta lengkap."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Panduan formulir aliansi",
+            "progress": "Panduan formulir: {{current}} dari {{total}}",
+            "back": "Kembali",
+            "next": "Berikutnya",
+            "done": "Selesai",
+            "steps": {
+                "tag": {
+                    "title": "Pilih tag singkat",
+                    "body": "Masukkan tag aliansi. Tag wajib diisi dan maksimal {{tagMax}} karakter."
+                },
+                "name": {
+                    "title": "Tambahkan nama aliansi",
+                    "body": "Nama aliansi bersifat opsional dan maksimal {{nameMax}} karakter."
+                },
+                "color": {
+                    "title": "Pilih warna",
+                    "body": "Pilih warna untuk membedakan aliansi dan wilayahnya di peta."
+                },
+                "save": {
+                    "title": "Simpan jika siap",
+                    "body": "Pilih Simpan untuk menambahkan aliansi ke peta. Ini perubahan nyata; tutorial tidak akan menyimpannya untuk Anda. Pilih Batal untuk menutup formulir tanpa menambahkan aliansi."
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "PILIH PETAMU",
+            "title": "Apa yang ingin kamu rencanakan?",
+            "description": "Pilih peta yang sesuai dengan rencanamu. Kamu bisa berpindah perencana kapan saja dari sini.",
+            "backHome": "Kembali ke beranda",
+            "caption": "PILIH TEMPAT MERENCANAKAN",
+            "sectionKicker": "PERENCANA PETA",
+            "sectionTitle": "Pilih perencana untuk mulai",
+            "options": {
+                "city": {
+                    "eyebrow": "PETA KOTA",
+                    "title": "Perencana Kota",
+                    "description": "Bangun dan kelola peta kota, atur aliansi, serta rencanakan wilayah bersama.",
+                    "action": "Buka Perencana Kota"
+                },
+                "capital": {
+                    "eyebrow": "PETA CAPITAL / SVS",
+                    "title": "Perencana Capital/SVS",
+                    "description": "Rencanakan wilayah Capital atau SVS dengan editor acara khusus.",
+                    "action": "Buka Perencana Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "PETA GUNUNG BERAPI",
+                    "title": "Perencana Gunung Berapi",
+                    "description": "Rencanakan wilayah, rute, dan kendali aliansi gunung berapi.",
+                    "action": "Masih dipertimbangkan",
+                    "editorAction": "Buka Editor Peta Vulkan"
+                },
+                "canyonClash": {
+                    "eyebrow": "PETA CANYON CLASH",
+                    "title": "Canyon Clash",
+                    "description": "Rencanakan rute dan wilayah Canyon Clash bersama aliansimu.",
+                    "action": "Sedang dipertimbangkan"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ Peta Canyon Clash:\nSaat Ini Jadi Tahanan Rasa Malas",
+                "subtitle": "Canyonnya sudah siap, tetapi editor petanya belum.",
+                "message": "Peta Canyon Clash masih dipertimbangkan. Artinya: peta itu ada di imajinasi Sankeyyy, tetapi belum ada kemajuan.",
+                "motivation": "Ingin mempercepat prosesnya? Kirim bunga kepada Sankeyyy atau puji dia terus. Dia mudah terdistraksi, dan sepertinya begitulah proses pengembangannya di sini.",
+                "briberyTitle": "Bagaimana agar ini jadi?",
+                "flowersTitle": "Bunga",
+                "complimentsTitle": "Pujian",
+                "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
+                "roll": "Acak pujian",
+                "rolling": "Mengacak...",
+                "copyCompliment": "Salin pujian ini",
+                "compliments": [
+                    "Sankeyyy, apakah kau pahlawan legendaris? Seluruh negara bagian jadi kuat saat kau hadir.",
+                    "Zombi juga berhenti untuk mengagumimu.",
+                    "Senyummu punya statistik lebih baik dari pahlawan bintang penuh.",
+                    "Kau alasan orang mau kembali login.",
+                    "Bahkan Capital tampak biasa saat kau ada di sana.",
+                    "Aku rela memberimu kotak suplai terakhirku.",
+                    "Keberadaanmu lebih kuat dari rally penuh aliansi.",
+                    "Kau lebih langka dari hari damai di Negara Bagian 565.",
+                    "Jika pesona adalah pasukan, kau sudah memiliki pasukan penuh.",
+                    "Aku akan mengikuti march-mu ke mana saja.",
+                    "Sankeyyy, kau hadiah legendaris.",
+                    "Server terasa lebih hidup karena kau ada di sana."
+                ],
+                "profileLabel": "Profil pengembang",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Negara Bagian",
+                "allianceLabel": "Aliansi",
+                "rankLabel": "Peringkat",
+                "rankAside": "Terlihat cukup penting untuk tampak sibuk.",
+                "disclaimer": "Pujian dapat mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
+                "copySuccess": "Pesan sogokan disalin.",
+                "copyFailed": "Pesan sogokan tidak dapat disalin."
+            }
+        },
         "welcome": {
             "heroEyebrow": "BABAK BARU DIMULAI DI SINI",
             "titleLead": "Selamat datang di",
@@ -101,12 +613,15 @@
                     "action": "Mulai bermain"
                 },
                 "map": {
-                    "action": "Mulai merencanakan",
-                    "description": "Buat dan jelajahi peta migrasi interaktif, atur aliansi, dan rencanakan wilayah.",
                     "eyebrow": "RANCANG PETA ANDA",
-                    "title": "Buka editor peta"
+                    "title": "Buka editor peta",
+                    "description": "Buat dan jelajahi peta migrasi interaktif, atur aliansi, dan rencanakan wilayah.",
+                    "action": "Mulai merencanakan"
                 }
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Konfirmasi"
         },
         "tracker": {
             "eyebrow": "Negara Bagian 565 / Pelacakan aplikasi",
@@ -126,6 +641,54 @@
             "sessionSignInAgain": "Masuk kembali untuk melanjutkan.",
             "signIn": "Masuk",
             "signOut": "Keluar",
+            "map": {
+                "title": "Peta Aliansi Interaktif",
+                "collapseSidebar": "Ciutkan sidebar peta",
+                "expandSidebar": "Perluas sidebar peta",
+                "zoomIn": "Perbesar",
+                "zoomOut": "Perkecil",
+                "downloadImage": "Unduh peta sebagai PNG",
+                "downloadImageSuccess": "Gambar peta berhasil diunduh.",
+                "downloadImageFailed": "Gambar peta tidak dapat diunduh.",
+                "shareMap": "Bagikan peta",
+                "shareMapDescription": "Salin tautan ini untuk membagikan tampilan peta saat ini.",
+                "shareLinkCopied": "Tautan disalin ke papan klip.",
+                "shareLinkCopyFailed": "Tautan tidak dapat disalin. Anda dapat memilih dan menyalinnya secara manual.",
+                "alliances": "Aliansi",
+                "regionCount": "{{count}} wilayah",
+                "noAssignedRegions": "Tidak ada wilayah yang ditetapkan untuk aliansi ini.",
+                "moreDetail": "Rincian Lebih Lanjut →",
+                "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
+                "levelCity": "Lv {{level}} - {{city}}",
+                "coordinates": "Koordinat: X {{x}}, Y {{y}}",
+                "captureBuffs": {
+                    "total": "Total Bonus Akhir",
+                    "foodProductionSpeed": "Kecepatan Produksi Makanan +{{percent}}%",
+                    "zentYieldsBonus": "Bonus Hasil Zent +{{percent}}%",
+                    "constructionSpeed": "Kecepatan Konstruksi +{{percent}}%",
+                    "troopAtk": "ATK Pasukan +{{percent}}%"
+                },
+                "zoomPercent": "{{percent}}%",
+                "level": "Level",
+                "alliance": "Aliansi",
+                "region": "Wilayah",
+                "unassigned": "Belum ditetapkan",
+                "cities": "Kota",
+                "regionName": "Wilayah {{number}}",
+                "assignmentModes": {
+                    "label": "Mode penetapan peta",
+                    "initial": "Awal",
+                    "final": "Akhir",
+                    "startName": "Mulai",
+                    "endName": "Akhir",
+                    "both": "Keduanya"
+                },
+                "loadingSavedMap": "Memuat peta tersimpan…",
+                "savedMapLoadFailed": "Peta tersimpan tidak dapat dimuat.",
+                "savedMapSaveFailed": "Perubahan peta tidak dapat disimpan.",
+                "savingMap": "Menyimpan peta…",
+                "mapSaved": "Peta disimpan"
+            },
             "reviewAccess": "Akses peninjauan",
             "tokenPlaceholder": "Tempel UUID rahasia atau token Anda",
             "tokenVerifyError": "Token akses tidak dapat diverifikasi. Periksa tautan atau kunci Anda, lalu coba lagi.",
@@ -136,55 +699,7 @@
             "tokenLabel": "Token akses pimpinan atau UUID",
             "verifying": "Memverifikasi…",
             "authenticate": "Autentikasi",
-            "loginPrivacy": "Akses khusus pimpinan. Sesi berakhir otomatis dan dapat dicabut oleh administrator negara bagian.",
-            "map": {
-                "title": "Peta Aliansi Interaktif",
-                "zoomIn": "Perbesar",
-                "zoomOut": "Perkecil",
-                "alliances": "Aliansi",
-                "regionCount": "{{count}} wilayah",
-                "noAssignedRegions": "Tidak ada wilayah yang ditetapkan untuk aliansi ini.",
-                "moreDetail": "Rincian Lebih Lanjut →",
-                "levelCity": "Lv {{level}} - {{city}}",
-                "zoomPercent": "{{percent}}%",
-                "level": "Level",
-                "alliance": "Aliansi",
-                "region": "Wilayah",
-                "unassigned": "Belum ditetapkan",
-                "cities": "Kota",
-                "regionName": "Wilayah {{number}}",
-                "loadingSavedMap": "Memuat peta tersimpan…",
-                "savedMapLoadFailed": "Peta tersimpan tidak dapat dimuat.",
-                "savedMapSaveFailed": "Perubahan peta tidak dapat disimpan.",
-                "savingMap": "Menyimpan peta…",
-                "mapSaved": "Peta disimpan",
-                "captureBuffs": {
-                    "total": "Total Bonus Akhir",
-                    "foodProductionSpeed": "Kecepatan Produksi Makanan +{{percent}}%",
-                    "zentYieldsBonus": "Bonus Hasil Zent +{{percent}}%",
-                    "constructionSpeed": "Kecepatan Konstruksi +{{percent}}%",
-                    "troopAtk": "ATK Pasukan +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "Mode penetapan peta",
-                    "initial": "Awal",
-                    "final": "Akhir",
-                    "startName": "Mulai",
-                    "endName": "Akhir",
-                    "both": "Keduanya"
-                },
-                "downloadImage": "Unduh peta sebagai PNG",
-                "downloadImageFailed": "Gambar peta tidak dapat diunduh.",
-                "downloadImageSuccess": "Gambar peta berhasil diunduh.",
-                "shareMap": "Bagikan peta",
-                "shareMapDescription": "Salin tautan ini untuk membagikan tampilan peta saat ini.",
-                "shareLinkCopied": "Tautan disalin ke papan klip.",
-                "shareLinkCopyFailed": "Tautan tidak dapat disalin. Anda dapat memilih dan menyalinnya secara manual.",
-                "finalModeNote": "Hanya wilayah final yang ditampilkan; bonus menggunakan penetapan final.",
-                "coordinates": "Koordinat: X {{x}}, Y {{y}}",
-                "collapseSidebar": "Ciutkan sidebar peta",
-                "expandSidebar": "Perluas sidebar peta"
-            }
+            "loginPrivacy": "Akses khusus pimpinan. Sesi berakhir otomatis dan dapat dicabut oleh administrator negara bagian."
         },
         "about565": {
             "state": "NEGARA BAGIAN 565",
@@ -252,74 +767,6 @@
                 "banterDescription": "Kami suka bercanda, menggoda, dan berkompetisi. Namun, bersenang-senang berbeda dengan membuat seseorang merasa tidak diterima. Menurut kami, perbedaan itu penting.",
                 "peopleTitle": "Kebersamaan lebih penting daripada peringkat",
                 "peopleDescription": "Kami ingin menang, tetapi tidak dengan mengorbankan komunitas. Tidak ada acara atau peringkat yang sepadan dengan membuat orang merasa sengsara dalam permainan yang seharusnya menyenangkan."
-            }
-        },
-        "confirmation": {
-            "breadcrumb": "Konfirmasi"
-        },
-        "mapPlanner": {
-            "eyebrow": "PILIH PETAMU",
-            "title": "Apa yang ingin kamu rencanakan?",
-            "description": "Pilih peta yang sesuai dengan rencanamu. Kamu bisa berpindah perencana kapan saja dari sini.",
-            "backHome": "Kembali ke beranda",
-            "caption": "PILIH TEMPAT MERENCANAKAN",
-            "sectionKicker": "PERENCANA PETA",
-            "sectionTitle": "Pilih perencana untuk mulai",
-            "options": {
-                "city": {
-                    "eyebrow": "PETA KOTA",
-                    "title": "Perencana Kota",
-                    "description": "Bangun dan kelola peta kota, atur aliansi, serta rencanakan wilayah bersama.",
-                    "action": "Buka Perencana Kota"
-                },
-                "capital": {
-                    "eyebrow": "PETA CAPITAL / SVS",
-                    "title": "Perencana Capital/SVS",
-                    "description": "Rencanakan wilayah Capital atau SVS dengan editor acara khusus.",
-                    "action": "Buka Perencana Capital/SVS"
-                },
-                "volcano": {
-                    "eyebrow": "PETA GUNUNG BERAPI",
-                    "title": "Perencana Gunung Berapi",
-                    "description": "Rencanakan wilayah, rute, dan kendali aliansi gunung berapi.",
-                    "action": "Masih dipertimbangkan"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 Perencana Gunung Berapi: Sementara Disandera oleh Kemalasan",
-                "subtitle": "Gunung berapi bukan satu-satunya yang sedang tidak aktif.",
-                "message": "Fitur ini masih dipertimbangkan. Artinya: hanya ada dalam imajinasi Sankeyyy, dan belum ada kemajuan.",
-                "motivation": "Ingin mempercepatnya? Kirim bunga atau pujian untuk Sankeyyy. Mudah sekali dia terdistraksi, dan sepertinya begitulah cara pengembangan di sini.",
-                "briberyTitle": "Bagaimana agar ini jadi?",
-                "flowersTitle": "Bunga",
-                "complimentsTitle": "Pujian",
-                "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
-                "roll": "Acak pujian",
-                "rolling": "Mengacak...",
-                "copyCompliment": "Salin pujian ini",
-                "compliments": [
-                    "Sankeyyy, apakah kau pahlawan legendaris? Seluruh negara bagian jadi kuat saat kau hadir.",
-                    "Zombi juga berhenti untuk mengagumimu.",
-                    "Senyummu punya statistik lebih baik dari pahlawan bintang penuh.",
-                    "Kau alasan orang mau kembali login.",
-                    "Bahkan Capital tampak biasa saat kau ada di sana.",
-                    "Aku rela memberimu kotak suplai terakhirku.",
-                    "Keberadaanmu lebih kuat dari rally penuh aliansi.",
-                    "Kau lebih langka dari hari damai di Negara Bagian 565.",
-                    "Jika pesona adalah pasukan, kau sudah memiliki pasukan penuh.",
-                    "Aku akan mengikuti march-mu ke mana saja.",
-                    "Sankeyyy, kau hadiah legendaris.",
-                    "Server terasa lebih hidup karena kau ada di sana."
-                ],
-                "profileLabel": "Profil pengembang",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Negara Bagian",
-                "allianceLabel": "Aliansi",
-                "rankLabel": "Peringkat",
-                "rankAside": "Terlihat cukup penting untuk tampak sibuk.",
-                "disclaimer": "Pujian dapat mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
-                "copySuccess": "Pesan sogokan disalin.",
-                "copyFailed": "Pesan sogokan tidak dapat disalin."
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "Pengenalan dibatalkan. Anda dapat memasukkan detail secara manual di bawah.",
             "invalidScore": "Data pemohon tidak diterima karena skor migrasi yang dihitung harus antara 10 dan 1000. Datanya mungkin tidak valid.",
             "continue": "Lanjutkan ke Kekuatan Tempur",
+            "clearForm": "Mulai dari awal",
+            "clearFormTitle": "Hapus semua data formulir?",
+            "clearFormConfirmation": "Ini akan menghapus semua nilai yang dimasukkan di setiap langkah aplikasi. Tindakan ini tidak dapat dibatalkan.",
             "screenshotOptional": "Tangkapan layar detail kekuatan (opsional)",
             "intro": "Unggah tangkapan layar untuk mengisi kolom di bawah secara otomatis, atau lewati langkah ini dan masukkan datanya secara manual.",
             "title": "Tangkapan layar detail kekuatan",
@@ -513,10 +963,7 @@
             "techPlaceholder": "misalnya 19,187,725",
             "troopPlaceholder": "misalnya 66,198,020",
             "heroPlaceholder": "misalnya 62,634,222",
-            "vehiclePlaceholder": "misalnya 9,436,786",
-            "clearForm": "Mulai dari awal",
-            "clearFormTitle": "Hapus semua data formulir?",
-            "clearFormConfirmation": "Ini akan menghapus semua nilai yang dimasukkan di setiap langkah aplikasi. Tindakan ini tidak dapat dibatalkan."
+            "vehiclePlaceholder": "misalnya 9,436,786"
         },
         "groupUpload": {
             "invalidType": "Harap pilih gambar PNG atau JPG/JPEG.",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "misalnya 45,000,000",
             "vehiclePlaceholder": "misalnya 8,000,000"
         },
+        "groupT10": {
+            "label": "penelitian T10",
+            "complete": "Lengkap",
+            "incomplete": "Sedang berlangsung",
+            "percent": "Penyelesaian penelitian (0-99%)",
+            "autoComplete": "Ditandai selesai secara otomatis karena Tech Power diatas 25M.",
+            "resolveMember": "Tambahkan status penelitian T10 dan kemajuan untuk {{name}} sebelum melanjutkan."
+        },
         "review": {
             "updateFailed": "Gagal memperbarui pengajuan.",
             "deleted": "Pengajuan ini telah dihapus dan tidak dapat diperbarui lagi. Isian yang belum disimpan masih tersedia; buat pengajuan baru untuk mengirimkannya.",
@@ -667,22 +1122,14 @@
             "f1": "Masukkan kekuatan Arena F1 yang lebih dari nol .",
             "f2": "Masukkan kekuatan Arena F2 yang lebih dari nol .",
             "f3": "Masukkan kekuatan Arena F3 yang lebih dari nol .",
+            "t10Research": "Pilih apakah penelitian T10 sudah selesai.",
+            "t10ResearchPercent": "Masukkan persentase penyelesaian bilangan bulat dari 0 hingga 99.",
             "migrationType": "Pilih migrasi individu atau grup.",
             "representative": "Masukkan nama dalam permainan perwakilan grup.",
             "destinations": "Pilih “Aliansi mana saja” atau setidaknya satu tujuan.",
             "reason": "Tuliskan setidaknya 10 karakter yang menjelaskan alasan Anda ingin bermigrasi.",
             "reasonMax": "Batasi alasan Anda hingga 1.000 karakter.",
-            "commentsMax": "Batasi komentar tambahan hingga 1.000 karakter.",
-            "t10Research": "Pilih apakah penelitian T10 sudah selesai.",
-            "t10ResearchPercent": "Masukkan persentase penyelesaian bilangan bulat dari 0 hingga 99."
-        },
-        "groupT10": {
-            "label": "penelitian T10",
-            "complete": "Lengkap",
-            "incomplete": "Sedang berlangsung",
-            "percent": "Penyelesaian penelitian (0-99%)",
-            "autoComplete": "Ditandai selesai secara otomatis karena Tech Power diatas 25M.",
-            "resolveMember": "Tambahkan status penelitian T10 dan kemajuan untuk {{name}} sebelum melanjutkan."
+            "commentsMax": "Batasi komentar tambahan hingga 1.000 karakter."
         }
     },
     "components": {
@@ -1018,15 +1465,22 @@
             "taglineLead": "TENANG DI LUAR.",
             "taglineEmphasis": "KACAU DI DALAM.",
             "survival": "Mode Bertahan Hidup",
+            "survivalDescription": "Bertahanlah melawan gelombang musuh.",
             "campaign": "Mode Kampanye",
+            "campaignDescription": "Selesaikan semua misi.",
+            "siege": "Pengepungan",
+            "siegeDescription": "Pertahankan wilayah Anda.",
             "howToPlay": "Cara Bermain",
             "fieldGuides": "Panduan Lapangan",
+            "guides": "Panduan",
             "leaderboard": "Papan Peringkat",
+            "secondaryNavigation": "Menu permainan",
             "settings": "Pengaturan",
             "communityLead": "SEBUAH",
             "communityTail": "KARYA KOMUNITAS",
             "backToMenu": "Kembali ke menu",
             "backToPauseMenu": "Kembali ke menu jeda",
+            "closeAccount": "Tutup akun pemain",
             "stagesReached": "LEVEL DICAPAI",
             "statPoints": "POIN STATUS",
             "area": "AREA {{number}}",
@@ -1089,14 +1543,42 @@
             "closeCampaign": "Tutup pilihan kampanye",
             "closeLeaderboard": "Tutup papan peringkat",
             "closeGuides": "Tutup panduan",
-            "closeSettings": "Tutup pengaturan",
-            "survivalDescription": "Bertahanlah melawan gelombang musuh.",
-            "campaignDescription": "Selesaikan semua misi.",
-            "siege": "Pengepungan",
-            "siegeDescription": "Pertahankan wilayah Anda.",
-            "guides": "Panduan",
-            "secondaryNavigation": "Menu permainan",
-            "closeAccount": "Tutup akun pemain"
+            "closeSettings": "Tutup pengaturan"
+        },
+        "siege": {
+            "title": "Pengepungan",
+            "difficulty": {
+                "easy": "Mudah",
+                "medium": "Sedang",
+                "difficult": "Sulit",
+                "impossible": "Mustahil"
+            },
+            "locked": "Terkunci",
+            "unlocked": "Terbuka",
+            "levels": "Level",
+            "level": "Level {{number}}",
+            "levelNotCleared": "Belum diselesaikan",
+            "back": "Kembali",
+            "mainMenu": "Menu utama",
+            "troops": "Pasukan",
+            "survivors": "{{count}} pasukan tersisa",
+            "score": "Skor",
+            "bestScore": "Rekor terbaik",
+            "lost": "Kalah",
+            "won": "Level selesai",
+            "stars": "{{count}} bintang",
+            "best": "Terbaik: {{count}} pasukan",
+            "playAgain": "Main lagi",
+            "continue": "Pilih level lain",
+            "paused": "Dijeda",
+            "preparingTitle": "Menyiapkan medan pertempuran",
+            "preparingDescription": "Memuat pemandangan dan pertahanan untuk {{level}}.",
+            "canvasLabel": "Permainan Pengepungan: {{level}}. Bergerak bebas ke segala arah.",
+            "loading": "Memuat level Pengepungan…",
+            "loadError": "Level Pengepungan tidak dapat dimuat: {{error}}",
+            "engineError": "Pengepungan tidak dapat dimulai: {{error}}",
+            "retry": "Coba lagi",
+            "progressSaveError": "Kemajuan tidak dapat disimpan: {{error}}"
         },
         "settings": {
             "title": "Pengaturan",
@@ -1115,7 +1597,31 @@
             "chooseLanguage": "Pilih bahasa",
             "touchControls": "Kontrol sentuh",
             "joysticksQuestion": "Kapan joystick ditampilkan?",
+            "touchControlsTitle": "Kontrol Sentuh",
             "touchControlsVisibility": "Tampilan kontrol sentuh",
+            "controlLayout": "Tata letak kontrol",
+            "controlLayoutHint": "Pilih tangan mana yang mengontrol gerakan.",
+            "rightHanded": "Tidak kidal",
+            "leftHanded": "kidal",
+            "joystickAppearance": "Penampilan joystick",
+            "joystickAppearanceHint": "Sesuaikan kedua tongkat apung.",
+            "baseOpacity": "Opasitas dasar dan cahaya",
+            "thumbOpacity": "Opasitas ibu jari",
+            "joystickSize": "Ukuran joystick",
+            "small": "Kecil",
+            "medium": "Sedang",
+            "large": "Besar",
+            "joystickPreview": "Pratinjau langsung gerakan dan tongkat bidik",
+            "joystickBehaviour": "Perilaku joystick",
+            "joystickBehaviourHint": "Pilih bagaimana tongkat gerakan muncul.",
+            "fixed": "Memperbaiki",
+            "floating": "Mengambang",
+            "joystickPosition": "Posisi",
+            "edgePosition": "Tepi ({{side}})",
+            "innerPosition": "Batin ({{side}})",
+            "middlePositionMiddle": "Tengah",
+            "leftSide": "kiri",
+            "rightSide": "benar",
             "auto": "Otomatis",
             "always": "Selalu",
             "never": "Tidak pernah",
@@ -1159,31 +1665,7 @@
             "soundEffects": "Efek suara",
             "littleThings": "Hal kecil yang berarti",
             "effectsVolume": "Volume efek",
-            "soundEffectFootnote": "Suara item, terkena serangan, dan pertempuran.",
-            "touchControlsTitle": "Kontrol Sentuh",
-            "controlLayout": "Tata letak kontrol",
-            "controlLayoutHint": "Pilih tangan mana yang mengontrol gerakan.",
-            "rightHanded": "Tidak kidal",
-            "leftHanded": "kidal",
-            "joystickAppearance": "Penampilan joystick",
-            "joystickAppearanceHint": "Sesuaikan kedua tongkat apung.",
-            "baseOpacity": "Opasitas dasar dan cahaya",
-            "thumbOpacity": "Opasitas ibu jari",
-            "joystickSize": "Ukuran joystick",
-            "small": "Kecil",
-            "medium": "Sedang",
-            "large": "Besar",
-            "joystickPreview": "Pratinjau langsung gerakan dan tongkat bidik",
-            "joystickBehaviour": "Perilaku joystick",
-            "joystickBehaviourHint": "Pilih bagaimana tongkat gerakan muncul.",
-            "fixed": "Memperbaiki",
-            "floating": "Mengambang",
-            "joystickPosition": "Posisi",
-            "edgePosition": "Tepi ({{side}})",
-            "innerPosition": "Batin ({{side}})",
-            "middlePositionMiddle": "Tengah",
-            "leftSide": "kiri",
-            "rightSide": "benar"
+            "soundEffectFootnote": "Suara item, terkena serangan, dan pertempuran."
         },
         "hud": {
             "runStatus": "Status permainan",
@@ -1237,6 +1719,9 @@
             "pauseDetails": "Detail menu jeda",
             "coreAttributes": "Atribut utama",
             "fineTuneBuild": "Sesuaikan kemampuan penyintasmu.",
+            "firingRange": "Jarak tembak",
+            "firingRangeDescription": "Jarak maksimum yang ditempuh proyektil Anda.",
+            "rangeUnit": "unit",
             "unlimitedStatsDev": "Poin status tak terbatas dalam mode dev",
             "unusedStatPoints": "{{count}} poin status belum digunakan",
             "rareAbilities": "Kemampuan langka",
@@ -1267,10 +1752,7 @@
             "resumeWhenReady": "Lanjutkan saat kamu siap kembali.",
             "resume": "Lanjutkan",
             "backToGame": "Kembali ke permainan",
-            "guides": "Panduan",
-            "firingRange": "Jarak tembak",
-            "firingRangeDescription": "Jarak maksimum yang ditempuh proyektil Anda.",
-            "rangeUnit": "unit"
+            "guides": "Panduan"
         },
         "effects": {
             "active": "Efek aktif",
@@ -1352,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "Mode Bertahan Hidup",
+            "siegeImpossible": "Pengepungan Mustahil",
+            "siegeImpossibleSubmissionFailed": "Skor Pengepungan Mustahil tidak dapat dikirim. Silakan coba lagi pada permainan berikutnya.",
+            "siegeImpossibleSignIn": "Masuk sebelum memulai mode Mustahil untuk mengirim skornya ke papan peringkat.",
             "loading": "Memuat papan peringkat…",
             "loadFailed": "Papan peringkat tidak dapat dimuat saat ini.",
             "retrying": "Mencoba lagi…",
@@ -1361,12 +1847,6 @@
             "score": "Skor",
             "time": "Waktu",
             "title": "Papan Peringkat",
-            "previous": "Sebelumnya",
-            "next": "Berikutnya",
-            "survival": "Mode Bertahan Hidup",
-            "siegeImpossible": "Pengepungan Mustahil",
-            "siegeImpossibleSubmissionFailed": "Skor Pengepungan Mustahil tidak dapat dikirim. Silakan coba lagi pada permainan berikutnya.",
-            "siegeImpossibleSignIn": "Masuk sebelum memulai mode Mustahil untuk mengirim skornya ke papan peringkat.",
             "topThree": "Tiga pemain teratas",
             "you": "ANDA",
             "yourRank": "Peringkat Anda",
@@ -1374,11 +1854,41 @@
             "pointsToPass": "{{points}} poin untuk melewati #{{rank}}",
             "onTop": "Anda berada di puncak!",
             "pointsToReachTop": "{{points}} poin untuk mencapai {{topN}} teratas",
-            "pointsLabel": "{{score}} poin"
+            "pointsLabel": "{{score}} poin",
+            "previous": "Sebelumnya",
+            "next": "Berikutnya"
         },
-        "submission": {
-            "name": "Nama di papan peringkat",
-            "enterName": "Masukkan nama untuk mengirim skormu."
+        "account": {
+            "title": "Akun Pemain",
+            "checking": "Memeriksa akun pemain…",
+            "signedInAs": "Masuk sebagai {{username}}.",
+            "recordsTitle": "Catatan papan peringkat",
+            "rank": "Peringkat",
+            "highScore": "Skor tertinggi",
+            "unranked": "Belum berperingkat",
+            "noScore": "Belum ada skor",
+            "signIn": "Masuk",
+            "signOut": "Keluar",
+            "signingOut": "Sedang keluar…",
+            "createAccount": "Buat akun",
+            "username": "Nama pengguna",
+            "password": "Kata sandi",
+            "working": "Mohon tunggu…",
+            "requestFailed": "Permintaan akun tidak dapat diselesaikan. Silakan coba lagi.",
+            "invalidCredentials": "Nama pengguna atau kata sandi salah.",
+            "usernameConflict": "Nama pengguna itu sudah digunakan. Coba nama lain.",
+            "invalidInput": "Periksa nama pengguna dan kata sandi Anda, lalu coba lagi.",
+            "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+            "serviceUnavailable": "Layanan akun sementara tidak tersedia. Silakan coba lagi nanti.",
+            "statusCheckFailed": "Kami tidak dapat memeriksa status akun Anda. Muat ulang halaman dan coba lagi.",
+            "usernameChecking": "Memeriksa ketersediaan nama pengguna",
+            "usernameAvailable": "Nama pengguna tersedia",
+            "usernameUnavailable": "Nama pengguna tidak tersedia",
+            "usernameError": "Tidak dapat memeriksa ketersediaan nama pengguna",
+            "usernameTakenHint": "Nama pengguna sudah digunakan. Coba nama lain.",
+            "showPassword": "Tampilkan kata sandi",
+            "hidePassword": "Sembunyikan kata sandi",
+            "randomizeAvatar": "Acak avatar"
         },
         "results": {
             "practice": "Sesi latihan",
@@ -1410,6 +1920,9 @@
             "nextRun": "PERMAINAN BERIKUTNYA ADA DI TANGANMU",
             "retryLevel": "Ulangi level",
             "finalScore": "Skor akhir",
+            "newHighScore": "Skor tertinggi baru!",
+            "newHighScoreRecorded": "Skor tertinggi baru tercatat!",
+            "personalBest": "Rekor pribadi",
             "campaignRunsSeparate": "Permainan kampanye terpisah dari rekor mode Bertahan Hidup.",
             "campaignRun": "Permainan kampanye",
             "notThisTimeLead": "Belum",
@@ -1421,10 +1934,7 @@
             "wavesCleared": "Gelombang dituntaskan",
             "zombiesEliminated": "Zombie dikalahkan",
             "timeSurvived": "Waktu bertahan",
-            "playAgain": "Main lagi",
-            "newHighScore": "Skor tertinggi baru!",
-            "newHighScoreRecorded": "Skor tertinggi baru tercatat!",
-            "personalBest": "Rekor pribadi"
+            "playAgain": "Main lagi"
         },
         "guides": {
             "closeDetails": "Tutup detail panduan",
@@ -1503,14 +2013,14 @@
             "firstEncounter": "Pertemuan pertama tercatat. Tetap waspada.",
             "campaignLocked": "Level kampanye itu terkunci atau tidak tersedia.",
             "renderInitFailed": "Tampilan permainan gagal dimulai.",
-            "campaignProgressSaveFailed": "Progres kampanye gagal disimpan: {{error}}",
-            "campaignProgressSaveFailedSimple": "Progres kampanye gagal disimpan.",
-            "campaignPointsSaveFailed": "Poin Status kampanye gagal disimpan: {{error}}",
-            "campaignPointsSaveFailedSimple": "Poin Status kampanye gagal disimpan.",
             "fullscreenExitFailed": "Mode layar penuh gagal ditutup.",
             "fullscreenHoldEscape": "Tahan Esc untuk keluar dari layar penuh.",
             "fullscreenPauseShortcut": "Tekan {{key}} untuk menjeda permainan dalam mode layar penuh.",
-            "scoreSubmissionFailed": "Skor tertinggi baru Anda tidak dapat disimpan. Silakan coba lagi nanti."
+            "scoreSubmissionFailed": "Skor tertinggi baru Anda tidak dapat disimpan. Silakan coba lagi nanti.",
+            "campaignProgressSaveFailed": "Progres kampanye gagal disimpan: {{error}}",
+            "campaignProgressSaveFailedSimple": "Progres kampanye gagal disimpan.",
+            "campaignPointsSaveFailed": "Poin Status kampanye gagal disimpan: {{error}}",
+            "campaignPointsSaveFailedSimple": "Poin Status kampanye gagal disimpan."
         },
         "canvas": {
             "ariaLabel": "565 Zombie Survival. Gunakan tombol gerak yang ditetapkan atau kontrol sentuh untuk bergerak. Bidik dengan mouse atau joystick bidik. Senjata menembak otomatis ke arah yang dipilih. Ambil bom lalu tekan tombol bom yang ditetapkan atau tombol sentuh untuk menggunakannya. Kumpulkan hingga lima turet, lalu klik kanan atau ketuk dua kali area kosong di arena untuk memasangnya.",
@@ -1539,6 +2049,10 @@
             "ariaLabel": "Jeda permainan. Tekan Escape atau P.",
             "title": "Jeda (Esc)",
             "label": "Jeda (Esc)"
+        },
+        "fullscreenButton": {
+            "enter": "Masuk ke layar penuh",
+            "exit": "Keluar dari layar penuh"
         },
         "bosses": {
             "charger": "Si Penyerbu",
@@ -1823,77 +2337,6 @@
                 "name": "Peti Industri",
                 "description": "Wadah penyimpanan berlapis logam kuat yang dapat menjatuhkan barang."
             }
-        },
-        "fullscreenButton": {
-            "enter": "Masuk ke layar penuh",
-            "exit": "Keluar dari layar penuh"
-        },
-        "siege": {
-            "title": "Pengepungan",
-            "difficulty": {
-                "easy": "Mudah",
-                "medium": "Sedang",
-                "difficult": "Sulit",
-                "impossible": "Mustahil"
-            },
-            "locked": "Terkunci",
-            "unlocked": "Terbuka",
-            "levels": "Level",
-            "level": "Level {{number}}",
-            "levelNotCleared": "Belum diselesaikan",
-            "back": "Kembali",
-            "mainMenu": "Menu utama",
-            "troops": "Pasukan",
-            "survivors": "{{count}} pasukan tersisa",
-            "score": "Skor",
-            "bestScore": "Rekor terbaik",
-            "lost": "Kalah",
-            "won": "Level selesai",
-            "stars": "{{count}} bintang",
-            "best": "Terbaik: {{count}} pasukan",
-            "playAgain": "Main lagi",
-            "continue": "Pilih level lain",
-            "paused": "Dijeda",
-            "preparingTitle": "Menyiapkan medan pertempuran",
-            "preparingDescription": "Memuat pemandangan dan pertahanan untuk {{level}}.",
-            "canvasLabel": "Permainan Pengepungan: {{level}}. Bergerak bebas ke segala arah.",
-            "loading": "Memuat level Pengepungan…",
-            "loadError": "Level Pengepungan tidak dapat dimuat: {{error}}",
-            "engineError": "Pengepungan tidak dapat dimulai: {{error}}",
-            "retry": "Coba lagi",
-            "progressSaveError": "Kemajuan tidak dapat disimpan: {{error}}"
-        },
-        "account": {
-            "title": "Akun Pemain",
-            "checking": "Memeriksa akun pemain…",
-            "signedInAs": "Masuk sebagai {{username}}.",
-            "recordsTitle": "Catatan papan peringkat",
-            "rank": "Peringkat",
-            "highScore": "Skor tertinggi",
-            "unranked": "Belum berperingkat",
-            "noScore": "Belum ada skor",
-            "signIn": "Masuk",
-            "signOut": "Keluar",
-            "signingOut": "Sedang keluar…",
-            "createAccount": "Buat akun",
-            "username": "Nama pengguna",
-            "password": "Kata sandi",
-            "working": "Mohon tunggu…",
-            "requestFailed": "Permintaan akun tidak dapat diselesaikan. Silakan coba lagi.",
-            "invalidCredentials": "Nama pengguna atau kata sandi salah.",
-            "usernameConflict": "Nama pengguna itu sudah digunakan. Coba nama lain.",
-            "invalidInput": "Periksa nama pengguna dan kata sandi Anda, lalu coba lagi.",
-            "tooManyRequests": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
-            "serviceUnavailable": "Layanan akun sementara tidak tersedia. Silakan coba lagi nanti.",
-            "statusCheckFailed": "Kami tidak dapat memeriksa status akun Anda. Muat ulang halaman dan coba lagi.",
-            "usernameChecking": "Memeriksa ketersediaan nama pengguna",
-            "usernameAvailable": "Nama pengguna tersedia",
-            "usernameUnavailable": "Nama pengguna tidak tersedia",
-            "usernameError": "Tidak dapat memeriksa ketersediaan nama pengguna",
-            "usernameTakenHint": "Nama pengguna sudah digunakan. Coba nama lain.",
-            "showPassword": "Tampilkan kata sandi",
-            "hidePassword": "Sembunyikan kata sandi",
-            "randomizeAvatar": "Acak avatar"
         }
     },
     "capitalMapTutorial": {
@@ -2059,466 +2502,5 @@
         "spinnerLoading": "Memuat",
         "carousel": "karusel",
         "slide": "salindia"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "Panduan peta",
-            "tooltip": "Bantuan fitur peta"
-        },
-        "picker": {
-            "title": "Apa yang ingin Anda ketahui?",
-            "description": "Pilih fitur untuk tutorial singkat atau ikuti panduan peta lengkap.",
-            "featuredLabel": "PANDUAN LENGKAP",
-            "startTour": "Mulai panduan",
-            "categories": {
-                "mapBasics": "Dasar peta",
-                "alliances": "Aliansi",
-                "regionManagement": "Pengelolaan wilayah",
-                "sharingExport": "Berbagi & ekspor"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "Panduan peta lengkap",
-                "description": "Jelajahi peta dan fitur utamanya."
-            },
-            "navigate": {
-                "title": "Menjelajahi peta",
-                "description": "Pelajari cara menggeser dan memperbesar peta."
-            },
-            "modes": {
-                "title": "Bandingkan Initial dan Final",
-                "description": "Pelajari tampilan Initial, Final, dan Keduanya."
-            },
-            "alliances": {
-                "title": "Melihat wilayah aliansi",
-                "description": "Pilih aliansi untuk melihat wilayah dan ringkasannya."
-            },
-            "addAlliance": {
-                "title": "Menambahkan aliansi",
-                "description": "Pelajari cara menambahkan aliansi.",
-                "unavailable": "Jumlah aliansi sudah mencapai batas."
-            },
-            "assign": {
-                "title": "Menetapkan wilayah",
-                "description": "Pilih aliansi untuk wilayah di peta.",
-                "unavailable": "Tambahkan aliansi terlebih dahulu untuk menetapkan wilayah."
-            },
-            "unassigned": {
-                "title": "Mencari wilayah tanpa aliansi",
-                "description": "Gunakan ringkasan level untuk menemukan wilayah tanpa aliansi."
-            },
-            "manage": {
-                "title": "Mengelola aliansi",
-                "description": "Pelajari cara mengedit atau menghapus aliansi."
-            },
-            "saveShare": {
-                "title": "Menyimpan, mengunduh, atau berbagi",
-                "description": "Simpan perubahan, unduh PNG, atau bagikan tautan."
-            },
-            "mapManagement": {
-                "title": "Ganti atau buat peta",
-                "description": "Pilih peta dari akun Anda atau buat yang baru."
-            },
-            "importAlliances": {
-                "title": "Impor aliansi",
-                "description": "Salin aliansi terpilih dari peta lain.",
-                "unavailable": "Buat peta lain terlebih dahulu untuk mengimpor aliansinya."
-            },
-            "stageSelector": {
-                "title": "Memahami pemilih tahap",
-                "description": "Pelajari tampilan setiap tahap dan cara kerja perbandingan Awal/Akhir."
-            }
-        },
-        "prompt": {
-            "title": "Ikuti panduan singkat?",
-            "body": "Pelajari cara melihat peta, menetapkan wilayah ke aliansi, serta menyimpan atau membagikan rencana. Panduan ini memerlukan sekitar satu menit.",
-            "start": "Mulai panduan",
-            "skip": "Lewati panduan"
-        },
-        "controls": {
-            "next": "Berikutnya",
-            "back": "Kembali",
-            "skipTour": "Lewati panduan",
-            "skipStep": "Lewati langkah ini",
-            "finish": "Selesai",
-            "progress": "{{current}} dari {{total}}",
-            "stepAnnouncement": "Langkah {{current}} dari {{total}}: {{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "Rencanakan peta aliansi",
-                "body": "Wilayah dan kota sudah ada di peta. Pelajari cara menambahkan aliansi, menetapkan wilayah, membandingkan Initial dan Final, serta menyimpan atau membagikan rencana."
-            },
-            "navigate": {
-                "title": "Menjelajahi peta",
-                "bodyDesktop": "Seret area kosong untuk menggeser peta. Gunakan roda mouse untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%. Arahkan kursor ke peta untuk melihat koordinat.",
-                "bodyTouch": "Seret area kosong untuk menggeser peta. Cubit dengan dua jari untuk memperbesar atau atur tingkat zoom dari {{min}}% hingga {{max}}%."
-            },
-            "modes": {
-                "title": "Initial, Final, atau Keduanya",
-                "body": "Initial dan Final adalah kumpulan penetapan yang terpisah. Tampilan Keduanya menampilkan dua kumpulan: warna penuh untuk Final dan garis-garis untuk Initial. Keduanya hanya mode tampilan. Saat menetapkan wilayah, pilih kumpulan yang ingin diubah."
-            },
-            "alliances": {
-                "title": "Aliansi",
-                "body": "Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level. Pilih lagi untuk menghapus sorotan. «Detail lainnya» menampilkan semua wilayahnya.",
-                "bodyEmpty": "Aliansi yang ditambahkan akan muncul di sini. Pilih aliansi untuk menyorot wilayahnya dan melihat ringkasan per level."
-            },
-            "assign": {
-                "title": "Menetapkan wilayah",
-                "bodyWaiting": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan, atau lewati langkah ini agar tidak mengubah apa pun.",
-                "bodyNoAlliances": "Satu wilayah contoh disorot. Pilih wilayah mana pun untuk membuka menu penetapan. Anda perlu menambahkan aliansi terlebih dahulu. Anda dapat kembali ke langkah Tambahkan aliansi.",
-                "bodyPopup": "Dalam tampilan Keduanya, pilih Initial atau Final terlebih dahulu. Lalu pilih aliansi atau «Tanpa aliansi» untuk menghapus penetapan. Pilihan Anda akan memperbarui peta."
-            },
-            "unassigned": {
-                "title": "Mencari wilayah tanpa aliansi",
-                "body": "Baris ini menghitung wilayah tanpa aliansi berdasarkan level. Pilih level untuk menyorot wilayahnya, lalu pilih lagi untuk menghapus sorotan. Dalam tampilan Keduanya, hanya wilayah tanpa aliansi di kedua kumpulan yang dihitung. Dalam tampilan Initial atau Final, hanya kumpulan terpilih yang dihitung."
-            },
-            "manage": {
-                "title": "Mengelola aliansi",
-                "body": "Tambahkan hingga {{max}} aliansi di sini. Setiap aliansi memerlukan tag singkat maksimal {{tagMax}} karakter dan warna. Nama bersifat opsional, maksimal {{nameMax}} karakter.",
-                "bodyEdit": "Pilih ikon pensil untuk mengedit aliansi.",
-                "bodyDelete": "Menghapus aliansi akan menghapus semua penetapannya di Initial dan Final."
-            },
-            "addAlliance": {
-                "title": "Menambahkan aliansi",
-                "body": "Formulir Tambahkan aliansi terbuka. Ikuti panduan dan masukkan detail, lalu pilih Simpan atau Batal. Tutorial tidak akan mengisi atau mengirim formulir untuk Anda."
-            },
-            "saveShare": {
-                "title": "Menyimpan, mengunduh, atau berbagi",
-                "saveGuest": "Perubahan tersimpan otomatis di browser ini. Pilih Simpan untuk menyimpannya sekarang.",
-                "saveOwner": "Perubahan tersimpan di akun Anda. Pilih Simpan untuk menyimpannya sekarang.",
-                "download": "Pilih Unduh untuk mengekspor peta sebagai gambar PNG.",
-                "downloadViaShare": "Buka Bagikan lalu pilih Unduh untuk mengekspor gambar PNG.",
-                "shareGuest": "Anda memerlukan akun untuk membagikan tautan. Tautan membuat halaman hanya-baca yang dapat dilihat, tetapi tidak diedit orang lain.",
-                "shareOwner": "Bagikan membuat tautan hanya-baca. Pengunjung dapat menggeser dan memperbesar peta, tetapi tidak dapat mengeditnya."
-            },
-            "restartTutorial": {
-                "title": "Ulangi panduan",
-                "body": "Pilih Bantuan di bagian atas, lalu pilih tutorial fitur atau ikuti lagi panduan peta lengkap."
-            },
-            "mapManagement": {
-                "title": "Peta Anda",
-                "body": "Gunakan pemilih peta untuk berpindah antar peta. Pilih Buat peta untuk memulai peta terpisah dengan aliansi dan penetapan sendiri."
-            },
-            "importAlliances": {
-                "title": "Impor aliansi",
-                "body": "Pilih Impor aliansi, pilih peta sumber, lalu aliansi yang akan disalin. Aliansi yang sudah ada tidak dapat dipilih, dan Anda dapat melepas pilihan sebelum mengimpor. Tag, nama, dan warna tetap disimpan; penetapan wilayah tidak."
-            },
-            "saveChanges": {
-                "title": "Simpan perubahan",
-                "owner": "Perubahan disimpan ke akun Anda. Pilih Simpan.",
-                "guest": "Perubahan disimpan otomatis di browser ini."
-            },
-            "downloadMap": {
-                "title": "Unduh peta",
-                "body": "Pilih Unduh untuk mengekspor peta sebagai PNG.",
-                "bodyViaShare": "Di layar kecil, buka Bagikan lalu pilih Unduh."
-            },
-            "shareMap": {
-                "title": "Bagikan peta",
-                "guest": "Berbagi memerlukan akun dan membuat halaman hanya-baca.",
-                "owner": "Buka Bagikan lalu pilih Edit tautan untuk menyesuaikannya. Gunakan 3–30 huruf kecil atau angka, dengan satu tanda hubung internal, lalu simpan tautan yang tersedia. Pengunjung dapat melihat dan memperbesar, tetapi tidak mengedit."
-            },
-            "stageList": {
-                "title": "Tahap pada peta ini",
-                "bodyDesktop": "Tab menampilkan tahap penugasan tersimpan pada peta secara berurutan. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tab untuk melihat penugasan tersimpan tahap tersebut.",
-                "bodyMobile": "Ketuk nama tahap saat ini di bagian atas peta untuk membuka daftar. Awal dan Akhir adalah tahap ujung; tahap bernama di antaranya adalah tahap khusus. Pilih tahap untuk melihat penugasannya."
-            },
-            "stageDetails": {
-                "title": "Nama dan detail tahap",
-                "bodyDesktop": "Setiap tahap memiliki penanda pola agar mudah dibedakan. Jika tahap memiliki tanggal, rentangnya muncul di bawah nama saat dipilih. Jika kontrol edit tersedia, ikon pensil mengedit tahap terpilih dan menyeret tahap khusus mengubah urutannya.",
-                "bodyMobile": "Setiap baris menampilkan nama dan penanda pola; rentang tanggal juga muncul untuk tahap terpilih jika tersedia. Jika kontrol edit ada, ikon pensil mengedit tahap dan menyeret tahap khusus mengubah urutannya."
-            },
-            "stageCompare": {
-                "title": "Bandingkan Awal dan Akhir",
-                "bodyDesktop": "Bandingkan menampilkan penugasan Awal dan Akhir bersama: garis menandai Awal, isian solid menandai Akhir. Tahap khusus tidak disertakan. Matikan Bandingkan untuk kembali ke tahap terpilih.",
-                "bodyMobile": "Buka pemilih tahap untuk menemukan Bandingkan. Tampilan ini memadukan Awal dan Akhir: garis untuk Awal dan isian solid untuk Akhir. Tahap khusus tidak disertakan. Matikan perbandingan untuk kembali ke tahap terpilih."
-            },
-            "stageAdd": {
-                "title": "Menambahkan tahap",
-                "bodyDesktop": "Pilih + di ujung bilah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang belum dipakai, dan rentang tanggal opsional; tanggal akhir harus sama dengan atau setelah tanggal mulai. Pilih Tambah mode untuk membuat tahap atau Batal agar peta tetap. Tombol + dinonaktifkan saat mencapai 10 tahap atau tidak ada pola tersisa. Panduan ini tidak membuka atau mengirim formulir.",
-                "bodyMobile": "Buka daftar dari nama tahap saat ini, lalu ketuk Tambah tahap. Masukkan nama unik (1–16 karakter), pilih pola yang tersedia dan rentang opsional; tanggal akhir tidak boleh sebelum tanggal mulai. Pilih Tambah mode atau Batal. Tambah tahap dinonaktifkan pada batas 10 tahap atau tanpa pola. Panduan ini tidak membuka atau mengirim formulir."
-            }
-        },
-        "addAllianceGuide": {
-            "label": "Panduan formulir aliansi",
-            "progress": "Panduan formulir: {{current}} dari {{total}}",
-            "back": "Kembali",
-            "next": "Berikutnya",
-            "done": "Selesai",
-            "steps": {
-                "tag": {
-                    "title": "Pilih tag singkat",
-                    "body": "Masukkan tag aliansi. Tag wajib diisi dan maksimal {{tagMax}} karakter."
-                },
-                "name": {
-                    "title": "Tambahkan nama aliansi",
-                    "body": "Nama aliansi bersifat opsional dan maksimal {{nameMax}} karakter."
-                },
-                "color": {
-                    "title": "Pilih warna",
-                    "body": "Pilih warna untuk membedakan aliansi dan wilayahnya di peta."
-                },
-                "save": {
-                    "title": "Simpan jika siap",
-                    "body": "Pilih Simpan untuk menambahkan aliansi ke peta. Ini perubahan nyata; tutorial tidak akan menyimpannya untuk Anda. Pilih Batal untuk menutup formulir tanpa menambahkan aliansi."
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "Gunakan 3–32 huruf, angka, garis bawah, atau tanda hubung.",
-        "accountWelcomeCopy": "Edit dan simpan peta di perangkat ini tanpa akun. Masuk saat Anda siap untuk membagikannya.",
-        "addAlliance": "Tambahkan aliansi",
-        "addAllianceTitle": "Tambahkan aliansi",
-        "allianceColor": "Warna aliansi",
-        "allianceDeleteFailed": "Aliansi tidak dapat dihapus.",
-        "allianceEditDescription": "Pilih nama aliansi dan warna peta.",
-        "allianceAddDescription": "Masukkan tag wajib, pilih warna, dan tambahkan nama jika perlu.",
-        "allianceLimit": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
-        "emptyAlliancePrompt": "Tambahkan aliansi untuk memulai.",
-        "playModes": "Putar mode",
-        "pauseModePlayback": "Jeda pemutaran",
-        "resumeModePlayback": "Lanjutkan pemutaran",
-        "allianceName": "Nama aliansi",
-        "allianceNameOptional": "Nama aliansi (opsional)",
-        "allianceSaveFailed": "Aliansi tidak dapat disimpan.",
-        "allianceSaveUnavailable": "Perubahan aliansi tidak tersedia.",
-        "allianceTag": "Tag aliansi",
-        "alreadySaved": "Peta Anda sudah disimpan.",
-        "autoSaveFailed": "Peta tidak dapat disimpan. Perubahan Anda masih tersedia untuk dicoba lagi.",
-        "autoSavingMap": "Menyimpan peta secara otomatis…",
-        "checkingAccount": "Rekening giro",
-        "chooseColor": "Pilih warna aliansi",
-        "cloudLoadFailed": "Peta akun Anda tidak dapat dimuat. Draf lokal Anda masih tersedia.",
-        "copyFailed": "Tidak dapat menyalin tautan berbagi. Pilih dan salin secara manual.",
-        "copyLink": "Salin tautan",
-        "createAccountTitle": "Buat akun peta Anda",
-        "customColor": "Warna heksadesimal kustom",
-        "deleteAllianceConfirm": "Aliansi ini ditetapkan ke {{regionCount}} wilayah. Menghapusnya akan terlebih dahulu membatalkan penetapannya dari wilayah-wilayah tersebut, lalu menghapus aliansi tersebut.",
-        "deleteAllianceConfirmTitle": "Hapus {{name}}?",
-        "deleteAllianceUnassignFailed": "Penugasan wilayah aliansi tidak dapat dibatalkan. Atasi kesalahan penyimpanan peta dan coba lagi.",
-        "deleteAllianceWarning": "Menghapus aliansi ini akan menyingkirkannya dari peta dan membatalkan penetapan wilayahnya.",
-        "deleteAllianceWarningTitle": "Zona bahaya",
-        "editAlliance": "Edit {{name}}",
-        "editAllianceTitle": "Edit aliansi",
-        "mapAccountTitle": "Peta akun",
-        "mapSyncConflictDescription": "Ada peta yang disimpan di perangkat ini dan peta lain di akun Anda. Pilih peta akun untuk membuang peta perangkat ini, atau terapkan peta perangkat ini untuk menggantikan peta akun.",
-        "mapSyncConflictTitle": "Pilih peta mana yang akan disimpan",
-        "mapSyncFailedDescription": "Peta lokal Anda masih disimpan di perangkat ini. Coba sinkronkan lagi.",
-        "mapSyncFailedTitle": "Sinkronisasi peta tidak selesai",
-        "mapSyncPending": "Selesaikan sinkronisasi peta lokal dan akun sebelum menyiapkan tautan berbagi.",
-        "mapSyncingDescription": "Data peta Anda sedang disinkronkan. Biarkan halaman ini terbuka sampai proses selesai.",
-        "mapSyncingTitle": "Menyimpan peta lokal Anda ke akun Anda",
-        "or": "ATAU",
-        "randomizeColor": "Acak warna aliansi",
-        "retryMapSync": "Coba sinkronkan lagi",
-        "save": "Simpan",
-        "saveUnavailable": "Penyimpanan peta tidak tersedia. Perubahan Anda masih ada di halaman ini.",
-        "sessionCheckFailed": "Sesi akun Anda tidak dapat diperiksa. Coba lagi.",
-        "share": "Bagikan",
-        "shareFailed": "Tautan berbagi tidak dapat diperbarui. Peta Anda masih tersimpan di akun Anda.",
-        "shareLink": "Tautan berbagi peta",
-        "shareTitle": "Bagikan peta Anda",
-        "sharedMapNotFoundDescription": "Tautan mungkin tidak valid, kedaluwarsa, atau dicabut.",
-        "sharedMapNotFoundTitle": "Tautan peta ini tidak tersedia",
-        "sharedMapTitle": "Peta yang dibagikan",
-        "sharedMapUnavailableCaption": "Tidak ada peta yang ditemukan di tautan ini",
-        "sharedMapUnavailableStatus": "Tautan berbagi tidak tersedia",
-        "signInTitle": "Masuk ke akun peta Anda",
-        "title": "Peta Game",
-        "validation": {
-            "duplicate_name": "Nama aliansi harus unik.",
-            "duplicate_tag": "Tag aliansi harus unik.",
-            "invalid_color": "Pilih warna aliansi yang valid.",
-            "maximum": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
-            "minimum": "Tambahkan setidaknya satu aliansi.",
-            "required": "Masukkan nama untuk setiap aliansi.",
-            "required_tag": "Masukkan tag untuk setiap aliansi.",
-            "too_long": "Nama aliansi harus terdiri dari 12 karakter atau kurang.",
-            "too_long_tag": "Tag aliansi harus terdiri dari 4 karakter atau kurang."
-        },
-        "defaultMapName": "Peta saya",
-        "selectMap": "Pilih peta",
-        "noMaps": "Belum ada peta",
-        "createMap": "Buat peta",
-        "createMapTitle": "Buat peta",
-        "createMapDescription": "Buat peta lain di akun Anda. Setiap peta memiliki aliansi dan penetapan wilayah sendiri.",
-        "mapName": "Nama peta",
-        "createMapFailed": "Peta tidak dapat dibuat. Silakan coba lagi.",
-        "mapNotSelected": "Pilih peta sebelum menyimpan perubahan.",
-        "importAlliances": "Impor aliansi",
-        "importAlliancesTitle": "Impor aliansi",
-        "importAlliancesDescription": "Pilih peta, lalu pilih aliansi yang akan diimpor.",
-        "importAlliancesSourceMap": "Peta Anda",
-        "importAlliancesChooseMap": "Pilih peta",
-        "importAlliancesChooseMapHint": "Pilih salah satu peta Anda untuk melihat aliansinya.",
-        "importAlliancesLoading": "Memuat aliansi…",
-        "importAlliancesLoadFailed": "Aliansi dari peta itu tidak dapat dimuat.",
-        "importAlliancesNoSourceMaps": "Tidak ada peta lain untuk diimpor.",
-        "importAlliancesEmpty": "Peta ini tidak berisi aliansi.",
-        "importAlliancesListLabel": "Aliansi yang akan diimpor",
-        "importAlliancesCapacity": "Anda dapat menambah hingga {{count}} aliansi lagi.",
-        "importAlliancesAlreadyExists": "Sudah ada di peta ini",
-        "importAlliancesButton": "Impor pilihan ({{count}})",
-        "importAlliancesSuccess": "Impor selesai: {{count}} {{unit}} ditambahkan.",
-        "importAlliancesFailed": "Aliansi tidak dapat diimpor.",
-        "importAlliancesPartialFailed": "Mengimpor {{imported}} dari {{total}} aliansi. Sisanya tidak ditambahkan: {{error}}",
-        "mapSyncDeviceHeading": "Peta di perangkat ini",
-        "mapSyncDeviceBadge": "Perangkat ini",
-        "mapSyncDeviceTitle": "Peta tersimpan lokal",
-        "mapSyncDeviceDescription": "Perubahan disimpan di browser/perangkat ini.",
-        "mapSyncDeviceConsequence": "Versi ini akan mengganti peta tersimpan di akun Anda.",
-        "mapSyncKeepDevice": "Pertahankan peta perangkat",
-        "mapSyncAccountHeading": "Peta akun",
-        "mapSyncAccountBadge": "Tersimpan di cloud",
-        "mapSyncAccountTitle": "Peta tersimpan akun Anda",
-        "mapSyncAccountDescription": "Tersedia di semua perangkat Anda.",
-        "mapSyncAccountConsequence": "Versi ini akan membuang peta yang tersimpan di perangkat ini.",
-        "mapSyncKeepAccount": "Pertahankan peta akun",
-        "mapSyncDiscardWarning": "Versi yang tidak dipilih akan dihapus permanen.",
-        "mapSyncBeforeCreate": "Selesaikan sinkronisasi sebelum membuat peta lain.",
-        "shareLinkExplanation": "Siapa pun dengan tautan ini dapat melihat peta Anda.",
-        "sharePasswordPrompt": "Tambahkan kata sandi?",
-        "sharePasswordYes": "Ya",
-        "sharePasswordNo": "Tidak",
-        "sharePasswordLabel": "Kata sandi peta",
-        "sharePasswordPlaceholder": "Masukkan kata sandi",
-        "sharePasswordRequirements": "Gunakan 4–32 karakter.",
-        "sharePasswordSave": "Tetapkan kata sandi",
-        "sharePasswordSet": "Dilindungi kata sandi",
-        "sharePasswordNotSet": "Tanpa kata sandi",
-        "sharePasswordSaveFailed": "Kata sandi peta tidak dapat disimpan.",
-        "sharePasswordRemoveFailed": "Kata sandi peta tidak dapat dihapus.",
-        "sharePasswordAdd": "Tambahkan kata sandi",
-        "sharePasswordChange": "Ubah kata sandi",
-        "sharePasswordCancel": "Batalkan perubahan",
-        "sharePasswordUpdate": "Perbarui kata sandi",
-        "sharePasswordRemove": "Hapus kata sandi",
-        "sharePasswordRemoveTitle": "Hapus perlindungan kata sandi?",
-        "sharePasswordRemoveDescription": "Siapa pun dengan tautan dapat melihat peta tanpa kata sandi.",
-        "sharePasswordRemoveConfirm": "Hapus kata sandi",
-        "editShareUrl": "EDIT TAUTAN",
-        "cancelShareUrlEdit": "KEMBALI KE TAUTAN",
-        "confirmShareUrl": "Simpan tautan",
-        "shareSlugChecking": "Memeriksa ketersediaan…",
-        "shareSlugTaken": "URL ini sudah digunakan. Coba yang lain.",
-        "shareSlugInvalid": "Gunakan 3–30 huruf kecil atau angka, dengan tanda hubung tunggal di tengah.",
-        "shareSlugNetworkError": "Ketersediaan tidak dapat diperiksa.",
-        "shareSlugSaveError": "URL tidak dapat disimpan.",
-        "sharedMapPasswordTitle": "Peta ini dilindungi kata sandi",
-        "sharedMapPasswordDescription": "Masukkan kata sandi dari pemilik peta.",
-        "sharedMapUnlock": "Buka peta",
-        "sharedMapPasswordIncorrect": "Kata sandi salah.",
-        "sharedMapUnlockFailed": "Peta tidak dapat dibuka.",
-        "accountSettings": "Pengaturan akun",
-        "signedIn": "Sudah masuk",
-        "changeAvatar": "Ubah avatar",
-        "avatarChangeHelper": "Ganti pilihan sampai menemukan yang disukai. Perubahan baru berlaku setelah disimpan.",
-        "accountAvatar": "Avatar profil",
-        "saveAvatar": "Simpan avatar",
-        "avatarSaved": "Avatar diperbarui.",
-        "changePassword": "Ubah kata sandi",
-        "changePasswordDescription": "Masukkan kata sandi saat ini untuk memastikan identitas Anda. Anda tetap masuk.",
-        "currentPassword": "Kata sandi saat ini",
-        "currentPasswordRequired": "Masukkan kata sandi saat ini.",
-        "newPassword": "Kata sandi baru",
-        "newPasswordHint": "Minimal 8 karakter",
-        "newPasswordLengthError": "Gunakan 8 hingga 128 karakter.",
-        "confirmNewPassword": "Konfirmasi kata sandi baru",
-        "confirmPasswordRequired": "Konfirmasikan kata sandi baru.",
-        "updatePassword": "Perbarui kata sandi",
-        "currentPasswordIncorrect": "Kata sandi saat ini salah.",
-        "passwordsDoNotMatch": "Kata sandi baru tidak cocok.",
-        "passwordChanged": "Kata sandi Anda telah diperbarui.",
-        "staySignedIn": "Tetap masuk",
-        "signOutDescription": "Anda harus masuk lagi untuk mengedit peta.",
-        "modeManager": {
-            "editorDescription": "Pilih nama, pola visual, dan rentang tanggal opsional.",
-            "availablePatterns": "Pola representasi peta yang tersedia",
-            "previousPatterns": "Gulir ke pola sebelumnya",
-            "nextPatterns": "Gulir ke pola berikutnya",
-            "dateRange": "{{start}} hingga {{end}}",
-            "dateRangePicker": "Rentang tanggal (opsional)",
-            "chooseDateRange": "Pilih tanggal",
-            "clearDateRange": "Hapus rentang tanggal",
-            "addMode": "Tambah mode",
-            "editMode": "Edit tahap",
-            "name": "Nama mode",
-            "nameHint": "Gunakan 1 hingga 16 karakter.",
-            "nameLengthError": "Nama mode harus terdiri dari 1 hingga 16 karakter.",
-            "duplicateNameError": "Setiap mode peta harus memiliki nama unik.",
-            "reservedNameError": "Both dan Compare adalah nama khusus.",
-            "duplicatePatternError": "Setiap mode peta harus menggunakan pola berbeda.",
-            "dateRangeError": "Tanggal akhir harus sama dengan atau setelah tanggal mulai.",
-            "pattern": "Pola representasi",
-            "patternOption": "{{name}} (Pola {{number}})",
-            "patternNames": {
-                "pattern-01": "Solid",
-                "pattern-02": "Garis diagonal",
-                "pattern-03": "Garis horizontal",
-                "pattern-04": "Garis vertikal",
-                "pattern-05": "Arsir silang",
-                "pattern-06": "Titik",
-                "pattern-07": "Garis diagonal terbalik",
-                "pattern-08": "Papan catur",
-                "pattern-09": "Garis horizontal putus-putus",
-                "pattern-10": "Garis vertikal putus-putus"
-            },
-            "saveMode": "Simpan mode",
-            "saveFailed": "Mode peta gagal disimpan.",
-            "deleteWarningTitle": "Area berbahaya",
-            "deleteWarning": "Menghapus tahap ini akan menghilangkannya dari peta beserta penugasannya.",
-            "deleteConfirmTitle": "Hapus {{name}}?",
-            "deleteConfirm": "Tahap ini memiliki {{count}} penugasan. Penghapusan akan menghapus tahap dan penugasannya.",
-            "deleteFailed": "Tahap peta gagal dihapus.",
-            "orderFailed": "Urutan mode peta gagal disimpan.",
-            "deleting": "Menghapus…",
-            "actionUnavailable": "Perubahan mode peta tidak tersedia.",
-            "unsavedAssignmentsError": "Simpan penugasan tertunda mode ini sebelum menghapusnya.",
-            "modeUnavailable": "Tahap peta yang dipilih sudah tidak tersedia."
-        },
-        "stageControl": {
-            "mapStages": "Tahap peta",
-            "compare": "Bandingkan",
-            "compareLegend": "Legenda perbandingan",
-            "includedInCompare": "Disertakan dalam perbandingan.",
-            "initialPattern": "Pola tahap Awal",
-            "finalPattern": "Pola tahap Akhir",
-            "editStage": "Edit tahap",
-            "dragToReorder": "Seret {{name}} untuk mengurutkan ulang",
-            "addStage": "Tambah tahap",
-            "noPatterns": "Tidak ada pola yang tersedia.",
-            "limitReached": "Batas 10 tahap telah tercapai.",
-            "reorderComplete": "Urutan tahap diperbarui.",
-            "reorderAnnouncement": "{{name}} dipindahkan ke posisi {{position}} dari {{count}}.",
-            "reorderFailed": "Urutan tahap gagal disimpan.",
-            "deleteAssignments": "Hapus {{name}}? {{count}} penugasannya akan dihapus permanen.",
-            "delete": "Hapus tahap",
-            "deleted": "{{name}} dihapus.",
-            "undo": "Urungkan",
-            "deleteFailed": "Tahap gagal dihapus."
-        },
-        "mapLookupTitle": "Temukan peta bersama",
-        "mapLookupDescription": "Masukkan ID peta, ID berbagi, atau slug untuk melihat peta bersama.",
-        "mapLookupLabel": "ID peta, ID berbagi, atau slug",
-        "mapLookupPlaceholder": "Masukkan referensi peta",
-        "mapLookupSubmit": "Lihat peta",
-        "deleteMap": "Hapus peta",
-        "deleteMapConfirmTitle": "Hapus {{name}}?",
-        "deleteMapConfirmDescription": "Ini akan menghapus peta beserta semua penugasannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
-        "deleteMapFailed": "Peta tidak dapat dihapus. Silakan coba lagi.",
-        "mapImportSuccess": "Impor peta berhasil diselesaikan.",
-        "mapExportSuccess": "Ekspor peta berhasil diunduh.",
-        "renameMap": "Ganti nama peta",
-        "renameMapFailed": "Nama peta tidak dapat diubah. Silakan coba lagi.",
-        "resetAssignments": "Reset penugasan",
-        "resetAssignmentsTitle": "Reset semua penugasan?",
-        "resetAssignmentsDescription": "Ini akan menghapus semua penugasan wilayah dari peta. Pengaturan aliansi dan tata letak peta tetap ada.",
-        "mapTransfer": "Pemindahan peta",
-        "importMap": "Impor file peta",
-        "exportMap": "Ekspor file peta",
-        "signInRequiredToShare": "Masuk untuk berbagi peta ini."
     }
 }

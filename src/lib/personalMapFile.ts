@@ -179,3 +179,16 @@ export function getPersonalMapExportFilename(
   ].join('-');
   return `${safeName || 'map'}_${timestamp}.json`;
 }
+
+export function getPersonalMapImageExportFilename(
+  mapName: string | undefined,
+  defaultMapName: string = 'Map',
+): string {
+  const safeName = (mapName?.trim() || defaultMapName)
+    .normalize('NFKC')
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 60);
+  return `${safeName || 'Map'}.png`;
+}

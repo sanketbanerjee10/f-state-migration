@@ -9,6 +9,7 @@
             "copy": "Copier",
             "copied": "Copié !",
             "edit": "Modifier",
+            "save": "Enregistrer",
             "retry": "Réessayer",
             "remove": "Supprimer",
             "saving": "Enregistrement…",
@@ -18,13 +19,16 @@
             "submitApplication": "Envoyer la demande",
             "closeDialog": "Fermer la boîte de dialogue",
             "startNew": "Créer une nouvelle demande",
+            "loading": "Chargement",
             "pending": "Mettre en attente",
             "approve": "Approuver",
             "reject": "Rejeter",
             "approved": "✓ Approuvée",
-            "rejected": "✕ Rejetée",
-            "save": "Enregistrer",
-            "loading": "Chargement"
+            "rejected": "✕ Rejetée"
+        },
+        "confirmations": {
+            "signOutTitle": "Se déconnecter ?",
+            "signOutDescription": "Voulez-vous vraiment vous déconnecter ?"
         },
         "status": {
             "loading": "Chargement",
@@ -65,13 +69,521 @@
             "applications": "Demandes",
             "applicationsDashboard": "Tableau de bord des demandes",
             "backToApplication": "Retour à la demande"
+        }
+    },
+    "personalMap": {
+        "title": "Carte du jeu",
+        "defaultMapName": "Ma carte",
+        "selectMap": "Sélectionner une carte",
+        "noMaps": "Aucune carte",
+        "createMap": "Créer une carte",
+        "createMapTitle": "Créer une carte",
+        "createMapDescription": "Créez une autre carte dans votre compte. Chaque carte possède ses alliances et affectations.",
+        "deleteMap": "Supprimer la carte",
+        "deleteMapConfirmTitle": "Supprimer {{name}} ?",
+        "deleteMapConfirmDescription": "Cette action supprimera définitivement cette carte et toutes ses affectations. Elle est irréversible.",
+        "deleteMapFailed": "Impossible de supprimer la carte. Réessaie.",
+        "accountSettings": "Paramètres du compte",
+        "signedIn": "Connecté",
+        "changeAvatar": "Changer l’avatar",
+        "avatarChangeHelper": "Faites défiler les options jusqu’à trouver celle qui vous plaît. Rien ne change avant l’enregistrement.",
+        "accountAvatar": "Avatar du profil",
+        "saveAvatar": "Enregistrer l’avatar",
+        "avatarSaved": "Avatar mis à jour.",
+        "changePassword": "Changer le mot de passe",
+        "changePasswordDescription": "Saisissez votre mot de passe actuel pour confirmer votre identité. Vous resterez connecté.",
+        "currentPassword": "Mot de passe actuel",
+        "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+        "newPassword": "Nouveau mot de passe",
+        "newPasswordHint": "8 caractères minimum",
+        "newPasswordLengthError": "Utilisez de 8 à 128 caractères.",
+        "confirmNewPassword": "Confirmer le nouveau mot de passe",
+        "confirmPasswordRequired": "Confirmez votre nouveau mot de passe.",
+        "updatePassword": "Mettre à jour le mot de passe",
+        "currentPasswordIncorrect": "Votre mot de passe actuel est incorrect.",
+        "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas.",
+        "passwordChanged": "Votre mot de passe a été mis à jour.",
+        "staySignedIn": "Rester connecté",
+        "signOutDescription": "Vous devrez vous reconnecter pour modifier votre carte.",
+        "mapName": "Nom de la carte",
+        "renameMap": "Renommer la carte",
+        "resetAssignments": "Réinitialiser les affectations",
+        "resetAssignmentsTitle": "Réinitialiser toutes les affectations ?",
+        "resetAssignmentsDescription": "Toutes les affectations de régions de cette carte seront supprimées. Les paramètres des alliances et la disposition resteront inchangés.",
+        "renameMapFailed": "Impossible de renommer la carte. Réessaie.",
+        "createMapFailed": "Impossible de créer la carte. Réessayez.",
+        "mapNotSelected": "Sélectionnez une carte avant d’enregistrer.",
+        "signInTitle": "Connectez-vous à votre compte de carte",
+        "signInRequiredToShare": "Connecte-toi pour partager cette carte.",
+        "mapAccountTitle": "Associer le compte",
+        "sessionCheckFailed": "La session de votre compte n'a pas pu être vérifiée. Veuillez réessayer.",
+        "allianceName": "Nom de l’alliance",
+        "allianceNameOptional": "Nom de l’alliance (facultatif)",
+        "allianceTag": "Tag d’alliance",
+        "allianceColor": "Couleur de l’alliance",
+        "chooseColor": "Choisir la couleur de l'alliance",
+        "customColor": "Couleur hexadécimale personnalisée",
+        "randomizeColor": "Attribuer une couleur aléatoire à l’alliance",
+        "addAlliance": "Ajouter une alliance",
+        "save": "Enregistrer",
+        "alreadySaved": "Votre carte est déjà enregistrée.",
+        "autoSavingMap": "Enregistrement automatique de la carte…",
+        "allianceLimit": "Une carte peut comporter au maximum 10 alliances.",
+        "emptyAlliancePrompt": "Ajoutez une alliance pour commencer.",
+        "playModes": "Lire les modes",
+        "pauseModePlayback": "Mettre la lecture en pause",
+        "resumeModePlayback": "Reprendre la lecture",
+        "modeManager": {
+            "editorDescription": "Choisissez un nom, un motif visuel et, en option, une plage de dates.",
+            "availablePatterns": "Motifs de représentation disponibles",
+            "previousPatterns": "Faire défiler vers les motifs précédents",
+            "nextPatterns": "Faire défiler vers les motifs suivants",
+            "dateRange": "{{start}} à {{end}}",
+            "dateRangePicker": "Plage de dates (facultatif)",
+            "chooseDateRange": "Choisir les dates",
+            "clearDateRange": "Effacer la plage de dates",
+            "addMode": "Ajouter un mode",
+            "editMode": "Modifier l’étape",
+            "name": "Nom du mode",
+            "nameHint": "Utilisez de 1 à 16 caractères.",
+            "nameLengthError": "Les noms de mode doivent contenir de 1 à 16 caractères.",
+            "duplicateNameError": "Chaque mode de carte doit avoir un nom unique.",
+            "reservedNameError": "Both et Compare sont des noms réservés.",
+            "duplicatePatternError": "Chaque mode de carte doit utiliser un motif différent.",
+            "dateRangeError": "La date de fin doit être égale ou postérieure à la date de début.",
+            "pattern": "Motif de représentation",
+            "patternOption": "{{name}} (motif {{number}})",
+            "patternNames": {
+                "pattern-01": "Uni",
+                "pattern-02": "Lignes diagonales",
+                "pattern-03": "Lignes horizontales",
+                "pattern-04": "Lignes verticales",
+                "pattern-05": "Hachures croisées",
+                "pattern-06": "Points",
+                "pattern-07": "Lignes diagonales inversées",
+                "pattern-08": "Damier",
+                "pattern-09": "Lignes horizontales en pointillés",
+                "pattern-10": "Lignes verticales en pointillés"
+            },
+            "saveMode": "Enregistrer le mode",
+            "saveFailed": "Impossible d’enregistrer le mode de carte.",
+            "deleteWarningTitle": "Zone de danger",
+            "deleteWarning": "La suppression retire cette étape de la carte et supprime ses affectations.",
+            "deleteConfirmTitle": "Supprimer {{name}} ?",
+            "deleteConfirm": "Cette étape comporte {{count}} affectations. Sa suppression retirera l’étape et ces affectations.",
+            "deleteFailed": "Impossible de supprimer l’étape de la carte.",
+            "orderFailed": "Impossible d’enregistrer l’ordre des modes.",
+            "deleting": "Suppression…",
+            "actionUnavailable": "Les modifications du mode de carte sont indisponibles.",
+            "unsavedAssignmentsError": "Enregistrez les affectations en attente de ce mode avant de le supprimer.",
+            "modeUnavailable": "L’étape sélectionnée n’est plus disponible."
         },
-        "confirmations": {
-            "signOutDescription": "Voulez-vous vraiment vous déconnecter ?",
-            "signOutTitle": "Se déconnecter ?"
+        "stageControl": {
+            "mapStages": "Étapes de la carte",
+            "compare": "Comparer",
+            "compareLegend": "Légende de comparaison",
+            "includedInCompare": "Inclus dans la comparaison.",
+            "initialPattern": "Motif de l’étape initiale",
+            "finalPattern": "Motif de l’étape finale",
+            "editStage": "Modifier l’étape",
+            "dragToReorder": "Faire glisser {{name}} pour réorganiser",
+            "addStage": "Ajouter une étape",
+            "noPatterns": "Aucun motif disponible.",
+            "limitReached": "Vous avez atteint la limite de 10 étapes.",
+            "reorderComplete": "Ordre des étapes mis à jour.",
+            "reorderAnnouncement": "{{name}} déplacé à la position {{position}} sur {{count}}.",
+            "reorderFailed": "Impossible d’enregistrer l’ordre des étapes.",
+            "deleteAssignments": "Supprimer {{name}} ? Ses {{count}} affectations seront supprimées définitivement.",
+            "delete": "Supprimer l’étape",
+            "deleted": "{{name}} supprimé.",
+            "undo": "Annuler",
+            "deleteFailed": "Impossible de supprimer l’étape."
+        },
+        "editAlliance": "Modifier {{name}}",
+        "addAllianceTitle": "Ajouter une alliance",
+        "editAllianceTitle": "Modifier l’alliance",
+        "allianceEditDescription": "Choisissez le nom de l’alliance et la couleur de la carte.",
+        "allianceAddDescription": "Saisissez un tag obligatoire, choisissez une couleur et ajoutez éventuellement un nom.",
+        "importAlliances": "Importer des alliances",
+        "importAlliancesTitle": "Importer une alliance",
+        "importAlliancesDescription": "Choisissez une carte, puis les alliances à importer.",
+        "importAlliancesSourceMap": "Vos cartes",
+        "importAlliancesChooseMap": "Choisir une carte",
+        "importAlliancesChooseMapHint": "Sélectionnez une carte pour voir ses alliances.",
+        "importAlliancesLoading": "Chargement des alliances…",
+        "importAlliancesLoadFailed": "Impossible de charger les alliances de cette carte.",
+        "importAlliancesNoSourceMaps": "Aucune autre carte depuis laquelle importer.",
+        "importAlliancesEmpty": "Cette carte ne contient aucune alliance.",
+        "importAlliancesListLabel": "Alliances à importer",
+        "importAlliancesCapacity": "Vous pouvez ajouter jusqu’à {{count}} alliances.",
+        "importAlliancesAlreadyExists": "Déjà sur cette carte",
+        "importAlliancesButton": "Importer la sélection ({{count}})",
+        "importAlliancesSuccess": "Import terminé : {{count}} {{unit}} ajoutée(s).",
+        "importAlliancesFailed": "Impossible d’importer l’alliance.",
+        "importAlliancesPartialFailed": "{{imported}} alliances sur {{total}} importées. Les autres n’ont pas été ajoutées : {{error}}",
+        "deleteAllianceWarningTitle": "Zone dangereuse",
+        "deleteAllianceWarning": "La suppression de cette alliance la retire de la carte et annule l’attribution de ses régions.",
+        "deleteAllianceConfirmTitle": "Supprimer {{name}} ?",
+        "deleteAllianceConfirm": "Cette alliance est affectée à {{regionCount}} régions. Sa suppression entraînera d’abord sa désaffectation de ces régions, puis la suppression de l’alliance.",
+        "deleteAllianceUnassignFailed": "Les régions de l’alliance n’ont pas pu être désaffectées. Résolvez l’erreur d’enregistrement de la carte et réessayez.",
+        "saveUnavailable": "L'enregistrement de la carte n'est pas disponible. Vos modifications sont toujours sur cette page.",
+        "autoSaveFailed": "La carte n’a pas pu être enregistrée. Vos modifications sont toujours disponibles pour un nouvel essai.",
+        "allianceSaveUnavailable": "Les modifications apportées à l’alliance ne sont pas disponibles.",
+        "allianceSaveFailed": "L’alliance n’a pas pu être enregistrée.",
+        "allianceDeleteFailed": "L’alliance n’a pas pu être supprimée.",
+        "cloudLoadFailed": "La carte de votre compte n’a pas pu être chargée. Votre brouillon local est toujours disponible.",
+        "mapSyncConflictTitle": "Choisissez la carte à conserver",
+        "mapSyncConflictDescription": "Une carte est enregistrée sur cet appareil et une autre sur votre compte. Choisissez la carte du compte pour supprimer la carte de cet appareil, ou appliquez la carte de cet appareil pour remplacer la carte du compte.",
+        "mapSyncDeviceHeading": "Carte sur cet appareil",
+        "mapSyncDeviceBadge": "Cet appareil",
+        "mapSyncDeviceTitle": "Votre carte locale",
+        "mapSyncDeviceDescription": "Modifications enregistrées dans ce navigateur/appareil.",
+        "mapSyncDeviceConsequence": "Cette version remplacera la carte enregistrée dans votre compte.",
+        "mapSyncKeepDevice": "Conserver la carte de l’appareil",
+        "mapSyncAccountHeading": "Carte du compte",
+        "mapSyncAccountBadge": "Enregistrée dans le cloud",
+        "mapSyncAccountTitle": "Carte enregistrée du compte",
+        "mapSyncAccountDescription": "Disponible sur tous vos appareils.",
+        "mapSyncAccountConsequence": "Cette version supprimera la carte enregistrée sur cet appareil.",
+        "mapSyncKeepAccount": "Conserver la carte du compte",
+        "mapSyncDiscardWarning": "La version non conservée sera supprimée définitivement.",
+        "mapSyncingTitle": "Enregistrement de votre carte locale sur votre compte",
+        "mapSyncingDescription": "Vos données cartographiques sont en cours de synchronisation. Laissez cette page ouverte jusqu’à la fin de la synchronisation.",
+        "mapSyncFailedTitle": "La synchronisation de la carte n'est pas terminée",
+        "mapSyncFailedDescription": "Votre carte locale est toujours enregistrée sur cet appareil. Essayez de synchroniser à nouveau.",
+        "mapSyncPending": "Résolvez la synchronisation de la carte locale et de la carte du compte avant de préparer un lien de partage.",
+        "mapSyncBeforeCreate": "Résolvez la synchronisation avant de créer une autre carte.",
+        "retryMapSync": "Réessayer la synchronisation",
+        "accountWelcomeCopy": "Modifiez et enregistrez une carte sur cet appareil sans compte. Connectez-vous lorsque vous souhaitez la partager.",
+        "createAccountTitle": "Créez votre compte de carte",
+        "accountUsernameHint": "Utilisez 3 à 32 lettres, chiffres, traits de soulignement ou traits d'union.",
+        "checkingAccount": "Vérification du compte",
+        "share": "Partager",
+        "shareTitle": "Partager votre carte",
+        "mapTransfer": "Transfert de carte",
+        "importMap": "Importer un fichier de carte",
+        "exportMap": "Exporter un fichier de carte",
+        "mapImportSuccess": "Importation de la carte terminée avec succès.",
+        "mapExportSuccess": "L’exportation de la carte a été téléchargée avec succès.",
+        "or": "OU",
+        "shareLink": "Lien de partage de la carte",
+        "shareLinkExplanation": "Toute personne disposant de ce lien peut voir votre carte.",
+        "sharePasswordPrompt": "Ajouter un mot de passe ?",
+        "sharePasswordYes": "Oui",
+        "sharePasswordNo": "Non",
+        "sharePasswordLabel": "Mot de passe de la carte",
+        "sharePasswordPlaceholder": "Saisissez un mot de passe",
+        "sharePasswordRequirements": "Utilisez 4 à 32 caractères.",
+        "sharePasswordSave": "Définir le mot de passe",
+        "sharePasswordSet": "Protégée par mot de passe",
+        "sharePasswordNotSet": "Sans mot de passe",
+        "sharePasswordSaveFailed": "Impossible d’enregistrer le mot de passe.",
+        "sharePasswordRemoveFailed": "Impossible de supprimer le mot de passe.",
+        "sharePasswordAdd": "Ajouter un mot de passe",
+        "sharePasswordChange": "Changer le mot de passe",
+        "sharePasswordCancel": "Annuler la modification",
+        "sharePasswordUpdate": "Mettre à jour",
+        "sharePasswordRemove": "Supprimer le mot de passe",
+        "sharePasswordRemoveTitle": "Supprimer la protection ?",
+        "sharePasswordRemoveDescription": "Toute personne ayant le lien pourra voir la carte sans mot de passe.",
+        "sharePasswordRemoveConfirm": "Supprimer le mot de passe",
+        "copyLink": "Copier le lien",
+        "editShareUrl": "MODIFIER LE LIEN",
+        "cancelShareUrlEdit": "RETOUR AU LIEN",
+        "confirmShareUrl": "Enregistrer le lien",
+        "shareSlugChecking": "Vérification…",
+        "shareSlugTaken": "Ce lien est déjà utilisé. Essayez-en un autre.",
+        "shareSlugInvalid": "Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes.",
+        "shareSlugNetworkError": "Impossible de vérifier la disponibilité.",
+        "shareSlugSaveError": "Impossible d’enregistrer ce lien.",
+        "copyFailed": "Impossible de copier le lien de partage. Sélectionnez-le et copiez-le manuellement.",
+        "shareFailed": "Le lien de partage n'a pas pu être mis à jour. Votre carte est toujours enregistrée dans votre compte.",
+        "sharedMapTitle": "Carte partagée",
+        "mapLookupTitle": "Trouver une carte partagée",
+        "mapLookupDescription": "Saisissez l’ID d’une carte, de partage ou son slug pour afficher une carte partagée.",
+        "mapLookupLabel": "ID de carte, de partage ou slug",
+        "mapLookupPlaceholder": "Saisissez la référence de la carte",
+        "mapLookupSubmit": "Afficher la carte",
+        "sharedMapPasswordTitle": "Cette carte est protégée",
+        "sharedMapPasswordDescription": "Saisissez le mot de passe donné par le propriétaire.",
+        "sharedMapUnlock": "Déverrouiller",
+        "sharedMapPasswordIncorrect": "Mot de passe incorrect.",
+        "sharedMapUnlockFailed": "Impossible de déverrouiller la carte.",
+        "sharedMapNotFoundTitle": "Ce lien vers la carte n'est pas disponible",
+        "sharedMapNotFoundDescription": "Le lien peut être invalide, expiré ou révoqué.",
+        "sharedMapUnavailableStatus": "Lien de partage indisponible",
+        "sharedMapUnavailableCaption": "Aucune carte trouvée à ce lien",
+        "validation": {
+            "required_tag": "Saisissez un tag pour chaque alliance.",
+            "too_long_tag": "Les tags d'alliance doivent comporter 4 caractères ou moins.",
+            "required": "Saisissez un nom pour chaque alliance.",
+            "too_long": "Les noms d'alliance doivent comporter 12 caractères ou moins.",
+            "invalid_color": "Choisissez une couleur d’alliance valide.",
+            "duplicate_name": "Les noms d'alliance doivent être uniques.",
+            "duplicate_tag": "Les tags d'alliance doivent être uniques.",
+            "minimum": "Ajoutez au moins une alliance.",
+            "maximum": "Une carte peut comporter au maximum 10 alliances."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "Aide sur la carte",
+            "tooltip": "Découvrir les fonctions de la carte"
+        },
+        "picker": {
+            "title": "De quoi avez-vous besoin ?",
+            "description": "Choisissez une fonction pour un tutoriel rapide ou suivez la visite complète de la carte.",
+            "featuredLabel": "GUIDE COMPLET",
+            "startTour": "Commencer la visite",
+            "categories": {
+                "mapBasics": "Bases de la carte",
+                "alliances": "Alliances",
+                "regionManagement": "Gestion des régions",
+                "sharingExport": "Partage et export"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "Visite complète de la carte",
+                "description": "Découvrez la carte et ses principales fonctions."
+            },
+            "navigate": {
+                "title": "Se déplacer sur la carte",
+                "description": "Apprenez à déplacer et zoomer sur la carte."
+            },
+            "stageSelector": {
+                "title": "Comprendre le sélecteur d’étape",
+                "description": "Découvrez ce qu’affiche chaque étape et le fonctionnement de la comparaison Initiale/Finale."
+            },
+            "mapManagement": {
+                "title": "Changer ou créer une carte",
+                "description": "Choisissez une carte de votre compte ou créez-en une autre."
+            },
+            "alliances": {
+                "title": "Voir les régions d'une alliance",
+                "description": "Choisissez une alliance pour afficher ses régions et son résumé."
+            },
+            "importAlliances": {
+                "title": "Importer des alliances",
+                "description": "Copiez des alliances sélectionnées depuis une autre carte.",
+                "unavailable": "Créez d’abord une autre carte pour importer ses alliances."
+            },
+            "addAlliance": {
+                "title": "Ajouter une alliance",
+                "description": "Apprenez à ajouter une alliance.",
+                "unavailable": "Vous avez atteint la limite d'alliances."
+            },
+            "assign": {
+                "title": "Attribuer une région",
+                "description": "Choisissez une alliance pour une région de la carte.",
+                "unavailable": "Ajoutez d'abord une alliance pour attribuer une région."
+            },
+            "unassigned": {
+                "title": "Trouver les régions sans alliance",
+                "description": "Repérez les régions sans alliance grâce au résumé par niveau."
+            },
+            "saveShare": {
+                "title": "Enregistrer, télécharger ou partager",
+                "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien."
+            }
+        },
+        "prompt": {
+            "title": "Faire une visite rapide ?",
+            "body": "Apprenez à consulter la carte, attribuer des régions aux alliances et enregistrer ou partager votre plan. Cela prend environ une minute.",
+            "start": "Commencer la visite",
+            "skip": "Ignorer la visite"
+        },
+        "controls": {
+            "next": "Suivant",
+            "back": "Retour",
+            "skipTour": "Ignorer la visite",
+            "skipStep": "Ignorer cette étape",
+            "finish": "Terminer",
+            "progress": "{{current}} sur {{total}}",
+            "stepAnnouncement": "Étape {{current}} sur {{total}} : {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Préparez votre carte des alliances",
+                "body": "Les régions et les villes figurent déjà sur la carte. Apprenez à ajouter des alliances, attribuer des régions, comparer Initial et Final, puis enregistrer ou partager votre plan."
+            },
+            "navigate": {
+                "title": "Se déplacer sur la carte",
+                "bodyDesktop": "Faites glisser une zone vide pour déplacer la carte. Utilisez la molette pour zoomer ou réglez précisément le zoom de {{min}} % à {{max}} %. Survolez la carte pour voir les coordonnées.",
+                "bodyTouch": "Faites glisser une zone vide pour déplacer la carte. Pincez avec deux doigts pour zoomer ou réglez le zoom de {{min}} % à {{max}} %."
+            },
+            "stageList": {
+                "title": "Étapes de cette carte",
+                "bodyDesktop": "Les onglets présentent dans l’ordre les étapes d’affectation enregistrées. Initiale et Finale sont les étapes extrêmes ; celles nommées entre elles sont personnalisées. Sélectionnez un onglet pour afficher les affectations enregistrées de cette étape.",
+                "bodyMobile": "Touchez le nom de l’étape actuelle en haut de la carte pour ouvrir la liste. Initiale et Finale sont les étapes extrêmes ; les étapes nommées entre elles sont personnalisées. Sélectionnez une étape pour afficher ses affectations enregistrées."
+            },
+            "stageDetails": {
+                "title": "Noms et détails des étapes",
+                "bodyDesktop": "Chaque étape possède un repère de motif pour la distinguer. Si une étape sélectionnée comporte des dates, sa plage apparaît sous son nom. Si les commandes de modification sont disponibles, le crayon modifie l’étape sélectionnée et le glisser-déposer réordonne les étapes personnalisées.",
+                "bodyMobile": "Chaque ligne indique le nom et le repère de motif ; la plage de dates s’affiche aussi pour l’étape sélectionnée si elle est définie. Si disponibles, le crayon modifie l’étape et le glisser-déposer réordonne les étapes personnalisées."
+            },
+            "stageCompare": {
+                "title": "Comparer Initiale et Finale",
+                "bodyDesktop": "Comparer affiche ensemble les affectations Initiale et Finale : les rayures indiquent Initiale et les aplats Finale. Les étapes personnalisées sont exclues. Désactivez Comparer pour revenir à l’étape sélectionnée.",
+                "bodyMobile": "Ouvrez le sélecteur d’étape pour trouver Comparer. Il affiche Initiale et Finale ensemble : rayures pour Initiale, aplats pour Finale. Les étapes personnalisées sont exclues. Désactivez la comparaison pour revenir à l’étape sélectionnée."
+            },
+            "stageAdd": {
+                "title": "Ajouter une étape",
+                "bodyDesktop": "Sélectionnez + à la fin de la barre des étapes. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et, en option, une plage de dates ; la fin doit être égale ou postérieure au début. Choisissez Ajouter un mode pour créer l’étape ou Annuler pour garder la carte inchangée. + est désactivé à 10 étapes ou s’il ne reste aucun motif. Ce guide n’ouvrira ni ne soumettra le formulaire.",
+                "bodyMobile": "Ouvrez la liste depuis le nom de l’étape actuelle, puis touchez Ajouter une étape. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et une plage facultative ; la date de fin ne peut précéder le début. Choisissez Ajouter un mode ou Annuler. L’ajout est désactivé à 10 étapes ou sans motif disponible. Ce guide n’ouvrira ni ne soumettra le formulaire."
+            },
+            "mapManagement": {
+                "title": "Vos cartes",
+                "body": "Utilisez le sélecteur pour changer de carte. Sélectionnez Créer une carte pour commencer une carte indépendante avec ses propres alliances et affectations."
+            },
+            "alliances": {
+                "title": "Alliances",
+                "body": "Choisissez une alliance pour mettre ses régions en évidence et consulter le résumé par niveau. Choisissez-la à nouveau pour retirer la mise en évidence. « Plus de détails » affiche toutes ses régions.",
+                "bodyEmpty": "Les alliances ajoutées apparaîtront ici. Choisissez-en une pour mettre ses régions en évidence et afficher le résumé par niveau."
+            },
+            "importAlliances": {
+                "title": "Importer des alliances",
+                "body": "Sélectionnez Importer des alliances, choisissez une carte source, puis les alliances à copier. Celles déjà présentes sont indisponibles. Vous pouvez les décocher avant l’import. Les codes, noms et couleurs sont conservés ; les affectations ne le sont pas."
+            },
+            "assign": {
+                "title": "Attribuer une région",
+                "bodyWaiting": "Une région exemple est mise en évidence. Choisissez n'importe quelle région pour ouvrir le menu d'attribution, ou ignorez cette étape pour ne rien modifier.",
+                "bodyNoAlliances": "Une région exemple est mise en évidence. Choisissez une région pour ouvrir le menu d'attribution. Une alliance est nécessaire. Vous pouvez d'abord revenir à l'étape « Ajouter une alliance ».",
+                "bodyPopup": "Dans la vue « les deux », choisissez d'abord Initial ou Final. Sélectionnez ensuite une alliance ou « Sans alliance » pour retirer l'attribution. La carte sera mise à jour."
+            },
+            "unassigned": {
+                "title": "Trouver les régions sans alliance",
+                "body": "Ces lignes comptent les régions sans alliance par niveau. Choisissez un niveau pour les mettre en évidence, puis choisissez-le à nouveau pour effacer la sélection. Dans la vue « les deux », seules les régions sans alliance dans les deux ensembles sont comptées. En vue Initial ou Final, seul l'ensemble choisi est compté."
+            },
+            "manage": {
+                "title": "Gérer les alliances",
+                "body": "Vous pouvez ajouter jusqu'à {{max}} alliances ici. Chacune nécessite un tag de {{tagMax}} caractères maximum et une couleur. Le nom est facultatif et limité à {{nameMax}} caractères.",
+                "bodyEdit": "Choisissez le crayon pour modifier une alliance.",
+                "bodyDelete": "Supprimer une alliance retire toutes ses attributions dans Initial et Final."
+            },
+            "addAlliance": {
+                "title": "Ajouter une alliance",
+                "body": "Le formulaire d'ajout est ouvert. Suivez le guide, renseignez les champs, puis choisissez « Enregistrer » ou « Annuler ». Le tutoriel ne remplira ni n'enverra le formulaire à votre place."
+            },
+            "saveChanges": {
+                "title": "Enregistrer les changements",
+                "owner": "Les changements sont enregistrés dans votre compte. Sélectionnez Enregistrer.",
+                "guest": "Les changements sont enregistrés automatiquement dans ce navigateur."
+            },
+            "downloadMap": {
+                "title": "Télécharger une carte",
+                "body": "Sélectionnez Télécharger pour exporter la carte en PNG.",
+                "bodyViaShare": "Sur petit écran, ouvrez Partager puis Télécharger."
+            },
+            "shareMap": {
+                "title": "Partager une carte",
+                "guest": "Le partage nécessite un compte et crée une page en lecture seule.",
+                "owner": "Ouvrez Partager puis Modifier le lien pour personnaliser l’adresse. Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes, puis enregistrez une adresse disponible. Les visiteurs peuvent naviguer mais pas modifier."
+            },
+            "restartTutorial": {
+                "title": "Refaire la visite",
+                "body": "Choisissez « Aide » dans l'en-tête, puis un tutoriel ou la visite complète de la carte."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Guide du formulaire d'alliance",
+            "progress": "Guide du formulaire : {{current}} sur {{total}}",
+            "back": "Retour",
+            "next": "Suivant",
+            "done": "Terminé",
+            "steps": {
+                "tag": {
+                    "title": "Choisir un tag court",
+                    "body": "Saisissez le tag de l'alliance. Il est obligatoire et limité à {{tagMax}} caractères."
+                },
+                "name": {
+                    "title": "Nommer l'alliance",
+                    "body": "Le nom de l'alliance est facultatif et limité à {{nameMax}} caractères."
+                },
+                "color": {
+                    "title": "Choisir une couleur",
+                    "body": "Choisissez une couleur pour identifier cette alliance et ses régions sur la carte."
+                },
+                "save": {
+                    "title": "Enregistrer quand vous êtes prêt",
+                    "body": "Choisissez « Enregistrer » pour ajouter l'alliance à la carte. Cette modification est réelle : le tutoriel ne l'enregistrera pas à votre place. Choisissez « Annuler » pour fermer le formulaire sans ajouter l'alliance."
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "CHOISIS TA CARTE",
+            "title": "Que veux-tu planifier ?",
+            "description": "Choisis la carte adaptée à ton projet. Tu peux changer de planificateur à tout moment en revenant ici.",
+            "backHome": "Retour à l’accueil",
+            "caption": "CHOISIS TON ESPACE DE PLANIFICATION",
+            "sectionKicker": "PLANIFICATEURS DE CARTE",
+            "sectionTitle": "Choisis un planificateur",
+            "options": {
+                "city": {
+                    "eyebrow": "CARTE DE VILLE",
+                    "title": "Planificateur de ville",
+                    "description": "Crée et gère une carte de ville, organise les alliances et planifie le territoire ensemble.",
+                    "action": "Ouvrir le planificateur de ville"
+                },
+                "capital": {
+                    "eyebrow": "CARTE CAPITAL / SVS",
+                    "title": "Planificateur Capital/SVS",
+                    "description": "Planifie le territoire Capital ou SVS avec l’éditeur dédié aux événements.",
+                    "action": "Ouvrir le planificateur Capital/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "CARTE DU VOLCAN",
+                    "title": "Planificateur du volcan",
+                    "description": "Planifiez le territoire, les itinéraires et le contrôle allié du volcan.",
+                    "action": "À l’étude",
+                    "editorAction": "Ouvrir l’éditeur du volcan"
+                },
+                "canyonClash": {
+                    "eyebrow": "CARTE CANYON CLASH",
+                    "title": "Canyon Clash",
+                    "description": "Planifiez les itinéraires et territoires Canyon Clash avec votre alliance.",
+                    "action": "À l’étude"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ Carte Canyon Clash :\nActuellement retenue par la paresse",
+                "subtitle": "Le canyon est prêt, mais pas son éditeur de carte.",
+                "message": "La carte Canyon Clash est encore à l’étude. Traduction : elle existe dans l’imagination de Sankeyyy, mais rien n’a encore commencé.",
+                "motivation": "Envie d’accélérer les choses ? Envoyez des fleurs à Sankeyyy ou couvrez-le de compliments. Il se laisse facilement distraire, et apparemment, c’est ainsi que le développement avance ici.",
+                "briberyTitle": "Comment faire avancer les choses ?",
+                "flowersTitle": "Fleurs",
+                "complimentsTitle": "Compliments",
+                "complimentPickerTitle": "Choisissez un compliment pour Sankeyyy",
+                "roll": "Tirer un compliment",
+                "rolling": "Tirage…",
+                "copyCompliment": "Copier ce compliment",
+                "compliments": [
+                    "Sankeyyy, es-tu un héros légendaire ? Tout l’État devient plus fort avec toi.",
+                    "Même les zombies s’arrêtent pour t’admirer.",
+                    "Ton sourire a de meilleures stats qu’un héros au maximum.",
+                    "Tu es la raison pour laquelle tout le monde se reconnecte.",
+                    "Même la Capital paraît moins impressionnante près de toi.",
+                    "Je te donnerais ma dernière caisse de ravitaillement, presque une demande en mariage ici.",
+                    "Ta présence est plus forte qu’un rallye complet.",
+                    "Tu es plus rare qu’une journée calme dans l’État 565.",
+                    "Si le charme était une unité, tu aurais une marche complète.",
+                    "Je suivrais ta marche partout.",
+                    "Sankeyyy, tu es une récompense légendaire.",
+                    "Le serveur est meilleur quand tu es là."
+                ],
+                "profileLabel": "Profil du développeur",
+                "developerName": "Sankeyyy",
+                "stateLabel": "État",
+                "allianceLabel": "Alliance",
+                "rankLabel": "Rang",
+                "rankAside": "Assez important pour avoir l’air occupé.",
+                "disclaimer": "Les compliments peuvent accélérer le développement. Résultat non garanti. Fleurs non remboursables.",
+                "copySuccess": "Message de pot-de-vin copié.",
+                "copyFailed": "Impossible de copier le message."
+            }
+        },
         "welcome": {
             "heroEyebrow": "UN NOUVEAU CHAPITRE COMMENCE ICI",
             "titleLead": "Bienvenue dans l’État",
@@ -101,10 +613,10 @@
                     "action": "Accéder au jeu"
                 },
                 "map": {
-                    "action": "Commencer la planification",
-                    "description": "Créez et explorez des cartes de migration interactives, organisez les alliances et planifiez les territoires.",
                     "eyebrow": "PLANIFIEZ VOTRE CARTE",
-                    "title": "Ouvrir l’éditeur de cartes"
+                    "title": "Ouvrir l’éditeur de cartes",
+                    "description": "Créez et explorez des cartes de migration interactives, organisez les alliances et planifiez les territoires.",
+                    "action": "Commencer la planification"
                 }
             }
         },
@@ -131,25 +643,24 @@
             "signOut": "Se déconnecter",
             "map": {
                 "title": "Carte interactive de l’Alliance",
+                "collapseSidebar": "Réduire la barre latérale de la carte",
+                "expandSidebar": "Développer la barre latérale de la carte",
                 "zoomIn": "Zoom avant",
                 "zoomOut": "Zoom arrière",
+                "downloadImage": "Télécharger la carte au format PNG",
+                "downloadImageSuccess": "L’image de la carte a été téléchargée avec succès.",
+                "downloadImageFailed": "L’image de la carte n’a pas pu être téléchargée.",
+                "shareMap": "Partager la carte",
+                "shareMapDescription": "Copiez ce lien pour partager la vue actuelle de la carte.",
+                "shareLinkCopied": "Lien copié dans le presse-papiers.",
+                "shareLinkCopyFailed": "Impossible de copier le lien. Vous pouvez le sélectionner et le copier manuellement.",
                 "alliances": "Alliances",
                 "regionCount": "Régions {{count}}",
                 "noAssignedRegions": "Aucune région n’est attribuée à cette alliance.",
                 "moreDetail": "Plus de détails →",
+                "finalModeNote": "Seules les régions finales sont affichées ; les bonus utilisent les affectations finales.",
                 "levelCity": "Niv. {{level}} - {{city}}",
-                "zoomPercent": "{{percent}} %",
-                "level": "Niveau",
-                "alliance": "L'alliance",
-                "region": "Région",
-                "unassigned": "Non attribué",
-                "cities": "Villes",
-                "regionName": "Région {{number}}",
-                "loadingSavedMap": "Chargement de la carte enregistrée…",
-                "savedMapLoadFailed": "La carte n'a pas pu être chargée",
-                "savedMapSaveFailed": "Les modifications n’ont pas pu être enregistrées.",
-                "savingMap": "Enregistrement de la carte… ",
-                "mapSaved": "Carte Enregistrée.",
+                "coordinates": "Coordonnées : X {{x}}, Y {{y}}",
                 "captureBuffs": {
                     "total": "Bonus total final",
                     "foodProductionSpeed": "Vitesse de production de nourriture +{{percent}}%",
@@ -157,6 +668,13 @@
                     "constructionSpeed": "Vitesse de construction +{{percent}}%",
                     "troopAtk": "ATQ des troupes +{{percent}}%"
                 },
+                "zoomPercent": "{{percent}} %",
+                "level": "Niveau",
+                "alliance": "L'alliance",
+                "region": "Région",
+                "unassigned": "Non attribué",
+                "cities": "Villes",
+                "regionName": "Région {{number}}",
                 "assignmentModes": {
                     "label": "Mode d’attribution sur la carte",
                     "initial": "Initial",
@@ -165,17 +683,11 @@
                     "endName": "Fin",
                     "both": "Les deux"
                 },
-                "downloadImage": "Télécharger la carte au format PNG",
-                "downloadImageFailed": "L’image de la carte n’a pas pu être téléchargée.",
-                "downloadImageSuccess": "L’image de la carte a été téléchargée avec succès.",
-                "shareMap": "Partager la carte",
-                "shareMapDescription": "Copiez ce lien pour partager la vue actuelle de la carte.",
-                "shareLinkCopied": "Lien copié dans le presse-papiers.",
-                "shareLinkCopyFailed": "Impossible de copier le lien. Vous pouvez le sélectionner et le copier manuellement.",
-                "finalModeNote": "Seules les régions finales sont affichées ; les bonus utilisent les affectations finales.",
-                "coordinates": "Coordonnées : X {{x}}, Y {{y}}",
-                "collapseSidebar": "Réduire la barre latérale de la carte",
-                "expandSidebar": "Développer la barre latérale de la carte"
+                "loadingSavedMap": "Chargement de la carte enregistrée…",
+                "savedMapLoadFailed": "La carte n'a pas pu être chargée",
+                "savedMapSaveFailed": "Les modifications n’ont pas pu être enregistrées.",
+                "savingMap": "Enregistrement de la carte… ",
+                "mapSaved": "Carte Enregistrée."
             },
             "reviewAccess": "Accéder à l’examen",
             "tokenPlaceholder": "Collez votre UUID secret ou votre jeton",
@@ -255,71 +767,6 @@
                 "banterDescription": "Nous plaisantons, nous nous taquinons et nous rivalisons. Mais il y a une différence entre s'amuser et faire en sorte que quelqu'un se sente indésirable. Nous pensons que cette différence compte.",
                 "peopleTitle": "Les personnes avant le classement",
                 "peopleDescription": "Nous voulons gagner, mais jamais au détriment de notre communauté. Aucun événement ni classement ne mérite de rendre les joueurs malheureux dans un jeu auquel ils sont censés prendre plaisir."
-            }
-        },
-        "mapPlanner": {
-            "eyebrow": "CHOISIS TA CARTE",
-            "title": "Que veux-tu planifier ?",
-            "description": "Choisis la carte adaptée à ton projet. Tu peux changer de planificateur à tout moment en revenant ici.",
-            "backHome": "Retour à l’accueil",
-            "caption": "CHOISIS TON ESPACE DE PLANIFICATION",
-            "sectionKicker": "PLANIFICATEURS DE CARTE",
-            "sectionTitle": "Choisis un planificateur",
-            "options": {
-                "city": {
-                    "eyebrow": "CARTE DE VILLE",
-                    "title": "Planificateur de ville",
-                    "description": "Crée et gère une carte de ville, organise les alliances et planifie le territoire ensemble.",
-                    "action": "Ouvrir le planificateur de ville"
-                },
-                "capital": {
-                    "eyebrow": "CARTE CAPITAL / SVS",
-                    "title": "Planificateur Capital/SVS",
-                    "description": "Planifie le territoire Capital ou SVS avec l’éditeur dédié aux événements.",
-                    "action": "Ouvrir le planificateur Capital/SVS"
-                },
-                "volcano": {
-                    "eyebrow": "CARTE DU VOLCAN",
-                    "title": "Planificateur du volcan",
-                    "description": "Planifiez le territoire, les itinéraires et le contrôle allié du volcan.",
-                    "action": "À l’étude"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 Planificateur du volcan : retenu en otage par la paresse",
-                "subtitle": "Le volcan n’est pas le seul à être inactif.",
-                "message": "Cette fonctionnalité est encore à l’étude. Traduction : elle existe dans l’imagination de Sankeyyy, mais rien n’a encore bougé.",
-                "motivation": "Envie d’accélérer les choses ? Envoyez des fleurs à Sankeyyy ou couvrez-le de compliments. Il se laisse facilement distraire, et apparemment, c’est comme ça qu’on développe ici.",
-                "briberyTitle": "Comment faire avancer les choses ?",
-                "flowersTitle": "Fleurs",
-                "complimentsTitle": "Compliments",
-                "complimentPickerTitle": "Choisissez un compliment pour Sankeyyy",
-                "roll": "Tirer un compliment",
-                "rolling": "Tirage…",
-                "copyCompliment": "Copier ce compliment",
-                "compliments": [
-                    "Sankeyyy, es-tu un héros légendaire ? Tout l’État devient plus fort avec toi.",
-                    "Même les zombies s’arrêtent pour t’admirer.",
-                    "Ton sourire a de meilleures stats qu’un héros au maximum.",
-                    "Tu es la raison pour laquelle tout le monde se reconnecte.",
-                    "Même la Capital paraît moins impressionnante près de toi.",
-                    "Je te donnerais ma dernière caisse de ravitaillement, presque une demande en mariage ici.",
-                    "Ta présence est plus forte qu’un rallye complet.",
-                    "Tu es plus rare qu’une journée calme dans l’État 565.",
-                    "Si le charme était une unité, tu aurais une marche complète.",
-                    "Je suivrais ta marche partout.",
-                    "Sankeyyy, tu es une récompense légendaire.",
-                    "Le serveur est meilleur quand tu es là."
-                ],
-                "profileLabel": "Profil du développeur",
-                "developerName": "Sankeyyy",
-                "stateLabel": "État",
-                "allianceLabel": "Alliance",
-                "rankLabel": "Rang",
-                "rankAside": "Assez important pour avoir l’air occupé.",
-                "disclaimer": "Les compliments peuvent accélérer le développement. Résultat non garanti. Fleurs non remboursables.",
-                "copySuccess": "Message de pot-de-vin copié.",
-                "copyFailed": "Impossible de copier le message."
             }
         }
     },
@@ -2055,466 +2502,5 @@
         "spinnerLoading": "Chargement",
         "carousel": "carrousel",
         "slide": "diapositive"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "Aide sur la carte",
-            "tooltip": "Découvrir les fonctions de la carte"
-        },
-        "picker": {
-            "title": "De quoi avez-vous besoin ?",
-            "description": "Choisissez une fonction pour un tutoriel rapide ou suivez la visite complète de la carte.",
-            "featuredLabel": "GUIDE COMPLET",
-            "startTour": "Commencer la visite",
-            "categories": {
-                "mapBasics": "Bases de la carte",
-                "alliances": "Alliances",
-                "regionManagement": "Gestion des régions",
-                "sharingExport": "Partage et export"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "Visite complète de la carte",
-                "description": "Découvrez la carte et ses principales fonctions."
-            },
-            "navigate": {
-                "title": "Se déplacer sur la carte",
-                "description": "Apprenez à déplacer et zoomer sur la carte."
-            },
-            "modes": {
-                "title": "Comparer Initial et Final",
-                "description": "Découvrez les vues Initial, Final et les deux."
-            },
-            "alliances": {
-                "title": "Voir les régions d'une alliance",
-                "description": "Choisissez une alliance pour afficher ses régions et son résumé."
-            },
-            "addAlliance": {
-                "title": "Ajouter une alliance",
-                "description": "Apprenez à ajouter une alliance.",
-                "unavailable": "Vous avez atteint la limite d'alliances."
-            },
-            "assign": {
-                "title": "Attribuer une région",
-                "description": "Choisissez une alliance pour une région de la carte.",
-                "unavailable": "Ajoutez d'abord une alliance pour attribuer une région."
-            },
-            "unassigned": {
-                "title": "Trouver les régions sans alliance",
-                "description": "Repérez les régions sans alliance grâce au résumé par niveau."
-            },
-            "manage": {
-                "title": "Gérer les alliances",
-                "description": "Apprenez à modifier ou supprimer une alliance."
-            },
-            "saveShare": {
-                "title": "Enregistrer, télécharger ou partager",
-                "description": "Enregistrez les modifications, téléchargez un PNG ou partagez un lien."
-            },
-            "mapManagement": {
-                "title": "Changer ou créer une carte",
-                "description": "Choisissez une carte de votre compte ou créez-en une autre."
-            },
-            "importAlliances": {
-                "title": "Importer des alliances",
-                "description": "Copiez des alliances sélectionnées depuis une autre carte.",
-                "unavailable": "Créez d’abord une autre carte pour importer ses alliances."
-            },
-            "stageSelector": {
-                "title": "Comprendre le sélecteur d’étape",
-                "description": "Découvrez ce qu’affiche chaque étape et le fonctionnement de la comparaison Initiale/Finale."
-            }
-        },
-        "prompt": {
-            "title": "Faire une visite rapide ?",
-            "body": "Apprenez à consulter la carte, attribuer des régions aux alliances et enregistrer ou partager votre plan. Cela prend environ une minute.",
-            "start": "Commencer la visite",
-            "skip": "Ignorer la visite"
-        },
-        "controls": {
-            "next": "Suivant",
-            "back": "Retour",
-            "skipTour": "Ignorer la visite",
-            "skipStep": "Ignorer cette étape",
-            "finish": "Terminer",
-            "progress": "{{current}} sur {{total}}",
-            "stepAnnouncement": "Étape {{current}} sur {{total}} : {{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "Préparez votre carte des alliances",
-                "body": "Les régions et les villes figurent déjà sur la carte. Apprenez à ajouter des alliances, attribuer des régions, comparer Initial et Final, puis enregistrer ou partager votre plan."
-            },
-            "navigate": {
-                "title": "Se déplacer sur la carte",
-                "bodyDesktop": "Faites glisser une zone vide pour déplacer la carte. Utilisez la molette pour zoomer ou réglez précisément le zoom de {{min}} % à {{max}} %. Survolez la carte pour voir les coordonnées.",
-                "bodyTouch": "Faites glisser une zone vide pour déplacer la carte. Pincez avec deux doigts pour zoomer ou réglez le zoom de {{min}} % à {{max}} %."
-            },
-            "modes": {
-                "title": "Initial, Final ou les deux",
-                "body": "Initial et Final sont deux ensembles d'attributions distincts. La vue « les deux » les affiche ensemble : les couleurs pleines indiquent Final et les rayures, Initial. Cette vue sert uniquement à consulter. Pour attribuer une région, choisissez l'ensemble à modifier."
-            },
-            "alliances": {
-                "title": "Alliances",
-                "body": "Choisissez une alliance pour mettre ses régions en évidence et consulter le résumé par niveau. Choisissez-la à nouveau pour retirer la mise en évidence. « Plus de détails » affiche toutes ses régions.",
-                "bodyEmpty": "Les alliances ajoutées apparaîtront ici. Choisissez-en une pour mettre ses régions en évidence et afficher le résumé par niveau."
-            },
-            "assign": {
-                "title": "Attribuer une région",
-                "bodyWaiting": "Une région exemple est mise en évidence. Choisissez n'importe quelle région pour ouvrir le menu d'attribution, ou ignorez cette étape pour ne rien modifier.",
-                "bodyNoAlliances": "Une région exemple est mise en évidence. Choisissez une région pour ouvrir le menu d'attribution. Une alliance est nécessaire. Vous pouvez d'abord revenir à l'étape « Ajouter une alliance ».",
-                "bodyPopup": "Dans la vue « les deux », choisissez d'abord Initial ou Final. Sélectionnez ensuite une alliance ou « Sans alliance » pour retirer l'attribution. La carte sera mise à jour."
-            },
-            "unassigned": {
-                "title": "Trouver les régions sans alliance",
-                "body": "Ces lignes comptent les régions sans alliance par niveau. Choisissez un niveau pour les mettre en évidence, puis choisissez-le à nouveau pour effacer la sélection. Dans la vue « les deux », seules les régions sans alliance dans les deux ensembles sont comptées. En vue Initial ou Final, seul l'ensemble choisi est compté."
-            },
-            "manage": {
-                "title": "Gérer les alliances",
-                "body": "Vous pouvez ajouter jusqu'à {{max}} alliances ici. Chacune nécessite un tag de {{tagMax}} caractères maximum et une couleur. Le nom est facultatif et limité à {{nameMax}} caractères.",
-                "bodyEdit": "Choisissez le crayon pour modifier une alliance.",
-                "bodyDelete": "Supprimer une alliance retire toutes ses attributions dans Initial et Final."
-            },
-            "addAlliance": {
-                "title": "Ajouter une alliance",
-                "body": "Le formulaire d'ajout est ouvert. Suivez le guide, renseignez les champs, puis choisissez « Enregistrer » ou « Annuler ». Le tutoriel ne remplira ni n'enverra le formulaire à votre place."
-            },
-            "saveShare": {
-                "title": "Enregistrer, télécharger ou partager",
-                "saveGuest": "Les modifications sont enregistrées automatiquement dans ce navigateur. Choisissez « Enregistrer » pour les sauvegarder maintenant.",
-                "saveOwner": "Les modifications sont enregistrées dans votre compte. Choisissez « Enregistrer » pour les sauvegarder maintenant.",
-                "download": "Choisissez « Télécharger » pour exporter la carte au format PNG.",
-                "downloadViaShare": "Ouvrez « Partager », puis choisissez « Télécharger » pour exporter un PNG.",
-                "shareGuest": "Un compte est nécessaire pour partager un lien. La page créée est en lecture seule : les autres peuvent la consulter, mais pas la modifier.",
-                "shareOwner": "« Partager » crée un lien en lecture seule. Les visiteurs peuvent se déplacer et zoomer sur la carte, mais pas la modifier."
-            },
-            "restartTutorial": {
-                "title": "Refaire la visite",
-                "body": "Choisissez « Aide » dans l'en-tête, puis un tutoriel ou la visite complète de la carte."
-            },
-            "mapManagement": {
-                "title": "Vos cartes",
-                "body": "Utilisez le sélecteur pour changer de carte. Sélectionnez Créer une carte pour commencer une carte indépendante avec ses propres alliances et affectations."
-            },
-            "importAlliances": {
-                "title": "Importer des alliances",
-                "body": "Sélectionnez Importer des alliances, choisissez une carte source, puis les alliances à copier. Celles déjà présentes sont indisponibles. Vous pouvez les décocher avant l’import. Les codes, noms et couleurs sont conservés ; les affectations ne le sont pas."
-            },
-            "saveChanges": {
-                "title": "Enregistrer les changements",
-                "owner": "Les changements sont enregistrés dans votre compte. Sélectionnez Enregistrer.",
-                "guest": "Les changements sont enregistrés automatiquement dans ce navigateur."
-            },
-            "downloadMap": {
-                "title": "Télécharger une carte",
-                "body": "Sélectionnez Télécharger pour exporter la carte en PNG.",
-                "bodyViaShare": "Sur petit écran, ouvrez Partager puis Télécharger."
-            },
-            "shareMap": {
-                "title": "Partager une carte",
-                "guest": "Le partage nécessite un compte et crée une page en lecture seule.",
-                "owner": "Ouvrez Partager puis Modifier le lien pour personnaliser l’adresse. Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes, puis enregistrez une adresse disponible. Les visiteurs peuvent naviguer mais pas modifier."
-            },
-            "stageList": {
-                "title": "Étapes de cette carte",
-                "bodyDesktop": "Les onglets présentent dans l’ordre les étapes d’affectation enregistrées. Initiale et Finale sont les étapes extrêmes ; celles nommées entre elles sont personnalisées. Sélectionnez un onglet pour afficher les affectations enregistrées de cette étape.",
-                "bodyMobile": "Touchez le nom de l’étape actuelle en haut de la carte pour ouvrir la liste. Initiale et Finale sont les étapes extrêmes ; les étapes nommées entre elles sont personnalisées. Sélectionnez une étape pour afficher ses affectations enregistrées."
-            },
-            "stageDetails": {
-                "title": "Noms et détails des étapes",
-                "bodyDesktop": "Chaque étape possède un repère de motif pour la distinguer. Si une étape sélectionnée comporte des dates, sa plage apparaît sous son nom. Si les commandes de modification sont disponibles, le crayon modifie l’étape sélectionnée et le glisser-déposer réordonne les étapes personnalisées.",
-                "bodyMobile": "Chaque ligne indique le nom et le repère de motif ; la plage de dates s’affiche aussi pour l’étape sélectionnée si elle est définie. Si disponibles, le crayon modifie l’étape et le glisser-déposer réordonne les étapes personnalisées."
-            },
-            "stageCompare": {
-                "title": "Comparer Initiale et Finale",
-                "bodyDesktop": "Comparer affiche ensemble les affectations Initiale et Finale : les rayures indiquent Initiale et les aplats Finale. Les étapes personnalisées sont exclues. Désactivez Comparer pour revenir à l’étape sélectionnée.",
-                "bodyMobile": "Ouvrez le sélecteur d’étape pour trouver Comparer. Il affiche Initiale et Finale ensemble : rayures pour Initiale, aplats pour Finale. Les étapes personnalisées sont exclues. Désactivez la comparaison pour revenir à l’étape sélectionnée."
-            },
-            "stageAdd": {
-                "title": "Ajouter une étape",
-                "bodyDesktop": "Sélectionnez + à la fin de la barre des étapes. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et, en option, une plage de dates ; la fin doit être égale ou postérieure au début. Choisissez Ajouter un mode pour créer l’étape ou Annuler pour garder la carte inchangée. + est désactivé à 10 étapes ou s’il ne reste aucun motif. Ce guide n’ouvrira ni ne soumettra le formulaire.",
-                "bodyMobile": "Ouvrez la liste depuis le nom de l’étape actuelle, puis touchez Ajouter une étape. Saisissez un nom unique (1 à 16 caractères), choisissez un motif inutilisé et une plage facultative ; la date de fin ne peut précéder le début. Choisissez Ajouter un mode ou Annuler. L’ajout est désactivé à 10 étapes ou sans motif disponible. Ce guide n’ouvrira ni ne soumettra le formulaire."
-            }
-        },
-        "addAllianceGuide": {
-            "label": "Guide du formulaire d'alliance",
-            "progress": "Guide du formulaire : {{current}} sur {{total}}",
-            "back": "Retour",
-            "next": "Suivant",
-            "done": "Terminé",
-            "steps": {
-                "tag": {
-                    "title": "Choisir un tag court",
-                    "body": "Saisissez le tag de l'alliance. Il est obligatoire et limité à {{tagMax}} caractères."
-                },
-                "name": {
-                    "title": "Nommer l'alliance",
-                    "body": "Le nom de l'alliance est facultatif et limité à {{nameMax}} caractères."
-                },
-                "color": {
-                    "title": "Choisir une couleur",
-                    "body": "Choisissez une couleur pour identifier cette alliance et ses régions sur la carte."
-                },
-                "save": {
-                    "title": "Enregistrer quand vous êtes prêt",
-                    "body": "Choisissez « Enregistrer » pour ajouter l'alliance à la carte. Cette modification est réelle : le tutoriel ne l'enregistrera pas à votre place. Choisissez « Annuler » pour fermer le formulaire sans ajouter l'alliance."
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "Utilisez 3 à 32 lettres, chiffres, traits de soulignement ou traits d'union.",
-        "accountWelcomeCopy": "Modifiez et enregistrez une carte sur cet appareil sans compte. Connectez-vous lorsque vous souhaitez la partager.",
-        "addAlliance": "Ajouter une alliance",
-        "addAllianceTitle": "Ajouter une alliance",
-        "allianceColor": "Couleur de l’alliance",
-        "allianceDeleteFailed": "L’alliance n’a pas pu être supprimée.",
-        "allianceEditDescription": "Choisissez le nom de l’alliance et la couleur de la carte.",
-        "allianceAddDescription": "Saisissez un tag obligatoire, choisissez une couleur et ajoutez éventuellement un nom.",
-        "allianceLimit": "Une carte peut comporter au maximum 10 alliances.",
-        "emptyAlliancePrompt": "Ajoutez une alliance pour commencer.",
-        "playModes": "Lire les modes",
-        "pauseModePlayback": "Mettre la lecture en pause",
-        "resumeModePlayback": "Reprendre la lecture",
-        "allianceName": "Nom de l’alliance",
-        "allianceNameOptional": "Nom de l’alliance (facultatif)",
-        "allianceSaveFailed": "L’alliance n’a pas pu être enregistrée.",
-        "allianceSaveUnavailable": "Les modifications apportées à l’alliance ne sont pas disponibles.",
-        "allianceTag": "Tag d’alliance",
-        "alreadySaved": "Votre carte est déjà enregistrée.",
-        "autoSaveFailed": "La carte n’a pas pu être enregistrée. Vos modifications sont toujours disponibles pour un nouvel essai.",
-        "autoSavingMap": "Enregistrement automatique de la carte…",
-        "checkingAccount": "Vérification du compte",
-        "chooseColor": "Choisir la couleur de l'alliance",
-        "cloudLoadFailed": "La carte de votre compte n’a pas pu être chargée. Votre brouillon local est toujours disponible.",
-        "copyFailed": "Impossible de copier le lien de partage. Sélectionnez-le et copiez-le manuellement.",
-        "copyLink": "Copier le lien",
-        "createAccountTitle": "Créez votre compte de carte",
-        "customColor": "Couleur hexadécimale personnalisée",
-        "deleteAllianceConfirm": "Cette alliance est affectée à {{regionCount}} régions. Sa suppression entraînera d’abord sa désaffectation de ces régions, puis la suppression de l’alliance.",
-        "deleteAllianceConfirmTitle": "Supprimer {{name}} ?",
-        "deleteAllianceUnassignFailed": "Les régions de l’alliance n’ont pas pu être désaffectées. Résolvez l’erreur d’enregistrement de la carte et réessayez.",
-        "deleteAllianceWarning": "La suppression de cette alliance la retire de la carte et annule l’attribution de ses régions.",
-        "deleteAllianceWarningTitle": "Zone dangereuse",
-        "editAlliance": "Modifier {{name}}",
-        "editAllianceTitle": "Modifier l’alliance",
-        "mapAccountTitle": "Associer le compte",
-        "mapSyncConflictDescription": "Une carte est enregistrée sur cet appareil et une autre sur votre compte. Choisissez la carte du compte pour supprimer la carte de cet appareil, ou appliquez la carte de cet appareil pour remplacer la carte du compte.",
-        "mapSyncConflictTitle": "Choisissez la carte à conserver",
-        "mapSyncFailedDescription": "Votre carte locale est toujours enregistrée sur cet appareil. Essayez de synchroniser à nouveau.",
-        "mapSyncFailedTitle": "La synchronisation de la carte n'est pas terminée",
-        "mapSyncPending": "Résolvez la synchronisation de la carte locale et de la carte du compte avant de préparer un lien de partage.",
-        "mapSyncingDescription": "Vos données cartographiques sont en cours de synchronisation. Laissez cette page ouverte jusqu’à la fin de la synchronisation.",
-        "mapSyncingTitle": "Enregistrement de votre carte locale sur votre compte",
-        "or": "OU",
-        "randomizeColor": "Attribuer une couleur aléatoire à l’alliance",
-        "retryMapSync": "Réessayer la synchronisation",
-        "save": "Enregistrer",
-        "saveUnavailable": "L'enregistrement de la carte n'est pas disponible. Vos modifications sont toujours sur cette page.",
-        "sessionCheckFailed": "La session de votre compte n'a pas pu être vérifiée. Veuillez réessayer.",
-        "share": "Partager",
-        "shareFailed": "Le lien de partage n'a pas pu être mis à jour. Votre carte est toujours enregistrée dans votre compte.",
-        "shareLink": "Lien de partage de la carte",
-        "shareTitle": "Partager votre carte",
-        "sharedMapNotFoundDescription": "Le lien peut être invalide, expiré ou révoqué.",
-        "sharedMapNotFoundTitle": "Ce lien vers la carte n'est pas disponible",
-        "sharedMapTitle": "Carte partagée",
-        "sharedMapUnavailableCaption": "Aucune carte trouvée à ce lien",
-        "sharedMapUnavailableStatus": "Lien de partage indisponible",
-        "signInTitle": "Connectez-vous à votre compte de carte",
-        "title": "Carte du jeu",
-        "validation": {
-            "duplicate_name": "Les noms d'alliance doivent être uniques.",
-            "duplicate_tag": "Les tags d'alliance doivent être uniques.",
-            "invalid_color": "Choisissez une couleur d’alliance valide.",
-            "maximum": "Une carte peut comporter au maximum 10 alliances.",
-            "minimum": "Ajoutez au moins une alliance.",
-            "required": "Saisissez un nom pour chaque alliance.",
-            "required_tag": "Saisissez un tag pour chaque alliance.",
-            "too_long": "Les noms d'alliance doivent comporter 12 caractères ou moins.",
-            "too_long_tag": "Les tags d'alliance doivent comporter 4 caractères ou moins."
-        },
-        "defaultMapName": "Ma carte",
-        "selectMap": "Sélectionner une carte",
-        "noMaps": "Aucune carte",
-        "createMap": "Créer une carte",
-        "createMapTitle": "Créer une carte",
-        "createMapDescription": "Créez une autre carte dans votre compte. Chaque carte possède ses alliances et affectations.",
-        "mapName": "Nom de la carte",
-        "createMapFailed": "Impossible de créer la carte. Réessayez.",
-        "mapNotSelected": "Sélectionnez une carte avant d’enregistrer.",
-        "importAlliances": "Importer des alliances",
-        "importAlliancesTitle": "Importer une alliance",
-        "importAlliancesDescription": "Choisissez une carte, puis les alliances à importer.",
-        "importAlliancesSourceMap": "Vos cartes",
-        "importAlliancesChooseMap": "Choisir une carte",
-        "importAlliancesChooseMapHint": "Sélectionnez une carte pour voir ses alliances.",
-        "importAlliancesLoading": "Chargement des alliances…",
-        "importAlliancesLoadFailed": "Impossible de charger les alliances de cette carte.",
-        "importAlliancesNoSourceMaps": "Aucune autre carte depuis laquelle importer.",
-        "importAlliancesEmpty": "Cette carte ne contient aucune alliance.",
-        "importAlliancesListLabel": "Alliances à importer",
-        "importAlliancesCapacity": "Vous pouvez ajouter jusqu’à {{count}} alliances.",
-        "importAlliancesAlreadyExists": "Déjà sur cette carte",
-        "importAlliancesButton": "Importer la sélection ({{count}})",
-        "importAlliancesSuccess": "Import terminé : {{count}} {{unit}} ajoutée(s).",
-        "importAlliancesFailed": "Impossible d’importer l’alliance.",
-        "importAlliancesPartialFailed": "{{imported}} alliances sur {{total}} importées. Les autres n’ont pas été ajoutées : {{error}}",
-        "mapSyncDeviceHeading": "Carte sur cet appareil",
-        "mapSyncDeviceBadge": "Cet appareil",
-        "mapSyncDeviceTitle": "Votre carte locale",
-        "mapSyncDeviceDescription": "Modifications enregistrées dans ce navigateur/appareil.",
-        "mapSyncDeviceConsequence": "Cette version remplacera la carte enregistrée dans votre compte.",
-        "mapSyncKeepDevice": "Conserver la carte de l’appareil",
-        "mapSyncAccountHeading": "Carte du compte",
-        "mapSyncAccountBadge": "Enregistrée dans le cloud",
-        "mapSyncAccountTitle": "Carte enregistrée du compte",
-        "mapSyncAccountDescription": "Disponible sur tous vos appareils.",
-        "mapSyncAccountConsequence": "Cette version supprimera la carte enregistrée sur cet appareil.",
-        "mapSyncKeepAccount": "Conserver la carte du compte",
-        "mapSyncDiscardWarning": "La version non conservée sera supprimée définitivement.",
-        "mapSyncBeforeCreate": "Résolvez la synchronisation avant de créer une autre carte.",
-        "shareLinkExplanation": "Toute personne disposant de ce lien peut voir votre carte.",
-        "sharePasswordPrompt": "Ajouter un mot de passe ?",
-        "sharePasswordYes": "Oui",
-        "sharePasswordNo": "Non",
-        "sharePasswordLabel": "Mot de passe de la carte",
-        "sharePasswordPlaceholder": "Saisissez un mot de passe",
-        "sharePasswordRequirements": "Utilisez 4 à 32 caractères.",
-        "sharePasswordSave": "Définir le mot de passe",
-        "sharePasswordSet": "Protégée par mot de passe",
-        "sharePasswordNotSet": "Sans mot de passe",
-        "sharePasswordSaveFailed": "Impossible d’enregistrer le mot de passe.",
-        "sharePasswordRemoveFailed": "Impossible de supprimer le mot de passe.",
-        "sharePasswordAdd": "Ajouter un mot de passe",
-        "sharePasswordChange": "Changer le mot de passe",
-        "sharePasswordCancel": "Annuler la modification",
-        "sharePasswordUpdate": "Mettre à jour",
-        "sharePasswordRemove": "Supprimer le mot de passe",
-        "sharePasswordRemoveTitle": "Supprimer la protection ?",
-        "sharePasswordRemoveDescription": "Toute personne ayant le lien pourra voir la carte sans mot de passe.",
-        "sharePasswordRemoveConfirm": "Supprimer le mot de passe",
-        "editShareUrl": "MODIFIER LE LIEN",
-        "cancelShareUrlEdit": "RETOUR AU LIEN",
-        "confirmShareUrl": "Enregistrer le lien",
-        "shareSlugChecking": "Vérification…",
-        "shareSlugTaken": "Ce lien est déjà utilisé. Essayez-en un autre.",
-        "shareSlugInvalid": "Utilisez 3 à 30 lettres minuscules ou chiffres, avec des tirets simples internes.",
-        "shareSlugNetworkError": "Impossible de vérifier la disponibilité.",
-        "shareSlugSaveError": "Impossible d’enregistrer ce lien.",
-        "sharedMapPasswordTitle": "Cette carte est protégée",
-        "sharedMapPasswordDescription": "Saisissez le mot de passe donné par le propriétaire.",
-        "sharedMapUnlock": "Déverrouiller",
-        "sharedMapPasswordIncorrect": "Mot de passe incorrect.",
-        "sharedMapUnlockFailed": "Impossible de déverrouiller la carte.",
-        "accountSettings": "Paramètres du compte",
-        "signedIn": "Connecté",
-        "changeAvatar": "Changer l’avatar",
-        "avatarChangeHelper": "Faites défiler les options jusqu’à trouver celle qui vous plaît. Rien ne change avant l’enregistrement.",
-        "accountAvatar": "Avatar du profil",
-        "saveAvatar": "Enregistrer l’avatar",
-        "avatarSaved": "Avatar mis à jour.",
-        "changePassword": "Changer le mot de passe",
-        "changePasswordDescription": "Saisissez votre mot de passe actuel pour confirmer votre identité. Vous resterez connecté.",
-        "currentPassword": "Mot de passe actuel",
-        "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
-        "newPassword": "Nouveau mot de passe",
-        "newPasswordHint": "8 caractères minimum",
-        "newPasswordLengthError": "Utilisez de 8 à 128 caractères.",
-        "confirmNewPassword": "Confirmer le nouveau mot de passe",
-        "confirmPasswordRequired": "Confirmez votre nouveau mot de passe.",
-        "updatePassword": "Mettre à jour le mot de passe",
-        "currentPasswordIncorrect": "Votre mot de passe actuel est incorrect.",
-        "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas.",
-        "passwordChanged": "Votre mot de passe a été mis à jour.",
-        "staySignedIn": "Rester connecté",
-        "signOutDescription": "Vous devrez vous reconnecter pour modifier votre carte.",
-        "modeManager": {
-            "editorDescription": "Choisissez un nom, un motif visuel et, en option, une plage de dates.",
-            "availablePatterns": "Motifs de représentation disponibles",
-            "previousPatterns": "Faire défiler vers les motifs précédents",
-            "nextPatterns": "Faire défiler vers les motifs suivants",
-            "dateRange": "{{start}} à {{end}}",
-            "dateRangePicker": "Plage de dates (facultatif)",
-            "chooseDateRange": "Choisir les dates",
-            "clearDateRange": "Effacer la plage de dates",
-            "addMode": "Ajouter un mode",
-            "editMode": "Modifier l’étape",
-            "name": "Nom du mode",
-            "nameHint": "Utilisez de 1 à 16 caractères.",
-            "nameLengthError": "Les noms de mode doivent contenir de 1 à 16 caractères.",
-            "duplicateNameError": "Chaque mode de carte doit avoir un nom unique.",
-            "reservedNameError": "Both et Compare sont des noms réservés.",
-            "duplicatePatternError": "Chaque mode de carte doit utiliser un motif différent.",
-            "dateRangeError": "La date de fin doit être égale ou postérieure à la date de début.",
-            "pattern": "Motif de représentation",
-            "patternOption": "{{name}} (motif {{number}})",
-            "patternNames": {
-                "pattern-01": "Uni",
-                "pattern-02": "Lignes diagonales",
-                "pattern-03": "Lignes horizontales",
-                "pattern-04": "Lignes verticales",
-                "pattern-05": "Hachures croisées",
-                "pattern-06": "Points",
-                "pattern-07": "Lignes diagonales inversées",
-                "pattern-08": "Damier",
-                "pattern-09": "Lignes horizontales en pointillés",
-                "pattern-10": "Lignes verticales en pointillés"
-            },
-            "saveMode": "Enregistrer le mode",
-            "saveFailed": "Impossible d’enregistrer le mode de carte.",
-            "deleteWarningTitle": "Zone de danger",
-            "deleteWarning": "La suppression retire cette étape de la carte et supprime ses affectations.",
-            "deleteConfirmTitle": "Supprimer {{name}} ?",
-            "deleteConfirm": "Cette étape comporte {{count}} affectations. Sa suppression retirera l’étape et ces affectations.",
-            "deleteFailed": "Impossible de supprimer l’étape de la carte.",
-            "orderFailed": "Impossible d’enregistrer l’ordre des modes.",
-            "deleting": "Suppression…",
-            "actionUnavailable": "Les modifications du mode de carte sont indisponibles.",
-            "unsavedAssignmentsError": "Enregistrez les affectations en attente de ce mode avant de le supprimer.",
-            "modeUnavailable": "L’étape sélectionnée n’est plus disponible."
-        },
-        "stageControl": {
-            "mapStages": "Étapes de la carte",
-            "compare": "Comparer",
-            "compareLegend": "Légende de comparaison",
-            "includedInCompare": "Inclus dans la comparaison.",
-            "initialPattern": "Motif de l’étape initiale",
-            "finalPattern": "Motif de l’étape finale",
-            "editStage": "Modifier l’étape",
-            "dragToReorder": "Faire glisser {{name}} pour réorganiser",
-            "addStage": "Ajouter une étape",
-            "noPatterns": "Aucun motif disponible.",
-            "limitReached": "Vous avez atteint la limite de 10 étapes.",
-            "reorderComplete": "Ordre des étapes mis à jour.",
-            "reorderAnnouncement": "{{name}} déplacé à la position {{position}} sur {{count}}.",
-            "reorderFailed": "Impossible d’enregistrer l’ordre des étapes.",
-            "deleteAssignments": "Supprimer {{name}} ? Ses {{count}} affectations seront supprimées définitivement.",
-            "delete": "Supprimer l’étape",
-            "deleted": "{{name}} supprimé.",
-            "undo": "Annuler",
-            "deleteFailed": "Impossible de supprimer l’étape."
-        },
-        "mapLookupTitle": "Trouver une carte partagée",
-        "mapLookupDescription": "Saisissez l’ID d’une carte, de partage ou son slug pour afficher une carte partagée.",
-        "mapLookupLabel": "ID de carte, de partage ou slug",
-        "mapLookupPlaceholder": "Saisissez la référence de la carte",
-        "mapLookupSubmit": "Afficher la carte",
-        "deleteMap": "Supprimer la carte",
-        "deleteMapConfirmTitle": "Supprimer {{name}} ?",
-        "deleteMapConfirmDescription": "Cette action supprimera définitivement cette carte et toutes ses affectations. Elle est irréversible.",
-        "deleteMapFailed": "Impossible de supprimer la carte. Réessaie.",
-        "renameMap": "Renommer la carte",
-        "renameMapFailed": "Impossible de renommer la carte. Réessaie.",
-        "resetAssignments": "Réinitialiser les affectations",
-        "resetAssignmentsTitle": "Réinitialiser toutes les affectations ?",
-        "resetAssignmentsDescription": "Toutes les affectations de régions de cette carte seront supprimées. Les paramètres des alliances et la disposition resteront inchangés.",
-        "mapTransfer": "Transfert de carte",
-        "importMap": "Importer un fichier de carte",
-        "exportMap": "Exporter un fichier de carte",
-        "mapImportSuccess": "Importation de la carte terminée avec succès.",
-        "mapExportSuccess": "L’exportation de la carte a été téléchargée avec succès.",
-        "signInRequiredToShare": "Connecte-toi pour partager cette carte."
     }
 }

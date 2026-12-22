@@ -254,6 +254,7 @@ export function getAllianceGroupLabelCenter(
   regions: Region[],
   boundarySegments: { start: Point; end: Point }[],
   obstacles: Array<{ point: Point; radius: number }>,
+  structureClearance = 20,
 ): Point {
   if (!obstacles.length || !boundarySegments.length) return group.center;
   const groupRegions = regions.filter(({ id }) => group.regionIds.includes(id));
@@ -274,15 +275,15 @@ export function getAllianceGroupLabelCenter(
       candidate.x - group.center.x,
       candidate.y - group.center.y,
     );
-    const structureClearance = Math.min(...obstacles.map(({ point, radius }) =>
+    const obstacleClearance = Math.min(...obstacles.map(({ point, radius }) =>
       Math.hypot(candidate.x - point.x, candidate.y - point.y) - radius));
     if (centerDistance < bestAnyDistance) {
       bestAny = candidate;
       bestAnyDistance = centerDistance;
     }
     if (
-      getBoundaryClearance(candidate, boundarySegments) >= 20
-      && structureClearance >= 20
+      getBoundaryClearance(candidate, boundarySegments) >= structureClearance
+      && obstacleClearance >= structureClearance
       && centerDistance < bestInteriorDistance
     ) {
       bestInterior = candidate;

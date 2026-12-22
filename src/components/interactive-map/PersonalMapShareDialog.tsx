@@ -32,6 +32,7 @@ interface PersonalMapShareDialogProps {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   legendRef: React.RefObject<HTMLElement | null>;
   exportCanvasRef: React.RefObject<(() => HTMLCanvasElement | null) | null>;
+  mapName?: string;
 }
 
 export function PersonalMapShareDialog({
@@ -54,6 +55,7 @@ export function PersonalMapShareDialog({
   canvasRef,
   legendRef,
   exportCanvasRef,
+  mapName,
 }: PersonalMapShareDialogProps) {
   const { t } = useTranslation();
 
@@ -71,6 +73,8 @@ export function PersonalMapShareDialog({
             canvasRef={canvasRef}
             legendRef={legendRef}
             exportCanvasRef={exportCanvasRef}
+            mapName={mapName}
+            defaultMapName="Personal Map"
             buttonLabel={t('pages.leadership.map.downloadImage')}
             className="personal-map-share-choice-button personal-map-share-download-button"
             onDownloaded={() => onOpenChange(false)}

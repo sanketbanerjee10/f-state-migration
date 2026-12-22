@@ -9,6 +9,7 @@
             "copy": "コピー",
             "copied": "コピーしました！",
             "edit": "編集",
+            "save": "保存",
             "retry": "再試行",
             "remove": "削除",
             "saving": "保存中…",
@@ -18,13 +19,16 @@
             "submitApplication": "申請を送信",
             "closeDialog": "ダイアログを閉じる",
             "startNew": "新しい申請を開始",
+            "loading": "読み込み中",
             "pending": "審査待ちに設定",
             "approve": "承認",
             "reject": "却下",
             "approved": "✓ 承認済み",
-            "rejected": "✕ 却下",
-            "save": "保存",
-            "loading": "読み込み中"
+            "rejected": "✕ 却下"
+        },
+        "confirmations": {
+            "signOutTitle": "サインアウトしますか？",
+            "signOutDescription": "本当にサインアウトしてもよろしいですか？"
         },
         "status": {
             "loading": "読み込み中",
@@ -65,13 +69,521 @@
             "applications": "申請一覧",
             "applicationsDashboard": "申請ダッシュボード",
             "backToApplication": "申請に戻る"
+        }
+    },
+    "personalMap": {
+        "title": "ゲームマップ",
+        "defaultMapName": "マイマップ",
+        "selectMap": "マップを選択",
+        "noMaps": "マップはまだありません",
+        "createMap": "マップを作成",
+        "createMapTitle": "マップを作成",
+        "createMapDescription": "アカウントに別のマップを作成します。マップごとに同盟と割り当てを管理できます。",
+        "deleteMap": "マップを削除",
+        "deleteMapConfirmTitle": "{{name}}を削除しますか？",
+        "deleteMapConfirmDescription": "このマップとすべての割り当てが完全に削除されます。この操作は取り消せません。",
+        "deleteMapFailed": "マップを削除できませんでした。もう一度お試しください。",
+        "accountSettings": "アカウント設定",
+        "signedIn": "ログイン中",
+        "changeAvatar": "アバターを変更",
+        "avatarChangeHelper": "気に入ったものが見つかるまで切り替えてください。保存するまで変更されません。",
+        "accountAvatar": "プロフィール画像",
+        "saveAvatar": "アバターを保存",
+        "avatarSaved": "アバターを更新しました。",
+        "changePassword": "パスワードを変更",
+        "changePasswordDescription": "本人確認のため現在のパスワードを入力してください。ログイン状態は維持されます。",
+        "currentPassword": "現在のパスワード",
+        "currentPasswordRequired": "現在のパスワードを入力してください。",
+        "newPassword": "新しいパスワード",
+        "newPasswordHint": "8文字以上",
+        "newPasswordLengthError": "8～128文字で入力してください。",
+        "confirmNewPassword": "新しいパスワードを確認",
+        "confirmPasswordRequired": "新しいパスワードを再入力してください。",
+        "updatePassword": "パスワードを更新",
+        "currentPasswordIncorrect": "現在のパスワードが正しくありません。",
+        "passwordsDoNotMatch": "新しいパスワードが一致しません。",
+        "passwordChanged": "パスワードを更新しました。",
+        "staySignedIn": "ログイン状態を保持",
+        "signOutDescription": "地図を編集するには再度ログインが必要です。",
+        "mapName": "マップ名",
+        "renameMap": "マップ名を変更",
+        "resetAssignments": "割り当てをリセット",
+        "resetAssignmentsTitle": "すべての割り当てをリセットしますか？",
+        "resetAssignmentsDescription": "このマップのすべての地域割り当てが削除されます。同盟設定とマップ配置は残ります。",
+        "renameMapFailed": "マップ名を変更できませんでした。もう一度お試しください。",
+        "createMapFailed": "マップを作成できませんでした。もう一度お試しください。",
+        "mapNotSelected": "変更を保存する前にマップを選択してください。",
+        "signInTitle": "マップアカウントにサインインする",
+        "signInRequiredToShare": "このマップを共有するにはログインしてください。",
+        "mapAccountTitle": "マップアカウント",
+        "sessionCheckFailed": "アカウントのセッションを確認できませんでした。もう一度お試しください。",
+        "allianceName": "同盟名",
+        "allianceNameOptional": "同盟名（任意）",
+        "allianceTag": "同盟タグ",
+        "allianceColor": "同盟の色",
+        "chooseColor": "同盟の色を選択",
+        "customColor": "カスタム16進色",
+        "randomizeColor": "同盟の色をランダム化する",
+        "addAlliance": "アライアンスを追加",
+        "save": "保存",
+        "alreadySaved": "マップは既に保存されています。",
+        "autoSavingMap": "マップを自動保存しています…",
+        "allianceLimit": "1つのマップに存在する同盟は最大10までです。",
+        "emptyAlliancePrompt": "同盟を追加して始めましょう。",
+        "playModes": "モードを再生",
+        "pauseModePlayback": "再生を一時停止",
+        "resumeModePlayback": "再生を再開",
+        "modeManager": {
+            "editorDescription": "名前と表示パターンを選び、必要に応じて日付範囲を設定します。",
+            "availablePatterns": "利用可能な地図表示パターン",
+            "previousPatterns": "前のパターンへスクロール",
+            "nextPatterns": "次のパターンへスクロール",
+            "dateRange": "{{start}}～{{end}}",
+            "dateRangePicker": "日付範囲（任意）",
+            "chooseDateRange": "日付を選択",
+            "clearDateRange": "日付範囲をクリア",
+            "addMode": "モードを追加",
+            "editMode": "ステージを編集",
+            "name": "モード名",
+            "nameHint": "1～16文字で入力してください。",
+            "nameLengthError": "モード名は1～16文字にしてください。",
+            "duplicateNameError": "各地図モードには固有の名前が必要です。",
+            "reservedNameError": "Both と Compare は予約名です。",
+            "duplicatePatternError": "各地図モードには異なるパターンを使用してください。",
+            "dateRangeError": "終了日は開始日以降にしてください。",
+            "pattern": "表示パターン",
+            "patternOption": "{{name}}（パターン{{number}}）",
+            "patternNames": {
+                "pattern-01": "塗りつぶし",
+                "pattern-02": "斜線",
+                "pattern-03": "横線",
+                "pattern-04": "縦線",
+                "pattern-05": "格子線",
+                "pattern-06": "ドット",
+                "pattern-07": "逆斜線",
+                "pattern-08": "市松模様",
+                "pattern-09": "破線（横）",
+                "pattern-10": "破線（縦）"
+            },
+            "saveMode": "モードを保存",
+            "saveFailed": "地図モードを保存できませんでした。",
+            "deleteWarningTitle": "危険な操作",
+            "deleteWarning": "このステージを削除すると、地図と割り当てからも削除されます。",
+            "deleteConfirmTitle": "{{name}}を削除しますか？",
+            "deleteConfirm": "このステージには{{count}}件の割り当てがあります。削除すると、ステージと割り当てが削除されます。",
+            "deleteFailed": "地図ステージを削除できませんでした。",
+            "orderFailed": "地図モードの順序を保存できませんでした。",
+            "deleting": "削除中…",
+            "actionUnavailable": "地図モードを変更できません。",
+            "unsavedAssignmentsError": "削除する前に、このモードの未保存の割り当てを保存してください。",
+            "modeUnavailable": "選択した地図ステージは利用できなくなりました。"
         },
-        "confirmations": {
-            "signOutDescription": "本当にサインアウトしてもよろしいですか？",
-            "signOutTitle": "サインアウトしますか？"
+        "stageControl": {
+            "mapStages": "地図ステージ",
+            "compare": "比較",
+            "compareLegend": "比較の凡例",
+            "includedInCompare": "比較に含まれています。",
+            "initialPattern": "初期ステージのパターン",
+            "finalPattern": "最終ステージのパターン",
+            "editStage": "ステージを編集",
+            "dragToReorder": "{{name}}をドラッグして並べ替え",
+            "addStage": "ステージを追加",
+            "noPatterns": "利用可能なパターンはありません。",
+            "limitReached": "ステージの上限（10件）に達しました。",
+            "reorderComplete": "ステージの順序を更新しました。",
+            "reorderAnnouncement": "{{name}}を{{count}}件中{{position}}番目に移動しました。",
+            "reorderFailed": "ステージの順序を保存できませんでした。",
+            "deleteAssignments": "{{name}}を削除しますか？{{count}}件の割り当ても完全に削除されます。",
+            "delete": "ステージを削除",
+            "deleted": "{{name}}を削除しました。",
+            "undo": "元に戻す",
+            "deleteFailed": "ステージを削除できませんでした。"
+        },
+        "editAlliance": "{{name}}を編集",
+        "addAllianceTitle": "同盟を追加",
+        "editAllianceTitle": "同盟を編集",
+        "allianceEditDescription": "同盟名とマップの色を選択してください。",
+        "allianceAddDescription": "必須のタグを入力し、色を選び、必要に応じて名前を追加します。",
+        "importAlliances": "同盟をインポート",
+        "importAlliancesTitle": "同盟をインポート",
+        "importAlliancesDescription": "マップを選択してから、インポートする同盟を選びます。",
+        "importAlliancesSourceMap": "自分のマップ",
+        "importAlliancesChooseMap": "マップを選択",
+        "importAlliancesChooseMapHint": "上のマップを選択すると、そこにある同盟が表示されます。",
+        "importAlliancesLoading": "同盟を読み込み中…",
+        "importAlliancesLoadFailed": "そのマップから同盟を読み込めませんでした。",
+        "importAlliancesNoSourceMaps": "インポート元にできる別のマップがありません。",
+        "importAlliancesEmpty": "このマップには同盟がありません。",
+        "importAlliancesListLabel": "インポートする同盟",
+        "importAlliancesCapacity": "このマップにはあと{{count}}件の同盟を追加できます。",
+        "importAlliancesAlreadyExists": "このマップに追加済み",
+        "importAlliancesButton": "選択項目をインポート（{{count}}）",
+        "importAlliancesSuccess": "インポート完了: {{count}}{{unit}}をこのマップに追加しました。",
+        "importAlliancesFailed": "同盟をインポートできませんでした。",
+        "importAlliancesPartialFailed": "{{total}}件中{{imported}}件の同盟をインポートしました。残りは追加されませんでした: {{error}}",
+        "deleteAllianceWarningTitle": "危険ゾーン",
+        "deleteAllianceWarning": "この同盟を削除すると、マップから削除され、その地域の割り当てが解除されます。",
+        "deleteAllianceConfirmTitle": "{{name}}を削除しますか？",
+        "deleteAllianceConfirm": "この同盟は{{regionCount}}地域に割り当てられています。これを削除すると、まずこれらの地域から割り当てが解除され、次に同盟が削除されます。",
+        "deleteAllianceUnassignFailed": "同盟の地域の割り当てを解除できませんでした。マップの保存エラーを解決して、もう一度お試しください。",
+        "saveUnavailable": "マップの保存はできません。変更内容はまだこのページにあります。",
+        "autoSaveFailed": "マップを保存できませんでした。変更内容は引き続き再試行できます。",
+        "allianceSaveUnavailable": "同盟の変更はできません。",
+        "allianceSaveFailed": "同盟を保存できませんでした。",
+        "allianceDeleteFailed": "同盟を削除できませんでした。",
+        "cloudLoadFailed": "アカウントマップを読み込めませんでした。ローカルの下書きはまだ利用可能です。",
+        "mapSyncConflictTitle": "保持するマップを選択してください",
+        "mapSyncConflictDescription": "このデバイスに保存されているマップと、アカウントに保存されている別のマップがあります。アカウントのマップを選択してこのデバイスのマップを破棄するか、このデバイスのマップを適用してアカウントのマップを置き換えます。",
+        "mapSyncDeviceHeading": "このデバイスのマップ",
+        "mapSyncDeviceBadge": "このデバイス",
+        "mapSyncDeviceTitle": "端末に保存されたマップ",
+        "mapSyncDeviceDescription": "変更はこのブラウザー／デバイスに保存されます。",
+        "mapSyncDeviceConsequence": "このバージョンを保持すると、アカウントに保存されたマップが上書きされます。",
+        "mapSyncKeepDevice": "このデバイスのマップを保持",
+        "mapSyncAccountHeading": "アカウントのマップ",
+        "mapSyncAccountBadge": "クラウドに保存済み",
+        "mapSyncAccountTitle": "アカウントに保存されたマップ",
+        "mapSyncAccountDescription": "お使いのすべてのデバイスで利用できます。",
+        "mapSyncAccountConsequence": "このバージョンを保持すると、このデバイスに保存されたマップは破棄されます。",
+        "mapSyncKeepAccount": "アカウントのマップを保持",
+        "mapSyncDiscardWarning": "保持しないバージョンは完全に破棄されます。",
+        "mapSyncingTitle": "ローカルマップをアカウントに保存しています",
+        "mapSyncingDescription": "マップデータを同期しています。同期が完了するまで、このページを開いたままにしてください。",
+        "mapSyncFailedTitle": "マップの同期が完了しませんでした",
+        "mapSyncFailedDescription": "ローカルマップはこのデバイスにまだ保存されています。もう一度同期してみてください。",
+        "mapSyncPending": "共有リンクを作成する前に、ローカルマップとアカウントマップの同期を解決してください。",
+        "mapSyncBeforeCreate": "別のマップを作成する前に、端末とアカウントのマップ同期を解決してください。",
+        "retryMapSync": "同期を再試行",
+        "accountWelcomeCopy": "アカウントなしで、このデバイス上でマップを編集して保存します。共有する準備ができたらサインインしてください。",
+        "createAccountTitle": "マップアカウントを作成する",
+        "accountUsernameHint": "3～32文字の英字、数字、アンダースコア、またはハイフンを使用してください。",
+        "checkingAccount": "当座預金口座",
+        "share": "共有",
+        "shareTitle": "マップを共有する",
+        "mapTransfer": "マップの移行",
+        "importMap": "マップファイルを読み込む",
+        "exportMap": "マップファイルを書き出す",
+        "mapImportSuccess": "マップのインポートが完了しました。",
+        "mapExportSuccess": "マップのエクスポートをダウンロードしました。",
+        "or": "または",
+        "shareLink": "マップ共有リンク",
+        "shareLinkExplanation": "このリンクを知っている人は誰でもマップを閲覧できます。",
+        "sharePasswordPrompt": "パスワードを設定しますか？",
+        "sharePasswordYes": "はい",
+        "sharePasswordNo": "いいえ",
+        "sharePasswordLabel": "マップのパスワード",
+        "sharePasswordPlaceholder": "パスワードを入力",
+        "sharePasswordRequirements": "4～32文字で入力してください。",
+        "sharePasswordSave": "パスワードを設定",
+        "sharePasswordSet": "パスワードで保護中",
+        "sharePasswordNotSet": "パスワードなし",
+        "sharePasswordSaveFailed": "マップのパスワードを保存できませんでした。もう一度お試しください。",
+        "sharePasswordRemoveFailed": "マップのパスワードを削除できませんでした。もう一度お試しください。",
+        "sharePasswordAdd": "パスワードを追加",
+        "sharePasswordChange": "パスワードを変更",
+        "sharePasswordCancel": "パスワード変更をキャンセル",
+        "sharePasswordUpdate": "パスワードを更新",
+        "sharePasswordRemove": "パスワードを削除",
+        "sharePasswordRemoveTitle": "パスワード保護を解除しますか？",
+        "sharePasswordRemoveDescription": "共有リンクを知っている人は、パスワードなしでこのマップを閲覧できるようになります。",
+        "sharePasswordRemoveConfirm": "パスワードを削除",
+        "copyLink": "リンクをコピー",
+        "editShareUrl": "共有URLを編集",
+        "cancelShareUrlEdit": "リンクに戻る",
+        "confirmShareUrl": "共有URLを保存",
+        "shareSlugChecking": "利用可能か確認中…",
+        "shareSlugTaken": "このURLはすでに使用されています。別のURLをお試しください。",
+        "shareSlugInvalid": "3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。",
+        "shareSlugNetworkError": "利用可能か確認できませんでした。接続を確認して再試行してください。",
+        "shareSlugSaveError": "このURLを保存できませんでした。もう一度お試しください。",
+        "copyFailed": "共有リンクをコピーできませんでした。手動で選択してコピーしてください。",
+        "shareFailed": "共有リンクを更新できませんでした。マップは引き続きアカウントに保存されています。",
+        "sharedMapTitle": "共有マップ",
+        "mapLookupTitle": "共有マップを探す",
+        "mapLookupDescription": "マップID、共有ID、またはマップのスラッグを入力して共有マップを表示します。",
+        "mapLookupLabel": "マップID、共有ID、またはスラッグ",
+        "mapLookupPlaceholder": "マップ参照を入力",
+        "mapLookupSubmit": "マップを表示",
+        "sharedMapPasswordTitle": "このマップはパスワードで保護されています",
+        "sharedMapPasswordDescription": "マップの所有者から受け取ったパスワードを入力して閲覧してください。",
+        "sharedMapUnlock": "マップのロックを解除",
+        "sharedMapPasswordIncorrect": "パスワードが違います。もう一度お試しください。",
+        "sharedMapUnlockFailed": "マップのロックを解除できませんでした。もう一度お試しください。",
+        "sharedMapNotFoundTitle": "このマップリンクは利用できません",
+        "sharedMapNotFoundDescription": "リンクが無効、期限切れ、または取り消されている可能性があります。",
+        "sharedMapUnavailableStatus": "共有リンクが利用できません",
+        "sharedMapUnavailableCaption": "このリンクにマップが見つかりません",
+        "validation": {
+            "required_tag": "各同盟のタグを入力してください。",
+            "too_long_tag": "同盟タグは4文字以下でなければなりません。",
+            "required": "各同盟に名前を入力してください。",
+            "too_long": "同盟名は12文字以下でなければなりません。",
+            "invalid_color": "有効な同盟の色を選択してください。",
+            "duplicate_name": "同盟名は固有のものでなければなりません。",
+            "duplicate_tag": "同盟タグは固有のものでなければなりません。",
+            "minimum": "少なくとも1つの同盟を追加してください。",
+            "maximum": "マップには最大10の同盟を含めることができます。"
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "マップガイド",
+            "tooltip": "マップ機能のヘルプ"
+        },
+        "picker": {
+            "title": "どの機能について知りたいですか？",
+            "description": "機能を選んで短いチュートリアルを見るか、マップ全体のガイドを始めましょう。",
+            "featuredLabel": "完全ガイド",
+            "startTour": "ガイドを開始",
+            "categories": {
+                "mapBasics": "マップの基本",
+                "alliances": "同盟",
+                "regionManagement": "地域の管理",
+                "sharingExport": "共有と書き出し"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "マップ全体をガイド",
+                "description": "マップと主な機能を確認します。"
+            },
+            "navigate": {
+                "title": "マップを移動する",
+                "description": "マップの移動と拡大・縮小方法を学びます。"
+            },
+            "stageSelector": {
+                "title": "ステージ選択について",
+                "description": "各ステージの表示内容と初期／最終の比較方法を確認できます。"
+            },
+            "mapManagement": {
+                "title": "マップを切り替え・作成",
+                "description": "アカウントのマップを選択するか、新しいマップを作成します。"
+            },
+            "alliances": {
+                "title": "同盟の地域を見る",
+                "description": "同盟を選び、地域と概要を表示します。"
+            },
+            "importAlliances": {
+                "title": "同盟をインポート",
+                "description": "別のマップから選択した同盟をこのマップにコピーします。",
+                "unavailable": "同盟をインポートするには、先に別のマップを作成してください。"
+            },
+            "addAlliance": {
+                "title": "同盟を追加する",
+                "description": "同盟の追加方法を学びます。",
+                "unavailable": "同盟数が上限に達しています。"
+            },
+            "assign": {
+                "title": "地域を割り当てる",
+                "description": "マップ上の地域に同盟を割り当てます。",
+                "unavailable": "地域を割り当てるには、先に同盟を追加してください。"
+            },
+            "unassigned": {
+                "title": "未割り当ての地域を探す",
+                "description": "レベル別の概要から同盟未設定の地域を探します。"
+            },
+            "saveShare": {
+                "title": "保存・ダウンロード・共有",
+                "description": "変更を保存し、PNGをダウンロードするかリンクを共有します。"
+            }
+        },
+        "prompt": {
+            "title": "クイックガイドを見ますか？",
+            "body": "マップの見方、地域の同盟への割り当て、計画の保存や共有方法を学びます。所要時間は約1分です。",
+            "start": "ガイドを開始",
+            "skip": "ガイドをスキップ"
+        },
+        "controls": {
+            "next": "次へ",
+            "back": "戻る",
+            "skipTour": "ガイドをスキップ",
+            "skipStep": "この手順をスキップ",
+            "finish": "完了",
+            "progress": "{{total}}件中{{current}}件目",
+            "stepAnnouncement": "{{total}}件中{{current}}件目：{{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "同盟マップを計画する",
+                "body": "地域と都市はすでにマップに表示されています。同盟の追加、地域の割り当て、InitialとFinalの比較、計画の保存や共有方法を学びます。"
+            },
+            "navigate": {
+                "title": "マップを移動する",
+                "bodyDesktop": "空白部分をドラッグしてマップを移動します。マウスホイールで拡大・縮小するか、ズーム操作で{{min}}%から{{max}}%に設定します。マップにカーソルを合わせると座標が表示されます。",
+                "bodyTouch": "空白部分をドラッグしてマップを移動します。2本指でピンチして拡大・縮小するか、ズーム操作で{{min}}%から{{max}}%に設定します。"
+            },
+            "stageList": {
+                "title": "このマップのステージ",
+                "bodyDesktop": "タブには保存済みの割り当てステージが順に表示されます。InitialとFinalは両端のステージで、その間にある名前付きステージはカスタムです。タブを選ぶと、そのステージの割り当てが表示されます。",
+                "bodyMobile": "マップ上部の現在のステージ名をタップすると一覧が開きます。InitialとFinalは両端のステージで、その間の名前付きステージはカスタムです。ステージを選ぶと保存済みの割り当てが表示されます。"
+            },
+            "stageDetails": {
+                "title": "ステージ名と詳細",
+                "bodyDesktop": "各ステージには見分けるためのパターンマーカーがあります。日付が設定されたステージを選ぶと、名前の下に日付範囲が表示されます。編集可能な場合、鉛筆で選択中のステージを編集でき、カスタムステージをドラッグして順序を変更できます。",
+                "bodyMobile": "各行にはステージ名とパターンマーカーが表示されます。選択中のステージに日付範囲があれば、それも表示されます。編集可能な場合、鉛筆で編集し、カスタムステージをドラッグして順序を変更できます。"
+            },
+            "stageCompare": {
+                "title": "InitialとFinalを比較",
+                "bodyDesktop": "CompareではInitialとFinalの割り当てを同時に表示します。縞模様はInitial、塗りつぶしはFinalです。カスタムステージは含まれません。Compareをオフにすると選択中のステージに戻ります。",
+                "bodyMobile": "ステージ選択を開くとCompareがあります。InitialとFinalを同時に表示し、縞模様はInitial、塗りつぶしはFinalを示します。カスタムステージは含まれません。オフにすると選択中のステージに戻ります。"
+            },
+            "stageAdd": {
+                "title": "ステージを追加",
+                "bodyDesktop": "ステージバーの末尾にある + を選択します。一意の名前（1～16文字）を入力し、未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で変更せず終了します。10件に達した場合や空きパターンがない場合、+ は無効です。このガイドはフォームを開いたり送信したりしません。",
+                "bodyMobile": "現在のステージ名から一覧を開き、「ステージを追加」をタップします。一意の名前（1～16文字）と未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で終了します。10件に達した場合や空きパターンがない場合は追加できません。このガイドはフォームを開いたり送信したりしません。"
+            },
+            "mapManagement": {
+                "title": "マップ",
+                "body": "マップセレクターでアカウント内のマップを切り替えます。「マップを作成」を選ぶと、同盟や割り当てを個別に管理できる新しいマップを作成できます。"
+            },
+            "alliances": {
+                "title": "同盟",
+                "body": "同盟を選ぶと、その地域が強調表示され、レベル別の概要が表示されます。もう一度選ぶと強調表示が解除されます。「詳細」には全地域が表示されます。",
+                "bodyEmpty": "追加した同盟がここに表示されます。同盟を選ぶと、その地域が強調表示され、レベル別の概要を確認できます。"
+            },
+            "importAlliances": {
+                "title": "別のマップから同盟をインポート",
+                "body": "同盟リストで「同盟をインポート」を選び、インポート元のマップを選択して、コピーする同盟を選びます。このマップにすでにある同盟は選択できません。インポート前に選択を解除することもできます。インポートした同盟のタグ、名前、色は引き継がれますが、地域の割り当てはコピーされません。"
+            },
+            "assign": {
+                "title": "地域を割り当てる",
+                "bodyWaiting": "例として地域が強調表示されています。地域を選ぶと割り当てメニューが開きます。変更したくない場合はこの手順をスキップしてください。",
+                "bodyNoAlliances": "例として地域が強調表示されています。地域を選ぶと割り当てメニューが開きます。割り当てには同盟が必要です。先に「同盟を追加する」に戻れます。",
+                "bodyPopup": "「両方」表示では、まずInitialまたはFinalを選びます。次に同盟、または割り当てを解除する「未割り当て」を選びます。選択内容はマップに反映されます。"
+            },
+            "unassigned": {
+                "title": "未割り当ての地域を探す",
+                "body": "この行にはレベルごとの未割り当て地域数が表示されます。レベルを選ぶと地域が強調表示され、再度選ぶと解除されます。「両方」表示では両方で未割り当ての地域のみを数えます。InitialまたはFinal表示では選択した側のみを数えます。"
+            },
+            "manage": {
+                "title": "同盟を管理する",
+                "body": "ここでは最大{{max}}件の同盟を追加できます。同盟には{{tagMax}}文字以内の短いタグと色が必要です。名前は任意で、{{nameMax}}文字以内です。",
+                "bodyEdit": "鉛筆アイコンを選ぶと同盟を編集できます。",
+                "bodyDelete": "同盟を削除すると、InitialとFinalの両方からその割り当てがすべて解除されます。"
+            },
+            "addAlliance": {
+                "title": "同盟を追加する",
+                "body": "同盟追加フォームが開いています。ガイドに沿って入力し、「保存」または「キャンセル」を選んでください。チュートリアルがフォームを入力・送信することはありません。"
+            },
+            "saveChanges": {
+                "title": "保存更改",
+                "owner": "更改はアカウントに保存されます。「保存」を選択すると、すぐに保存できます。",
+                "guest": "更改はこのブラウザーに自動保存されます。「保存」を選択すると、すぐに保存できます。"
+            },
+            "downloadMap": {
+                "title": "マップをダウンロード",
+                "body": "「ダウンロード」を選択して、マップをPNG画像として書き出します。",
+                "bodyViaShare": "画面が小さい場合は、「共有」を開いて「ダウンロード」を選択すると、PNG画像を書き出せます。"
+            },
+            "shareMap": {
+                "title": "マップを共有",
+                "guest": "リンクの共有にはアカウントが必要です。共有リンクは閲覧専用ページを作成するため、ほかの人はマップを見られますが編集はできません。",
+                "owner": "「共有」を開き、「URLを編集」を選んでリンクの末尾をカスタマイズします。3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。使用可能な末尾を保存してからリンクをコピーします。閲覧者はマップの移動や拡大縮小はできますが、編集はできません。"
+            },
+            "restartTutorial": {
+                "title": "ガイドをもう一度見る",
+                "body": "ヘッダーの「ヘルプ」を選び、機能別チュートリアルまたはマップ全体のガイドを選択します。"
+            }
+        },
+        "addAllianceGuide": {
+            "label": "同盟フォームガイド",
+            "progress": "フォームガイド：{{total}}件中{{current}}件目",
+            "back": "戻る",
+            "next": "次へ",
+            "done": "完了",
+            "steps": {
+                "tag": {
+                    "title": "短いタグを選ぶ",
+                    "body": "同盟タグを入力します。必須項目で、{{tagMax}}文字以内です。"
+                },
+                "name": {
+                    "title": "同盟名を追加する",
+                    "body": "同盟名は任意で、{{nameMax}}文字以内です。"
+                },
+                "color": {
+                    "title": "色を選ぶ",
+                    "body": "マップ上で同盟と地域を見分ける色を選びます。"
+                },
+                "save": {
+                    "title": "準備ができたら保存",
+                    "body": "「保存」を選ぶと同盟がマップに追加されます。実際に変更されるため、チュートリアルが代わりに保存することはありません。追加せずに閉じるには「キャンセル」を選んでください。"
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "マップを選択",
+            "title": "何を計画しますか？",
+            "description": "計画に合うマップを選べます。ここに戻ればいつでもプランナーを切り替えられます。",
+            "backHome": "ホームへ戻る",
+            "caption": "計画スペースを選択",
+            "sectionKicker": "マッププランナー",
+            "sectionTitle": "プランナーを選ぶ",
+            "options": {
+                "city": {
+                    "eyebrow": "都市マップ",
+                    "title": "都市プランナー",
+                    "description": "都市マップを作成・管理し、同盟を整理して一緒に領域を計画します。",
+                    "action": "都市プランナーを開く"
+                },
+                "capital": {
+                    "eyebrow": "首都 / SVS マップ",
+                    "title": "首都/SVSプランナー",
+                    "description": "専用のイベントマップエディターで首都またはSVSの領域を計画します。",
+                    "action": "首都/SVSプランナーを開く"
+                },
+                "volcano": {
+                    "eyebrow": "火山マップ",
+                    "title": "火山プランナー",
+                    "description": "火山の領域、ルート、同盟支配を計画します。",
+                    "action": "検討中",
+                    "editorAction": "火山マップエディターを開く"
+                },
+                "canyonClash": {
+                    "eyebrow": "キャニオンクラッシュマップ",
+                    "title": "キャニオンクラッシュ",
+                    "description": "アライアンスでキャニオンクラッシュのルートと領域を計画できます。",
+                    "action": "検討中"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ キャニオンクラッシュマップ：\n怠け心による人質中",
+                "subtitle": "キャニオンは準備できています。マップエディターはまだです。",
+                "message": "キャニオンクラッシュマップは現在検討中です。要するに、Sankeyyyの想像にはあるものの、まだ何も進んでいません。",
+                "motivation": "開発を急ぎたいですか？Sankeyyyに花を贈るか、たくさん褒めてみてください。彼はすぐ気が散るため、この開発はそういう仕組みです。",
+                "briberyTitle": "実現させるには？",
+                "flowersTitle": "花",
+                "complimentsTitle": "褒め言葉",
+                "complimentPickerTitle": "Sankeyyyへの褒め言葉を選ぶ",
+                "roll": "褒め言葉を選ぶ",
+                "rolling": "選択中…",
+                "copyCompliment": "この褒め言葉をコピー",
+                "compliments": [
+                    "Sankeyyy、伝説の英雄ですか？あなたがいるとステート全体が強くなります。",
+                    "ゾンビまであなたを見て立ち止まりそうです。",
+                    "あなたの笑顔は最大レベルの英雄より高スペックです。",
+                    "みんながログインする理由は、きっとあなたです。",
+                    "あなたのそばでは首都も普通に見えます。",
+                    "最後の補給箱なら、あなたに譲ります。ここではそれが本気の証です。",
+                    "あなたの存在はフル同盟ラリーより強いです。",
+                    "あなたはステート565の平和な一日より珍しい存在です。",
+                    "魅力が部隊なら、満員の軍団になっています。",
+                    "どんなラリーでも、あなたのマーチにはついていきます。",
+                    "Sankeyyy、あなたは伝説級の報酬です。",
+                    "あなたがいるとサーバー全体が輝きます。"
+                ],
+                "profileLabel": "開発者プロフィール",
+                "developerName": "Sankeyyy",
+                "stateLabel": "ステート",
+                "allianceLabel": "同盟",
+                "rankLabel": "ランク",
+                "rankAside": "忙しく見えるだけの重要人物。",
+                "disclaimer": "褒め言葉で開発が速くなる場合があります。効果は保証されません。花は返品できません。",
+                "copySuccess": "贈り物メッセージをコピーしました。",
+                "copyFailed": "贈り物メッセージをコピーできませんでした。"
+            }
+        },
         "welcome": {
             "heroEyebrow": "新しい章がここから始まります",
             "titleLead": "州565へ",
@@ -101,12 +613,15 @@
                     "action": "ゲームを始める"
                 },
                 "map": {
-                    "action": "マップ作成を始める",
-                    "description": "移住用のインタラクティブマップを作成・探索し、同盟を整理して領地を計画できます。",
                     "eyebrow": "マップを計画する",
-                    "title": "マップエディターを開く"
+                    "title": "マップエディターを開く",
+                    "description": "移住用のインタラクティブマップを作成・探索し、同盟を整理して領地を計画できます。",
+                    "action": "マップ作成を始める"
                 }
             }
+        },
+        "confirmation": {
+            "breadcrumb": "確認"
         },
         "tracker": {
             "eyebrow": "州565 / 申請状況",
@@ -126,6 +641,54 @@
             "sessionSignInAgain": "続行するには再度サインインしてください。",
             "signIn": "サインイン",
             "signOut": "サインアウト",
+            "map": {
+                "title": "インタラクティブ・アライアンスの地図",
+                "collapseSidebar": "地図サイドバーを折りたたむ",
+                "expandSidebar": "地図サイドバーを展開",
+                "zoomIn": "拡大する",
+                "zoomOut": "縮小",
+                "downloadImage": "地図をPNGでダウンロード",
+                "downloadImageSuccess": "地図画像をダウンロードしました。",
+                "downloadImageFailed": "地図画像をダウンロードできませんでした。",
+                "shareMap": "地図を共有",
+                "shareMapDescription": "このリンクをコピーして、現在の地図表示を共有できます。",
+                "shareLinkCopied": "リンクをクリップボードにコピーしました。",
+                "shareLinkCopyFailed": "リンクをコピーできませんでした。リンクを選択して手動でコピーできます。",
+                "alliances": "連合",
+                "regionCount": "{{count}}地域",
+                "noAssignedRegions": "この同盟には地域が割り当てられていない.",
+                "moreDetail": "詳細 →",
+                "finalModeNote": "最終地域のみ表示されます。バフは最終割り当てに基づきます。",
+                "levelCity": "Lvl {{level}} - {{city}}",
+                "coordinates": "座標：X {{x}}、Y {{y}}",
+                "captureBuffs": {
+                    "total": "最終合計バフ",
+                    "foodProductionSpeed": "食料生産速度 +{{percent}}%",
+                    "zentYieldsBonus": "Zent収益ボーナス +{{percent}}%",
+                    "constructionSpeed": "建設速度 +{{percent}}%",
+                    "troopAtk": "部隊攻撃力 +{{percent}}%"
+                },
+                "zoomPercent": "{{percent}}%",
+                "level": "レベル",
+                "alliance": "連合",
+                "region": "地域",
+                "unassigned": "割り当てられていない",
+                "cities": "都市",
+                "regionName": "地域 {{number}}",
+                "assignmentModes": {
+                    "label": "マップの割り当てモード",
+                    "initial": "初期",
+                    "final": "最終",
+                    "startName": "開始",
+                    "endName": "終了",
+                    "both": "両方"
+                },
+                "loadingSavedMap": "保存した地図を読み込み中...",
+                "savedMapLoadFailed": "保存した地図を読み込めませんでした。",
+                "savedMapSaveFailed": "地図の変更を保存できませんでした。",
+                "savingMap": "地図を保存中...",
+                "mapSaved": "地図を保存しました"
+            },
             "reviewAccess": "アクセスを確認",
             "tokenPlaceholder": "秘密のUUIDまたはトークンを貼り付け",
             "tokenVerifyError": "アクセストークンを確認できませんでした。リンクまたはキーを確認して、もう一度お試しください。",
@@ -136,55 +699,7 @@
             "tokenLabel": "リーダー用アクセストークンまたはUUID",
             "verifying": "確認中…",
             "authenticate": "認証",
-            "loginPrivacy": "リーダー専用アクセスです。セッションは自動的に期限切れとなり、州管理者が無効化できます。",
-            "map": {
-                "title": "インタラクティブ・アライアンスの地図",
-                "zoomIn": "拡大する",
-                "zoomOut": "縮小",
-                "alliances": "連合",
-                "regionCount": "{{count}}地域",
-                "noAssignedRegions": "この同盟には地域が割り当てられていない.",
-                "moreDetail": "詳細 →",
-                "levelCity": "Lvl {{level}} - {{city}}",
-                "zoomPercent": "{{percent}}%",
-                "level": "レベル",
-                "alliance": "連合",
-                "region": "地域",
-                "unassigned": "割り当てられていない",
-                "cities": "都市",
-                "regionName": "地域 {{number}}",
-                "loadingSavedMap": "保存した地図を読み込み中...",
-                "savedMapLoadFailed": "保存した地図を読み込めませんでした。",
-                "savedMapSaveFailed": "地図の変更を保存できませんでした。",
-                "savingMap": "地図を保存中...",
-                "mapSaved": "地図を保存しました",
-                "captureBuffs": {
-                    "total": "最終合計バフ",
-                    "foodProductionSpeed": "食料生産速度 +{{percent}}%",
-                    "zentYieldsBonus": "Zent収益ボーナス +{{percent}}%",
-                    "constructionSpeed": "建設速度 +{{percent}}%",
-                    "troopAtk": "部隊攻撃力 +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "マップの割り当てモード",
-                    "initial": "初期",
-                    "final": "最終",
-                    "startName": "開始",
-                    "endName": "終了",
-                    "both": "両方"
-                },
-                "downloadImage": "地図をPNGでダウンロード",
-                "downloadImageFailed": "地図画像をダウンロードできませんでした。",
-                "downloadImageSuccess": "地図画像をダウンロードしました。",
-                "shareMap": "地図を共有",
-                "shareMapDescription": "このリンクをコピーして、現在の地図表示を共有できます。",
-                "shareLinkCopied": "リンクをクリップボードにコピーしました。",
-                "shareLinkCopyFailed": "リンクをコピーできませんでした。リンクを選択して手動でコピーできます。",
-                "finalModeNote": "最終地域のみ表示されます。バフは最終割り当てに基づきます。",
-                "coordinates": "座標：X {{x}}、Y {{y}}",
-                "collapseSidebar": "地図サイドバーを折りたたむ",
-                "expandSidebar": "地図サイドバーを展開"
-            }
+            "loginPrivacy": "リーダー専用アクセスです。セッションは自動的に期限切れとなり、州管理者が無効化できます。"
         },
         "about565": {
             "state": "州565",
@@ -252,74 +767,6 @@
                 "banterDescription": "冗談を言い合い、からかい合い、競い合います。しかし、楽しく過ごすことと、誰かを居づらくさせることは違います。その違いは大切だと考えています。",
                 "peopleTitle": "順位より仲間",
                 "peopleDescription": "勝ちたい気持ちはありますが、コミュニティを犠牲にしてまで勝とうとは思いません。楽しむためのゲームで、誰かを苦しめてまで得る価値のあるイベントや順位はありません。"
-            }
-        },
-        "confirmation": {
-            "breadcrumb": "確認"
-        },
-        "mapPlanner": {
-            "eyebrow": "マップを選択",
-            "title": "何を計画しますか？",
-            "description": "計画に合うマップを選べます。ここに戻ればいつでもプランナーを切り替えられます。",
-            "backHome": "ホームへ戻る",
-            "caption": "計画スペースを選択",
-            "sectionKicker": "マッププランナー",
-            "sectionTitle": "プランナーを選ぶ",
-            "options": {
-                "city": {
-                    "eyebrow": "都市マップ",
-                    "title": "都市プランナー",
-                    "description": "都市マップを作成・管理し、同盟を整理して一緒に領域を計画します。",
-                    "action": "都市プランナーを開く"
-                },
-                "capital": {
-                    "eyebrow": "首都 / SVS マップ",
-                    "title": "首都/SVSプランナー",
-                    "description": "専用のイベントマップエディターで首都またはSVSの領域を計画します。",
-                    "action": "首都/SVSプランナーを開く"
-                },
-                "volcano": {
-                    "eyebrow": "火山マップ",
-                    "title": "火山プランナー",
-                    "description": "火山の領域、ルート、同盟支配を計画します。",
-                    "action": "検討中"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 火山プランナー：怠惰に人質にされている",
-                "subtitle": "火山だけが不活性というわけではありません。",
-                "message": "この機能はまだ検討中です。訳すと、Sankeyyyの想像の中にあるだけで、まだ何も進んでいません。",
-                "motivation": "開発を急ぎたい？Sankeyyyに花を贈るか、褒め言葉を送ってください。彼はすぐ気が散るため、この開発チームではそれが近道です。",
-                "briberyTitle": "実現させるには？",
-                "flowersTitle": "花",
-                "complimentsTitle": "褒め言葉",
-                "complimentPickerTitle": "Sankeyyyへの褒め言葉を選ぶ",
-                "roll": "褒め言葉を選ぶ",
-                "rolling": "選択中…",
-                "copyCompliment": "この褒め言葉をコピー",
-                "compliments": [
-                    "Sankeyyy、伝説の英雄ですか？あなたがいるとステート全体が強くなります。",
-                    "ゾンビまであなたを見て立ち止まりそうです。",
-                    "あなたの笑顔は最大レベルの英雄より高スペックです。",
-                    "みんながログインする理由は、きっとあなたです。",
-                    "あなたのそばでは首都も普通に見えます。",
-                    "最後の補給箱なら、あなたに譲ります。ここではそれが本気の証です。",
-                    "あなたの存在はフル同盟ラリーより強いです。",
-                    "あなたはステート565の平和な一日より珍しい存在です。",
-                    "魅力が部隊なら、満員の軍団になっています。",
-                    "どんなラリーでも、あなたのマーチにはついていきます。",
-                    "Sankeyyy、あなたは伝説級の報酬です。",
-                    "あなたがいるとサーバー全体が輝きます。"
-                ],
-                "profileLabel": "開発者プロフィール",
-                "developerName": "Sankeyyy",
-                "stateLabel": "ステート",
-                "allianceLabel": "同盟",
-                "rankLabel": "ランク",
-                "rankAside": "忙しく見えるだけの重要人物。",
-                "disclaimer": "褒め言葉で開発が速くなる場合があります。効果は保証されません。花は返品できません。",
-                "copySuccess": "贈り物メッセージをコピーしました。",
-                "copyFailed": "贈り物メッセージをコピーできませんでした。"
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "読み取りをキャンセルしました。以下で情報を手動入力できます。",
             "invalidScore": "計算された移民スコアは10～1000である必要があるため、申請データは受け付けられませんでした。データが無効な可能性があります。",
             "continue": "戦闘戦力へ進む",
+            "clearForm": "やり直す",
+            "clearFormTitle": "フォームデータをすべてクリアしますか?",
+            "clearFormConfirmation": "これにより、アプリケーションの各ステップで入力されたすべての値が削除されます。この操作は元に戻すことができません。",
             "screenshotOptional": "戦力詳細のスクリーンショット（任意）",
             "intro": "スクリーンショットをアップロードして以下の項目を自動入力するか、スキップして手動で入力してください。",
             "title": "戦力詳細のスクリーンショット",
@@ -513,10 +963,7 @@
             "techPlaceholder": "例：19,187,725",
             "troopPlaceholder": "例：66,198,020",
             "heroPlaceholder": "例：62,634,222",
-            "vehiclePlaceholder": "例：9,436,786",
-            "clearForm": "やり直す",
-            "clearFormTitle": "フォームデータをすべてクリアしますか?",
-            "clearFormConfirmation": "これにより、アプリケーションの各ステップで入力されたすべての値が削除されます。この操作は元に戻すことができません。"
+            "vehiclePlaceholder": "例：9,436,786"
         },
         "groupUpload": {
             "invalidType": "PNGまたはJPG/JPEG形式の画像を選択してください。",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "例：45,000,000",
             "vehiclePlaceholder": "例：8,000,000"
         },
+        "groupT10": {
+            "label": "T10の研究",
+            "complete": "完了",
+            "incomplete": "進行中",
+            "percent": "研究完了 (0-99%)",
+            "autoComplete": "Tech Power が 25M を超えているため、自動的に完了とマークされます。",
+            "resolveMember": "続行する前に、{{name}} の T10 研究ステータスと進捗状況を追加します。"
+        },
         "review": {
             "updateFailed": "申請の更新に失敗しました",
             "deleted": "この申請は削除されたため、更新できません。未保存の入力内容は残っています。送信するには新しい申請を開始してください。",
@@ -667,22 +1122,14 @@
             "f1": "0より大きいF1アリーナ戦力を入力してください。",
             "f2": "0より大きいF2アリーナ戦力を入力してください。",
             "f3": "0より大きいF3アリーナ戦力を入力してください。",
+            "t10Research": "T10 研究が完了しているかどうかを選択します。",
+            "t10ResearchPercent": "0 ～ 99 の整数完了率を入力します。",
             "migrationType": "個人またはグループの移民を選択してください。",
             "representative": "グループ代表者のゲーム内名を入力してください。",
             "destinations": "「どの同盟でも」を選ぶか、移転先を1つ以上選択してください。",
             "reason": "移民を希望する理由を10文字以上で入力してください。",
             "reasonMax": "理由は1,000文字以内で入力してください。",
-            "commentsMax": "追加コメントは1,000文字以内で入力してください。",
-            "t10Research": "T10 研究が完了しているかどうかを選択します。",
-            "t10ResearchPercent": "0 ～ 99 の整数完了率を入力します。"
-        },
-        "groupT10": {
-            "label": "T10の研究",
-            "complete": "完了",
-            "incomplete": "進行中",
-            "percent": "研究完了 (0-99%)",
-            "autoComplete": "Tech Power が 25M を超えているため、自動的に完了とマークされます。",
-            "resolveMember": "続行する前に、{{name}} の T10 研究ステータスと進捗状況を追加します。"
+            "commentsMax": "追加コメントは1,000文字以内で入力してください。"
         }
     },
     "components": {
@@ -1018,15 +1465,22 @@
             "taglineLead": "外は静か。",
             "taglineEmphasis": "中は混沌。",
             "survival": "サバイバルモード",
+            "survivalDescription": "ウェーブから生き延びる",
             "campaign": "キャンペーンモード",
+            "campaignDescription": "ミッションをクリアする",
+            "siege": "包囲",
+            "siegeDescription": "領土を守り抜く",
             "howToPlay": "遊び方",
             "fieldGuides": "フィールドガイド",
+            "guides": "ガイド",
             "leaderboard": "ランキング",
+            "secondaryNavigation": "ゲームメニュー",
             "settings": "設定",
             "communityLead": "コミュニティ",
             "communityTail": "による作品",
             "backToMenu": "メニューに戻る",
             "backToPauseMenu": "ポーズメニューに戻る",
+            "closeAccount": "プレイヤーのアカウントを閉じる",
             "stagesReached": "到達ステージ",
             "statPoints": "ステータスポイント",
             "area": "エリア {{number}}",
@@ -1089,14 +1543,42 @@
             "closeCampaign": "キャンペーン選択を閉じる",
             "closeLeaderboard": "ランキングを閉じる",
             "closeGuides": "ガイドを閉じる",
-            "closeSettings": "設定を閉じる",
-            "survivalDescription": "ウェーブから生き延びる",
-            "campaignDescription": "ミッションをクリアする",
-            "siege": "包囲",
-            "siegeDescription": "領土を守り抜く",
-            "guides": "ガイド",
-            "secondaryNavigation": "ゲームメニュー",
-            "closeAccount": "プレイヤーのアカウントを閉じる"
+            "closeSettings": "設定を閉じる"
+        },
+        "siege": {
+            "title": "包囲",
+            "difficulty": {
+                "easy": "簡単だ",
+                "medium": "中間",
+                "difficult": "難しい",
+                "impossible": "できない"
+            },
+            "locked": "鍵を閉じる",
+            "unlocked": "解鎖された",
+            "levels": "レベル",
+            "level": "レベル {{number}}",
+            "levelNotCleared": "許可されていない",
+            "back": "戻る",
+            "mainMenu": "メインメニュー",
+            "troops": "軍隊",
+            "survivors": "残存部隊: {{count}}",
+            "score": "スコア",
+            "bestScore": "個人的なベスト",
+            "lost": "敗北",
+            "won": "レベルクリア",
+            "stars": "{{count}}星",
+            "best": "ベスト: {{count}}部隊",
+            "playAgain": "再び演奏する",
+            "continue": "別のレベルを選択",
+            "paused": "休憩",
+            "preparingTitle": "戦場の準備",
+            "preparingDescription": "{{level}}用のロードシーンと防御.",
+            "canvasLabel": "包囲戦ゲーム：レベル {{level}}。どの方向にも自由に移動できます。",
+            "loading": "包囲レベルを充電する...",
+            "loadError": "包囲レベルが加えられませんでした: {{error}}",
+            "engineError": "包囲戦を開始できませんでした：{{error}}",
+            "retry": "もう一度やってみよう",
+            "progressSaveError": "進歩は保存できない: {{error}}"
         },
         "settings": {
             "title": "設定",
@@ -1115,7 +1597,31 @@
             "chooseLanguage": "言語を選択",
             "touchControls": "タッチ操作",
             "joysticksQuestion": "ジョイスティックを表示するタイミング",
+            "touchControlsTitle": "タッチコントロール",
             "touchControlsVisibility": "タッチ操作の表示",
+            "controlLayout": "コントロールのレイアウト",
+            "controlLayoutHint": "どちらの手が動きを制御するかを選択します。",
+            "rightHanded": "右利き",
+            "leftHanded": "左利き",
+            "joystickAppearance": "ジョイスティックの外観",
+            "joystickAppearanceHint": "両方のフローティングスティックをカスタマイズします。",
+            "baseOpacity": "ベースとグローの不透明度",
+            "thumbOpacity": "親指の不透明度",
+            "joystickSize": "ジョイスティックのサイズ",
+            "small": "小",
+            "medium": "中",
+            "large": "大",
+            "joystickPreview": "動きとエイムスティックのライブプレビュー",
+            "joystickBehaviour": "ジョイスティックの動作",
+            "joystickBehaviourHint": "移動スティックの表示方法を選択します。",
+            "fixed": "修正済み",
+            "floating": "フローティング",
+            "joystickPosition": "ポジション",
+            "edgePosition": "エッジ ({{side}})",
+            "innerPosition": "インナー ({{side}})",
+            "middlePositionMiddle": "ミドル",
+            "leftSide": "左",
+            "rightSide": "そうだよ",
             "auto": "自動",
             "always": "常に表示",
             "never": "表示しない",
@@ -1126,12 +1632,6 @@
             "battlefieldView": "戦場の表示を選択します。",
             "standard": "標準",
             "compact": "コンパクト",
-            "fullscreen": "全画面表示",
-            "fullscreenDescription": "ゲームの起動時の表示方法を選択します。",
-            "fullscreenOn": "全画面表示",
-            "fullscreenOnHint": "画面に集中",
-            "fullscreenOff": "ウィンドウ表示",
-            "fullscreenOffHint": "ブラウザーの操作部を表示",
             "pauseGame": "ゲームを一時停止",
             "keyBindings": "キー割り当て",
             "pressKey": "キーを押してください",
@@ -1165,31 +1665,7 @@
             "soundEffects": "効果音",
             "littleThings": "細かな音も大切に",
             "effectsVolume": "効果音の音量",
-            "soundEffectFootnote": "アイテム取得、ダメージ、戦闘の効果音。",
-            "touchControlsTitle": "タッチコントロール",
-            "controlLayout": "コントロールのレイアウト",
-            "controlLayoutHint": "どちらの手が動きを制御するかを選択します。",
-            "rightHanded": "右利き",
-            "leftHanded": "左利き",
-            "joystickAppearance": "ジョイスティックの外観",
-            "joystickAppearanceHint": "両方のフローティングスティックをカスタマイズします。",
-            "baseOpacity": "ベースとグローの不透明度",
-            "thumbOpacity": "親指の不透明度",
-            "joystickSize": "ジョイスティックのサイズ",
-            "small": "小",
-            "medium": "中",
-            "large": "大",
-            "joystickPreview": "動きとエイムスティックのライブプレビュー",
-            "joystickBehaviour": "ジョイスティックの動作",
-            "joystickBehaviourHint": "移動スティックの表示方法を選択します。",
-            "fixed": "修正済み",
-            "floating": "フローティング",
-            "joystickPosition": "ポジション",
-            "edgePosition": "エッジ ({{side}})",
-            "innerPosition": "インナー ({{side}})",
-            "middlePositionMiddle": "ミドル",
-            "leftSide": "左",
-            "rightSide": "そうだよ"
+            "soundEffectFootnote": "アイテム取得、ダメージ、戦闘の効果音。"
         },
         "hud": {
             "runStatus": "プレイ状況",
@@ -1243,6 +1719,9 @@
             "pauseDetails": "ポーズメニューの詳細",
             "coreAttributes": "基本能力",
             "fineTuneBuild": "生存者の能力構成を調整します。",
+            "firingRange": "射撃場",
+            "firingRangeDescription": "発射体の最大移動距離。",
+            "rangeUnit": "単位",
             "unlimitedStatsDev": "開発モードではステータスポイント無制限",
             "unusedStatPoints": "未使用のステータスポイント：{{count}}",
             "rareAbilities": "レア能力",
@@ -1273,10 +1752,7 @@
             "resumeWhenReady": "戻る準備ができたら再開してください。",
             "resume": "再開",
             "backToGame": "ゲームに戻る",
-            "guides": "ガイド",
-            "firingRange": "射撃場",
-            "firingRangeDescription": "発射体の最大移動距離。",
-            "rangeUnit": "単位"
+            "guides": "ガイド"
         },
         "effects": {
             "active": "有効な効果",
@@ -1358,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "生き残る",
+            "siegeImpossible": "包囲は不可能",
+            "siegeImpossibleSubmissionFailed": "Siege Impossibleのスコアを提出できないので 後で再試してください",
+            "siegeImpossibleSignIn": "ランキングボードにスコアを提出する前にサインインしてください.",
             "loading": "ランキングを読み込み中…",
             "loadFailed": "ランキングを読み込めません。",
             "retrying": "再試行中…",
@@ -1367,12 +1847,6 @@
             "score": "スコア",
             "time": "時間",
             "title": "ランキング",
-            "previous": "前へ",
-            "next": "次へ",
-            "survival": "生き残る",
-            "siegeImpossible": "包囲は不可能",
-            "siegeImpossibleSubmissionFailed": "Siege Impossibleのスコアを提出できないので 後で再試してください",
-            "siegeImpossibleSignIn": "ランキングボードにスコアを提出する前にサインインしてください.",
             "topThree": "トップ3人の選手",
             "you": "あなた",
             "yourRank": "あなたのランク",
@@ -1380,11 +1854,41 @@
             "pointsToPass": "{{points}} pts 通過する #{{rank}}",
             "onTop": "お前は上だ!",
             "pointsToReachTop": "{{points}} pts 頂点に到達する {{topN}}",
-            "pointsLabel": "{{score}}ポイント"
+            "pointsLabel": "{{score}}ポイント",
+            "previous": "前へ",
+            "next": "次へ"
         },
-        "submission": {
-            "name": "ランキング表示名",
-            "enterName": "スコアを送信する名前を入力してください。"
+        "account": {
+            "title": "プレイヤーのアカウント",
+            "checking": "プレイヤーの口座をチェックする...",
+            "signedInAs": "{{username}}としてサインしました.",
+            "recordsTitle": "リーダーボードの記録",
+            "rank": "ランク",
+            "highScore": "高いスコア",
+            "unranked": "ランク付けされていない",
+            "noScore": "まだスコアはない",
+            "signIn": "サインインする",
+            "signOut": "署名する",
+            "signingOut": "署名する...",
+            "createAccount": "アカウントを作成する",
+            "username": "ユーザー名",
+            "password": "パスワード",
+            "working": "待って...",
+            "requestFailed": "口座申請は完了できませんでした.もう一度お試しください.",
+            "invalidCredentials": "ユーザー名やパスワードは間違っています.",
+            "usernameConflict": "そのユーザー名は既に取られています もう1つ試してみてください",
+            "invalidInput": "ユーザー名とパスワードを確認して また試してみてください",
+            "tooManyRequests": "待って もう一度やってみてください",
+            "serviceUnavailable": "アカウントサービスは一時的に利用できません. 後で再試してください.",
+            "statusCheckFailed": "口座の状況を確認できませんでした 更新して再試してください",
+            "usernameChecking": "ユーザ名可用性をチェック",
+            "usernameAvailable": "ユーザー名が利用可能",
+            "usernameUnavailable": "ユーザー名は利用できません",
+            "usernameError": "ユーザ名可用性を確認できませんでした",
+            "usernameTakenHint": "ユーザー名が取られて もう1つ試してみてください",
+            "showPassword": "パスワードを表示する",
+            "hidePassword": "パスワードを隠す",
+            "randomizeAvatar": "ランダムなアバター"
         },
         "results": {
             "practice": "練習プレイ",
@@ -1416,6 +1920,9 @@
             "nextRun": "次の挑戦は、あなたの手で",
             "retryLevel": "レベルを再挑戦",
             "finalScore": "最終スコア",
+            "newHighScore": "新しい高点!",
+            "newHighScoreRecorded": "新しい高点記録!",
+            "personalBest": "個人的なベスト",
             "campaignRunsSeparate": "キャンペーンの記録は通常のサバイバル記録とは別に保存されます。",
             "campaignRun": "キャンペーンプレイ",
             "notThisTimeLead": "今回は",
@@ -1427,10 +1934,7 @@
             "wavesCleared": "クリアしたウェーブ",
             "zombiesEliminated": "ゾンビ撃破数",
             "timeSurvived": "生存時間",
-            "playAgain": "もう一度プレイ",
-            "newHighScore": "新しい高点!",
-            "newHighScoreRecorded": "新しい高点記録!",
-            "personalBest": "個人的なベスト"
+            "playAgain": "もう一度プレイ"
         },
         "guides": {
             "closeDetails": "ガイドの詳細を閉じる",
@@ -1510,13 +2014,13 @@
             "campaignLocked": "このキャンペーンレベルはロック中か、利用できません。",
             "renderInitFailed": "ゲームの描画を初期化できませんでした。",
             "fullscreenExitFailed": "全画面表示を終了できませんでした。",
+            "fullscreenHoldEscape": "全画面表示を終了するには、Esc キーを押し続けます。",
+            "fullscreenPauseShortcut": "{{key}} を押して、全画面モードでゲームを一時停止します。",
+            "scoreSubmissionFailed": "あなたの新しい高分は保存できませんでした. 後でもう一度試してみてください.",
             "campaignProgressSaveFailed": "キャンペーンの進行状況を保存できませんでした：{{error}}",
             "campaignProgressSaveFailedSimple": "キャンペーンの進行状況を保存できませんでした。",
             "campaignPointsSaveFailed": "キャンペーンのステータスポイントを保存できませんでした：{{error}}",
-            "campaignPointsSaveFailedSimple": "キャンペーンのステータスポイントを保存できませんでした。",
-            "fullscreenHoldEscape": "全画面表示を終了するには、Esc キーを押し続けます。",
-            "fullscreenPauseShortcut": "{{key}} を押して、全画面モードでゲームを一時停止します。",
-            "scoreSubmissionFailed": "あなたの新しい高分は保存できませんでした. 後でもう一度試してみてください."
+            "campaignPointsSaveFailedSimple": "キャンペーンのステータスポイントを保存できませんでした。"
         },
         "canvas": {
             "ariaLabel": "565 Zombie Survival。設定した移動キーまたはタッチ操作で移動します。マウスか照準ジョイスティックで狙います。武器は選択方向へ自動で発射します。爆弾を拾い、設定した爆弾キーまたは画面ボタンを押して使います。タレットは最大5基まで所持でき、アリーナの空き場所を右クリックまたはダブルタップすると設置できます。",
@@ -1545,6 +2049,10 @@
             "ariaLabel": "ゲームを一時停止。EscapeまたはPキーを押してください。",
             "title": "一時停止 (Esc)",
             "label": "一時停止 (Esc)"
+        },
+        "fullscreenButton": {
+            "enter": "全画面表示に入る",
+            "exit": "全画面表示を終了する"
         },
         "bosses": {
             "charger": "チャージャー",
@@ -1829,77 +2337,6 @@
                 "name": "工業用コンテナ",
                 "description": "頑丈な金属板で補強された保管容器で、戦利品が入っています。"
             }
-        },
-        "fullscreenButton": {
-            "enter": "全画面表示に入る",
-            "exit": "全画面表示を終了する"
-        },
-        "siege": {
-            "title": "包囲",
-            "difficulty": {
-                "easy": "簡単だ",
-                "medium": "中間",
-                "difficult": "難しい",
-                "impossible": "できない"
-            },
-            "locked": "鍵を閉じる",
-            "unlocked": "解鎖された",
-            "levels": "レベル",
-            "level": "レベル {{number}}",
-            "levelNotCleared": "許可されていない",
-            "back": "戻る",
-            "mainMenu": "メインメニュー",
-            "troops": "軍隊",
-            "survivors": "残存部隊: {{count}}",
-            "score": "スコア",
-            "bestScore": "個人的なベスト",
-            "lost": "敗北",
-            "won": "レベルクリア",
-            "stars": "{{count}}星",
-            "best": "ベスト: {{count}}部隊",
-            "playAgain": "再び演奏する",
-            "continue": "別のレベルを選択",
-            "paused": "休憩",
-            "preparingTitle": "戦場の準備",
-            "preparingDescription": "{{level}}用のロードシーンと防御.",
-            "canvasLabel": "包囲戦ゲーム：レベル {{level}}。どの方向にも自由に移動できます。",
-            "loading": "包囲レベルを充電する...",
-            "loadError": "包囲レベルが加えられませんでした: {{error}}",
-            "engineError": "包囲戦を開始できませんでした：{{error}}",
-            "retry": "もう一度やってみよう",
-            "progressSaveError": "進歩は保存できない: {{error}}"
-        },
-        "account": {
-            "title": "プレイヤーのアカウント",
-            "checking": "プレイヤーの口座をチェックする...",
-            "signedInAs": "{{username}}としてサインしました.",
-            "recordsTitle": "リーダーボードの記録",
-            "rank": "ランク",
-            "highScore": "高いスコア",
-            "unranked": "ランク付けされていない",
-            "noScore": "まだスコアはない",
-            "signIn": "サインインする",
-            "signOut": "署名する",
-            "signingOut": "署名する...",
-            "createAccount": "アカウントを作成する",
-            "username": "ユーザー名",
-            "password": "パスワード",
-            "working": "待って...",
-            "requestFailed": "口座申請は完了できませんでした.もう一度お試しください.",
-            "invalidCredentials": "ユーザー名やパスワードは間違っています.",
-            "usernameConflict": "そのユーザー名は既に取られています もう1つ試してみてください",
-            "invalidInput": "ユーザー名とパスワードを確認して また試してみてください",
-            "tooManyRequests": "待って もう一度やってみてください",
-            "serviceUnavailable": "アカウントサービスは一時的に利用できません. 後で再試してください.",
-            "statusCheckFailed": "口座の状況を確認できませんでした 更新して再試してください",
-            "usernameChecking": "ユーザ名可用性をチェック",
-            "usernameAvailable": "ユーザー名が利用可能",
-            "usernameUnavailable": "ユーザー名は利用できません",
-            "usernameError": "ユーザ名可用性を確認できませんでした",
-            "usernameTakenHint": "ユーザー名が取られて もう1つ試してみてください",
-            "showPassword": "パスワードを表示する",
-            "hidePassword": "パスワードを隠す",
-            "randomizeAvatar": "ランダムなアバター"
         }
     },
     "capitalMapTutorial": {
@@ -2065,466 +2502,5 @@
         "spinnerLoading": "読み込み中",
         "carousel": "カルーセル",
         "slide": "スライド"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "マップガイド",
-            "tooltip": "マップ機能のヘルプ"
-        },
-        "picker": {
-            "title": "どの機能について知りたいですか？",
-            "description": "機能を選んで短いチュートリアルを見るか、マップ全体のガイドを始めましょう。",
-            "featuredLabel": "完全ガイド",
-            "startTour": "ガイドを開始",
-            "categories": {
-                "mapBasics": "マップの基本",
-                "alliances": "同盟",
-                "regionManagement": "地域の管理",
-                "sharingExport": "共有と書き出し"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "マップ全体をガイド",
-                "description": "マップと主な機能を確認します。"
-            },
-            "navigate": {
-                "title": "マップを移動する",
-                "description": "マップの移動と拡大・縮小方法を学びます。"
-            },
-            "modes": {
-                "title": "InitialとFinalを比較",
-                "description": "Initial、Final、両方の表示を確認します。"
-            },
-            "alliances": {
-                "title": "同盟の地域を見る",
-                "description": "同盟を選び、地域と概要を表示します。"
-            },
-            "addAlliance": {
-                "title": "同盟を追加する",
-                "description": "同盟の追加方法を学びます。",
-                "unavailable": "同盟数が上限に達しています。"
-            },
-            "assign": {
-                "title": "地域を割り当てる",
-                "description": "マップ上の地域に同盟を割り当てます。",
-                "unavailable": "地域を割り当てるには、先に同盟を追加してください。"
-            },
-            "unassigned": {
-                "title": "未割り当ての地域を探す",
-                "description": "レベル別の概要から同盟未設定の地域を探します。"
-            },
-            "manage": {
-                "title": "同盟を管理する",
-                "description": "同盟の編集や削除方法を学びます。"
-            },
-            "saveShare": {
-                "title": "保存・ダウンロード・共有",
-                "description": "変更を保存し、PNGをダウンロードするかリンクを共有します。"
-            },
-            "mapManagement": {
-                "title": "マップを切り替え・作成",
-                "description": "アカウントのマップを選択するか、新しいマップを作成します。"
-            },
-            "importAlliances": {
-                "title": "同盟をインポート",
-                "description": "別のマップから選択した同盟をこのマップにコピーします。",
-                "unavailable": "同盟をインポートするには、先に別のマップを作成してください。"
-            },
-            "stageSelector": {
-                "title": "ステージ選択について",
-                "description": "各ステージの表示内容と初期／最終の比較方法を確認できます。"
-            }
-        },
-        "prompt": {
-            "title": "クイックガイドを見ますか？",
-            "body": "マップの見方、地域の同盟への割り当て、計画の保存や共有方法を学びます。所要時間は約1分です。",
-            "start": "ガイドを開始",
-            "skip": "ガイドをスキップ"
-        },
-        "controls": {
-            "next": "次へ",
-            "back": "戻る",
-            "skipTour": "ガイドをスキップ",
-            "skipStep": "この手順をスキップ",
-            "finish": "完了",
-            "progress": "{{total}}件中{{current}}件目",
-            "stepAnnouncement": "{{total}}件中{{current}}件目：{{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "同盟マップを計画する",
-                "body": "地域と都市はすでにマップに表示されています。同盟の追加、地域の割り当て、InitialとFinalの比較、計画の保存や共有方法を学びます。"
-            },
-            "navigate": {
-                "title": "マップを移動する",
-                "bodyDesktop": "空白部分をドラッグしてマップを移動します。マウスホイールで拡大・縮小するか、ズーム操作で{{min}}%から{{max}}%に設定します。マップにカーソルを合わせると座標が表示されます。",
-                "bodyTouch": "空白部分をドラッグしてマップを移動します。2本指でピンチして拡大・縮小するか、ズーム操作で{{min}}%から{{max}}%に設定します。"
-            },
-            "modes": {
-                "title": "Initial、Final、両方",
-                "body": "InitialとFinalは別々の割り当てです。「両方」表示では重ねて表示され、単色はFinal、縞模様はInitialを表します。「両方」は表示専用です。地域を割り当てるときは、変更する側を選んでください。"
-            },
-            "alliances": {
-                "title": "同盟",
-                "body": "同盟を選ぶと、その地域が強調表示され、レベル別の概要が表示されます。もう一度選ぶと強調表示が解除されます。「詳細」には全地域が表示されます。",
-                "bodyEmpty": "追加した同盟がここに表示されます。同盟を選ぶと、その地域が強調表示され、レベル別の概要を確認できます。"
-            },
-            "assign": {
-                "title": "地域を割り当てる",
-                "bodyWaiting": "例として地域が強調表示されています。地域を選ぶと割り当てメニューが開きます。変更したくない場合はこの手順をスキップしてください。",
-                "bodyNoAlliances": "例として地域が強調表示されています。地域を選ぶと割り当てメニューが開きます。割り当てには同盟が必要です。先に「同盟を追加する」に戻れます。",
-                "bodyPopup": "「両方」表示では、まずInitialまたはFinalを選びます。次に同盟、または割り当てを解除する「未割り当て」を選びます。選択内容はマップに反映されます。"
-            },
-            "unassigned": {
-                "title": "未割り当ての地域を探す",
-                "body": "この行にはレベルごとの未割り当て地域数が表示されます。レベルを選ぶと地域が強調表示され、再度選ぶと解除されます。「両方」表示では両方で未割り当ての地域のみを数えます。InitialまたはFinal表示では選択した側のみを数えます。"
-            },
-            "manage": {
-                "title": "同盟を管理する",
-                "body": "ここでは最大{{max}}件の同盟を追加できます。同盟には{{tagMax}}文字以内の短いタグと色が必要です。名前は任意で、{{nameMax}}文字以内です。",
-                "bodyEdit": "鉛筆アイコンを選ぶと同盟を編集できます。",
-                "bodyDelete": "同盟を削除すると、InitialとFinalの両方からその割り当てがすべて解除されます。"
-            },
-            "addAlliance": {
-                "title": "同盟を追加する",
-                "body": "同盟追加フォームが開いています。ガイドに沿って入力し、「保存」または「キャンセル」を選んでください。チュートリアルがフォームを入力・送信することはありません。"
-            },
-            "saveShare": {
-                "title": "保存・ダウンロード・共有",
-                "saveGuest": "変更はこのブラウザーに自動保存されます。「保存」を選ぶと今すぐ保存できます。",
-                "saveOwner": "変更はアカウントに保存されます。「保存」を選ぶと今すぐ保存できます。",
-                "download": "「ダウンロード」を選ぶとマップをPNG画像として書き出せます。",
-                "downloadViaShare": "「共有」を開き、「ダウンロード」を選ぶとPNG画像を書き出せます。",
-                "shareGuest": "リンクの共有にはアカウントが必要です。相手は閲覧できますが編集できないページが作成されます。",
-                "shareOwner": "「共有」で閲覧専用リンクを作成します。閲覧者はマップの移動や拡大はできますが、編集はできません。"
-            },
-            "restartTutorial": {
-                "title": "ガイドをもう一度見る",
-                "body": "ヘッダーの「ヘルプ」を選び、機能別チュートリアルまたはマップ全体のガイドを選択します。"
-            },
-            "mapManagement": {
-                "title": "マップ",
-                "body": "マップセレクターでアカウント内のマップを切り替えます。「マップを作成」を選ぶと、同盟や割り当てを個別に管理できる新しいマップを作成できます。"
-            },
-            "importAlliances": {
-                "title": "別のマップから同盟をインポート",
-                "body": "同盟リストで「同盟をインポート」を選び、インポート元のマップを選択して、コピーする同盟を選びます。このマップにすでにある同盟は選択できません。インポート前に選択を解除することもできます。インポートした同盟のタグ、名前、色は引き継がれますが、地域の割り当てはコピーされません。"
-            },
-            "saveChanges": {
-                "title": "保存更改",
-                "owner": "更改はアカウントに保存されます。「保存」を選択すると、すぐに保存できます。",
-                "guest": "更改はこのブラウザーに自動保存されます。「保存」を選択すると、すぐに保存できます。"
-            },
-            "downloadMap": {
-                "title": "マップをダウンロード",
-                "body": "「ダウンロード」を選択して、マップをPNG画像として書き出します。",
-                "bodyViaShare": "画面が小さい場合は、「共有」を開いて「ダウンロード」を選択すると、PNG画像を書き出せます。"
-            },
-            "shareMap": {
-                "title": "マップを共有",
-                "guest": "リンクの共有にはアカウントが必要です。共有リンクは閲覧専用ページを作成するため、ほかの人はマップを見られますが編集はできません。",
-                "owner": "「共有」を開き、「URLを編集」を選んでリンクの末尾をカスタマイズします。3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。使用可能な末尾を保存してからリンクをコピーします。閲覧者はマップの移動や拡大縮小はできますが、編集はできません。"
-            },
-            "stageList": {
-                "title": "このマップのステージ",
-                "bodyDesktop": "タブには保存済みの割り当てステージが順に表示されます。InitialとFinalは両端のステージで、その間にある名前付きステージはカスタムです。タブを選ぶと、そのステージの割り当てが表示されます。",
-                "bodyMobile": "マップ上部の現在のステージ名をタップすると一覧が開きます。InitialとFinalは両端のステージで、その間の名前付きステージはカスタムです。ステージを選ぶと保存済みの割り当てが表示されます。"
-            },
-            "stageDetails": {
-                "title": "ステージ名と詳細",
-                "bodyDesktop": "各ステージには見分けるためのパターンマーカーがあります。日付が設定されたステージを選ぶと、名前の下に日付範囲が表示されます。編集可能な場合、鉛筆で選択中のステージを編集でき、カスタムステージをドラッグして順序を変更できます。",
-                "bodyMobile": "各行にはステージ名とパターンマーカーが表示されます。選択中のステージに日付範囲があれば、それも表示されます。編集可能な場合、鉛筆で編集し、カスタムステージをドラッグして順序を変更できます。"
-            },
-            "stageCompare": {
-                "title": "InitialとFinalを比較",
-                "bodyDesktop": "CompareではInitialとFinalの割り当てを同時に表示します。縞模様はInitial、塗りつぶしはFinalです。カスタムステージは含まれません。Compareをオフにすると選択中のステージに戻ります。",
-                "bodyMobile": "ステージ選択を開くとCompareがあります。InitialとFinalを同時に表示し、縞模様はInitial、塗りつぶしはFinalを示します。カスタムステージは含まれません。オフにすると選択中のステージに戻ります。"
-            },
-            "stageAdd": {
-                "title": "ステージを追加",
-                "bodyDesktop": "ステージバーの末尾にある + を選択します。一意の名前（1～16文字）を入力し、未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で変更せず終了します。10件に達した場合や空きパターンがない場合、+ は無効です。このガイドはフォームを開いたり送信したりしません。",
-                "bodyMobile": "現在のステージ名から一覧を開き、「ステージを追加」をタップします。一意の名前（1～16文字）と未使用のパターンを選び、必要なら日付範囲を設定します。終了日は開始日以降にしてください。「モードを追加」で作成、「キャンセル」で終了します。10件に達した場合や空きパターンがない場合は追加できません。このガイドはフォームを開いたり送信したりしません。"
-            }
-        },
-        "addAllianceGuide": {
-            "label": "同盟フォームガイド",
-            "progress": "フォームガイド：{{total}}件中{{current}}件目",
-            "back": "戻る",
-            "next": "次へ",
-            "done": "完了",
-            "steps": {
-                "tag": {
-                    "title": "短いタグを選ぶ",
-                    "body": "同盟タグを入力します。必須項目で、{{tagMax}}文字以内です。"
-                },
-                "name": {
-                    "title": "同盟名を追加する",
-                    "body": "同盟名は任意で、{{nameMax}}文字以内です。"
-                },
-                "color": {
-                    "title": "色を選ぶ",
-                    "body": "マップ上で同盟と地域を見分ける色を選びます。"
-                },
-                "save": {
-                    "title": "準備ができたら保存",
-                    "body": "「保存」を選ぶと同盟がマップに追加されます。実際に変更されるため、チュートリアルが代わりに保存することはありません。追加せずに閉じるには「キャンセル」を選んでください。"
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "3～32文字の英字、数字、アンダースコア、またはハイフンを使用してください。",
-        "accountWelcomeCopy": "アカウントなしで、このデバイス上でマップを編集して保存します。共有する準備ができたらサインインしてください。",
-        "addAlliance": "アライアンスを追加",
-        "addAllianceTitle": "同盟を追加",
-        "allianceColor": "同盟の色",
-        "allianceDeleteFailed": "同盟を削除できませんでした。",
-        "allianceEditDescription": "同盟名とマップの色を選択してください。",
-        "allianceAddDescription": "必須のタグを入力し、色を選び、必要に応じて名前を追加します。",
-        "allianceLimit": "1つのマップに存在する同盟は最大10までです。",
-        "emptyAlliancePrompt": "同盟を追加して始めましょう。",
-        "playModes": "モードを再生",
-        "pauseModePlayback": "再生を一時停止",
-        "resumeModePlayback": "再生を再開",
-        "allianceName": "同盟名",
-        "allianceNameOptional": "同盟名（任意）",
-        "allianceSaveFailed": "同盟を保存できませんでした。",
-        "allianceSaveUnavailable": "同盟の変更はできません。",
-        "allianceTag": "同盟タグ",
-        "alreadySaved": "マップは既に保存されています。",
-        "autoSaveFailed": "マップを保存できませんでした。変更内容は引き続き再試行できます。",
-        "autoSavingMap": "マップを自動保存しています…",
-        "checkingAccount": "当座預金口座",
-        "chooseColor": "同盟の色を選択",
-        "cloudLoadFailed": "アカウントマップを読み込めませんでした。ローカルの下書きはまだ利用可能です。",
-        "copyFailed": "共有リンクをコピーできませんでした。手動で選択してコピーしてください。",
-        "copyLink": "リンクをコピー",
-        "createAccountTitle": "マップアカウントを作成する",
-        "customColor": "カスタム16進色",
-        "deleteAllianceConfirm": "この同盟は{{regionCount}}地域に割り当てられています。これを削除すると、まずこれらの地域から割り当てが解除され、次に同盟が削除されます。",
-        "deleteAllianceConfirmTitle": "{{name}}を削除しますか？",
-        "deleteAllianceUnassignFailed": "同盟の地域の割り当てを解除できませんでした。マップの保存エラーを解決して、もう一度お試しください。",
-        "deleteAllianceWarning": "この同盟を削除すると、マップから削除され、その地域の割り当てが解除されます。",
-        "deleteAllianceWarningTitle": "危険ゾーン",
-        "editAlliance": "{{name}}を編集",
-        "editAllianceTitle": "同盟を編集",
-        "mapAccountTitle": "マップアカウント",
-        "mapSyncConflictDescription": "このデバイスに保存されているマップと、アカウントに保存されている別のマップがあります。アカウントのマップを選択してこのデバイスのマップを破棄するか、このデバイスのマップを適用してアカウントのマップを置き換えます。",
-        "mapSyncConflictTitle": "保持するマップを選択してください",
-        "mapSyncFailedDescription": "ローカルマップはこのデバイスにまだ保存されています。もう一度同期してみてください。",
-        "mapSyncFailedTitle": "マップの同期が完了しませんでした",
-        "mapSyncPending": "共有リンクを作成する前に、ローカルマップとアカウントマップの同期を解決してください。",
-        "mapSyncingDescription": "マップデータを同期しています。同期が完了するまで、このページを開いたままにしてください。",
-        "mapSyncingTitle": "ローカルマップをアカウントに保存しています",
-        "or": "または",
-        "randomizeColor": "同盟の色をランダム化する",
-        "retryMapSync": "同期を再試行",
-        "save": "保存",
-        "saveUnavailable": "マップの保存はできません。変更内容はまだこのページにあります。",
-        "sessionCheckFailed": "アカウントのセッションを確認できませんでした。もう一度お試しください。",
-        "share": "共有",
-        "shareFailed": "共有リンクを更新できませんでした。マップは引き続きアカウントに保存されています。",
-        "shareLink": "マップ共有リンク",
-        "shareTitle": "マップを共有する",
-        "sharedMapNotFoundDescription": "リンクが無効、期限切れ、または取り消されている可能性があります。",
-        "sharedMapNotFoundTitle": "このマップリンクは利用できません",
-        "sharedMapTitle": "共有マップ",
-        "sharedMapUnavailableCaption": "このリンクにマップが見つかりません",
-        "sharedMapUnavailableStatus": "共有リンクが利用できません",
-        "signInTitle": "マップアカウントにサインインする",
-        "title": "ゲームマップ",
-        "validation": {
-            "duplicate_name": "同盟名は固有のものでなければなりません。",
-            "duplicate_tag": "同盟タグは固有のものでなければなりません。",
-            "invalid_color": "有効な同盟の色を選択してください。",
-            "maximum": "マップには最大10の同盟を含めることができます。",
-            "minimum": "少なくとも1つの同盟を追加してください。",
-            "required": "各同盟に名前を入力してください。",
-            "required_tag": "各同盟のタグを入力してください。",
-            "too_long": "同盟名は12文字以下でなければなりません。",
-            "too_long_tag": "同盟タグは4文字以下でなければなりません。"
-        },
-        "defaultMapName": "マイマップ",
-        "selectMap": "マップを選択",
-        "noMaps": "マップはまだありません",
-        "createMap": "マップを作成",
-        "createMapTitle": "マップを作成",
-        "createMapDescription": "アカウントに別のマップを作成します。マップごとに同盟と割り当てを管理できます。",
-        "mapName": "マップ名",
-        "createMapFailed": "マップを作成できませんでした。もう一度お試しください。",
-        "mapNotSelected": "変更を保存する前にマップを選択してください。",
-        "importAlliances": "同盟をインポート",
-        "importAlliancesTitle": "同盟をインポート",
-        "importAlliancesDescription": "マップを選択してから、インポートする同盟を選びます。",
-        "importAlliancesSourceMap": "自分のマップ",
-        "importAlliancesChooseMap": "マップを選択",
-        "importAlliancesChooseMapHint": "上のマップを選択すると、そこにある同盟が表示されます。",
-        "importAlliancesLoading": "同盟を読み込み中…",
-        "importAlliancesLoadFailed": "そのマップから同盟を読み込めませんでした。",
-        "importAlliancesNoSourceMaps": "インポート元にできる別のマップがありません。",
-        "importAlliancesEmpty": "このマップには同盟がありません。",
-        "importAlliancesListLabel": "インポートする同盟",
-        "importAlliancesCapacity": "このマップにはあと{{count}}件の同盟を追加できます。",
-        "importAlliancesAlreadyExists": "このマップに追加済み",
-        "importAlliancesButton": "選択項目をインポート（{{count}}）",
-        "importAlliancesSuccess": "インポート完了: {{count}}{{unit}}をこのマップに追加しました。",
-        "importAlliancesFailed": "同盟をインポートできませんでした。",
-        "importAlliancesPartialFailed": "{{total}}件中{{imported}}件の同盟をインポートしました。残りは追加されませんでした: {{error}}",
-        "mapSyncDeviceHeading": "このデバイスのマップ",
-        "mapSyncDeviceBadge": "このデバイス",
-        "mapSyncDeviceTitle": "端末に保存されたマップ",
-        "mapSyncDeviceDescription": "変更はこのブラウザー／デバイスに保存されます。",
-        "mapSyncDeviceConsequence": "このバージョンを保持すると、アカウントに保存されたマップが上書きされます。",
-        "mapSyncKeepDevice": "このデバイスのマップを保持",
-        "mapSyncAccountHeading": "アカウントのマップ",
-        "mapSyncAccountBadge": "クラウドに保存済み",
-        "mapSyncAccountTitle": "アカウントに保存されたマップ",
-        "mapSyncAccountDescription": "お使いのすべてのデバイスで利用できます。",
-        "mapSyncAccountConsequence": "このバージョンを保持すると、このデバイスに保存されたマップは破棄されます。",
-        "mapSyncKeepAccount": "アカウントのマップを保持",
-        "mapSyncDiscardWarning": "保持しないバージョンは完全に破棄されます。",
-        "mapSyncBeforeCreate": "別のマップを作成する前に、端末とアカウントのマップ同期を解決してください。",
-        "shareLinkExplanation": "このリンクを知っている人は誰でもマップを閲覧できます。",
-        "sharePasswordPrompt": "パスワードを設定しますか？",
-        "sharePasswordYes": "はい",
-        "sharePasswordNo": "いいえ",
-        "sharePasswordLabel": "マップのパスワード",
-        "sharePasswordPlaceholder": "パスワードを入力",
-        "sharePasswordRequirements": "4～32文字で入力してください。",
-        "sharePasswordSave": "パスワードを設定",
-        "sharePasswordSet": "パスワードで保護中",
-        "sharePasswordNotSet": "パスワードなし",
-        "sharePasswordSaveFailed": "マップのパスワードを保存できませんでした。もう一度お試しください。",
-        "sharePasswordRemoveFailed": "マップのパスワードを削除できませんでした。もう一度お試しください。",
-        "sharePasswordAdd": "パスワードを追加",
-        "sharePasswordChange": "パスワードを変更",
-        "sharePasswordCancel": "パスワード変更をキャンセル",
-        "sharePasswordUpdate": "パスワードを更新",
-        "sharePasswordRemove": "パスワードを削除",
-        "sharePasswordRemoveTitle": "パスワード保護を解除しますか？",
-        "sharePasswordRemoveDescription": "共有リンクを知っている人は、パスワードなしでこのマップを閲覧できるようになります。",
-        "sharePasswordRemoveConfirm": "パスワードを削除",
-        "editShareUrl": "共有URLを編集",
-        "cancelShareUrlEdit": "リンクに戻る",
-        "confirmShareUrl": "共有URLを保存",
-        "shareSlugChecking": "利用可能か確認中…",
-        "shareSlugTaken": "このURLはすでに使用されています。別のURLをお試しください。",
-        "shareSlugInvalid": "3～30文字の小文字英数字を使い、ハイフンは途中に1つずつ入れてください。",
-        "shareSlugNetworkError": "利用可能か確認できませんでした。接続を確認して再試行してください。",
-        "shareSlugSaveError": "このURLを保存できませんでした。もう一度お試しください。",
-        "sharedMapPasswordTitle": "このマップはパスワードで保護されています",
-        "sharedMapPasswordDescription": "マップの所有者から受け取ったパスワードを入力して閲覧してください。",
-        "sharedMapUnlock": "マップのロックを解除",
-        "sharedMapPasswordIncorrect": "パスワードが違います。もう一度お試しください。",
-        "sharedMapUnlockFailed": "マップのロックを解除できませんでした。もう一度お試しください。",
-        "accountSettings": "アカウント設定",
-        "signedIn": "ログイン中",
-        "changeAvatar": "アバターを変更",
-        "avatarChangeHelper": "気に入ったものが見つかるまで切り替えてください。保存するまで変更されません。",
-        "accountAvatar": "プロフィール画像",
-        "saveAvatar": "アバターを保存",
-        "avatarSaved": "アバターを更新しました。",
-        "changePassword": "パスワードを変更",
-        "changePasswordDescription": "本人確認のため現在のパスワードを入力してください。ログイン状態は維持されます。",
-        "currentPassword": "現在のパスワード",
-        "currentPasswordRequired": "現在のパスワードを入力してください。",
-        "newPassword": "新しいパスワード",
-        "newPasswordHint": "8文字以上",
-        "newPasswordLengthError": "8～128文字で入力してください。",
-        "confirmNewPassword": "新しいパスワードを確認",
-        "confirmPasswordRequired": "新しいパスワードを再入力してください。",
-        "updatePassword": "パスワードを更新",
-        "currentPasswordIncorrect": "現在のパスワードが正しくありません。",
-        "passwordsDoNotMatch": "新しいパスワードが一致しません。",
-        "passwordChanged": "パスワードを更新しました。",
-        "staySignedIn": "ログイン状態を保持",
-        "signOutDescription": "地図を編集するには再度ログインが必要です。",
-        "modeManager": {
-            "editorDescription": "名前と表示パターンを選び、必要に応じて日付範囲を設定します。",
-            "availablePatterns": "利用可能な地図表示パターン",
-            "previousPatterns": "前のパターンへスクロール",
-            "nextPatterns": "次のパターンへスクロール",
-            "dateRange": "{{start}}～{{end}}",
-            "dateRangePicker": "日付範囲（任意）",
-            "chooseDateRange": "日付を選択",
-            "clearDateRange": "日付範囲をクリア",
-            "addMode": "モードを追加",
-            "editMode": "ステージを編集",
-            "name": "モード名",
-            "nameHint": "1～16文字で入力してください。",
-            "nameLengthError": "モード名は1～16文字にしてください。",
-            "duplicateNameError": "各地図モードには固有の名前が必要です。",
-            "reservedNameError": "Both と Compare は予約名です。",
-            "duplicatePatternError": "各地図モードには異なるパターンを使用してください。",
-            "dateRangeError": "終了日は開始日以降にしてください。",
-            "pattern": "表示パターン",
-            "patternOption": "{{name}}（パターン{{number}}）",
-            "patternNames": {
-                "pattern-01": "塗りつぶし",
-                "pattern-02": "斜線",
-                "pattern-03": "横線",
-                "pattern-04": "縦線",
-                "pattern-05": "格子線",
-                "pattern-06": "ドット",
-                "pattern-07": "逆斜線",
-                "pattern-08": "市松模様",
-                "pattern-09": "破線（横）",
-                "pattern-10": "破線（縦）"
-            },
-            "saveMode": "モードを保存",
-            "saveFailed": "地図モードを保存できませんでした。",
-            "deleteWarningTitle": "危険な操作",
-            "deleteWarning": "このステージを削除すると、地図と割り当てからも削除されます。",
-            "deleteConfirmTitle": "{{name}}を削除しますか？",
-            "deleteConfirm": "このステージには{{count}}件の割り当てがあります。削除すると、ステージと割り当てが削除されます。",
-            "deleteFailed": "地図ステージを削除できませんでした。",
-            "orderFailed": "地図モードの順序を保存できませんでした。",
-            "deleting": "削除中…",
-            "actionUnavailable": "地図モードを変更できません。",
-            "unsavedAssignmentsError": "削除する前に、このモードの未保存の割り当てを保存してください。",
-            "modeUnavailable": "選択した地図ステージは利用できなくなりました。"
-        },
-        "stageControl": {
-            "mapStages": "地図ステージ",
-            "compare": "比較",
-            "compareLegend": "比較の凡例",
-            "includedInCompare": "比較に含まれています。",
-            "initialPattern": "初期ステージのパターン",
-            "finalPattern": "最終ステージのパターン",
-            "editStage": "ステージを編集",
-            "dragToReorder": "{{name}}をドラッグして並べ替え",
-            "addStage": "ステージを追加",
-            "noPatterns": "利用可能なパターンはありません。",
-            "limitReached": "ステージの上限（10件）に達しました。",
-            "reorderComplete": "ステージの順序を更新しました。",
-            "reorderAnnouncement": "{{name}}を{{count}}件中{{position}}番目に移動しました。",
-            "reorderFailed": "ステージの順序を保存できませんでした。",
-            "deleteAssignments": "{{name}}を削除しますか？{{count}}件の割り当ても完全に削除されます。",
-            "delete": "ステージを削除",
-            "deleted": "{{name}}を削除しました。",
-            "undo": "元に戻す",
-            "deleteFailed": "ステージを削除できませんでした。"
-        },
-        "mapLookupTitle": "共有マップを探す",
-        "mapLookupDescription": "マップID、共有ID、またはマップのスラッグを入力して共有マップを表示します。",
-        "mapLookupLabel": "マップID、共有ID、またはスラッグ",
-        "mapLookupPlaceholder": "マップ参照を入力",
-        "mapLookupSubmit": "マップを表示",
-        "deleteMap": "マップを削除",
-        "deleteMapConfirmTitle": "{{name}}を削除しますか？",
-        "deleteMapConfirmDescription": "このマップとすべての割り当てが完全に削除されます。この操作は取り消せません。",
-        "deleteMapFailed": "マップを削除できませんでした。もう一度お試しください。",
-        "mapImportSuccess": "マップのインポートが完了しました。",
-        "mapExportSuccess": "マップのエクスポートをダウンロードしました。",
-        "renameMap": "マップ名を変更",
-        "renameMapFailed": "マップ名を変更できませんでした。もう一度お試しください。",
-        "resetAssignments": "割り当てをリセット",
-        "resetAssignmentsTitle": "すべての割り当てをリセットしますか？",
-        "resetAssignmentsDescription": "このマップのすべての地域割り当てが削除されます。同盟設定とマップ配置は残ります。",
-        "mapTransfer": "マップの移行",
-        "importMap": "マップファイルを読み込む",
-        "exportMap": "マップファイルを書き出す",
-        "signInRequiredToShare": "このマップを共有するにはログインしてください。"
     }
 }

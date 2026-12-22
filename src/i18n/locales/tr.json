@@ -4,9 +4,12 @@
             "back": "Geri",
             "cancel": "İptal",
             "close": "Kapat",
+            "pin": "Atama katmanını sabitle",
+            "unpin": "Atama katmanını sabitlemeyi bırak",
             "copy": "Kopyala",
             "copied": "Kopyalandı!",
             "edit": "Düzenle",
+            "save": "Kaydet",
             "retry": "Yeniden dene",
             "remove": "Kaldır",
             "saving": "Kaydediliyor…",
@@ -16,15 +19,16 @@
             "submitApplication": "Başvuruyu gönder",
             "closeDialog": "Pencereyi kapat",
             "startNew": "Yeni başvuru başlat",
+            "loading": "Yükleniyor",
             "pending": "Beklemede olarak ayarla",
             "approve": "Onayla",
             "reject": "Reddet",
             "approved": "✓ Onaylandı",
-            "rejected": "✕ Reddedildi",
-            "save": "Kaydet",
-            "loading": "Yükleniyor",
-            "pin": "Atama katmanını sabitle",
-            "unpin": "Atama katmanını sabitlemeyi bırak"
+            "rejected": "✕ Reddedildi"
+        },
+        "confirmations": {
+            "signOutTitle": "Çıkış yapılsın mı?",
+            "signOutDescription": "Çıkış yapmak istediğinizden emin misiniz?"
         },
         "status": {
             "loading": "Yükleniyor",
@@ -65,13 +69,521 @@
             "applications": "Başvurular",
             "applicationsDashboard": "Başvuru Paneli",
             "backToApplication": "Başvuruya Dön"
+        }
+    },
+    "personalMap": {
+        "title": "Oyun haritası",
+        "defaultMapName": "Haritam",
+        "selectMap": "Harita seç",
+        "noMaps": "Henüz harita yok",
+        "createMap": "Harita oluştur",
+        "createMapTitle": "Harita oluştur",
+        "createMapDescription": "Hesabınızda yeni bir harita oluşturun. Her haritanın kendi ittifakları ve atamaları olur.",
+        "deleteMap": "Haritayı sil",
+        "deleteMapConfirmTitle": "{{name}} silinsin mi?",
+        "deleteMapConfirmDescription": "Bu harita ve tüm atamalar kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+        "deleteMapFailed": "Harita silinemedi. Lütfen tekrar dene.",
+        "accountSettings": "Hesap ayarları",
+        "signedIn": "Oturum açıldı",
+        "changeAvatar": "Avatarı değiştir",
+        "avatarChangeHelper": "Beğendiğiniz bir seçenek bulana kadar değiştirin. Kaydedene kadar hiçbir şey değişmez.",
+        "accountAvatar": "Profil avatarı",
+        "saveAvatar": "Avatarı kaydet",
+        "avatarSaved": "Avatar güncellendi.",
+        "changePassword": "Parolayı değiştir",
+        "changePasswordDescription": "Kimliğinizi doğrulamak için mevcut parolanızı girin. Oturumunuz açık kalır.",
+        "currentPassword": "Mevcut parola",
+        "currentPasswordRequired": "Mevcut parolanızı girin.",
+        "newPassword": "Yeni parola",
+        "newPasswordHint": "En az 8 karakter",
+        "newPasswordLengthError": "8 ila 128 karakter kullanın.",
+        "confirmNewPassword": "Yeni parolayı doğrula",
+        "confirmPasswordRequired": "Yeni parolanızı doğrulayın.",
+        "updatePassword": "Parolayı güncelle",
+        "currentPasswordIncorrect": "Mevcut parolanız yanlış.",
+        "passwordsDoNotMatch": "Yeni parolalar eşleşmiyor.",
+        "passwordChanged": "Parolanız güncellendi.",
+        "staySignedIn": "Oturumu açık tut",
+        "signOutDescription": "Haritanızı düzenlemek için yeniden oturum açmanız gerekir.",
+        "mapName": "Harita adı",
+        "renameMap": "Haritayı yeniden adlandır",
+        "resetAssignments": "Atamaları sıfırla",
+        "resetAssignmentsTitle": "Tüm atamalar sıfırlansın mı?",
+        "resetAssignmentsDescription": "Bu haritadaki tüm bölge atamaları kaldırılacak. İttifak ayarları ve harita düzeni korunacak.",
+        "renameMapFailed": "Harita yeniden adlandırılamadı. Lütfen tekrar dene.",
+        "createMapFailed": "Harita oluşturulamadı. Lütfen tekrar deneyin.",
+        "mapNotSelected": "Değişiklikleri kaydetmeden önce bir harita seçin.",
+        "signInTitle": "Harita hesabınızda oturum açın",
+        "signInRequiredToShare": "Bu haritayı paylaşmak için oturum aç.",
+        "mapAccountTitle": "Harita hesabı",
+        "sessionCheckFailed": "Hesap oturumunuz doğrulanamadı. Yeniden deneyin.",
+        "allianceName": "İttifak adı",
+        "allianceNameOptional": "İttifak adı (isteğe bağlı)",
+        "allianceTag": "İttifak etiketi",
+        "allianceColor": "İttifak rengi",
+        "chooseColor": "İttifak rengi seçin",
+        "customColor": "Özel HEX rengi",
+        "randomizeColor": "İttifak rengini rastgele seç",
+        "addAlliance": "İttifak ekle",
+        "save": "Kaydet",
+        "alreadySaved": "Haritanız zaten kaydedildi.",
+        "autoSavingMap": "Harita otomatik kaydediliyor…",
+        "allianceLimit": "Haritada en fazla 10 ittifak olabilir.",
+        "emptyAlliancePrompt": "Başlamak için bir ittifak ekleyin.",
+        "playModes": "Modları oynat",
+        "pauseModePlayback": "Oynatmayı duraklat",
+        "resumeModePlayback": "Oynatmayı sürdür",
+        "modeManager": {
+            "editorDescription": "Bir ad, görsel desen ve isteğe bağlı tarih aralığı seçin.",
+            "availablePatterns": "Kullanılabilir harita gösterim desenleri",
+            "previousPatterns": "Önceki desenlere kaydır",
+            "nextPatterns": "Sonraki desenlere kaydır",
+            "dateRange": "{{start}} - {{end}}",
+            "dateRangePicker": "Tarih aralığı (isteğe bağlı)",
+            "chooseDateRange": "Tarihleri seç",
+            "clearDateRange": "Tarih aralığını temizle",
+            "addMode": "Mod ekle",
+            "editMode": "Aşamayı düzenle",
+            "name": "Mod adı",
+            "nameHint": "1 ila 16 karakter kullanın.",
+            "nameLengthError": "Mod adları 1 ila 16 karakter olmalıdır.",
+            "duplicateNameError": "Her harita modu benzersiz bir ada sahip olmalıdır.",
+            "reservedNameError": "Both ve Compare ayrılmış adlardır.",
+            "duplicatePatternError": "Her harita modu farklı bir desen kullanmalıdır.",
+            "dateRangeError": "Bitiş tarihi, başlangıç tarihine eşit veya daha sonra olmalıdır.",
+            "pattern": "Gösterim deseni",
+            "patternOption": "{{name}} (Desen {{number}})",
+            "patternNames": {
+                "pattern-01": "Düz",
+                "pattern-02": "Çapraz çizgiler",
+                "pattern-03": "Yatay çizgiler",
+                "pattern-04": "Dikey çizgiler",
+                "pattern-05": "Çapraz tarama",
+                "pattern-06": "Noktalar",
+                "pattern-07": "Ters çapraz çizgiler",
+                "pattern-08": "Dama tahtası",
+                "pattern-09": "Kesikli yatay çizgiler",
+                "pattern-10": "Kesikli dikey çizgiler"
+            },
+            "saveMode": "Modu kaydet",
+            "saveFailed": "Harita modu kaydedilemedi.",
+            "deleteWarningTitle": "Tehlikeli bölge",
+            "deleteWarning": "Bu aşamayı silmek haritadan kaldırır ve atamalarını siler.",
+            "deleteConfirmTitle": "{{name}} silinsin mi?",
+            "deleteConfirm": "Bu aşamada {{count}} atama var. Silinirse aşama ve atamaları kaldırılır.",
+            "deleteFailed": "Harita aşaması silinemedi.",
+            "orderFailed": "Harita modu sırası kaydedilemedi.",
+            "deleting": "Siliniyor…",
+            "actionUnavailable": "Harita modu değişiklikleri kullanılamıyor.",
+            "unsavedAssignmentsError": "Silmeden önce bu modun bekleyen atamalarını kaydedin.",
+            "modeUnavailable": "Seçili harita aşaması artık kullanılamıyor."
         },
-        "confirmations": {
-            "signOutDescription": "Çıkış yapmak istediğinizden emin misiniz?",
-            "signOutTitle": "Çıkış yapılsın mı?"
+        "stageControl": {
+            "mapStages": "Harita aşamaları",
+            "compare": "Karşılaştır",
+            "compareLegend": "Karşılaştırma açıklaması",
+            "includedInCompare": "Karşılaştırmaya dahil.",
+            "initialPattern": "Başlangıç aşaması deseni",
+            "finalPattern": "Bitiş aşaması deseni",
+            "editStage": "Aşamayı düzenle",
+            "dragToReorder": "Yeniden sıralamak için {{name}} öğesini sürükleyin",
+            "addStage": "Aşama ekle",
+            "noPatterns": "Kullanılabilir desen yok.",
+            "limitReached": "10 aşama sınırına ulaştınız.",
+            "reorderComplete": "Aşama sırası güncellendi.",
+            "reorderAnnouncement": "{{name}}, {{count}} içinde {{position}}. sıraya taşındı.",
+            "reorderFailed": "Aşama sırası kaydedilemedi.",
+            "deleteAssignments": "{{name}} silinsin mi? {{count}} ataması kalıcı olarak silinecek.",
+            "delete": "Aşamayı sil",
+            "deleted": "{{name}} silindi.",
+            "undo": "Geri al",
+            "deleteFailed": "Aşama silinemedi."
+        },
+        "editAlliance": "{{name}} düzenle",
+        "addAllianceTitle": "İttifak ekle",
+        "editAllianceTitle": "İttifakı düzenle",
+        "allianceEditDescription": "İttifak adını ve harita rengini seçin.",
+        "allianceAddDescription": "Zorunlu bir etiket girin, renk seçin ve isterseniz ad ekleyin.",
+        "importAlliances": "İttifakları içe aktar",
+        "importAlliancesTitle": "İttifakı içe aktar",
+        "importAlliancesDescription": "Bir harita seçin, ardından içe aktarılacak ittifakları seçin.",
+        "importAlliancesSourceMap": "Haritanız",
+        "importAlliancesChooseMap": "Harita seçin",
+        "importAlliancesChooseMapHint": "İttifaklarını görmek için yukarıdan haritalarınızdan birini seçin.",
+        "importAlliancesLoading": "İttifaklar yükleniyor…",
+        "importAlliancesLoadFailed": "Bu haritadaki ittifaklar yüklenemedi.",
+        "importAlliancesNoSourceMaps": "İçe aktarılacak başka harita yok.",
+        "importAlliancesEmpty": "Bu haritada ittifak yok.",
+        "importAlliancesListLabel": "İçe aktarılacak ittifaklar",
+        "importAlliancesCapacity": "Bu haritaya en fazla {{count}} ittifak daha ekleyebilirsiniz.",
+        "importAlliancesAlreadyExists": "Bu haritada zaten var",
+        "importAlliancesButton": "Seçilenleri içe aktar ({{count}})",
+        "importAlliancesSuccess": "İçe aktarma tamamlandı: bu haritaya {{count}} {{unit}} eklendi.",
+        "importAlliancesFailed": "İttifak içe aktarılamadı.",
+        "importAlliancesPartialFailed": "{{total}} ittifaktan {{imported}} tanesi içe aktarıldı. Kalanlar eklenemedi: {{error}}",
+        "deleteAllianceWarningTitle": "Tehlikeli bölge",
+        "deleteAllianceWarning": "Bu ittifakı silmek haritadan kaldırır ve bölgelerdeki atamasını siler.",
+        "deleteAllianceConfirmTitle": "{{name}} silinsin mi?",
+        "deleteAllianceConfirm": "Bu ittifak {{regionCount}} bölgeye atanmış. Silindiğinde önce bu bölgelerden kaldırılır, ardından ittifak silinir.",
+        "deleteAllianceUnassignFailed": "İttifakın bölgelerdeki ataması kaldırılamadı. Harita kaydetme hatasını giderip yeniden deneyin.",
+        "saveUnavailable": "Harita kaydedilemiyor. Değişiklikleriniz bu sayfada duruyor.",
+        "autoSaveFailed": "Harita kaydedilemedi. Değişikliklerinizi yeniden deneyebilirsiniz.",
+        "allianceSaveUnavailable": "İttifak değişiklikleri kullanılamıyor.",
+        "allianceSaveFailed": "İttifak kaydedilemedi.",
+        "allianceDeleteFailed": "İttifak silinemedi.",
+        "cloudLoadFailed": "Hesap haritası yüklenemedi. Yerel taslağınız kullanılabilir durumda.",
+        "mapSyncConflictTitle": "Hangi haritanın kalacağını seçin",
+        "mapSyncConflictDescription": "Bu cihazda ve hesabınızda ayrı haritalar kayıtlı. Cihazdaki haritayı silmek için hesap haritasını seçin veya hesap haritasının yerine cihazdaki haritayı kullanın.",
+        "mapSyncDeviceHeading": "Bu cihazdaki harita",
+        "mapSyncDeviceBadge": "Bu cihaz",
+        "mapSyncDeviceTitle": "Cihazınızda kayıtlı harita",
+        "mapSyncDeviceDescription": "Değişiklikler bu tarayıcıya/cihaza kaydedildi.",
+        "mapSyncDeviceConsequence": "Bu sürümü tutarsanız hesabınızdaki haritanın üzerine yazılır.",
+        "mapSyncKeepDevice": "Bu cihazdaki haritayı tut",
+        "mapSyncAccountHeading": "Hesap haritası",
+        "mapSyncAccountBadge": "Buluta kaydedildi",
+        "mapSyncAccountTitle": "Hesabınıza kayıtlı harita",
+        "mapSyncAccountDescription": "Tüm cihazlarınızdan erişilebilir.",
+        "mapSyncAccountConsequence": "Bu sürümü tutarsanız bu cihazdaki harita silinir.",
+        "mapSyncKeepAccount": "Hesap haritasını tut",
+        "mapSyncDiscardWarning": "Tutmadığınız sürüm kalıcı olarak silinecek.",
+        "mapSyncingTitle": "Yerel haritanız hesabınıza kaydediliyor",
+        "mapSyncingDescription": "Harita verileriniz eşitleniyor. İşlem bitene kadar bu sayfayı açık tutun.",
+        "mapSyncFailedTitle": "Harita eşitlenemedi",
+        "mapSyncFailedDescription": "Yerel haritanız bu cihazda kayıtlı. Yeniden eşitlemeyi deneyin.",
+        "mapSyncPending": "Paylaşım bağlantısı oluşturmadan önce yerel ve hesap haritası eşitlemesini çözün.",
+        "mapSyncBeforeCreate": "Yeni bir harita oluşturmadan önce yerel ve hesap haritası eşitleme sorununu çözün.",
+        "retryMapSync": "Yeniden eşitle",
+        "accountWelcomeCopy": "Hesap oluşturmadan bu cihazda harita düzenleyip kaydedin. Paylaşmaya hazır olduğunuzda giriş yapın.",
+        "createAccountTitle": "Harita hesabı oluştur",
+        "accountUsernameHint": "3–32 harf, rakam, alt çizgi veya kısa çizgi kullanın.",
+        "checkingAccount": "Hesap kontrol ediliyor",
+        "share": "Paylaş",
+        "shareTitle": "Haritanızı paylaşın",
+        "mapTransfer": "Harita aktarımı",
+        "importMap": "Harita dosyası içe aktar",
+        "exportMap": "Harita dosyası dışa aktar",
+        "mapImportSuccess": "Harita başarıyla içe aktarıldı.",
+        "mapExportSuccess": "Harita başarıyla dışa aktarıldı.",
+        "or": "VEYA",
+        "shareLink": "Harita paylaşım bağlantısı",
+        "shareLinkExplanation": "Bu bağlantıya sahip olan herkes haritanızı görüntüleyebilir.",
+        "sharePasswordPrompt": "Şifre eklemek ister misiniz?",
+        "sharePasswordYes": "Evet",
+        "sharePasswordNo": "Hayır",
+        "sharePasswordLabel": "Harita şifresi",
+        "sharePasswordPlaceholder": "Şifre girin",
+        "sharePasswordRequirements": "4–32 karakter kullanın.",
+        "sharePasswordSave": "Şifre belirle",
+        "sharePasswordSet": "Şifre korumalı",
+        "sharePasswordNotSet": "Şifre yok",
+        "sharePasswordSaveFailed": "Harita şifresi kaydedilemedi. Lütfen tekrar deneyin.",
+        "sharePasswordRemoveFailed": "Harita şifresi kaldırılamadı. Lütfen tekrar deneyin.",
+        "sharePasswordAdd": "Şifre ekle",
+        "sharePasswordChange": "Şifreyi değiştir",
+        "sharePasswordCancel": "Şifre değişikliğini iptal et",
+        "sharePasswordUpdate": "Şifreyi güncelle",
+        "sharePasswordRemove": "Şifreyi kaldır",
+        "sharePasswordRemoveTitle": "Şifre koruması kaldırılsın mı?",
+        "sharePasswordRemoveDescription": "Paylaşılan bağlantıya sahip olan herkes bu haritayı şifre girmeden görüntüleyebilir.",
+        "sharePasswordRemoveConfirm": "Şifreyi kaldır",
+        "copyLink": "Bağlantıyı kopyala",
+        "editShareUrl": "URL'Yİ DÜZENLE",
+        "cancelShareUrlEdit": "BAĞLANTIYA DÖN",
+        "confirmShareUrl": "Paylaşım URL'sini kaydet",
+        "shareSlugChecking": "Kullanılabilirlik kontrol ediliyor…",
+        "shareSlugTaken": "Bu URL zaten alınmış. Başka bir tane deneyin.",
+        "shareSlugInvalid": "3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir.",
+        "shareSlugNetworkError": "Kullanılabilirlik kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+        "shareSlugSaveError": "Bu URL kaydedilemedi. Lütfen tekrar deneyin.",
+        "copyFailed": "Paylaşım bağlantısı kopyalanamadı. Bağlantıyı seçip elle kopyalayın.",
+        "shareFailed": "Paylaşım bağlantısı güncellenemedi. Haritanız hesabınızda kayıtlı.",
+        "sharedMapTitle": "Paylaşılan harita",
+        "mapLookupTitle": "Paylaşılan harita bul",
+        "mapLookupDescription": "Paylaşılan haritayı görüntülemek için harita kimliği, paylaşım kimliği veya kısa ad girin.",
+        "mapLookupLabel": "Harita kimliği, paylaşım kimliği veya kısa ad",
+        "mapLookupPlaceholder": "Harita başvurusunu girin",
+        "mapLookupSubmit": "Haritayı görüntüle",
+        "sharedMapPasswordTitle": "Bu harita şifre korumalı",
+        "sharedMapPasswordDescription": "Haritayı görüntülemek için sahibinin verdiği şifreyi girin.",
+        "sharedMapUnlock": "Haritanın kilidini aç",
+        "sharedMapPasswordIncorrect": "Şifre yanlış. Tekrar deneyin.",
+        "sharedMapUnlockFailed": "Haritanın kilidi açılamadı. Lütfen tekrar deneyin.",
+        "sharedMapNotFoundTitle": "Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.",
+        "sharedMapNotFoundDescription": "Bu harita bağlantısı kullanılamıyor",
+        "sharedMapUnavailableStatus": "Paylaşım bağlantısı kullanılamıyor",
+        "sharedMapUnavailableCaption": "Bu bağlantıda harita bulunamadı",
+        "validation": {
+            "required_tag": "Her ittifak için bir etiket girin.",
+            "too_long_tag": "İttifak etiketleri en fazla 4 karakter olabilir.",
+            "required": "Her ittifak için bir ad girin.",
+            "too_long": "İttifak adları en fazla 12 karakter olabilir.",
+            "invalid_color": "Geçerli bir ittifak rengi seçin.",
+            "duplicate_name": "İttifak adları benzersiz olmalıdır.",
+            "duplicate_tag": "İttifak etiketleri benzersiz olmalıdır.",
+            "minimum": "En az bir ittifak ekleyin.",
+            "maximum": "Haritada en fazla 10 ittifak olabilir."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "Harita yardımı",
+            "tooltip": "Harita özellikleri hakkında yardım"
+        },
+        "picker": {
+            "title": "Hangi konuda yardıma ihtiyacınız var?",
+            "description": "Kısa bir eğitim için özellik seçin veya haritanın tamamını keşfedin.",
+            "featuredLabel": "TAM KILAVUZ",
+            "startTour": "Turu başlat",
+            "categories": {
+                "mapBasics": "Harita temelleri",
+                "alliances": "İttifaklar",
+                "regionManagement": "Bölge yönetimi",
+                "sharingExport": "Paylaşım ve dışa aktarma"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "Haritanın tamamını keşfet",
+                "description": "Haritayı ve temel özelliklerini inceleyin."
+            },
+            "navigate": {
+                "title": "Haritada gezinme",
+                "description": "Haritayı kaydırmayı ve yakınlaştırmayı öğrenin."
+            },
+            "stageSelector": {
+                "title": "Aşama seçiciyi anlama",
+                "description": "Her aşamanın ne gösterdiğini ve Başlangıç/Bitiş karşılaştırmasının nasıl çalıştığını öğrenin."
+            },
+            "mapManagement": {
+                "title": "Harita değiştirin veya oluşturun",
+                "description": "Hesabınızdan bir harita seçin veya yenisini oluşturun."
+            },
+            "alliances": {
+                "title": "İttifak bölgelerini görüntüle",
+                "description": "Bölgelerini ve özetini görmek için ittifak seçin."
+            },
+            "importAlliances": {
+                "title": "İttifakları içe aktar",
+                "description": "Başka bir haritadan seçilen ittifakları bu haritaya kopyalayın.",
+                "unavailable": "İttifakları içe aktarmak için önce başka bir harita oluşturun."
+            },
+            "addAlliance": {
+                "title": "İttifak ekle",
+                "description": "İttifak eklemeyi öğrenin.",
+                "unavailable": "İttifak sınırına ulaştınız."
+            },
+            "assign": {
+                "title": "Bölge ata",
+                "description": "Haritadaki bir bölge için ittifak seçin.",
+                "unavailable": "Bölge atamak için önce ittifak ekleyin."
+            },
+            "unassigned": {
+                "title": "Atanmamış bölgeleri bul",
+                "description": "İttifaksız bölgeleri bulmak için seviye özetini kullanın."
+            },
+            "saveShare": {
+                "title": "Kaydet, indir veya paylaş",
+                "description": "Değişiklikleri kaydedin, PNG indirin veya bağlantı paylaşın."
+            }
+        },
+        "prompt": {
+            "title": "Kısa bir tura ne dersiniz?",
+            "body": "Haritayı görüntülemeyi, bölge atamayı ve planınızı kaydedip paylaşmayı öğrenin. Yaklaşık bir dakika sürer.",
+            "start": "Turu başlat",
+            "skip": "Turu geç"
+        },
+        "controls": {
+            "next": "İleri",
+            "back": "Geri",
+            "skipTour": "Turu geç",
+            "skipStep": "Bu adımı geç",
+            "finish": "Bitir",
+            "progress": "{{total}} adımın {{current}}. adımı",
+            "stepAnnouncement": "{{total}} adımın {{current}}. adımı: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "İttifak haritanızı planlayın",
+                "body": "Bölgeler ve şehirler haritada hazır. İttifak eklemeyi, bölge atamayı, Initial ve Final'ı karşılaştırmayı, planınızı kaydedip paylaşmayı öğrenin."
+            },
+            "navigate": {
+                "title": "Haritada gezinme",
+                "bodyDesktop": "Haritayı taşımak için boş bir alanı sürükleyin. Yakınlaştırmak için fare tekerleğini kullanın veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçin. Koordinatları görmek için imleci haritanın üzerine getirin.",
+                "bodyTouch": "Haritayı taşımak için boş bir alanı sürükleyin. İki parmağınızı yaklaştırıp uzaklaştırarak veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçerek yakınlaştırın."
+            },
+            "stageList": {
+                "title": "Bu haritadaki aşamalar",
+                "bodyDesktop": "Sekmeler, kaydedilmiş atama aşamalarını sırayla gösterir. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Bir aşamanın kayıtlı atamalarını görmek için sekmesini seçin.",
+                "bodyMobile": "Listeyi açmak için haritanın üst kısmındaki geçerli aşama adına dokunun. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Kayıtlı atamalarını görmek için bir aşama seçin."
+            },
+            "stageDetails": {
+                "title": "Aşama adları ve ayrıntıları",
+                "bodyDesktop": "Her aşama, ayırt edilmesini sağlayan bir desen işaretine sahiptir. Seçili aşamada tarihler varsa tarih aralığı adının altında görünür. Düzenleme denetimleri varsa kalem seçili aşamayı düzenler; özel bir aşamayı sürüklemek sırasını değiştirir.",
+                "bodyMobile": "Her satırda aşama adı ve desen işareti gösterilir; seçili aşama için ayarlandıysa tarih aralığı da görünür. Düzenleme varsa kalem aşamayı düzenler, özel aşamayı sürüklemek sırasını değiştirir."
+            },
+            "stageCompare": {
+                "title": "Başlangıç ve Bitişi karşılaştır",
+                "bodyDesktop": "Karşılaştır, Başlangıç ve Bitiş atamalarını birlikte gösterir: çizgiler Başlangıç, düz dolgular Bitiş anlamına gelir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için Karşılaştır'ı kapatın.",
+                "bodyMobile": "Karşılaştır'ı bulmak için aşama seçiciyi açın. Başlangıç ve Bitiş birlikte gösterilir: çizgiler Başlangıç, düz dolgular Bitiş içindir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için karşılaştırmayı kapatın."
+            },
+            "stageAdd": {
+                "title": "Aşama ekle",
+                "bodyDesktop": "Aşama şeridinin sonundaki + işaretini seçin. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan bir desen seçin ve isteğe bağlı tarih aralığı belirleyin; bitiş tarihi başlangıçtan önce olamaz. Aşamayı oluşturmak için Mod ekle'yi, haritayı değiştirmemek için İptal'i seçin. 10 aşama sınırında veya boş desen yoksa + devre dışıdır. Bu kılavuz formu açmaz veya göndermez.",
+                "bodyMobile": "Geçerli aşama adından listeyi açıp Aşama ekle'ye dokunun. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan desen ve isteğe bağlı tarih aralığı seçin; bitiş tarihi başlangıçtan önce olamaz. Mod ekle'yi veya İptal'i seçin. 10 aşama sınırında ya da desen yoksa seçenek devre dışıdır. Bu kılavuz formu açmaz veya göndermez."
+            },
+            "mapManagement": {
+                "title": "Haritalarınız",
+                "body": "Hesabınızdaki haritalar arasında geçiş yapmak için harita seçiciyi kullanın. Kendi ittifakları ve atamaları olan ayrı bir harita başlatmak için Harita oluştur'u seçin."
+            },
+            "alliances": {
+                "title": "İttifaklar",
+                "body": "Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin. Vurguyu kaldırmak için yeniden seçin. Tüm bölgelerini «Daha fazla ayrıntı» bölümünde görebilirsiniz.",
+                "bodyEmpty": "Eklediğiniz ittifaklar burada görünür. Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin."
+            },
+            "importAlliances": {
+                "title": "Başka bir haritadan ittifakları içe aktarın",
+                "body": "İttifak listesinden İttifakları içe aktar'ı seçin, bir kaynak harita belirleyin ve kopyalanacak ittifakları seçin. Bu haritada zaten bulunan ittifaklar kullanılamaz; içe aktarmadan önce istediklerinizin seçimini kaldırabilirsiniz. Aktarılan ittifakların etiketleri, adları ve renkleri korunur; bölge atamaları kopyalanmaz."
+            },
+            "assign": {
+                "title": "Bölge ata",
+                "bodyWaiting": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin veya değişiklik yapmamak için bu adımı geçin.",
+                "bodyNoAlliances": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin. Bölge atamak için ittifak gerekir. Önce ittifak ekleme adımına dönebilirsiniz.",
+                "bodyPopup": "Both görünümünde önce Initial veya Final'ı seçin. Ardından bir ittifak ya da atamayı kaldırmak için «Atanmamış» seçin. Harita güncellenir."
+            },
+            "unassigned": {
+                "title": "Atanmamış bölgeleri bul",
+                "body": "Bu satırlarda seviyelere göre atanmamış bölge sayısı gösterilir. Bölgeleri vurgulamak için seviye seçin, vurguyu kaldırmak için yeniden seçin. Both görünümünde yalnızca iki kümede de atanmamış bölgeler sayılır. Initial veya Final görünümünde yalnızca seçili küme sayılır."
+            },
+            "manage": {
+                "title": "İttifakları yönet",
+                "body": "Buraya en fazla {{max}} ittifak ekleyebilirsiniz. Her biri en fazla {{tagMax}} karakterli kısa bir etiket ve renk gerektirir. İsim isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir.",
+                "bodyEdit": "İttifakı düzenlemek için kalem simgesini seçin.",
+                "bodyDelete": "İttifakı silmek, Initial ve Final'daki tüm atamalarını kaldırır."
+            },
+            "addAlliance": {
+                "title": "İttifak ekle",
+                "body": "İttifak ekleme formu açık. Kılavuzu izleyip bilgileri girin, ardından Kaydet veya İptal'i seçin. Eğitim formu sizin yerinize doldurup göndermez."
+            },
+            "saveChanges": {
+                "title": "Değişiklikleri kaydet",
+                "owner": "Değişiklikler hesabınıza kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.",
+                "guest": "Değişiklikler bu tarayıcıya otomatik kaydedilir. Şimdi kaydetmek için Kaydet'i seçin."
+            },
+            "downloadMap": {
+                "title": "Haritayı indir",
+                "body": "Haritayı PNG olarak dışa aktarmak için İndir'i seçin.",
+                "bodyViaShare": "Küçük ekranlarda, PNG dışa aktarmak için Paylaş'ı açıp İndir'i seçin."
+            },
+            "shareMap": {
+                "title": "Haritayı paylaş",
+                "guest": "Bağlantı paylaşmak için hesap gerekir. Bu bağlantı, başkalarının görüntüleyebileceği ancak düzenleyemeyeceği salt okunur bir sayfa oluşturur.",
+                "owner": "Bağlantı son ekini özelleştirmek için Paylaş'ı açıp URL'yi düzenle'yi seçin. 3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir. Bağlantıyı kopyalamadan önce kullanılabilir bir son eki kaydedin. Görüntüleyenler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez."
+            },
+            "restartTutorial": {
+                "title": "Turu yeniden başlat",
+                "body": "Üst bölümden Yardım'ı seçin, ardından özellik eğitimini veya haritanın tam turunu başlatın."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "İttifak formu kılavuzu",
+            "progress": "Form kılavuzu: {{total}} adımın {{current}}. adımı",
+            "back": "Geri",
+            "next": "İleri",
+            "done": "Bitti",
+            "steps": {
+                "tag": {
+                    "title": "Kısa etiket seçin",
+                    "body": "İttifak etiketi girin. Zorunludur ve en fazla {{tagMax}} karakter olabilir."
+                },
+                "name": {
+                    "title": "İttifaka isim ekleyin",
+                    "body": "İttifak ismi isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir."
+                },
+                "color": {
+                    "title": "Renk seçin",
+                    "body": "İttifakı ve bölgelerini haritada tanımak için bir renk seçin."
+                },
+                "save": {
+                    "title": "Hazır olduğunuzda kaydedin",
+                    "body": "İttifakı haritaya eklemek için Kaydet'i seçin. Bu gerçek bir değişikliktir; eğitim sizin yerinize kaydetmez. İttifak eklemeden formu kapatmak için İptal'i seçin."
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "HARİTANI SEÇ",
+            "title": "Ne planlamak istiyorsun?",
+            "description": "Planına uygun haritayı seç. Buraya dönerek istediğin zaman planlayıcıyı değiştirebilirsin.",
+            "backHome": "Ana sayfaya dön",
+            "caption": "PLANLAMA ALANINI SEÇ",
+            "sectionKicker": "HARİTA PLANLAYICILARI",
+            "sectionTitle": "Başlamak için bir planlayıcı seç",
+            "options": {
+                "city": {
+                    "eyebrow": "ŞEHİR HARİTASI",
+                    "title": "Şehir Planlayıcı",
+                    "description": "Şehir haritası oluşturup yönet, ittifakları düzenle ve bölgeleri birlikte planla.",
+                    "action": "Şehir Planlayıcıyı Aç"
+                },
+                "capital": {
+                    "eyebrow": "BAŞKENT / SVS HARİTASI",
+                    "title": "Başkent/SVS Planlayıcı",
+                    "description": "Etkinliğe özel harita düzenleyicisiyle Başkent veya SVS bölgesini planla.",
+                    "action": "Başkent/SVS Planlayıcıyı Aç"
+                },
+                "volcano": {
+                    "eyebrow": "VOLKAN HARİTASI",
+                    "title": "Volkan Planlayıcı",
+                    "description": "Volkan bölgesini, güzergâhları ve ittifak kontrolünü planlayın.",
+                    "action": "İnceleniyor",
+                    "editorAction": "Volkan Harita Düzenleyicisini Aç"
+                },
+                "canyonClash": {
+                    "eyebrow": "CANYON CLASH HARİTASI",
+                    "title": "Canyon Clash",
+                    "description": "İttifakınla Canyon Clash rotalarını ve bölgelerini planla.",
+                    "action": "Değerlendiriliyor"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ Canyon Clash Haritası:\nŞu an Tembellik Tarafından Rehin",
+                "subtitle": "Kanyon hazır, ancak harita düzenleyicisi hazır değil.",
+                "message": "Canyon Clash haritası hâlâ değerlendirmede. Çevirisi: Sankeyyy’nin hayalinde var, ama henüz hiçbir şey olmuyor.",
+                "motivation": "İşi hızlandırmak ister misin? Sankeyyy’ye çiçek gönder veya bol bol iltifat et. Çok kolay dikkat dağılıyor; geliştirmeler burada anlaşılan böyle ilerliyor.",
+                "briberyTitle": "Nasıl gerçekleşir?",
+                "flowersTitle": "Çiçekler",
+                "complimentsTitle": "İltifatlar",
+                "complimentPickerTitle": "Sankeyyy için iltifat seç",
+                "roll": "İltifat seç",
+                "rolling": "Seçiliyor...",
+                "copyCompliment": "Bu iltifatı kopyala",
+                "compliments": [
+                    "Sankeyyy, efsanevi bir kahraman mıydın? Sen gelince tüm eyalet güçleniyor.",
+                    "Zombiler bile seni izlemek için durur.",
+                    "Gülüşünün istatistikleri en güçlü kahramandan iyi.",
+                    "Herkesin oyuna dönmesinin sebebi sensin.",
+                    "Başkentin bile yanında etkisi azalır.",
+                    "Son ikmal sandığını sana verebilirim; burada bu neredeyse evlilik teklifi.",
+                    "Varlığın tam bir ittifak toplantısından daha güçlü.",
+                    "565 Eyaletinde sakin bir gündür daha kolay bulunur senden.",
+                    "Cazibe bir birlik olsaydı tam bir ordun olurdu.",
+                    "İstediğin yere kadar yürüyüşüne katılırım.",
+                    "Sankeyyy, sen bir efsanevi ganimetsin.",
+                    "Sen geldiğinde sunucu çok daha iyi oluyor."
+                ],
+                "profileLabel": "Geliştirici profili",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Eyalet",
+                "allianceLabel": "İttifak",
+                "rankLabel": "Rütbe",
+                "rankAside": "Meşgul görünecek kadar önemli.",
+                "disclaimer": "İltifatlar geliştirmeyi hızlandırabilir. Sonuç garanti değildir. Çiçekler iade edilmez.",
+                "copySuccess": "Rüşvet mesajı kopyalandı.",
+                "copyFailed": "Rüşvet mesajı kopyalanamadı."
+            }
+        },
         "welcome": {
             "heroEyebrow": "YENİ BİR BÖLÜM BURADA BAŞLIYOR",
             "titleLead": "565. Eyalet'e",
@@ -101,12 +613,15 @@
                     "action": "Oynamaya başla"
                 },
                 "map": {
-                    "action": "Planlamaya başlayın",
-                    "description": "Etkileşimli göç haritaları oluşturup keşfedin, ittifakları düzenleyin ve bölgeleri planlayın.",
                     "eyebrow": "HARİTANIZI PLANLAYIN",
-                    "title": "Harita düzenleyicisini açın"
+                    "title": "Harita düzenleyicisini açın",
+                    "description": "Etkileşimli göç haritaları oluşturup keşfedin, ittifakları düzenleyin ve bölgeleri planlayın.",
+                    "action": "Planlamaya başlayın"
                 }
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Onay"
         },
         "tracker": {
             "eyebrow": "565. Eyalet / Başvuru takibi",
@@ -126,6 +641,54 @@
             "sessionSignInAgain": "Devam etmek için yeniden oturum açın.",
             "signIn": "Oturum aç",
             "signOut": "Oturumu kapat",
+            "map": {
+                "title": "Etkileşimli İttifak Haritası",
+                "collapseSidebar": "Harita kenar çubuğunu daralt",
+                "expandSidebar": "Harita kenar çubuğunu genişlet",
+                "zoomIn": "Yakınlaştır",
+                "zoomOut": "Uzaklaştır",
+                "downloadImage": "Haritayı PNG olarak indir",
+                "downloadImageSuccess": "Harita görseli başarıyla indirildi.",
+                "downloadImageFailed": "Harita görseli indirilemedi.",
+                "shareMap": "Haritayı paylaş",
+                "shareMapDescription": "Geçerli harita görünümünü paylaşmak için bu bağlantıyı kopyalayın.",
+                "shareLinkCopied": "Bağlantı panoya kopyalandı.",
+                "shareLinkCopyFailed": "Bağlantı kopyalanamadı. Bağlantıyı seçip elle kopyalayabilirsiniz.",
+                "alliances": "İttifaklar",
+                "regionCount": "{{count}} bölge",
+                "noAssignedRegions": "Bu ittifaka atanmış bölge yok.",
+                "moreDetail": "Daha Fazla Ayrıntı →",
+                "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
+                "levelCity": "Sv {{level}} - {{city}}",
+                "coordinates": "Koordinatlar: X {{x}}, Y {{y}}",
+                "captureBuffs": {
+                    "total": "Nihai Toplam Güçlendirme",
+                    "foodProductionSpeed": "Yiyecek Üretim Hızı +{{percent}}%",
+                    "zentYieldsBonus": "Zent Getiri Bonusu +{{percent}}%",
+                    "constructionSpeed": "İnşaat Hızı +{{percent}}%",
+                    "troopAtk": "Birlik Saldırısı +{{percent}}%"
+                },
+                "zoomPercent": "%{{percent}}",
+                "level": "Seviye",
+                "alliance": "İttifak",
+                "region": "Bölge",
+                "unassigned": "Atanmamış",
+                "cities": "Şehirler",
+                "regionName": "{{number}}. Bölge",
+                "assignmentModes": {
+                    "label": "Harita atama modu",
+                    "initial": "Başlangıç",
+                    "final": "Son",
+                    "startName": "Başlangıç",
+                    "endName": "Bitiş",
+                    "both": "Her ikisi"
+                },
+                "loadingSavedMap": "Kayıtlı harita yükleniyor…",
+                "savedMapLoadFailed": "Kayıtlı harita yüklenemedi.",
+                "savedMapSaveFailed": "Harita değişiklikleri kaydedilemedi.",
+                "savingMap": "Harita kaydediliyor…",
+                "mapSaved": "Harita kaydedildi"
+            },
             "reviewAccess": "İnceleme erişim",
             "tokenPlaceholder": "Gizli UUID'nizi veya erişim kodunuzu yapıştırın",
             "tokenVerifyError": "Erişim belirteci doğrulanamadı. Bağlantınızı veya anahtarınızı kontrol edip tekrar deneyin.",
@@ -136,55 +699,7 @@
             "tokenLabel": "Liderlik erişim belirteci veya UUID",
             "verifying": "Doğrulanıyor…",
             "authenticate": "Kimliğini doğrula",
-            "loginPrivacy": "Yalnızca liderlik erişimi. Oturumların süresi otomatik olarak dolar ve eyalet yönetimi tarafından iptal edilebilir.",
-            "map": {
-                "title": "Etkileşimli İttifak Haritası",
-                "zoomIn": "Yakınlaştır",
-                "zoomOut": "Uzaklaştır",
-                "alliances": "İttifaklar",
-                "regionCount": "{{count}} bölge",
-                "noAssignedRegions": "Bu ittifaka atanmış bölge yok.",
-                "moreDetail": "Daha Fazla Ayrıntı →",
-                "levelCity": "Sv {{level}} - {{city}}",
-                "zoomPercent": "%{{percent}}",
-                "level": "Seviye",
-                "alliance": "İttifak",
-                "region": "Bölge",
-                "unassigned": "Atanmamış",
-                "cities": "Şehirler",
-                "regionName": "{{number}}. Bölge",
-                "loadingSavedMap": "Kayıtlı harita yükleniyor…",
-                "savedMapLoadFailed": "Kayıtlı harita yüklenemedi.",
-                "savedMapSaveFailed": "Harita değişiklikleri kaydedilemedi.",
-                "savingMap": "Harita kaydediliyor…",
-                "mapSaved": "Harita kaydedildi",
-                "captureBuffs": {
-                    "total": "Nihai Toplam Güçlendirme",
-                    "foodProductionSpeed": "Yiyecek Üretim Hızı +{{percent}}%",
-                    "zentYieldsBonus": "Zent Getiri Bonusu +{{percent}}%",
-                    "constructionSpeed": "İnşaat Hızı +{{percent}}%",
-                    "troopAtk": "Birlik Saldırısı +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "Harita atama modu",
-                    "initial": "Başlangıç",
-                    "final": "Son",
-                    "startName": "Başlangıç",
-                    "endName": "Bitiş",
-                    "both": "Her ikisi"
-                },
-                "downloadImage": "Haritayı PNG olarak indir",
-                "downloadImageFailed": "Harita görseli indirilemedi.",
-                "downloadImageSuccess": "Harita görseli başarıyla indirildi.",
-                "shareMap": "Haritayı paylaş",
-                "shareMapDescription": "Geçerli harita görünümünü paylaşmak için bu bağlantıyı kopyalayın.",
-                "shareLinkCopied": "Bağlantı panoya kopyalandı.",
-                "shareLinkCopyFailed": "Bağlantı kopyalanamadı. Bağlantıyı seçip elle kopyalayabilirsiniz.",
-                "finalModeNote": "Yalnızca son bölgeler listelenir; güçlendirmeler son atamalara göre hesaplanır.",
-                "coordinates": "Koordinatlar: X {{x}}, Y {{y}}",
-                "collapseSidebar": "Harita kenar çubuğunu daralt",
-                "expandSidebar": "Harita kenar çubuğunu genişlet"
-            }
+            "loginPrivacy": "Yalnızca liderlik erişimi. Oturumların süresi otomatik olarak dolar ve eyalet yönetimi tarafından iptal edilebilir."
         },
         "about565": {
             "state": "565. EYALET",
@@ -252,74 +767,6 @@
                 "banterDescription": "Şakalaşır, takılır ve rekabet ederiz. Ancak eğlenmekle birini istenmediğini hissettirmek arasında fark vardır. Bu farkın önemli olduğuna inanıyoruz.",
                 "peopleTitle": "Sıralamalardan önce insanlar",
                 "peopleDescription": "Kazanmak istiyoruz, ancak bunu topluluğumuz pahasına asla yapmayız. Eğlenmek için oynanan bir oyunda hiçbir etkinlik veya sıralama insanları mutsuz etmeye değmez."
-            }
-        },
-        "confirmation": {
-            "breadcrumb": "Onay"
-        },
-        "mapPlanner": {
-            "eyebrow": "HARİTANI SEÇ",
-            "title": "Ne planlamak istiyorsun?",
-            "description": "Planına uygun haritayı seç. Buraya dönerek istediğin zaman planlayıcıyı değiştirebilirsin.",
-            "backHome": "Ana sayfaya dön",
-            "caption": "PLANLAMA ALANINI SEÇ",
-            "sectionKicker": "HARİTA PLANLAYICILARI",
-            "sectionTitle": "Başlamak için bir planlayıcı seç",
-            "options": {
-                "city": {
-                    "eyebrow": "ŞEHİR HARİTASI",
-                    "title": "Şehir Planlayıcı",
-                    "description": "Şehir haritası oluşturup yönet, ittifakları düzenle ve bölgeleri birlikte planla.",
-                    "action": "Şehir Planlayıcıyı Aç"
-                },
-                "capital": {
-                    "eyebrow": "BAŞKENT / SVS HARİTASI",
-                    "title": "Başkent/SVS Planlayıcı",
-                    "description": "Etkinliğe özel harita düzenleyicisiyle Başkent veya SVS bölgesini planla.",
-                    "action": "Başkent/SVS Planlayıcıyı Aç"
-                },
-                "volcano": {
-                    "eyebrow": "VOLKAN HARİTASI",
-                    "title": "Volkan Planlayıcı",
-                    "description": "Volkan bölgesini, güzergâhları ve ittifak kontrolünü planlayın.",
-                    "action": "İnceleniyor"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 Volkan Planlayıcı: Tembellik tarafından rehin tutuluyor",
-                "subtitle": "Sessiz kalan tek şey volkan değil.",
-                "message": "Bu özellik hâlâ inceleniyor. Açıklaması: Sankeyyy'nin hayalinde var ama henüz hiçbir şey olmuyor.",
-                "motivation": "İşi hızlandırmak mı istiyorsun? Sankeyyy'ye çiçek gönder veya bol bol iltifat et. Çok kolay dikkat dağılır ve anlaşılan geliştirme süreci böyle ilerliyor.",
-                "briberyTitle": "Nasıl gerçekleşir?",
-                "flowersTitle": "Çiçekler",
-                "complimentsTitle": "İltifatlar",
-                "complimentPickerTitle": "Sankeyyy için iltifat seç",
-                "roll": "İltifat seç",
-                "rolling": "Seçiliyor...",
-                "copyCompliment": "Bu iltifatı kopyala",
-                "compliments": [
-                    "Sankeyyy, efsanevi bir kahraman mıydın? Sen gelince tüm eyalet güçleniyor.",
-                    "Zombiler bile seni izlemek için durur.",
-                    "Gülüşünün istatistikleri en güçlü kahramandan iyi.",
-                    "Herkesin oyuna dönmesinin sebebi sensin.",
-                    "Başkentin bile yanında etkisi azalır.",
-                    "Son ikmal sandığını sana verebilirim; burada bu neredeyse evlilik teklifi.",
-                    "Varlığın tam bir ittifak toplantısından daha güçlü.",
-                    "565 Eyaletinde sakin bir gündür daha kolay bulunur senden.",
-                    "Cazibe bir birlik olsaydı tam bir ordun olurdu.",
-                    "İstediğin yere kadar yürüyüşüne katılırım.",
-                    "Sankeyyy, sen bir efsanevi ganimetsin.",
-                    "Sen geldiğinde sunucu çok daha iyi oluyor."
-                ],
-                "profileLabel": "Geliştirici profili",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Eyalet",
-                "allianceLabel": "İttifak",
-                "rankLabel": "Rütbe",
-                "rankAside": "Meşgul görünecek kadar önemli.",
-                "disclaimer": "İltifatlar geliştirmeyi hızlandırabilir. Sonuç garanti değildir. Çiçekler iade edilmez.",
-                "copySuccess": "Rüşvet mesajı kopyalandı.",
-                "copyFailed": "Rüşvet mesajı kopyalanamadı."
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "Tanıma iptal edildi. Bilgilerinizi aşağıya manuel olarak girebilirsiniz.",
             "invalidScore": "Hesaplanan göç puanı 10 ile 1000 arasında olmalıdır; başvuru verileri kabul edilmedi. Veriler geçersiz olabilir.",
             "continue": "Savaş gücüne devam et",
+            "clearForm": "Yeniden başla",
+            "clearFormTitle": "Tüm form verileri temizlensin mi?",
+            "clearFormConfirmation": "Bu, her uygulama adımında girilen tüm değerleri kaldıracaktır. Bu eylem geri alınamaz.",
             "screenshotOptional": "Güç ayrıntılarının ekran görüntüsü (isteğe bağlı)",
             "intro": "Aşağıdaki alanları otomatik doldurmak için ekran görüntüsü yükleyin - ya da bu adımı atlayıp bilgileri manuel girin.",
             "title": "Güç ayrıntılarının ekran görüntüsü",
@@ -513,10 +963,7 @@
             "techPlaceholder": "ör. 19,187,725",
             "troopPlaceholder": "ör. 66,198,020",
             "heroPlaceholder": "ör. 62,634,222",
-            "vehiclePlaceholder": "ör. 9,436,786",
-            "clearForm": "Yeniden başla",
-            "clearFormTitle": "Tüm form verileri temizlensin mi?",
-            "clearFormConfirmation": "Bu, her uygulama adımında girilen tüm değerleri kaldıracaktır. Bu eylem geri alınamaz."
+            "vehiclePlaceholder": "ör. 9,436,786"
         },
         "groupUpload": {
             "invalidType": "Lütfen PNG veya JPG/JPEG biçiminde bir görsel seçin.",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "ör. 45,000,000",
             "vehiclePlaceholder": "ör. 8,000,000"
         },
+        "groupT10": {
+            "label": "T10 araştırması",
+            "complete": "Tamamlandı",
+            "incomplete": "Devam ediyor",
+            "percent": "Araştırmanın tamamlanması (%0-99)",
+            "autoComplete": "Tech Power 25M'nin üzerinde olduğundan otomatik olarak tamamlandı olarak işaretlendi.",
+            "resolveMember": "Devam etmeden önce {{name}} için T10 araştırma durumunu ve ilerlemesini ekleyin."
+        },
         "review": {
             "updateFailed": "Başvuru güncellenemedi",
             "deleted": "Bu başvuru silindi ve artık güncellenemez. Kaydedilmemiş girişleriniz hâlâ burada; göndermek için yeni bir başvuru başlatın.",
@@ -667,22 +1122,14 @@
             "f1": "Pozitif bir Arena F1 gücü girin .",
             "f2": "Pozitif bir Arena F2 gücü girin .",
             "f3": "Pozitif bir Arena F3 gücü girin .",
+            "t10Research": "T10 araştırmasının tamamlanıp tamamlanmadığını seçin.",
+            "t10ResearchPercent": "0'dan 99'a kadar bir tam sayı tamamlanma yüzdesi girin.",
             "migrationType": "Bireysel veya grup göçünü seçin.",
             "representative": "Grup temsilcisinin oyun içi adını girin.",
             "destinations": "\"Herhangi bir ittifak\" seçeneğini veya en az bir hedef ittifakı seçin.",
             "reason": "Lütfen göç etmek isteme nedeninizi en az 10 karakterle açıklayın.",
             "reasonMax": "Nedeninizi en fazla 1.000 karakterle açıklayın.",
-            "commentsMax": "Ek yorumlarınızı en fazla 1.000 karakterle sınırlayın.",
-            "t10Research": "T10 araştırmasının tamamlanıp tamamlanmadığını seçin.",
-            "t10ResearchPercent": "0'dan 99'a kadar bir tam sayı tamamlanma yüzdesi girin."
-        },
-        "groupT10": {
-            "label": "T10 araştırması",
-            "complete": "Tamamlandı",
-            "incomplete": "Devam ediyor",
-            "percent": "Araştırmanın tamamlanması (%0-99)",
-            "autoComplete": "Tech Power 25M'nin üzerinde olduğundan otomatik olarak tamamlandı olarak işaretlendi.",
-            "resolveMember": "Devam etmeden önce {{name}} için T10 araştırma durumunu ve ilerlemesini ekleyin."
+            "commentsMax": "Ek yorumlarınızı en fazla 1.000 karakterle sınırlayın."
         }
     },
     "components": {
@@ -1018,15 +1465,22 @@
             "taglineLead": "DIŞARISI SAKİN.",
             "taglineEmphasis": "İÇERİSİ KAOS.",
             "survival": "Hayatta Kalma",
+            "survivalDescription": "Dalgalara karşı hayatta kal.",
             "campaign": "Sefer",
+            "campaignDescription": "Görevleri tamamla.",
+            "siege": "Kuşatma",
+            "siegeDescription": "Topraklarını koru.",
             "howToPlay": "Nasıl oynanır",
             "fieldGuides": "Rehberler",
+            "guides": "Rehberler",
             "leaderboard": "Sıralama",
+            "secondaryNavigation": "Oyun menüsü",
             "settings": "Ayarlar",
             "communityLead": "BİR",
             "communityTail": "TOPLULUK YAPIMI",
             "backToMenu": "Menüye dön",
             "backToPauseMenu": "Duraklatma menüsüne dön",
+            "closeAccount": "Oyuncu hesabını kapat",
             "stagesReached": "ULAŞILAN BÖLÜMLER",
             "statPoints": "ÖZELLİK PUANLARI",
             "area": "BÖLGE {{number}}",
@@ -1089,14 +1543,42 @@
             "closeCampaign": "Sefer seçimini kapat",
             "closeLeaderboard": "Sıralamayı kapat",
             "closeGuides": "Rehberleri kapat",
-            "closeSettings": "Ayarları kapat",
-            "survivalDescription": "Dalgalara karşı hayatta kal.",
-            "campaignDescription": "Görevleri tamamla.",
-            "siege": "Kuşatma",
-            "siegeDescription": "Topraklarını koru.",
-            "guides": "Rehberler",
-            "secondaryNavigation": "Oyun menüsü",
-            "closeAccount": "Oyuncu hesabını kapat"
+            "closeSettings": "Ayarları kapat"
+        },
+        "siege": {
+            "title": "Kuşatma",
+            "difficulty": {
+                "easy": "Kolay",
+                "medium": "Orta",
+                "difficult": "Zor",
+                "impossible": "İmkânsız"
+            },
+            "locked": "Kilitli",
+            "unlocked": "Kilidi açık",
+            "levels": "Bölümler",
+            "level": "{{number}}. Bölüm",
+            "levelNotCleared": "Tamamlanmadı",
+            "back": "Geri",
+            "mainMenu": "Ana menü",
+            "troops": "Ordu",
+            "survivors": "{{count}} asker kaldı",
+            "score": "Skor",
+            "bestScore": "Kişisel en iyi",
+            "lost": "Yenilgi",
+            "won": "Bölüm tamamlandı",
+            "stars": "{{count}} yıldız",
+            "best": "En iyi: {{count}} asker",
+            "playAgain": "Tekrar oyna",
+            "continue": "Başka bir bölüm seç",
+            "paused": "Duraklatıldı",
+            "preparingTitle": "Savaş alanı hazırlanıyor",
+            "preparingDescription": "{{level}} için manzara ve savunmalar yükleniyor.",
+            "canvasLabel": "Kuşatma oyunu: {{level}}. Her yöne serbestçe hareket et.",
+            "loading": "Kuşatma bölümleri yükleniyor…",
+            "loadError": "Kuşatma bölümleri yüklenemedi: {{error}}",
+            "engineError": "Kuşatma başlatılamadı: {{error}}",
+            "retry": "Tekrar dene",
+            "progressSaveError": "İlerleme kaydedilemedi: {{error}}"
         },
         "settings": {
             "title": "Ayarlar",
@@ -1115,7 +1597,31 @@
             "chooseLanguage": "Dilini seç",
             "touchControls": "Dokunmatik kontroller",
             "joysticksQuestion": "Kontroller ne zaman gösterilsin?",
+            "touchControlsTitle": "Dokunmatik Kontroller",
             "touchControlsVisibility": "Dokunmatik kontrol görünürlüğü",
+            "controlLayout": "Kontrol düzeni",
+            "controlLayoutHint": "Hangi elin hareketi kontrol ettiğini seçin.",
+            "rightHanded": "Sağ elini kullanan",
+            "leftHanded": "Solak",
+            "joystickAppearance": "Kumanda kolu görünümü",
+            "joystickAppearanceHint": "Her iki kayan çubuğu da özelleştirin.",
+            "baseOpacity": "Taban ve parlaklık opaklığı",
+            "thumbOpacity": "Başparmak opaklığı",
+            "joystickSize": "Kumanda kolu boyutu",
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük",
+            "joystickPreview": "Hareket ve nişan alma çubuklarının canlı önizlemesi",
+            "joystickBehaviour": "Kumanda kolu davranışı",
+            "joystickBehaviourHint": "Hareket çubuğunun nasıl görüneceğini seçin.",
+            "fixed": "Sabit",
+            "floating": "Yüzer",
+            "joystickPosition": "Pozisyon",
+            "edgePosition": "Kenar ({{side}})",
+            "innerPosition": "İç ({{side}})",
+            "middlePositionMiddle": "Orta",
+            "leftSide": "sol",
+            "rightSide": "doğru",
             "auto": "Otomatik",
             "always": "Her zaman",
             "never": "Asla",
@@ -1126,15 +1632,9 @@
             "battlefieldView": "Savaş alanı görünümünü seç.",
             "standard": "Standart",
             "compact": "Kompakt",
-            "fullscreen": "Tam ekran",
-            "fullscreenDescription": "Oyunun nasıl açılacağını seç.",
-            "fullscreenOn": "Tam ekran",
-            "fullscreenOnHint": "Sürükleyici görünüm",
-            "fullscreenOff": "Pencereli",
-            "fullscreenOffHint": "Tarayıcı kontrollerini göster",
+            "pauseGame": "Oyunu duraklat",
             "keyBindings": "Tuş atamaları",
             "pressKey": "Bir tuşa bas",
-            "pauseGame": "Oyunu duraklat",
             "pressKeyEllipsis": "TUŞA BAS…",
             "placeTurret": "Taret yerleştir",
             "leftDoubleOrRightClick": "ÇİFT SOL TIK VEYA SAĞ TIK",
@@ -1165,31 +1665,7 @@
             "soundEffects": "Ses efektleri",
             "littleThings": "Küçük ama önemli ayrıntılar",
             "effectsVolume": "Efekt düzeyi",
-            "soundEffectFootnote": "Eşyalar, hasar ve çatışma sesleri.",
-            "touchControlsTitle": "Dokunmatik Kontroller",
-            "controlLayout": "Kontrol düzeni",
-            "controlLayoutHint": "Hangi elin hareketi kontrol ettiğini seçin.",
-            "rightHanded": "Sağ elini kullanan",
-            "leftHanded": "Solak",
-            "joystickAppearance": "Kumanda kolu görünümü",
-            "joystickAppearanceHint": "Her iki kayan çubuğu da özelleştirin.",
-            "baseOpacity": "Taban ve parlaklık opaklığı",
-            "thumbOpacity": "Başparmak opaklığı",
-            "joystickSize": "Kumanda kolu boyutu",
-            "small": "Küçük",
-            "medium": "Orta",
-            "large": "Büyük",
-            "joystickPreview": "Hareket ve nişan alma çubuklarının canlı önizlemesi",
-            "joystickBehaviour": "Kumanda kolu davranışı",
-            "joystickBehaviourHint": "Hareket çubuğunun nasıl görüneceğini seçin.",
-            "fixed": "Sabit",
-            "floating": "Yüzer",
-            "joystickPosition": "Pozisyon",
-            "edgePosition": "Kenar ({{side}})",
-            "innerPosition": "İç ({{side}})",
-            "middlePositionMiddle": "Orta",
-            "leftSide": "sol",
-            "rightSide": "doğru"
+            "soundEffectFootnote": "Eşyalar, hasar ve çatışma sesleri."
         },
         "hud": {
             "runStatus": "Oyun durumu",
@@ -1243,6 +1719,9 @@
             "pauseDetails": "Duraklatma menüsü ayrıntıları",
             "coreAttributes": "Temel özellikler",
             "fineTuneBuild": "Karakterini geliştir.",
+            "firingRange": "Atış poligonu",
+            "firingRangeDescription": "Mermilerinizin kat edeceği maksimum mesafe.",
+            "rangeUnit": "birimler",
             "unlimitedStatsDev": "Test modunda sınırsız özellik puanı",
             "unusedStatPoints": "Kullanılmamış özellik puanı: {{count}}",
             "rareAbilities": "Nadir yetenekler",
@@ -1273,10 +1752,7 @@
             "resumeWhenReady": "Hazır olduğunda devam et.",
             "resume": "Devam et",
             "backToGame": "Oyuna dön",
-            "guides": "Rehberler",
-            "firingRange": "Atış poligonu",
-            "firingRangeDescription": "Mermilerinizin kat edeceği maksimum mesafe.",
-            "rangeUnit": "birimler"
+            "guides": "Rehberler"
         },
         "effects": {
             "active": "Etkin etkiler",
@@ -1358,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "Hayatta Kalma",
+            "siegeImpossible": "İmkânsız Kuşatma",
+            "siegeImpossibleSubmissionFailed": "İmkânsız Kuşatma skorunuz gönderilemedi. Bir sonraki oyunda tekrar deneyin.",
+            "siegeImpossibleSignIn": "Skorunuzu liderlik tablosuna göndermek için İmkânsız moduna başlamadan önce giriş yapın.",
             "loading": "Sıralama yükleniyor…",
             "loadFailed": "Sıralama şu anda yüklenemiyor.",
             "retrying": "Yeniden deneniyor…",
@@ -1367,12 +1847,6 @@
             "score": "Puan",
             "time": "Süre",
             "title": "Sıralama",
-            "previous": "Önceki",
-            "next": "Sonraki",
-            "survival": "Hayatta Kalma",
-            "siegeImpossible": "İmkânsız Kuşatma",
-            "siegeImpossibleSubmissionFailed": "İmkânsız Kuşatma skorunuz gönderilemedi. Bir sonraki oyunda tekrar deneyin.",
-            "siegeImpossibleSignIn": "Skorunuzu liderlik tablosuna göndermek için İmkânsız moduna başlamadan önce giriş yapın.",
             "topThree": "İlk üç oyuncu",
             "you": "SİZ",
             "yourRank": "Sıralamanız",
@@ -1380,11 +1854,41 @@
             "pointsToPass": "#{{rank}} sıralamasını geçmek için {{points}} puan",
             "onTop": "Zirvedesiniz!",
             "pointsToReachTop": "İlk {{topN}} sıraya ulaşmak için {{points}} puan",
-            "pointsLabel": "{{score}} puan"
+            "pointsLabel": "{{score}} puan",
+            "previous": "Önceki",
+            "next": "Sonraki"
         },
-        "submission": {
-            "name": "Sıralama adı",
-            "enterName": "Puanını göndermek için bir ad gir."
+        "account": {
+            "title": "Oyuncu Hesabı",
+            "checking": "Oyuncu hesabı kontrol ediliyor…",
+            "signedInAs": "{{username}} olarak giriş yapıldı.",
+            "recordsTitle": "Liderlik tablosu kayıtları",
+            "rank": "Sıra",
+            "highScore": "En yüksek skor",
+            "unranked": "Sıralamada yok",
+            "noScore": "Henüz skor yok",
+            "signIn": "Giriş yap",
+            "signOut": "Çıkış yap",
+            "signingOut": "Çıkış yapılıyor…",
+            "createAccount": "Hesap oluştur",
+            "username": "Kullanıcı adı",
+            "password": "Parola",
+            "working": "Lütfen bekleyin…",
+            "requestFailed": "Hesap isteği tamamlanamadı. Lütfen tekrar deneyin.",
+            "invalidCredentials": "Kullanıcı adı veya parola yanlış.",
+            "usernameConflict": "Bu kullanıcı adı zaten alınmış. Başka bir tane deneyin.",
+            "invalidInput": "Kullanıcı adınızı ve parolanızı kontrol edip tekrar deneyin.",
+            "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+            "serviceUnavailable": "Hesap hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+            "statusCheckFailed": "Hesap durumunuz kontrol edilemedi. Lütfen sayfayı yenileyip tekrar deneyin.",
+            "usernameChecking": "Kullanıcı adı kullanılabilirliği kontrol ediliyor",
+            "usernameAvailable": "Kullanıcı adı kullanılabilir",
+            "usernameUnavailable": "Kullanıcı adı kullanılamıyor",
+            "usernameError": "Kullanıcı adı kullanılabilirliği kontrol edilemedi",
+            "usernameTakenHint": "Kullanıcı adı alınmış. Başka bir tane deneyin.",
+            "showPassword": "Parolayı göster",
+            "hidePassword": "Parolayı gizle",
+            "randomizeAvatar": "Avatarı rastgele oluştur"
         },
         "results": {
             "practice": "Alıştırma",
@@ -1416,6 +1920,9 @@
             "nextRun": "SIRADAKİ OYUNUN HİKÂYESİ SANA AİT",
             "retryLevel": "Seviyeyi yeniden dene",
             "finalScore": "Son puan",
+            "newHighScore": "Yeni yüksek skor!",
+            "newHighScoreRecorded": "Yeni yüksek skor kaydedildi!",
+            "personalBest": "Kişisel en iyi",
             "campaignRunsSeparate": "Sefer oyunları, Hayatta Kalma rekorlarından ayrı tutulur.",
             "campaignRun": "Sefer oyunu",
             "notThisTimeLead": "Bu kez",
@@ -1427,10 +1934,7 @@
             "wavesCleared": "Tamamlanan dalga",
             "zombiesEliminated": "Öldürülen zombi",
             "timeSurvived": "Hayatta kalma süresi",
-            "playAgain": "Yeniden oyna",
-            "newHighScore": "Yeni yüksek skor!",
-            "newHighScoreRecorded": "Yeni yüksek skor kaydedildi!",
-            "personalBest": "Kişisel en iyi"
+            "playAgain": "Yeniden oyna"
         },
         "guides": {
             "closeDetails": "Rehber ayrıntılarını kapat",
@@ -1510,13 +2014,13 @@
             "campaignLocked": "Bu sefer seviyesi kilitli veya kullanılamıyor.",
             "renderInitFailed": "Oyun görüntüleme alanı başlatılamadı.",
             "fullscreenExitFailed": "Tam ekrandan çıkılamadı.",
+            "fullscreenHoldEscape": "Tam ekrandan çıkmak için Esc tuşunu basılı tutun.",
+            "fullscreenPauseShortcut": "Oyunu tam ekran modunda duraklatmak için {{key}} tuşuna basın.",
+            "scoreSubmissionFailed": "Yeni yüksek skorunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin.",
             "campaignProgressSaveFailed": "Sefer ilerlemesi kaydedilemedi: {{error}}",
             "campaignProgressSaveFailedSimple": "Sefer ilerlemesi kaydedilemedi.",
             "campaignPointsSaveFailed": "Sefer özellik puanları kaydedilemedi: {{error}}",
-            "campaignPointsSaveFailedSimple": "Sefer özellik puanları kaydedilemedi.",
-            "fullscreenHoldEscape": "Tam ekrandan çıkmak için Esc tuşunu basılı tutun.",
-            "fullscreenPauseShortcut": "Oyunu tam ekran modunda duraklatmak için {{key}} tuşuna basın.",
-            "scoreSubmissionFailed": "Yeni yüksek skorunuz kaydedilemedi. Lütfen daha sonra tekrar deneyin."
+            "campaignPointsSaveFailedSimple": "Sefer özellik puanları kaydedilemedi."
         },
         "canvas": {
             "ariaLabel": "565 Zombi Hayatta Kalma. Hareket etmek için atadığın tuşları veya dokunmatik kontrolleri kullan. Fareyle ya da nişan çubuğuyla nişan al. Silah seçilen yöne otomatik ateş eder. Bomba topla ve kullanmak için atadığın tuşa ya da dokunmatik bomba düğmesine bas. En fazla beş taret topla; arenada boş bir yere sağ tıkla veya çift dokunarak yerleştir.",
@@ -1545,6 +2049,10 @@
             "ariaLabel": "Oyunu duraklat. Esc veya P'ye bas.",
             "title": "Duraklat (Esc)",
             "label": "Duraklat (Esc)"
+        },
+        "fullscreenButton": {
+            "enter": "Tam ekrana girin",
+            "exit": "Tam ekrandan çık"
         },
         "bosses": {
             "charger": "Hücumcu",
@@ -1829,77 +2337,6 @@
                 "name": "Sanayi Sandığı",
                 "description": "Dayanıklı metal kaplamalı, ganimet bırakabilen güçlendirilmiş kasalar."
             }
-        },
-        "fullscreenButton": {
-            "enter": "Tam ekrana girin",
-            "exit": "Tam ekrandan çık"
-        },
-        "siege": {
-            "title": "Kuşatma",
-            "difficulty": {
-                "easy": "Kolay",
-                "medium": "Orta",
-                "difficult": "Zor",
-                "impossible": "İmkânsız"
-            },
-            "locked": "Kilitli",
-            "unlocked": "Kilidi açık",
-            "levels": "Bölümler",
-            "level": "{{number}}. Bölüm",
-            "levelNotCleared": "Tamamlanmadı",
-            "back": "Geri",
-            "mainMenu": "Ana menü",
-            "troops": "Ordu",
-            "survivors": "{{count}} asker kaldı",
-            "score": "Skor",
-            "bestScore": "Kişisel en iyi",
-            "lost": "Yenilgi",
-            "won": "Bölüm tamamlandı",
-            "stars": "{{count}} yıldız",
-            "best": "En iyi: {{count}} asker",
-            "playAgain": "Tekrar oyna",
-            "continue": "Başka bir bölüm seç",
-            "paused": "Duraklatıldı",
-            "preparingTitle": "Savaş alanı hazırlanıyor",
-            "preparingDescription": "{{level}} için manzara ve savunmalar yükleniyor.",
-            "canvasLabel": "Kuşatma oyunu: {{level}}. Her yöne serbestçe hareket et.",
-            "loading": "Kuşatma bölümleri yükleniyor…",
-            "loadError": "Kuşatma bölümleri yüklenemedi: {{error}}",
-            "engineError": "Kuşatma başlatılamadı: {{error}}",
-            "retry": "Tekrar dene",
-            "progressSaveError": "İlerleme kaydedilemedi: {{error}}"
-        },
-        "account": {
-            "title": "Oyuncu Hesabı",
-            "checking": "Oyuncu hesabı kontrol ediliyor…",
-            "signedInAs": "{{username}} olarak giriş yapıldı.",
-            "recordsTitle": "Liderlik tablosu kayıtları",
-            "rank": "Sıra",
-            "highScore": "En yüksek skor",
-            "unranked": "Sıralamada yok",
-            "noScore": "Henüz skor yok",
-            "signIn": "Giriş yap",
-            "signOut": "Çıkış yap",
-            "signingOut": "Çıkış yapılıyor…",
-            "createAccount": "Hesap oluştur",
-            "username": "Kullanıcı adı",
-            "password": "Parola",
-            "working": "Lütfen bekleyin…",
-            "requestFailed": "Hesap isteği tamamlanamadı. Lütfen tekrar deneyin.",
-            "invalidCredentials": "Kullanıcı adı veya parola yanlış.",
-            "usernameConflict": "Bu kullanıcı adı zaten alınmış. Başka bir tane deneyin.",
-            "invalidInput": "Kullanıcı adınızı ve parolanızı kontrol edip tekrar deneyin.",
-            "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
-            "serviceUnavailable": "Hesap hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-            "statusCheckFailed": "Hesap durumunuz kontrol edilemedi. Lütfen sayfayı yenileyip tekrar deneyin.",
-            "usernameChecking": "Kullanıcı adı kullanılabilirliği kontrol ediliyor",
-            "usernameAvailable": "Kullanıcı adı kullanılabilir",
-            "usernameUnavailable": "Kullanıcı adı kullanılamıyor",
-            "usernameError": "Kullanıcı adı kullanılabilirliği kontrol edilemedi",
-            "usernameTakenHint": "Kullanıcı adı alınmış. Başka bir tane deneyin.",
-            "showPassword": "Parolayı göster",
-            "hidePassword": "Parolayı gizle",
-            "randomizeAvatar": "Avatarı rastgele oluştur"
         }
     },
     "capitalMapTutorial": {
@@ -2065,466 +2502,5 @@
         "spinnerLoading": "Yükleniyor",
         "carousel": "karusel",
         "slide": "slayt"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "Harita yardımı",
-            "tooltip": "Harita özellikleri hakkında yardım"
-        },
-        "picker": {
-            "title": "Hangi konuda yardıma ihtiyacınız var?",
-            "description": "Kısa bir eğitim için özellik seçin veya haritanın tamamını keşfedin.",
-            "featuredLabel": "TAM KILAVUZ",
-            "startTour": "Turu başlat",
-            "categories": {
-                "mapBasics": "Harita temelleri",
-                "alliances": "İttifaklar",
-                "regionManagement": "Bölge yönetimi",
-                "sharingExport": "Paylaşım ve dışa aktarma"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "Haritanın tamamını keşfet",
-                "description": "Haritayı ve temel özelliklerini inceleyin."
-            },
-            "navigate": {
-                "title": "Haritada gezinme",
-                "description": "Haritayı kaydırmayı ve yakınlaştırmayı öğrenin."
-            },
-            "modes": {
-                "title": "Initial ve Final'ı karşılaştır",
-                "description": "Initial, Final ve Both görünümlerini öğrenin."
-            },
-            "alliances": {
-                "title": "İttifak bölgelerini görüntüle",
-                "description": "Bölgelerini ve özetini görmek için ittifak seçin."
-            },
-            "addAlliance": {
-                "title": "İttifak ekle",
-                "description": "İttifak eklemeyi öğrenin.",
-                "unavailable": "İttifak sınırına ulaştınız."
-            },
-            "assign": {
-                "title": "Bölge ata",
-                "description": "Haritadaki bir bölge için ittifak seçin.",
-                "unavailable": "Bölge atamak için önce ittifak ekleyin."
-            },
-            "unassigned": {
-                "title": "Atanmamış bölgeleri bul",
-                "description": "İttifaksız bölgeleri bulmak için seviye özetini kullanın."
-            },
-            "manage": {
-                "title": "İttifakları yönet",
-                "description": "İttifak düzenlemeyi veya silmeyi öğrenin."
-            },
-            "saveShare": {
-                "title": "Kaydet, indir veya paylaş",
-                "description": "Değişiklikleri kaydedin, PNG indirin veya bağlantı paylaşın."
-            },
-            "mapManagement": {
-                "title": "Harita değiştirin veya oluşturun",
-                "description": "Hesabınızdan bir harita seçin veya yenisini oluşturun."
-            },
-            "importAlliances": {
-                "title": "İttifakları içe aktar",
-                "description": "Başka bir haritadan seçilen ittifakları bu haritaya kopyalayın.",
-                "unavailable": "İttifakları içe aktarmak için önce başka bir harita oluşturun."
-            },
-            "stageSelector": {
-                "title": "Aşama seçiciyi anlama",
-                "description": "Her aşamanın ne gösterdiğini ve Başlangıç/Bitiş karşılaştırmasının nasıl çalıştığını öğrenin."
-            }
-        },
-        "prompt": {
-            "title": "Kısa bir tura ne dersiniz?",
-            "body": "Haritayı görüntülemeyi, bölge atamayı ve planınızı kaydedip paylaşmayı öğrenin. Yaklaşık bir dakika sürer.",
-            "start": "Turu başlat",
-            "skip": "Turu geç"
-        },
-        "controls": {
-            "next": "İleri",
-            "back": "Geri",
-            "skipTour": "Turu geç",
-            "skipStep": "Bu adımı geç",
-            "finish": "Bitir",
-            "progress": "{{total}} adımın {{current}}. adımı",
-            "stepAnnouncement": "{{total}} adımın {{current}}. adımı: {{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "İttifak haritanızı planlayın",
-                "body": "Bölgeler ve şehirler haritada hazır. İttifak eklemeyi, bölge atamayı, Initial ve Final'ı karşılaştırmayı, planınızı kaydedip paylaşmayı öğrenin."
-            },
-            "navigate": {
-                "title": "Haritada gezinme",
-                "bodyDesktop": "Haritayı taşımak için boş bir alanı sürükleyin. Yakınlaştırmak için fare tekerleğini kullanın veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçin. Koordinatları görmek için imleci haritanın üzerine getirin.",
-                "bodyTouch": "Haritayı taşımak için boş bir alanı sürükleyin. İki parmağınızı yaklaştırıp uzaklaştırarak veya yakınlaştırma denetiminden {{min}}%–{{max}}% arası bir düzey seçerek yakınlaştırın."
-            },
-            "modes": {
-                "title": "Initial, Final veya Both",
-                "body": "Initial ve Final ayrı atama kümeleridir. Both görünümü ikisini birlikte gösterir: düz renkler Final'ı, çizgiler Initial'ı belirtir. Both yalnızca görüntüleme modudur. Bölge atarken değiştirmek istediğiniz kümeyi seçin."
-            },
-            "alliances": {
-                "title": "İttifaklar",
-                "body": "Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin. Vurguyu kaldırmak için yeniden seçin. Tüm bölgelerini «Daha fazla ayrıntı» bölümünde görebilirsiniz.",
-                "bodyEmpty": "Eklediğiniz ittifaklar burada görünür. Bölgelerini vurgulamak ve seviyelere göre özeti görmek için ittifak seçin."
-            },
-            "assign": {
-                "title": "Bölge ata",
-                "bodyWaiting": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin veya değişiklik yapmamak için bu adımı geçin.",
-                "bodyNoAlliances": "Örnek bir bölge vurgulanmıştır. Atama menüsünü açmak için herhangi bir bölge seçin. Bölge atamak için ittifak gerekir. Önce ittifak ekleme adımına dönebilirsiniz.",
-                "bodyPopup": "Both görünümünde önce Initial veya Final'ı seçin. Ardından bir ittifak ya da atamayı kaldırmak için «Atanmamış» seçin. Harita güncellenir."
-            },
-            "unassigned": {
-                "title": "Atanmamış bölgeleri bul",
-                "body": "Bu satırlarda seviyelere göre atanmamış bölge sayısı gösterilir. Bölgeleri vurgulamak için seviye seçin, vurguyu kaldırmak için yeniden seçin. Both görünümünde yalnızca iki kümede de atanmamış bölgeler sayılır. Initial veya Final görünümünde yalnızca seçili küme sayılır."
-            },
-            "manage": {
-                "title": "İttifakları yönet",
-                "body": "Buraya en fazla {{max}} ittifak ekleyebilirsiniz. Her biri en fazla {{tagMax}} karakterli kısa bir etiket ve renk gerektirir. İsim isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir.",
-                "bodyEdit": "İttifakı düzenlemek için kalem simgesini seçin.",
-                "bodyDelete": "İttifakı silmek, Initial ve Final'daki tüm atamalarını kaldırır."
-            },
-            "addAlliance": {
-                "title": "İttifak ekle",
-                "body": "İttifak ekleme formu açık. Kılavuzu izleyip bilgileri girin, ardından Kaydet veya İptal'i seçin. Eğitim formu sizin yerinize doldurup göndermez."
-            },
-            "saveShare": {
-                "title": "Kaydet, indir veya paylaş",
-                "saveGuest": "Değişiklikler bu tarayıcıya otomatik kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.",
-                "saveOwner": "Değişiklikler hesabınıza kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.",
-                "download": "Haritayı PNG olarak dışa aktarmak için İndir'i seçin.",
-                "downloadViaShare": "PNG indirmek için Paylaş'ı açıp İndir'i seçin.",
-                "shareGuest": "Bağlantı paylaşmak için hesap gerekir. Başkalarının görüntüleyebileceği ancak düzenleyemeyeceği bir sayfa oluşturulur.",
-                "shareOwner": "Paylaş, salt okunur bir bağlantı oluşturur. Ziyaretçiler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez."
-            },
-            "restartTutorial": {
-                "title": "Turu yeniden başlat",
-                "body": "Üst bölümden Yardım'ı seçin, ardından özellik eğitimini veya haritanın tam turunu başlatın."
-            },
-            "mapManagement": {
-                "title": "Haritalarınız",
-                "body": "Hesabınızdaki haritalar arasında geçiş yapmak için harita seçiciyi kullanın. Kendi ittifakları ve atamaları olan ayrı bir harita başlatmak için Harita oluştur'u seçin."
-            },
-            "importAlliances": {
-                "title": "Başka bir haritadan ittifakları içe aktarın",
-                "body": "İttifak listesinden İttifakları içe aktar'ı seçin, bir kaynak harita belirleyin ve kopyalanacak ittifakları seçin. Bu haritada zaten bulunan ittifaklar kullanılamaz; içe aktarmadan önce istediklerinizin seçimini kaldırabilirsiniz. Aktarılan ittifakların etiketleri, adları ve renkleri korunur; bölge atamaları kopyalanmaz."
-            },
-            "saveChanges": {
-                "title": "Değişiklikleri kaydet",
-                "owner": "Değişiklikler hesabınıza kaydedilir. Şimdi kaydetmek için Kaydet'i seçin.",
-                "guest": "Değişiklikler bu tarayıcıya otomatik kaydedilir. Şimdi kaydetmek için Kaydet'i seçin."
-            },
-            "downloadMap": {
-                "title": "Haritayı indir",
-                "body": "Haritayı PNG olarak dışa aktarmak için İndir'i seçin.",
-                "bodyViaShare": "Küçük ekranlarda, PNG dışa aktarmak için Paylaş'ı açıp İndir'i seçin."
-            },
-            "shareMap": {
-                "title": "Haritayı paylaş",
-                "guest": "Bağlantı paylaşmak için hesap gerekir. Bu bağlantı, başkalarının görüntüleyebileceği ancak düzenleyemeyeceği salt okunur bir sayfa oluşturur.",
-                "owner": "Bağlantı son ekini özelleştirmek için Paylaş'ı açıp URL'yi düzenle'yi seçin. 3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir. Bağlantıyı kopyalamadan önce kullanılabilir bir son eki kaydedin. Görüntüleyenler haritada gezinebilir ve yakınlaştırabilir, ancak düzenleyemez."
-            },
-            "stageList": {
-                "title": "Bu haritadaki aşamalar",
-                "bodyDesktop": "Sekmeler, kaydedilmiş atama aşamalarını sırayla gösterir. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Bir aşamanın kayıtlı atamalarını görmek için sekmesini seçin.",
-                "bodyMobile": "Listeyi açmak için haritanın üst kısmındaki geçerli aşama adına dokunun. Başlangıç ve Bitiş uç aşamalardır; aradaki adlandırılmış aşamalar özeldir. Kayıtlı atamalarını görmek için bir aşama seçin."
-            },
-            "stageDetails": {
-                "title": "Aşama adları ve ayrıntıları",
-                "bodyDesktop": "Her aşama, ayırt edilmesini sağlayan bir desen işaretine sahiptir. Seçili aşamada tarihler varsa tarih aralığı adının altında görünür. Düzenleme denetimleri varsa kalem seçili aşamayı düzenler; özel bir aşamayı sürüklemek sırasını değiştirir.",
-                "bodyMobile": "Her satırda aşama adı ve desen işareti gösterilir; seçili aşama için ayarlandıysa tarih aralığı da görünür. Düzenleme varsa kalem aşamayı düzenler, özel aşamayı sürüklemek sırasını değiştirir."
-            },
-            "stageCompare": {
-                "title": "Başlangıç ve Bitişi karşılaştır",
-                "bodyDesktop": "Karşılaştır, Başlangıç ve Bitiş atamalarını birlikte gösterir: çizgiler Başlangıç, düz dolgular Bitiş anlamına gelir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için Karşılaştır'ı kapatın.",
-                "bodyMobile": "Karşılaştır'ı bulmak için aşama seçiciyi açın. Başlangıç ve Bitiş birlikte gösterilir: çizgiler Başlangıç, düz dolgular Bitiş içindir. Özel aşamalar dahil değildir. Seçili aşamaya dönmek için karşılaştırmayı kapatın."
-            },
-            "stageAdd": {
-                "title": "Aşama ekle",
-                "bodyDesktop": "Aşama şeridinin sonundaki + işaretini seçin. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan bir desen seçin ve isteğe bağlı tarih aralığı belirleyin; bitiş tarihi başlangıçtan önce olamaz. Aşamayı oluşturmak için Mod ekle'yi, haritayı değiştirmemek için İptal'i seçin. 10 aşama sınırında veya boş desen yoksa + devre dışıdır. Bu kılavuz formu açmaz veya göndermez.",
-                "bodyMobile": "Geçerli aşama adından listeyi açıp Aşama ekle'ye dokunun. Benzersiz bir ad (1-16 karakter) girin, kullanılmayan desen ve isteğe bağlı tarih aralığı seçin; bitiş tarihi başlangıçtan önce olamaz. Mod ekle'yi veya İptal'i seçin. 10 aşama sınırında ya da desen yoksa seçenek devre dışıdır. Bu kılavuz formu açmaz veya göndermez."
-            }
-        },
-        "addAllianceGuide": {
-            "label": "İttifak formu kılavuzu",
-            "progress": "Form kılavuzu: {{total}} adımın {{current}}. adımı",
-            "back": "Geri",
-            "next": "İleri",
-            "done": "Bitti",
-            "steps": {
-                "tag": {
-                    "title": "Kısa etiket seçin",
-                    "body": "İttifak etiketi girin. Zorunludur ve en fazla {{tagMax}} karakter olabilir."
-                },
-                "name": {
-                    "title": "İttifaka isim ekleyin",
-                    "body": "İttifak ismi isteğe bağlıdır ve en fazla {{nameMax}} karakter olabilir."
-                },
-                "color": {
-                    "title": "Renk seçin",
-                    "body": "İttifakı ve bölgelerini haritada tanımak için bir renk seçin."
-                },
-                "save": {
-                    "title": "Hazır olduğunuzda kaydedin",
-                    "body": "İttifakı haritaya eklemek için Kaydet'i seçin. Bu gerçek bir değişikliktir; eğitim sizin yerinize kaydetmez. İttifak eklemeden formu kapatmak için İptal'i seçin."
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "3–32 harf, rakam, alt çizgi veya kısa çizgi kullanın.",
-        "accountWelcomeCopy": "Hesap oluşturmadan bu cihazda harita düzenleyip kaydedin. Paylaşmaya hazır olduğunuzda giriş yapın.",
-        "addAlliance": "İttifak ekle",
-        "addAllianceTitle": "İttifak ekle",
-        "allianceColor": "İttifak rengi",
-        "allianceDeleteFailed": "İttifak silinemedi.",
-        "allianceEditDescription": "İttifak adını ve harita rengini seçin.",
-        "allianceAddDescription": "Zorunlu bir etiket girin, renk seçin ve isterseniz ad ekleyin.",
-        "allianceLimit": "Haritada en fazla 10 ittifak olabilir.",
-        "emptyAlliancePrompt": "Başlamak için bir ittifak ekleyin.",
-        "playModes": "Modları oynat",
-        "pauseModePlayback": "Oynatmayı duraklat",
-        "resumeModePlayback": "Oynatmayı sürdür",
-        "allianceName": "İttifak adı",
-        "allianceNameOptional": "İttifak adı (isteğe bağlı)",
-        "allianceSaveFailed": "İttifak kaydedilemedi.",
-        "allianceSaveUnavailable": "İttifak değişiklikleri kullanılamıyor.",
-        "allianceTag": "İttifak etiketi",
-        "alreadySaved": "Haritanız zaten kaydedildi.",
-        "autoSaveFailed": "Harita kaydedilemedi. Değişikliklerinizi yeniden deneyebilirsiniz.",
-        "autoSavingMap": "Harita otomatik kaydediliyor…",
-        "checkingAccount": "Hesap kontrol ediliyor",
-        "chooseColor": "İttifak rengi seçin",
-        "cloudLoadFailed": "Hesap haritası yüklenemedi. Yerel taslağınız kullanılabilir durumda.",
-        "copyFailed": "Paylaşım bağlantısı kopyalanamadı. Bağlantıyı seçip elle kopyalayın.",
-        "copyLink": "Bağlantıyı kopyala",
-        "createAccountTitle": "Harita hesabı oluştur",
-        "customColor": "Özel HEX rengi",
-        "deleteAllianceConfirm": "Bu ittifak {{regionCount}} bölgeye atanmış. Silindiğinde önce bu bölgelerden kaldırılır, ardından ittifak silinir.",
-        "deleteAllianceConfirmTitle": "{{name}} silinsin mi?",
-        "deleteAllianceUnassignFailed": "İttifakın bölgelerdeki ataması kaldırılamadı. Harita kaydetme hatasını giderip yeniden deneyin.",
-        "deleteAllianceWarning": "Bu ittifakı silmek haritadan kaldırır ve bölgelerdeki atamasını siler.",
-        "deleteAllianceWarningTitle": "Tehlikeli bölge",
-        "editAlliance": "{{name}} düzenle",
-        "editAllianceTitle": "İttifakı düzenle",
-        "mapAccountTitle": "Harita hesabı",
-        "mapSyncConflictDescription": "Bu cihazda ve hesabınızda ayrı haritalar kayıtlı. Cihazdaki haritayı silmek için hesap haritasını seçin veya hesap haritasının yerine cihazdaki haritayı kullanın.",
-        "mapSyncConflictTitle": "Hangi haritanın kalacağını seçin",
-        "mapSyncFailedDescription": "Yerel haritanız bu cihazda kayıtlı. Yeniden eşitlemeyi deneyin.",
-        "mapSyncFailedTitle": "Harita eşitlenemedi",
-        "mapSyncPending": "Paylaşım bağlantısı oluşturmadan önce yerel ve hesap haritası eşitlemesini çözün.",
-        "mapSyncingDescription": "Harita verileriniz eşitleniyor. İşlem bitene kadar bu sayfayı açık tutun.",
-        "mapSyncingTitle": "Yerel haritanız hesabınıza kaydediliyor",
-        "or": "VEYA",
-        "randomizeColor": "İttifak rengini rastgele seç",
-        "retryMapSync": "Yeniden eşitle",
-        "save": "Kaydet",
-        "saveUnavailable": "Harita kaydedilemiyor. Değişiklikleriniz bu sayfada duruyor.",
-        "sessionCheckFailed": "Hesap oturumunuz doğrulanamadı. Yeniden deneyin.",
-        "share": "Paylaş",
-        "shareFailed": "Paylaşım bağlantısı güncellenemedi. Haritanız hesabınızda kayıtlı.",
-        "shareLink": "Harita paylaşım bağlantısı",
-        "shareTitle": "Haritanızı paylaşın",
-        "sharedMapNotFoundDescription": "Bu harita bağlantısı kullanılamıyor",
-        "sharedMapNotFoundTitle": "Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.",
-        "sharedMapTitle": "Paylaşılan harita",
-        "sharedMapUnavailableCaption": "Bu bağlantıda harita bulunamadı",
-        "sharedMapUnavailableStatus": "Paylaşım bağlantısı kullanılamıyor",
-        "signInTitle": "Harita hesabınızda oturum açın",
-        "title": "Oyun haritası",
-        "validation": {
-            "duplicate_name": "İttifak adları benzersiz olmalıdır.",
-            "duplicate_tag": "İttifak etiketleri benzersiz olmalıdır.",
-            "invalid_color": "Geçerli bir ittifak rengi seçin.",
-            "maximum": "Haritada en fazla 10 ittifak olabilir.",
-            "minimum": "En az bir ittifak ekleyin.",
-            "required": "Her ittifak için bir ad girin.",
-            "required_tag": "Her ittifak için bir etiket girin.",
-            "too_long": "İttifak adları en fazla 12 karakter olabilir.",
-            "too_long_tag": "İttifak etiketleri en fazla 4 karakter olabilir."
-        },
-        "defaultMapName": "Haritam",
-        "selectMap": "Harita seç",
-        "noMaps": "Henüz harita yok",
-        "createMap": "Harita oluştur",
-        "createMapTitle": "Harita oluştur",
-        "createMapDescription": "Hesabınızda yeni bir harita oluşturun. Her haritanın kendi ittifakları ve atamaları olur.",
-        "mapName": "Harita adı",
-        "createMapFailed": "Harita oluşturulamadı. Lütfen tekrar deneyin.",
-        "mapNotSelected": "Değişiklikleri kaydetmeden önce bir harita seçin.",
-        "importAlliances": "İttifakları içe aktar",
-        "importAlliancesTitle": "İttifakı içe aktar",
-        "importAlliancesDescription": "Bir harita seçin, ardından içe aktarılacak ittifakları seçin.",
-        "importAlliancesSourceMap": "Haritanız",
-        "importAlliancesChooseMap": "Harita seçin",
-        "importAlliancesChooseMapHint": "İttifaklarını görmek için yukarıdan haritalarınızdan birini seçin.",
-        "importAlliancesLoading": "İttifaklar yükleniyor…",
-        "importAlliancesLoadFailed": "Bu haritadaki ittifaklar yüklenemedi.",
-        "importAlliancesNoSourceMaps": "İçe aktarılacak başka harita yok.",
-        "importAlliancesEmpty": "Bu haritada ittifak yok.",
-        "importAlliancesListLabel": "İçe aktarılacak ittifaklar",
-        "importAlliancesCapacity": "Bu haritaya en fazla {{count}} ittifak daha ekleyebilirsiniz.",
-        "importAlliancesAlreadyExists": "Bu haritada zaten var",
-        "importAlliancesButton": "Seçilenleri içe aktar ({{count}})",
-        "importAlliancesSuccess": "İçe aktarma tamamlandı: bu haritaya {{count}} {{unit}} eklendi.",
-        "importAlliancesFailed": "İttifak içe aktarılamadı.",
-        "importAlliancesPartialFailed": "{{total}} ittifaktan {{imported}} tanesi içe aktarıldı. Kalanlar eklenemedi: {{error}}",
-        "mapSyncDeviceHeading": "Bu cihazdaki harita",
-        "mapSyncDeviceBadge": "Bu cihaz",
-        "mapSyncDeviceTitle": "Cihazınızda kayıtlı harita",
-        "mapSyncDeviceDescription": "Değişiklikler bu tarayıcıya/cihaza kaydedildi.",
-        "mapSyncDeviceConsequence": "Bu sürümü tutarsanız hesabınızdaki haritanın üzerine yazılır.",
-        "mapSyncKeepDevice": "Bu cihazdaki haritayı tut",
-        "mapSyncAccountHeading": "Hesap haritası",
-        "mapSyncAccountBadge": "Buluta kaydedildi",
-        "mapSyncAccountTitle": "Hesabınıza kayıtlı harita",
-        "mapSyncAccountDescription": "Tüm cihazlarınızdan erişilebilir.",
-        "mapSyncAccountConsequence": "Bu sürümü tutarsanız bu cihazdaki harita silinir.",
-        "mapSyncKeepAccount": "Hesap haritasını tut",
-        "mapSyncDiscardWarning": "Tutmadığınız sürüm kalıcı olarak silinecek.",
-        "mapSyncBeforeCreate": "Yeni bir harita oluşturmadan önce yerel ve hesap haritası eşitleme sorununu çözün.",
-        "shareLinkExplanation": "Bu bağlantıya sahip olan herkes haritanızı görüntüleyebilir.",
-        "sharePasswordPrompt": "Şifre eklemek ister misiniz?",
-        "sharePasswordYes": "Evet",
-        "sharePasswordNo": "Hayır",
-        "sharePasswordLabel": "Harita şifresi",
-        "sharePasswordPlaceholder": "Şifre girin",
-        "sharePasswordRequirements": "4–32 karakter kullanın.",
-        "sharePasswordSave": "Şifre belirle",
-        "sharePasswordSet": "Şifre korumalı",
-        "sharePasswordNotSet": "Şifre yok",
-        "sharePasswordSaveFailed": "Harita şifresi kaydedilemedi. Lütfen tekrar deneyin.",
-        "sharePasswordRemoveFailed": "Harita şifresi kaldırılamadı. Lütfen tekrar deneyin.",
-        "sharePasswordAdd": "Şifre ekle",
-        "sharePasswordChange": "Şifreyi değiştir",
-        "sharePasswordCancel": "Şifre değişikliğini iptal et",
-        "sharePasswordUpdate": "Şifreyi güncelle",
-        "sharePasswordRemove": "Şifreyi kaldır",
-        "sharePasswordRemoveTitle": "Şifre koruması kaldırılsın mı?",
-        "sharePasswordRemoveDescription": "Paylaşılan bağlantıya sahip olan herkes bu haritayı şifre girmeden görüntüleyebilir.",
-        "sharePasswordRemoveConfirm": "Şifreyi kaldır",
-        "editShareUrl": "URL'Yİ DÜZENLE",
-        "cancelShareUrlEdit": "BAĞLANTIYA DÖN",
-        "confirmShareUrl": "Paylaşım URL'sini kaydet",
-        "shareSlugChecking": "Kullanılabilirlik kontrol ediliyor…",
-        "shareSlugTaken": "Bu URL zaten alınmış. Başka bir tane deneyin.",
-        "shareSlugInvalid": "3–30 küçük harf veya rakam kullanın; tek tireler yalnızca arada olabilir.",
-        "shareSlugNetworkError": "Kullanılabilirlik kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
-        "shareSlugSaveError": "Bu URL kaydedilemedi. Lütfen tekrar deneyin.",
-        "sharedMapPasswordTitle": "Bu harita şifre korumalı",
-        "sharedMapPasswordDescription": "Haritayı görüntülemek için sahibinin verdiği şifreyi girin.",
-        "sharedMapUnlock": "Haritanın kilidini aç",
-        "sharedMapPasswordIncorrect": "Şifre yanlış. Tekrar deneyin.",
-        "sharedMapUnlockFailed": "Haritanın kilidi açılamadı. Lütfen tekrar deneyin.",
-        "accountSettings": "Hesap ayarları",
-        "signedIn": "Oturum açıldı",
-        "changeAvatar": "Avatarı değiştir",
-        "avatarChangeHelper": "Beğendiğiniz bir seçenek bulana kadar değiştirin. Kaydedene kadar hiçbir şey değişmez.",
-        "accountAvatar": "Profil avatarı",
-        "saveAvatar": "Avatarı kaydet",
-        "avatarSaved": "Avatar güncellendi.",
-        "changePassword": "Parolayı değiştir",
-        "changePasswordDescription": "Kimliğinizi doğrulamak için mevcut parolanızı girin. Oturumunuz açık kalır.",
-        "currentPassword": "Mevcut parola",
-        "currentPasswordRequired": "Mevcut parolanızı girin.",
-        "newPassword": "Yeni parola",
-        "newPasswordHint": "En az 8 karakter",
-        "newPasswordLengthError": "8 ila 128 karakter kullanın.",
-        "confirmNewPassword": "Yeni parolayı doğrula",
-        "confirmPasswordRequired": "Yeni parolanızı doğrulayın.",
-        "updatePassword": "Parolayı güncelle",
-        "currentPasswordIncorrect": "Mevcut parolanız yanlış.",
-        "passwordsDoNotMatch": "Yeni parolalar eşleşmiyor.",
-        "passwordChanged": "Parolanız güncellendi.",
-        "staySignedIn": "Oturumu açık tut",
-        "signOutDescription": "Haritanızı düzenlemek için yeniden oturum açmanız gerekir.",
-        "modeManager": {
-            "editorDescription": "Bir ad, görsel desen ve isteğe bağlı tarih aralığı seçin.",
-            "availablePatterns": "Kullanılabilir harita gösterim desenleri",
-            "previousPatterns": "Önceki desenlere kaydır",
-            "nextPatterns": "Sonraki desenlere kaydır",
-            "dateRange": "{{start}} - {{end}}",
-            "dateRangePicker": "Tarih aralığı (isteğe bağlı)",
-            "chooseDateRange": "Tarihleri seç",
-            "clearDateRange": "Tarih aralığını temizle",
-            "addMode": "Mod ekle",
-            "editMode": "Aşamayı düzenle",
-            "name": "Mod adı",
-            "nameHint": "1 ila 16 karakter kullanın.",
-            "nameLengthError": "Mod adları 1 ila 16 karakter olmalıdır.",
-            "duplicateNameError": "Her harita modu benzersiz bir ada sahip olmalıdır.",
-            "reservedNameError": "Both ve Compare ayrılmış adlardır.",
-            "duplicatePatternError": "Her harita modu farklı bir desen kullanmalıdır.",
-            "dateRangeError": "Bitiş tarihi, başlangıç tarihine eşit veya daha sonra olmalıdır.",
-            "pattern": "Gösterim deseni",
-            "patternOption": "{{name}} (Desen {{number}})",
-            "patternNames": {
-                "pattern-01": "Düz",
-                "pattern-02": "Çapraz çizgiler",
-                "pattern-03": "Yatay çizgiler",
-                "pattern-04": "Dikey çizgiler",
-                "pattern-05": "Çapraz tarama",
-                "pattern-06": "Noktalar",
-                "pattern-07": "Ters çapraz çizgiler",
-                "pattern-08": "Dama tahtası",
-                "pattern-09": "Kesikli yatay çizgiler",
-                "pattern-10": "Kesikli dikey çizgiler"
-            },
-            "saveMode": "Modu kaydet",
-            "saveFailed": "Harita modu kaydedilemedi.",
-            "deleteWarningTitle": "Tehlikeli bölge",
-            "deleteWarning": "Bu aşamayı silmek haritadan kaldırır ve atamalarını siler.",
-            "deleteConfirmTitle": "{{name}} silinsin mi?",
-            "deleteConfirm": "Bu aşamada {{count}} atama var. Silinirse aşama ve atamaları kaldırılır.",
-            "deleteFailed": "Harita aşaması silinemedi.",
-            "orderFailed": "Harita modu sırası kaydedilemedi.",
-            "deleting": "Siliniyor…",
-            "actionUnavailable": "Harita modu değişiklikleri kullanılamıyor.",
-            "unsavedAssignmentsError": "Silmeden önce bu modun bekleyen atamalarını kaydedin.",
-            "modeUnavailable": "Seçili harita aşaması artık kullanılamıyor."
-        },
-        "stageControl": {
-            "mapStages": "Harita aşamaları",
-            "compare": "Karşılaştır",
-            "compareLegend": "Karşılaştırma açıklaması",
-            "includedInCompare": "Karşılaştırmaya dahil.",
-            "initialPattern": "Başlangıç aşaması deseni",
-            "finalPattern": "Bitiş aşaması deseni",
-            "editStage": "Aşamayı düzenle",
-            "dragToReorder": "Yeniden sıralamak için {{name}} öğesini sürükleyin",
-            "addStage": "Aşama ekle",
-            "noPatterns": "Kullanılabilir desen yok.",
-            "limitReached": "10 aşama sınırına ulaştınız.",
-            "reorderComplete": "Aşama sırası güncellendi.",
-            "reorderAnnouncement": "{{name}}, {{count}} içinde {{position}}. sıraya taşındı.",
-            "reorderFailed": "Aşama sırası kaydedilemedi.",
-            "deleteAssignments": "{{name}} silinsin mi? {{count}} ataması kalıcı olarak silinecek.",
-            "delete": "Aşamayı sil",
-            "deleted": "{{name}} silindi.",
-            "undo": "Geri al",
-            "deleteFailed": "Aşama silinemedi."
-        },
-        "mapLookupTitle": "Paylaşılan harita bul",
-        "mapLookupDescription": "Paylaşılan haritayı görüntülemek için harita kimliği, paylaşım kimliği veya kısa ad girin.",
-        "mapLookupLabel": "Harita kimliği, paylaşım kimliği veya kısa ad",
-        "mapLookupPlaceholder": "Harita başvurusunu girin",
-        "mapLookupSubmit": "Haritayı görüntüle",
-        "deleteMap": "Haritayı sil",
-        "deleteMapConfirmTitle": "{{name}} silinsin mi?",
-        "deleteMapConfirmDescription": "Bu harita ve tüm atamalar kalıcı olarak silinecek. Bu işlem geri alınamaz.",
-        "deleteMapFailed": "Harita silinemedi. Lütfen tekrar dene.",
-        "renameMap": "Haritayı yeniden adlandır",
-        "renameMapFailed": "Harita yeniden adlandırılamadı. Lütfen tekrar dene.",
-        "resetAssignments": "Atamaları sıfırla",
-        "resetAssignmentsTitle": "Tüm atamalar sıfırlansın mı?",
-        "resetAssignmentsDescription": "Bu haritadaki tüm bölge atamaları kaldırılacak. İttifak ayarları ve harita düzeni korunacak.",
-        "mapTransfer": "Harita aktarımı",
-        "importMap": "Harita dosyası içe aktar",
-        "exportMap": "Harita dosyası dışa aktar",
-        "signInRequiredToShare": "Bu haritayı paylaşmak için oturum aç.",
-        "mapExportSuccess": "Harita başarıyla dışa aktarıldı.",
-        "mapImportSuccess": "Harita başarıyla içe aktarıldı."
     }
 }

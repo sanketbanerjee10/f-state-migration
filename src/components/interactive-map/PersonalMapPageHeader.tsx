@@ -94,6 +94,7 @@ interface PersonalMapPageHeaderProps {
   showShare?: boolean;
   showImageDownload?: boolean;
   includeImageLegend?: boolean;
+  defaultMapName?: string;
   onImportMap?: (file: File) => void;
   onExportMap?: () => void;
   mapFileBusy?: boolean;
@@ -139,6 +140,7 @@ export function PersonalMapPageHeader({
   showShare = true,
   showImageDownload = false,
   includeImageLegend = true,
+  defaultMapName,
   onImportMap,
   onExportMap,
   mapFileBusy = false,
@@ -410,6 +412,8 @@ export function PersonalMapPageHeader({
             legendEntriesRef={legendEntriesRef}
             exportCanvasRef={exportCanvasRef}
             includeLegend={includeImageLegend}
+            mapName={mapName}
+            defaultMapName={defaultMapName}
             className="map-image-download personal-map-header-download"
           />
         )}

@@ -1206,6 +1206,7 @@ function PersonalMapPageContent() {
         canvasRef={canvasRef}
         legendRef={legendRef}
         exportCanvasRef={exportCanvasRef}
+        mapName={accountMap?.mapName ?? undefined}
       />
       <div className="sr-only" aria-live="polite">
         {account.status === 'loading' ? t('personalMap.checkingAccount') : ''}

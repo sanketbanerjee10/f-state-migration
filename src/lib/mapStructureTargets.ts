@@ -61,6 +61,7 @@ function getInsideLabelPoint(desired: Point, city: City, region: Region): Point 
     const candidate = {
       x: city.x + deltaX * step,
       y: city.y + deltaY * step,
+      z: desired.z,
     };
     if (pointInPolygon(candidate, region.points)) return candidate;
   }
@@ -82,12 +83,19 @@ function getInscribedCircleRadius(city: City, region: Region): number {
 
 function createVolcanoSectorRegions(city: City, sourceRegion: Region): Region[] {
   const sectorCount = 16;
-  const outerRadius = getInscribedCircleRadius(city, sourceRegion);
-  const innerRadius = city.type === 'lava-pool'
-    ? 18
+  const outerRadius = city.type === 'lava-pool'
+    ? 60
+    : getInscribedCircleRadius(city, sourceRegion) * 1.2;
+  const hitScale = city.type === 'lava-pool'
+    ? 0.6
+    : 0.45;
+  const structureHitRadius = Math.max(city.width, city.height) * hitScale / 2;
+  const gap = city.type === 'lava-pool'
+    ? 4
     : city.type === 'volcano'
-      ? 28
-      : 22;
+      ? 12
+      : 10;
+  const innerRadius = structureHitRadius + gap;
   return Array.from({ length: sectorCount }, (_, sectorIndex) => {
     const startAngle = (sectorIndex / sectorCount) * Math.PI * 2 - Math.PI / 2;
     const endAngle = ((sectorIndex + 1) / sectorCount) * Math.PI * 2 - Math.PI / 2;
@@ -98,10 +106,11 @@ function createVolcanoSectorRegions(city: City, sourceRegion: Region): Region[] 
     }];
     for (let step = 0; step <= arcSteps; step += 1) {
       const angle = startAngle + ((endAngle - startAngle) * step) / arcSteps;
-      points.push({
+      const desiredPoint = {
         x: city.x + Math.cos(angle) * outerRadius,
         y: city.y + Math.sin(angle) * outerRadius,
-      });
+      };
+      points.push(getInsideLabelPoint(desiredPoint, city, sourceRegion));
     }
     points.push({
       x: city.x + Math.cos(endAngle) * innerRadius,

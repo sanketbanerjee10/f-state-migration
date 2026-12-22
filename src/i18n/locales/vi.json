@@ -4,9 +4,12 @@
             "back": "Quay lại",
             "cancel": "Hủy",
             "close": "Đóng",
+            "pin": "Ghim lớp phủ phân công",
+            "unpin": "Bỏ ghim lớp phủ phân công",
             "copy": "Sao chép",
             "copied": "Đã sao chép!",
             "edit": "Chỉnh sửa",
+            "save": "Lưu",
             "retry": "Thử lại",
             "remove": "Xóa",
             "saving": "Đang lưu…",
@@ -16,15 +19,16 @@
             "submitApplication": "Gửi đơn đăng ký",
             "closeDialog": "Đóng hộp thoại",
             "startNew": "Tạo đơn đăng ký mới",
+            "loading": "Đang tải",
             "pending": "Đặt thành Đang chờ",
             "approve": "Phê duyệt",
             "reject": "Từ chối",
             "approved": "✓ Đã phê duyệt",
-            "rejected": "✕ Bị từ chối",
-            "save": "Lưu",
-            "loading": "Đang tải",
-            "pin": "Ghim lớp phủ phân công",
-            "unpin": "Bỏ ghim lớp phủ phân công"
+            "rejected": "✕ Bị từ chối"
+        },
+        "confirmations": {
+            "signOutTitle": "Đăng xuất?",
+            "signOutDescription": "Bạn có chắc muốn đăng xuất không?"
         },
         "status": {
             "loading": "Đang tải",
@@ -65,13 +69,521 @@
             "applications": "Đơn đăng ký",
             "applicationsDashboard": "Bảng điều khiển đơn đăng ký",
             "backToApplication": "Quay lại đơn đăng ký"
+        }
+    },
+    "personalMap": {
+        "title": "Bản đồ trò chơi",
+        "defaultMapName": "Bản đồ của tôi",
+        "selectMap": "Chọn bản đồ",
+        "noMaps": "Chưa có bản đồ nào",
+        "createMap": "Tạo bản đồ",
+        "createMapTitle": "Tạo bản đồ",
+        "createMapDescription": "Tạo thêm bản đồ trong tài khoản của bạn. Mỗi bản đồ có các liên minh và phân công riêng.",
+        "deleteMap": "Xóa bản đồ",
+        "deleteMapConfirmTitle": "Xóa {{name}}?",
+        "deleteMapConfirmDescription": "Thao tác này sẽ xóa vĩnh viễn bản đồ và mọi phân công của nó. Không thể hoàn tác.",
+        "deleteMapFailed": "Không thể xóa bản đồ. Vui lòng thử lại.",
+        "accountSettings": "Cài đặt tài khoản",
+        "signedIn": "Đã đăng nhập",
+        "changeAvatar": "Đổi ảnh đại diện",
+        "avatarChangeHelper": "Thử các lựa chọn đến khi tìm được ảnh ưng ý. Thay đổi chỉ có hiệu lực sau khi lưu.",
+        "accountAvatar": "Ảnh đại diện hồ sơ",
+        "saveAvatar": "Lưu ảnh đại diện",
+        "avatarSaved": "Đã cập nhật ảnh đại diện.",
+        "changePassword": "Đổi mật khẩu",
+        "changePasswordDescription": "Nhập mật khẩu hiện tại để xác nhận danh tính. Bạn vẫn sẽ đăng nhập.",
+        "currentPassword": "Mật khẩu hiện tại",
+        "currentPasswordRequired": "Nhập mật khẩu hiện tại.",
+        "newPassword": "Mật khẩu mới",
+        "newPasswordHint": "Ít nhất 8 ký tự",
+        "newPasswordLengthError": "Dùng từ 8 đến 128 ký tự.",
+        "confirmNewPassword": "Xác nhận mật khẩu mới",
+        "confirmPasswordRequired": "Xác nhận mật khẩu mới.",
+        "updatePassword": "Cập nhật mật khẩu",
+        "currentPasswordIncorrect": "Mật khẩu hiện tại không đúng.",
+        "passwordsDoNotMatch": "Mật khẩu mới không khớp.",
+        "passwordChanged": "Đã cập nhật mật khẩu.",
+        "staySignedIn": "Duy trì đăng nhập",
+        "signOutDescription": "Bạn cần đăng nhập lại để chỉnh sửa bản đồ.",
+        "mapName": "Tên bản đồ",
+        "renameMap": "Đổi tên bản đồ",
+        "resetAssignments": "Xóa phân công",
+        "resetAssignmentsTitle": "Xóa mọi phân công?",
+        "resetAssignmentsDescription": "Thao tác này sẽ xóa mọi phân công khu vực khỏi bản đồ. Cài đặt liên minh và bố cục bản đồ vẫn được giữ nguyên.",
+        "renameMapFailed": "Không thể đổi tên bản đồ. Vui lòng thử lại.",
+        "createMapFailed": "Không thể tạo bản đồ. Vui lòng thử lại.",
+        "mapNotSelected": "Vui lòng chọn bản đồ trước khi lưu thay đổi.",
+        "signInTitle": "Đăng nhập vào tài khoản bản đồ",
+        "signInRequiredToShare": "Đăng nhập để chia sẻ bản đồ này.",
+        "mapAccountTitle": "Tài khoản bản đồ",
+        "sessionCheckFailed": "Không thể kiểm tra phiên tài khoản. Hãy thử lại.",
+        "allianceName": "Tên liên minh",
+        "allianceNameOptional": "Tên liên minh (không bắt buộc)",
+        "allianceTag": "Thẻ liên minh",
+        "allianceColor": "Màu liên minh",
+        "chooseColor": "Chọn màu liên minh",
+        "customColor": "Màu HEX tùy chỉnh",
+        "randomizeColor": "Chọn ngẫu nhiên màu liên minh",
+        "addAlliance": "Thêm liên minh",
+        "save": "Lưu",
+        "alreadySaved": "Bản đồ đã được lưu.",
+        "autoSavingMap": "Đang tự động lưu bản đồ…",
+        "allianceLimit": "Mỗi bản đồ có tối đa 10 liên minh.",
+        "emptyAlliancePrompt": "Thêm liên minh để bắt đầu.",
+        "playModes": "Phát lần lượt các chế độ",
+        "pauseModePlayback": "Tạm dừng phát",
+        "resumeModePlayback": "Tiếp tục phát",
+        "modeManager": {
+            "editorDescription": "Chọn tên, kiểu hiển thị và khoảng ngày tùy chọn.",
+            "availablePatterns": "Các kiểu biểu thị bản đồ hiện có",
+            "previousPatterns": "Cuộn đến kiểu trước",
+            "nextPatterns": "Cuộn đến kiểu tiếp theo",
+            "dateRange": "{{start}} đến {{end}}",
+            "dateRangePicker": "Khoảng ngày (không bắt buộc)",
+            "chooseDateRange": "Chọn ngày",
+            "clearDateRange": "Xóa khoảng ngày",
+            "addMode": "Thêm chế độ",
+            "editMode": "Sửa giai đoạn",
+            "name": "Tên chế độ",
+            "nameHint": "Dùng từ 1 đến 16 ký tự.",
+            "nameLengthError": "Tên chế độ phải có từ 1 đến 16 ký tự.",
+            "duplicateNameError": "Mỗi chế độ bản đồ phải có tên riêng.",
+            "reservedNameError": "Both và Compare là tên dành riêng.",
+            "duplicatePatternError": "Mỗi chế độ bản đồ phải dùng kiểu khác nhau.",
+            "dateRangeError": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.",
+            "pattern": "Kiểu biểu thị",
+            "patternOption": "{{name}} (Kiểu {{number}})",
+            "patternNames": {
+                "pattern-01": "Tô đặc",
+                "pattern-02": "Đường chéo",
+                "pattern-03": "Đường ngang",
+                "pattern-04": "Đường dọc",
+                "pattern-05": "Đường đan chéo",
+                "pattern-06": "Chấm",
+                "pattern-07": "Đường chéo ngược",
+                "pattern-08": "Bàn cờ",
+                "pattern-09": "Đường ngang nét đứt",
+                "pattern-10": "Đường dọc nét đứt"
+            },
+            "saveMode": "Lưu chế độ",
+            "saveFailed": "Không thể lưu chế độ bản đồ.",
+            "deleteWarningTitle": "Khu vực nguy hiểm",
+            "deleteWarning": "Xóa giai đoạn này sẽ gỡ khỏi bản đồ và xóa các phân công của giai đoạn.",
+            "deleteConfirmTitle": "Xóa {{name}}?",
+            "deleteConfirm": "Giai đoạn này có {{count}} phân công. Xóa sẽ gỡ giai đoạn và các phân công đó.",
+            "deleteFailed": "Không thể xóa giai đoạn bản đồ.",
+            "orderFailed": "Không thể lưu thứ tự chế độ bản đồ.",
+            "deleting": "Đang xóa…",
+            "actionUnavailable": "Không thể thay đổi chế độ bản đồ.",
+            "unsavedAssignmentsError": "Hãy lưu các phân công đang chờ của chế độ này trước khi xóa.",
+            "modeUnavailable": "Giai đoạn bản đồ đã chọn không còn khả dụng."
         },
-        "confirmations": {
-            "signOutDescription": "Bạn có chắc muốn đăng xuất không?",
-            "signOutTitle": "Đăng xuất?"
+        "stageControl": {
+            "mapStages": "Các giai đoạn bản đồ",
+            "compare": "So sánh",
+            "compareLegend": "Chú giải so sánh",
+            "includedInCompare": "Có trong phần so sánh.",
+            "initialPattern": "Kiểu giai đoạn Ban đầu",
+            "finalPattern": "Kiểu giai đoạn Cuối cùng",
+            "editStage": "Sửa giai đoạn",
+            "dragToReorder": "Kéo {{name}} để sắp xếp lại",
+            "addStage": "Thêm giai đoạn",
+            "noPatterns": "Không có kiểu nào khả dụng.",
+            "limitReached": "Bạn đã đạt giới hạn 10 giai đoạn.",
+            "reorderComplete": "Đã cập nhật thứ tự giai đoạn.",
+            "reorderAnnouncement": "Đã chuyển {{name}} đến vị trí {{position}} trên tổng {{count}}.",
+            "reorderFailed": "Không thể lưu thứ tự giai đoạn.",
+            "deleteAssignments": "Xóa {{name}}? {{count}} phân công của giai đoạn sẽ bị xóa vĩnh viễn.",
+            "delete": "Xóa giai đoạn",
+            "deleted": "Đã xóa {{name}}.",
+            "undo": "Hoàn tác",
+            "deleteFailed": "Không thể xóa giai đoạn."
+        },
+        "editAlliance": "Sửa {{name}}",
+        "addAllianceTitle": "Thêm liên minh",
+        "editAllianceTitle": "Sửa liên minh",
+        "allianceEditDescription": "Chọn tên liên minh và màu trên bản đồ.",
+        "allianceAddDescription": "Nhập thẻ bắt buộc, chọn màu và thêm tên nếu muốn.",
+        "importAlliances": "Nhập liên minh",
+        "importAlliancesTitle": "Nhập liên minh",
+        "importAlliancesDescription": "Chọn bản đồ, sau đó chọn các liên minh cần nhập.",
+        "importAlliancesSourceMap": "Bản đồ của bạn",
+        "importAlliancesChooseMap": "Chọn bản đồ",
+        "importAlliancesChooseMapHint": "Chọn một bản đồ ở trên để xem các liên minh trong đó.",
+        "importAlliancesLoading": "Đang tải liên minh…",
+        "importAlliancesLoadFailed": "Không thể tải liên minh từ bản đồ đó.",
+        "importAlliancesNoSourceMaps": "Không có bản đồ nào khác để nhập.",
+        "importAlliancesEmpty": "Bản đồ này không có liên minh nào.",
+        "importAlliancesListLabel": "Các liên minh cần nhập",
+        "importAlliancesCapacity": "Bạn có thể thêm tối đa {{count}} liên minh vào bản đồ này.",
+        "importAlliancesAlreadyExists": "Đã có trên bản đồ này",
+        "importAlliancesButton": "Nhập mục đã chọn ({{count}})",
+        "importAlliancesSuccess": "Đã nhập xong: thêm {{count}} {{unit}} vào bản đồ này.",
+        "importAlliancesFailed": "Không thể nhập liên minh.",
+        "importAlliancesPartialFailed": "Đã nhập {{imported}}/{{total}} liên minh. Không thể thêm số còn lại: {{error}}",
+        "deleteAllianceWarningTitle": "Khu vực nguy hiểm",
+        "deleteAllianceWarning": "Xóa liên minh này sẽ gỡ liên minh khỏi bản đồ và bỏ gán các khu vực.",
+        "deleteAllianceConfirmTitle": "Xóa {{name}}?",
+        "deleteAllianceConfirm": "Liên minh này được gán cho {{regionCount}} khu vực. Khi xóa, liên minh sẽ được gỡ khỏi các khu vực đó trước rồi mới bị xóa.",
+        "deleteAllianceUnassignFailed": "Không thể gỡ liên minh khỏi các khu vực. Khắc phục lỗi lưu bản đồ rồi thử lại.",
+        "saveUnavailable": "Không thể lưu bản đồ. Các thay đổi vẫn còn trên trang này.",
+        "autoSaveFailed": "Không thể lưu bản đồ. Bạn vẫn có thể thử lưu lại các thay đổi.",
+        "allianceSaveUnavailable": "Không thể thay đổi liên minh.",
+        "allianceSaveFailed": "Không thể lưu liên minh.",
+        "allianceDeleteFailed": "Không thể xóa liên minh.",
+        "cloudLoadFailed": "Không thể tải bản đồ từ tài khoản. Bản nháp trên thiết bị vẫn còn.",
+        "mapSyncConflictTitle": "Chọn bản đồ muốn giữ",
+        "mapSyncConflictDescription": "Có một bản đồ lưu trên thiết bị này và một bản đồ khác trong tài khoản. Chọn bản đồ tài khoản để bỏ bản đồ trên thiết bị, hoặc dùng bản đồ trên thiết bị thay thế bản đồ tài khoản.",
+        "mapSyncDeviceHeading": "Bản đồ trên thiết bị này",
+        "mapSyncDeviceBadge": "Thiết bị này",
+        "mapSyncDeviceTitle": "Bản đồ đã lưu trên thiết bị",
+        "mapSyncDeviceDescription": "Các thay đổi được lưu trong trình duyệt/thiết bị này.",
+        "mapSyncDeviceConsequence": "Giữ phiên bản này sẽ ghi đè bản đồ đã lưu trong tài khoản.",
+        "mapSyncKeepDevice": "Giữ bản đồ trên thiết bị này",
+        "mapSyncAccountHeading": "Bản đồ trong tài khoản",
+        "mapSyncAccountBadge": "Đã lưu trên đám mây",
+        "mapSyncAccountTitle": "Bản đồ đã lưu trong tài khoản",
+        "mapSyncAccountDescription": "Có thể dùng trên mọi thiết bị của bạn.",
+        "mapSyncAccountConsequence": "Giữ phiên bản này sẽ xóa bản đồ đã lưu trên thiết bị.",
+        "mapSyncKeepAccount": "Giữ bản đồ trong tài khoản",
+        "mapSyncDiscardWarning": "Phiên bản không được giữ sẽ bị xóa vĩnh viễn.",
+        "mapSyncingTitle": "Đang lưu bản đồ trên thiết bị vào tài khoản",
+        "mapSyncingDescription": "Đang đồng bộ dữ liệu bản đồ. Giữ trang này mở đến khi hoàn tất.",
+        "mapSyncFailedTitle": "Đồng bộ bản đồ chưa hoàn tất",
+        "mapSyncFailedDescription": "Bản đồ trên thiết bị vẫn được lưu. Hãy thử đồng bộ lại.",
+        "mapSyncPending": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và tài khoản trước khi tạo liên kết chia sẻ.",
+        "mapSyncBeforeCreate": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và trong tài khoản trước khi tạo bản đồ khác.",
+        "retryMapSync": "Thử đồng bộ lại",
+        "accountWelcomeCopy": "Chỉnh sửa và lưu bản đồ trên thiết bị này mà không cần tài khoản. Đăng nhập khi bạn muốn chia sẻ.",
+        "createAccountTitle": "Tạo tài khoản bản đồ",
+        "accountUsernameHint": "Dùng 3–32 chữ cái, chữ số, dấu gạch dưới hoặc gạch nối.",
+        "checkingAccount": "Đang kiểm tra tài khoản",
+        "share": "Chia sẻ",
+        "shareTitle": "Chia sẻ bản đồ",
+        "mapTransfer": "Chuyển bản đồ",
+        "importMap": "Nhập tệp bản đồ",
+        "exportMap": "Xuất tệp bản đồ",
+        "mapImportSuccess": "Nhập bản đồ thành công.",
+        "mapExportSuccess": "Xuất bản đồ thành công.",
+        "or": "HOẶC",
+        "shareLink": "Liên kết chia sẻ bản đồ",
+        "shareLinkExplanation": "Bất kỳ ai có liên kết này đều có thể xem bản đồ của bạn.",
+        "sharePasswordPrompt": "Bạn có muốn thêm mật khẩu không?",
+        "sharePasswordYes": "Có",
+        "sharePasswordNo": "Không",
+        "sharePasswordLabel": "Mật khẩu bản đồ",
+        "sharePasswordPlaceholder": "Nhập mật khẩu",
+        "sharePasswordRequirements": "Dùng từ 4–32 ký tự.",
+        "sharePasswordSave": "Đặt mật khẩu",
+        "sharePasswordSet": "Đã đặt mật khẩu",
+        "sharePasswordNotSet": "Chưa đặt mật khẩu",
+        "sharePasswordSaveFailed": "Không thể lưu mật khẩu bản đồ. Vui lòng thử lại.",
+        "sharePasswordRemoveFailed": "Không thể xóa mật khẩu bản đồ. Vui lòng thử lại.",
+        "sharePasswordAdd": "Thêm mật khẩu",
+        "sharePasswordChange": "Đổi mật khẩu",
+        "sharePasswordCancel": "Hủy đổi mật khẩu",
+        "sharePasswordUpdate": "Cập nhật mật khẩu",
+        "sharePasswordRemove": "Xóa mật khẩu",
+        "sharePasswordRemoveTitle": "Xóa bảo vệ bằng mật khẩu?",
+        "sharePasswordRemoveDescription": "Bất kỳ ai có liên kết chia sẻ đều có thể xem bản đồ này mà không cần nhập mật khẩu.",
+        "sharePasswordRemoveConfirm": "Xóa mật khẩu",
+        "copyLink": "Sao chép liên kết",
+        "editShareUrl": "SỬA URL",
+        "cancelShareUrlEdit": "QUAY LẠI LIÊN KẾT",
+        "confirmShareUrl": "Lưu URL chia sẻ",
+        "shareSlugChecking": "Đang kiểm tra tính khả dụng…",
+        "shareSlugTaken": "URL này đã được dùng. Hãy thử URL khác.",
+        "shareSlugInvalid": "Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa.",
+        "shareSlugNetworkError": "Không thể kiểm tra tính khả dụng. Hãy kiểm tra kết nối rồi thử lại.",
+        "shareSlugSaveError": "Không thể lưu URL này. Vui lòng thử lại.",
+        "copyFailed": "Không thể sao chép liên kết chia sẻ. Hãy chọn và sao chép thủ công.",
+        "shareFailed": "Không thể cập nhật liên kết chia sẻ. Bản đồ vẫn được lưu trong tài khoản.",
+        "sharedMapTitle": "Bản đồ được chia sẻ",
+        "mapLookupTitle": "Tìm bản đồ được chia sẻ",
+        "mapLookupDescription": "Nhập ID bản đồ, ID chia sẻ hoặc slug để xem bản đồ được chia sẻ.",
+        "mapLookupLabel": "ID bản đồ, ID chia sẻ hoặc slug",
+        "mapLookupPlaceholder": "Nhập tham chiếu bản đồ",
+        "mapLookupSubmit": "Xem bản đồ",
+        "sharedMapPasswordTitle": "Bản đồ này được bảo vệ bằng mật khẩu",
+        "sharedMapPasswordDescription": "Nhập mật khẩu do chủ bản đồ cung cấp để xem bản đồ này.",
+        "sharedMapUnlock": "Mở khóa bản đồ",
+        "sharedMapPasswordIncorrect": "Mật khẩu không đúng. Hãy thử lại.",
+        "sharedMapUnlockFailed": "Không thể mở khóa bản đồ. Vui lòng thử lại.",
+        "sharedMapNotFoundTitle": "Liên kết có thể không hợp lệ, đã hết hạn hoặc bị thu hồi.",
+        "sharedMapNotFoundDescription": "Không thể truy cập liên kết bản đồ này",
+        "sharedMapUnavailableStatus": "Liên kết chia sẻ không khả dụng",
+        "sharedMapUnavailableCaption": "Không tìm thấy bản đồ tại liên kết này",
+        "validation": {
+            "required_tag": "Nhập thẻ cho mọi liên minh.",
+            "too_long_tag": "Thẻ liên minh tối đa 4 ký tự.",
+            "required": "Nhập tên cho mọi liên minh.",
+            "too_long": "Tên liên minh tối đa 12 ký tự.",
+            "invalid_color": "Hãy chọn màu liên minh hợp lệ.",
+            "duplicate_name": "Tên liên minh phải là duy nhất.",
+            "duplicate_tag": "Thẻ liên minh phải là duy nhất.",
+            "minimum": "Thêm ít nhất một liên minh.",
+            "maximum": "Mỗi bản đồ có tối đa 10 liên minh."
+        }
+    },
+    "mapTutorial": {
+        "help": {
+            "label": "Trợ giúp bản đồ",
+            "tooltip": "Trợ giúp về các tính năng bản đồ"
+        },
+        "picker": {
+            "title": "Bạn cần trợ giúp gì?",
+            "description": "Chọn một tính năng để xem hướng dẫn nhanh hoặc khám phá toàn bộ bản đồ.",
+            "featuredLabel": "HƯỚNG DẪN ĐẦY ĐỦ",
+            "startTour": "Bắt đầu hướng dẫn",
+            "categories": {
+                "mapBasics": "Cơ bản về bản đồ",
+                "alliances": "Liên minh",
+                "regionManagement": "Quản lý khu vực",
+                "sharingExport": "Chia sẻ và xuất"
+            }
+        },
+        "topics": {
+            "full": {
+                "title": "Khám phá toàn bộ bản đồ",
+                "description": "Tìm hiểu bản đồ và các tính năng chính."
+            },
+            "navigate": {
+                "title": "Di chuyển trên bản đồ",
+                "description": "Tìm hiểu cách di chuyển và thu phóng bản đồ."
+            },
+            "stageSelector": {
+                "title": "Tìm hiểu bộ chọn giai đoạn",
+                "description": "Tìm hiểu nội dung từng giai đoạn và cách so sánh Ban đầu/Cuối cùng."
+            },
+            "mapManagement": {
+                "title": "Chuyển đổi hoặc tạo bản đồ",
+                "description": "Chọn bản đồ trong tài khoản hoặc tạo bản đồ khác."
+            },
+            "alliances": {
+                "title": "Xem khu vực liên minh",
+                "description": "Chọn liên minh để xem các khu vực và thông tin tổng quan."
+            },
+            "importAlliances": {
+                "title": "Nhập liên minh",
+                "description": "Sao chép các liên minh đã chọn từ bản đồ khác vào đây.",
+                "unavailable": "Hãy tạo bản đồ khác trước khi nhập liên minh."
+            },
+            "addAlliance": {
+                "title": "Thêm liên minh",
+                "description": "Tìm hiểu cách thêm liên minh.",
+                "unavailable": "Bạn đã đạt giới hạn liên minh."
+            },
+            "assign": {
+                "title": "Gán khu vực",
+                "description": "Chọn liên minh cho một khu vực trên bản đồ.",
+                "unavailable": "Hãy thêm liên minh trước khi gán khu vực."
+            },
+            "unassigned": {
+                "title": "Tìm khu vực chưa gán",
+                "description": "Dùng thông tin tổng quan theo cấp để tìm khu vực chưa có liên minh."
+            },
+            "saveShare": {
+                "title": "Lưu, tải xuống hoặc chia sẻ",
+                "description": "Lưu thay đổi, tải PNG hoặc chia sẻ liên kết."
+            }
+        },
+        "prompt": {
+            "title": "Xem hướng dẫn nhanh?",
+            "body": "Tìm hiểu cách xem bản đồ, gán khu vực cho liên minh và lưu hoặc chia sẻ kế hoạch. Chỉ mất khoảng một phút.",
+            "start": "Bắt đầu hướng dẫn",
+            "skip": "Bỏ qua hướng dẫn"
+        },
+        "controls": {
+            "next": "Tiếp",
+            "back": "Quay lại",
+            "skipTour": "Bỏ qua hướng dẫn",
+            "skipStep": "Bỏ qua bước này",
+            "finish": "Hoàn tất",
+            "progress": "{{current}} / {{total}}",
+            "stepAnnouncement": "Bước {{current}} / {{total}}: {{title}}"
+        },
+        "steps": {
+            "welcome": {
+                "title": "Lập kế hoạch bản đồ liên minh",
+                "body": "Các khu vực và thành phố đã có trên bản đồ. Tìm hiểu cách thêm liên minh, gán khu vực, so sánh Initial và Final, rồi lưu hoặc chia sẻ kế hoạch."
+            },
+            "navigate": {
+                "title": "Di chuyển trên bản đồ",
+                "bodyDesktop": "Kéo vùng trống để di chuyển bản đồ. Dùng con lăn chuột để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng. Di chuột trên bản đồ để xem tọa độ.",
+                "bodyTouch": "Kéo vùng trống để di chuyển bản đồ. Chụm hai ngón tay để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng."
+            },
+            "stageList": {
+                "title": "Các giai đoạn trên bản đồ này",
+                "bodyDesktop": "Các tab hiển thị lần lượt những giai đoạn phân công đã lưu. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn tab để xem phân công đã lưu của giai đoạn đó.",
+                "bodyMobile": "Chạm vào tên giai đoạn hiện tại ở đầu bản đồ để mở danh sách. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn giai đoạn để xem phân công đã lưu."
+            },
+            "stageDetails": {
+                "title": "Tên và chi tiết giai đoạn",
+                "bodyDesktop": "Mỗi giai đoạn có dấu kiểu để dễ phân biệt. Nếu giai đoạn được chọn có ngày, khoảng ngày sẽ hiện bên dưới tên. Khi có công cụ chỉnh sửa, biểu tượng bút sửa giai đoạn đã chọn; kéo giai đoạn tùy chỉnh để đổi thứ tự.",
+                "bodyMobile": "Mỗi hàng hiển thị tên và dấu kiểu của giai đoạn; giai đoạn được chọn cũng hiện khoảng ngày nếu đã đặt. Nếu có công cụ chỉnh sửa, dùng bút để sửa và kéo giai đoạn tùy chỉnh để đổi thứ tự."
+            },
+            "stageCompare": {
+                "title": "So sánh Ban đầu và Cuối cùng",
+                "bodyDesktop": "So sánh hiển thị đồng thời phân công Ban đầu và Cuối cùng: sọc biểu thị Ban đầu, màu tô đặc biểu thị Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt So sánh để quay lại giai đoạn đã chọn.",
+                "bodyMobile": "Mở bộ chọn giai đoạn để tìm So sánh. Tính năng hiển thị Ban đầu và Cuối cùng cùng lúc: sọc là Ban đầu, màu tô đặc là Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt so sánh để quay lại giai đoạn đã chọn."
+            },
+            "stageAdd": {
+                "title": "Thêm giai đoạn",
+                "bodyDesktop": "Chọn dấu + ở cuối thanh giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và đặt khoảng ngày nếu muốn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ để tạo giai đoạn hoặc Hủy để giữ nguyên bản đồ. Dấu + bị tắt khi đạt 10 giai đoạn hoặc không còn kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu.",
+                "bodyMobile": "Mở danh sách từ tên giai đoạn hiện tại rồi chạm Thêm giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và khoảng ngày tùy chọn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ hoặc Hủy. Tùy chọn bị tắt khi đạt 10 giai đoạn hoặc hết kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu."
+            },
+            "mapManagement": {
+                "title": "Bản đồ của bạn",
+                "body": "Dùng bộ chọn bản đồ để chuyển giữa các bản đồ trong tài khoản. Chọn Tạo bản đồ để bắt đầu một bản đồ riêng với các liên minh và phân công riêng."
+            },
+            "alliances": {
+                "title": "Liên minh",
+                "body": "Chọn liên minh để làm nổi bật khu vực và xem tổng quan theo cấp. Chọn lại để bỏ làm nổi bật. «Chi tiết khác» liệt kê toàn bộ khu vực.",
+                "bodyEmpty": "Liên minh bạn thêm sẽ xuất hiện ở đây. Chọn một liên minh để làm nổi bật khu vực và xem tổng quan theo cấp."
+            },
+            "importAlliances": {
+                "title": "Nhập liên minh từ bản đồ khác",
+                "body": "Trong danh sách liên minh, chọn Nhập liên minh, chọn bản đồ nguồn rồi chọn liên minh cần sao chép. Liên minh đã có trên bản đồ này sẽ không khả dụng; bạn có thể bỏ chọn trước khi nhập. Liên minh được nhập vẫn giữ thẻ, tên và màu; phân công khu vực sẽ không được sao chép."
+            },
+            "assign": {
+                "title": "Gán khu vực",
+                "bodyWaiting": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán hoặc bỏ qua bước này để không thay đổi gì.",
+                "bodyNoAlliances": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán. Bạn cần có liên minh để gán khu vực. Có thể quay lại bước Thêm liên minh trước.",
+                "bodyPopup": "Ở chế độ Cả hai, trước tiên chọn Initial hoặc Final. Sau đó chọn liên minh hoặc «Chưa gán» để xóa liên kết. Bản đồ sẽ cập nhật theo lựa chọn của bạn."
+            },
+            "unassigned": {
+                "title": "Tìm khu vực chưa gán",
+                "body": "Các hàng này đếm khu vực chưa gán theo cấp. Chọn một cấp để làm nổi bật khu vực, chọn lại để bỏ làm nổi bật. Ở chế độ Cả hai, chỉ tính khu vực chưa gán trong cả hai bộ. Ở chế độ Initial hoặc Final, chỉ tính bộ đang chọn."
+            },
+            "manage": {
+                "title": "Quản lý liên minh",
+                "body": "Bạn có thể thêm tối đa {{max}} liên minh tại đây. Mỗi liên minh cần thẻ ngắn tối đa {{tagMax}} ký tự và một màu. Tên là tùy chọn, tối đa {{nameMax}} ký tự.",
+                "bodyEdit": "Chọn biểu tượng bút chì để sửa liên minh.",
+                "bodyDelete": "Xóa liên minh sẽ gỡ mọi khu vực đã gán cho liên minh đó trong cả Initial và Final."
+            },
+            "addAlliance": {
+                "title": "Thêm liên minh",
+                "body": "Biểu mẫu Thêm liên minh đang mở. Làm theo hướng dẫn, nhập thông tin rồi chọn Lưu hoặc Hủy. Hướng dẫn sẽ không điền hay gửi biểu mẫu thay bạn."
+            },
+            "saveChanges": {
+                "title": "Lưu thay đổi",
+                "owner": "Thay đổi được lưu vào tài khoản. Chọn Lưu để lưu ngay.",
+                "guest": "Thay đổi được tự động lưu trong trình duyệt này. Chọn Lưu để lưu ngay."
+            },
+            "downloadMap": {
+                "title": "Tải bản đồ xuống",
+                "body": "Chọn Tải xuống để xuất bản đồ thành ảnh PNG.",
+                "bodyViaShare": "Trên màn hình nhỏ, mở Chia sẻ rồi chọn Tải xuống để xuất ảnh PNG."
+            },
+            "shareMap": {
+                "title": "Chia sẻ bản đồ",
+                "guest": "Cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ đọc để người khác xem nhưng không chỉnh sửa.",
+                "owner": "Mở Chia sẻ và chọn Sửa URL để tùy chỉnh phần cuối liên kết. Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa. Lưu phần cuối còn khả dụng trước khi sao chép liên kết. Người xem có thể di chuyển và phóng to bản đồ nhưng không thể chỉnh sửa."
+            },
+            "restartTutorial": {
+                "title": "Xem lại hướng dẫn",
+                "body": "Chọn Trợ giúp ở đầu trang, sau đó chọn hướng dẫn tính năng hoặc xem lại toàn bộ bản đồ."
+            }
+        },
+        "addAllianceGuide": {
+            "label": "Hướng dẫn biểu mẫu liên minh",
+            "progress": "Hướng dẫn biểu mẫu: {{current}} / {{total}}",
+            "back": "Quay lại",
+            "next": "Tiếp",
+            "done": "Xong",
+            "steps": {
+                "tag": {
+                    "title": "Chọn thẻ ngắn",
+                    "body": "Nhập thẻ liên minh. Đây là mục bắt buộc, tối đa {{tagMax}} ký tự."
+                },
+                "name": {
+                    "title": "Thêm tên liên minh",
+                    "body": "Tên liên minh không bắt buộc, tối đa {{nameMax}} ký tự."
+                },
+                "color": {
+                    "title": "Chọn màu",
+                    "body": "Chọn màu để nhận biết liên minh và khu vực trên bản đồ."
+                },
+                "save": {
+                    "title": "Lưu khi đã sẵn sàng",
+                    "body": "Chọn Lưu để thêm liên minh vào bản đồ. Đây là thay đổi thật và hướng dẫn sẽ không lưu thay bạn. Chọn Hủy để đóng biểu mẫu mà không thêm liên minh."
+                }
+            }
         }
     },
     "pages": {
+        "mapPlanner": {
+            "eyebrow": "CHỌN BẢN ĐỒ",
+            "title": "Bạn muốn lập kế hoạch gì?",
+            "description": "Chọn bản đồ phù hợp với kế hoạch của bạn. Bạn có thể đổi công cụ lập kế hoạch bất cứ lúc nào từ đây.",
+            "backHome": "Về trang chủ",
+            "caption": "CHỌN KHÔNG GIAN LẬP KẾ HOẠCH",
+            "sectionKicker": "CÔNG CỤ LẬP KẾ HOẠCH",
+            "sectionTitle": "Chọn công cụ để bắt đầu",
+            "options": {
+                "city": {
+                    "eyebrow": "BẢN ĐỒ THÀNH PHỐ",
+                    "title": "Lập kế hoạch Thành phố",
+                    "description": "Tạo và quản lý bản đồ thành phố, sắp xếp liên minh và cùng lập kế hoạch lãnh thổ.",
+                    "action": "Mở công cụ Thành phố"
+                },
+                "capital": {
+                    "eyebrow": "BẢN ĐỒ THỦ ĐÔ / SVS",
+                    "title": "Lập kế hoạch Thủ đô/SVS",
+                    "description": "Lập kế hoạch lãnh thổ Thủ đô hoặc SVS bằng trình chỉnh sửa sự kiện riêng.",
+                    "action": "Mở công cụ Thủ đô/SVS"
+                },
+                "volcano": {
+                    "eyebrow": "BẢN ĐỒ NÚI LỬA",
+                    "title": "Trình lập kế hoạch Núi lửa",
+                    "description": "Lập kế hoạch lãnh thổ, tuyến đường và quyền kiểm soát liên minh tại núi lửa.",
+                    "action": "Đang xem xét",
+                    "editorAction": "Mở trình chỉnh sửa bản đồ núi lửa"
+                },
+                "canyonClash": {
+                    "eyebrow": "BẢN ĐỒ CANYON CLASH",
+                    "title": "Canyon Clash",
+                    "description": "Lập kế hoạch đường đi và lãnh thổ Canyon Clash cùng liên minh.",
+                    "action": "Đang xem xét"
+                }
+            },
+            "canyonClashDialog": {
+                "title": "🏜️ Bản đồ Canyon Clash:\nHiện đang bị lười biếng bắt giữ",
+                "subtitle": "Canyon đã sẵn sàng, nhưng công cụ chỉnh sửa bản đồ thì chưa.",
+                "message": "Bản đồ Canyon Clash vẫn đang được xem xét. Nói ngắn gọn: nó chỉ tồn tại trong trí tưởng tượng của Sankeyyy, chứ chưa có gì xảy ra.",
+                "motivation": "Muốn đẩy tiến độ nhanh hơn? Gửi hoa cho Sankeyyy hoặc khen ngợi anh ấy thật nhiều. Anh ấy dễ bị phân tâm, và dường như đây là cách phát triển ở đây.",
+                "briberyTitle": "Làm thế nào để nó thành hiện thực?",
+                "flowersTitle": "Hoa",
+                "complimentsTitle": "Lời khen",
+                "complimentPickerTitle": "Chọn lời khen dành cho Sankeyyy",
+                "roll": "Chọn ngẫu nhiên",
+                "rolling": "Đang chọn...",
+                "copyCompliment": "Sao chép lời khen",
+                "compliments": [
+                    "Sankeyyy, bạn có phải anh hùng huyền thoại không? Cả bang đều mạnh hơn khi có bạn.",
+                    "Ngay cả xác sống cũng dừng lại để ngắm bạn.",
+                    "Nụ cười của bạn còn mạnh hơn một anh hùng đã nâng cấp tối đa.",
+                    "Bạn chính là lý do mọi người mở game mỗi ngày.",
+                    "Ngay cả Thành Thủ Đô cũng kém nổi bật khi có bạn ở đó.",
+                    "Tôi sẽ nhường cho bạn rương tiếp tế cuối cùng.",
+                    "Sự hiện diện của bạn còn mạnh hơn cả cuộc rally đầy đủ.",
+                    "Bạn hiếm hơn một ngày yên bình ở Bang 565.",
+                    "Nếu sức hút là loại binh, bạn đã có cả một đội quân.",
+                    "Tôi sẽ theo bước tiến quân của bạn đi khắp nơi.",
+                    "Sankeyyy, bạn là vật phẩm huyền thoại.",
+                    "Máy chủ đẹp hơn hẳn khi có bạn."
+                ],
+                "profileLabel": "Hồ sơ nhà phát triển",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Bang",
+                "allianceLabel": "Liên minh",
+                "rankLabel": "Cấp bậc",
+                "rankAside": "Đủ quan trọng để trông như đang bận rộn.",
+                "disclaimer": "Lời khen có thể giúp phát triển nhanh hơn. Không bảo đảm kết quả. Hoa không được hoàn lại.",
+                "copySuccess": "Đã sao chép lời hối lộ.",
+                "copyFailed": "Không thể sao chép lời hối lộ."
+            }
+        },
         "welcome": {
             "heroEyebrow": "CHƯƠNG MỚI BẮT ĐẦU TỪ ĐÂY",
             "titleLead": "Chào mừng đến với",
@@ -101,12 +613,15 @@
                     "action": "Vào trò chơi"
                 },
                 "map": {
-                    "action": "Bắt đầu lập kế hoạch",
-                    "description": "Tạo và khám phá bản đồ di cư tương tác, sắp xếp liên minh và quy hoạch lãnh thổ.",
                     "eyebrow": "LÊN KẾ HOẠCH BẢN ĐỒ",
-                    "title": "Mở trình chỉnh sửa bản đồ"
+                    "title": "Mở trình chỉnh sửa bản đồ",
+                    "description": "Tạo và khám phá bản đồ di cư tương tác, sắp xếp liên minh và quy hoạch lãnh thổ.",
+                    "action": "Bắt đầu lập kế hoạch"
                 }
             }
+        },
+        "confirmation": {
+            "breadcrumb": "Xác nhận"
         },
         "tracker": {
             "eyebrow": "Bang 565 / Theo dõi đơn",
@@ -126,6 +641,54 @@
             "sessionSignInAgain": "Đăng nhập lại để tiếp tục.",
             "signIn": "Đăng nhập",
             "signOut": "Đăng xuất",
+            "map": {
+                "title": "Bản đồ liên minh tương tác",
+                "collapseSidebar": "Thu gọn thanh bên bản đồ",
+                "expandSidebar": "Mở rộng thanh bên bản đồ",
+                "zoomIn": "Phóng to",
+                "zoomOut": "Thu nhỏ",
+                "downloadImage": "Tải bản đồ dưới dạng PNG",
+                "downloadImageSuccess": "Đã tải hình ảnh bản đồ thành công.",
+                "downloadImageFailed": "Không thể tải hình ảnh bản đồ.",
+                "shareMap": "Chia sẻ bản đồ",
+                "shareMapDescription": "Sao chép liên kết này để chia sẻ chế độ xem bản đồ hiện tại.",
+                "shareLinkCopied": "Đã sao chép liên kết vào bảng nhớ tạm.",
+                "shareLinkCopyFailed": "Không thể sao chép liên kết. Bạn có thể chọn và sao chép thủ công.",
+                "alliances": "Liên minh",
+                "regionCount": "{{count}} khu vực",
+                "noAssignedRegions": "Chưa có khu vực nào được gán cho liên minh này.",
+                "moreDetail": "Xem chi tiết →",
+                "finalModeNote": "Chỉ hiển thị các khu vực cuối cùng; buff được tính theo phân công cuối cùng.",
+                "levelCity": "Cấp {{level}} - {{city}}",
+                "coordinates": "Tọa độ: X {{x}}, Y {{y}}",
+                "captureBuffs": {
+                    "total": "Tổng buff cuối cùng",
+                    "foodProductionSpeed": "Tốc độ sản xuất thức ăn +{{percent}}%",
+                    "zentYieldsBonus": "Thưởng sản lượng Zent +{{percent}}%",
+                    "constructionSpeed": "Tốc độ xây dựng +{{percent}}%",
+                    "troopAtk": "Công của quân đội +{{percent}}%"
+                },
+                "zoomPercent": "{{percent}}%",
+                "level": "Cấp",
+                "alliance": "Liên minh",
+                "region": "Khu vực",
+                "unassigned": "Chưa phân công",
+                "cities": "Thành phố",
+                "regionName": "Khu vực {{number}}",
+                "assignmentModes": {
+                    "label": "Chế độ phân công trên bản đồ",
+                    "initial": "Ban đầu",
+                    "final": "Cuối cùng",
+                    "startName": "Bắt đầu",
+                    "endName": "Kết thúc",
+                    "both": "Cả hai"
+                },
+                "loadingSavedMap": "Đang tải bản đồ đã lưu…",
+                "savedMapLoadFailed": "Không thể tải bản đồ đã lưu.",
+                "savedMapSaveFailed": "Không thể lưu thay đổi trên bản đồ.",
+                "savingMap": "Đang lưu bản đồ…",
+                "mapSaved": "Đã lưu bản đồ"
+            },
             "reviewAccess": "Kiểm tra quyền truy cập",
             "tokenPlaceholder": "Dán UUID hoặc mã thông báo bí mật",
             "tokenVerifyError": "Không thể xác minh mã truy cập. Hãy kiểm tra liên kết hoặc khóa rồi thử lại.",
@@ -136,55 +699,7 @@
             "tokenLabel": "Mã truy cập hoặc UUID của ban lãnh đạo",
             "verifying": "Đang xác minh…",
             "authenticate": "Xác thực",
-            "loginPrivacy": "Chỉ dành cho ban lãnh đạo. Phiên tự hết hạn và có thể bị quản trị bang thu hồi.",
-            "map": {
-                "title": "Bản đồ liên minh tương tác",
-                "zoomIn": "Phóng to",
-                "zoomOut": "Thu nhỏ",
-                "alliances": "Liên minh",
-                "regionCount": "{{count}} khu vực",
-                "noAssignedRegions": "Chưa có khu vực nào được gán cho liên minh này.",
-                "moreDetail": "Xem chi tiết →",
-                "levelCity": "Cấp {{level}} - {{city}}",
-                "zoomPercent": "{{percent}}%",
-                "level": "Cấp",
-                "alliance": "Liên minh",
-                "region": "Khu vực",
-                "unassigned": "Chưa phân công",
-                "cities": "Thành phố",
-                "regionName": "Khu vực {{number}}",
-                "loadingSavedMap": "Đang tải bản đồ đã lưu…",
-                "savedMapLoadFailed": "Không thể tải bản đồ đã lưu.",
-                "savedMapSaveFailed": "Không thể lưu thay đổi trên bản đồ.",
-                "savingMap": "Đang lưu bản đồ…",
-                "mapSaved": "Đã lưu bản đồ",
-                "captureBuffs": {
-                    "total": "Tổng buff cuối cùng",
-                    "foodProductionSpeed": "Tốc độ sản xuất thức ăn +{{percent}}%",
-                    "zentYieldsBonus": "Thưởng sản lượng Zent +{{percent}}%",
-                    "constructionSpeed": "Tốc độ xây dựng +{{percent}}%",
-                    "troopAtk": "Công của quân đội +{{percent}}%"
-                },
-                "assignmentModes": {
-                    "label": "Chế độ phân công trên bản đồ",
-                    "initial": "Ban đầu",
-                    "final": "Cuối cùng",
-                    "startName": "Bắt đầu",
-                    "endName": "Kết thúc",
-                    "both": "Cả hai"
-                },
-                "downloadImage": "Tải bản đồ dưới dạng PNG",
-                "downloadImageFailed": "Không thể tải hình ảnh bản đồ.",
-                "downloadImageSuccess": "Đã tải hình ảnh bản đồ thành công.",
-                "shareMap": "Chia sẻ bản đồ",
-                "shareMapDescription": "Sao chép liên kết này để chia sẻ chế độ xem bản đồ hiện tại.",
-                "shareLinkCopied": "Đã sao chép liên kết vào bảng nhớ tạm.",
-                "shareLinkCopyFailed": "Không thể sao chép liên kết. Bạn có thể chọn và sao chép thủ công.",
-                "finalModeNote": "Chỉ hiển thị các khu vực cuối cùng; buff được tính theo phân công cuối cùng.",
-                "coordinates": "Tọa độ: X {{x}}, Y {{y}}",
-                "collapseSidebar": "Thu gọn thanh bên bản đồ",
-                "expandSidebar": "Mở rộng thanh bên bản đồ"
-            }
+            "loginPrivacy": "Chỉ dành cho ban lãnh đạo. Phiên tự hết hạn và có thể bị quản trị bang thu hồi."
         },
         "about565": {
             "state": "BANG 565",
@@ -252,74 +767,6 @@
                 "banterDescription": "Chúng tôi đùa giỡn, trêu chọc và cạnh tranh. Nhưng vui vẻ khác với khiến người khác cảm thấy không được chào đón. Chúng tôi cho rằng ranh giới đó rất quan trọng.",
                 "peopleTitle": "Con người quan trọng hơn thứ hạng",
                 "peopleDescription": "Chúng tôi muốn chiến thắng, nhưng không đánh đổi cộng đồng. Không sự kiện hay thứ hạng nào đáng để khiến mọi người khổ sở trong một trò chơi vốn để giải trí."
-            }
-        },
-        "confirmation": {
-            "breadcrumb": "Xác nhận"
-        },
-        "mapPlanner": {
-            "eyebrow": "CHỌN BẢN ĐỒ",
-            "title": "Bạn muốn lập kế hoạch gì?",
-            "description": "Chọn bản đồ phù hợp với kế hoạch của bạn. Bạn có thể đổi công cụ lập kế hoạch bất cứ lúc nào từ đây.",
-            "backHome": "Về trang chủ",
-            "caption": "CHỌN KHÔNG GIAN LẬP KẾ HOẠCH",
-            "sectionKicker": "CÔNG CỤ LẬP KẾ HOẠCH",
-            "sectionTitle": "Chọn công cụ để bắt đầu",
-            "options": {
-                "city": {
-                    "eyebrow": "BẢN ĐỒ THÀNH PHỐ",
-                    "title": "Lập kế hoạch Thành phố",
-                    "description": "Tạo và quản lý bản đồ thành phố, sắp xếp liên minh và cùng lập kế hoạch lãnh thổ.",
-                    "action": "Mở công cụ Thành phố"
-                },
-                "capital": {
-                    "eyebrow": "BẢN ĐỒ THỦ ĐÔ / SVS",
-                    "title": "Lập kế hoạch Thủ đô/SVS",
-                    "description": "Lập kế hoạch lãnh thổ Thủ đô hoặc SVS bằng trình chỉnh sửa sự kiện riêng.",
-                    "action": "Mở công cụ Thủ đô/SVS"
-                },
-                "volcano": {
-                    "eyebrow": "BẢN ĐỒ NÚI LỬA",
-                    "title": "Trình lập kế hoạch Núi lửa",
-                    "description": "Lập kế hoạch lãnh thổ, tuyến đường và quyền kiểm soát liên minh tại núi lửa.",
-                    "action": "Đang xem xét"
-                }
-            },
-            "volcanoDialog": {
-                "title": "🌋 Trình lập kế hoạch Núi lửa: Hiện đang bị lười biếng giữ làm con tin",
-                "subtitle": "Không chỉ núi lửa là đang im lìm.",
-                "message": "Tính năng này vẫn đang được xem xét. Nói dễ hiểu: nó chỉ tồn tại trong trí tưởng tượng của Sankeyyy, chưa có gì xảy ra.",
-                "motivation": "Muốn đẩy nhanh tiến độ? Gửi hoa hoặc tặng Sankeyyy những lời khen. Anh ấy dễ bị phân tâm, và có vẻ đây chính là cách phát triển ở đây.",
-                "briberyTitle": "Làm thế nào để nó thành hiện thực?",
-                "flowersTitle": "Hoa",
-                "complimentsTitle": "Lời khen",
-                "complimentPickerTitle": "Chọn lời khen dành cho Sankeyyy",
-                "roll": "Chọn ngẫu nhiên",
-                "rolling": "Đang chọn...",
-                "copyCompliment": "Sao chép lời khen",
-                "compliments": [
-                    "Sankeyyy, bạn có phải anh hùng huyền thoại không? Cả bang đều mạnh hơn khi có bạn.",
-                    "Ngay cả xác sống cũng dừng lại để ngắm bạn.",
-                    "Nụ cười của bạn còn mạnh hơn một anh hùng đã nâng cấp tối đa.",
-                    "Bạn chính là lý do mọi người mở game mỗi ngày.",
-                    "Ngay cả Thành Thủ Đô cũng kém nổi bật khi có bạn ở đó.",
-                    "Tôi sẽ nhường cho bạn rương tiếp tế cuối cùng.",
-                    "Sự hiện diện của bạn còn mạnh hơn cả cuộc rally đầy đủ.",
-                    "Bạn hiếm hơn một ngày yên bình ở Bang 565.",
-                    "Nếu sức hút là loại binh, bạn đã có cả một đội quân.",
-                    "Tôi sẽ theo bước tiến quân của bạn đi khắp nơi.",
-                    "Sankeyyy, bạn là vật phẩm huyền thoại.",
-                    "Máy chủ đẹp hơn hẳn khi có bạn."
-                ],
-                "profileLabel": "Hồ sơ nhà phát triển",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Bang",
-                "allianceLabel": "Liên minh",
-                "rankLabel": "Cấp bậc",
-                "rankAside": "Đủ quan trọng để trông như đang bận rộn.",
-                "disclaimer": "Lời khen có thể giúp phát triển nhanh hơn. Không bảo đảm kết quả. Hoa không được hoàn lại.",
-                "copySuccess": "Đã sao chép lời hối lộ.",
-                "copyFailed": "Không thể sao chép lời hối lộ."
             }
         }
     },
@@ -478,6 +925,9 @@
             "cancelled": "Đã hủy nhận diện. Bạn có thể nhập thông tin thủ công bên dưới.",
             "invalidScore": "Dữ liệu người đăng ký bị từ chối vì điểm di cư tính toán phải nằm trong khoảng 10 đến 1000. Dữ liệu có thể không hợp lệ.",
             "continue": "Tiếp tục đến sức mạnh chiến đấu",
+            "clearForm": "Bắt đầu lại",
+            "clearFormTitle": "Xóa tất cả dữ liệu biểu mẫu?",
+            "clearFormConfirmation": "Thao tác này sẽ xóa tất cả giá trị được nhập trong mỗi bước ứng dụng. Không thể hoàn tác hành động này.",
             "screenshotOptional": "Ảnh chụp chi tiết sức mạnh (không bắt buộc)",
             "intro": "Tải ảnh chụp lên để tự điền các trường bên dưới — hoặc bỏ qua và nhập thủ công.",
             "title": "Ảnh chụp chi tiết sức mạnh",
@@ -513,10 +963,7 @@
             "techPlaceholder": "ví dụ: 19,187,725",
             "troopPlaceholder": "ví dụ: 66,198,020",
             "heroPlaceholder": "ví dụ: 62,634,222",
-            "vehiclePlaceholder": "ví dụ: 9,436,786",
-            "clearForm": "Bắt đầu lại",
-            "clearFormTitle": "Xóa tất cả dữ liệu biểu mẫu?",
-            "clearFormConfirmation": "Thao tác này sẽ xóa tất cả giá trị được nhập trong mỗi bước ứng dụng. Không thể hoàn tác hành động này."
+            "vehiclePlaceholder": "ví dụ: 9,436,786"
         },
         "groupUpload": {
             "invalidType": "Vui lòng chọn ảnh PNG hoặc JPG/JPEG.",
@@ -615,6 +1062,14 @@
             "heroPlaceholder": "ví dụ: 45,000,000",
             "vehiclePlaceholder": "ví dụ: 8,000,000"
         },
+        "groupT10": {
+            "label": "Nghiên cứu T10",
+            "complete": "Hoàn thành",
+            "incomplete": "Đang tiến hành",
+            "percent": "Hoàn thành nghiên cứu (0-99%)",
+            "autoComplete": "Được đánh dấu tự động là hoàn thành vì Tech Power trên 25 triệu.",
+            "resolveMember": "Thêm trạng thái và tiến trình nghiên cứu T10 cho {{name}} trước khi tiếp tục."
+        },
         "review": {
             "updateFailed": "Không thể cập nhật đơn đăng ký",
             "deleted": "Đơn này đã bị xóa và không thể cập nhật. Nội dung chưa lưu vẫn còn; hãy tạo đơn mới để gửi chúng.",
@@ -667,22 +1122,14 @@
             "f1": "Nhập sức mạnh đấu trường F1 lớn hơn 0 .",
             "f2": "Nhập sức mạnh đấu trường F2 lớn hơn 0 .",
             "f3": "Nhập sức mạnh đấu trường F3 lớn hơn 0 .",
+            "t10Research": "Chọn xem nghiên cứu T10 đã hoàn tất hay chưa.",
+            "t10ResearchPercent": "Nhập phần trăm hoàn thành số nguyên từ 0 đến 99.",
             "migrationType": "Chọn di cư cá nhân hoặc theo nhóm.",
             "representative": "Nhập tên trong trò chơi của người đại diện nhóm.",
             "destinations": "Chọn \"Bất kỳ liên minh nào\" hoặc ít nhất một điểm đến.",
             "reason": "Vui lòng viết ít nhất 10 ký tự giải thích lý do bạn muốn di cư.",
             "reasonMax": "Lý do không được vượt quá 1.000 ký tự.",
-            "commentsMax": "Bình luận bổ sung không được vượt quá 1.000 ký tự.",
-            "t10Research": "Chọn xem nghiên cứu T10 đã hoàn tất hay chưa.",
-            "t10ResearchPercent": "Nhập phần trăm hoàn thành số nguyên từ 0 đến 99."
-        },
-        "groupT10": {
-            "label": "Nghiên cứu T10",
-            "complete": "Hoàn thành",
-            "incomplete": "Đang tiến hành",
-            "percent": "Hoàn thành nghiên cứu (0-99%)",
-            "autoComplete": "Được đánh dấu tự động là hoàn thành vì Tech Power trên 25 triệu.",
-            "resolveMember": "Thêm trạng thái và tiến trình nghiên cứu T10 cho {{name}} trước khi tiếp tục."
+            "commentsMax": "Bình luận bổ sung không được vượt quá 1.000 ký tự."
         }
     },
     "components": {
@@ -1018,15 +1465,22 @@
             "taglineLead": "BÊN NGOÀI YÊN BÌNH.",
             "taglineEmphasis": "BÊN TRONG HỖN LOẠN.",
             "survival": "Chế độ sinh tồn",
+            "survivalDescription": "Sống sót qua các đợt tấn công.",
             "campaign": "Chiến dịch",
+            "campaignDescription": "Hoàn thành các nhiệm vụ.",
+            "siege": "Công thành",
+            "siegeDescription": "Bảo vệ lãnh thổ của bạn.",
             "howToPlay": "Cách chơi",
             "fieldGuides": "Cẩm nang",
+            "guides": "Hướng dẫn",
             "leaderboard": "Bảng xếp hạng",
+            "secondaryNavigation": "Menu trò chơi",
             "settings": "Cài đặt",
             "communityLead": "SẢN PHẨM",
             "communityTail": "DO CỘNG ĐỒNG TẠO RA",
             "backToMenu": "Về menu",
             "backToPauseMenu": "Về menu tạm dừng",
+            "closeAccount": "Đóng tài khoản người chơi",
             "stagesReached": "MÀN ĐÃ ĐẠT",
             "statPoints": "ĐIỂM CHỈ SỐ",
             "area": "KHU VỰC {{number}}",
@@ -1089,14 +1543,42 @@
             "closeCampaign": "Đóng chọn chiến dịch",
             "closeLeaderboard": "Đóng bảng xếp hạng",
             "closeGuides": "Đóng cẩm nang",
-            "closeSettings": "Đóng cài đặt",
-            "survivalDescription": "Sống sót qua các đợt tấn công.",
-            "campaignDescription": "Hoàn thành các nhiệm vụ.",
-            "siege": "Công thành",
-            "siegeDescription": "Bảo vệ lãnh thổ của bạn.",
-            "guides": "Hướng dẫn",
-            "secondaryNavigation": "Menu trò chơi",
-            "closeAccount": "Đóng tài khoản người chơi"
+            "closeSettings": "Đóng cài đặt"
+        },
+        "siege": {
+            "title": "Công thành",
+            "difficulty": {
+                "easy": "Dễ",
+                "medium": "Trung bình",
+                "difficult": "Khó",
+                "impossible": "Cực khó"
+            },
+            "locked": "Đã khóa",
+            "unlocked": "Đã mở khóa",
+            "levels": "Cấp độ",
+            "level": "Cấp độ {{number}}",
+            "levelNotCleared": "Chưa vượt qua",
+            "back": "Quay lại",
+            "mainMenu": "Menu chính",
+            "troops": "Quân đội",
+            "survivors": "Còn {{count}} quân",
+            "score": "Điểm",
+            "bestScore": "Thành tích cá nhân",
+            "lost": "Thất bại",
+            "won": "Đã hoàn thành cấp độ",
+            "stars": "{{count}} sao",
+            "best": "Tốt nhất: {{count}} quân",
+            "playAgain": "Chơi lại",
+            "continue": "Chọn cấp độ khác",
+            "paused": "Đã tạm dừng",
+            "preparingTitle": "Chuẩn bị chiến trường",
+            "preparingDescription": "Đang tải cảnh quan và công sự phòng thủ cho {{level}}.",
+            "canvasLabel": "Trò chơi công thành: {{level}}. Di chuyển tự do theo mọi hướng.",
+            "loading": "Đang tải các cấp độ công thành…",
+            "loadError": "Không thể tải các cấp độ công thành: {{error}}",
+            "engineError": "Không thể bắt đầu công thành: {{error}}",
+            "retry": "Thử lại",
+            "progressSaveError": "Không thể lưu tiến trình: {{error}}"
         },
         "settings": {
             "title": "Cài đặt",
@@ -1115,7 +1597,31 @@
             "chooseLanguage": "Chọn ngôn ngữ",
             "touchControls": "Điều khiển cảm ứng",
             "joysticksQuestion": "Hiển thị cần điều khiển khi nào?",
+            "touchControlsTitle": "Điều khiển cảm ứng",
             "touchControlsVisibility": "Hiển thị điều khiển cảm ứng",
+            "controlLayout": "Bố trí điều khiển",
+            "controlLayoutHint": "Chọn tay nào điều khiển chuyển động.",
+            "rightHanded": "Thuận tay phải",
+            "leftHanded": "thuận tay trái",
+            "joystickAppearance": "Sự xuất hiện của cần điều khiển",
+            "joystickAppearanceHint": "Tùy chỉnh cả hai thanh nổi.",
+            "baseOpacity": "Độ mờ cơ bản và ánh sáng",
+            "thumbOpacity": "Độ mờ của ngón tay cái",
+            "joystickSize": "Kích thước cần điều khiển",
+            "small": "nhỏ",
+            "medium": "Trung bình",
+            "large": "lớn",
+            "joystickPreview": "Xem trước trực tiếp chuyển động và gậy ngắm",
+            "joystickBehaviour": "Hành vi cần điều khiển",
+            "joystickBehaviourHint": "Chọn cách thanh chuyển động xuất hiện.",
+            "fixed": "Đã sửa",
+            "floating": "Nổi",
+            "joystickPosition": "Vị trí",
+            "edgePosition": "Cạnh ({{side}})",
+            "innerPosition": "Bên trong ({{side}})",
+            "middlePositionMiddle": "giữa",
+            "leftSide": "trái",
+            "rightSide": "đúng",
             "auto": "Tự động",
             "always": "Luôn luôn",
             "never": "Không bao giờ",
@@ -1126,12 +1632,6 @@
             "battlefieldView": "Chọn cách hiển thị chiến trường.",
             "standard": "Tiêu chuẩn",
             "compact": "Thu gọn",
-            "fullscreen": "Toàn màn hình",
-            "fullscreenDescription": "Chọn cách mở trò chơi mặc định.",
-            "fullscreenOn": "Toàn màn hình",
-            "fullscreenOnHint": "Chế độ đắm chìm",
-            "fullscreenOff": "Cửa sổ",
-            "fullscreenOffHint": "Giữ điều khiển trình duyệt",
             "pauseGame": "Tạm dừng trò chơi",
             "keyBindings": "Gán phím",
             "pressKey": "Nhấn một phím",
@@ -1165,31 +1665,7 @@
             "soundEffects": "Hiệu ứng âm thanh",
             "littleThings": "Những chi tiết nhỏ",
             "effectsVolume": "Âm lượng hiệu ứng",
-            "soundEffectFootnote": "Vật phẩm, sát thương và tín hiệu chiến đấu.",
-            "touchControlsTitle": "Điều khiển cảm ứng",
-            "controlLayout": "Bố trí điều khiển",
-            "controlLayoutHint": "Chọn tay nào điều khiển chuyển động.",
-            "rightHanded": "Thuận tay phải",
-            "leftHanded": "thuận tay trái",
-            "joystickAppearance": "Sự xuất hiện của cần điều khiển",
-            "joystickAppearanceHint": "Tùy chỉnh cả hai thanh nổi.",
-            "baseOpacity": "Độ mờ cơ bản và ánh sáng",
-            "thumbOpacity": "Độ mờ của ngón tay cái",
-            "joystickSize": "Kích thước cần điều khiển",
-            "small": "nhỏ",
-            "medium": "Trung bình",
-            "large": "lớn",
-            "joystickPreview": "Xem trước trực tiếp chuyển động và gậy ngắm",
-            "joystickBehaviour": "Hành vi cần điều khiển",
-            "joystickBehaviourHint": "Chọn cách thanh chuyển động xuất hiện.",
-            "fixed": "Đã sửa",
-            "floating": "Nổi",
-            "joystickPosition": "Vị trí",
-            "edgePosition": "Cạnh ({{side}})",
-            "innerPosition": "Bên trong ({{side}})",
-            "middlePositionMiddle": "giữa",
-            "leftSide": "trái",
-            "rightSide": "đúng"
+            "soundEffectFootnote": "Vật phẩm, sát thương và tín hiệu chiến đấu."
         },
         "hud": {
             "runStatus": "Trạng thái trận",
@@ -1243,6 +1719,9 @@
             "pauseDetails": "Chi tiết menu tạm dừng",
             "coreAttributes": "Chỉ số chính",
             "fineTuneBuild": "Tinh chỉnh nhân vật của bạn.",
+            "firingRange": "Tầm bắn",
+            "firingRangeDescription": "Khoảng cách tối đa mà đạn của bạn di chuyển.",
+            "rangeUnit": "đơn vị",
             "unlimitedStatsDev": "Điểm chỉ số không giới hạn trong chế độ thử nghiệm",
             "unusedStatPoints": "Điểm chỉ số chưa dùng: {{count}}",
             "rareAbilities": "Kỹ năng hiếm",
@@ -1273,10 +1752,7 @@
             "resumeWhenReady": "Tiếp tục khi bạn sẵn sàng.",
             "resume": "Tiếp tục",
             "backToGame": "Quay lại trò chơi",
-            "guides": "Cẩm nang",
-            "firingRange": "Tầm bắn",
-            "firingRangeDescription": "Khoảng cách tối đa mà đạn của bạn di chuyển.",
-            "rangeUnit": "đơn vị"
+            "guides": "Cẩm nang"
         },
         "effects": {
             "active": "Hiệu ứng đang có",
@@ -1358,6 +1834,10 @@
             }
         },
         "leaderboard": {
+            "survival": "Sinh tồn",
+            "siegeImpossible": "Công thành Cực khó",
+            "siegeImpossibleSubmissionFailed": "Không thể gửi điểm Công thành Cực khó của bạn. Vui lòng thử lại trong lượt chơi tiếp theo.",
+            "siegeImpossibleSignIn": "Đăng nhập trước khi bắt đầu lượt Cực khó để gửi điểm lên bảng xếp hạng.",
             "loading": "Đang tải bảng xếp hạng…",
             "loadFailed": "Hiện không tải được bảng xếp hạng.",
             "retrying": "Đang thử lại…",
@@ -1367,12 +1847,6 @@
             "score": "Điểm",
             "time": "Thời gian",
             "title": "Bảng xếp hạng",
-            "previous": "Trước",
-            "next": "Tiếp",
-            "survival": "Sinh tồn",
-            "siegeImpossible": "Công thành Cực khó",
-            "siegeImpossibleSubmissionFailed": "Không thể gửi điểm Công thành Cực khó của bạn. Vui lòng thử lại trong lượt chơi tiếp theo.",
-            "siegeImpossibleSignIn": "Đăng nhập trước khi bắt đầu lượt Cực khó để gửi điểm lên bảng xếp hạng.",
             "topThree": "Ba người chơi hàng đầu",
             "you": "BẠN",
             "yourRank": "Xếp hạng của bạn",
@@ -1380,11 +1854,41 @@
             "pointsToPass": "Cần {{points}} điểm để vượt #{{rank}}",
             "onTop": "Bạn đang đứng đầu!",
             "pointsToReachTop": "Cần {{points}} điểm để vào top {{topN}}",
-            "pointsLabel": "{{score}} điểm"
+            "pointsLabel": "{{score}} điểm",
+            "previous": "Trước",
+            "next": "Tiếp"
         },
-        "submission": {
-            "name": "Tên trên bảng xếp hạng",
-            "enterName": "Nhập tên để gửi điểm của bạn."
+        "account": {
+            "title": "Tài khoản người chơi",
+            "checking": "Đang kiểm tra tài khoản người chơi…",
+            "signedInAs": "Đã đăng nhập với tên {{username}}.",
+            "recordsTitle": "Thành tích bảng xếp hạng",
+            "rank": "Thứ hạng",
+            "highScore": "Điểm cao nhất",
+            "unranked": "Chưa xếp hạng",
+            "noScore": "Chưa có điểm",
+            "signIn": "Đăng nhập",
+            "signOut": "Đăng xuất",
+            "signingOut": "Đang đăng xuất…",
+            "createAccount": "Tạo tài khoản",
+            "username": "Tên người dùng",
+            "password": "Mật khẩu",
+            "working": "Vui lòng đợi…",
+            "requestFailed": "Không thể hoàn tất yêu cầu tài khoản. Vui lòng thử lại.",
+            "invalidCredentials": "Tên người dùng hoặc mật khẩu không đúng.",
+            "usernameConflict": "Tên người dùng đã được sử dụng. Hãy thử tên khác.",
+            "invalidInput": "Kiểm tra tên người dùng và mật khẩu rồi thử lại.",
+            "tooManyRequests": "Quá nhiều lần thử. Vui lòng đợi một lát rồi thử lại.",
+            "serviceUnavailable": "Dịch vụ tài khoản tạm thời không khả dụng. Vui lòng thử lại sau.",
+            "statusCheckFailed": "Không thể kiểm tra trạng thái tài khoản của bạn. Hãy làm mới trang và thử lại.",
+            "usernameChecking": "Đang kiểm tra tính khả dụng của tên người dùng",
+            "usernameAvailable": "Tên người dùng khả dụng",
+            "usernameUnavailable": "Tên người dùng không khả dụng",
+            "usernameError": "Không thể kiểm tra tính khả dụng của tên người dùng",
+            "usernameTakenHint": "Tên người dùng đã được sử dụng. Hãy thử tên khác.",
+            "showPassword": "Hiện mật khẩu",
+            "hidePassword": "Ẩn mật khẩu",
+            "randomizeAvatar": "Ngẫu nhiên hóa ảnh đại diện"
         },
         "results": {
             "practice": "Lượt luyện tập",
@@ -1416,6 +1920,9 @@
             "nextRun": "BẠN SẼ VIẾT TIẾP CÂU CHUYỆN Ở TRẬN SAU",
             "retryLevel": "Chơi lại màn",
             "finalScore": "Điểm cuối",
+            "newHighScore": "Điểm cao mới!",
+            "newHighScoreRecorded": "Đã ghi nhận điểm cao mới!",
+            "personalBest": "Thành tích cá nhân",
             "campaignRunsSeparate": "Trận chiến dịch không tính vào kỷ lục Sinh tồn tiêu chuẩn.",
             "campaignRun": "Trận chiến dịch",
             "notThisTimeLead": "Lần này",
@@ -1427,10 +1934,7 @@
             "wavesCleared": "Đợt đã vượt",
             "zombiesEliminated": "Zombie đã hạ",
             "timeSurvived": "Thời gian sống sót",
-            "playAgain": "Chơi lại",
-            "newHighScore": "Điểm cao mới!",
-            "newHighScoreRecorded": "Đã ghi nhận điểm cao mới!",
-            "personalBest": "Thành tích cá nhân"
+            "playAgain": "Chơi lại"
         },
         "guides": {
             "closeDetails": "Đóng chi tiết cẩm nang",
@@ -1510,13 +2014,13 @@
             "campaignLocked": "Màn chiến dịch này đã khóa hoặc không khả dụng.",
             "renderInitFailed": "Không thể khởi tạo màn hình trò chơi.",
             "fullscreenExitFailed": "Không thể thoát chế độ toàn màn hình.",
+            "fullscreenHoldEscape": "Giữ Esc để thoát toàn màn hình.",
+            "fullscreenPauseShortcut": "Nhấn {{key}} để tạm dừng trò chơi ở chế độ toàn màn hình.",
+            "scoreSubmissionFailed": "Không thể lưu điểm cao mới của bạn. Vui lòng thử lại sau.",
             "campaignProgressSaveFailed": "Không lưu được tiến trình chiến dịch: {{error}}",
             "campaignProgressSaveFailedSimple": "Không lưu được tiến trình chiến dịch.",
             "campaignPointsSaveFailed": "Không lưu được điểm chỉ số chiến dịch: {{error}}",
-            "campaignPointsSaveFailedSimple": "Không lưu được điểm chỉ số chiến dịch.",
-            "fullscreenHoldEscape": "Giữ Esc để thoát toàn màn hình.",
-            "fullscreenPauseShortcut": "Nhấn {{key}} để tạm dừng trò chơi ở chế độ toàn màn hình.",
-            "scoreSubmissionFailed": "Không thể lưu điểm cao mới của bạn. Vui lòng thử lại sau."
+            "campaignPointsSaveFailedSimple": "Không lưu được điểm chỉ số chiến dịch."
         },
         "canvas": {
             "ariaLabel": "565 Zombie Sinh tồn. Di chuyển bằng phím đã cài đặt hoặc điều khiển cảm ứng. Ngắm bằng chuột hoặc cần ngắm. Vũ khí tự bắn theo hướng đã chọn. Nhặt bom rồi nhấn phím bom hoặc nút cảm ứng để dùng. Nhặt tối đa 5 ụ súng, sau đó nhấp chuột phải hoặc chạm đúp vào chỗ trống trong đấu trường để đặt.",
@@ -1545,6 +2049,10 @@
             "ariaLabel": "Tạm dừng trò chơi. Nhấn Esc hoặc P.",
             "title": "Tạm dừng (Esc)",
             "label": "Tạm dừng (Esc)"
+        },
+        "fullscreenButton": {
+            "enter": "Nhập toàn màn hình",
+            "exit": "Thoát toàn màn hình"
         },
         "bosses": {
             "charger": "Kẻ Xung Kích",
@@ -1829,77 +2337,6 @@
                 "name": "Thùng công nghiệp",
                 "description": "Thùng chứa gia cố bằng kim loại bền, có thể rơi vật phẩm."
             }
-        },
-        "fullscreenButton": {
-            "enter": "Nhập toàn màn hình",
-            "exit": "Thoát toàn màn hình"
-        },
-        "siege": {
-            "title": "Công thành",
-            "difficulty": {
-                "easy": "Dễ",
-                "medium": "Trung bình",
-                "difficult": "Khó",
-                "impossible": "Cực khó"
-            },
-            "locked": "Đã khóa",
-            "unlocked": "Đã mở khóa",
-            "levels": "Cấp độ",
-            "level": "Cấp độ {{number}}",
-            "levelNotCleared": "Chưa vượt qua",
-            "back": "Quay lại",
-            "mainMenu": "Menu chính",
-            "troops": "Quân đội",
-            "survivors": "Còn {{count}} quân",
-            "score": "Điểm",
-            "bestScore": "Thành tích cá nhân",
-            "lost": "Thất bại",
-            "won": "Đã hoàn thành cấp độ",
-            "stars": "{{count}} sao",
-            "best": "Tốt nhất: {{count}} quân",
-            "playAgain": "Chơi lại",
-            "continue": "Chọn cấp độ khác",
-            "paused": "Đã tạm dừng",
-            "preparingTitle": "Chuẩn bị chiến trường",
-            "preparingDescription": "Đang tải cảnh quan và công sự phòng thủ cho {{level}}.",
-            "canvasLabel": "Trò chơi công thành: {{level}}. Di chuyển tự do theo mọi hướng.",
-            "loading": "Đang tải các cấp độ công thành…",
-            "loadError": "Không thể tải các cấp độ công thành: {{error}}",
-            "engineError": "Không thể bắt đầu công thành: {{error}}",
-            "retry": "Thử lại",
-            "progressSaveError": "Không thể lưu tiến trình: {{error}}"
-        },
-        "account": {
-            "title": "Tài khoản người chơi",
-            "checking": "Đang kiểm tra tài khoản người chơi…",
-            "signedInAs": "Đã đăng nhập với tên {{username}}.",
-            "recordsTitle": "Thành tích bảng xếp hạng",
-            "rank": "Thứ hạng",
-            "highScore": "Điểm cao nhất",
-            "unranked": "Chưa xếp hạng",
-            "noScore": "Chưa có điểm",
-            "signIn": "Đăng nhập",
-            "signOut": "Đăng xuất",
-            "signingOut": "Đang đăng xuất…",
-            "createAccount": "Tạo tài khoản",
-            "username": "Tên người dùng",
-            "password": "Mật khẩu",
-            "working": "Vui lòng đợi…",
-            "requestFailed": "Không thể hoàn tất yêu cầu tài khoản. Vui lòng thử lại.",
-            "invalidCredentials": "Tên người dùng hoặc mật khẩu không đúng.",
-            "usernameConflict": "Tên người dùng đã được sử dụng. Hãy thử tên khác.",
-            "invalidInput": "Kiểm tra tên người dùng và mật khẩu rồi thử lại.",
-            "tooManyRequests": "Quá nhiều lần thử. Vui lòng đợi một lát rồi thử lại.",
-            "serviceUnavailable": "Dịch vụ tài khoản tạm thời không khả dụng. Vui lòng thử lại sau.",
-            "statusCheckFailed": "Không thể kiểm tra trạng thái tài khoản của bạn. Hãy làm mới trang và thử lại.",
-            "usernameChecking": "Đang kiểm tra tính khả dụng của tên người dùng",
-            "usernameAvailable": "Tên người dùng khả dụng",
-            "usernameUnavailable": "Tên người dùng không khả dụng",
-            "usernameError": "Không thể kiểm tra tính khả dụng của tên người dùng",
-            "usernameTakenHint": "Tên người dùng đã được sử dụng. Hãy thử tên khác.",
-            "showPassword": "Hiện mật khẩu",
-            "hidePassword": "Ẩn mật khẩu",
-            "randomizeAvatar": "Ngẫu nhiên hóa ảnh đại diện"
         }
     },
     "capitalMapTutorial": {
@@ -2065,466 +2502,5 @@
         "spinnerLoading": "Đang tải",
         "carousel": "băng chuyền",
         "slide": "trang chiếu"
-    },
-    "mapTutorial": {
-        "help": {
-            "label": "Trợ giúp bản đồ",
-            "tooltip": "Trợ giúp về các tính năng bản đồ"
-        },
-        "picker": {
-            "title": "Bạn cần trợ giúp gì?",
-            "description": "Chọn một tính năng để xem hướng dẫn nhanh hoặc khám phá toàn bộ bản đồ.",
-            "featuredLabel": "HƯỚNG DẪN ĐẦY ĐỦ",
-            "startTour": "Bắt đầu hướng dẫn",
-            "categories": {
-                "mapBasics": "Cơ bản về bản đồ",
-                "alliances": "Liên minh",
-                "regionManagement": "Quản lý khu vực",
-                "sharingExport": "Chia sẻ và xuất"
-            }
-        },
-        "topics": {
-            "full": {
-                "title": "Khám phá toàn bộ bản đồ",
-                "description": "Tìm hiểu bản đồ và các tính năng chính."
-            },
-            "navigate": {
-                "title": "Di chuyển trên bản đồ",
-                "description": "Tìm hiểu cách di chuyển và thu phóng bản đồ."
-            },
-            "modes": {
-                "title": "So sánh Initial và Final",
-                "description": "Tìm hiểu chế độ xem Initial, Final và Cả hai."
-            },
-            "alliances": {
-                "title": "Xem khu vực liên minh",
-                "description": "Chọn liên minh để xem các khu vực và thông tin tổng quan."
-            },
-            "addAlliance": {
-                "title": "Thêm liên minh",
-                "description": "Tìm hiểu cách thêm liên minh.",
-                "unavailable": "Bạn đã đạt giới hạn liên minh."
-            },
-            "assign": {
-                "title": "Gán khu vực",
-                "description": "Chọn liên minh cho một khu vực trên bản đồ.",
-                "unavailable": "Hãy thêm liên minh trước khi gán khu vực."
-            },
-            "unassigned": {
-                "title": "Tìm khu vực chưa gán",
-                "description": "Dùng thông tin tổng quan theo cấp để tìm khu vực chưa có liên minh."
-            },
-            "manage": {
-                "title": "Quản lý liên minh",
-                "description": "Tìm hiểu cách sửa hoặc xóa liên minh."
-            },
-            "saveShare": {
-                "title": "Lưu, tải xuống hoặc chia sẻ",
-                "description": "Lưu thay đổi, tải PNG hoặc chia sẻ liên kết."
-            },
-            "mapManagement": {
-                "title": "Chuyển đổi hoặc tạo bản đồ",
-                "description": "Chọn bản đồ trong tài khoản hoặc tạo bản đồ khác."
-            },
-            "importAlliances": {
-                "title": "Nhập liên minh",
-                "description": "Sao chép các liên minh đã chọn từ bản đồ khác vào đây.",
-                "unavailable": "Hãy tạo bản đồ khác trước khi nhập liên minh."
-            },
-            "stageSelector": {
-                "title": "Tìm hiểu bộ chọn giai đoạn",
-                "description": "Tìm hiểu nội dung từng giai đoạn và cách so sánh Ban đầu/Cuối cùng."
-            }
-        },
-        "prompt": {
-            "title": "Xem hướng dẫn nhanh?",
-            "body": "Tìm hiểu cách xem bản đồ, gán khu vực cho liên minh và lưu hoặc chia sẻ kế hoạch. Chỉ mất khoảng một phút.",
-            "start": "Bắt đầu hướng dẫn",
-            "skip": "Bỏ qua hướng dẫn"
-        },
-        "controls": {
-            "next": "Tiếp",
-            "back": "Quay lại",
-            "skipTour": "Bỏ qua hướng dẫn",
-            "skipStep": "Bỏ qua bước này",
-            "finish": "Hoàn tất",
-            "progress": "{{current}} / {{total}}",
-            "stepAnnouncement": "Bước {{current}} / {{total}}: {{title}}"
-        },
-        "steps": {
-            "welcome": {
-                "title": "Lập kế hoạch bản đồ liên minh",
-                "body": "Các khu vực và thành phố đã có trên bản đồ. Tìm hiểu cách thêm liên minh, gán khu vực, so sánh Initial và Final, rồi lưu hoặc chia sẻ kế hoạch."
-            },
-            "navigate": {
-                "title": "Di chuyển trên bản đồ",
-                "bodyDesktop": "Kéo vùng trống để di chuyển bản đồ. Dùng con lăn chuột để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng. Di chuột trên bản đồ để xem tọa độ.",
-                "bodyTouch": "Kéo vùng trống để di chuyển bản đồ. Chụm hai ngón tay để thu phóng hoặc đặt mức từ {{min}}% đến {{max}}% bằng điều khiển thu phóng."
-            },
-            "modes": {
-                "title": "Initial, Final hoặc Cả hai",
-                "body": "Initial và Final là hai bộ gán riêng biệt. Chế độ Cả hai hiển thị đồng thời: màu đặc là Final, sọc là Initial. Cả hai chỉ dùng để xem. Khi gán khu vực, hãy chọn bộ cần thay đổi."
-            },
-            "alliances": {
-                "title": "Liên minh",
-                "body": "Chọn liên minh để làm nổi bật khu vực và xem tổng quan theo cấp. Chọn lại để bỏ làm nổi bật. «Chi tiết khác» liệt kê toàn bộ khu vực.",
-                "bodyEmpty": "Liên minh bạn thêm sẽ xuất hiện ở đây. Chọn một liên minh để làm nổi bật khu vực và xem tổng quan theo cấp."
-            },
-            "assign": {
-                "title": "Gán khu vực",
-                "bodyWaiting": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán hoặc bỏ qua bước này để không thay đổi gì.",
-                "bodyNoAlliances": "Một khu vực mẫu đang được làm nổi bật. Chọn khu vực bất kỳ để mở menu gán. Bạn cần có liên minh để gán khu vực. Có thể quay lại bước Thêm liên minh trước.",
-                "bodyPopup": "Ở chế độ Cả hai, trước tiên chọn Initial hoặc Final. Sau đó chọn liên minh hoặc «Chưa gán» để xóa liên kết. Bản đồ sẽ cập nhật theo lựa chọn của bạn."
-            },
-            "unassigned": {
-                "title": "Tìm khu vực chưa gán",
-                "body": "Các hàng này đếm khu vực chưa gán theo cấp. Chọn một cấp để làm nổi bật khu vực, chọn lại để bỏ làm nổi bật. Ở chế độ Cả hai, chỉ tính khu vực chưa gán trong cả hai bộ. Ở chế độ Initial hoặc Final, chỉ tính bộ đang chọn."
-            },
-            "manage": {
-                "title": "Quản lý liên minh",
-                "body": "Bạn có thể thêm tối đa {{max}} liên minh tại đây. Mỗi liên minh cần thẻ ngắn tối đa {{tagMax}} ký tự và một màu. Tên là tùy chọn, tối đa {{nameMax}} ký tự.",
-                "bodyEdit": "Chọn biểu tượng bút chì để sửa liên minh.",
-                "bodyDelete": "Xóa liên minh sẽ gỡ mọi khu vực đã gán cho liên minh đó trong cả Initial và Final."
-            },
-            "addAlliance": {
-                "title": "Thêm liên minh",
-                "body": "Biểu mẫu Thêm liên minh đang mở. Làm theo hướng dẫn, nhập thông tin rồi chọn Lưu hoặc Hủy. Hướng dẫn sẽ không điền hay gửi biểu mẫu thay bạn."
-            },
-            "saveShare": {
-                "title": "Lưu, tải xuống hoặc chia sẻ",
-                "saveGuest": "Thay đổi được tự động lưu trong trình duyệt này. Chọn Lưu để lưu ngay.",
-                "saveOwner": "Thay đổi được lưu vào tài khoản. Chọn Lưu để lưu ngay.",
-                "download": "Chọn Tải xuống để xuất bản đồ thành ảnh PNG.",
-                "downloadViaShare": "Mở Chia sẻ rồi chọn Tải xuống để xuất ảnh PNG.",
-                "shareGuest": "Bạn cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ xem; người khác có thể xem nhưng không chỉnh sửa.",
-                "shareOwner": "Chia sẻ tạo liên kết chỉ xem. Người xem có thể di chuyển và thu phóng bản đồ nhưng không thể chỉnh sửa."
-            },
-            "restartTutorial": {
-                "title": "Xem lại hướng dẫn",
-                "body": "Chọn Trợ giúp ở đầu trang, sau đó chọn hướng dẫn tính năng hoặc xem lại toàn bộ bản đồ."
-            },
-            "mapManagement": {
-                "title": "Bản đồ của bạn",
-                "body": "Dùng bộ chọn bản đồ để chuyển giữa các bản đồ trong tài khoản. Chọn Tạo bản đồ để bắt đầu một bản đồ riêng với các liên minh và phân công riêng."
-            },
-            "importAlliances": {
-                "title": "Nhập liên minh từ bản đồ khác",
-                "body": "Trong danh sách liên minh, chọn Nhập liên minh, chọn bản đồ nguồn rồi chọn liên minh cần sao chép. Liên minh đã có trên bản đồ này sẽ không khả dụng; bạn có thể bỏ chọn trước khi nhập. Liên minh được nhập vẫn giữ thẻ, tên và màu; phân công khu vực sẽ không được sao chép."
-            },
-            "saveChanges": {
-                "title": "Lưu thay đổi",
-                "owner": "Thay đổi được lưu vào tài khoản. Chọn Lưu để lưu ngay.",
-                "guest": "Thay đổi được tự động lưu trong trình duyệt này. Chọn Lưu để lưu ngay."
-            },
-            "downloadMap": {
-                "title": "Tải bản đồ xuống",
-                "body": "Chọn Tải xuống để xuất bản đồ thành ảnh PNG.",
-                "bodyViaShare": "Trên màn hình nhỏ, mở Chia sẻ rồi chọn Tải xuống để xuất ảnh PNG."
-            },
-            "shareMap": {
-                "title": "Chia sẻ bản đồ",
-                "guest": "Cần có tài khoản để chia sẻ liên kết. Liên kết tạo trang chỉ đọc để người khác xem nhưng không chỉnh sửa.",
-                "owner": "Mở Chia sẻ và chọn Sửa URL để tùy chỉnh phần cuối liên kết. Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa. Lưu phần cuối còn khả dụng trước khi sao chép liên kết. Người xem có thể di chuyển và phóng to bản đồ nhưng không thể chỉnh sửa."
-            },
-            "stageList": {
-                "title": "Các giai đoạn trên bản đồ này",
-                "bodyDesktop": "Các tab hiển thị lần lượt những giai đoạn phân công đã lưu. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn tab để xem phân công đã lưu của giai đoạn đó.",
-                "bodyMobile": "Chạm vào tên giai đoạn hiện tại ở đầu bản đồ để mở danh sách. Ban đầu và Cuối cùng là hai giai đoạn đầu cuối; các giai đoạn có tên ở giữa là giai đoạn tùy chỉnh. Chọn giai đoạn để xem phân công đã lưu."
-            },
-            "stageDetails": {
-                "title": "Tên và chi tiết giai đoạn",
-                "bodyDesktop": "Mỗi giai đoạn có dấu kiểu để dễ phân biệt. Nếu giai đoạn được chọn có ngày, khoảng ngày sẽ hiện bên dưới tên. Khi có công cụ chỉnh sửa, biểu tượng bút sửa giai đoạn đã chọn; kéo giai đoạn tùy chỉnh để đổi thứ tự.",
-                "bodyMobile": "Mỗi hàng hiển thị tên và dấu kiểu của giai đoạn; giai đoạn được chọn cũng hiện khoảng ngày nếu đã đặt. Nếu có công cụ chỉnh sửa, dùng bút để sửa và kéo giai đoạn tùy chỉnh để đổi thứ tự."
-            },
-            "stageCompare": {
-                "title": "So sánh Ban đầu và Cuối cùng",
-                "bodyDesktop": "So sánh hiển thị đồng thời phân công Ban đầu và Cuối cùng: sọc biểu thị Ban đầu, màu tô đặc biểu thị Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt So sánh để quay lại giai đoạn đã chọn.",
-                "bodyMobile": "Mở bộ chọn giai đoạn để tìm So sánh. Tính năng hiển thị Ban đầu và Cuối cùng cùng lúc: sọc là Ban đầu, màu tô đặc là Cuối cùng. Không gồm giai đoạn tùy chỉnh. Tắt so sánh để quay lại giai đoạn đã chọn."
-            },
-            "stageAdd": {
-                "title": "Thêm giai đoạn",
-                "bodyDesktop": "Chọn dấu + ở cuối thanh giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và đặt khoảng ngày nếu muốn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ để tạo giai đoạn hoặc Hủy để giữ nguyên bản đồ. Dấu + bị tắt khi đạt 10 giai đoạn hoặc không còn kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu.",
-                "bodyMobile": "Mở danh sách từ tên giai đoạn hiện tại rồi chạm Thêm giai đoạn. Nhập tên riêng (1–16 ký tự), chọn kiểu chưa dùng và khoảng ngày tùy chọn; ngày kết thúc không được trước ngày bắt đầu. Chọn Thêm chế độ hoặc Hủy. Tùy chọn bị tắt khi đạt 10 giai đoạn hoặc hết kiểu trống. Hướng dẫn này không mở hay gửi biểu mẫu."
-            }
-        },
-        "addAllianceGuide": {
-            "label": "Hướng dẫn biểu mẫu liên minh",
-            "progress": "Hướng dẫn biểu mẫu: {{current}} / {{total}}",
-            "back": "Quay lại",
-            "next": "Tiếp",
-            "done": "Xong",
-            "steps": {
-                "tag": {
-                    "title": "Chọn thẻ ngắn",
-                    "body": "Nhập thẻ liên minh. Đây là mục bắt buộc, tối đa {{tagMax}} ký tự."
-                },
-                "name": {
-                    "title": "Thêm tên liên minh",
-                    "body": "Tên liên minh không bắt buộc, tối đa {{nameMax}} ký tự."
-                },
-                "color": {
-                    "title": "Chọn màu",
-                    "body": "Chọn màu để nhận biết liên minh và khu vực trên bản đồ."
-                },
-                "save": {
-                    "title": "Lưu khi đã sẵn sàng",
-                    "body": "Chọn Lưu để thêm liên minh vào bản đồ. Đây là thay đổi thật và hướng dẫn sẽ không lưu thay bạn. Chọn Hủy để đóng biểu mẫu mà không thêm liên minh."
-                }
-            }
-        }
-    },
-    "personalMap": {
-        "accountUsernameHint": "Dùng 3–32 chữ cái, chữ số, dấu gạch dưới hoặc gạch nối.",
-        "accountWelcomeCopy": "Chỉnh sửa và lưu bản đồ trên thiết bị này mà không cần tài khoản. Đăng nhập khi bạn muốn chia sẻ.",
-        "addAlliance": "Thêm liên minh",
-        "addAllianceTitle": "Thêm liên minh",
-        "allianceColor": "Màu liên minh",
-        "allianceDeleteFailed": "Không thể xóa liên minh.",
-        "allianceEditDescription": "Chọn tên liên minh và màu trên bản đồ.",
-        "allianceAddDescription": "Nhập thẻ bắt buộc, chọn màu và thêm tên nếu muốn.",
-        "allianceLimit": "Mỗi bản đồ có tối đa 10 liên minh.",
-        "emptyAlliancePrompt": "Thêm liên minh để bắt đầu.",
-        "playModes": "Phát lần lượt các chế độ",
-        "pauseModePlayback": "Tạm dừng phát",
-        "resumeModePlayback": "Tiếp tục phát",
-        "allianceName": "Tên liên minh",
-        "allianceNameOptional": "Tên liên minh (không bắt buộc)",
-        "allianceSaveFailed": "Không thể lưu liên minh.",
-        "allianceSaveUnavailable": "Không thể thay đổi liên minh.",
-        "allianceTag": "Thẻ liên minh",
-        "alreadySaved": "Bản đồ đã được lưu.",
-        "autoSaveFailed": "Không thể lưu bản đồ. Bạn vẫn có thể thử lưu lại các thay đổi.",
-        "autoSavingMap": "Đang tự động lưu bản đồ…",
-        "checkingAccount": "Đang kiểm tra tài khoản",
-        "chooseColor": "Chọn màu liên minh",
-        "cloudLoadFailed": "Không thể tải bản đồ từ tài khoản. Bản nháp trên thiết bị vẫn còn.",
-        "copyFailed": "Không thể sao chép liên kết chia sẻ. Hãy chọn và sao chép thủ công.",
-        "copyLink": "Sao chép liên kết",
-        "createAccountTitle": "Tạo tài khoản bản đồ",
-        "customColor": "Màu HEX tùy chỉnh",
-        "deleteAllianceConfirm": "Liên minh này được gán cho {{regionCount}} khu vực. Khi xóa, liên minh sẽ được gỡ khỏi các khu vực đó trước rồi mới bị xóa.",
-        "deleteAllianceConfirmTitle": "Xóa {{name}}?",
-        "deleteAllianceUnassignFailed": "Không thể gỡ liên minh khỏi các khu vực. Khắc phục lỗi lưu bản đồ rồi thử lại.",
-        "deleteAllianceWarning": "Xóa liên minh này sẽ gỡ liên minh khỏi bản đồ và bỏ gán các khu vực.",
-        "deleteAllianceWarningTitle": "Khu vực nguy hiểm",
-        "editAlliance": "Sửa {{name}}",
-        "editAllianceTitle": "Sửa liên minh",
-        "mapAccountTitle": "Tài khoản bản đồ",
-        "mapSyncConflictDescription": "Có một bản đồ lưu trên thiết bị này và một bản đồ khác trong tài khoản. Chọn bản đồ tài khoản để bỏ bản đồ trên thiết bị, hoặc dùng bản đồ trên thiết bị thay thế bản đồ tài khoản.",
-        "mapSyncConflictTitle": "Chọn bản đồ muốn giữ",
-        "mapSyncFailedDescription": "Bản đồ trên thiết bị vẫn được lưu. Hãy thử đồng bộ lại.",
-        "mapSyncFailedTitle": "Đồng bộ bản đồ chưa hoàn tất",
-        "mapSyncPending": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và tài khoản trước khi tạo liên kết chia sẻ.",
-        "mapSyncingDescription": "Đang đồng bộ dữ liệu bản đồ. Giữ trang này mở đến khi hoàn tất.",
-        "mapSyncingTitle": "Đang lưu bản đồ trên thiết bị vào tài khoản",
-        "or": "HOẶC",
-        "randomizeColor": "Chọn ngẫu nhiên màu liên minh",
-        "retryMapSync": "Thử đồng bộ lại",
-        "save": "Lưu",
-        "saveUnavailable": "Không thể lưu bản đồ. Các thay đổi vẫn còn trên trang này.",
-        "sessionCheckFailed": "Không thể kiểm tra phiên tài khoản. Hãy thử lại.",
-        "share": "Chia sẻ",
-        "shareFailed": "Không thể cập nhật liên kết chia sẻ. Bản đồ vẫn được lưu trong tài khoản.",
-        "shareLink": "Liên kết chia sẻ bản đồ",
-        "shareTitle": "Chia sẻ bản đồ",
-        "sharedMapNotFoundDescription": "Không thể truy cập liên kết bản đồ này",
-        "sharedMapNotFoundTitle": "Liên kết có thể không hợp lệ, đã hết hạn hoặc bị thu hồi.",
-        "sharedMapTitle": "Bản đồ được chia sẻ",
-        "sharedMapUnavailableCaption": "Không tìm thấy bản đồ tại liên kết này",
-        "sharedMapUnavailableStatus": "Liên kết chia sẻ không khả dụng",
-        "signInTitle": "Đăng nhập vào tài khoản bản đồ",
-        "title": "Bản đồ trò chơi",
-        "validation": {
-            "duplicate_name": "Tên liên minh phải là duy nhất.",
-            "duplicate_tag": "Thẻ liên minh phải là duy nhất.",
-            "invalid_color": "Hãy chọn màu liên minh hợp lệ.",
-            "maximum": "Mỗi bản đồ có tối đa 10 liên minh.",
-            "minimum": "Thêm ít nhất một liên minh.",
-            "required": "Nhập tên cho mọi liên minh.",
-            "required_tag": "Nhập thẻ cho mọi liên minh.",
-            "too_long": "Tên liên minh tối đa 12 ký tự.",
-            "too_long_tag": "Thẻ liên minh tối đa 4 ký tự."
-        },
-        "defaultMapName": "Bản đồ của tôi",
-        "selectMap": "Chọn bản đồ",
-        "noMaps": "Chưa có bản đồ nào",
-        "createMap": "Tạo bản đồ",
-        "createMapTitle": "Tạo bản đồ",
-        "createMapDescription": "Tạo thêm bản đồ trong tài khoản của bạn. Mỗi bản đồ có các liên minh và phân công riêng.",
-        "mapName": "Tên bản đồ",
-        "createMapFailed": "Không thể tạo bản đồ. Vui lòng thử lại.",
-        "mapNotSelected": "Vui lòng chọn bản đồ trước khi lưu thay đổi.",
-        "importAlliances": "Nhập liên minh",
-        "importAlliancesTitle": "Nhập liên minh",
-        "importAlliancesDescription": "Chọn bản đồ, sau đó chọn các liên minh cần nhập.",
-        "importAlliancesSourceMap": "Bản đồ của bạn",
-        "importAlliancesChooseMap": "Chọn bản đồ",
-        "importAlliancesChooseMapHint": "Chọn một bản đồ ở trên để xem các liên minh trong đó.",
-        "importAlliancesLoading": "Đang tải liên minh…",
-        "importAlliancesLoadFailed": "Không thể tải liên minh từ bản đồ đó.",
-        "importAlliancesNoSourceMaps": "Không có bản đồ nào khác để nhập.",
-        "importAlliancesEmpty": "Bản đồ này không có liên minh nào.",
-        "importAlliancesListLabel": "Các liên minh cần nhập",
-        "importAlliancesCapacity": "Bạn có thể thêm tối đa {{count}} liên minh vào bản đồ này.",
-        "importAlliancesAlreadyExists": "Đã có trên bản đồ này",
-        "importAlliancesButton": "Nhập mục đã chọn ({{count}})",
-        "importAlliancesSuccess": "Đã nhập xong: thêm {{count}} {{unit}} vào bản đồ này.",
-        "importAlliancesFailed": "Không thể nhập liên minh.",
-        "importAlliancesPartialFailed": "Đã nhập {{imported}}/{{total}} liên minh. Không thể thêm số còn lại: {{error}}",
-        "mapSyncDeviceHeading": "Bản đồ trên thiết bị này",
-        "mapSyncDeviceBadge": "Thiết bị này",
-        "mapSyncDeviceTitle": "Bản đồ đã lưu trên thiết bị",
-        "mapSyncDeviceDescription": "Các thay đổi được lưu trong trình duyệt/thiết bị này.",
-        "mapSyncDeviceConsequence": "Giữ phiên bản này sẽ ghi đè bản đồ đã lưu trong tài khoản.",
-        "mapSyncKeepDevice": "Giữ bản đồ trên thiết bị này",
-        "mapSyncAccountHeading": "Bản đồ trong tài khoản",
-        "mapSyncAccountBadge": "Đã lưu trên đám mây",
-        "mapSyncAccountTitle": "Bản đồ đã lưu trong tài khoản",
-        "mapSyncAccountDescription": "Có thể dùng trên mọi thiết bị của bạn.",
-        "mapSyncAccountConsequence": "Giữ phiên bản này sẽ xóa bản đồ đã lưu trên thiết bị.",
-        "mapSyncKeepAccount": "Giữ bản đồ trong tài khoản",
-        "mapSyncDiscardWarning": "Phiên bản không được giữ sẽ bị xóa vĩnh viễn.",
-        "mapSyncBeforeCreate": "Hãy xử lý đồng bộ giữa bản đồ trên thiết bị và trong tài khoản trước khi tạo bản đồ khác.",
-        "shareLinkExplanation": "Bất kỳ ai có liên kết này đều có thể xem bản đồ của bạn.",
-        "sharePasswordPrompt": "Bạn có muốn thêm mật khẩu không?",
-        "sharePasswordYes": "Có",
-        "sharePasswordNo": "Không",
-        "sharePasswordLabel": "Mật khẩu bản đồ",
-        "sharePasswordPlaceholder": "Nhập mật khẩu",
-        "sharePasswordRequirements": "Dùng từ 4–32 ký tự.",
-        "sharePasswordSave": "Đặt mật khẩu",
-        "sharePasswordSet": "Đã đặt mật khẩu",
-        "sharePasswordNotSet": "Chưa đặt mật khẩu",
-        "sharePasswordSaveFailed": "Không thể lưu mật khẩu bản đồ. Vui lòng thử lại.",
-        "sharePasswordRemoveFailed": "Không thể xóa mật khẩu bản đồ. Vui lòng thử lại.",
-        "sharePasswordAdd": "Thêm mật khẩu",
-        "sharePasswordChange": "Đổi mật khẩu",
-        "sharePasswordCancel": "Hủy đổi mật khẩu",
-        "sharePasswordUpdate": "Cập nhật mật khẩu",
-        "sharePasswordRemove": "Xóa mật khẩu",
-        "sharePasswordRemoveTitle": "Xóa bảo vệ bằng mật khẩu?",
-        "sharePasswordRemoveDescription": "Bất kỳ ai có liên kết chia sẻ đều có thể xem bản đồ này mà không cần nhập mật khẩu.",
-        "sharePasswordRemoveConfirm": "Xóa mật khẩu",
-        "editShareUrl": "SỬA URL",
-        "cancelShareUrlEdit": "QUAY LẠI LIÊN KẾT",
-        "confirmShareUrl": "Lưu URL chia sẻ",
-        "shareSlugChecking": "Đang kiểm tra tính khả dụng…",
-        "shareSlugTaken": "URL này đã được dùng. Hãy thử URL khác.",
-        "shareSlugInvalid": "Dùng 3–30 chữ thường hoặc số; dấu gạch nối đơn chỉ được ở giữa.",
-        "shareSlugNetworkError": "Không thể kiểm tra tính khả dụng. Hãy kiểm tra kết nối rồi thử lại.",
-        "shareSlugSaveError": "Không thể lưu URL này. Vui lòng thử lại.",
-        "sharedMapPasswordTitle": "Bản đồ này được bảo vệ bằng mật khẩu",
-        "sharedMapPasswordDescription": "Nhập mật khẩu do chủ bản đồ cung cấp để xem bản đồ này.",
-        "sharedMapUnlock": "Mở khóa bản đồ",
-        "sharedMapPasswordIncorrect": "Mật khẩu không đúng. Hãy thử lại.",
-        "sharedMapUnlockFailed": "Không thể mở khóa bản đồ. Vui lòng thử lại.",
-        "accountSettings": "Cài đặt tài khoản",
-        "signedIn": "Đã đăng nhập",
-        "changeAvatar": "Đổi ảnh đại diện",
-        "avatarChangeHelper": "Thử các lựa chọn đến khi tìm được ảnh ưng ý. Thay đổi chỉ có hiệu lực sau khi lưu.",
-        "accountAvatar": "Ảnh đại diện hồ sơ",
-        "saveAvatar": "Lưu ảnh đại diện",
-        "avatarSaved": "Đã cập nhật ảnh đại diện.",
-        "changePassword": "Đổi mật khẩu",
-        "changePasswordDescription": "Nhập mật khẩu hiện tại để xác nhận danh tính. Bạn vẫn sẽ đăng nhập.",
-        "currentPassword": "Mật khẩu hiện tại",
-        "currentPasswordRequired": "Nhập mật khẩu hiện tại.",
-        "newPassword": "Mật khẩu mới",
-        "newPasswordHint": "Ít nhất 8 ký tự",
-        "newPasswordLengthError": "Dùng từ 8 đến 128 ký tự.",
-        "confirmNewPassword": "Xác nhận mật khẩu mới",
-        "confirmPasswordRequired": "Xác nhận mật khẩu mới.",
-        "updatePassword": "Cập nhật mật khẩu",
-        "currentPasswordIncorrect": "Mật khẩu hiện tại không đúng.",
-        "passwordsDoNotMatch": "Mật khẩu mới không khớp.",
-        "passwordChanged": "Đã cập nhật mật khẩu.",
-        "staySignedIn": "Duy trì đăng nhập",
-        "signOutDescription": "Bạn cần đăng nhập lại để chỉnh sửa bản đồ.",
-        "modeManager": {
-            "editorDescription": "Chọn tên, kiểu hiển thị và khoảng ngày tùy chọn.",
-            "availablePatterns": "Các kiểu biểu thị bản đồ hiện có",
-            "previousPatterns": "Cuộn đến kiểu trước",
-            "nextPatterns": "Cuộn đến kiểu tiếp theo",
-            "dateRange": "{{start}} đến {{end}}",
-            "dateRangePicker": "Khoảng ngày (không bắt buộc)",
-            "chooseDateRange": "Chọn ngày",
-            "clearDateRange": "Xóa khoảng ngày",
-            "addMode": "Thêm chế độ",
-            "editMode": "Sửa giai đoạn",
-            "name": "Tên chế độ",
-            "nameHint": "Dùng từ 1 đến 16 ký tự.",
-            "nameLengthError": "Tên chế độ phải có từ 1 đến 16 ký tự.",
-            "duplicateNameError": "Mỗi chế độ bản đồ phải có tên riêng.",
-            "reservedNameError": "Both và Compare là tên dành riêng.",
-            "duplicatePatternError": "Mỗi chế độ bản đồ phải dùng kiểu khác nhau.",
-            "dateRangeError": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.",
-            "pattern": "Kiểu biểu thị",
-            "patternOption": "{{name}} (Kiểu {{number}})",
-            "patternNames": {
-                "pattern-01": "Tô đặc",
-                "pattern-02": "Đường chéo",
-                "pattern-03": "Đường ngang",
-                "pattern-04": "Đường dọc",
-                "pattern-05": "Đường đan chéo",
-                "pattern-06": "Chấm",
-                "pattern-07": "Đường chéo ngược",
-                "pattern-08": "Bàn cờ",
-                "pattern-09": "Đường ngang nét đứt",
-                "pattern-10": "Đường dọc nét đứt"
-            },
-            "saveMode": "Lưu chế độ",
-            "saveFailed": "Không thể lưu chế độ bản đồ.",
-            "deleteWarningTitle": "Khu vực nguy hiểm",
-            "deleteWarning": "Xóa giai đoạn này sẽ gỡ khỏi bản đồ và xóa các phân công của giai đoạn.",
-            "deleteConfirmTitle": "Xóa {{name}}?",
-            "deleteConfirm": "Giai đoạn này có {{count}} phân công. Xóa sẽ gỡ giai đoạn và các phân công đó.",
-            "deleteFailed": "Không thể xóa giai đoạn bản đồ.",
-            "orderFailed": "Không thể lưu thứ tự chế độ bản đồ.",
-            "deleting": "Đang xóa…",
-            "actionUnavailable": "Không thể thay đổi chế độ bản đồ.",
-            "unsavedAssignmentsError": "Hãy lưu các phân công đang chờ của chế độ này trước khi xóa.",
-            "modeUnavailable": "Giai đoạn bản đồ đã chọn không còn khả dụng."
-        },
-        "stageControl": {
-            "mapStages": "Các giai đoạn bản đồ",
-            "compare": "So sánh",
-            "compareLegend": "Chú giải so sánh",
-            "includedInCompare": "Có trong phần so sánh.",
-            "initialPattern": "Kiểu giai đoạn Ban đầu",
-            "finalPattern": "Kiểu giai đoạn Cuối cùng",
-            "editStage": "Sửa giai đoạn",
-            "dragToReorder": "Kéo {{name}} để sắp xếp lại",
-            "addStage": "Thêm giai đoạn",
-            "noPatterns": "Không có kiểu nào khả dụng.",
-            "limitReached": "Bạn đã đạt giới hạn 10 giai đoạn.",
-            "reorderComplete": "Đã cập nhật thứ tự giai đoạn.",
-            "reorderAnnouncement": "Đã chuyển {{name}} đến vị trí {{position}} trên tổng {{count}}.",
-            "reorderFailed": "Không thể lưu thứ tự giai đoạn.",
-            "deleteAssignments": "Xóa {{name}}? {{count}} phân công của giai đoạn sẽ bị xóa vĩnh viễn.",
-            "delete": "Xóa giai đoạn",
-            "deleted": "Đã xóa {{name}}.",
-            "undo": "Hoàn tác",
-            "deleteFailed": "Không thể xóa giai đoạn."
-        },
-        "mapLookupTitle": "Tìm bản đồ được chia sẻ",
-        "mapLookupDescription": "Nhập ID bản đồ, ID chia sẻ hoặc slug để xem bản đồ được chia sẻ.",
-        "mapLookupLabel": "ID bản đồ, ID chia sẻ hoặc slug",
-        "mapLookupPlaceholder": "Nhập tham chiếu bản đồ",
-        "mapLookupSubmit": "Xem bản đồ",
-        "deleteMap": "Xóa bản đồ",
-        "deleteMapConfirmTitle": "Xóa {{name}}?",
-        "deleteMapConfirmDescription": "Thao tác này sẽ xóa vĩnh viễn bản đồ và mọi phân công của nó. Không thể hoàn tác.",
-        "deleteMapFailed": "Không thể xóa bản đồ. Vui lòng thử lại.",
-        "renameMap": "Đổi tên bản đồ",
-        "renameMapFailed": "Không thể đổi tên bản đồ. Vui lòng thử lại.",
-        "resetAssignments": "Xóa phân công",
-        "resetAssignmentsTitle": "Xóa mọi phân công?",
-        "resetAssignmentsDescription": "Thao tác này sẽ xóa mọi phân công khu vực khỏi bản đồ. Cài đặt liên minh và bố cục bản đồ vẫn được giữ nguyên.",
-        "mapTransfer": "Chuyển bản đồ",
-        "importMap": "Nhập tệp bản đồ",
-        "exportMap": "Xuất tệp bản đồ",
-        "signInRequiredToShare": "Đăng nhập để chia sẻ bản đồ này.",
-        "mapExportSuccess": "Xuất bản đồ thành công.",
-        "mapImportSuccess": "Nhập bản đồ thành công."
     }
 }
