@@ -82,6 +82,7 @@ import {
 import {
   getAllianceGroupBoundarySegments,
   getAllianceGroupLabelCenter,
+  getConcentricRegionBand,
   getRegionAdjacencies,
   groupAdjacentAllianceRegions,
 } from '@/lib/mapRegionLabels';
@@ -457,6 +458,7 @@ function drawStructureLabel(
   position: 'bottom' | 'top' | 'top-left',
   visualScale = 1,
   gap = 11,
+  fixedPoint?: Point,
 ): void {
   ctx.save();
   ctx.font = `700 ${fontSize / viewScale}px Inter, Arial, sans-serif`;
@@ -474,9 +476,30 @@ function drawStructureLabel(
   const labelY = position === 'bottom'
     ? city.y + halfHeight + gap / viewScale
     : city.y - halfHeight - topLabelOffset / viewScale;
-  ctx.strokeText(label, labelX, labelY);
+  const textX = fixedPoint?.x ?? labelX;
+  const textY = fixedPoint?.y ?? labelY;
+  if (fixedPoint) {
+    const paddingX = 7 / viewScale;
+    const paddingY = 4 / viewScale;
+    const textWidth = ctx.measureText(label).width;
+    const textHeight = fontSize / viewScale * 1.25;
+    ctx.beginPath();
+    ctx.roundRect(
+      textX - textWidth / 2 - paddingX,
+      textY - textHeight / 2 - paddingY,
+      textWidth + paddingX * 2,
+      textHeight + paddingY * 2,
+      5 / viewScale,
+    );
+    ctx.fillStyle = 'rgba(12, 23, 36, 0.92)';
+    ctx.fill();
+    ctx.strokeStyle = '#263747';
+    ctx.lineWidth = 1.5 / viewScale;
+    ctx.stroke();
+  }
+  ctx.strokeText(label, textX, textY);
   ctx.fillStyle = '#ffffff';
-  ctx.fillText(label, labelX, labelY);
+  ctx.fillText(label, textX, textY);
   ctx.restore();
 }
 
@@ -721,9 +744,13 @@ export interface InteractiveMapEditorProps {
   showRegionAllianceLabels?: boolean;
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
+  showSelectedCityCoordinates?: boolean;
+  showAssignmentPopupCoordinates?: boolean;
   showMapModes?: boolean;
   assignmentPopupGap?: number;
   allowMultiRegionAssignment?: boolean;
+  separateAllianceGroupsByRegionBand?: boolean;
+  fixedOuterRegionPatternId?: PersonalMapModePatternId;
   mapStageActions?: ReactNode;
   showUnassignedCities?: boolean;
   availablePersonalMaps?: PersonalMapSummary[];
@@ -787,9 +814,13 @@ export function InteractiveMapEditor({
   showRegionAllianceLabels = false,
   showAllianceOverlays = true,
   showCursorCoordinates = true,
+  showSelectedCityCoordinates = true,
+  showAssignmentPopupCoordinates = true,
   showMapModes = true,
   assignmentPopupGap = 12,
   allowMultiRegionAssignment = true,
+  separateAllianceGroupsByRegionBand = false,
+  fixedOuterRegionPatternId,
   mapStageActions,
   showUnassignedCities = true,
   availablePersonalMaps = [],
@@ -1412,12 +1443,12 @@ export function InteractiveMapEditor({
       : [...structureTargets].reverse().find((target) =>
         isPointInStructureTarget(point, target));
     if (structureTarget) return { id: structureTarget.region.id };
-    const region = [...data.regions].reverse().find((item) =>
+    const region = [...assignmentRegions].reverse().find((item) =>
       item.id !== unassignableCentralRegionId &&
       item.visible !== false &&
       pointInPolygon(point, item.points));
     return region ? { id: region.id } : null;
-  }, [data.regions, structureTargets, unassignableCentralRegionId]);
+  }, [assignmentRegions, structureTargets, unassignableCentralRegionId]);
   const initialPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'initial');
   const finalPersonalMode = personalMap?.modes.find(({ kind }) => kind === 'final');
   const initialStagePatternId = showAssignmentPatterns
@@ -1428,6 +1459,16 @@ export function InteractiveMapEditor({
     ? stageModes.find(({ kind }) => kind === 'final')?.patternId
       ?? DEFAULT_FINAL_PERSONAL_MAP_MODE_PATTERN
     : undefined;
+  const getRegionAssignmentPatternId = (
+    regionId: string,
+    patternId: PersonalMapModePatternId | undefined,
+  ): PersonalMapModePatternId | undefined =>
+    fixedOuterRegionPatternId &&
+    getConcentricRegionBand(regionId) === 'outer'
+      ? fixedOuterRegionPatternId
+      : showAssignmentPatterns
+        ? patternId
+        : undefined;
   const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedModeId);
   const selectedStageMode = stageModes.find(({ id }) => id === selectedModeId);
   const mapMode: MapViewMode = compare
@@ -1461,8 +1502,13 @@ export function InteractiveMapEditor({
     [assignmentRegions],
   );
   const capitalMapAllianceGroups = useMemo(
-    () => groupAdjacentAllianceRegions(assignmentRegions, capitalMapRegionAdjacencies, activeAssignmentSet),
-    [activeAssignmentSet, assignmentRegions, capitalMapRegionAdjacencies],
+    () => groupAdjacentAllianceRegions(
+      assignmentRegions,
+      capitalMapRegionAdjacencies,
+      activeAssignmentSet,
+      separateAllianceGroupsByRegionBand,
+    ),
+    [activeAssignmentSet, assignmentRegions, capitalMapRegionAdjacencies, separateAllianceGroupsByRegionBand],
   );
   const capitalMapAllianceGroupBoundaries = useMemo(
     () => capitalMapAllianceGroups.map((group) => ({
@@ -1621,6 +1667,23 @@ export function InteractiveMapEditor({
     };
     for (const region of data.regions) {
       if (region.visible === false) continue;
+      if (volcanoStructureTargets.length > 0 && region.points.length >= 3) {
+        ctx.save();
+        ctx.beginPath();
+        region.points.forEach((point, index) =>
+          index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y));
+        ctx.closePath();
+        ctx.fillStyle = '#101923';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.25 / view.scale;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    for (const region of assignmentRegions) {
+      if (region.visible === false) continue;
+      if (region.points.length < 3) continue;
       if (region.id === unassignableCentralRegionId) {
         ctx.save();
         ctx.beginPath();
@@ -1677,7 +1740,7 @@ export function InteractiveMapEditor({
               view.scale,
               stageTransition.fromIsInitialStage,
               undefined,
-              showAssignmentPatterns ? stageTransition.fromPatternId : undefined,
+              getRegionAssignmentPatternId(region.id, stageTransition.fromPatternId),
               1 - easedStageTransitionProgress,
             );
           }
@@ -1690,7 +1753,7 @@ export function InteractiveMapEditor({
               view.scale,
               false,
               finalAssignmentAnimation,
-              finalStagePatternId,
+              getRegionAssignmentPatternId(region.id, finalStagePatternId),
               easedStageTransitionProgress,
             );
           }
@@ -1703,7 +1766,7 @@ export function InteractiveMapEditor({
               view.scale,
               true,
               initialAssignmentAnimation,
-              initialStagePatternId,
+              getRegionAssignmentPatternId(region.id, initialStagePatternId),
               easedStageTransitionProgress,
             );
           }
@@ -1717,7 +1780,7 @@ export function InteractiveMapEditor({
               view.scale,
               false,
               finalAssignmentAnimation,
-              finalStagePatternId,
+              getRegionAssignmentPatternId(region.id, finalStagePatternId),
             );
           } else if (!initialAllianceTags.length) {
             ctx.fillStyle = '#6f829020';
@@ -1732,7 +1795,7 @@ export function InteractiveMapEditor({
               view.scale,
               false,
               finalAssignmentAnimation,
-              finalStagePatternId,
+              getRegionAssignmentPatternId(region.id, finalStagePatternId),
             );
           }
           if (initialAllianceTags.length || initialAssignmentAnimation?.kind === 'removal') {
@@ -1744,7 +1807,7 @@ export function InteractiveMapEditor({
               view.scale,
               true,
               initialAssignmentAnimation,
-              initialStagePatternId,
+              getRegionAssignmentPatternId(region.id, initialStagePatternId),
             );
           }
         }
@@ -1806,7 +1869,7 @@ export function InteractiveMapEditor({
               view.scale,
               stageTransition.fromIsInitialStage,
               undefined,
-              showAssignmentPatterns ? stageTransition.fromPatternId : undefined,
+              getRegionAssignmentPatternId(region.id, stageTransition.fromPatternId),
               1 - easedStageTransitionProgress,
             );
           }
@@ -1820,7 +1883,10 @@ export function InteractiveMapEditor({
               view.scale,
               selectedStageMode?.kind === 'initial',
               assignmentAnimation,
-              showAssignmentPatterns && isPersonalMap ? selectedPersonalMode?.patternId : undefined,
+              getRegionAssignmentPatternId(
+                region.id,
+                showAssignmentPatterns && isPersonalMap ? selectedPersonalMode?.patternId : undefined,
+              ),
               easedStageTransitionProgress,
             );
           }
@@ -1887,13 +1953,18 @@ export function InteractiveMapEditor({
         }
       }
       if (
-        showAssignmentPatterns
+        (showAssignmentPatterns || fixedOuterRegionPatternId)
         && !isBothView
         && !isStageTransitionActive
-        && selectedPersonalMode
         && allianceTags.length
       ) {
-        drawRegionPattern(ctx, region.points, selectedPersonalMode.patternId, view.scale);
+        const regionPatternId = getRegionAssignmentPatternId(
+          region.id,
+          selectedPersonalMode?.patternId,
+        );
+        if (regionPatternId) {
+          drawRegionPattern(ctx, region.points, regionPatternId, view.scale);
+        }
       }
       if (tutorialRegionId === region.id) {
         ctx.save();
@@ -2017,6 +2088,7 @@ export function InteractiveMapEditor({
         labelPosition,
         target.hitScale ?? 1,
         target.hitScale ? 3 : 11,
+        target.labelPoint,
       );
     }
 
@@ -3371,6 +3443,7 @@ export function InteractiveMapEditor({
               initialAllianceName={getAssignmentDisplayName(initialSelectedAllianceTag)}
               finalAllianceName={getAssignmentDisplayName(finalSelectedAllianceTag)}
               currentAllianceName={currentAllianceName}
+              showCityCoordinates={showSelectedCityCoordinates}
               onClose={() => setSelection(null)}
             />
           )}
@@ -3426,6 +3499,7 @@ export function InteractiveMapEditor({
               isPinned={assignmentPopup.pinned}
               region={popupRegion}
               regionLabel={`${popupRegion.level !== undefined ? `${popupRegion.level} ` : ''}${regionDisplayName(popupRegion.name, t)}`}
+              showCoordinates={showAssignmentPopupCoordinates}
               selectedRegionCount={selectedRegionIds.length}
               allianceTags={popupRegionAlliance}
               isUnassigned={areAllSelectedUnassigned(activeAssignmentSet)}

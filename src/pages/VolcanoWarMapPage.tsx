@@ -13,16 +13,18 @@ const volcanoStructureAssignments: Array<{
   type: VolcanoStructureType;
   regionId: string;
   diameter: number;
+  labelPoint: { x: number; y: number };
 }> = [
-  { id: 'volcano', name: 'Blackridge Volcano', type: 'volcano', regionId: 'region-001', diameter: 170 },
-  { id: 'energy', name: 'Energy Tower', type: 'energy-tower', regionId: 'region-002', diameter: 110 },
-  { id: 'furnace', name: 'Lava Furnace', type: 'lava-furnace', regionId: 'region-004', diameter: 110 },
+  { id: 'volcano', name: 'Blackridge Volcano', type: 'volcano', regionId: 'region-001', diameter: 125, labelPoint: { x: 550, y: 460 } },
+  { id: 'energy', name: 'Energy Tower', type: 'energy-tower', regionId: 'region-002', diameter: 82, labelPoint: { x: 394, y: 300 } },
+  { id: 'furnace', name: 'Lava Furnace', type: 'lava-furnace', regionId: 'region-004', diameter: 82, labelPoint: { x: 789, y: 500 } },
   {
     id: 'radiation',
     name: 'Radiation Warehouse',
     type: 'radiation-warehouse',
     regionId: 'region-003',
-    diameter: 110,
+    diameter: 82,
+    labelPoint: { x: 330, y: 590 },
   },
   ...Array.from({ length: 6 }, (_, index) => {
     const regionNumber = index + 5;
@@ -32,6 +34,17 @@ const volcanoStructureAssignments: Array<{
       type: 'lava-pool' as const,
       regionId: `region-${String(regionNumber).padStart(3, '0')}`,
       diameter: 90,
+      labelPoint: regionNumber === 5
+        ? { x: 547, y: 170 }
+        : regionNumber === 6
+          ? { x: 206, y: 305 }
+          : regionNumber === 7
+            ? { x: 206, y: 610 }
+            : regionNumber === 8
+              ? { x: 547, y: 720 }
+              : regionNumber === 9
+                ? { x: 889, y: 610 }
+                : { x: 889, y: 305 },
     };
   }),
 ];
@@ -61,6 +74,7 @@ export const volcanoWarMapDefinition = fitMapCanvasToContent(parseMapData({
       width: structure.diameter,
       height: structure.diameter,
       regionId: structure.regionId,
+      labelPoint: structure.labelPoint,
     };
   }),
 }, 'generic'));
@@ -77,8 +91,10 @@ export function VolcanoWarMapPage() {
       showRegionAllianceLabels
       showAllianceOverlays={false}
       showCursorCoordinates={false}
+      showSelectedCityCoordinates={false}
+      showAssignmentPopupCoordinates={false}
       assignmentPopupGap={100}
-      allowMultiRegionAssignment={false}
+      allowMultiRegionAssignment
       showResetAssignments
       showImageDownload
       includeImageLegend={false}

@@ -13,6 +13,7 @@ import type {
   PersonalMapAlliance,
   PersonalMapData,
   PersonalMapMode,
+  PersonalMapModePatternId,
   PersonalMapSummary,
 } from '@/lib/personalMapApi';
 import {
@@ -50,8 +51,12 @@ interface OfflineMapEditorPageProps {
   showRegionAllianceLabels?: boolean;
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
+  showSelectedCityCoordinates?: boolean;
+  showAssignmentPopupCoordinates?: boolean;
   assignmentPopupGap?: number;
   allowMultiRegionAssignment?: boolean;
+  separateAllianceGroupsByRegionBand?: boolean;
+  fixedOuterRegionPatternId?: PersonalMapModePatternId;
   showResetAssignments?: boolean;
   showImageDownload?: boolean;
   includeImageLegend?: boolean;
@@ -162,8 +167,12 @@ export function OfflineMapEditorPage({
   showRegionAllianceLabels = false,
   showAllianceOverlays = true,
   showCursorCoordinates = true,
+  showSelectedCityCoordinates = true,
+  showAssignmentPopupCoordinates = true,
   assignmentPopupGap = 12,
   allowMultiRegionAssignment = true,
+  separateAllianceGroupsByRegionBand,
+  fixedOuterRegionPatternId,
   showResetAssignments = false,
   showImageDownload = false,
   includeImageLegend = true,
@@ -615,8 +624,20 @@ export function OfflineMapEditorPage({
         showRegionAllianceLabels={showRegionAllianceLabels}
         showAllianceOverlays={showAllianceOverlays}
         showCursorCoordinates={showCursorCoordinates}
+        showSelectedCityCoordinates={showSelectedCityCoordinates}
+        showAssignmentPopupCoordinates={showAssignmentPopupCoordinates}
         assignmentPopupGap={assignmentPopupGap}
         allowMultiRegionAssignment={allowMultiRegionAssignment}
+        separateAllianceGroupsByRegionBand={
+          separateAllianceGroupsByRegionBand
+          ?? mapKey === 'state565.offlineMap.capitalWar.svs.defence.v1'
+        }
+        fixedOuterRegionPatternId={
+          fixedOuterRegionPatternId
+          ?? (mapKey === 'state565.offlineMap.capitalWar.svs.defence.v1'
+            ? 'pattern-06'
+            : undefined)
+        }
         localOnly
         localDraftDirty={localDraftDirty}
         showMapModes={false}

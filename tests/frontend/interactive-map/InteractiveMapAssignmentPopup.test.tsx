@@ -43,6 +43,7 @@ describe('interactive map alliance assignment popup', () => {
             allianceId: null,
           }}
           regionLabel="Region 1"
+          showCoordinates={false}
           selectedRegionCount={1}
           allianceTags={['NOVA']}
           isUnassigned={false}
@@ -69,6 +70,7 @@ describe('interactive map alliance assignment popup', () => {
       );
     });
 
+    expect(container.querySelector('.map-assignment-popup-header strong')?.textContent).toBe('Region 1');
     const buttons = container.querySelectorAll<HTMLButtonElement>('.map-assignment-options button');
     expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
     expect(buttons[1].getAttribute('aria-pressed')).toBe('true');

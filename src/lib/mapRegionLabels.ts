@@ -12,6 +12,18 @@ export interface RegionAllianceLabelGroup {
   center: Point;
 }
 
+export type ConcentricRegionBand = 'central' | 'middle' | 'outer';
+
+export function getConcentricRegionBand(regionId: string): ConcentricRegionBand | null {
+  const match = /^region-(\d+)$/.exec(regionId);
+  if (!match) return null;
+  const regionNumber = Number(match[1]);
+  if (regionNumber >= 38) return 'outer';
+  if (regionNumber === 37) return 'central';
+  if (regionNumber >= 1 && regionNumber <= 36) return 'middle';
+  return null;
+}
+
 const GEOMETRY_TOLERANCE = 0.1;
 
 function getSharedSegment(
@@ -333,10 +345,13 @@ export function groupAdjacentAllianceRegions(
   regions: Region[],
   adjacencies: RegionAdjacency[],
   allianceTagsByRegion: ReadonlyMap<string, readonly string[]>,
+  separateConcentricRegionBands = false,
 ): RegionAllianceLabelGroup[] {
   const regionsById = new Map(regions.map((region) => [region.id, region]));
   const tagsBySignature = new Map<string, string[]>();
   const neighborsByRegion = new Map<string, Set<string>>();
+  const getRegionBand = (regionId: string): ConcentricRegionBand | null =>
+    separateConcentricRegionBands ? getConcentricRegionBand(regionId) : null;
 
   for (const [regionId, tags] of allianceTagsByRegion) {
     if (!tags.length) continue;
@@ -346,6 +361,10 @@ export function groupAdjacentAllianceRegions(
 
   for (const adjacency of adjacencies) {
     if (!tagsBySignature.has(adjacency.firstRegionId) || !tagsBySignature.has(adjacency.secondRegionId)) continue;
+    if (
+      separateConcentricRegionBands &&
+      getRegionBand(adjacency.firstRegionId) !== getRegionBand(adjacency.secondRegionId)
+    ) continue;
     for (const [regionId, neighborId] of [
       [adjacency.firstRegionId, adjacency.secondRegionId],
       [adjacency.secondRegionId, adjacency.firstRegionId],

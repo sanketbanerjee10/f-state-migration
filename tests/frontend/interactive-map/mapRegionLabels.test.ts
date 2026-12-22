@@ -3,6 +3,7 @@ import type { Region } from '../../../src/lib/interactiveMapData';
 import {
   getAllianceGroupLabelCenter,
   getAllianceGroupBoundarySegments,
+  getConcentricRegionBand,
   getMostInteriorPoint,
   getRegionAdjacencies,
   groupAdjacentAllianceRegions,
@@ -23,6 +24,13 @@ function rectangleRegion(id: string, left: number, right: number): Region {
 }
 
 describe('adjacent alliance region labels', () => {
+  it('identifies the defence map concentric region bands', () => {
+    expect(getConcentricRegionBand('region-037')).toBe('central');
+    expect(getConcentricRegionBand('region-036')).toBe('middle');
+    expect(getConcentricRegionBand('region-038')).toBe('outer');
+    expect(getConcentricRegionBand('region-073')).toBe('outer');
+  });
+
   it('moves an interior point away from polygon borders', () => {
     const points = [
       { x: 0, y: 0 },
@@ -153,6 +161,27 @@ describe('adjacent alliance region labels', () => {
     expect(groups.map(({ regionIds, allianceTags }) => ({ regionIds, allianceTags }))).toEqual([
       { regionIds: ['west'], allianceTags: ['ALLY-A'] },
       { regionIds: ['east'], allianceTags: ['ALLY-B'] },
+    ]);
+  });
+
+  it('keeps same-alliance regions in separate concentric bands as separate labels', () => {
+    const regions = [
+      rectangleRegion('region-036', 0, 10),
+      rectangleRegion('region-038', 10, 20),
+    ];
+    const groups = groupAdjacentAllianceRegions(
+      regions,
+      getRegionAdjacencies(regions),
+      new Map([
+        ['region-036', ['ALLY']],
+        ['region-038', ['ALLY']],
+      ]),
+      true,
+    );
+
+    expect(groups.map(({ regionIds }) => regionIds)).toEqual([
+      ['region-036'],
+      ['region-038'],
     ]);
   });
 

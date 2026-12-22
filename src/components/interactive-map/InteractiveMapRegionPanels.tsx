@@ -11,6 +11,7 @@ interface SelectedRegionPanelProps {
   initialAllianceName: string;
   finalAllianceName: string;
   currentAllianceName: string;
+  showCityCoordinates?: boolean;
   onClose: () => void;
 }
 
@@ -22,6 +23,7 @@ export function SelectedRegionPanel({
   initialAllianceName,
   finalAllianceName,
   currentAllianceName,
+  showCityCoordinates = true,
   onClose,
 }: SelectedRegionPanelProps) {
   const { t } = useTranslation();
@@ -43,7 +45,7 @@ export function SelectedRegionPanel({
           <X size={14} />
         </button>
       </div>
-      {city && (
+      {showCityCoordinates && city && (
         <p data-testid="map-selected-city-coordinates">
           {t('pages.leadership.map.coordinates', {
             x: city.x.toFixed(1),

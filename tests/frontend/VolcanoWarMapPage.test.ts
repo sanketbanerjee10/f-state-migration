@@ -23,7 +23,7 @@ function containsPoint(point: { x: number; y: number }, polygon: Array<{ x: numb
 }
 
 describe('Volcano War map definition', () => {
-  it('keeps regions assignable and exposes separate structure assignments', () => {
+  it('uses 16 assignable sectors around each structure and exposes separate structure assignments', () => {
     expect(volcanoWarMapDefinition.mapWidth).toBeLessThan(volcanoWarSourceMap.mapWidth);
     expect(volcanoWarMapDefinition.mapHeight).toBeLessThan(volcanoWarSourceMap.mapHeight);
     expect(volcanoWarMapDefinition.regions).toHaveLength(10);
@@ -92,19 +92,47 @@ describe('Volcano War map definition', () => {
     expect(structureTargets).toHaveLength(10);
     expect(structureTargets.every(({ region }) => region.points.length === 1)).toBe(true);
     expect(isPointInStructureTarget(
-      { x: structureTargets[0].city.x + structureTargets[0].city.width * 0.3, y: structureTargets[0].city.y },
+      { x: structureTargets[0].city.x + structureTargets[0].city.width * 0.15, y: structureTargets[0].city.y },
       structureTargets[0],
     )).toBe(true);
     expect(isPointInStructureTarget(
-      { x: structureTargets[0].city.x + structureTargets[0].city.width * 0.3 + 1, y: structureTargets[0].city.y },
+      { x: structureTargets[0].city.x + structureTargets[0].city.width * 0.24, y: structureTargets[0].city.y },
       structureTargets[0],
     )).toBe(false);
     expect(toggleStructureAllianceAssignment(['BLUE'], 'RED')).toEqual(['RED']);
     expect(toggleStructureAllianceAssignment(['RED'], 'RED')).toEqual([]);
     expect(toggleStructureAllianceAssignment(['RED'], null)).toEqual([]);
-    expect(assignableRegions.map(({ id }) => id)).toEqual(expect.arrayContaining(
+    expect(assignableRegions.filter(({ id }) => id.startsWith('sector-'))).toHaveLength(160);
+    expect(assignableRegions.filter(({ id }) => id.startsWith('structure-'))).toHaveLength(10);
+    expect(assignableRegions.map(({ id }) => id)).not.toEqual(expect.arrayContaining(
       volcanoWarMapDefinition.regions.map(({ id }) => id),
     ));
-    expect(assignableRegions.filter(({ id }) => id.startsWith('structure-'))).toHaveLength(10);
+    expect(structureTargets.every(({ sectorRegions }) =>
+      sectorRegions?.length === 16)).toBe(true);
+    expect(structureTargets.every(({ city, labelPoint, sectorRegions }) => {
+      if (!labelPoint || !sectorRegions?.length) return false;
+      const sourceRegion = volcanoWarMapDefinition.regions.find(({ id }) => id === city.regionId);
+      return Boolean(sourceRegion && containsPoint(labelPoint, sourceRegion.points));
+    })).toBe(true);
+    expect(structureTargets.every(({ city, labelPoint }) =>
+      !labelPoint || Math.hypot(labelPoint.x - city.x, labelPoint.y - city.y) > city.width * 0.25
+    )).toBe(true);
+    expect(volcanoWarMapDefinition.cities.every((city) =>
+      city.labelPoint !== undefined &&
+      Number.isFinite(city.labelPoint.x) &&
+      Number.isFinite(city.labelPoint.y),
+    )).toBe(true);
+    expect(volcanoWarMapDefinition.cities.find(({ id }) => id === 'pool-5')?.labelPoint)
+      .toEqual({ x: 547, y: 170 });
+    expect(structureTargets.every(({ city, labelPoint }) => {
+      const sourceRegion = volcanoWarMapDefinition.regions.find(({ id }) => id === city.regionId);
+      return Boolean(sourceRegion && labelPoint && containsPoint(labelPoint, sourceRegion.points));
+    })).toBe(true);
+    expect(structureTargets.every(({ city, sectorRegions }) => {
+      const sourceRegion = volcanoWarMapDefinition.regions.find(({ id }) => id === city.regionId);
+      if (!sourceRegion || !sectorRegions) return false;
+      return sectorRegions.every((sector) =>
+        sector.points.every((point) => containsPoint(point, sourceRegion.points)));
+    })).toBe(true);
   });
 });

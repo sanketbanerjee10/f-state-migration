@@ -35,7 +35,9 @@ describe('Volcano structure models', () => {
       expect(meshCount).toBeGreaterThan(12);
       expect(model.hit.userData.cityId).toBe(city.id);
       expect(model.hit.material).toMatchObject({ colorWrite: false });
-      expect(model.group.children.find((child) => child.type === 'Group')?.scale.x).toBe(0.6);
+      expect(model.group.children.find((child) => child.type === 'Group')?.scale.x).toBe(
+        type === 'lava-pool' ? 0.6 : 0.45,
+      );
       expect(model.hit.parent).toBe(model.group);
       expect(model.group.children.filter((child) => child.type === 'Mesh')).toEqual([model.hit]);
       expect(() => {

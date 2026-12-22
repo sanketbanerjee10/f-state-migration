@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { isVolcanoStructureType, type City, type VolcanoStructureType } from './interactiveMapData';
 
-const VOLCANO_STRUCTURE_VISUAL_SCALE = 0.6;
+const MAIN_VOLCANO_STRUCTURE_VISUAL_SCALE = 0.45;
+const LAVA_POOL_VISUAL_SCALE = 0.6;
 
 type VolcanoAnimation = (seconds: number) => void;
 type StructureBuilder = (
@@ -274,18 +275,21 @@ export function createVolcanoStructureFactory(): VolcanoStructureFactory {
       }
       const group = new THREE.Group();
       const visualGroup = new THREE.Group();
-      visualGroup.scale.setScalar(VOLCANO_STRUCTURE_VISUAL_SCALE);
+      const visualScale = city.type === 'lava-pool'
+        ? LAVA_POOL_VISUAL_SCALE
+        : MAIN_VOLCANO_STRUCTURE_VISUAL_SCALE;
+      visualGroup.scale.setScalar(visualScale);
       group.add(visualGroup);
       const rig = createOwnershipRig();
       const animations: VolcanoAnimation[] = [];
       builders[city.type](visualGroup, rig, animations);
       const hitHeight = (city.type === 'volcano' ? 120 : city.type === 'lava-pool' ? 40 : 90)
-        * VOLCANO_STRUCTURE_VISUAL_SCALE;
+        * visualScale;
       const hit = add(
         group,
         cylinder(
-          city.width * VOLCANO_STRUCTURE_VISUAL_SCALE / 2,
-          city.width * VOLCANO_STRUCTURE_VISUAL_SCALE / 2,
+          city.width * visualScale / 2,
+          city.width * visualScale / 2,
           hitHeight,
         ),
         new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),

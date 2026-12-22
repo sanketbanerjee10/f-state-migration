@@ -60,6 +60,9 @@ export interface City {
   allianceId: string | null;
   regionId: string | null;
   representation?: 'placeholder' | 'circle';
+  labelOffset?: Point;
+  regionLabelOffset?: Point;
+  labelPoint?: Point;
 }
 
 export interface MapExport {

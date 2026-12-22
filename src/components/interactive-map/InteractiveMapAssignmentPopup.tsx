@@ -38,6 +38,7 @@ interface InteractiveMapAssignmentPopupProps {
   isPinned: boolean;
   region: Region;
   regionLabel: string;
+  showCoordinates?: boolean;
   selectedRegionCount: number;
   allianceTags: string[];
   isUnassigned: boolean;
@@ -65,6 +66,7 @@ export function InteractiveMapAssignmentPopup({
   isPinned,
   region,
   regionLabel,
+  showCoordinates = true,
   selectedRegionCount,
   allianceTags,
   isUnassigned,
@@ -240,7 +242,9 @@ export function InteractiveMapAssignmentPopup({
       >
         <div className="map-assignment-popup-header">
           <strong>
-            {regionLabel} ({position.mapPoint.x.toFixed(1)}, {position.mapPoint.y.toFixed(1)})
+            {showCoordinates
+              ? `${regionLabel} (${position.mapPoint.x.toFixed(1)}, ${position.mapPoint.y.toFixed(1)})`
+              : regionLabel}
           </strong>
           <button
             type="button"
