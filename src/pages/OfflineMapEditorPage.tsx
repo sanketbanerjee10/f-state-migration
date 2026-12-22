@@ -49,8 +49,7 @@ interface OfflineMapEditorPageProps {
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
-  regionAllianceLabelMaxScale?: number;
-  regionAllianceLabelStructureClearance?: number;
+  curvedAllianceLabels?: boolean;
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
   showSelectedCityCoordinates?: boolean;
@@ -167,8 +166,7 @@ export function OfflineMapEditorPage({
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
-  regionAllianceLabelMaxScale,
-  regionAllianceLabelStructureClearance,
+  curvedAllianceLabels = false,
   showAllianceOverlays = true,
   showCursorCoordinates = true,
   showSelectedCityCoordinates = true,
@@ -627,8 +625,7 @@ export function OfflineMapEditorPage({
         showMapFrame={showMapFrame}
         showAssignmentPatterns={showAssignmentPatterns}
         showRegionAllianceLabels={showRegionAllianceLabels}
-        regionAllianceLabelMaxScale={regionAllianceLabelMaxScale}
-        regionAllianceLabelStructureClearance={regionAllianceLabelStructureClearance}
+        curvedAllianceLabels={curvedAllianceLabels}
         showAllianceOverlays={showAllianceOverlays}
         showCursorCoordinates={showCursorCoordinates}
         showSelectedCityCoordinates={showSelectedCityCoordinates}

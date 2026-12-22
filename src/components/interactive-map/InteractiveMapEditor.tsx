@@ -86,6 +86,7 @@ import {
   getRegionAdjacencies,
   groupAdjacentAllianceRegions,
 } from '@/lib/mapRegionLabels';
+import { drawCurvedAllianceLabel } from '@/lib/curvedAllianceLabel';
 import { sortModes, type MapStageMode } from '@/lib/mapStageLogic';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
 import {
@@ -749,8 +750,7 @@ export interface InteractiveMapEditorProps {
   showMapFrame?: boolean;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
-  regionAllianceLabelMaxScale?: number;
-  regionAllianceLabelStructureClearance?: number;
+  curvedAllianceLabels?: boolean;
   showAllianceOverlays?: boolean;
   showCursorCoordinates?: boolean;
   showSelectedCityCoordinates?: boolean;
@@ -821,8 +821,7 @@ export function InteractiveMapEditor({
   showMapFrame = true,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
-  regionAllianceLabelMaxScale = 2.5,
-  regionAllianceLabelStructureClearance = 20,
+  curvedAllianceLabels = false,
   showAllianceOverlays = true,
   showCursorCoordinates = true,
   showSelectedCityCoordinates = true,
@@ -1542,14 +1541,11 @@ export function InteractiveMapEditor({
     const centers = new Map<string, Point>();
     for (const group of capitalMapAllianceGroups) {
       const regionIds = new Set(group.regionIds);
-      const volcanoStructureMode = regionAllianceLabelStructureClearance > 20;
       const obstacles = structureCities
-        .filter((city) => volcanoStructureMode
-          ? Boolean(city.regionId)
-          : Boolean(city.regionId && regionIds.has(city.regionId)))
+        .filter((city) => city.regionId && regionIds.has(city.regionId))
         .map((city) => ({
           point: city,
-          radius: Math.max(city.width, city.height) * (volcanoStructureMode ? 0.5 : 0.3),
+          radius: Math.max(city.width, city.height) * 0.3,
         }));
       const key = group.regionIds.join('\u001f');
       centers.set(key, getAllianceGroupLabelCenter(
@@ -1557,7 +1553,6 @@ export function InteractiveMapEditor({
         assignmentRegions,
         boundariesByGroup.get(key) ?? [],
         obstacles,
-        regionAllianceLabelStructureClearance,
       ));
     }
     return centers;
@@ -1566,7 +1561,6 @@ export function InteractiveMapEditor({
     capitalMapAllianceGroupBoundaries,
     capitalMapAllianceGroups,
     structureCities,
-    regionAllianceLabelStructureClearance,
   ]);
   const regionsById = useMemo(
     () => new Map(assignmentRegions.map((region) => [region.id, region])),
@@ -2125,7 +2119,7 @@ export function InteractiveMapEditor({
         const groupHeight = Math.max(...groupPoints.map(({ y }) => y))
           - Math.min(...groupPoints.map(({ y }) => y));
         const desiredFontSize = allianceTagFontSize
-          * Math.min(regionAllianceLabelMaxScale, 1 + 0.3 * Math.log2(group.regionIds.length));
+          * Math.min(2.5, 1 + 0.3 * Math.log2(group.regionIds.length));
         ctx.font = `700 ${desiredFontSize / view.scale}px Inter, Arial, sans-serif`;
         const measuredWidth = ctx.measureText(label).width * view.scale;
         const availableWidth = groupWidth * view.scale * 0.85;
@@ -2136,6 +2130,46 @@ export function InteractiveMapEditor({
           availableHeight,
         );
         if (fontSize <= 0) continue;
+
+        let curvedLabelRendered = false;
+        if (curvedAllianceLabels) {
+          for (const target of structureTargets) {
+            const curvedPolygons = groupRegions
+              .filter((region) =>
+                target.sectorRegions?.some((sectorRegion) => sectorRegion.id === region.id));
+            if (curvedPolygons.length < 3) continue;
+            const sectorPoints = curvedPolygons.flatMap((region) => region.points);
+            const sectorMinX = Math.min(...sectorPoints.map(({ x }) => x));
+            const sectorMaxX = Math.max(...sectorPoints.map(({ x }) => x));
+            const sectorMinY = Math.min(...sectorPoints.map(({ y }) => y));
+            const sectorMaxY = Math.max(...sectorPoints.map(({ y }) => y));
+            const sectorWidth = sectorMaxX - sectorMinX;
+            const sectorHeight = sectorMaxY - sectorMinY;
+            const structureDiameter = Math.max(target.city.width, target.city.height);
+            const regionRelativeFontSize = Math.min(
+              structureDiameter * 0.18,
+              sectorWidth * 0.18,
+              sectorHeight * 0.18,
+            );
+            const curvedFontSize = Math.max(
+              7,
+              Math.min(fontSize / view.scale, regionRelativeFontSize),
+            );
+            curvedLabelRendered = drawCurvedAllianceLabel({
+              ctx,
+              text: label,
+              polygons: curvedPolygons.map((region) => region.points),
+              structureCenter: target.city,
+              structureRadius: Math.max(target.city.width, target.city.height) / 2,
+              fontSize: curvedFontSize,
+              strokeWidth: Math.min(2, fontSize * 0.18) / view.scale,
+              structureGap: 1.5,
+            });
+            if (curvedLabelRendered) break;
+          }
+        }
+        if (curvedLabelRendered) continue;
+
         ctx.save();
         ctx.beginPath();
         for (const region of groupRegions) {
@@ -2159,7 +2193,7 @@ export function InteractiveMapEditor({
         ctx.restore();
       }
     }
-  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionAllianceLabelMaxScale, regionsById, selectedPersonalMode, selectedRegionIds, selectedStageMode, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, structureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, curvedAllianceLabels, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionsById, selectedPersonalMode, selectedRegionIds, selectedStageMode, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, structureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;

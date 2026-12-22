@@ -97,8 +97,7 @@ export function VolcanoWarMapPage() {
       showMapFrame={false}
       showAssignmentPatterns={false}
       showRegionAllianceLabels
-      regionAllianceLabelMaxScale={1.35}
-      regionAllianceLabelStructureClearance={48}
+      curvedAllianceLabels
       showAllianceOverlays={false}
       showCursorCoordinates={false}
       showSelectedCityCoordinates={false}
