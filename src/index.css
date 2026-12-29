@@ -6238,7 +6238,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-planner-card-grid .welcome-card:hover {
   border-color: rgba(196, 218, 243, 0.62);
-  background: rgba(20, 32, 48, 0.43);
+  background: rgba(20, 32, 48, 0.42);
 }
 
 .map-planner-card-grid .map-planner-city {
