@@ -109,7 +109,7 @@ export function drawCurvedAllianceLabel(
     strokeStyle = '#263747',
     strokeWidth = 2.5,
     structureGap = 1.5,
-    minimumArcSpanRadians = 0.55,
+    minimumArcSpanRadians = 0.15,
     maximumTextArcRadians = 2.8,
   } = options;
 
@@ -119,9 +119,6 @@ export function drawCurvedAllianceLabel(
 
   const geometry = getArcGeometry(polygons, structureCenter);
   if (!geometry || geometry.span < minimumArcSpanRadians) return false;
-
-  const isUpperOrLowerArc = Math.abs(Math.sin(geometry.centerAngle)) >= 0.72;
-  if (!isUpperOrLowerArc) return false;
 
   const characters = Array.from(text);
   if (!characters.length) return false;

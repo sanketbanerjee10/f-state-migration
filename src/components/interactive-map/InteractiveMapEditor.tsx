@@ -135,6 +135,7 @@ type StageViewTransition = {
 const ASSIGNMENT_ANIMATION_DURATION = 520;
 const STAGE_TRANSITION_DURATION = 520;
 const LOCAL_DRAFT_SAVE_INTERVAL_MS = 5_000;
+const VOLCANO_MAP_BORDER_COLOR = '#4F94C7';
 export type PersonalMapSaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 export interface PersonalMapToolbarSaveAction {
@@ -1685,7 +1686,7 @@ export function InteractiveMapEditor({
         ctx.closePath();
         ctx.fillStyle = '#101923';
         ctx.fill();
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = volcanoStructureTargets.length > 0 ? VOLCANO_MAP_BORDER_COLOR : '#ffffff';
         ctx.lineWidth = 1.25 / view.scale;
         ctx.stroke();
         ctx.restore();
@@ -1720,7 +1721,7 @@ export function InteractiveMapEditor({
         ? '#7dd3fc'
         : showRegionAllianceLabels && activeAllianceTag
           ? getAllianceColor(activeAllianceTag)
-          : '#ffffff';
+          : volcanoStructureTargets.length > 0 ? VOLCANO_MAP_BORDER_COLOR : '#ffffff';
       const isHovered = hover?.id === region.id;
       const isAllianceHighlighted = (isBothView
         ? initialAllianceTags.includes(viewingAllianceTag ?? '') || finalAllianceTags.includes(viewingAllianceTag ?? '')
@@ -2004,7 +2005,7 @@ export function InteractiveMapEditor({
       const selectedAllianceColor = isSelectedAllianceGroup && viewingAllianceTag !== null
         ? getAllianceColor(viewingAllianceTag)
         : null;
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = volcanoStructureTargets.length > 0 ? VOLCANO_MAP_BORDER_COLOR : '#ffffff';
       ctx.globalAlpha = selectedAllianceColor ? allianceGlowPulse : 1;
       ctx.lineWidth = (selectedAllianceColor ? 5 : showRegionAllianceLabels ? 2.5 : 1) / view.scale;
       if (selectedAllianceColor) {
@@ -2134,11 +2135,11 @@ export function InteractiveMapEditor({
         let curvedLabelRendered = false;
         if (curvedAllianceLabels) {
           for (const target of structureTargets) {
-            const curvedPolygons = groupRegions
-              .filter((region) =>
-                target.sectorRegions?.some((sectorRegion) => sectorRegion.id === region.id));
-            if (curvedPolygons.length < 3) continue;
-            const sectorPoints = curvedPolygons.flatMap((region) => region.points);
+            const matchesAssignment = groupRegions.some((region) =>
+              target.sectorRegions?.some((sectorRegion) => sectorRegion.id === region.id));
+            if (!matchesAssignment) continue;
+            const curvedPolygons = groupRegions;
+            const sectorPoints = groupRegions.flatMap((region) => region.points);
             const sectorMinX = Math.min(...sectorPoints.map(({ x }) => x));
             const sectorMaxX = Math.max(...sectorPoints.map(({ x }) => x));
             const sectorMinY = Math.min(...sectorPoints.map(({ y }) => y));
@@ -2155,6 +2156,16 @@ export function InteractiveMapEditor({
               7,
               Math.min(fontSize / view.scale, regionRelativeFontSize),
             );
+            ctx.save();
+            ctx.beginPath();
+            for (const region of groupRegions) {
+              region.points.forEach((point, index) => {
+                if (index === 0) ctx.moveTo(point.x, point.y);
+                else ctx.lineTo(point.x, point.y);
+              });
+              ctx.closePath();
+            }
+            ctx.clip('evenodd');
             curvedLabelRendered = drawCurvedAllianceLabel({
               ctx,
               text: label,
@@ -2165,8 +2176,10 @@ export function InteractiveMapEditor({
               strokeWidth: Math.min(2, fontSize * 0.18) / view.scale,
               structureGap: 1.5,
             });
+            ctx.restore();
             if (curvedLabelRendered) break;
           }
+          if (!curvedLabelRendered) continue;
         }
         if (curvedLabelRendered) continue;
 
