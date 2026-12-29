@@ -6232,8 +6232,8 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   min-height: 222px;
   border-color: rgba(196, 218, 243, 0.35);
   background: rgba(13, 21, 33, 0.3);
-  backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .map-planner-card-grid .welcome-card:hover {
