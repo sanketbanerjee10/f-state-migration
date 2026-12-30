@@ -1,3 +1,19 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'wouter';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { LanguageSelector } from '@/components/LanguageSelector';
+import {
+  acknowledgeVolcanoMapDisclaimer,
+  hasAcknowledgedVolcanoMapDisclaimer,
+} from '@/lib/capitalMapDisclaimer';
 import {
   fitMapCanvasToContent,
   parseMapData,
@@ -88,6 +104,62 @@ export const volcanoWarMapDefinition = fitMapCanvasToContent(parseMapData({
 }, 'generic'));
 
 export function VolcanoWarMapPage() {
+  const { t } = useTranslation();
+  const [, navigate] = useLocation();
+  const [hasAcknowledgedDisclaimer, setHasAcknowledgedDisclaimer] = useState(
+    () => hasAcknowledgedVolcanoMapDisclaimer(),
+  );
+
+  if (!hasAcknowledgedDisclaimer) {
+    return (
+      <Dialog open>
+        <DialogContent
+          className="max-w-2xl gap-5"
+          showCloseButton={false}
+          onEscapeKeyDown={(event) => event.preventDefault()}
+          onPointerDownOutside={(event) => event.preventDefault()}
+        >
+          <div className="absolute right-4 top-4 z-20">
+            <LanguageSelector />
+          </div>
+          <DialogHeader className="space-y-2 pr-40">
+            <DialogTitle>{t('volcanoMapDisclaimer.title')}</DialogTitle>
+            <DialogDescription>{t('volcanoMapDisclaimer.intro')}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 text-sm leading-6">
+            <p>{t('volcanoMapDisclaimer.sensitivity')}</p>
+            <p>
+              {t('volcanoMapDisclaimer.securityLead')}{' '}
+              <strong>{t('volcanoMapDisclaimer.localData')}</strong>
+            </p>
+            <p>{t('volcanoMapDisclaimer.responsibility')}</p>
+            <p>{t('volcanoMapDisclaimer.recovery')}</p>
+            <p><strong>{t('volcanoMapDisclaimer.acknowledgment')}</strong></p>
+          </div>
+          <DialogFooter className="flex-col-reverse gap-2 sm:flex-row">
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => navigate('/map')}
+            >
+              {t('volcanoMapDisclaimer.goBack')}
+            </button>
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => {
+                acknowledgeVolcanoMapDisclaimer();
+                setHasAcknowledgedDisclaimer(true);
+              }}
+            >
+              {t('volcanoMapDisclaimer.continue')}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
   return (
     <OfflineMapEditorPage
       mapKey="state565.offlineMap.volcanoWar.v1"

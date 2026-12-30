@@ -2483,6 +2483,18 @@
         "continue": "Lo entiendo, continuar",
         "goBack": "Volver"
     },
+    "volcanoMapDisclaimer": {
+        "title": "Antes de entrar al mapa del volcán",
+        "intro": "Un aviso rápido antes de continuar.",
+        "sensitivity": "La estrategia del volcán es información sensible. Las decisiones tomadas aquí pueden afectar directamente las posibilidades de victoria o derrota de tu estado.",
+        "securityLead": "Por motivos de seguridad,",
+        "localData": "todos los datos del mapa permanecen únicamente en tu dispositivo. No subimos nada a nuestros servidores, no hacemos seguimiento ni guardamos copias de seguridad.",
+        "responsibility": "Esto implica una importante contrapartida: tú eres totalmente responsable de tus datos. Borrar los datos del navegador, cambiar de dispositivo, sufrir problemas con el navegador o eliminar datos por accidente podría provocar una pérdida permanente.",
+        "recovery": "No supervisamos ni recuperamos los datos del mapa, ni garantizamos su seguridad. Si tu estrategia es importante, asegúrate de guardar tus propias copias de seguridad.",
+        "acknowledgment": "Al continuar, reconoces que tus datos se almacenan únicamente en tu dispositivo y que eres responsable de mantenerlos a salvo.",
+        "continue": "Entiendo, continuar",
+        "goBack": "Volver"
+    },
     "ui": {
         "dialogClose": "Cerrar",
         "sheetClose": "Cerrar",

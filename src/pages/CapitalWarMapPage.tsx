@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DismissibleToast } from '@/components/DismissibleToast';
+import { LanguageSelector } from '@/components/LanguageSelector';
 import type { PersonalMapTutorialBridge } from '@/components/interactive-map/InteractiveMapEditor';
 import { TourHelpButton } from '@/components/interactive-map/tutorial/TourHelpButton';
 import { CapitalWarTutorial } from '@/components/interactive-map/tutorial/CapitalWarTutorial';
@@ -321,7 +322,10 @@ export function CapitalWarMapPage() {
           onEscapeKeyDown={(event) => event.preventDefault()}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
-          <DialogHeader className="space-y-2">
+          <div className="absolute right-4 top-4 z-20">
+            <LanguageSelector />
+          </div>
+          <DialogHeader className="space-y-2 pr-40">
             <DialogTitle>{t('capitalMapDisclaimer.title')}</DialogTitle>
             <DialogDescription>{t('capitalMapDisclaimer.intro')}</DialogDescription>
           </DialogHeader>

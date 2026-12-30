@@ -2501,6 +2501,18 @@
         "continue": "I Understand, Continue",
         "goBack": "Go Back"
     },
+    "volcanoMapDisclaimer": {
+        "title": "Before You Enter the Volcano Map",
+        "intro": "A quick heads-up before you proceed.",
+        "sensitivity": "Volcano strategy is sensitive information. The decisions made here can directly impact your state's chances of winning or losing.",
+        "securityLead": "For security reasons,",
+        "localData": "all map data stays locally on your device. Nothing is uploaded to our servers, tracked, or backed up by us.",
+        "responsibility": "This comes with an important trade-off: your data is entirely your responsibility. Clearing browser data, changing devices, browser issues, or accidental data deletion could result in permanent data loss.",
+        "recovery": "We do not monitor, recover, or guarantee the safety of your map data. If your strategy matters to you, make sure you keep your own backups.",
+        "acknowledgment": "By continuing, you acknowledge that your data is stored only on your device and that you are responsible for keeping it safe.",
+        "continue": "I Understand, Continue",
+        "goBack": "Go Back"
+    },
     "ui": {
         "dialogClose": "Close",
         "sheetClose": "Close",
