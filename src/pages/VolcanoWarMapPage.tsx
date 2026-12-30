@@ -119,13 +119,15 @@ export function VolcanoWarMapPage() {
           onEscapeKeyDown={(event) => event.preventDefault()}
           onPointerDownOutside={(event) => event.preventDefault()}
         >
-          <div className="absolute right-4 top-4 z-20">
-            <LanguageSelector />
+          <div className="flex items-start justify-between gap-3">
+            <DialogHeader className="min-w-0 flex-1 space-y-2">
+              <DialogTitle>{t('volcanoMapDisclaimer.title')}</DialogTitle>
+              <DialogDescription>{t('volcanoMapDisclaimer.intro')}</DialogDescription>
+            </DialogHeader>
+            <div className="shrink-0">
+              <LanguageSelector />
+            </div>
           </div>
-          <DialogHeader className="space-y-2 pr-40">
-            <DialogTitle>{t('volcanoMapDisclaimer.title')}</DialogTitle>
-            <DialogDescription>{t('volcanoMapDisclaimer.intro')}</DialogDescription>
-          </DialogHeader>
           <div className="space-y-4 text-sm leading-6">
             <p>{t('volcanoMapDisclaimer.sensitivity')}</p>
             <p>
