@@ -4,7 +4,10 @@ import type {
   SharedPersonalMapData,
 } from './personalMapApi';
 import type { LocalPersonalMapCollection } from './localPersonalMapStore';
-import { MAX_PERSONAL_MAP_ALLIANCES, normalizePersonalAllianceTag } from './personalMapValidation';
+import {
+  MAX_PERSONAL_MAP_ALLIANCES,
+  normalizePersonalAllianceTag,
+} from './personalMapValidation';
 
 function createOfflineId(prefix: string): string {
   return globalThis.crypto?.randomUUID?.()
@@ -16,6 +19,8 @@ export function importPersonalMapIntoCollection(
   collection: LocalPersonalMapCollection,
   fallbackMapName: string,
   sharedAlliances?: PersonalMapAlliance[],
+  maxCount = MAX_PERSONAL_MAP_ALLIANCES,
+  entryType: 'alliance' | 'player' = 'alliance',
 ): { collection: LocalPersonalMapCollection; sharedAlliances?: PersonalMapAlliance[] } {
   const importedAllianceByTag = new Map(importedMapData.alliances.map((alliance) => [
     normalizePersonalAllianceTag(alliance.tag),
@@ -34,8 +39,10 @@ export function importPersonalMapIntoCollection(
       alliances.push({ ...alliance, id: createOfflineId('offline') });
     }
   }
-  if (alliances.length > MAX_PERSONAL_MAP_ALLIANCES) {
-    throw new Error('The imported map would exceed the alliance limit for this map collection.');
+  if (alliances.length > maxCount) {
+    throw new Error(entryType === 'player'
+      ? 'The imported map would exceed the player limit for this map collection.'
+      : 'The imported map would exceed the alliance limit for this map collection.');
   }
 
   const importedAllianceIds = new Map(importedMapData.alliances.map((alliance) => {

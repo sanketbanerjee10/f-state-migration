@@ -1,5 +1,6 @@
 const CAPITAL_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY = 'state565.capitalMapDisclaimerAcknowledgedOn.v1';
 const VOLCANO_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY = 'state565.volcanoMapDisclaimerAcknowledgedOn.v1';
+const CANYON_CLASH_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY = 'state565.canyonClashMapDisclaimerAcknowledgedOn.v1';
 
 function getLocalDateKey(date: Date): string {
   return [
@@ -35,4 +36,18 @@ export function acknowledgeVolcanoMapDisclaimer(
   storage: Pick<Storage, 'setItem'> = window.localStorage,
 ): void {
   storage.setItem(VOLCANO_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY, getLocalDateKey(date));
+}
+
+export function hasAcknowledgedCanyonClashMapDisclaimer(
+  date = new Date(),
+  storage: Pick<Storage, 'getItem'> = window.localStorage,
+): boolean {
+  return storage.getItem(CANYON_CLASH_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY) === getLocalDateKey(date);
+}
+
+export function acknowledgeCanyonClashMapDisclaimer(
+  date = new Date(),
+  storage: Pick<Storage, 'setItem'> = window.localStorage,
+): void {
+  storage.setItem(CANYON_CLASH_MAP_DISCLAIMER_ACKNOWLEDGED_ON_KEY, getLocalDateKey(date));
 }

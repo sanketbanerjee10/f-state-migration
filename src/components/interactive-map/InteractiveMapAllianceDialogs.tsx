@@ -252,6 +252,7 @@ export interface InteractiveMapAllianceDeleteConfirmationProps {
   open: boolean;
   allianceName: string;
   assignedRegionCount: number;
+  playerCentric?: boolean;
   error: string | null;
   busy: boolean;
   onOpenChange: (open: boolean) => void;
@@ -262,6 +263,7 @@ export function InteractiveMapAllianceDeleteConfirmation({
   open,
   allianceName,
   assignedRegionCount,
+  playerCentric = false,
   error,
   busy,
   onOpenChange,
@@ -279,10 +281,16 @@ export function InteractiveMapAllianceDeleteConfirmation({
       >
         <AlertDialogHeader className="personal-map-delete-confirm__header">
           <AlertDialogTitle className="personal-map-delete-confirm__title">
-            {t('personalMap.deleteAllianceConfirmTitle', { name: allianceName })}
+            {playerCentric
+              ? t('personalMap.deletePlayerConfirmTitle', {
+                name: allianceName.trim() || t('personalMap.deletePlayerFallbackName'),
+              })
+              : t('personalMap.deleteAllianceConfirmTitle', { name: allianceName })}
           </AlertDialogTitle>
           <AlertDialogDescription className="personal-map-delete-confirm__description">
-            {t('personalMap.deleteAllianceConfirm', { regionCount: assignedRegionCount })}
+            {playerCentric
+              ? t('personalMap.deletePlayerConfirm', { locationCount: assignedRegionCount })
+              : t('personalMap.deleteAllianceConfirm', { regionCount: assignedRegionCount })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {error && <p className="personal-map-form-error" role="alert">{error}</p>}
@@ -298,7 +306,11 @@ export function InteractiveMapAllianceDeleteConfirmation({
               onConfirm();
             }}
           >
-            {busy ? t('common.actions.saving') : t('common.actions.remove')}
+            {busy
+              ? t('common.actions.saving')
+              : playerCentric
+                ? t('personalMap.deletePlayerAction')
+                : t('common.actions.remove')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

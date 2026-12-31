@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Check, ChevronLeft, Import, Pencil, Plus, X } from 'lucide-react';
+import { Check, ChevronLeft, Images, Import, Pencil, Plus, UserRound, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { PersonalMapSummary } from '@/lib/personalMapApi';
 import { PersonalMapSelector } from './PersonalMapSelector';
@@ -10,12 +10,6 @@ export interface InteractiveMapAlliance {
   name: string;
   color: string;
 }
-
-const PLAYER_AVATAR_PLACEHOLDER =
-  'data:image/svg+xml;charset=UTF-8,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33465f"/><stop offset="1" stop-color="#1b2636"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#g)"/><circle cx="32" cy="24" r="11" fill="#91a9c3"/><path d="M14 54c2-12 9-18 18-18s16 6 18 18" fill="#91a9c3"/></svg>',
-  );
 
 interface UnassignedLevel {
   level: number;
@@ -60,6 +54,7 @@ interface InteractiveMapSidebarProps {
   highlightedUnassignedLevel: number | null;
   onSelectAlliance: (tag: string) => void;
   onAddAlliance: () => void;
+  onBulkAddPlayers?: () => void;
   onImportAlliances?: () => void;
   onEditAlliance: (alliance: InteractiveMapAlliance) => void;
   onToggleUnassignedLevel: (level: number) => void;
@@ -104,6 +99,7 @@ export function InteractiveMapSidebar({
   highlightedUnassignedLevel,
   onSelectAlliance,
   onAddAlliance,
+  onBulkAddPlayers,
   onImportAlliances,
   onEditAlliance,
   onToggleUnassignedLevel,
@@ -271,7 +267,7 @@ export function InteractiveMapSidebar({
         )}
         <section data-tour="alliance-list">
           <h3>
-            {playerCentric ? 'Players' : t('pages.leadership.map.alliances')}
+            {playerCentric ? t('personalMap.players') : t('pages.leadership.map.alliances')}
             {isPersonalMap && (
               <div className="map-alliance-heading-actions">
                 {onImportAlliances && (
@@ -281,10 +277,24 @@ export function InteractiveMapSidebar({
                     data-tour="alliance-import"
                     disabled={isSaving}
                     onClick={onImportAlliances}
-                    title={t('personalMap.importAlliances')}
-                    aria-label={t('personalMap.importAlliances')}
+                    title={playerCentric ? t('personalMap.importPlayers') : t('personalMap.importAlliances')}
+                    aria-label={playerCentric ? t('personalMap.importPlayers') : t('personalMap.importAlliances')}
                   >
                     <Import size={14} aria-hidden="true" />
+                  </button>
+                )}
+                {playerCentric && onBulkAddPlayers && (
+                  <button
+                    type="button"
+                    className="map-alliance-add"
+                    disabled={isSaving || allianceLimitReached}
+                    onClick={onBulkAddPlayers}
+                    title={allianceLimitReached
+                      ? t('personalMap.playerLimitReached')
+                      : t('personalMap.bulkPlayersDialog.title')}
+                    aria-label={t('personalMap.bulkPlayersDialog.title')}
+                  >
+                    <Images size={14} aria-hidden="true" />
                   </button>
                 )}
                 <button
@@ -295,8 +305,8 @@ export function InteractiveMapSidebar({
                   onClick={onAddAlliance}
                   title={allianceLimitReached
                     ? t('personalMap.allianceLimit')
-                    : playerCentric ? 'Add player' : t('personalMap.addAlliance')}
-                  aria-label={playerCentric ? 'Add player' : t('personalMap.addAlliance')}
+                    : playerCentric ? t('personalMap.addPlayer') : t('personalMap.addAlliance')}
+                  aria-label={playerCentric ? t('personalMap.addPlayer') : t('personalMap.addAlliance')}
                 >
                   <Plus size={14} aria-hidden="true" />
                 </button>
@@ -306,7 +316,7 @@ export function InteractiveMapSidebar({
           <div className="map-alliance-list">
             {alliances.map((alliance) => (
               <div
-                className={`map-personal-alliance-row${viewingAllianceTag === alliance.tag ? ' selected' : ''}`}
+                className={`map-personal-alliance-row${playerCentric ? ' map-player-row' : ''}${viewingAllianceTag === alliance.tag ? ' selected' : ''}`}
                 key={alliance.id}
               >
                 <button
@@ -317,11 +327,17 @@ export function InteractiveMapSidebar({
                   onClick={() => onSelectAlliance(alliance.tag)}
                 >
                   {playerCentric ? (
-                    <img
-                      className="map-player-sidebar-image"
-                      src={playerImageUrls?.get(alliance.tag) ?? PLAYER_AVATAR_PLACEHOLDER}
-                      alt={`${alliance.name} picture`}
-                    />
+                    playerImageUrls?.get(alliance.tag) ? (
+                      <img
+                        className="map-player-sidebar-image"
+                        src={playerImageUrls.get(alliance.tag)}
+                        alt={t('personalMap.bulkPlayersDialog.playerPictureAlt', { name: alliance.name })}
+                      />
+                    ) : (
+                      <span className="map-player-sidebar-placeholder" aria-hidden="true">
+                        <UserRound size={18} />
+                      </span>
+                    )
                   ) : (
                     <span className="map-color-dot" style={{ background: alliance.color }} />
                   )}
@@ -329,7 +345,11 @@ export function InteractiveMapSidebar({
                     {!isPersonalMap && <span className="map-alliance-tag">{alliance.tag}</span>}
                     <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
                   </span>
-                  <span className="map-region-count">{allianceRegionCounts.get(alliance.tag) ?? 0}</span>
+                  {!playerCentric && (
+                    <span className="map-region-count">
+                      {allianceRegionCounts.get(alliance.tag) ?? 0}
+                    </span>
+                  )}
                 </button>
                 {isPersonalMap && (
                   <div className="map-alliance-row-actions">
@@ -359,7 +379,7 @@ export function InteractiveMapSidebar({
                 onClick={onAddAlliance}
               >
                 <Plus size={14} aria-hidden="true" />
-                {playerCentric ? 'Add player' : t('personalMap.addAlliance')}
+                {playerCentric ? t('personalMap.addPlayer') : t('personalMap.addAlliance')}
               </button>
             </div>
           )}
@@ -374,7 +394,9 @@ export function InteractiveMapSidebar({
             <p className="personal-map-form-error" role="alert">{allianceActionError}</p>
           )}
           {isPersonalMap && allianceLimitReached && (
-            <p className="map-assignment-message">{t('personalMap.allianceLimit')}</p>
+            <p className="map-assignment-message">
+              {t(playerCentric ? 'personalMap.playerLimit' : 'personalMap.allianceLimit')}
+            </p>
           )}
         </section>
         {showUnassignedCities && (

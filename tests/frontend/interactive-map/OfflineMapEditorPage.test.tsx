@@ -1,0 +1,321 @@
+// @vitest-environment jsdom
+
+import * as React from 'react';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { OfflineMapEditorPage } from '@/pages/OfflineMapEditorPage';
+import {
+  createLocalPersonalMapMode,
+  createEmptyLocalPersonalMap,
+  writeLocalPersonalMapCollection,
+} from '@/lib/localPersonalMapStore';
+import type { PersonalMapData } from '@/lib/personalMapApi';
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key }),
+}));
+
+vi.mock('@/components/interactive-map/PersonalMapPageHeader', () => ({
+  PersonalMapPageHeader: ({ onCreateMap }: { onCreateMap?: () => void }) =>
+    React.createElement('button', { type: 'button', onClick: onCreateMap }, 'Create map'),
+}));
+
+vi.mock('@/components/interactive-map/InteractiveMapEditor', () => ({
+  InteractiveMapEditor: ({
+    personalMap,
+    onDeletePersonalAlliance,
+    showMapModes,
+    canManageModes,
+  }: {
+    personalMap: PersonalMapData;
+    onDeletePersonalAlliance?: (allianceId: string) => Promise<void>;
+    showMapModes?: boolean;
+    canManageModes?: boolean;
+  }) =>
+    React.createElement(
+      React.Fragment,
+      null,
+      React.createElement(
+        'div',
+        { 'data-testid': 'map-mode-names' },
+        personalMap.modes.map(({ name }) => name).join('|'),
+      ),
+      React.createElement(
+        'div',
+        { 'data-testid': 'map-mode-controls' },
+        `${String(showMapModes)}|${String(canManageModes)}`,
+      ),
+      React.createElement(
+        'div',
+        { 'data-testid': 'initial-mode-assignments' },
+        JSON.stringify(personalMap.modes[0].assignments),
+      ),
+      React.createElement(
+        'div',
+        { 'data-testid': 'current-player-count' },
+        String(personalMap.alliances.length),
+      ),
+      onDeletePersonalAlliance && React.createElement(
+        'button',
+        {
+          type: 'button',
+          'data-testid': 'delete-player',
+          onClick: () => { void onDeletePersonalAlliance('player-1'); },
+        },
+        'Delete player',
+      ),
+    ),
+}));
+
+(globalThis as typeof globalThis & { React?: typeof React }).React = React;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+describe('offline map creation', () => {
+  let root: Root | null = null;
+  let container: HTMLDivElement | null = null;
+
+  afterEach(() => {
+    if (root) act(() => root?.unmount());
+    container?.remove();
+    window.localStorage.clear();
+    root = null;
+    container = null;
+  });
+
+  it('creates a player-centric map without copying players from the current map', async () => {
+    const mapKey = 'test.canyon-clash';
+    const firstMap = {
+      ...createEmptyLocalPersonalMap(),
+      mapName: 'Canyon Clash',
+      alliances: [{
+        id: 'player-1',
+        tag: 'P001',
+        name: 'Player One',
+        color: '#718096',
+      }],
+    };
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-1',
+      maps: [{ id: 'map-1', map: firstMap }],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          playerCentric
+          allowMultipleMaps
+        />,
+      );
+    });
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('button')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.querySelector('[data-testid="current-player-count"]')?.textContent).toBe('0');
+    const savedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { maps: Array<{ id: string; map: PersonalMapData }> };
+    expect(savedCollection.maps.find(({ id }) => id === 'map-1')?.map.alliances)
+      .toEqual(firstMap.alliances);
+    expect(savedCollection.maps.find(({ id }) => id !== 'map-1')?.map.alliances).toEqual([]);
+  });
+
+  it('adds preset stages to existing and newly created maps without replacing assignments', async () => {
+    const mapKey = 'test.canyon-clash-stages';
+    const map = createEmptyLocalPersonalMap();
+    map.modes[0].assignments = [{ regionId: 'region-a', allianceId: 'player-1' }];
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-1',
+      maps: [{ id: 'map-1', map }],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          showMapModes
+          canManageModes={false}
+          presetModes={[
+            { name: 'Minute 5', patternId: 'pattern-02' },
+            { name: 'Minute 10', patternId: 'pattern-03' },
+            { name: 'Minute 15', patternId: 'pattern-04' },
+            { name: 'Minute 20', patternId: 'pattern-06' },
+            { name: 'Minute 25', patternId: 'pattern-07' },
+          ]}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[data-testid="map-mode-names"]')?.textContent)
+      .toBe('Initial|Minute 5|Minute 10|Minute 15|Minute 20|Minute 25|Final');
+    expect(container.querySelector('[data-testid="map-mode-controls"]')?.textContent)
+      .toBe('true|false');
+    expect(container.querySelector('[data-testid="initial-mode-assignments"]')?.textContent)
+      .toBe('[{"regionId":"region-a","allianceId":"player-1"}]');
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('button')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.querySelector('[data-testid="map-mode-names"]')?.textContent)
+      .toBe('Initial|Minute 5|Minute 10|Minute 15|Minute 20|Minute 25|Final');
+  });
+
+  it('repairs duplicate preset mode orders from previously saved Canyon maps', async () => {
+    const mapKey = 'test.canyon-clash-order-migration';
+    const presetModes = [
+      { name: 'Minute 5', patternId: 'pattern-02' as const },
+      { name: 'Minute 10', patternId: 'pattern-03' as const },
+      { name: 'Minute 15', patternId: 'pattern-04' as const },
+      { name: 'Minute 20', patternId: 'pattern-06' as const },
+      { name: 'Minute 25', patternId: 'pattern-07' as const },
+    ];
+    let map = createEmptyLocalPersonalMap();
+    map.modes[0].assignments = [{ regionId: 'region-a', allianceId: 'player-1' }];
+    for (const preset of presetModes) {
+      map = createLocalPersonalMapMode(map, {
+        ...preset,
+        startDate: null,
+        endDate: null,
+      }).map;
+    }
+    const initialMode = map.modes.find(({ kind }) => kind === 'initial');
+    const finalMode = map.modes.find(({ kind }) => kind === 'final');
+    const customModes = map.modes.filter(({ kind }) => kind === 'custom');
+    if (!initialMode || !finalMode) throw new Error('The test map is missing built-in modes.');
+    map.modes = [
+      { ...initialMode, order: 0 },
+      ...customModes.map((mode, order) => ({ ...mode, order })),
+      { ...finalMode, order: 1 },
+    ];
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-1',
+      maps: [{ id: 'map-1', map }],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          presetModes={presetModes}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[data-testid="map-mode-names"]')?.textContent)
+      .toBe('Initial|Minute 5|Minute 10|Minute 15|Minute 20|Minute 25|Final');
+    const storedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { maps: Array<{ map: PersonalMapData }> };
+    expect(storedCollection.maps[0].map.modes.map(({ order }) => order))
+      .toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(storedCollection.maps[0].map.modes[0].assignments)
+      .toEqual([{ regionId: 'region-a', allianceId: 'player-1' }]);
+  });
+
+  it('removes a player and its assignments from the saved offline map', async () => {
+    const mapKey = 'test.canyon-clash-delete';
+    const map = {
+      ...createEmptyLocalPersonalMap(),
+      mapName: 'Canyon Clash',
+      alliances: [{
+        id: 'player-1',
+        tag: 'P001',
+        name: 'Player One',
+        color: '#718096',
+      }],
+      modes: createEmptyLocalPersonalMap().modes.map((mode, index) => (
+        index === 0
+          ? {
+            ...mode,
+            assignments: [{ regionId: 'region-a', allianceId: 'player-1' }],
+          }
+          : mode
+      )),
+    };
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-1',
+      maps: [{ id: 'map-1', map }],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          playerCentric
+          allowMultipleMaps
+        />,
+      );
+    });
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="delete-player"]')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.querySelector('[data-testid="current-player-count"]')?.textContent).toBe('0');
+    const savedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { maps: Array<{ id: string; map: PersonalMapData }> };
+    const savedMap = savedCollection.maps.find(({ id }) => id === 'map-1')?.map;
+    expect(savedMap?.alliances).toEqual([]);
+    expect(savedMap?.modes[0].assignments).toEqual([]);
+  });
+});

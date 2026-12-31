@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  acknowledgeCanyonClashMapDisclaimer,
   acknowledgeCapitalMapDisclaimer,
   acknowledgeVolcanoMapDisclaimer,
+  hasAcknowledgedCanyonClashMapDisclaimer,
   hasAcknowledgedCapitalMapDisclaimer,
   hasAcknowledgedVolcanoMapDisclaimer,
 } from '@/lib/capitalMapDisclaimer';
@@ -43,5 +45,26 @@ describe('Volcano Map disclaimer acknowledgement', () => {
 
     acknowledgeCapitalMapDisclaimer(today, storage);
     expect(hasAcknowledgedVolcanoMapDisclaimer(today, storage)).toBe(false);
+  });
+});
+
+describe('Canyon Clash Map disclaimer acknowledgement', () => {
+  it('remains dismissed for the same local day and reappears the next day', () => {
+    const storage = createStorage();
+    const today = new Date(2026, 11, 19, 9);
+
+    expect(hasAcknowledgedCanyonClashMapDisclaimer(today, storage)).toBe(false);
+    acknowledgeCanyonClashMapDisclaimer(today, storage);
+    expect(hasAcknowledgedCanyonClashMapDisclaimer(new Date(2026, 11, 19, 22), storage)).toBe(true);
+    expect(hasAcknowledgedCanyonClashMapDisclaimer(new Date(2026, 11, 20, 0), storage)).toBe(false);
+  });
+
+  it('tracks acknowledgement separately from the other map disclaimers', () => {
+    const storage = createStorage();
+    const today = new Date(2026, 11, 19, 9);
+
+    acknowledgeCapitalMapDisclaimer(today, storage);
+    acknowledgeVolcanoMapDisclaimer(today, storage);
+    expect(hasAcknowledgedCanyonClashMapDisclaimer(today, storage)).toBe(false);
   });
 });

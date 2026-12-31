@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LoaderCircle, Map as MapIcon, UsersRound } from 'lucide-react';
+import { LoaderCircle, Map as MapIcon, UserRound, UsersRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
@@ -19,9 +19,11 @@ import type {
 } from '@/lib/personalMapApi';
 import {
   MAX_PERSONAL_MAP_ALLIANCES,
+  MAX_PERSONAL_MAP_PLAYERS,
   normalizePersonalAllianceName,
   normalizePersonalAllianceTag,
 } from '@/lib/personalMapValidation';
+import { readPlayerImage } from '@/lib/playerImageStore';
 
 interface PersonalMapAllianceImportDialogProps {
   open: boolean;
@@ -29,7 +31,12 @@ interface PersonalMapAllianceImportDialogProps {
   personalMaps: PersonalMapSummary[];
   currentMapId: string | null;
   currentAlliances: PersonalMapAlliance[];
-  onImportAlliance: (alliance: PersonalMapAllianceInput) => Promise<void>;
+  playerCentric?: boolean;
+  loadMapAlliances?: (mapId: string) => Promise<PersonalMapAlliance[]>;
+  onImportAlliance: (
+    alliance: PersonalMapAllianceInput,
+    sourceAlliance: PersonalMapAlliance,
+  ) => Promise<void>;
 }
 
 function isDuplicateAlliance(
@@ -52,11 +59,14 @@ export function PersonalMapAllianceImportDialog({
   personalMaps,
   currentMapId,
   currentAlliances,
+  playerCentric = false,
+  loadMapAlliances,
   onImportAlliance,
 }: PersonalMapAllianceImportDialogProps) {
   const { t } = useTranslation();
   const [sourceMapId, setSourceMapId] = useState('');
   const [sourceAlliances, setSourceAlliances] = useState<PersonalMapAlliance[]>([]);
+  const [sourcePlayerImageUrls, setSourcePlayerImageUrls] = useState<Map<string, string>>(new Map());
   const [selectedAllianceIds, setSelectedAllianceIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,7 +78,11 @@ export function PersonalMapAllianceImportDialog({
     () => personalMaps.filter((map) => map.id !== currentMapId),
     [currentMapId, personalMaps],
   );
-  const remainingSlots = Math.max(0, MAX_PERSONAL_MAP_ALLIANCES - currentAlliances.length);
+  const remainingSlots = Math.max(
+    0,
+    (playerCentric ? MAX_PERSONAL_MAP_PLAYERS : MAX_PERSONAL_MAP_ALLIANCES)
+      - currentAlliances.length,
+  );
   const remainingSlotsRef = useRef(remainingSlots);
 
   useEffect(() => {
@@ -98,8 +112,9 @@ export function PersonalMapAllianceImportDialog({
 
     let alliancesPromise = sourceAllianceCacheRef.current.get(sourceMapId);
     if (!alliancesPromise) {
-      alliancesPromise = getPersonalMap(sourceMapId)
-        .then((map: PersonalMapData) => map.alliances)
+      alliancesPromise = (loadMapAlliances
+        ? loadMapAlliances(sourceMapId)
+        : getPersonalMap(sourceMapId).then((map: PersonalMapData) => map.alliances))
         .catch((loadError: unknown) => {
           sourceAllianceCacheRef.current.delete(sourceMapId);
           throw loadError;
@@ -118,8 +133,11 @@ export function PersonalMapAllianceImportDialog({
       .catch((loadError: unknown) => {
         if (!active) return;
         console.error('Unable to load alliances from the selected personal map.', loadError);
-        setError(t('personalMap.importAlliancesLoadFailed'));
-        toast.error(t('personalMap.importAlliancesLoadFailed'));
+        const message = playerCentric
+          ? t('personalMap.playerImport.loadFailed')
+          : t('personalMap.importAlliancesLoadFailed');
+        setError(message);
+        toast.error(message);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -128,12 +146,40 @@ export function PersonalMapAllianceImportDialog({
     return () => {
       active = false;
     };
-  }, [currentMapId, open, retryCount, sourceMapId, t]);
+  }, [currentMapId, loadMapAlliances, open, retryCount, sourceMapId, t]);
+
+  useEffect(() => {
+    setSourcePlayerImageUrls(new Map());
+    if (!playerCentric || sourceAlliances.length === 0) return;
+
+    let active = true;
+    const imageUrls = new Map<string, string>();
+    void Promise.all(sourceAlliances.map(async ({ id }) => {
+      try {
+        const image = await readPlayerImage(id);
+        if (image) imageUrls.set(id, URL.createObjectURL(image));
+      } catch (imageError) {
+        console.error(`Unable to load player image for ${id}.`, imageError);
+      }
+    })).then(() => {
+      if (active) {
+        setSourcePlayerImageUrls(imageUrls);
+      } else {
+        imageUrls.forEach((url) => URL.revokeObjectURL(url));
+      }
+    });
+
+    return () => {
+      active = false;
+      imageUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [playerCentric, sourceAlliances]);
 
   useEffect(() => {
     if (open) return;
     setSourceMapId('');
     setSourceAlliances([]);
+    setSourcePlayerImageUrls(new Map());
     setSelectedAllianceIds([]);
     setLoading(false);
     setError(null);
@@ -153,24 +199,33 @@ export function PersonalMapAllianceImportDialog({
           tag: alliance.tag,
           name: alliance.name,
           color: alliance.color,
-        });
+        }, alliance);
         importedCount += 1;
       }
-      toast.success(t('personalMap.importAlliancesSuccess', {
-        count: importedCount,
-        unit: importedCount === 1 ? 'alliance' : 'alliances',
-      }));
+      toast.success(playerCentric
+        ? t('personalMap.playerImport.success', { count: importedCount })
+        : t('personalMap.importAlliancesSuccess', {
+          count: importedCount,
+          unit: importedCount === 1 ? 'alliance' : 'alliances',
+        }));
       onOpenChange(false);
     } catch {
-      const message = t('personalMap.importAlliancesFailed');
+      const message = playerCentric
+        ? t('personalMap.playerImport.failed')
+        : t('personalMap.importAlliancesFailed');
       const importedIds = new Set(selected.slice(0, importedCount).map(({ id }) => id));
       setSelectedAllianceIds((current) => current.filter((id) => !importedIds.has(id)));
       const failureMessage = importedCount > 0
-        ? t('personalMap.importAlliancesPartialFailed', {
-          imported: importedCount,
-          total: selected.length,
-          error: message,
-        })
+        ? playerCentric
+          ? t('personalMap.playerImport.partialFailure', {
+            imported: importedCount,
+            total: selected.length,
+          })
+          : t('personalMap.importAlliancesPartialFailed', {
+            imported: importedCount,
+            total: selected.length,
+            error: message,
+          })
         : message;
       setError(null);
       toast.error(failureMessage);
@@ -188,8 +243,14 @@ export function PersonalMapAllianceImportDialog({
     >
       <DialogContent className="personal-map-dialog personal-map-alliance-import-dialog">
         <DialogHeader>
-          <DialogTitle>{t('personalMap.importAlliancesTitle')}</DialogTitle>
-          <DialogDescription>{t('personalMap.importAlliancesDescription')}</DialogDescription>
+          <DialogTitle>
+            {playerCentric ? t('personalMap.playerImport.title') : t('personalMap.importAlliancesTitle')}
+          </DialogTitle>
+          <DialogDescription>
+            {playerCentric
+              ? t('personalMap.playerImport.description')
+              : t('personalMap.importAlliancesDescription')}
+          </DialogDescription>
         </DialogHeader>
         <div className="personal-map-alliance-import-source">
           <span>{t('personalMap.importAlliancesSourceMap')}</span>
@@ -235,15 +296,23 @@ export function PersonalMapAllianceImportDialog({
         )}
         {sourceMapId && !loading && sourceAlliances.length > 0 && (
           <p className="personal-map-alliance-import-capacity" aria-live="polite">
-            {t('personalMap.importAlliancesCapacity', { count: remainingSlots })}
+            {playerCentric
+              ? t('personalMap.playerImport.capacity', { count: remainingSlots })
+              : t('personalMap.importAlliancesCapacity', { count: remainingSlots })}
           </p>
         )}
         <fieldset
           className={`personal-map-alliance-import-list${sourceAlliances.length > 0 && sourceAlliances.length < 5 ? ' has-fewer-than-five' : ''}`}
           disabled={busy || loading}
-          aria-label={t('personalMap.importAlliancesListLabel')}
+          aria-label={playerCentric
+            ? t('personalMap.playerImport.listLabel')
+            : t('personalMap.importAlliancesListLabel')}
         >
-          <legend>{t('personalMap.importAlliancesListLabel')}</legend>
+          <legend>
+            {playerCentric
+              ? t('personalMap.playerImport.listLabel')
+              : t('personalMap.importAlliancesListLabel')}
+          </legend>
           {loading ? (
             <div className="personal-map-alliance-import-loading" role="status">
               <span className="personal-map-alliance-import-loading-icon" aria-hidden="true">
@@ -263,11 +332,17 @@ export function PersonalMapAllianceImportDialog({
               </span>
               <span className="personal-map-alliance-import-empty-title">
                 {error
-                  ? t('personalMap.importAlliancesLoadFailed')
+                  ? playerCentric
+                    ? t('personalMap.playerImport.loadFailed')
+                    : t('personalMap.importAlliancesLoadFailed')
                   : sourceMapId
-                    ? t('personalMap.importAlliancesEmpty')
+                    ? playerCentric
+                      ? t('personalMap.playerImport.empty')
+                      : t('personalMap.importAlliancesEmpty')
                     : sourceMaps.length === 0
-                      ? t('personalMap.importAlliancesNoSourceMaps')
+                      ? playerCentric
+                        ? t('personalMap.playerImport.noSourceMaps')
+                        : t('personalMap.importAlliancesNoSourceMaps')
                       : t('personalMap.importAlliancesChooseMap')}
               </span>
               {!error && !sourceMapId && sourceMaps.length > 0 && (
@@ -283,7 +358,7 @@ export function PersonalMapAllianceImportDialog({
               const atCapacity = selectedAllianceIds.length >= remainingSlots;
               return (
                 <label
-                  className={`personal-map-alliance-import-item${duplicate ? ' is-duplicate' : ''}`}
+                  className={`personal-map-alliance-import-item${playerCentric ? ' is-player' : ''}${duplicate ? ' is-duplicate' : ''}`}
                   key={alliance.id}
                 >
                   <input
@@ -298,11 +373,31 @@ export function PersonalMapAllianceImportDialog({
                       setError(null);
                     }}
                   />
-                  <span className="personal-map-alliance-import-color" style={{ backgroundColor: alliance.color }} />
-                  <span className="personal-map-alliance-import-name">
-                    <strong>{alliance.tag}</strong>
-                    {alliance.name && <span>{alliance.name}</span>}
-                  </span>
+                  {playerCentric ? (
+                    sourcePlayerImageUrls.get(alliance.id) ? (
+                      <img
+                        className="personal-map-alliance-import-player-image"
+                        src={sourcePlayerImageUrls.get(alliance.id)}
+                        alt={t('personalMap.bulkPlayersDialog.playerPictureAlt', { name: alliance.name })}
+                      />
+                    ) : (
+                      <span className="personal-map-alliance-import-player-placeholder" aria-hidden="true">
+                        <UserRound size={18} />
+                      </span>
+                    )
+                  ) : (
+                    <span className="personal-map-alliance-import-color" style={{ backgroundColor: alliance.color }} />
+                  )}
+                  {playerCentric ? (
+                    <span className="personal-map-alliance-import-player-name" title={alliance.name}>
+                      {alliance.name}
+                    </span>
+                  ) : (
+                    <span className="personal-map-alliance-import-name">
+                      <strong>{alliance.tag}</strong>
+                      {alliance.name && <span>{alliance.name}</span>}
+                    </span>
+                  )}
                   {duplicate && (
                     <span className="personal-map-alliance-import-duplicate">
                       {t('personalMap.importAlliancesAlreadyExists')}
@@ -329,8 +424,12 @@ export function PersonalMapAllianceImportDialog({
             onClick={() => { void importSelectedAlliances(); }}
           >
             {busy
-              ? t('common.actions.saving')
-              : t('personalMap.importAlliancesButton', { count: selectedAllianceIds.length })}
+              ? playerCentric
+                ? t('personalMap.playerImport.importing')
+                : t('common.actions.saving')
+              : playerCentric
+                ? t('personalMap.playerImport.importSelected', { count: selectedAllianceIds.length })
+                : t('personalMap.importAlliancesButton', { count: selectedAllianceIds.length })}
           </button>
         </DialogFooter>
       </DialogContent>

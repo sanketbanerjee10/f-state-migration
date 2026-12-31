@@ -1,6 +1,7 @@
 import type { PersonalMapAllianceInput } from './personalMapApi';
 
 export const MAX_PERSONAL_MAP_ALLIANCES = 10;
+export const MAX_PERSONAL_MAP_PLAYERS = 40;
 export const MAX_PERSONAL_ALLIANCE_TAG_LENGTH = 4;
 export const MAX_PERSONAL_ALLIANCE_NAME_LENGTH = 12;
 
@@ -28,9 +29,10 @@ export function normalizePersonalAllianceTag(tag: string): string {
 
 export function validatePersonalAllianceDrafts(
   alliances: readonly PersonalMapAllianceInput[],
+  maxCount = MAX_PERSONAL_MAP_ALLIANCES,
 ): AllianceDraftError | null {
   if (alliances.length < 1) return 'minimum';
-  if (alliances.length > MAX_PERSONAL_MAP_ALLIANCES) return 'maximum';
+  if (alliances.length > maxCount) return 'maximum';
 
   const names = new Set<string>();
   const tags = new Set<string>();

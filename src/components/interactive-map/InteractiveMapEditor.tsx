@@ -63,7 +63,10 @@ import {
   InteractiveMapAllianceDeleteConfirmation,
   InteractiveMapAllianceDetailsDialog,
 } from './InteractiveMapAllianceDialogs';
-import { InteractiveMapPlayerDialog } from './InteractiveMapPlayerDialogs';
+import {
+  InteractiveMapBulkPlayersDialog,
+  InteractiveMapPlayerDialog,
+} from './InteractiveMapPlayerDialogs';
 import { PersonalMapAllianceImportDialog } from './PersonalMapAllianceImportDialog';
 import { InteractiveMapAssignmentPopup } from './InteractiveMapAssignmentPopup';
 import type {
@@ -71,6 +74,7 @@ import type {
   ThreeMapStructuresHandle,
 } from './ThreeMapStructuresLayer';
 import type {
+  PersonalMapAlliance,
   PersonalMapAllianceInput,
   PersonalMapAssignment,
   PersonalMapData,
@@ -93,13 +97,20 @@ import { drawCurvedAllianceLabel } from '@/lib/curvedAllianceLabel';
 import { sortModes, type MapStageMode } from '@/lib/mapStageLogic';
 import { SerializedSaveQueue } from '@/lib/serializedSaveQueue';
 import {
+  MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
   MAX_PERSONAL_MAP_ALLIANCES,
+  MAX_PERSONAL_MAP_PLAYERS,
   normalizePersonalAllianceName,
   normalizePersonalAllianceTag,
   validatePersonalAllianceDrafts,
 } from '@/lib/personalMapValidation';
 import { getPersonalMapAllianceTag } from '@/lib/personalMapApi';
 import { deletePlayerImage, readPlayerImage, savePlayerImage } from '@/lib/playerImageStore';
+import {
+  PLAYER_HQ_AURA_DURATION_MS,
+  PLAYER_AVATAR_RIGHT_OFFSET,
+  PLAYER_AVATAR_SIZE,
+} from '@/lib/playerStructureLayout';
 import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
@@ -469,6 +480,7 @@ function drawStructureLabel(
   gap = 11,
   fixedPoint?: Point,
   devicePixelRatio = 1,
+  labelOffsetX = 0,
 ): void {
   ctx.save();
   const screenCompensatedScale = viewScale * devicePixelRatio;
@@ -482,7 +494,7 @@ function drawStructureLabel(
   const halfHeight = city.height * visualScale / 2;
   const labelX = position === 'top-left'
     ? city.x - halfWidth + 28 / screenCompensatedScale
-    : city.x;
+    : city.x + labelOffsetX;
   const topLabelOffset = position === 'top' ? 20 : 11;
   const labelY = position === 'bottom'
     ? city.y + halfHeight + gap / screenCompensatedScale
@@ -760,6 +772,13 @@ export interface InteractiveMapEditorProps {
   structureOnlyAssignment?: boolean;
   playerCentric?: boolean;
   draggableStructures?: boolean;
+  onStructurePositionChange?: (
+    cityId: string,
+    position: Point,
+    positions: Record<string, Point>,
+  ) => void;
+  savedStructurePositions?: Record<string, Point>;
+  onSelectedModeChange?: (modeId: string) => void;
   showStructureCoordinates?: boolean;
   regionHighlights?: Array<{
     regionId: string;
@@ -775,6 +794,12 @@ export interface InteractiveMapEditorProps {
   showSelectedCityCoordinates?: boolean;
   showAssignmentPopupCoordinates?: boolean;
   showMapModes?: boolean;
+  canManageModes?: boolean;
+  showStagePatterns?: boolean;
+  showStageCompare?: boolean;
+  stageDialogTitle?: string;
+  modeLabels?: Record<string, string>;
+  modeDescriptions?: Record<string, string>;
   assignmentPopupGap?: number;
   allowMultiRegionAssignment?: boolean;
   separateAllianceGroupsByRegionBand?: boolean;
@@ -817,6 +842,7 @@ export interface InteractiveMapEditorProps {
   onPlaybackActionChange?: (action: PersonalMapToolbarPlaybackAction | null) => void;
   onSaveLocalDraft?: () => Promise<void>;
   onLocalDraftChange?: () => void;
+  loadPersonalMapAlliances?: (mapId: string) => Promise<PersonalMapAlliance[]>;
   onAddPersonalAlliance?: (alliance: PersonalMapAllianceInput) => Promise<string | void>;
   onUpdatePersonalAlliance?: (
     allianceId: string,
@@ -844,6 +870,9 @@ export function InteractiveMapEditor({
   structureOnlyAssignment = false,
   playerCentric = false,
   draggableStructures = false,
+  onStructurePositionChange,
+  savedStructurePositions,
+  onSelectedModeChange,
   showStructureCoordinates = true,
   regionHighlights = [],
   showAssignmentPatterns = true,
@@ -854,6 +883,12 @@ export function InteractiveMapEditor({
   showSelectedCityCoordinates = true,
   showAssignmentPopupCoordinates = true,
   showMapModes = true,
+  canManageModes = true,
+  showStagePatterns = true,
+  showStageCompare = true,
+  stageDialogTitle,
+  modeLabels = {},
+  modeDescriptions = {},
   assignmentPopupGap = 12,
   allowMultiRegionAssignment = true,
   separateAllianceGroupsByRegionBand = false,
@@ -887,6 +922,7 @@ export function InteractiveMapEditor({
   onPlaybackActionChange,
   onSaveLocalDraft,
   onLocalDraftChange,
+  loadPersonalMapAlliances,
   onAddPersonalAlliance,
   onUpdatePersonalAlliance,
   onDeletePersonalAlliance,
@@ -896,6 +932,9 @@ export function InteractiveMapEditor({
   tutorialHighlightAssignmentRegion = false,
 }: InteractiveMapEditorProps) {
   const { t } = useTranslation();
+  const personalMapEntryLimit = playerCentric
+    ? MAX_PERSONAL_MAP_PLAYERS
+    : MAX_PERSONAL_MAP_ALLIANCES;
   const isMobile = useIsMobile();
   const queryClient = useQueryClient();
   const isPersonalMap = personalMap !== undefined;
@@ -934,6 +973,7 @@ export function InteractiveMapEditor({
   const mapAssignmentsError = !isPersonalMap && mapAssignmentsQuery.isError && !mapAssignmentsQuery.data;
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = externalCanvasRef ?? internalCanvasRef;
+  const playerStructureLabelsCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const threeStructuresRef = useRef<ThreeMapStructuresHandle | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<MapExport>(() => {
@@ -947,6 +987,25 @@ export function InteractiveMapEditor({
       }
       : map;
   });
+  useEffect(() => {
+    if (!mapDefinition) return;
+    const cityPositions = new Map(mapDefinition.cities.map((city) => [city.id, city]));
+    setData((current) => {
+      let changed = false;
+      const cities = current.cities.map((city) => {
+        const positionedCity = cityPositions.get(city.id);
+        if (
+          !positionedCity
+          || (city.x === positionedCity.x && city.y === positionedCity.y)
+        ) {
+          return city;
+        }
+        changed = true;
+        return { ...city, x: positionedCity.x, y: positionedCity.y };
+      });
+      return changed ? { ...current, cities } : current;
+    });
+  }, [mapDefinition]);
   const centralStructureTargets = useMemo(
     () => getCentralStructureAssignmentTargets(data.regions, data.cities),
     [data.cities, data.regions],
@@ -996,6 +1055,9 @@ export function InteractiveMapEditor({
       },
     ], [personalMap?.modes, t]);
   const { selectedModeId, compare, selectMode, setCompare } = useStageView(stageModes, { defaultCompare });
+  useEffect(() => {
+    if (selectedModeId) onSelectedModeChange?.(selectedModeId);
+  }, [onSelectedModeChange, selectedModeId]);
   const orderedModeIds = useMemo(
     () => sortModes(stageModes).map(({ id }) => id),
     [stageModes],
@@ -1032,6 +1094,7 @@ export function InteractiveMapEditor({
     pointerId: number;
     startClient: Point;
     startMap: Point;
+    position: Point;
   } | null>(null);
   const [cursorPosition, setCursorPosition] = useState<Point | null>(null);
   const [mapSaveState, setMapSaveState] = useState<PersonalMapSaveState>('idle');
@@ -1058,6 +1121,12 @@ export function InteractiveMapEditor({
   const [playerExistingImageUrl, setPlayerExistingImageUrl] = useState<string | null>(null);
   const [playerImageRemoved, setPlayerImageRemoved] = useState(false);
   const [playerImageUrls, setPlayerImageUrls] = useState<Map<string, string>>(new Map());
+  const [playerImageRefresh, setPlayerImageRefresh] = useState(0);
+  const [playerStructureAuraVersion, setPlayerStructureAuraVersion] = useState(0);
+  const newPlayerStructureAuraUntilRef = useRef(new Map<string, number>());
+  const [bulkPlayersDialogOpen, setBulkPlayersDialogOpen] = useState(false);
+  const [bulkPlayersDialogError, setBulkPlayersDialogError] = useState<string | null>(null);
+  const [bulkPlayersDialogBusy, setBulkPlayersDialogBusy] = useState(false);
   const [allianceDialogError, setAllianceDialogError] = useState<string | null>(null);
   const [allianceDialogBusy, setAllianceDialogBusy] = useState(false);
   const [allianceImportDialogOpen, setAllianceImportDialogOpen] = useState(false);
@@ -1100,6 +1169,11 @@ export function InteractiveMapEditor({
     setAllianceDialog({ allianceId: null, tag: '', name: '', color: '#718096' });
   }, []);
 
+  const openBulkPlayersDialog = useCallback(() => {
+    setBulkPlayersDialogError(null);
+    setBulkPlayersDialogOpen(true);
+  }, []);
+
   useEffect(() => {
     if (!playerCentric || !personalMap) {
       setPlayerImageUrls(new Map());
@@ -1108,8 +1182,12 @@ export function InteractiveMapEditor({
     let cancelled = false;
     const urls = new Map<string, string>();
     void Promise.all(personalMap.alliances.map(async (alliance) => {
-      const image = await readPlayerImage(alliance.id);
-      if (image) urls.set(alliance.id, URL.createObjectURL(image));
+      try {
+        const image = await readPlayerImage(alliance.id);
+        if (image) urls.set(alliance.id, URL.createObjectURL(image));
+      } catch (imageError) {
+        console.error(`Unable to load player image for ${alliance.id}.`, imageError);
+      }
     })).then(() => {
       if (cancelled) {
         urls.forEach((url) => URL.revokeObjectURL(url));
@@ -1121,10 +1199,19 @@ export function InteractiveMapEditor({
       cancelled = true;
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [personalMap, playerCentric]);
+  }, [personalMap, playerCentric, playerImageRefresh]);
 
   useEffect(() => {
     if (!playerCentric || !personalMap) return;
+    const pendingAuraUntilByPlayerId = new Map<string, number>();
+    personalMap.alliances.forEach((player) => {
+      const auraUntil = newPlayerStructureAuraUntilRef.current.get(player.id);
+      if (auraUntil !== undefined) pendingAuraUntilByPlayerId.set(player.id, auraUntil);
+    });
+    const selectedPlayerId = personalMap.alliances.some((player) =>
+      player.id === viewingAllianceTag)
+      ? viewingAllianceTag
+      : null;
     setData((current) => {
       const currentPlayerCities = new Map(
         current.cities
@@ -1132,30 +1219,42 @@ export function InteractiveMapEditor({
           .map((city) => [city.id, city]),
       );
       const waterTower = current.cities.find((city) => city.type === 'water-plant');
-      const structureWidth = waterTower?.width ?? 60.9375;
-      const structureHeight = waterTower?.height ?? structureWidth;
+      const structureWidth = (waterTower?.width ?? 60.9375) * 0.71875;
+      const structureHeight = (waterTower?.height ?? 60.9375) * 0.71875;
       const playerCities = personalMap.alliances.map((player, index) => {
         const id = `player-structure-${player.id}`;
         const existing = currentPlayerCities.get(id);
+        const playerStructureAuraSelected = player.id === selectedPlayerId;
+        const playerStructureAuraUntil = selectedPlayerId
+          ? undefined
+          : pendingAuraUntilByPlayerId.get(player.id) ?? existing?.playerStructureAuraUntil;
         return existing
           ? {
             ...existing,
+            x: savedStructurePositions?.[id]?.x ?? existing.x,
+            y: savedStructurePositions?.[id]?.y ?? existing.y,
             name: player.name,
             width: structureWidth,
             height: structureHeight,
             playerImageUrl: playerImageUrls.get(player.id),
+            playerStructureAuraSelected,
+            playerStructureAuraUntil,
           }
           : {
             id,
             name: player.name,
             type: 'command-base' as const,
-            x: Math.max(55, current.mapWidth - 65 - (index % 4) * 120),
-            y: Math.max(55, current.mapHeight - 80 - Math.floor(index / 4) * 125),
+            x: savedStructurePositions?.[id]?.x
+              ?? Math.max(55, current.mapWidth - 65 - (index % 4) * 120),
+            y: savedStructurePositions?.[id]?.y
+              ?? Math.max(55, current.mapHeight - 80 - Math.floor(index / 4) * 125),
             width: structureWidth,
             height: structureHeight,
             allianceId: null,
             regionId: null,
             playerImageUrl: playerImageUrls.get(player.id),
+            playerStructureAuraSelected,
+            playerStructureAuraUntil,
           };
       });
       const mapCities = current.cities.filter((city) =>
@@ -1165,7 +1264,17 @@ export function InteractiveMapEditor({
         cities: [...mapCities, ...playerCities],
       };
     });
-  }, [personalMap?.alliances, playerCentric, playerImageUrls]);
+    pendingAuraUntilByPlayerId.forEach((_auraUntil, playerId) => {
+      newPlayerStructureAuraUntilRef.current.delete(playerId);
+    });
+  }, [
+    personalMap?.alliances,
+    playerCentric,
+    playerImageUrls,
+    playerStructureAuraVersion,
+    savedStructurePositions,
+    viewingAllianceTag,
+  ]);
 
   useEffect(() => () => {
     if (playerExistingImageUrl) URL.revokeObjectURL(playerExistingImageUrl);
@@ -1697,10 +1806,26 @@ export function InteractiveMapEditor({
       canvas.width = Math.round(bounds.width * dpr);
       canvas.height = Math.round(bounds.height * dpr);
     }
+    const playerLabelsCanvas = isExport ? null : playerStructureLabelsCanvasRef.current;
+    if (
+      playerLabelsCanvas
+      && (
+        playerLabelsCanvas.width !== Math.round(bounds.width * dpr)
+        || playerLabelsCanvas.height !== Math.round(bounds.height * dpr)
+      )
+    ) {
+      playerLabelsCanvas.width = Math.round(bounds.width * dpr);
+      playerLabelsCanvas.height = Math.round(bounds.height * dpr);
+    }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const playerLabelsCtx = playerLabelsCanvas?.getContext('2d') ?? null;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, bounds.width, bounds.height);
+    if (playerLabelsCtx) {
+      playerLabelsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      playerLabelsCtx.clearRect(0, 0, bounds.width, bounds.height);
+    }
     const viewZoom = useDefaultView ? 1 : zoom;
     const view = useDefaultView
       ? {
@@ -1750,6 +1875,8 @@ export function InteractiveMapEditor({
     const showCityLabels = false;
     ctx.translate(view.offsetX, view.offsetY);
     ctx.scale(view.scale, view.scale);
+    playerLabelsCtx?.translate(view.offsetX, view.offsetY);
+    playerLabelsCtx?.scale(view.scale, view.scale);
 
     ctx.fillStyle = '#0d151f';
     ctx.fillRect(0, 0, data.mapWidth, data.mapHeight);
@@ -2253,17 +2380,23 @@ export function InteractiveMapEditor({
         : target.city.name === 'Turret 3'
           ? 'top-left'
           : 'bottom';
+      const isPlayerStructure = target.city.id.startsWith('player-structure-');
+      const labelContext = isPlayerStructure && playerLabelsCtx ? playerLabelsCtx : ctx;
       drawStructureLabel(
-        ctx,
+        labelContext,
         target.city,
         allianceTagLabel,
         view.scale,
         allianceTagFontSize,
         labelPosition,
         target.hitScale ?? 1,
-        target.hitScale ? 3 : 11,
+        isPlayerStructure ? 11 : target.hitScale ? 3 : 11,
         target.labelPoint,
         dpr,
+        isPlayerStructure && target.city.playerImageUrl
+          ? (target.city.width
+            * (2 * PLAYER_AVATAR_RIGHT_OFFSET + PLAYER_AVATAR_SIZE - 100)) / 400
+          : 0,
       );
     }
 
@@ -2606,12 +2739,21 @@ export function InteractiveMapEditor({
     activePointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     pointerStartPositionsRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     const mapPoint = screenToMap(event.clientX, event.clientY);
-    const target = draggableStructures
-      ? structureTargets.find((candidate) =>
+    const canDragStructure = (candidate: typeof structureTargets[number]) =>
       candidate.city.type !== 'base'
       && candidate.city.type !== 'power-furnace'
-      && !FIXED_CANYON_BASE_CITY_IDS.has(candidate.city.id)
-      && isPointInStructureTarget(mapPoint, candidate))
+      && candidate.city.type !== 'mutant-brute'
+      && !FIXED_CANYON_BASE_CITY_IDS.has(candidate.city.id);
+    const hitStructureId = draggableStructures
+      ? threeStructuresRef.current?.hitTestMapPoint(mapPoint)
+      : null;
+    const target = draggableStructures
+      ? (hitStructureId
+        ? structureTargets.find((candidate) =>
+          candidate.city.id === hitStructureId && canDragStructure(candidate))
+        : undefined)
+        ?? structureTargets.find((candidate) =>
+          canDragStructure(candidate) && isPointInStructureTarget(mapPoint, candidate))
       : undefined;
     if (target) {
       structureDragRef.current = {
@@ -2619,6 +2761,7 @@ export function InteractiveMapEditor({
         pointerId: event.pointerId,
         startClient: { x: event.clientX, y: event.clientY },
         startMap: { x: target.city.x, y: target.city.y },
+        position: { x: target.city.x, y: target.city.y },
       };
       setDrag(null);
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -2654,15 +2797,15 @@ export function InteractiveMapEditor({
       const mapPoint = screenToMap(event.clientX, event.clientY);
       const startPoint = screenToMap(structureDrag.startClient.x, structureDrag.startClient.y);
       const delta = { x: mapPoint.x - startPoint.x, y: mapPoint.y - startPoint.y };
+      structureDrag.position = {
+        x: Math.max(0, Math.min(data.mapWidth, structureDrag.startMap.x + delta.x)),
+        y: Math.max(0, Math.min(data.mapHeight, structureDrag.startMap.y + delta.y)),
+      };
       setData((current) => ({
         ...current,
         cities: current.cities.map((city) =>
           city.id === structureDrag.cityId
-            ? {
-              ...city,
-              x: Math.max(0, Math.min(current.mapWidth, structureDrag.startMap.x + delta.x)),
-              y: Math.max(0, Math.min(current.mapHeight, structureDrag.startMap.y + delta.y)),
-            }
+            ? { ...city, ...structureDrag.position }
             : city),
       }));
       return;
@@ -2727,6 +2870,14 @@ export function InteractiveMapEditor({
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (structureDragRef.current?.pointerId === event.pointerId) {
+      const { cityId, position, startMap } = structureDragRef.current;
+      if (position.x !== startMap.x || position.y !== startMap.y) {
+        onStructurePositionChange?.(
+          cityId,
+          position,
+          Object.fromEntries(data.cities.map(({ id, x, y }) => [id, { x, y }])),
+        );
+      }
       structureDragRef.current = null;
       pointerStartPositionsRef.current.delete(event.pointerId);
       activePointersRef.current.delete(event.pointerId);
@@ -2756,6 +2907,17 @@ export function InteractiveMapEditor({
   };
 
   const handlePointerCancel = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (structureDragRef.current?.pointerId === event.pointerId) {
+      const { cityId, position, startMap } = structureDragRef.current;
+      if (position.x !== startMap.x || position.y !== startMap.y) {
+        onStructurePositionChange?.(
+          cityId,
+          position,
+          Object.fromEntries(data.cities.map(({ id, x, y }) => [id, { x, y }])),
+        );
+      }
+      structureDragRef.current = null;
+    }
     pointerStartPositionsRef.current.delete(event.pointerId);
     activePointersRef.current.delete(event.pointerId);
     pinchRef.current = null;
@@ -2977,6 +3139,13 @@ export function InteractiveMapEditor({
         : undefined,
     };
   });
+  const markPlayerStructureAsNew = (playerId: string) => {
+    newPlayerStructureAuraUntilRef.current.set(
+      playerId,
+      Date.now() + PLAYER_HQ_AURA_DURATION_MS,
+    );
+    setPlayerStructureAuraVersion((version) => version + 1);
+  };
   const selectViewingAlliance = (tag: string) => {
     setViewingAllianceTag((currentTag) => currentTag === tag ? null : tag);
     setIsAllianceDetailsOpen(false);
@@ -3196,9 +3365,19 @@ export function InteractiveMapEditor({
 
   const saveAlliance = async () => {
     if (!allianceDialog) return;
+    if (
+      !allianceDialog.allianceId
+      && personalMap
+      && personalMap.alliances.length >= personalMapEntryLimit
+    ) {
+      setAllianceDialogError(t(playerCentric ? 'personalMap.playerLimit' : 'personalMap.allianceLimit'));
+      return;
+    }
     const name = normalizePersonalAllianceName(allianceDialog.name);
-    if (playerCentric && !name) {
-      setAllianceDialogError('Player name is required.');
+    const hasPlayerImage = Boolean(playerImageFile)
+      || Boolean(playerExistingImageUrl && !playerImageRemoved);
+    if (playerCentric && !name && !hasPlayerImage) {
+      setAllianceDialogError(t('personalMap.playerDialog.nameOrImageRequired'));
       return;
     }
     const tag = playerCentric
@@ -3237,12 +3416,15 @@ export function InteractiveMapEditor({
         if (!onAddPersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
         const createdId = await onAddPersonalAlliance(allianceInput);
         playerId = createdId ?? null;
+        if (playerCentric && createdId) markPlayerStructureAsNew(createdId);
       }
       if (playerCentric && playerId && playerImageFile) {
         await savePlayerImage(playerId, playerImageFile);
+        setPlayerImageRefresh((version) => version + 1);
       }
       if (playerCentric && playerId && playerImageRemoved) {
         await deletePlayerImage(playerId);
+        setPlayerImageRefresh((version) => version + 1);
       }
       if (localOnly) localDraftDirtyRef.current = true;
       setAllianceDialog(null);
@@ -3252,6 +3434,76 @@ export function InteractiveMapEditor({
       toast.error(t('personalMap.allianceSaveFailed'));
     } finally {
       setAllianceDialogBusy(false);
+    }
+  };
+
+  const addBulkPlayers = async (files: File[]) => {
+    if (!files.length) return;
+    if (!onAddPersonalAlliance) {
+      setBulkPlayersDialogError(t('personalMap.allianceSaveUnavailable'));
+      return;
+    }
+
+    const currentAlliances = personalMap?.alliances ?? [];
+    const remainingSlots = personalMapEntryLimit - currentAlliances.length;
+    if (files.length > remainingSlots) {
+      setBulkPlayersDialogError(
+        t('personalMap.bulkPlayersDialog.tooManyPlayers', { count: remainingSlots }),
+      );
+      return;
+    }
+
+    const usedNames = new Set(currentAlliances
+      .map((alliance) => normalizePersonalAllianceName(alliance.name).toLowerCase())
+      .filter(Boolean));
+    const usedTags = new Set(currentAlliances.map((alliance) =>
+      normalizePersonalAllianceTag(alliance.tag)));
+    let createdCount = 0;
+    setBulkPlayersDialogBusy(true);
+    setBulkPlayersDialogError(null);
+    try {
+      for (const [index, file] of files.entries()) {
+        const fileName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+        const baseName = normalizePersonalAllianceName(fileName)
+          .slice(0, MAX_PERSONAL_ALLIANCE_NAME_LENGTH);
+        const defaultName = t('personalMap.playerDialog.defaultPlayerName', { number: index + 1 });
+        let name = baseName || defaultName;
+        if (usedNames.has(name.toLowerCase())) {
+          let suffix = 2;
+          do {
+            const suffixText = ` ${suffix}`;
+            name = `${(baseName || defaultName).slice(0, MAX_PERSONAL_ALLIANCE_NAME_LENGTH - suffixText.length)}${suffixText}`;
+            suffix += 1;
+          } while (usedNames.has(name.toLowerCase()));
+        }
+        usedNames.add(name.toLowerCase());
+
+        let tag = '';
+        do {
+          tag = `${Date.now().toString(36).slice(-4)}${Math.random().toString(36).slice(2, 4)}`
+            .toUpperCase()
+            .slice(0, 4);
+        } while (usedTags.has(tag));
+        usedTags.add(tag);
+
+        const allianceInput = { tag, name, color: '#718096' };
+        const validationError = validatePersonalAllianceDrafts([allianceInput]);
+        if (validationError) throw new Error('A player name or tag could not be generated.');
+        const playerId = await onAddPersonalAlliance(allianceInput);
+        if (!playerId) throw new Error('The player could not be saved.');
+        markPlayerStructureAsNew(playerId);
+        createdCount += 1;
+        await savePlayerImage(playerId, file);
+        setPlayerImageRefresh((version) => version + 1);
+      }
+      setBulkPlayersDialogOpen(false);
+    } catch {
+      const progress = createdCount > 0
+        ? ` ${t('personalMap.bulkPlayersDialog.partialFailure', { count: createdCount })}`
+        : '';
+      setBulkPlayersDialogError(`${t('personalMap.bulkPlayersDialog.failed')}${progress}`);
+    } finally {
+      setBulkPlayersDialogBusy(false);
     }
   };
 
@@ -3272,7 +3524,7 @@ export function InteractiveMapEditor({
     setAllianceDialogError(null);
     try {
       if (!onDeletePersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
-      const clearAssignedAlliance = (markDirty: boolean) => {
+      const clearAssignedAlliance = () => {
         const nextSets = { ...assignmentSetsRef.current };
         let assignmentsChanged = false;
         const modeIds = personalMap
@@ -3289,7 +3541,6 @@ export function InteractiveMapEditor({
           }
           if (stageChanged) {
             nextSets[modeId] = assignments;
-            if (markDirty) dirtyModesRef.current.add(modeId);
             assignmentVersionsRef.current[modeId] = (assignmentVersionsRef.current[modeId] ?? 0) + 1;
             assignmentsChanged = true;
           }
@@ -3297,28 +3548,18 @@ export function InteractiveMapEditor({
         if (assignmentsChanged) {
           assignmentSetsRef.current = nextSets;
           setAssignmentSets(nextSets);
-          if (markDirty) setDirtyModes(new Set(dirtyModesRef.current));
         }
-        return assignmentsChanged;
       };
 
-      if (localOnly) {
-        if (clearAssignedAlliance(true)) {
-          localDraftDirtyRef.current = true;
-          onLocalDraftChange?.();
-          await saveDirtyPersonalAssignments();
-          if (dirtyModesRef.current.size > 0 || localDraftDirtyRef.current) {
-            throw new Error(t('personalMap.deleteAllianceUnassignFailed'));
-          }
-        }
-      }
-      // The server deletion also removes assignments, so a separate save must not gate it.
       await onDeletePersonalAlliance(allianceId);
-      if (playerCentric) await deletePlayerImage(allianceId);
-      if (localOnly) {
-        localDraftDirtyRef.current = true;
-      } else {
-        clearAssignedAlliance(false);
+      clearAssignedAlliance();
+      if (playerCentric) {
+        try {
+          await deletePlayerImage(allianceId);
+        } catch (imageError) {
+          console.error('The player was deleted, but its profile image could not be removed.', imageError);
+          toast.error(t('personalMap.deletePlayerImageFailed'));
+        }
       }
       if (viewingAllianceTag === allianceId) {
         setViewingAllianceTag(null);
@@ -3327,9 +3568,13 @@ export function InteractiveMapEditor({
       setIsAllianceDeleteConfirmationOpen(false);
       setAllianceDialog(null);
       setAllianceActionError(null);
-    } catch {
-      setAllianceDialogError(null);
-      toast.error(t('personalMap.allianceDeleteFailed'));
+    } catch (error) {
+      console.error('Unable to delete the personal-map entry.', error);
+      const message = playerCentric
+        ? t('personalMap.deletePlayerFailed')
+        : t('personalMap.allianceDeleteFailed');
+      setAllianceDialogError(message);
+      toast.error(message);
     } finally {
       setAllianceDialogBusy(false);
     }
@@ -3566,7 +3811,7 @@ export function InteractiveMapEditor({
             playerCentric={playerCentric}
             playerImageUrls={playerImageUrls}
             showUnassignedCities={showUnassignedCities}
-            allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}
+            allianceLimitReached={(personalMap?.alliances.length ?? 0) >= personalMapEntryLimit}
             viewingAllianceTag={viewingAllianceTag}
             allianceRegionCounts={new Map(legendGroups.map((group) => [
               group.tag ?? group.id,
@@ -3584,9 +3829,10 @@ export function InteractiveMapEditor({
               setIsMobileSidebarOpen(false);
             }}
             onAddAlliance={openAddAllianceDialog}
+            onBulkAddPlayers={playerCentric ? openBulkPlayersDialog : undefined}
             onImportAlliances={
               isPersonalMap
-              && personalMap?.id
+              && (selectedMapId ?? personalMap?.id)
               && onAddPersonalAlliance
               && availablePersonalMaps.length > 1
                 ? () => {
@@ -3658,7 +3904,7 @@ export function InteractiveMapEditor({
               boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <strong>Structure coordinates</strong>
+                <strong>{t('personalMap.structureCoordinates')}</strong>
                 <button
                   type="button"
                   className="button button-secondary"
@@ -3714,13 +3960,20 @@ export function InteractiveMapEditor({
               />
             </Suspense>
           )}
+          {playerCentric && (
+            <canvas
+              ref={playerStructureLabelsCanvasRef}
+              className="map-player-structure-label-canvas"
+              aria-hidden="true"
+            />
+          )}
           {mapStructuresLoading && (
             <div
               className="personal-map-full-state map-canvas-loading-state"
               style={{ position: 'absolute', inset: 0, zIndex: 15 }}
               role="status"
               aria-live="polite"
-              aria-label="Loading map"
+              aria-label={t('personalMap.loadingMap')}
             >
               <div className="personal-map-swap-loader" aria-hidden="true">
                 <MapIcon className="personal-map-swap-loader-icon" size={64} strokeWidth={1.75} />
@@ -3736,7 +3989,12 @@ export function InteractiveMapEditor({
               modes={stageModes}
               selectedModeId={selectedModeId}
               compare={compare}
-              canManage={!readOnly && isPersonalMap}
+              canManage={!readOnly && isPersonalMap && canManageModes}
+              showPatterns={showStagePatterns}
+              showCompare={showStageCompare}
+              dialogTitle={stageDialogTitle}
+              modeLabels={modeLabels}
+              modeDescriptions={modeDescriptions}
               actions={stageModeActions}
               onOpenModeEditor={openPersonalModeEditor}
               onSelectMode={(modeId) => {
@@ -3895,7 +4153,7 @@ export function InteractiveMapEditor({
               }}
               isSaving={isSaving}
               isPersonalMap={isPersonalMap}
-              allianceLimitReached={(personalMap?.alliances.length ?? 0) >= MAX_PERSONAL_MAP_ALLIANCES}
+              allianceLimitReached={(personalMap?.alliances.length ?? 0) >= personalMapEntryLimit}
               onAssign={assignAlliance}
               onAddAlliance={openAddAllianceDialog}
               onDismiss={dismissAssignment}
@@ -4036,21 +4294,50 @@ export function InteractiveMapEditor({
           tutorialWalkthrough={tutorialAddAllianceGuide && allianceDialog?.allianceId === null}
         />
       )}
+      {playerCentric && (
+        <InteractiveMapBulkPlayersDialog
+          open={bulkPlayersDialogOpen}
+          busy={bulkPlayersDialogBusy}
+          error={bulkPlayersDialogError}
+          remainingSlots={Math.max(
+            0,
+            personalMapEntryLimit - (personalMap?.alliances.length ?? 0),
+          )}
+          onOpenChange={(open) => {
+            if (!bulkPlayersDialogBusy) {
+              setBulkPlayersDialogOpen(open);
+              if (!open) setBulkPlayersDialogError(null);
+            }
+          }}
+          onAdd={addBulkPlayers}
+        />
+      )}
       <PersonalMapAllianceImportDialog
         open={allianceImportDialogOpen}
         onOpenChange={setAllianceImportDialogOpen}
         personalMaps={availablePersonalMaps}
-        currentMapId={personalMap?.id ?? null}
+        currentMapId={selectedMapId ?? personalMap?.id ?? null}
         currentAlliances={personalMap?.alliances ?? []}
-        onImportAlliance={async (alliance) => {
+        playerCentric={playerCentric}
+        loadMapAlliances={loadPersonalMapAlliances}
+        onImportAlliance={async (alliance, sourceAlliance) => {
           if (!onAddPersonalAlliance) throw new Error(t('personalMap.allianceSaveUnavailable'));
-          await onAddPersonalAlliance(alliance);
+          const createdId = await onAddPersonalAlliance(alliance);
+          if (playerCentric && createdId) {
+            markPlayerStructureAsNew(createdId);
+            const image = await readPlayerImage(sourceAlliance.id);
+            if (image) {
+              await savePlayerImage(createdId, image);
+              setPlayerImageRefresh((version) => version + 1);
+            }
+          }
         }}
       />
       <InteractiveMapAllianceDeleteConfirmation
         open={isAllianceDeleteConfirmationOpen}
         allianceName={allianceDialog?.name ?? ''}
         assignedRegionCount={assignedRegionCount}
+        playerCentric={playerCentric}
         error={allianceDialogError}
         busy={allianceDialogBusy}
         onOpenChange={(open) => {

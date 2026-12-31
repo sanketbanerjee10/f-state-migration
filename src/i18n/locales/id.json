@@ -129,6 +129,7 @@
         "alreadySaved": "Peta Anda sudah disimpan.",
         "autoSavingMap": "Menyimpan peta secara otomatis…",
         "allianceLimit": "Sebuah peta dapat memiliki paling banyak 10 aliansi.",
+        "playerLimit": "Sebuah peta dapat memiliki paling banyak 40 pemain.",
         "emptyAlliancePrompt": "Tambahkan aliansi untuk memulai.",
         "playModes": "Putar mode",
         "pauseModePlayback": "Jeda pemutaran",
@@ -197,7 +198,9 @@
             "delete": "Hapus tahap",
             "deleted": "{{name}} dihapus.",
             "undo": "Urungkan",
-            "deleteFailed": "Tahap gagal dihapus."
+            "deleteFailed": "Tahap gagal dihapus.",
+          "previousStage": "Tahap sebelumnya",
+          "nextStage": "Tahap berikutnya"
         },
         "editAlliance": "Edit {{name}}",
         "addAllianceTitle": "Tambahkan aliansi",
@@ -225,6 +228,12 @@
         "deleteAllianceWarning": "Menghapus aliansi ini akan menyingkirkannya dari peta dan membatalkan penetapan wilayahnya.",
         "deleteAllianceConfirmTitle": "Hapus {{name}}?",
         "deleteAllianceConfirm": "Aliansi ini ditetapkan ke {{regionCount}} wilayah. Menghapusnya akan terlebih dahulu membatalkan penetapannya dari wilayah-wilayah tersebut, lalu menghapus aliansi tersebut.",
+        "deletePlayerFallbackName": "pemain",
+        "deletePlayerAction": "Hapus",
+        "deletePlayerConfirmTitle": "Hapus {{name}}?",
+        "deletePlayerConfirm": "Pemain ini memiliki {{locationCount}} lokasi peta yang ditetapkan. Menghapusnya akan membatalkan penetapan tersebut terlebih dahulu, lalu menghapus pemain.",
+        "deletePlayerFailed": "Pemain tidak dapat dihapus.",
+        "deletePlayerImageFailed": "Pemain telah dihapus, tetapi foto profilnya tidak dapat dihapus.",
         "deleteAllianceUnassignFailed": "Penugasan wilayah aliansi tidak dapat dibatalkan. Atasi kesalahan penyimpanan peta dan coba lagi.",
         "saveUnavailable": "Penyimpanan peta tidak tersedia. Perubahan Anda masih ada di halaman ini.",
         "autoSaveFailed": "Peta tidak dapat disimpan. Perubahan Anda masih tersedia untuk dicoba lagi.",
@@ -323,7 +332,71 @@
             "duplicate_tag": "Tag aliansi harus unik.",
             "minimum": "Tambahkan setidaknya satu aliansi.",
             "maximum": "Sebuah peta dapat memiliki paling banyak 10 aliansi."
-        }
+        },
+      "playerLimitReached": "Batas jumlah pemain tercapai",
+      "players": "Pemain",
+      "addPlayer": "Tambah pemain",
+      "importPlayers": "Impor pemain",
+      "playerDialog": {
+        "addTitle": "Tambah pemain",
+        "editTitle": "Edit pemain",
+        "addDescription": "Tambahkan nama pemain, foto, atau keduanya.",
+        "editDescription": "Perbarui nama atau foto pemain ini.",
+        "name": "Nama pemain",
+        "image": "Foto pemain",
+        "removeImage": "Hapus foto",
+        "playerImageAlt": "Pemain",
+        "changePicture": "Ganti foto",
+        "dropPicture": "Letakkan foto di sini",
+        "uploadPicture": "Unggah foto pemain",
+        "browseImage": "Klik untuk memilih atau seret dan letakkan foto",
+        "replacePicture": "Klik atau letakkan foto untuk menggantinya",
+        "nameOrImageRequired": "Pemain harus memiliki nama, foto, atau keduanya.",
+        "defaultPlayerName": "Pemain {{number}}"
+      },
+      "bulkPlayersDialog": {
+        "title": "Tambah banyak pemain",
+        "description_one": "Pilih beberapa foto untuk membuat satu pemain dari tiap foto. Nama diambil dari nama file dan bisa diedit nanti. Kamu bisa menambah {{count}} pemain lagi.",
+        "description_other": "Pilih beberapa foto untuk membuat satu pemain dari tiap foto. Nama diambil dari nama file dan bisa diedit nanti. Kamu bisa menambah {{count}} pemain lagi.",
+        "selectionError_one": "Pilih file foto untuk {{count}} slot pemain yang tersisa.",
+        "selectionError_other": "Pilih file foto sesuai {{count}} slot pemain yang tersisa.",
+        "dropPictures": "Letakkan foto di sini",
+        "choosePictures": "Pilih foto pemain",
+        "browseImages": "Klik untuk memilih atau seret beberapa foto ke sini",
+        "selectedPictures": "Foto pemain yang dipilih",
+        "playerPictureAlt": "Foto {{name}}",
+        "removePlayer": "Hapus {{name}}",
+        "adding": "Menambahkan pemain…",
+        "addAction_one": "Tambah {{count}} pemain",
+        "addAction_other": "Tambah {{count}} pemain",
+        "tooManyPlayers_one": "Kamu hanya bisa menambah {{count}} pemain lagi.",
+        "tooManyPlayers_other": "Kamu hanya bisa menambah {{count}} pemain lagi.",
+        "failed": "Tidak semua pemain berhasil ditambahkan.",
+        "partialFailure_one": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi.",
+        "partialFailure_other": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi."
+      },
+      "playerImport": {
+        "title": "Impor pemain",
+        "description": "Pilih peta, lalu pilih pemain yang ingin diimpor.",
+        "loadFailed": "Pemain dari peta itu tidak dapat dimuat.",
+        "success_one": "{{count}} pemain diimpor ke peta ini.",
+        "success_other": "{{count}} pemain diimpor ke peta ini.",
+        "failed": "Pemain gagal diimpor.",
+        "partialFailure": "{{imported}} dari {{total}} pemain diimpor. Sisanya tidak ditambahkan.",
+        "capacity_one": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
+        "capacity_other": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
+        "listLabel": "Pemain yang akan diimpor",
+        "empty": "Peta ini tidak memiliki pemain.",
+        "noSourceMaps": "Tidak ada peta lain untuk mengimpor pemain.",
+        "importing": "Mengimpor pemain…",
+        "importSelected_one": "Impor {{count}} pemain terpilih",
+        "importSelected_other": "Impor {{count}} pemain terpilih"
+      },
+      "loadingMap": "Memuat peta",
+      "offlineMapReadFailed": "Peta offline tidak dapat dibaca.",
+      "offlineMapSaveFailed": "Koleksi peta offline tidak dapat disimpan di perangkat ini.",
+      "offlineMapName": "Peta offline",
+      "structureCoordinates": "Koordinat bangunan"
     },
     "mapTutorial": {
         "help": {
@@ -542,45 +615,70 @@
                     "eyebrow": "PETA CANYON CLASH",
                     "title": "Canyon Clash",
                     "description": "Rencanakan rute dan wilayah Canyon Clash bersama aliansimu.",
-                    "action": "Sedang dipertimbangkan"
-                }
+                    "action": "Sedang dipertimbangkan",
+                  "editorAction": "Buka Editor Canyon Clash"
+                },
+              "season6": {
+                "eyebrow": "PETA MUSIM 6",
+                "title": "Perencana Peta Musim 6",
+                "description": "Siapkan strategi aliansimu untuk peta Musim 6 Negara 565.",
+                "action": "Segera hadir"
+              }
             },
-            "canyonClashDialog": {
-                "title": "🏜️ Peta Canyon Clash:\nSaat Ini Jadi Tahanan Rasa Malas",
-                "subtitle": "Canyonnya sudah siap, tetapi editor petanya belum.",
-                "message": "Peta Canyon Clash masih dipertimbangkan. Artinya: peta itu ada di imajinasi Sankeyyy, tetapi belum ada kemajuan.",
-                "motivation": "Ingin mempercepat prosesnya? Kirim bunga kepada Sankeyyy atau puji dia terus. Dia mudah terdistraksi, dan sepertinya begitulah proses pengembangannya di sini.",
-                "briberyTitle": "Bagaimana agar ini jadi?",
-                "flowersTitle": "Bunga",
-                "complimentsTitle": "Pujian",
-                "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
-                "roll": "Acak pujian",
-                "rolling": "Mengacak...",
-                "copyCompliment": "Salin pujian ini",
-                "compliments": [
-                    "Sankeyyy, apakah kau pahlawan legendaris? Seluruh negara bagian jadi kuat saat kau hadir.",
-                    "Zombi juga berhenti untuk mengagumimu.",
-                    "Senyummu punya statistik lebih baik dari pahlawan bintang penuh.",
-                    "Kau alasan orang mau kembali login.",
-                    "Bahkan Capital tampak biasa saat kau ada di sana.",
-                    "Aku rela memberimu kotak suplai terakhirku.",
-                    "Keberadaanmu lebih kuat dari rally penuh aliansi.",
-                    "Kau lebih langka dari hari damai di Negara Bagian 565.",
-                    "Jika pesona adalah pasukan, kau sudah memiliki pasukan penuh.",
-                    "Aku akan mengikuti march-mu ke mana saja.",
-                    "Sankeyyy, kau hadiah legendaris.",
-                    "Server terasa lebih hidup karena kau ada di sana."
-                ],
-                "profileLabel": "Profil pengembang",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Negara Bagian",
-                "allianceLabel": "Aliansi",
-                "rankLabel": "Peringkat",
-                "rankAside": "Terlihat cukup penting untuk tampak sibuk.",
-                "disclaimer": "Pujian dapat mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
-                "copySuccess": "Pesan sogokan disalin.",
-                "copyFailed": "Pesan sogokan tidak dapat disalin."
-            }
+          "season6Dialog": {
+            "title": "🗺️ Perencana Peta Musim 6:\nSegera hadir",
+            "subtitle": "Peta Musim 6 akan segera hadir.",
+            "message": "Perencana Peta Musim 6 Negara 565 masih dikembangkan. Peta, perencanaan wilayah, dan alat aliansi sedang disiapkan.",
+            "motivation": "Ingin membantu mempercepatnya? Kirim bunga untuk Sankeyyy atau puji dia sebanyak-banyaknya.",
+            "briberyTitle": "Bagaimana cara mempercepatnya?",
+            "flowersTitle": "Bunga",
+            "complimentsTitle": "Pujian",
+            "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
+            "roll": "Undi pujian",
+            "rolling": "Mengundi...",
+            "copyCompliment": "Salin pujian ini",
+            "compliments": [
+              "Sankeyyy, kamu pahlawan legendaris? Kehadiranmu membuat seluruh negara lebih kuat.",
+              "Aku rela melintasi seluruh tanah tandus demi satu pujian darimu. Dan sedikit perhatian.",
+              "Kamu lebih keren daripada markas setelah serangan sukses.",
+              "Lupakan zona aman. Aku lebih suka berada di dekatmu.",
+              "Markasmu sudah ditingkatkan, atau kamu memang sehebat ini?",
+              "Bahkan zombie berhenti mengejar orang saat kamu lewat untuk mengagumimu.",
+              "Kamulah alasan orang masuk game; hadiah harian cuma alasan.",
+              "Kalau pesona adalah jenis pasukan, kamu punya satu barisan penuh.",
+              "Aku akan membiarkanmu menjarah markasku. Sekali saja, jangan keterusan.",
+              "Kamu begitu menarik sampai bonus aliansiku pun tak bisa menjelaskannya.",
+              "Aku akan menyisakan tempat untukmu di bunker. Tempat VIP, tentu saja.",
+              "Kamu pemimpin rally? Hatiku terus ikut rally-mu tanpa izin.",
+              "Senyummu punya statistik lebih bagus daripada hero level maksimal.",
+              "Akan kupakai semua speed-up hanya untuk bersamamu semenit lagi.",
+              "Yang lebih kubela daripada reputasimu hanya markasku.",
+              "Kamulah yang membuat server ini layak ditinggali.",
+              "Kalau kamu sebuah kota, akan kulawan semua aliansi musuh untuk merebutmu.",
+              "Aku mau bermain strategis, tapi kamu muncul dan rencanaku hilang.",
+              "Kamu lebih langka daripada hari damai di Negara 565.",
+              "Aku mau berbagi sumber daya denganmu. Ini serius.",
+              "Bahkan Ibu Kota tampak biasa saja saat kamu ada.",
+              "Kamu tak perlu peningkat daya; semua orang sudah terpikat.",
+              "Aku akan mengikuti barisanmu ke mana saja, bahkan ke rally yang meragukan.",
+              "Kamu hadiah SVS? Aku berjuang sepanjang minggu demi mendapatkanmu.",
+              "Hanya karena kamu aku rela tetap online setelah reset.",
+              "Kalau pesona memberi poin di Duel Aliansi, kamu bisa menggendong seluruh negara.",
+              "Kuberikan peti suplai terakhir untukmu. Di game ini, itu hampir seperti lamaran.",
+              "Kehadiranmu lebih kuat dari rally seluruh aliansi. Gunakan dengan bijak.",
+              "Tak perlu teleport untuk mendekatimu. Bilang saja, tampan.",
+              "Sankeyyy, kamu hadiah legendaris. Beruntung sekali kita satu server denganmu."
+            ],
+            "profileLabel": "Profil pengembang",
+            "developerName": "Sankeyyy",
+            "stateLabel": "Negara",
+            "allianceLabel": "Aliansi",
+            "rankLabel": "Peringkat",
+            "rankAside": "Sepertinya cukup penting sampai terlihat sibuk.",
+            "disclaimer": "Pujian mungkin mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
+            "copySuccess": "Pesan suap disalin.",
+            "copyFailed": "Pesan suap gagal disalin."
+          }
         },
         "welcome": {
             "heroEyebrow": "BABAK BARU DIMULAI DI SINI",
@@ -766,7 +864,33 @@
                 "peopleTitle": "Kebersamaan lebih penting daripada peringkat",
                 "peopleDescription": "Kami ingin menang, tetapi tidak dengan mengorbankan komunitas. Tidak ada acara atau peringkat yang sepadan dengan membuat orang merasa sengsara dalam permainan yang seharusnya menyenangkan."
             }
+        },
+      "capitalWar": {
+        "modeSelectorLabel": "Mode peta Perang Ibu Kota",
+        "attack": "Serang",
+        "attackMap": "Peta serangan",
+        "defence": "Pertahanan",
+        "defenceMap": "Peta pertahanan"
+      },
+      "notFound": {
+        "status": "Rute tidak tersedia",
+        "kicker": "Tersesat sedikit?",
+        "title": "Halaman ini tidak ada.",
+        "subtitle": "Sepertinya kamu salah jalan.",
+        "description": "Tenang, penjelajah terbaik pun kadang kehilangan arah. Pilih tujuan dan kami akan membantumu kembali ke jalur.",
+        "mapCaption": "Kamu di sini… entah di mana",
+        "destinations": {
+          "label": "Tujuan yang berguna",
+          "migrationTitle": "Migrasi",
+          "migrationDescription": "Temukan jalan ke Negara 565",
+          "aboutTitle": "Tentang kami",
+          "aboutDescription": "Kenali komunitas 565",
+          "gameTitle": "Mainkan game",
+          "gameDescription": "Beristirahatlah sejenak dari pencarian",
+          "mapTitle": "Editor peta",
+          "mapDescription": "Jelajahi dan buat peta migrasi"
         }
+      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1663,7 +1787,11 @@
             "soundEffects": "Efek suara",
             "littleThings": "Hal kecil yang berarti",
             "effectsVolume": "Volume efek",
-            "soundEffectFootnote": "Suara item, terkena serangan, dan pertempuran."
+            "soundEffectFootnote": "Suara item, terkena serangan, dan pertempuran.",
+          "cameraControlsDescription": "Atur kontrol kamera untuk mode Survival dan Kampanye",
+          "gameControls": "Kontrol game",
+          "mouseSensitivity": "Sensitivitas mouse",
+          "touchTurnSensitivity": "Sensitivitas putar sentuh"
         },
         "hud": {
             "runStatus": "Status permainan",
@@ -1690,7 +1818,8 @@
             "controls": "Kontrol sentuh",
             "movement": "Joystick gerak. Geser ke arah yang diinginkan. WASD atau tombol panah juga berfungsi saat fokus.",
             "aim": "Joystick bidik. Geser untuk membidik. Arah bidikan terakhir tetap digunakan setelah dilepas.",
-            "useBomb": "Gunakan bom, tersisa {{count}}"
+            "useBomb": "Gunakan bom, tersisa {{count}}",
+          "aimCrosshair": "Bidik silang"
         },
         "pause": {
             "title": "Permainan dijeda",
@@ -2335,7 +2464,22 @@
                 "name": "Peti Industri",
                 "description": "Wadah penyimpanan berlapis logam kuat yang dapat menjatuhkan barang."
             }
-        }
+        },
+      "stressTest": {
+        "scene": "Adegan uji beban Three.js",
+        "initializing": "Memulai WebGL...",
+        "webglUnavailable": "WebGL tidak tersedia: {{error}}",
+        "contextLost": "Konteks WebGL terputus — menunggu pemulihan",
+        "contextRestored": "Konteks WebGL pulih",
+        "version": "THREE v{{version}}",
+        "fps": "FPS: {{fps}}",
+        "frame": "Frame: rata-rata {{average}} ms / p95 {{p95}} ms",
+        "simulation": "Simulasi: {{milliseconds}} ms",
+        "render": "Render: {{milliseconds}} ms",
+        "drawCalls": "Draw call: {{count}}",
+        "triangles": "Segitiga: {{count}}",
+        "entities": "Entitas: {{enemies}} musuh / {{projectiles}} proyektil"
+      }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2512,5 +2656,36 @@
         "spinnerLoading": "Memuat",
         "carousel": "karusel",
         "slide": "salindia"
-    }
+    },
+  "canyonClashMapDisclaimer": {
+    "title": "Sebelum membuka Peta Canyon Clash",
+    "intro": "Perlu diketahui sebelum melanjutkan.",
+    "sensitivity": "Strategi Canyon Clash adalah informasi sensitif. Keputusan di sini dapat langsung memengaruhi peluang negara Anda untuk menang atau kalah.",
+    "securityLead": "Demi keamanan,",
+    "localData": "semua data peta hanya tersimpan di perangkatmu. Kami tidak mengunggah, melacak, atau mencadangkannya.",
+    "responsibility": "Kamu bertanggung jawab atas data. Hapus browser, ganti perangkat, gangguan, atau salah hapus bisa menyebabkan kehilangan permanen.",
+    "recovery": "Kami tidak memantau, memulihkan, atau menjamin keamanan data peta. Simpan cadangan sendiri jika strategimu penting.",
+    "acknowledgment": "Dengan melanjutkan, kamu mengakui data hanya tersimpan di perangkatmu dan kamu bertanggung jawab menjaganya.",
+    "continue": "Paham, lanjutkan",
+    "goBack": "Kembali"
+  },
+  "canyonClashMap": {
+    "modeSelectorTitle": "Event Canyon",
+    "modes": {
+      "minute5": "Menit 5",
+      "minute10": "Menit 10",
+      "minute15": "Menit 15",
+      "minute20": "Menit 20",
+      "minute25": "Menit 25"
+    },
+    "modeDescriptions": {
+      "minute5": "Kapten Canyon 1 · Kecepatan barisan +50%",
+      "minute10": "Pangkalan militer · Kerusakan +30%",
+      "minute15": "Kapten Canyon 2 · Poin diperoleh +50%",
+      "minute20": "Inti daya · +100.000 poin",
+      "minute25": "Kapten Canyon 3 · Kerusakan di medan perang +40%"
+    },
+    "structurePositionsReadFailed": "Posisi struktur Canyon Clash yang tersimpan tidak dapat dibaca.",
+    "structurePositionsSaveFailed": "Posisi struktur Canyon Clash tidak dapat disimpan di perangkat ini."
+  }
 }

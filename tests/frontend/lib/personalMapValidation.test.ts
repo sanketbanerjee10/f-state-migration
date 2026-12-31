@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_PERSONAL_MAP_PLAYERS,
   normalizePersonalAllianceName,
   validatePersonalAllianceDrafts,
 } from '@/lib/personalMapValidation';
@@ -29,6 +30,20 @@ describe('personal map alliance validation', () => {
     expect(validatePersonalAllianceDrafts([{ tag: '', name: '', color: '#123456' }])).toBe('required_tag');
     expect(validatePersonalAllianceDrafts([{ tag: 'ONE', name: '', color: '#123456' }])).toBeNull();
     expect(validatePersonalAllianceDrafts([{ tag: 'ONE', name: 'Alliance', color: 'red' }])).toBe('invalid_color');
+  });
+
+  it('allows up to forty players when validating a player-centric map', () => {
+    const players = Array.from({ length: MAX_PERSONAL_MAP_PLAYERS }, (_, index) => ({
+      tag: index.toString(36).padStart(4, '0').toUpperCase(),
+      name: `Player ${index + 1}`,
+      color: '#123456',
+    }));
+
+    expect(validatePersonalAllianceDrafts(players, MAX_PERSONAL_MAP_PLAYERS)).toBeNull();
+    expect(validatePersonalAllianceDrafts(
+      [...players, { tag: 'EXTR', name: 'Extra', color: '#123456' }],
+      MAX_PERSONAL_MAP_PLAYERS,
+    )).toBe('maximum');
   });
 
   it('limits alliance tags to four and names to twelve characters', () => {

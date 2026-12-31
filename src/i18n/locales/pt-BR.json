@@ -129,6 +129,7 @@
         "alreadySaved": "Seu mapa já está salvo.",
         "autoSavingMap": "Salvando mapa automaticamente…",
         "allianceLimit": "O mapa pode ter no máximo 10 alianças.",
+        "playerLimit": "O mapa pode ter no máximo 40 jogadores.",
         "emptyAlliancePrompt": "Adicione uma aliança para começar.",
         "playModes": "Reproduzir modos",
         "pauseModePlayback": "Pausar reprodução",
@@ -197,7 +198,9 @@
             "delete": "Excluir etapa",
             "deleted": "{{name}} excluído.",
             "undo": "Desfazer",
-            "deleteFailed": "Não foi possível excluir a etapa."
+            "deleteFailed": "Não foi possível excluir a etapa.",
+          "previousStage": "Etapa anterior",
+          "nextStage": "Próxima etapa"
         },
         "editAlliance": "Editar {{name}}",
         "addAllianceTitle": "Adicionar aliança",
@@ -225,6 +228,12 @@
         "deleteAllianceWarning": "Excluir esta aliança a remove do mapa e desatribui suas regiões.",
         "deleteAllianceConfirmTitle": "Excluir {{name}}?",
         "deleteAllianceConfirm": "Esta aliança está atribuída a {{regionCount}} regiões. Ao excluí-la, ela será removida dessas regiões antes de ser excluída.",
+        "deletePlayerFallbackName": "jogador",
+        "deletePlayerAction": "Excluir",
+        "deletePlayerConfirmTitle": "Excluir {{name}}?",
+        "deletePlayerConfirm": "Este jogador tem {{locationCount}} locais do mapa atribuídos. Ao excluí-lo, essas atribuições serão removidas primeiro, e então o jogador será excluído.",
+        "deletePlayerFailed": "Não foi possível excluir o jogador.",
+        "deletePlayerImageFailed": "O jogador foi excluído, mas não foi possível remover a foto do perfil.",
         "deleteAllianceUnassignFailed": "Não foi possível remover a aliança das regiões. Resolva o erro ao salvar o mapa e tente novamente.",
         "saveUnavailable": "Não é possível salvar o mapa. Suas alterações continuam nesta página.",
         "autoSaveFailed": "Não foi possível salvar o mapa. Suas alterações continuam disponíveis para uma nova tentativa.",
@@ -323,7 +332,71 @@
             "duplicate_tag": "As tags das alianças devem ser únicas.",
             "minimum": "Adicione pelo menos uma aliança.",
             "maximum": "O mapa pode ter no máximo 10 alianças."
-        }
+        },
+      "playerLimitReached": "Limite de jogadores atingido",
+      "players": "Jogadores",
+      "addPlayer": "Adicionar jogador",
+      "importPlayers": "Importar jogadores",
+      "playerDialog": {
+        "addTitle": "Adicionar jogador",
+        "editTitle": "Editar jogador",
+        "addDescription": "Adicione o nome ou a imagem do jogador, ou ambos.",
+        "editDescription": "Atualize o nome ou a imagem deste jogador.",
+        "name": "Nome do jogador",
+        "image": "Imagem do jogador",
+        "removeImage": "Remover imagem",
+        "playerImageAlt": "Jogador",
+        "changePicture": "Alterar imagem",
+        "dropPicture": "Solte a imagem aqui",
+        "uploadPicture": "Enviar imagem do jogador",
+        "browseImage": "Clique para procurar ou arraste e solte uma imagem",
+        "replacePicture": "Clique ou solte uma imagem para substituir",
+        "nameOrImageRequired": "O jogador precisa de um nome, uma imagem ou ambos.",
+        "defaultPlayerName": "Jogador {{number}}"
+      },
+      "bulkPlayersDialog": {
+        "title": "Adicionar vários jogadores",
+        "description_one": "Escolha várias imagens para criar um jogador por imagem. Os nomes vêm dos arquivos e podem ser editados depois. Você pode adicionar mais {{count}} jogador.",
+        "description_other": "Escolha várias imagens para criar um jogador por imagem. Os nomes vêm dos arquivos e podem ser editados depois. Você pode adicionar mais {{count}} jogadores.",
+        "selectionError_one": "Escolha imagens para a {{count}} vaga restante de jogador.",
+        "selectionError_other": "Escolha imagens dentro das {{count}} vagas restantes de jogador.",
+        "dropPictures": "Solte as imagens aqui",
+        "choosePictures": "Escolher imagens dos jogadores",
+        "browseImages": "Clique para procurar ou arraste várias imagens",
+        "selectedPictures": "Imagens dos jogadores selecionadas",
+        "playerPictureAlt": "Imagem de {{name}}",
+        "removePlayer": "Remover {{name}}",
+        "adding": "Adicionando jogadores…",
+        "addAction_one": "Adicionar {{count}} jogador",
+        "addAction_other": "Adicionar {{count}} jogadores",
+        "tooManyPlayers_one": "Você só pode adicionar mais {{count}} jogador.",
+        "tooManyPlayers_other": "Você só pode adicionar mais {{count}} jogadores.",
+        "failed": "Não foi possível adicionar todos os jogadores.",
+        "partialFailure_one": "{{count}} jogador foi criado antes do erro. Confira a lista antes de tentar novamente.",
+        "partialFailure_other": "{{count}} jogadores foram criados antes do erro. Confira a lista antes de tentar novamente."
+      },
+      "playerImport": {
+        "title": "Importar jogadores",
+        "description": "Escolha um mapa e selecione os jogadores que deseja importar.",
+        "loadFailed": "Não foi possível carregar jogadores desse mapa.",
+        "success_one": "{{count}} jogador importado para este mapa.",
+        "success_other": "{{count}} jogadores importados para este mapa.",
+        "failed": "Não foi possível importar os jogadores.",
+        "partialFailure": "{{imported}} de {{total}} jogadores importados. Os demais não foram adicionados.",
+        "capacity_one": "Você pode importar até mais {{count}} jogador.",
+        "capacity_other": "Você pode importar até mais {{count}} jogadores.",
+        "listLabel": "Jogadores para importar",
+        "empty": "Este mapa não tem jogadores.",
+        "noSourceMaps": "Não há outros mapas de onde importar jogadores.",
+        "importing": "Importando jogadores…",
+        "importSelected_one": "Importar jogador selecionado ({{count}})",
+        "importSelected_other": "Importar jogadores selecionados ({{count}})"
+      },
+      "loadingMap": "Carregando mapa",
+      "offlineMapReadFailed": "Não foi possível ler o mapa offline.",
+      "offlineMapSaveFailed": "Não foi possível salvar a coleção de mapas offline neste dispositivo.",
+      "offlineMapName": "Mapa offline",
+      "structureCoordinates": "Coordenadas das estruturas"
     },
     "mapTutorial": {
         "help": {
@@ -542,45 +615,70 @@
                     "eyebrow": "MAPA DE CANYON CLASH",
                     "title": "Canyon Clash",
                     "description": "Planeje rotas e territórios de Canyon Clash com sua aliança.",
-                    "action": "Em análise"
-                }
+                    "action": "Em análise",
+                  "editorAction": "Abrir editor de Canyon Clash"
+                },
+              "season6": {
+                "eyebrow": "MAPA DA TEMPORADA 6",
+                "title": "Planejador da Temporada 6",
+                "description": "Prepare a estratégia da sua aliança para o mapa da Temporada 6 do Estado 565.",
+                "action": "Em breve"
+              }
             },
-            "canyonClashDialog": {
-                "title": "🏜️ Mapa de Canyon Clash:\nRefém da preguiça",
-                "subtitle": "O canyon está pronto, mas o editor do mapa ainda não.",
-                "message": "O mapa de Canyon Clash ainda está em análise. Traduzindo: existe na imaginação do Sankeyyy, mas ainda não saiu do lugar.",
-                "motivation": "Quer acelerar as coisas? Mande flores ao Sankeyyy ou encha-o de elogios. Ele se distrai fácil e, pelo visto, é assim que o desenvolvimento funciona por aqui.",
-                "briberyTitle": "Como fazer isso acontecer?",
-                "flowersTitle": "Flores",
-                "complimentsTitle": "Elogios",
-                "complimentPickerTitle": "Escolha um elogio para o Sankeyyy",
-                "roll": "Sortear elogio",
-                "rolling": "Sorteando...",
-                "copyCompliment": "Copiar este elogio",
-                "compliments": [
-                    "Sankeyyy, você é um herói lendário? O estado inteiro fica mais forte com você.",
-                    "Até os zumbis param para admirar você.",
-                    "Seu sorriso tem atributos melhores que um herói no máximo.",
-                    "Você é o motivo pelo qual as pessoas entram no jogo.",
-                    "Até a Capital parece menor quando você aparece.",
-                    "Eu te deixaria pegar minha última caixa de suprimentos.",
-                    "Sua presença é mais forte que uma reunião completa da aliança.",
-                    "Você é mais raro que um dia tranquilo no Estado 565.",
-                    "Se charme fosse tropa, você teria um exército inteiro.",
-                    "Eu seguiria sua marcha para qualquer lugar.",
-                    "Sankeyyy, você é um prêmio lendário.",
-                    "O servidor inteiro fica melhor com você."
-                ],
-                "profileLabel": "Perfil do desenvolvedor",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Estado",
-                "allianceLabel": "Aliança",
-                "rankLabel": "Patente",
-                "rankAside": "Importante o bastante para parecer ocupado.",
-                "disclaimer": "Elogios podem acelerar o desenvolvimento. O resultado não é garantido. Flores não são reembolsáveis.",
-                "copySuccess": "Mensagem de suborno copiada.",
-                "copyFailed": "Não foi possível copiar a mensagem."
-            }
+          "season6Dialog": {
+            "title": "🗺️ Planejador da Temporada 6:\nEm breve",
+            "subtitle": "O mapa da Temporada 6 chega em breve.",
+            "message": "O mapa da Temporada 6 do Estado 565 e suas ferramentas de território e aliança ainda estão em desenvolvimento.",
+            "motivation": "Quer ajudar a acelerar o projeto? Mande flores para Sankeyyy ou encha-o de elogios.",
+            "briberyTitle": "Como fazemos isso acontecer?",
+            "flowersTitle": "Flores",
+            "complimentsTitle": "Elogios",
+            "complimentPickerTitle": "Escolha um elogio para Sankeyyy",
+            "roll": "Sortear elogio",
+            "rolling": "Sorteando...",
+            "copyCompliment": "Copiar este elogio",
+            "compliments": [
+              "Sankeyyy, você é um herói lendário? Com você por perto, o estado inteiro fica mais forte.",
+              "Eu cruzaria todo o deserto por um elogio seu. E talvez um pouco de atenção.",
+              "Você é mais atraente que uma base depois de um ataque bem-sucedido.",
+              "Esqueça a zona segura. Prefiro estar onde você está.",
+              "Seu QG foi aprimorado ou você já nasceu tão incrível?",
+              "Até os zumbis param de perseguir os outros para admirar você passando.",
+              "Você é o verdadeiro motivo para entrar no jogo; as recompensas diárias são só desculpa.",
+              "Se charme fosse um tipo de tropa, você teria uma marcha inteira.",
+              "Eu deixaria você saquear minha base. Só desta vez, não se acostume.",
+              "Você é tão atraente que nem os bônus da aliança explicam.",
+              "Guardaria um lugar para você no abrigo. O VIP, claro.",
+              "Você lidera rally? Meu coração vive entrando nos seus sem pedir licença.",
+              "Seu sorriso tem atributos melhores que os de um herói no máximo.",
+              "Gastaria todos os meus aceleradores por mais um minuto com você.",
+              "Só defenderia minha base com mais força do que a sua reputação.",
+              "Você faz este servidor valer a pena.",
+              "Se você fosse uma cidade, enfrentaria todas as alianças inimigas para conquistar você.",
+              "Eu ia jogar com estratégia, mas você apareceu e esqueci o plano.",
+              "Você é mais raro que um dia tranquilo no Estado 565.",
+              "Dividiria meus recursos com você. É assim que sabe que é sério.",
+              "Até a Capital parece menos impressionante perto de você.",
+              "Você não precisa de bônus de poder. Já conquistou todo mundo.",
+              "Eu seguiria sua marcha a qualquer lugar, até num rally duvidoso.",
+              "Você é uma recompensa de SVS? Passei a semana toda tentando ganhar você.",
+              "Só por você eu ficaria online depois do reset.",
+              "Se charme desse pontos no Duelo de Alianças, você carregaria o estado inteiro.",
+              "Eu daria a última caixa de suprimentos para você. Isso aqui é quase um pedido de casamento.",
+              "Sua presença é mais poderosa que um rally da aliança inteira. Use com responsabilidade.",
+              "Não preciso de teleporte para chegar mais perto. É só chamar, bonitão.",
+              "Sankeyyy, você é um drop lendário. Que sorte dividir o servidor com você."
+            ],
+            "profileLabel": "Perfil do desenvolvedor",
+            "developerName": "Sankeyyy",
+            "stateLabel": "Estado",
+            "allianceLabel": "Aliança",
+            "rankLabel": "Classificação",
+            "rankAside": "Importante o bastante para parecer ocupado, pelo visto.",
+            "disclaimer": "Elogios podem acelerar o desenvolvimento. Sem garantia. Flores não são reembolsáveis.",
+            "copySuccess": "Mensagem de suborno copiada.",
+            "copyFailed": "Não foi possível copiar a mensagem de suborno."
+          }
         },
         "welcome": {
             "heroEyebrow": "UM NOVO CAPÍTULO COMEÇA AQUI",
@@ -766,7 +864,33 @@
                 "peopleTitle": "Pessoas acima dos rankings",
                 "peopleDescription": "Queremos vencer, mas nunca às custas da comunidade. Nenhum evento ou ranking vale a pena se fizer as pessoas sofrerem em um jogo que deveria ser divertido."
             }
+        },
+      "capitalWar": {
+        "modeSelectorLabel": "Modo do mapa Guerra da Capital",
+        "attack": "Ataque",
+        "attackMap": "Mapa de ataque",
+        "defence": "Defesa",
+        "defenceMap": "Mapa de defesa"
+      },
+      "notFound": {
+        "status": "Rota indisponível",
+        "kicker": "Um pouco fora do caminho?",
+        "title": "Esta página não existe.",
+        "subtitle": "Parece que você pegou o caminho errado.",
+        "description": "Não se preocupe: até os melhores exploradores se perdem às vezes. Escolha um destino e ajudaremos você a voltar ao caminho certo.",
+        "mapCaption": "Você está aqui… em algum lugar",
+        "destinations": {
+          "label": "Destinos úteis",
+          "migrationTitle": "Migração",
+          "migrationDescription": "Encontre seu caminho para o Estado 565",
+          "aboutTitle": "Sobre nós",
+          "aboutDescription": "Conheça a comunidade de 565",
+          "gameTitle": "Jogar",
+          "gameDescription": "Faça uma pausa na busca",
+          "mapTitle": "Editor de mapas",
+          "mapDescription": "Explore e crie mapas de migração"
         }
+      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1663,7 +1787,11 @@
             "soundEffects": "Efeitos sonoros",
             "littleThings": "Pequenos detalhes que importam",
             "effectsVolume": "Volume dos efeitos",
-            "soundEffectFootnote": "Sons de itens coletados, dano e combate."
+            "soundEffectFootnote": "Sons de itens coletados, dano e combate.",
+          "cameraControlsDescription": "Ajustar controles da câmera para Sobrevivência e Campanha",
+          "gameControls": "Controles do jogo",
+          "mouseSensitivity": "Sensibilidade do mouse",
+          "touchTurnSensitivity": "Sensibilidade de giro por toque"
         },
         "hud": {
             "runStatus": "Status da partida",
@@ -1690,7 +1818,8 @@
             "controls": "Controles por toque",
             "movement": "Controle analógico de movimento. Arraste na direção desejada. WASD e as setas também funcionam quando a janela está em foco.",
             "aim": "Controle analógico de mira. Arraste para mirar. Ao soltar, a última direção de mira é mantida.",
-            "useBomb": "Usar bomba, {{count}} restantes"
+            "useBomb": "Usar bomba, {{count}} restantes",
+          "aimCrosshair": "Mira de precisão"
         },
         "pause": {
             "title": "Jogo pausado",
@@ -2335,7 +2464,22 @@
                 "name": "Caixa industrial",
                 "description": "Contêineres reforçados com placas metálicas resistentes que podem conter itens."
             }
-        }
+        },
+      "stressTest": {
+        "scene": "Cena de teste de estresse do Three.js",
+        "initializing": "Inicializando WebGL...",
+        "webglUnavailable": "WebGL indisponível: {{error}}",
+        "contextLost": "Contexto WebGL perdido — aguardando restauração",
+        "contextRestored": "Contexto WebGL restaurado",
+        "version": "THREE v{{version}}",
+        "fps": "FPS: {{fps}}",
+        "frame": "Quadro: média {{average}} ms / p95 {{p95}} ms",
+        "simulation": "Simulação: {{milliseconds}} ms",
+        "render": "Renderização: {{milliseconds}} ms",
+        "drawCalls": "Chamadas de desenho: {{count}}",
+        "triangles": "Triângulos: {{count}}",
+        "entities": "Entidades: {{enemies}} inimigos / {{projectiles}} projéteis"
+      }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2512,5 +2656,36 @@
         "spinnerLoading": "Carregando",
         "carousel": "Carrossel",
         "slide": "Imagem"
-    }
+    },
+  "canyonClashMapDisclaimer": {
+    "title": "Antes de entrar no mapa de Canyon Clash",
+    "intro": "Um aviso rápido antes de continuar.",
+    "sensitivity": "A estratégia de Canyon Clash é uma informação sensível. Suas decisões podem afetar diretamente as chances de vitória do seu estado.",
+    "securityLead": "Por segurança,",
+    "localData": "todos os dados do mapa ficam somente no seu dispositivo. Não os enviamos, rastreamos nem fazemos backup em nossos servidores.",
+    "responsibility": "Você é responsável pelos seus dados. Limpar o navegador, trocar de aparelho, falhas ou uma exclusão acidental podem causar perda permanente.",
+    "recovery": "Não monitoramos nem recuperamos seus dados e não garantimos sua segurança. Se sua estratégia importa, faça seus próprios backups.",
+    "acknowledgment": "Ao continuar, você confirma que os dados ficam apenas no seu dispositivo e que é sua responsabilidade protegê-los.",
+    "continue": "Entendi, continuar",
+    "goBack": "Voltar"
+  },
+  "canyonClashMap": {
+    "modeSelectorTitle": "Eventos do Canyon",
+    "modes": {
+      "minute5": "Minuto 5",
+      "minute10": "Minuto 10",
+      "minute15": "Minuto 15",
+      "minute20": "Minuto 20",
+      "minute25": "Minuto 25"
+    },
+    "modeDescriptions": {
+      "minute5": "Capitão do Canyon 1 · Velocidade de marcha +50%",
+      "minute10": "Base militar · Dano +30%",
+      "minute15": "Capitão do Canyon 2 · Pontos obtidos +50%",
+      "minute20": "Núcleo de energia · +100.000 pontos",
+      "minute25": "Capitão do Canyon 3 · Dano causado no campo de batalha +40%"
+    },
+    "structurePositionsReadFailed": "Não foi possível ler as posições salvas das estruturas de Canyon Clash.",
+    "structurePositionsSaveFailed": "Não foi possível salvar as posições das estruturas de Canyon Clash neste dispositivo."
+  }
 }

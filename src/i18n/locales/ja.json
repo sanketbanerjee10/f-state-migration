@@ -129,6 +129,7 @@
         "alreadySaved": "マップは既に保存されています。",
         "autoSavingMap": "マップを自動保存しています…",
         "allianceLimit": "1つのマップに存在する同盟は最大10までです。",
+        "playerLimit": "1つのマップに登録できるプレイヤーは最大40人です。",
         "emptyAlliancePrompt": "同盟を追加して始めましょう。",
         "playModes": "モードを再生",
         "pauseModePlayback": "再生を一時停止",
@@ -197,7 +198,9 @@
             "delete": "ステージを削除",
             "deleted": "{{name}}を削除しました。",
             "undo": "元に戻す",
-            "deleteFailed": "ステージを削除できませんでした。"
+            "deleteFailed": "ステージを削除できませんでした。",
+          "previousStage": "前のステージ",
+          "nextStage": "次のステージ"
         },
         "editAlliance": "{{name}}を編集",
         "addAllianceTitle": "同盟を追加",
@@ -225,6 +228,12 @@
         "deleteAllianceWarning": "この同盟を削除すると、マップから削除され、その地域の割り当てが解除されます。",
         "deleteAllianceConfirmTitle": "{{name}}を削除しますか？",
         "deleteAllianceConfirm": "この同盟は{{regionCount}}地域に割り当てられています。これを削除すると、まずこれらの地域から割り当てが解除され、次に同盟が削除されます。",
+        "deletePlayerFallbackName": "プレイヤー",
+        "deletePlayerAction": "削除",
+        "deletePlayerConfirmTitle": "{{name}}を削除しますか？",
+        "deletePlayerConfirm": "このプレイヤーにはマップ上の{{locationCount}}か所が割り当てられています。削除すると、まず割り当てを解除し、その後プレイヤーを削除します。",
+        "deletePlayerFailed": "プレイヤーを削除できませんでした。",
+        "deletePlayerImageFailed": "プレイヤーは削除されましたが、プロフィール画像を削除できませんでした。",
         "deleteAllianceUnassignFailed": "同盟の地域の割り当てを解除できませんでした。マップの保存エラーを解決して、もう一度お試しください。",
         "saveUnavailable": "マップの保存はできません。変更内容はまだこのページにあります。",
         "autoSaveFailed": "マップを保存できませんでした。変更内容は引き続き再試行できます。",
@@ -323,7 +332,71 @@
             "duplicate_tag": "同盟タグは固有のものでなければなりません。",
             "minimum": "少なくとも1つの同盟を追加してください。",
             "maximum": "マップには最大10の同盟を含めることができます。"
-        }
+        },
+      "playerLimitReached": "プレイヤー数の上限です",
+      "players": "プレイヤー",
+      "addPlayer": "プレイヤーを追加",
+      "importPlayers": "プレイヤーをインポート",
+      "playerDialog": {
+        "addTitle": "プレイヤーを追加",
+        "editTitle": "プレイヤーを編集",
+        "addDescription": "プレイヤー名か画像、または両方を追加します。",
+        "editDescription": "プレイヤー名または画像を更新します。",
+        "name": "プレイヤー名",
+        "image": "プレイヤー画像",
+        "removeImage": "画像を削除",
+        "playerImageAlt": "プレイヤー",
+        "changePicture": "画像を変更",
+        "dropPicture": "ここに画像をドロップ",
+        "uploadPicture": "プレイヤー画像をアップロード",
+        "browseImage": "クリックして選択、または画像をドラッグ＆ドロップ",
+        "replacePicture": "クリックまたは画像をドロップして置き換え",
+        "nameOrImageRequired": "プレイヤーには名前か画像、または両方が必要です。",
+        "defaultPlayerName": "プレイヤー {{number}}"
+      },
+      "bulkPlayersDialog": {
+        "title": "プレイヤーを一括追加",
+        "description_one": "複数の画像を選ぶと、画像ごとにプレイヤーを作成します。名前はファイル名から設定され、後で編集できます。あと{{count}}人追加できます。",
+        "description_other": "複数の画像を選ぶと、画像ごとにプレイヤーを作成します。名前はファイル名から設定され、後で編集できます。あと{{count}}人追加できます。",
+        "selectionError_one": "残り{{count}}人分の枠に収まる画像を選択してください。",
+        "selectionError_other": "残り{{count}}人分の枠に収まる画像を選択してください。",
+        "dropPictures": "ここに画像をドロップ",
+        "choosePictures": "プレイヤー画像を選択",
+        "browseImages": "クリックして選択、または複数の画像をドラッグ＆ドロップ",
+        "selectedPictures": "選択したプレイヤー画像",
+        "playerPictureAlt": "{{name}}の画像",
+        "removePlayer": "{{name}}を削除",
+        "adding": "プレイヤーを追加中…",
+        "addAction_one": "{{count}}人を追加",
+        "addAction_other": "{{count}}人を追加",
+        "tooManyPlayers_one": "あと{{count}}人だけ追加できます。",
+        "tooManyPlayers_other": "あと{{count}}人だけ追加できます。",
+        "failed": "すべてのプレイヤーを追加できませんでした。",
+        "partialFailure_one": "エラー前に{{count}}人を作成しました。再試行する前に一覧を確認してください。",
+        "partialFailure_other": "エラー前に{{count}}人を作成しました。再試行する前に一覧を確認してください。"
+      },
+      "playerImport": {
+        "title": "プレイヤーをインポート",
+        "description": "マップを選び、インポートするプレイヤーを選択してください。",
+        "loadFailed": "そのマップからプレイヤーを読み込めませんでした。",
+        "success_one": "{{count}}人をこのマップにインポートしました。",
+        "success_other": "{{count}}人をこのマップにインポートしました。",
+        "failed": "プレイヤーをインポートできませんでした。",
+        "partialFailure": "{{imported}}/{{total}}人をインポートしました。残りは追加されませんでした。",
+        "capacity_one": "あと{{count}}人までインポートできます。",
+        "capacity_other": "あと{{count}}人までインポートできます。",
+        "listLabel": "インポートするプレイヤー",
+        "empty": "このマップにプレイヤーはいません。",
+        "noSourceMaps": "プレイヤーをインポートできる別のマップがありません。",
+        "importing": "プレイヤーをインポート中…",
+        "importSelected_one": "選択した{{count}}人をインポート",
+        "importSelected_other": "選択した{{count}}人をインポート"
+      },
+      "loadingMap": "マップを読み込み中",
+      "offlineMapReadFailed": "オフラインマップを読み込めませんでした。",
+      "offlineMapSaveFailed": "オフラインマップの一覧をこの端末に保存できませんでした。",
+      "offlineMapName": "オフラインマップ",
+      "structureCoordinates": "施設の座標"
     },
     "mapTutorial": {
         "help": {
@@ -542,45 +615,70 @@
                     "eyebrow": "キャニオンクラッシュマップ",
                     "title": "キャニオンクラッシュ",
                     "description": "アライアンスでキャニオンクラッシュのルートと領域を計画できます。",
-                    "action": "検討中"
-                }
+                    "action": "検討中",
+                  "editorAction": "キャニオンクラッシュエディターを開く"
+                },
+              "season6": {
+                "eyebrow": "シーズン6マップ",
+                "title": "シーズン6マップ作成ツール",
+                "description": "州565のシーズン6マップに向けて、同盟の戦略を立てましょう。",
+                "action": "近日公開"
+              }
             },
-            "canyonClashDialog": {
-                "title": "🏜️ キャニオンクラッシュマップ：\n怠け心による人質中",
-                "subtitle": "キャニオンは準備できています。マップエディターはまだです。",
-                "message": "キャニオンクラッシュマップは現在検討中です。要するに、Sankeyyyの想像にはあるものの、まだ何も進んでいません。",
-                "motivation": "開発を急ぎたいですか？Sankeyyyに花を贈るか、たくさん褒めてみてください。彼はすぐ気が散るため、この開発はそういう仕組みです。",
-                "briberyTitle": "実現させるには？",
-                "flowersTitle": "花",
-                "complimentsTitle": "褒め言葉",
-                "complimentPickerTitle": "Sankeyyyへの褒め言葉を選ぶ",
-                "roll": "褒め言葉を選ぶ",
-                "rolling": "選択中…",
-                "copyCompliment": "この褒め言葉をコピー",
-                "compliments": [
-                    "Sankeyyy、伝説の英雄ですか？あなたがいるとステート全体が強くなります。",
-                    "ゾンビまであなたを見て立ち止まりそうです。",
-                    "あなたの笑顔は最大レベルの英雄より高スペックです。",
-                    "みんながログインする理由は、きっとあなたです。",
-                    "あなたのそばでは首都も普通に見えます。",
-                    "最後の補給箱なら、あなたに譲ります。ここではそれが本気の証です。",
-                    "あなたの存在はフル同盟ラリーより強いです。",
-                    "あなたはステート565の平和な一日より珍しい存在です。",
-                    "魅力が部隊なら、満員の軍団になっています。",
-                    "どんなラリーでも、あなたのマーチにはついていきます。",
-                    "Sankeyyy、あなたは伝説級の報酬です。",
-                    "あなたがいるとサーバー全体が輝きます。"
-                ],
-                "profileLabel": "開発者プロフィール",
-                "developerName": "Sankeyyy",
-                "stateLabel": "ステート",
-                "allianceLabel": "同盟",
-                "rankLabel": "ランク",
-                "rankAside": "忙しく見えるだけの重要人物。",
-                "disclaimer": "褒め言葉で開発が速くなる場合があります。効果は保証されません。花は返品できません。",
-                "copySuccess": "贈り物メッセージをコピーしました。",
-                "copyFailed": "贈り物メッセージをコピーできませんでした。"
-            }
+          "season6Dialog": {
+            "title": "🗺️ シーズン6マップ作成ツール：\n近日公開",
+            "subtitle": "シーズン6マップは近日公開予定です。",
+            "message": "州565のシーズン6マップ作成ツールは開発中です。マップや領地計画、同盟ツールを準備しています。",
+            "motivation": "開発を応援するには？Sankeyyyに花を贈るか、たくさん褒めてあげましょう。",
+            "briberyTitle": "どうすれば進みますか？",
+            "flowersTitle": "花",
+            "complimentsTitle": "褒め言葉",
+            "complimentPickerTitle": "Sankeyyyへの褒め言葉を選ぶ",
+            "roll": "褒め言葉を引く",
+            "rolling": "抽選中...",
+            "copyCompliment": "褒め言葉をコピー",
+            "compliments": [
+              "Sankeyyy、伝説の英雄ですか？あなたがいると州全体が強くなります。",
+              "褒め言葉を一つもらうためなら、荒野の果てまで行きます。少し構ってもらえるならなおさら。",
+              "襲撃に成功した後の基地より魅力的です。",
+              "安全地帯はいいから、あなたのいる場所にいたいです。",
+              "本部を強化したんですか？それとも元からすごいんですか？",
+              "あなたが通ると、ゾンビまで足を止めて見とれます。",
+              "みんながログインする本当の理由はあなた。デイリー報酬は口実です。",
+              "魅力が兵種なら、あなたの行軍隊列はそれだけでいっぱいです。",
+              "基地を襲ってもいいですよ。一度だけ。調子に乗らないでくださいね。",
+              "魅力的すぎて、同盟バフでも説明できません。",
+              "シェルターのVIP席を取っておきます。もちろんあなた用です。",
+              "集結隊長ですか？私の心まで勝手にあなたの集結へ参加してしまいます。",
+              "笑顔のステータスは最大強化の英雄以上です。",
+              "あと1分一緒にいるためなら、加速アイテムを全部使います。",
+              "あなたの評判より大切に守るのは、自分の基地だけです。",
+              "あなたがいるから、このサーバーに残りたくなります。",
+              "あなたが都市なら、どの敵同盟とでも戦って手に入れます。",
+              "戦略的に遊ぶつもりが、あなたが来て計画を忘れました。",
+              "州565の平和な日より珍しい存在です。",
+              "資源を分けてあげます。本気だという証拠です。",
+              "あなたのそばでは、首都さえ見劣りします。",
+              "戦力強化は不要。もうみんなを夢中にしています。",
+              "怪しい集結でも、あなたの行軍ならどこへでもついていきます。",
+              "SVS報酬ですか？あなたを手に入れるため一週間頑張っています。",
+              "リセット後もログインする理由はあなたしかいません。",
+              "魅力で同盟対決のポイントが入るなら、州全体を背負えます。",
+              "最後の補給箱を譲ります。このゲームではほぼプロポーズです。",
+              "あなたの存在感は同盟全軍の集結より強力です。大切に使ってください。",
+              "近づくのにテレポートはいりません。言ってくれれば行きますよ、素敵な人。",
+              "Sankeyyy、あなたは伝説級のドロップです。同じサーバーで幸運です。"
+            ],
+            "profileLabel": "開発者プロフィール",
+            "developerName": "Sankeyyy",
+            "stateLabel": "州",
+            "allianceLabel": "同盟",
+            "rankLabel": "ランク",
+            "rankAside": "忙しそうに見えるくらいには重要な人らしいです。",
+            "disclaimer": "褒め言葉で開発が早まるかも。保証はありません。花は返金不可です。",
+            "copySuccess": "賄賂メッセージをコピーしました。",
+            "copyFailed": "賄賂メッセージをコピーできませんでした。"
+          }
         },
         "welcome": {
             "heroEyebrow": "新しい章がここから始まります",
@@ -766,7 +864,33 @@
                 "peopleTitle": "順位より仲間",
                 "peopleDescription": "勝ちたい気持ちはありますが、コミュニティを犠牲にしてまで勝とうとは思いません。楽しむためのゲームで、誰かを苦しめてまで得る価値のあるイベントや順位はありません。"
             }
+        },
+      "capitalWar": {
+        "modeSelectorLabel": "首都戦マップモード",
+        "attack": "攻撃",
+        "attackMap": "攻撃マップ",
+        "defence": "防衛",
+        "defenceMap": "防衛マップ"
+      },
+      "notFound": {
+        "status": "ページを表示できません",
+        "kicker": "道に迷いましたか？",
+        "title": "このページは存在しません。",
+        "subtitle": "道を間違えたようです。",
+        "description": "ご安心ください。優れた探検家でも道に迷うことはあります。行き先を選べば、元の道へご案内します。",
+        "mapCaption": "現在地…たぶんこの辺り",
+        "destinations": {
+          "label": "おすすめのページ",
+          "migrationTitle": "移民",
+          "migrationDescription": "州565への道を見つける",
+          "aboutTitle": "私たちについて",
+          "aboutDescription": "565の仲間に会う",
+          "gameTitle": "ゲームをプレイ",
+          "gameDescription": "検索を少し休憩",
+          "mapTitle": "マップエディター",
+          "mapDescription": "移民マップを探索・作成"
         }
+      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1663,7 +1787,11 @@
             "soundEffects": "効果音",
             "littleThings": "細かな音も大切に",
             "effectsVolume": "効果音の音量",
-            "soundEffectFootnote": "アイテム取得、ダメージ、戦闘の効果音。"
+            "soundEffectFootnote": "アイテム取得、ダメージ、戦闘の効果音。",
+          "cameraControlsDescription": "サバイバルとキャンペーンのカメラ操作を調整",
+          "gameControls": "ゲーム操作",
+          "mouseSensitivity": "マウス感度",
+          "touchTurnSensitivity": "タッチ旋回感度"
         },
         "hud": {
             "runStatus": "プレイ状況",
@@ -1690,7 +1818,8 @@
             "controls": "タッチ操作",
             "movement": "移動用ジョイスティック。動きたい方向へドラッグします。フォーカス中はWASDキーや矢印キーも使えます。",
             "aim": "照準用ジョイスティック。狙いたい方向へドラッグします。指を離しても最後の照準方向を維持します。",
-            "useBomb": "爆弾を使う（残り{{count}}個）"
+            "useBomb": "爆弾を使う（残り{{count}}個）",
+          "aimCrosshair": "照準マーカー"
         },
         "pause": {
             "title": "ゲーム一時停止中",
@@ -2335,7 +2464,22 @@
                 "name": "工業用コンテナ",
                 "description": "頑丈な金属板で補強された保管容器で、戦利品が入っています。"
             }
-        }
+        },
+      "stressTest": {
+        "scene": "Three.js負荷テストシーン",
+        "initializing": "WebGLを初期化中...",
+        "webglUnavailable": "WebGLを利用できません: {{error}}",
+        "contextLost": "WebGLコンテキスト消失 — 復元待ち",
+        "contextRestored": "WebGLコンテキストを復元しました",
+        "version": "THREE v{{version}}",
+        "fps": "FPS: {{fps}}",
+        "frame": "フレーム: 平均 {{average}} ms / p95 {{p95}} ms",
+        "simulation": "シミュレーション: {{milliseconds}} ms",
+        "render": "描画: {{milliseconds}} ms",
+        "drawCalls": "描画呼び出し: {{count}}",
+        "triangles": "三角形: {{count}}",
+        "entities": "エンティティ: 敵 {{enemies}} / 飛翔体 {{projectiles}}"
+      }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2512,5 +2656,36 @@
         "spinnerLoading": "読み込み中",
         "carousel": "カルーセル",
         "slide": "スライド"
-    }
+    },
+  "canyonClashMapDisclaimer": {
+    "title": "キャニオンクラッシュマップに入る前に",
+    "intro": "進む前に確認してください。",
+    "sensitivity": "キャニオンクラッシュの戦略は重要な機密情報です。ここでの判断は州の勝敗に直接影響します。",
+    "securityLead": "セキュリティ上の理由から、",
+    "localData": "マップデータはすべて端末内に保存されます。サーバーへの送信、追跡、バックアップは行いません。",
+    "responsibility": "データの管理はご自身の責任です。ブラウザデータの消去、端末変更、不具合、誤削除で完全に失われる場合があります。",
+    "recovery": "マップデータの監視や復元は行わず、安全も保証しません。大切な戦略はご自身でバックアップしてください。",
+    "acknowledgment": "続行すると、データは端末内だけに保存され、その保護はご自身の責任であることに同意したものとみなされます。",
+    "continue": "理解して続行",
+    "goBack": "戻る"
+  },
+  "canyonClashMap": {
+    "modeSelectorTitle": "キャニオンイベント",
+    "modes": {
+      "minute5": "5分",
+      "minute10": "10分",
+      "minute15": "15分",
+      "minute20": "20分",
+      "minute25": "25分"
+    },
+    "modeDescriptions": {
+      "minute5": "キャニオンキャプテン1 · 行軍速度+50%",
+      "minute10": "軍事基地 · ダメージ+30%",
+      "minute15": "キャニオンキャプテン2 · 獲得ポイント+50%",
+      "minute20": "パワーコア · +100,000ポイント",
+      "minute25": "キャニオンキャプテン3 · 戦場で与えるダメージ+40%"
+    },
+    "structurePositionsReadFailed": "保存済みのキャニオンクラッシュ建物位置を読み込めませんでした。",
+    "structurePositionsSaveFailed": "キャニオンクラッシュの建物位置をこの端末に保存できませんでした。"
+  }
 }

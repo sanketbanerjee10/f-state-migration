@@ -397,34 +397,34 @@ export function CapitalWarMapPage() {
       data-has-switched={hasSwitchedMaps}
       data-tour="map-modes"
       role="group"
-      aria-label="Capital War map mode"
+      aria-label={t('pages.capitalWar.modeSelectorLabel')}
     >
       <span className="capital-war-mode-selector-indicator" aria-hidden="true" />
       <button
         type="button"
         className="button capital-war-mode-option"
         data-map-side="attack"
-        aria-label="Attack map"
+        aria-label={t('pages.capitalWar.attackMap')}
         aria-pressed={activeMap === 'attack'}
         data-testid="capital-war-attack-mode"
         disabled={isSwitching}
         onClick={() => handleModeChange('attack')}
       >
         <Swords size={17} aria-hidden="true" />
-        <span>Attack</span>
+        <span>{t('pages.capitalWar.attack')}</span>
       </button>
       <button
         type="button"
         className="button capital-war-mode-option"
         data-map-side="defence"
-        aria-label="Defence map"
+        aria-label={t('pages.capitalWar.defenceMap')}
         aria-pressed={activeMap === 'defence'}
         data-testid="capital-war-defence-mode"
         disabled={isSwitching}
         onClick={() => handleModeChange('defence')}
       >
         <Shield size={17} fill="currentColor" strokeWidth={1.7} aria-hidden="true" />
-        <span>Defence</span>
+        <span>{t('pages.capitalWar.defence')}</span>
       </button>
     </div>
   );
@@ -692,7 +692,7 @@ export function CapitalWarMapPage() {
                   </span>
                   <span className="capital-war-map-transfer-copy">
                     <span className="capital-war-map-transfer-title">
-                      {side === 'attack' ? 'Attack' : 'Defence'}
+                      {t(side === 'attack' ? 'pages.capitalWar.attack' : 'pages.capitalWar.defence')}
                     </span>
                   </span>
                 </label>

@@ -59,6 +59,8 @@ export function serializePersonalMapBundleFile(
 export function validatePersonalMapFileData(
   map: SharedPersonalMapData,
   validRegionIds?: ReadonlySet<string>,
+  maxCount = MAX_PERSONAL_MAP_ALLIANCES,
+  entryType: 'alliance' | 'player' = 'alliance',
 ): void {
   if (
     map.alliances.some(({ id }) => !id.trim())
@@ -66,11 +68,13 @@ export function validatePersonalMapFileData(
   ) {
     throw new Error('The map file contains invalid alliance data.');
   }
-  if (map.alliances.length > MAX_PERSONAL_MAP_ALLIANCES) {
-    throw new Error('The map file exceeds the alliance limit.');
+  if (map.alliances.length > maxCount) {
+    throw new Error(entryType === 'player'
+      ? 'The map file exceeds the player limit.'
+      : 'The map file exceeds the alliance limit.');
   }
   const allianceError = map.alliances.length > 0
-    ? validatePersonalAllianceDrafts(map.alliances)
+    ? validatePersonalAllianceDrafts(map.alliances, maxCount)
     : null;
   if (allianceError) {
     throw new Error('The map file contains invalid alliance data.');
@@ -132,6 +136,8 @@ export function parsePersonalMapBundleFile(contents: string): PersonalMapFileBun
 export function parsePersonalMapFile(
   contents: string,
   validRegionIds?: ReadonlySet<string>,
+  maxCount = MAX_PERSONAL_MAP_ALLIANCES,
+  entryType: 'alliance' | 'player' = 'alliance',
 ): SharedPersonalMapData {
   if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
     throw new Error('The map file is too large to import.');
@@ -154,7 +160,7 @@ export function parsePersonalMapFile(
   }
 
   const map = parseSharedPersonalMapResponse(value.map);
-  validatePersonalMapFileData(map, validRegionIds);
+  validatePersonalMapFileData(map, validRegionIds, maxCount, entryType);
   return map;
 }
 

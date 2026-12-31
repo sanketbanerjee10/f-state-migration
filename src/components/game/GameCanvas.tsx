@@ -1163,7 +1163,7 @@ export function GameCanvas({
             viewBox="0 0 32 32"
             width="24"
             height="24"
-            aria-label="Aim crosshair"
+            aria-label={t('game.touch.aimCrosshair')}
             role="img"
           >
             <circle cx="16" cy="16" r="10" fill="none" stroke="#14231f" strokeWidth="5" />

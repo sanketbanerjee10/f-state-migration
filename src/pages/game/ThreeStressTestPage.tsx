@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { THREE_STRESS_CONFIG } from '@/game/rendering/three/ThreeStressConfig';
 import './three-stress.css';
 
 export function ThreeStressTestPage() {
+  const { t } = useTranslation();
   const hostRef = useRef<HTMLDivElement>(null);
   const metricsRef = useRef<HTMLPreElement>(null);
 
@@ -19,8 +21,9 @@ export function ThreeStressTestPage() {
         powerPreference: 'high-performance',
       });
     } catch (error) {
-      metrics.textContent =
-        `WebGL unavailable: ${error instanceof Error ? error.message : String(error)}`;
+      metrics.textContent = t('game.stressTest.webglUnavailable', {
+        error: error instanceof Error ? error.message : String(error),
+      });
       return;
     }
 
@@ -136,11 +139,11 @@ export function ThreeStressTestPage() {
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       contextLost = true;
-      metrics.textContent = 'WebGL context lost — waiting for restore';
+      metrics.textContent = t('game.stressTest.contextLost');
     };
     const handleContextRestored = () => {
       contextLost = false;
-      metrics.textContent = 'WebGL context restored';
+      metrics.textContent = t('game.stressTest.contextRestored');
     };
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
     renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
@@ -235,16 +238,22 @@ export function ThreeStressTestPage() {
             ? projectileGeometry.index.count / 3 * THREE_STRESS_CONFIG.projectileCount
             : projectileGeometry.attributes.position.count / 3 * THREE_STRESS_CONFIG.projectileCount;
 
-        metrics.textContent =
-          `THREE v${THREE_STRESS_CONFIG.version}\n` +
-          `FPS: ${fps}\n` +
-          `Frame: ${averageMs.toFixed(2)} ms avg / ${p95Ms.toFixed(2)} ms p95\n` +
-          `Simulation: ${simulationMs.toFixed(2)} ms\n` +
-          `Render: ${renderMs.toFixed(2)} ms\n` +
-          `Draw calls: ${renderer.info.render.calls}\n` +
-          `Triangles: ${Math.round(triangles + projectileTriangles)}\n` +
-          `Entities: ${THREE_STRESS_CONFIG.enemyCount} enemies / ` +
-          `${THREE_STRESS_CONFIG.projectileCount} projectiles`;
+        metrics.textContent = [
+          t('game.stressTest.version', { version: THREE_STRESS_CONFIG.version }),
+          t('game.stressTest.fps', { fps }),
+          t('game.stressTest.frame', {
+            average: averageMs.toFixed(2),
+            p95: p95Ms.toFixed(2),
+          }),
+          t('game.stressTest.simulation', { milliseconds: simulationMs.toFixed(2) }),
+          t('game.stressTest.render', { milliseconds: renderMs.toFixed(2) }),
+          t('game.stressTest.drawCalls', { count: renderer.info.render.calls }),
+          t('game.stressTest.triangles', { count: Math.round(triangles + projectileTriangles) }),
+          t('game.stressTest.entities', {
+            enemies: THREE_STRESS_CONFIG.enemyCount,
+            projectiles: THREE_STRESS_CONFIG.projectileCount,
+          }),
+        ].join('\n');
         fpsFrames = 0;
         lastStatsTime = time;
       }
@@ -266,13 +275,17 @@ export function ThreeStressTestPage() {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [t]);
 
   return (
     <main className="three-stress-page">
-      <div ref={hostRef} className="three-stress-host" aria-label="Three.js stress scene" />
+      <div
+        ref={hostRef}
+        className="three-stress-host"
+        aria-label={t('game.stressTest.scene')}
+      />
       <pre ref={metricsRef} className="three-stress-metrics">
-        Initializing WebGL...
+        {t('game.stressTest.initializing')}
       </pre>
     </main>
   );

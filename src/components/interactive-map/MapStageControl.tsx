@@ -27,6 +27,8 @@ import {
   ArrowLeftRight,
   Circle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   GripVertical,
   Pencil,
   Plus,
@@ -62,6 +64,11 @@ interface MapStageControlProps {
   compare: boolean;
   canManage: boolean;
   actions?: ModesActions;
+  showPatterns?: boolean;
+  showCompare?: boolean;
+  dialogTitle?: string;
+  modeLabels?: Record<string, string>;
+  modeDescriptions?: Record<string, string>;
   onOpenModeEditor: (modeId?: string, focusPattern?: boolean) => void;
   onSelectMode: (modeId: string) => void;
   onCompareChange: (compare: boolean) => void;
@@ -73,6 +80,8 @@ interface StageModeItemProps {
   selected: boolean;
   included: boolean;
   canManage: boolean;
+  showPatterns: boolean;
+  description?: string;
   dateSummary: string | null;
   includedDescriptionId: string;
   buttonRef: (node: HTMLButtonElement | null) => void;
@@ -103,6 +112,8 @@ function StageModeItem({
   selected,
   included,
   canManage,
+  showPatterns,
+  description,
   dateSummary,
   includedDescriptionId,
   buttonRef,
@@ -132,6 +143,7 @@ function StageModeItem({
         selected ? 'is-selected' : '',
         isDragging ? 'is-dragging' : '',
         included ? 'is-included' : '',
+        description ? 'has-description' : '',
       ].filter(Boolean).join(' ')}
       style={{
         transform: CSS.Transform.toString(transform),
@@ -146,6 +158,7 @@ function StageModeItem({
           'map-stage-mobile-option',
           selected ? 'is-selected' : '',
           included ? 'is-included' : '',
+          description ? 'has-description' : '',
         ].filter(Boolean).join(' ')}
         role="radio"
         aria-checked={selected}
@@ -155,8 +168,8 @@ function StageModeItem({
         onClick={onSelect}
         onKeyDown={onKeyDown}
       >
-        <PatternDot patternId={mode.patternId} />
-        <span className="map-stage-tab-copy">
+        {showPatterns && <PatternDot patternId={mode.patternId} />}
+        <span className={`map-stage-tab-copy${description ? ' has-description' : ''}`}>
           <span className="map-stage-tab-name">{displayName}</span>
           {dateSummary && (
             <>
@@ -166,6 +179,7 @@ function StageModeItem({
               <span className="map-stage-tab-date">{dateSummary}</span>
             </>
           )}
+          {description && <span className="map-stage-tab-description">{description}</span>}
         </span>
       </button>
       {canManage && (
@@ -206,6 +220,11 @@ export function MapStageControl({
   compare,
   canManage,
   actions,
+  showPatterns = true,
+  showCompare = true,
+  dialogTitle,
+  modeLabels = {},
+  modeDescriptions = {},
   onOpenModeEditor,
   onSelectMode,
   onCompareChange,
@@ -229,7 +248,7 @@ export function MapStageControl({
     ) {
       return t('pages.leadership.map.assignmentModes.endName');
     }
-    return mode.name;
+    return modeLabels[mode.name] ?? mode.name;
   };
   const customModes = visibleModes.filter((mode) => mode.kind === 'custom');
   const [announcement, setAnnouncement] = useState('');
@@ -360,8 +379,9 @@ export function MapStageControl({
       reorderCustom(modesNow, modeId, nextIndex),
       modesNow,
     );
+    const movedMode = modesNow.find((mode) => mode.id === modeId);
     setAnnouncement(t('personalMap.stageControl.reorderAnnouncement', {
-      name: modesNow.find((mode) => mode.id === modeId)?.name ?? '',
+      name: movedMode ? getModeDisplayName(movedMode) : '',
       position: nextIndex + 1,
       count: customModes.length,
     }));
@@ -559,7 +579,7 @@ export function MapStageControl({
         strategy={verticalListSortingStrategy}
       >
         <div
-          className="map-stage-mobile-list"
+          className={`map-stage-mobile-list${visibleModes.some((mode) => modeDescriptions[mode.name]) ? ' has-descriptions' : ''}`}
           role="radiogroup"
           aria-label={t('personalMap.stageControl.mapStages')}
         >
@@ -568,9 +588,11 @@ export function MapStageControl({
               key={mode.id}
               mode={mode}
               displayName={getModeDisplayName(mode)}
+              description={modeDescriptions[mode.name]}
               selected={!compare && selectedModeId === mode.id}
               included={compare && (mode.kind === 'initial' || mode.kind === 'final')}
               canManage={canManage}
+              showPatterns={showPatterns}
               dateSummary={formatDateSummary(mode.startDate, mode.endDate, i18n.language)}
               includedDescriptionId="map-stage-included-description"
               buttonRef={(node) => {
@@ -594,10 +616,23 @@ export function MapStageControl({
   const currentStageName = compare
     ? t('personalMap.stageControl.compare')
     : selectedMode ? getModeDisplayName(selectedMode) : '';
+  const currentStageDescription = compare || !selectedMode
+    ? undefined
+    : modeDescriptions[selectedMode.name];
   const currentStagePattern = compare
     ? null
     : visibleModes.find((mode) => mode.id === selectedModeId)?.patternId ?? initialMode?.patternId;
-  const compareLegend = compare && initialMode && finalMode && (
+  const selectedStageIndex = Math.max(
+    0,
+    visibleModes.findIndex((mode) => mode.id === selectedModeId),
+  );
+  const navigateStage = (offset: -1 | 1) => {
+    const mode = visibleModes[selectedStageIndex + offset];
+    if (!mode) return;
+    if (compare) onCompareChange(false);
+    onSelectMode(mode.id);
+  };
+  const compareLegend = showCompare && compare && initialMode && finalMode && (
     <div
       className="map-stage-compare-legend"
       aria-label={t('personalMap.stageControl.compareLegend')}
@@ -612,21 +647,54 @@ export function MapStageControl({
 
   return (
     <div className="map-stage-control map-stage-control-mobile" data-tour="map-modes">
-      <div data-tour="map-stage-list">
-        <button
-          type="button"
-          className="map-stage-mobile-trigger"
-          data-tour="map-stage-compare"
-          aria-haspopup="dialog"
-          aria-expanded={stageDialogOpen}
-          onClick={() => setStageDialogOpen(true)}
-        >
-          {compare
-            ? <ArrowLeftRight size={15} aria-hidden="true" />
-            : currentStagePattern && <PatternDot patternId={currentStagePattern} />}
-          <span data-tour="map-stage-add">{currentStageName}</span>
-          <ChevronDown size={16} aria-hidden="true" />
-        </button>
+      <div className="map-stage-selector-controls">
+        {selectedStageIndex > 0
+          ? (
+            <button
+              type="button"
+              className="map-stage-navigation-button"
+              data-stage-navigation="previous"
+              aria-label={t('personalMap.stageControl.previousStage')}
+              title={t('personalMap.stageControl.previousStage')}
+              onClick={() => navigateStage(-1)}
+            >
+              <ChevronLeft size={17} aria-hidden="true" />
+            </button>
+          )
+          : <span className="map-stage-navigation-spacer" aria-hidden="true" />}
+        <div data-tour="map-stage-list">
+          <button
+            type="button"
+            className="map-stage-mobile-trigger"
+            data-tour="map-stage-compare"
+            aria-haspopup="dialog"
+            aria-expanded={stageDialogOpen}
+            title={currentStageDescription
+              ? `${currentStageName}: ${currentStageDescription}`
+              : currentStageName}
+            onClick={() => setStageDialogOpen(true)}
+          >
+            {compare
+              ? <ArrowLeftRight size={15} aria-hidden="true" />
+              : showPatterns && currentStagePattern && <PatternDot patternId={currentStagePattern} />}
+            <span data-tour="map-stage-add">{currentStageName}</span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        </div>
+        {selectedStageIndex < visibleModes.length - 1
+          ? (
+            <button
+              type="button"
+              className="map-stage-navigation-button"
+              data-stage-navigation="next"
+              aria-label={t('personalMap.stageControl.nextStage')}
+              title={t('personalMap.stageControl.nextStage')}
+              onClick={() => navigateStage(1)}
+            >
+              <ChevronRight size={17} aria-hidden="true" />
+            </button>
+          )
+          : <span className="map-stage-navigation-spacer" aria-hidden="true" />}
       </div>
       <Dialog open={stageDialogOpen} onOpenChange={(open) => {
         if (!isSaving) setStageDialogOpen(open);
@@ -634,7 +702,7 @@ export function MapStageControl({
         <DialogContent className="map-stage-sheet">
           <DialogHeader>
             <DialogTitle className="map-stage-sheet-title">
-              {t('personalMap.stageControl.mapStages')}
+              {dialogTitle ?? t('personalMap.stageControl.mapStages')}
             </DialogTitle>
           </DialogHeader>
           <span id="map-stage-included-description" className="sr-only">
@@ -642,7 +710,7 @@ export function MapStageControl({
           </span>
           {stageList()}
           <div className="map-stage-footer">
-            {compareControl}
+            {showCompare && compareControl}
             {canManage && (
               <div className="map-stage-mobile-add">
                 <button

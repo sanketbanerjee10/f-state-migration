@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { AlertTriangle, ImagePlus, UploadCloud, X } from 'lucide-react';
+import { ImagePlus, UploadCloud, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
@@ -9,7 +10,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { MAX_PERSONAL_ALLIANCE_NAME_LENGTH } from '@/lib/personalMapValidation';
+import {
+  MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
+  normalizePersonalAllianceName,
+} from '@/lib/personalMapValidation';
 
 export interface InteractiveMapPlayerDialogProps {
   open: boolean;
@@ -40,6 +44,7 @@ export function InteractiveMapPlayerDialog({
   onImageRemove,
   onSave,
 }: InteractiveMapPlayerDialogProps) {
+  const { t } = useTranslation();
   const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: { 'image/*': [] },
@@ -76,30 +81,45 @@ export function InteractiveMapPlayerDialog({
         <DialogContent className="personal-map-dialog personal-map-alliance-dialog">
           <DialogHeader>
             <DialogTitle className="personal-map-alliance-dialog__title">
-              {isEditing ? 'Edit player' : 'Add player'}
+              {t(isEditing ? 'personalMap.playerDialog.editTitle' : 'personalMap.playerDialog.addTitle')}
             </DialogTitle>
             <DialogDescription className="personal-map-alliance-dialog__description">
               {isEditing
-                ? 'Update this player name or image.'
-                : 'Add a player name and image.'}
+                ? t('personalMap.playerDialog.editDescription')
+                : t('personalMap.playerDialog.addDescription')}
             </DialogDescription>
           </DialogHeader>
           <div
             className={`personal-map-alliance-dialog__fields${isEditing ? ' personal-map-alliance-dialog__fields--editing' : ''}`}
           >
             <label className="personal-map-field">
-              <span>Player name</span>
+              <span>{t('personalMap.playerDialog.name')}</span>
               <input
                 type="text"
                 maxLength={MAX_PERSONAL_ALLIANCE_NAME_LENGTH}
-                required
                 value={name}
                 onChange={(event) => onNameChange(event.currentTarget.value)}
                 disabled={busy}
               />
             </label>
             <div className="personal-map-field">
-              <span>Player image</span>
+              <div className="map-player-image-heading">
+                <span>{t('personalMap.playerDialog.image')}</span>
+                {previewUrl && (
+                  <button
+                    type="button"
+                    className="map-player-image-remove"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      clearSelectedImage();
+                    }}
+                    disabled={busy}
+                  >
+                    <X size={14} aria-hidden="true" />
+                    {t('personalMap.playerDialog.removeImage')}
+                  </button>
+                )}
+              </div>
               <div
                 {...getRootProps({
                   className: `map-player-image-dropzone${isDragActive ? ' is-dragging' : ''}${previewUrl ? ' has-preview' : ''}`,
@@ -111,11 +131,11 @@ export function InteractiveMapPlayerDialog({
                     <img
                       className="map-player-image-preview"
                       src={previewUrl}
-                      alt={name || 'Player'}
+                      alt={name || t('personalMap.playerDialog.playerImageAlt')}
                     />
                     <div className="map-player-image-preview-overlay">
                       <UploadCloud size={18} aria-hidden="true" />
-                      <span>Change picture</span>
+                      <span>{t('personalMap.playerDialog.changePicture')}</span>
                     </div>
                   </div>
                 ) : (
@@ -123,39 +143,41 @@ export function InteractiveMapPlayerDialog({
                     <span className="map-player-image-empty-icon">
                       <ImagePlus size={26} aria-hidden="true" />
                     </span>
-                    <strong>{isDragActive ? 'Drop picture here' : 'Upload player picture'}</strong>
-                    <span>Click to browse or drag and drop an image</span>
+                    <strong>
+                      {t(isDragActive
+                        ? 'personalMap.playerDialog.dropPicture'
+                        : 'personalMap.playerDialog.uploadPicture')}
+                    </strong>
+                    <span>{t('personalMap.playerDialog.browseImage')}</span>
                   </div>
                 )}
                 {previewUrl && (
-                  <span className="map-player-image-drop-hint">Click or drop to replace</span>
+                  <span className="map-player-image-drop-hint">
+                    {t('personalMap.playerDialog.replacePicture')}
+                  </span>
                 )}
               </div>
-              {previewUrl && (
-                <button
-                  type="button"
-                  className="map-player-image-remove"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    clearSelectedImage();
-                  }}
-                  disabled={busy}
-                >
-                  <X size={14} aria-hidden="true" />
-                  Remove image
-                </button>
-              )}
             </div>
           </div>
           {error && <p className="personal-map-form-error" role="alert">{error}</p>}
           <DialogFooter className="personal-map-alliance-dialog__footer">
+            {isEditing && (
+              <button
+                type="button"
+                className="button button-danger personal-map-player-delete-button"
+                onClick={onDelete}
+                disabled={busy}
+              >
+                {t('personalMap.deletePlayerAction')}
+              </button>
+            )}
             <button
               type="button"
               className="button button-secondary"
               onClick={() => onOpenChange(false)}
               disabled={busy}
             >
-              Cancel
+              {t('common.actions.cancel')}
             </button>
             <button
               type="button"
@@ -163,28 +185,174 @@ export function InteractiveMapPlayerDialog({
               onClick={onSave}
               disabled={busy}
             >
-              {busy ? 'Saving...' : 'Save'}
+              {busy ? t('common.actions.saving') : t('personalMap.save')}
             </button>
           </DialogFooter>
-          {isEditing && (
-            <section className="personal-map-delete-warning">
-              <div className="personal-map-delete-warning__content">
-                <div className="personal-map-delete-warning__heading">
-                  <AlertTriangle className="personal-map-delete-warning__icon" size={18} aria-hidden="true" />
-                  <strong>Remove player</strong>
-                </div>
-                <p>Removing this player will also remove their assignments.</p>
-              </div>
-              <button
-                type="button"
-                className="button button-danger"
-                onClick={onDelete}
-                disabled={busy}
-              >
-                Remove
-              </button>
-            </section>
+        </DialogContent>
+      )}
+    </Dialog>
+  );
+}
+
+export interface InteractiveMapBulkPlayersDialogProps {
+  open: boolean;
+  busy: boolean;
+  error: string | null;
+  remainingSlots: number;
+  onOpenChange: (open: boolean) => void;
+  onAdd: (files: File[]) => Promise<void>;
+}
+
+function getBulkPlayerName(file: File, index: number, defaultName: (number: number) => string) {
+  const fileName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+  const name = normalizePersonalAllianceName(fileName).slice(0, MAX_PERSONAL_ALLIANCE_NAME_LENGTH);
+  return name || defaultName(index + 1);
+}
+
+export function InteractiveMapBulkPlayersDialog({
+  open,
+  busy,
+  error,
+  remainingSlots,
+  onOpenChange,
+  onAdd,
+}: InteractiveMapBulkPlayersDialogProps) {
+  const { t } = useTranslation();
+  const [files, setFiles] = useState<File[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<Map<File, string>>(new Map());
+  const [selectionError, setSelectionError] = useState<string | null>(null);
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: { 'image/*': [] },
+    maxFiles: Math.max(remainingSlots - files.length, 1),
+    disabled: busy || remainingSlots <= files.length,
+    onDropAccepted: (acceptedFiles) => {
+      setFiles((current) => [...current, ...acceptedFiles]);
+      setSelectionError(null);
+    },
+    onDropRejected: () => {
+      setSelectionError(
+        t('personalMap.bulkPlayersDialog.selectionError', { count: remainingSlots }),
+      );
+    },
+  });
+
+  useEffect(() => {
+    const previews = new Map(files.map((file) => [file, URL.createObjectURL(file)]));
+    setPreviewUrls(previews);
+
+    return () => {
+      previews.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [files]);
+
+  useEffect(() => {
+    if (!open) {
+      setFiles([]);
+      setSelectionError(null);
+    }
+  }, [open]);
+
+  const removeFile = (fileToRemove: File) => {
+    setFiles((current) => current.filter((file) => file !== fileToRemove));
+    setSelectionError(null);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {open && (
+        <DialogContent className="personal-map-dialog personal-map-alliance-dialog">
+          <DialogHeader>
+            <DialogTitle className="personal-map-alliance-dialog__title">
+              {t('personalMap.bulkPlayersDialog.title')}
+            </DialogTitle>
+            <DialogDescription className="personal-map-alliance-dialog__description">
+              {t('personalMap.bulkPlayersDialog.description', { count: remainingSlots })}
+            </DialogDescription>
+          </DialogHeader>
+          <div
+            {...getRootProps({
+              className: `map-player-image-dropzone${isDragActive ? ' is-dragging' : ''}`,
+            })}
+          >
+            <input {...getInputProps()} />
+            <div className="map-player-image-empty">
+              <span className="map-player-image-empty-icon">
+                <ImagePlus size={26} aria-hidden="true" />
+              </span>
+              <strong>
+                {t(isDragActive
+                  ? 'personalMap.bulkPlayersDialog.dropPictures'
+                  : 'personalMap.bulkPlayersDialog.choosePictures')}
+              </strong>
+              <span>{t('personalMap.bulkPlayersDialog.browseImages')}</span>
+            </div>
+          </div>
+          {files.length > 0 && (
+            <ul
+              className="map-player-bulk-file-list"
+              aria-label={t('personalMap.bulkPlayersDialog.selectedPictures')}
+            >
+              {files.map((file, index) => {
+                const playerName = getBulkPlayerName(
+                  file,
+                  index,
+                  (number) => t('personalMap.playerDialog.defaultPlayerName', { number }),
+                );
+                const previewUrl = previewUrls.get(file);
+                return (
+                  <li key={`${file.name}-${index}`}>
+                    <div className="map-player-bulk-file-info">
+                      {previewUrl && (
+                        <img
+                          className="map-player-sidebar-image"
+                          src={previewUrl}
+                          alt={t('personalMap.bulkPlayersDialog.playerPictureAlt', { name: playerName })}
+                        />
+                      )}
+                      <span className="map-alliance-name" title={playerName}>
+                        {playerName}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="personal-map-icon-button"
+                      aria-label={t('personalMap.bulkPlayersDialog.removePlayer', { name: playerName })}
+                      onClick={() => removeFile(file)}
+                      disabled={busy}
+                    >
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
+          {(selectionError || error) && (
+            <p className="personal-map-form-error" role="alert">{selectionError ?? error}</p>
+          )}
+          <DialogFooter className="personal-map-alliance-dialog__footer">
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => onOpenChange(false)}
+              disabled={busy}
+            >
+              {t('common.actions.cancel')}
+            </button>
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => {
+                const selectedFiles = files;
+                void onAdd(selectedFiles).finally(() => setFiles([]));
+              }}
+              disabled={busy || files.length === 0 || files.length > remainingSlots}
+            >
+              {busy
+                ? t('personalMap.bulkPlayersDialog.adding')
+                : t('personalMap.bulkPlayersDialog.addAction', { count: files.length })}
+            </button>
+          </DialogFooter>
         </DialogContent>
       )}
     </Dialog>

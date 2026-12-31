@@ -129,6 +129,7 @@
         "alreadySaved": "Haritanız zaten kaydedildi.",
         "autoSavingMap": "Harita otomatik kaydediliyor…",
         "allianceLimit": "Haritada en fazla 10 ittifak olabilir.",
+        "playerLimit": "Haritada en fazla 40 oyuncu olabilir.",
         "emptyAlliancePrompt": "Başlamak için bir ittifak ekleyin.",
         "playModes": "Modları oynat",
         "pauseModePlayback": "Oynatmayı duraklat",
@@ -197,7 +198,9 @@
             "delete": "Aşamayı sil",
             "deleted": "{{name}} silindi.",
             "undo": "Geri al",
-            "deleteFailed": "Aşama silinemedi."
+            "deleteFailed": "Aşama silinemedi.",
+          "previousStage": "Önceki aşama",
+          "nextStage": "Sonraki aşama"
         },
         "editAlliance": "{{name}} düzenle",
         "addAllianceTitle": "İttifak ekle",
@@ -225,6 +228,12 @@
         "deleteAllianceWarning": "Bu ittifakı silmek haritadan kaldırır ve bölgelerdeki atamasını siler.",
         "deleteAllianceConfirmTitle": "{{name}} silinsin mi?",
         "deleteAllianceConfirm": "Bu ittifak {{regionCount}} bölgeye atanmış. Silindiğinde önce bu bölgelerden kaldırılır, ardından ittifak silinir.",
+        "deletePlayerFallbackName": "oyuncu",
+        "deletePlayerAction": "Sil",
+        "deletePlayerConfirmTitle": "{{name}} silinsin mi?",
+        "deletePlayerConfirm": "Bu oyuncuya haritada {{locationCount}} konum atanmış. Silindiğinde önce bu atamalar kaldırılır, ardından oyuncu silinir.",
+        "deletePlayerFailed": "Oyuncu silinemedi.",
+        "deletePlayerImageFailed": "Oyuncu silindi ancak profil resmi kaldırılamadı.",
         "deleteAllianceUnassignFailed": "İttifakın bölgelerdeki ataması kaldırılamadı. Harita kaydetme hatasını giderip yeniden deneyin.",
         "saveUnavailable": "Harita kaydedilemiyor. Değişiklikleriniz bu sayfada duruyor.",
         "autoSaveFailed": "Harita kaydedilemedi. Değişikliklerinizi yeniden deneyebilirsiniz.",
@@ -323,7 +332,71 @@
             "duplicate_tag": "İttifak etiketleri benzersiz olmalıdır.",
             "minimum": "En az bir ittifak ekleyin.",
             "maximum": "Haritada en fazla 10 ittifak olabilir."
-        }
+        },
+      "playerLimitReached": "Oyuncu sınırına ulaşıldı",
+      "players": "Oyuncular",
+      "addPlayer": "Oyuncu ekle",
+      "importPlayers": "Oyuncuları içe aktar",
+      "playerDialog": {
+        "addTitle": "Oyuncu ekle",
+        "editTitle": "Oyuncuyu düzenle",
+        "addDescription": "Oyuncu adı, resmi veya ikisini ekle.",
+        "editDescription": "Bu oyuncunun adını ya da resmini güncelle.",
+        "name": "Oyuncu adı",
+        "image": "Oyuncu resmi",
+        "removeImage": "Resmi kaldır",
+        "playerImageAlt": "Oyuncu",
+        "changePicture": "Resmi değiştir",
+        "dropPicture": "Resmi buraya bırak",
+        "uploadPicture": "Oyuncu resmi yükle",
+        "browseImage": "Göz atmak için tıkla veya resmi sürükleyip bırak",
+        "replacePicture": "Değiştirmek için tıkla veya resmi bırak",
+        "nameOrImageRequired": "Bir oyuncunun adı, resmi ya da ikisi de olmalı.",
+        "defaultPlayerName": "Oyuncu {{number}}"
+      },
+      "bulkPlayersDialog": {
+        "title": "Birden fazla oyuncu ekle",
+        "description_one": "Her resim için bir oyuncu oluşturmak üzere birden fazla resim seç. İsimler dosya adlarından alınır ve sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
+        "description_other": "Her resim için bir oyuncu oluşturmak üzere birden fazla resim seç. İsimler dosya adlarından alınır ve sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
+        "selectionError_one": "Kalan {{count}} oyuncu yuvasına sığacak resimleri seç.",
+        "selectionError_other": "Kalan {{count}} oyuncu yuvasına uygun resimleri seç.",
+        "dropPictures": "Resimleri buraya bırak",
+        "choosePictures": "Oyuncu resimlerini seç",
+        "browseImages": "Göz atmak için tıkla veya birden fazla resmi sürükleyip bırak",
+        "selectedPictures": "Seçilen oyuncu resimleri",
+        "playerPictureAlt": "{{name}} resmi",
+        "removePlayer": "{{name}} oyuncusunu kaldır",
+        "adding": "Oyuncular ekleniyor…",
+        "addAction_one": "{{count}} oyuncu ekle",
+        "addAction_other": "{{count}} oyuncu ekle",
+        "tooManyPlayers_one": "Yalnızca {{count}} oyuncu daha ekleyebilirsin.",
+        "tooManyPlayers_other": "Yalnızca {{count}} oyuncu daha ekleyebilirsin.",
+        "failed": "Tüm oyuncular eklenemedi.",
+        "partialFailure_one": "Hata oluşmadan önce {{count}} oyuncu oluşturuldu. Yeniden denemeden önce listeyi kontrol et.",
+        "partialFailure_other": "Hata oluşmadan önce {{count}} oyuncu oluşturuldu. Yeniden denemeden önce listeyi kontrol et."
+      },
+      "playerImport": {
+        "title": "Oyuncuları içe aktar",
+        "description": "Bir harita seç, ardından içe aktarılacak oyuncuları belirle.",
+        "loadFailed": "Bu haritadaki oyuncular yüklenemedi.",
+        "success_one": "Bu haritaya {{count}} oyuncu aktarıldı.",
+        "success_other": "Bu haritaya {{count}} oyuncu aktarıldı.",
+        "failed": "Oyuncular içe aktarılamadı.",
+        "partialFailure": "{{total}} oyuncudan {{imported}} tanesi aktarıldı. Kalanlar eklenmedi.",
+        "capacity_one": "En fazla {{count}} oyuncu daha aktarabilirsin.",
+        "capacity_other": "En fazla {{count}} oyuncu daha aktarabilirsin.",
+        "listLabel": "İçe aktarılacak oyuncular",
+        "empty": "Bu haritada oyuncu yok.",
+        "noSourceMaps": "Oyuncu aktarılabilecek başka harita yok.",
+        "importing": "Oyuncular içe aktarılıyor…",
+        "importSelected_one": "Seçilen {{count}} oyuncuyu içe aktar",
+        "importSelected_other": "Seçilen {{count}} oyuncuyu içe aktar"
+      },
+      "loadingMap": "Harita yükleniyor",
+      "offlineMapReadFailed": "Çevrimdışı harita okunamadı.",
+      "offlineMapSaveFailed": "Çevrimdışı harita koleksiyonu bu cihaza kaydedilemedi.",
+      "offlineMapName": "Çevrimdışı harita",
+      "structureCoordinates": "Yapı koordinatları"
     },
     "mapTutorial": {
         "help": {
@@ -542,45 +615,70 @@
                     "eyebrow": "CANYON CLASH HARİTASI",
                     "title": "Canyon Clash",
                     "description": "İttifakınla Canyon Clash rotalarını ve bölgelerini planla.",
-                    "action": "Değerlendiriliyor"
-                }
+                    "action": "Değerlendiriliyor",
+                  "editorAction": "Canyon Clash düzenleyicisini aç"
+                },
+              "season6": {
+                "eyebrow": "6. SEZON HARİTASI",
+                "title": "6. Sezon Harita Planlayıcısı",
+                "description": "Eyalet 565'in 6. Sezon haritası için ittifak stratejini hazırla.",
+                "action": "Çok yakında"
+              }
             },
-            "canyonClashDialog": {
-                "title": "🏜️ Canyon Clash Haritası:\nŞu an Tembellik Tarafından Rehin",
-                "subtitle": "Kanyon hazır, ancak harita düzenleyicisi hazır değil.",
-                "message": "Canyon Clash haritası hâlâ değerlendirmede. Çevirisi: Sankeyyy’nin hayalinde var, ama henüz hiçbir şey olmuyor.",
-                "motivation": "İşi hızlandırmak ister misin? Sankeyyy’ye çiçek gönder veya bol bol iltifat et. Çok kolay dikkat dağılıyor; geliştirmeler burada anlaşılan böyle ilerliyor.",
-                "briberyTitle": "Nasıl gerçekleşir?",
-                "flowersTitle": "Çiçekler",
-                "complimentsTitle": "İltifatlar",
-                "complimentPickerTitle": "Sankeyyy için iltifat seç",
-                "roll": "İltifat seç",
-                "rolling": "Seçiliyor...",
-                "copyCompliment": "Bu iltifatı kopyala",
-                "compliments": [
-                    "Sankeyyy, efsanevi bir kahraman mıydın? Sen gelince tüm eyalet güçleniyor.",
-                    "Zombiler bile seni izlemek için durur.",
-                    "Gülüşünün istatistikleri en güçlü kahramandan iyi.",
-                    "Herkesin oyuna dönmesinin sebebi sensin.",
-                    "Başkentin bile yanında etkisi azalır.",
-                    "Son ikmal sandığını sana verebilirim; burada bu neredeyse evlilik teklifi.",
-                    "Varlığın tam bir ittifak toplantısından daha güçlü.",
-                    "565 Eyaletinde sakin bir gündür daha kolay bulunur senden.",
-                    "Cazibe bir birlik olsaydı tam bir ordun olurdu.",
-                    "İstediğin yere kadar yürüyüşüne katılırım.",
-                    "Sankeyyy, sen bir efsanevi ganimetsin.",
-                    "Sen geldiğinde sunucu çok daha iyi oluyor."
-                ],
-                "profileLabel": "Geliştirici profili",
-                "developerName": "Sankeyyy",
-                "stateLabel": "Eyalet",
-                "allianceLabel": "İttifak",
-                "rankLabel": "Rütbe",
-                "rankAside": "Meşgul görünecek kadar önemli.",
-                "disclaimer": "İltifatlar geliştirmeyi hızlandırabilir. Sonuç garanti değildir. Çiçekler iade edilmez.",
-                "copySuccess": "Rüşvet mesajı kopyalandı.",
-                "copyFailed": "Rüşvet mesajı kopyalanamadı."
-            }
+          "season6Dialog": {
+            "title": "🗺️ 6. Sezon Harita Planlayıcısı:\nÇok yakında",
+            "subtitle": "6. Sezon haritası yakında geliyor.",
+            "message": "Eyalet 565'in 6. Sezon Harita Planlayıcısı hâlâ geliştirme aşamasında. Harita, bölge planlaması ve ittifak araçları hazırlanıyor.",
+            "motivation": "Gelişimi hızlandırmak ister misin? Sankeyyy'ye çiçek gönder ya da onu iltifatlara boğ.",
+            "briberyTitle": "Bunu nasıl hızlandırabiliriz?",
+            "flowersTitle": "Çiçekler",
+            "complimentsTitle": "İltifatlar",
+            "complimentPickerTitle": "Sankeyyy için bir iltifat seç",
+            "roll": "Bir iltifat çek",
+            "rolling": "Çekiliyor...",
+            "copyCompliment": "Bu iltifatı kopyala",
+            "compliments": [
+              "Sankeyyy, efsanevi bir kahraman mısın? Sen gelince tüm eyalet güçleniyor.",
+              "Bir iltifatını duymak, belki biraz da ilgini görmek için tüm çorak toprakları aşarım.",
+              "Başarılı bir baskın sonrası üsten bile daha çekicisin.",
+              "Güvenli bölgeyi boş ver; senin olduğun yerde olmayı tercih ederim.",
+              "Karargâhını mı geliştirdin, yoksa zaten hep bu kadar etkileyici miydin?",
+              "Sen geçerken zombiler bile durup seni hayranlıkla izliyor.",
+              "Oyuna girişin asıl sebebi sensin; günlük ödüller sadece bahane.",
+              "Çekicilik bir birlik türü olsaydı, tam bir yürüyüş kolun olurdu.",
+              "Üssümü yağmalamana izin verirdim. Sadece bir kez, alışkanlık yapmasın.",
+              "O kadar çekicisin ki ittifak güçlendirmeleri bile açıklayamıyor.",
+              "Sığınakta sana yer ayırırım. Elbette VIP yeri.",
+              "Toplanma lideri misin? Kalbim sormadan senin toplanmalarına katılıyor.",
+              "Gülüşünün istatistikleri tam seviyeli bir kahramandan iyi.",
+              "Seninle bir dakika daha kalmak için tüm hızlandırmalarımı harcardım.",
+              "İtibarından daha çok savunacağım tek şey üssüm olurdu.",
+              "Bu sunucuda kalmaya değmesini sağlayan sensin.",
+              "Bir şehir olsaydın, seni ele geçirmek için tüm düşman ittifaklarla savaşırdım.",
+              "Stratejik oynayacaktım ama sen geldin, planı unuttum.",
+              "Eyalet 565'te huzurlu bir günden daha nadirsin.",
+              "Kaynaklarımı seninle paylaşırım. İşte bu kadar ciddiyim.",
+              "Sen yanımdayken Başkent bile daha sönük kalıyor.",
+              "Güç takviyesine ihtiyacın yok; herkesi çoktan büyüledin.",
+              "Şüpheli bir toplanma olsa bile yürüyüşünü her yere takip ederim.",
+              "Bir SVS ödülü müsün? Seni kazanmak için bütün hafta uğraştım.",
+              "Sıfırlamadan sonra çevrimiçi kalmamın tek nedeni sensin.",
+              "Çekicilik İttifak Düellosu'nda puan kazandırsaydı tüm eyaleti sırtlardın.",
+              "Son erzak sandığını sana verirdim. Bu oyunda neredeyse evlenme teklifi sayılır.",
+              "Varlığın tüm ittifakın toplanmasından güçlü. Bu gücü dikkatli kullan.",
+              "Sana yaklaşmak için ışınlanmaya gerek yok. Bir sözün yeter, yakışıklı.",
+              "Sankeyyy, sen başlı başına efsanevi bir ganimetsin. Aynı sunucuda olmak büyük şans."
+            ],
+            "profileLabel": "Geliştirici profili",
+            "developerName": "Sankeyyy",
+            "stateLabel": "Eyalet",
+            "allianceLabel": "İttifak",
+            "rankLabel": "Rütbe",
+            "rankAside": "Meşgul görünecek kadar önemli, belli ki.",
+            "disclaimer": "İltifatlar geliştirmeyi hızlandırabilir. Sonuç garanti değil. Çiçekler iade edilmez.",
+            "copySuccess": "Rüşvet mesajı kopyalandı.",
+            "copyFailed": "Rüşvet mesajı kopyalanamadı."
+          }
         },
         "welcome": {
             "heroEyebrow": "YENİ BİR BÖLÜM BURADA BAŞLIYOR",
@@ -766,7 +864,33 @@
                 "peopleTitle": "Sıralamalardan önce insanlar",
                 "peopleDescription": "Kazanmak istiyoruz, ancak bunu topluluğumuz pahasına asla yapmayız. Eğlenmek için oynanan bir oyunda hiçbir etkinlik veya sıralama insanları mutsuz etmeye değmez."
             }
+        },
+      "capitalWar": {
+        "modeSelectorLabel": "Başkent Savaşı harita modu",
+        "attack": "Saldırı",
+        "attackMap": "Saldırı haritası",
+        "defence": "Savunma",
+        "defenceMap": "Savunma haritası"
+      },
+      "notFound": {
+        "status": "Rota kullanılamıyor",
+        "kicker": "Yolunu mu kaybettin?",
+        "title": "Bu sayfa mevcut değil.",
+        "subtitle": "Yanlış yola sapmış gibisin.",
+        "description": "Sorun değil, en iyi kâşifler bile bazen yolu kaybeder. Bir hedef seç, seni doğru yola döndürelim.",
+        "mapCaption": "Buradasın… bir yerlerde",
+        "destinations": {
+          "label": "Yararlı bağlantılar",
+          "migrationTitle": "Göç",
+          "migrationDescription": "Eyalet 565'e giden yolu bul",
+          "aboutTitle": "Hakkımızda",
+          "aboutDescription": "565 topluluğuyla tanış",
+          "gameTitle": "Oyunu oyna",
+          "gameDescription": "Aramaya biraz ara ver",
+          "mapTitle": "Harita düzenleyici",
+          "mapDescription": "Göç haritalarını keşfet ve oluştur"
         }
+      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1663,7 +1787,11 @@
             "soundEffects": "Ses efektleri",
             "littleThings": "Küçük ama önemli ayrıntılar",
             "effectsVolume": "Efekt düzeyi",
-            "soundEffectFootnote": "Eşyalar, hasar ve çatışma sesleri."
+            "soundEffectFootnote": "Eşyalar, hasar ve çatışma sesleri.",
+          "cameraControlsDescription": "Hayatta Kalma ve Sefer modları için kamera kontrollerini ayarla",
+          "gameControls": "Oyun kontrolleri",
+          "mouseSensitivity": "Fare hassasiyeti",
+          "touchTurnSensitivity": "Dokunarak dönme hassasiyeti"
         },
         "hud": {
             "runStatus": "Oyun durumu",
@@ -1690,7 +1818,8 @@
             "controls": "Dokunmatik kontroller",
             "movement": "Hareket çubuğu: Sürükleyerek ilerle. WASD veya yön tuşlarını da kullanabilirsin.",
             "aim": "Nişan çubuğu: Sürükleyerek nişan al. Bırakınca yön korunur.",
-            "useBomb": "Bomba kullan; kalan: {{count}}"
+            "useBomb": "Bomba kullan; kalan: {{count}}",
+          "aimCrosshair": "Nişangâh"
         },
         "pause": {
             "title": "Oyun duraklatıldı",
@@ -2335,7 +2464,22 @@
                 "name": "Sanayi Sandığı",
                 "description": "Dayanıklı metal kaplamalı, ganimet bırakabilen güçlendirilmiş kasalar."
             }
-        }
+        },
+      "stressTest": {
+        "scene": "Three.js stres testi sahnesi",
+        "initializing": "WebGL başlatılıyor...",
+        "webglUnavailable": "WebGL kullanılamıyor: {{error}}",
+        "contextLost": "WebGL bağlamı kayboldu — geri yükleme bekleniyor",
+        "contextRestored": "WebGL bağlamı geri yüklendi",
+        "version": "THREE v{{version}}",
+        "fps": "FPS: {{fps}}",
+        "frame": "Kare: ort. {{average}} ms / p95 {{p95}} ms",
+        "simulation": "Simülasyon: {{milliseconds}} ms",
+        "render": "İşleme: {{milliseconds}} ms",
+        "drawCalls": "Çizim çağrıları: {{count}}",
+        "triangles": "Üçgenler: {{count}}",
+        "entities": "Varlıklar: {{enemies}} düşman / {{projectiles}} mermi"
+      }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2512,5 +2656,36 @@
         "spinnerLoading": "Yükleniyor",
         "carousel": "karusel",
         "slide": "slayt"
-    }
+    },
+  "canyonClashMapDisclaimer": {
+    "title": "Canyon Clash haritasına girmeden önce",
+    "intro": "Devam etmeden önce kısa bir uyarı.",
+    "sensitivity": "Canyon Clash stratejisi hassas bilgidir. Buradaki kararlar eyaletinin kazanma veya kaybetme şansını doğrudan etkileyebilir.",
+    "securityLead": "Güvenlik nedeniyle,",
+    "localData": "tüm harita verileri yalnızca cihazında kalır. Sunucularımıza yüklenmez, izlenmez veya yedeklenmez.",
+    "responsibility": "Verilerinden sen sorumlusun. Tarayıcıyı temizlemek, cihaz değiştirmek, hata veya yanlışlıkla silmek kalıcı veri kaybına yol açabilir.",
+    "recovery": "Harita verilerini izlemiyor veya kurtarmıyoruz; güvenliğini de garanti etmiyoruz. Stratejin önemliyse kendi yedeklerini al.",
+    "acknowledgment": "Devam ederek verilerinin yalnızca cihazında saklandığını ve onları korumanın sana ait olduğunu kabul edersin.",
+    "continue": "Anladım, devam et",
+    "goBack": "Geri dön"
+  },
+  "canyonClashMap": {
+    "modeSelectorTitle": "Kanyon Etkinlikleri",
+    "modes": {
+      "minute5": "5. dakika",
+      "minute10": "10. dakika",
+      "minute15": "15. dakika",
+      "minute20": "20. dakika",
+      "minute25": "25. dakika"
+    },
+    "modeDescriptions": {
+      "minute5": "Kanyon Kaptanı 1 · Yürüyüş hızı +%50",
+      "minute10": "Askerî Üs · Hasar +%30",
+      "minute15": "Kanyon Kaptanı 2 · Kazanılan puan +%50",
+      "minute20": "Güç Çekirdeği · +100.000 puan",
+      "minute25": "Kanyon Kaptanı 3 · Savaş alanında verilen hasar +%40"
+    },
+    "structurePositionsReadFailed": "Kaydedilen Canyon Clash yapı konumları okunamadı.",
+    "structurePositionsSaveFailed": "Canyon Clash yapı konumları bu cihaza kaydedilemedi."
+  }
 }

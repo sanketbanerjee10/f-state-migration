@@ -477,4 +477,115 @@ describe('interactive map sidebar map controls', () => {
     act(() => addButton?.click());
     expect(onAddAlliance).toHaveBeenCalledOnce();
   });
+
+  it('places player import before bulk and single-player add actions', () => {
+    const onBulkAddPlayers = vi.fn();
+    const onImportAlliances = vi.fn();
+    const onAddAlliance = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap
+          playerCentric
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={onAddAlliance}
+          onBulkAddPlayers={onBulkAddPlayers}
+          onImportAlliances={onImportAlliances}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const actions = [...container.querySelectorAll('.map-alliance-heading-actions button')];
+    expect(actions.map((button) => button.getAttribute('aria-label')))
+      .toEqual([
+        'personalMap.importPlayers',
+        'personalMap.bulkPlayersDialog.title',
+        'personalMap.addPlayer',
+      ]);
+    act(() => actions[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(onBulkAddPlayers).toHaveBeenCalledOnce();
+    expect(onImportAlliances).not.toHaveBeenCalled();
+    expect(onAddAlliance).not.toHaveBeenCalled();
+  });
+
+  it('hides the region count for players but keeps it for alliances', () => {
+    const sharedProps = {
+      isMobileOpen: false,
+      onCloseMobile: vi.fn(),
+      isCollapsed: false,
+      isDesktopCollapsed: false,
+      onToggleDesktop: vi.fn(),
+      alliances: [{ id: 1, tag: 'player-1', name: 'Player One', color: '#718096' }],
+      isPersonalMap: true,
+      allianceLimitReached: false,
+      viewingAllianceTag: null,
+      allianceRegionCounts: new Map([['player-1', 3]]),
+      isSaving: false,
+      isAllianceLoading: false,
+      isAllianceError: false,
+      hasAllianceData: true,
+      allianceActionError: null,
+      unassignedRegionsByLevel: [],
+      highlightedUnassignedLevel: null,
+      onSelectAlliance: vi.fn(),
+      onAddAlliance: vi.fn(),
+      onEditAlliance: vi.fn(),
+      onToggleUnassignedLevel: vi.fn(),
+      onRetryAlliances: vi.fn(),
+    };
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(<InteractiveMapSidebar {...sharedProps} playerCentric />);
+    });
+    expect(container.querySelector('.map-region-count')).toBeNull();
+    expect(container.querySelector('.map-personal-alliance-row')?.classList.contains('map-player-row'))
+      .toBe(true);
+    expect(container.querySelector('.map-player-sidebar-placeholder svg')).not.toBeNull();
+    expect(container.querySelector('[data-tour="alliance-edit"]')).not.toBeNull();
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          {...sharedProps}
+          playerCentric
+          playerImageUrls={new Map([['player-1', 'blob:player-image']])}
+        />,
+      );
+    });
+    expect(container.querySelector<HTMLImageElement>('.map-player-sidebar-image')?.src)
+      .toBe('blob:player-image');
+
+    act(() => {
+      root?.render(<InteractiveMapSidebar {...sharedProps} />);
+    });
+    expect(container.querySelector('.map-personal-alliance-row')?.classList.contains('map-player-row'))
+      .toBe(false);
+    expect(container.querySelector('.map-region-count')?.textContent).toBe('3');
+  });
 });

@@ -284,14 +284,14 @@ export function GameSettingsPanel({
                   <div className="settings-card-heading">
                     <span className="settings-card-icon">◫</span>
                     <div>
-                      <h3>Game controls</h3>
-                      <p>Adjust camera controls for Survival and Campaign</p>
+                      <h3>{t('game.settings.gameControls')}</h3>
+                      <p>{t('game.settings.cameraControlsDescription')}</p>
                     </div>
                   </div>
                   <div className="settings-sensitivity-controls">
                     <label className="settings-range settings-sensitivity-range">
                       <span>
-                        Mouse sensitivity
+                        {t('game.settings.mouseSensitivity')}
                         <output>
                           {formatSensitivityPercent(
                             settings.mouseSensitivity,
@@ -306,7 +306,7 @@ export function GameSettingsPanel({
                         max="0.02"
                         step="0.0005"
                         value={settings.mouseSensitivity}
-                        aria-label="Mouse sensitivity"
+                        aria-label={t('game.settings.mouseSensitivity')}
                         aria-valuetext={formatSensitivityPercent(
                           settings.mouseSensitivity,
                           0.0005,
@@ -322,7 +322,7 @@ export function GameSettingsPanel({
                     </label>
                     <label className="settings-range settings-sensitivity-range">
                       <span>
-                        Touch turn sensitivity
+                        {t('game.settings.touchTurnSensitivity')}
                         <output>
                           {formatSensitivityPercent(
                             settings.touchTurnSensitivity,
@@ -337,7 +337,7 @@ export function GameSettingsPanel({
                         max="0.02"
                         step="0.001"
                         value={settings.touchTurnSensitivity}
-                        aria-label="Touch turn sensitivity"
+                        aria-label={t('game.settings.touchTurnSensitivity')}
                         aria-valuetext={formatSensitivityPercent(
                           settings.touchTurnSensitivity,
                           0.001,

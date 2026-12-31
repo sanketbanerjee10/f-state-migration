@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { DismissibleToast } from '@/components/DismissibleToast';
@@ -26,6 +26,14 @@ import {
   type LocalPersonalMapCollection,
 } from '@/lib/localPersonalMapStore';
 import type { MapExport } from '@/lib/interactiveMapData';
+import {
+  applyCanyonStructurePositions,
+  readCanyonStructurePositions,
+  readCanyonStructureModePositions,
+  resolveCanyonStructurePositions,
+  saveCanyonStructureModePositions,
+  type CanyonStructurePositions,
+} from '@/lib/canyonStructurePositions';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
   getPersonalMapExportFilename,
@@ -35,10 +43,15 @@ import {
   type PersonalMapFileBundle,
 } from '@/lib/personalMapFile';
 import { importPersonalMapIntoCollection } from '@/lib/personalMapImport';
+import { MAX_PERSONAL_MAP_PLAYERS } from '@/lib/personalMapValidation';
 import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
 } from '@/lib/mapStructureTargets';
+
+type OfflinePresetMode = Pick<PersonalMapMode, 'name' | 'patternId'> & {
+  description?: string;
+};
 
 interface OfflineMapEditorPageProps {
   mapKey: string;
@@ -51,6 +64,7 @@ interface OfflineMapEditorPageProps {
   structureOnlyAssignment?: boolean;
   playerCentric?: boolean;
   draggableStructures?: boolean;
+  persistStructurePositions?: boolean;
   showStructureCoordinates?: boolean;
   regionHighlights?: Array<{
     regionId: string;
@@ -59,6 +73,13 @@ interface OfflineMapEditorPageProps {
     border: string;
   }>;
   showAssignmentPatterns?: boolean;
+  showMapModes?: boolean;
+  canManageModes?: boolean;
+  showStagePatterns?: boolean;
+  showStageCompare?: boolean;
+  stageDialogTitle?: string;
+  modeLabels?: Record<string, string>;
+  presetModes?: OfflinePresetMode[];
   showRegionAllianceLabels?: boolean;
   curvedAllianceLabels?: boolean;
   showAllianceOverlays?: boolean;
@@ -110,15 +131,32 @@ function readMapState(
   mapKey: string,
   mapDefinition: MapExport,
   mapName: string,
+  readFailureMessage: string,
   sharedAllianceStorageKey?: string,
+  presetModes: OfflinePresetMode[] = [],
 ): { collection: LocalPersonalMapCollection; error: string | null } {
-  const initialMap = createInitialMapState(mapDefinition, mapName);
+  const defaultMap = createInitialMapState(mapDefinition, mapName);
+  const initialMap = presetModes.length > 0
+    ? ensurePresetModes(defaultMap, presetModes)
+    : defaultMap;
   try {
-    const collection = readLocalPersonalMapCollection(
+    if (presetModes.length > 0) {
+      repairPresetModeOrdering(collectionStorageKey, mapKey, presetModes);
+    }
+    const storedCollection = readLocalPersonalMapCollection(
       collectionStorageKey,
       mapKey,
       initialMap,
     );
+    const collection = presetModes.length === 0
+      ? storedCollection
+      : {
+        ...storedCollection,
+        maps: storedCollection.maps.map((entry) => ({
+          ...entry,
+          map: ensurePresetModes(entry.map, presetModes),
+        })),
+      };
     const sharedAlliances = sharedAllianceStorageKey
       ? readLocalPersonalMapAlliances(sharedAllianceStorageKey)
       : null;
@@ -141,9 +179,110 @@ function readMapState(
         selectedMapId: 'default',
         maps: [{ id: 'default', map: initialMap }],
       },
-      error: error instanceof Error ? error.message : 'The offline map could not be read.',
+      error: error instanceof Error ? error.message : readFailureMessage,
     };
   }
+}
+
+function repairPresetModeOrdering(
+  collectionStorageKey: string,
+  legacyMapStorageKey: string,
+  presetModes: OfflinePresetMode[],
+): void {
+  const storageKeys = new Set([collectionStorageKey, legacyMapStorageKey]);
+  for (const storageKey of storageKeys) {
+    const saved = window.localStorage.getItem(storageKey);
+    if (saved === null) continue;
+
+    let value: unknown;
+    try {
+      value = JSON.parse(saved);
+    } catch {
+      continue;
+    }
+
+    const maps: unknown[] = typeof value === 'object' && value !== null && 'maps' in value
+      && Array.isArray(value.maps)
+      ? value.maps.flatMap((entry) =>
+        typeof entry === 'object' && entry !== null && 'map' in entry
+          ? [entry.map]
+          : [])
+      : [value];
+    let repaired = false;
+    for (const map of maps) {
+      if (
+        typeof map !== 'object'
+        || map === null
+        || !('modes' in map)
+        || !Array.isArray(map.modes)
+      ) {
+        continue;
+      }
+      const modes: unknown[] = map.modes;
+      const customModeNames = new Set(modes.flatMap((mode) =>
+        typeof mode === 'object' && mode !== null && 'kind' in mode && mode.kind === 'custom'
+          && 'name' in mode && typeof mode.name === 'string'
+          ? [mode.name]
+          : []));
+      if (!presetModes.every(({ name }) => customModeNames.has(name))) continue;
+
+      const orders = modes.flatMap((mode) =>
+        typeof mode === 'object' && mode !== null && 'order' in mode
+          && typeof mode.order === 'number'
+          ? [mode.order]
+          : []);
+      if (orders.length !== modes.length || new Set(orders).size === modes.length) continue;
+
+      modes.forEach((mode, order) => {
+        if (typeof mode === 'object' && mode !== null && 'order' in mode) {
+          mode.order = order;
+        }
+      });
+      repaired = true;
+    }
+    if (repaired) window.localStorage.setItem(storageKey, JSON.stringify(value));
+  }
+}
+
+function ensurePresetModes(
+  map: PersonalMapData,
+  presetModes: OfflinePresetMode[],
+): PersonalMapData {
+  if (presetModes.length === 0) return map;
+  const customModes = map.modes.filter((mode) => mode.kind === 'custom');
+  const now = new Date().toISOString();
+  const stages = presetModes.map((preset, order) => {
+    const existing = customModes.find((mode) => mode.name === preset.name);
+    return existing
+      ? { ...existing, order }
+      : {
+        id: `offline-preset-${preset.name.toLowerCase().replace(/[^a-z0-9]+/gu, '-')}`,
+        kind: 'custom' as const,
+        ...preset,
+        startDate: null,
+        endDate: null,
+        order,
+        assignmentsVersion: 0,
+        assignments: [],
+        createdAt: now,
+        updatedAt: now,
+      };
+  });
+  const presetNames = new Set(presetModes.map(({ name }) => name));
+  const otherModes = customModes
+    .filter((mode) => !presetNames.has(mode.name))
+    .map((mode, index) => ({ ...mode, order: presetModes.length + index }));
+  const modes = [
+    ...map.modes.filter((mode) => mode.kind === 'initial'),
+    ...stages,
+    ...otherModes,
+    ...map.modes.filter((mode) => mode.kind === 'final'),
+  ].map((mode, order) => ({ ...mode, order }));
+
+  return {
+    ...map,
+    modes,
+  };
 }
 
 function createOfflineMapId(): string {
@@ -156,14 +295,18 @@ function createOfflineAllianceId(): string {
     ?? `offline-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-function getOfflineMapSummary(id: string, map: PersonalMapData): PersonalMapSummary {
+function getOfflineMapSummary(
+  id: string,
+  map: PersonalMapData,
+  fallbackName: string,
+): PersonalMapSummary {
   const timestamp = map.updatedAt
     ?? map.createdAt
     ?? map.modes[0]?.updatedAt
     ?? new Date(0).toISOString();
   return {
     id,
-    mapName: map.mapName ?? 'Offline map',
+    mapName: map.mapName ?? fallbackName,
     createdAt: map.createdAt ?? map.modes[0]?.createdAt ?? timestamp,
     updatedAt: timestamp,
     shareSlug: null,
@@ -181,9 +324,17 @@ export function OfflineMapEditorPage({
   structureOnlyAssignment = false,
   playerCentric = false,
   draggableStructures = false,
+  persistStructurePositions = false,
   showStructureCoordinates = true,
   regionHighlights,
   showAssignmentPatterns = true,
+  showMapModes = false,
+  canManageModes = true,
+  showStagePatterns = true,
+  showStageCompare = true,
+  stageDialogTitle,
+  modeLabels,
+  presetModes = [],
   showRegionAllianceLabels = false,
   curvedAllianceLabels = false,
   showAllianceOverlays = true,
@@ -212,10 +363,18 @@ export function OfflineMapEditorPage({
   onExportMapRequest,
   onImportMapBundle,
 }: OfflineMapEditorPageProps) {
+  const { t } = useTranslation();
   const collectionStorageKey = `${mapKey}.collection.v1`;
   const [storedState, setStoredState] = useState(() =>
-    readMapState(collectionStorageKey, mapKey, mapDefinition, mapName, sharedAllianceStorageKey));
-  const { t } = useTranslation();
+    readMapState(
+      collectionStorageKey,
+      mapKey,
+      mapDefinition,
+      mapName,
+      t('personalMap.offlineMapReadFailed'),
+      sharedAllianceStorageKey,
+      presetModes,
+    ));
   const collectionRef = useRef(storedState.collection);
   const selectedMapEntry = storedState.collection.maps.find(
     ({ id }) => id === storedState.collection.selectedMapId,
@@ -223,6 +382,59 @@ export function OfflineMapEditorPage({
   if (!selectedMapEntry) {
     throw new Error('The offline map collection does not contain a map.');
   }
+  const [selectedCanyonMode, setSelectedCanyonMode] = useState<{
+    mapId: string;
+    modeId: string;
+  } | null>(null);
+  const defaultCanyonModeId = selectedMapEntry.map.modes.find(({ kind }) => kind === 'initial')?.id
+    ?? selectedMapEntry.map.modes[0]?.id
+    ?? null;
+  const selectedCanyonModeId = selectedCanyonMode?.mapId === selectedMapEntry.id
+    ? selectedCanyonMode.modeId
+    : defaultCanyonModeId;
+  const [structurePositionRevision, setStructurePositionRevision] = useState(0);
+  const structurePositionState = useMemo(() => {
+    if (!persistStructurePositions) {
+      return { positions: {} as CanyonStructurePositions, error: null };
+    }
+    try {
+      const defaultPositions = readCanyonStructurePositions(selectedMapEntry.id);
+      for (const city of mapDefinition.cities) {
+        defaultPositions[city.id] ??= { x: city.x, y: city.y };
+      }
+      const modePositions = readCanyonStructureModePositions(selectedMapEntry.id);
+      return {
+        positions: resolveCanyonStructurePositions(
+          selectedMapEntry.map.modes,
+          selectedCanyonModeId,
+          defaultPositions,
+          modePositions,
+        ),
+        error: null,
+      };
+    } catch (error) {
+      console.error('Unable to read Canyon Clash structure positions.', error);
+      return {
+        positions: {} as CanyonStructurePositions,
+        error: error instanceof Error
+          ? error.message
+          : t('canyonClashMap.structurePositionsReadFailed'),
+      };
+    }
+  }, [
+    mapDefinition.cities,
+    persistStructurePositions,
+    selectedCanyonModeId,
+    selectedMapEntry.id,
+    selectedMapEntry.map.modes,
+    structurePositionRevision,
+    t,
+  ]);
+  const positionedMapDefinition = useMemo(
+    () => applyCanyonStructurePositions(mapDefinition, structurePositionState.positions),
+    [mapDefinition, structurePositionState.positions],
+  );
+  const [structurePositionSaveError, setStructurePositionSaveError] = useState<string | null>(null);
   const mapRef = useRef(selectedMapEntry.map);
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
   const [isRenamingMap, setIsRenamingMap] = useState(false);
@@ -266,11 +478,11 @@ export function OfflineMapEditorPage({
       console.error('Unable to save the offline map collection to local storage.', error);
       const message = error instanceof Error
         ? error.message
-        : 'The offline map collection could not be saved on this device.';
+        : t('personalMap.offlineMapSaveFailed');
       setStoredState((current) => ({ ...current, error: message }));
       throw new Error(message);
     }
-  }, [collectionStorageKey, sharedAllianceStorageKey]);
+  }, [collectionStorageKey, sharedAllianceStorageKey, t]);
 
   useEffect(() => {
     onSaveDraftReady?.(saveLocalDraft);
@@ -339,7 +551,8 @@ export function OfflineMapEditorPage({
           };
       }),
     }));
-  }, [commitMap]);
+    await saveLocalDraft();
+  }, [commitMap, saveLocalDraft]);
 
   const saveMapCollection = useCallback(async (
     collection: LocalPersonalMapCollection,
@@ -349,11 +562,11 @@ export function OfflineMapEditorPage({
     } catch (error) {
       const message = error instanceof Error
         ? error.message
-        : 'The offline map collection could not be saved on this device.';
+        : t('personalMap.offlineMapSaveFailed');
       setStoredState((current) => ({ ...current, error: message }));
       throw error;
     }
-  }, [collectionStorageKey]);
+  }, [collectionStorageKey, t]);
 
   const selectMap = useCallback(async (mapId: string) => {
     if (mapId === collectionRef.current.selectedMapId) return;
@@ -375,6 +588,34 @@ export function OfflineMapEditorPage({
     setStoredState((current) => ({ ...current, error: message }));
   }, []);
 
+  const handleStructurePositionChange = useCallback((
+    cityId: string,
+    position: { x: number; y: number },
+    currentPositions: CanyonStructurePositions,
+  ) => {
+    if (!persistStructurePositions || !selectedCanyonModeId) return;
+    try {
+      const modePositions = readCanyonStructureModePositions(selectedMapEntry.id);
+      saveCanyonStructureModePositions(
+        selectedMapEntry.id,
+        modePositions,
+        selectedCanyonModeId,
+        { ...currentPositions, [cityId]: position },
+      );
+      setStructurePositionRevision((revision) => revision + 1);
+      setStructurePositionSaveError(null);
+    } catch (error) {
+      console.error('Unable to save Canyon Clash structure positions.', error);
+      setStructurePositionSaveError(error instanceof Error
+        ? error.message
+        : t('canyonClashMap.structurePositionsSaveFailed'));
+    }
+  }, [persistStructurePositions, selectedCanyonModeId, selectedMapEntry.id, t]);
+
+  const handleSelectedCanyonModeChange = useCallback((modeId: string) => {
+    setSelectedCanyonMode({ mapId: selectedMapEntry.id, modeId });
+  }, [selectedMapEntry.id]);
+
   const handleMapChange = useCallback((mapId: string) => {
     void selectMap(mapId).catch((error: unknown) => {
       reportMapActionError(error, 'Unable to open the selected offline map.');
@@ -395,8 +636,11 @@ export function OfflineMapEditorPage({
       }
 
       const map = {
-        ...createInitialMapState(mapDefinition, newMapName),
-        alliances: mapRef.current.alliances,
+        ...ensurePresetModes(
+          createInitialMapState(mapDefinition, newMapName),
+          presetModes,
+        ),
+        alliances: playerCentric ? [] : mapRef.current.alliances,
       };
       const mapEntry = { id: createOfflineMapId(), map };
       const collection = {
@@ -415,7 +659,16 @@ export function OfflineMapEditorPage({
     void createMap().catch((error: unknown) => {
       reportMapActionError(error, 'Unable to create an offline map.');
     });
-  }, [mapDefinition, mapName, onMapCollectionChange, reportMapActionError, saveLocalDraft, saveMapCollection]);
+  }, [
+    mapDefinition,
+    mapName,
+    onMapCollectionChange,
+    playerCentric,
+    presetModes,
+    reportMapActionError,
+    saveLocalDraft,
+    saveMapCollection,
+  ]);
 
   const handleDeleteMap = useCallback(async () => {
     try {
@@ -436,7 +689,10 @@ export function OfflineMapEditorPage({
           maps: [{
             id: 'default',
             map: {
-              ...createInitialMapState(mapDefinition, mapName),
+              ...ensurePresetModes(
+                createInitialMapState(mapDefinition, mapName),
+                presetModes,
+              ),
               alliances: mapRef.current.alliances,
             },
           }],
@@ -457,6 +713,7 @@ export function OfflineMapEditorPage({
     mapDefinition,
     mapName,
     onMapCollectionChange,
+    presetModes,
     reportMapActionError,
     saveLocalDraft,
     saveMapCollection,
@@ -538,7 +795,14 @@ export function OfflineMapEditorPage({
         mapDefinition.regions,
         structureTargets,
       ).map(({ id }) => id));
-      const importedMapData = parsePersonalMapFile(contents, validRegionIds);
+      const maxEntries = playerCentric ? MAX_PERSONAL_MAP_PLAYERS : undefined;
+      const entryType = playerCentric ? 'player' : undefined;
+      const importedMapData = parsePersonalMapFile(
+        contents,
+        validRegionIds,
+        maxEntries,
+        entryType,
+      );
       const current = collectionRef.current;
       const sharedAlliances = sharedAllianceStorageKey
         ? current.maps[0]?.map.alliances ?? []
@@ -548,6 +812,8 @@ export function OfflineMapEditorPage({
         current,
         file.name.replace(/\.json$/i, ''),
         sharedAlliances,
+        maxEntries,
+        entryType,
       );
       const collection: LocalPersonalMapCollection = {
         ...imported.collection,
@@ -582,7 +848,12 @@ export function OfflineMapEditorPage({
   ]);
 
   const mapSummaries = storedState.collection.maps.map(({ id, map }) =>
-    getOfflineMapSummary(id, map));
+    getOfflineMapSummary(id, map, t('personalMap.offlineMapName')));
+  const loadPersonalMapAlliances = useCallback(async (mapId: string) => {
+    const sourceMap = collectionRef.current.maps.find(({ id }) => id === mapId);
+    if (!sourceMap) throw new Error('The selected offline map no longer exists.');
+    return sourceMap.map.alliances;
+  }, []);
 
   return (
     <main
@@ -625,10 +896,15 @@ export function OfflineMapEditorPage({
         mapFileBusy={mapFileBusy}
       />
       {storedState.error && <DismissibleToast message={storedState.error} />}
+      {structurePositionState.error && <DismissibleToast message={structurePositionState.error} />}
+      {structurePositionSaveError && <DismissibleToast message={structurePositionSaveError} />}
       <InteractiveMapEditor
         key={selectedMapEntry.id}
         personalMap={selectedMapEntry.map}
-        mapDefinition={mapDefinition}
+        mapDefinition={positionedMapDefinition}
+        savedStructurePositions={
+          persistStructurePositions ? structurePositionState.positions : undefined
+        }
         initialZoom={initialZoom}
         availablePersonalMaps={allowMultipleMaps ? mapSummaries : undefined}
         selectedMapId={allowMultipleMaps ? selectedMapEntry.id : undefined}
@@ -650,6 +926,8 @@ export function OfflineMapEditorPage({
         structureOnlyAssignment={structureOnlyAssignment}
         playerCentric={playerCentric}
         draggableStructures={draggableStructures}
+        onStructurePositionChange={persistStructurePositions ? handleStructurePositionChange : undefined}
+        onSelectedModeChange={persistStructurePositions ? handleSelectedCanyonModeChange : undefined}
         showStructureCoordinates={showStructureCoordinates}
         regionHighlights={regionHighlights}
         showAssignmentPatterns={showAssignmentPatterns}
@@ -673,12 +951,22 @@ export function OfflineMapEditorPage({
         }
         localOnly
         localDraftDirty={localDraftDirty}
-        showMapModes={false}
+        showMapModes={showMapModes}
+        canManageModes={canManageModes}
+        showStagePatterns={showStagePatterns}
+        showStageCompare={showStageCompare}
+        stageDialogTitle={stageDialogTitle}
+        modeLabels={modeLabels}
+        modeDescriptions={presetModes.reduce<Record<string, string>>((descriptions, mode) => {
+          if (mode.description) descriptions[mode.name] = mode.description;
+          return descriptions;
+        }, {})}
         showUnassignedCities={false}
         mapStageActions={mapStageActions}
         onSavePersonalAssignments={saveAssignments}
         onSaveLocalDraft={saveLocalDraft}
         onLocalDraftChange={() => setLocalDraftDirty(true)}
+        loadPersonalMapAlliances={loadPersonalMapAlliances}
         onAddPersonalAlliance={addAlliance}
         onUpdatePersonalAlliance={updateAlliance}
         onDeletePersonalAlliance={deleteAlliance}

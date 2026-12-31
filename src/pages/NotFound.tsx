@@ -9,8 +9,10 @@ import {
   Radio,
   Sparkles,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function NotFound() {
+  const { t } = useTranslation();
   return (
     <main
       className="not-found-page"
@@ -24,7 +26,7 @@ export default function NotFound() {
           </Link>
           <span className="not-found-status">
             <Radio size={14} />
-            Route unavailable
+            {t('pages.notFound.status')}
           </span>
         </header>
 
@@ -32,18 +34,17 @@ export default function NotFound() {
           <div className="not-found-copy">
             <div className="not-found-kicker">
               <Sparkles size={13} />
-              A little off course?
+              {t('pages.notFound.kicker')}
             </div>
             <p className="not-found-code">
               404
             </p>
             <h1 className="not-found-title">
-              This page doesn’t exist.
-              <span>Looks like you took a wrong turn.</span>
+              {t('pages.notFound.title')}
+              <span>{t('pages.notFound.subtitle')}</span>
             </h1>
             <p className="not-found-description">
-              No worries, even the best explorers lose the trail sometimes.
-              Choose a destination and we’ll get you back on track.
+              {t('pages.notFound.description')}
             </p>
           </div>
 
@@ -56,40 +57,43 @@ export default function NotFound() {
             <div className="not-found-map-pin">
               <MapPin size={38} strokeWidth={1.5} />
             </div>
-            <span className="not-found-map-caption">You are here… somewhere</span>
+            <span className="not-found-map-caption">{t('pages.notFound.mapCaption')}</span>
           </div>
         </section>
 
-        <nav className="not-found-destinations" aria-label="Helpful destinations">
+        <nav
+          className="not-found-destinations"
+          aria-label={t('pages.notFound.destinations.label')}
+        >
           <Link href="/apply" className="not-found-destination">
             <span className="not-found-destination-icon"><MapPin size={18} /></span>
             <span className="not-found-destination-copy">
-              <strong>Migration</strong>
-              <span>Find your way to State 565</span>
+              <strong>{t('pages.notFound.destinations.migrationTitle')}</strong>
+              <span>{t('pages.notFound.destinations.migrationDescription')}</span>
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>
           <Link href="/about" className="not-found-destination">
             <span className="not-found-destination-icon"><Info size={18} /></span>
             <span className="not-found-destination-copy">
-              <strong>About us</strong>
-              <span>Meet the people of 565</span>
+              <strong>{t('pages.notFound.destinations.aboutTitle')}</strong>
+              <span>{t('pages.notFound.destinations.aboutDescription')}</span>
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>
           <Link href="/game" className="not-found-destination">
             <span className="not-found-destination-icon"><Gamepad2 size={18} /></span>
             <span className="not-found-destination-copy">
-              <strong>Play the game</strong>
-              <span>Take a break from the search</span>
+              <strong>{t('pages.notFound.destinations.gameTitle')}</strong>
+              <span>{t('pages.notFound.destinations.gameDescription')}</span>
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>
           <Link href="/map/city/editor" className="not-found-destination">
             <span className="not-found-destination-icon"><Map size={18} /></span>
             <span className="not-found-destination-copy">
-              <strong>Map editor</strong>
-              <span>Explore and create migration maps</span>
+              <strong>{t('pages.notFound.destinations.mapTitle')}</strong>
+              <span>{t('pages.notFound.destinations.mapDescription')}</span>
             </span>
             <ArrowRight className="not-found-destination-arrow" size={16} />
           </Link>

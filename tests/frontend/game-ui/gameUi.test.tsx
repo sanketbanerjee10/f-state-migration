@@ -58,6 +58,8 @@ const mocks = vi.hoisted(() => ({
     'game.settings.controls': 'Controls',
     'game.settings.audio': 'Audio',
     'game.settings.touchControlsTitle': 'Touch Controls',
+    'game.settings.mouseSensitivity': 'Mouse sensitivity',
+    'game.settings.touchTurnSensitivity': 'Touch turn sensitivity',
     'game.settings.auto': 'Auto',
     'game.settings.controlLayout': 'Control layout',
     'game.settings.controlLayoutHint': 'Choose which hand controls movement.',

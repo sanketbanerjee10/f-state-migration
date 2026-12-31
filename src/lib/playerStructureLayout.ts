@@ -1,0 +1,4 @@
+export const PLAYER_AVATAR_SIZE = 90;
+export const PLAYER_AVATAR_RIGHT_OFFSET = 110;
+export const PLAYER_AVATAR_RISE_PX = 10;
+export const PLAYER_HQ_AURA_DURATION_MS = 10_000;

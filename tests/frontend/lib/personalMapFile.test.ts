@@ -8,6 +8,7 @@ import {
   serializePersonalMapBundleFile,
   serializePersonalMapFile,
 } from '@/lib/personalMapFile';
+import { MAX_PERSONAL_MAP_PLAYERS } from '@/lib/personalMapValidation';
 
 const sampleMap: PersonalMapData = {
   exists: true,
@@ -65,6 +66,32 @@ describe('personal map file', () => {
 
     expect(() => parsePersonalMapFile(contents, new Set(['other-region'])))
       .toThrow('The map file contains regions that do not belong to this map.');
+  });
+
+  it('accepts forty player entries while preserving the ten-alliance file limit', () => {
+    const makePlayerMap = (count: number): PersonalMapData => ({
+      ...sampleMap,
+      alliances: Array.from({ length: count }, (_, index) => ({
+        id: index === 0 ? 'alliance-a' : `player-${index}`,
+        tag: index === 0 ? 'AAA' : `P${index.toString(36).padStart(3, '0')}`.toUpperCase(),
+        name: index === 0 ? 'Alpha' : `Player ${index}`,
+        color: '#123456',
+      })),
+    });
+
+    const fortyPlayers = serializePersonalMapFile(makePlayerMap(MAX_PERSONAL_MAP_PLAYERS));
+    expect(parsePersonalMapFile(fortyPlayers, undefined, MAX_PERSONAL_MAP_PLAYERS, 'player').alliances)
+      .toHaveLength(MAX_PERSONAL_MAP_PLAYERS);
+
+    const fortyOnePlayers = serializePersonalMapFile(makePlayerMap(MAX_PERSONAL_MAP_PLAYERS + 1));
+    expect(() => parsePersonalMapFile(
+      fortyOnePlayers,
+      undefined,
+      MAX_PERSONAL_MAP_PLAYERS,
+      'player',
+    )).toThrow('The map file exceeds the player limit.');
+    expect(() => parsePersonalMapFile(serializePersonalMapFile(makePlayerMap(11))))
+      .toThrow('The map file exceeds the alliance limit.');
   });
 
   it('rejects files that are not in the supported export format', () => {

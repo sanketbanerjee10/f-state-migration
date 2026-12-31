@@ -129,6 +129,40 @@ describe('MapStageControl', () => {
       .toEqual([true, false, true]);
   });
 
+  it('shows mode descriptions in the stage picker and selected-mode tooltip', () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })));
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="custom"
+          compare={false}
+          canManage={false}
+          modeDescriptions={{ Spring: 'Canyon Captain 1 · +50% march speed' }}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    const trigger = container.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger');
+    expect(trigger?.title).toBe('Spring: Canyon Captain 1 · +50% march speed');
+    act(() => trigger?.click());
+    expect(document.body.querySelector('.map-stage-mobile-list')?.classList.contains('has-descriptions'))
+      .toBe(true);
+    expect(document.body.querySelector('.map-stage-mobile-row.has-description .map-stage-tab-description')
+      ?.textContent).toBe('Canyon Captain 1 · +50% march speed');
+  });
+
   it('uses the modal stage selector on desktop and switches to an Initial/Final-only Compare view', () => {
     container = document.createElement('div');
     document.body.appendChild(container);
@@ -180,6 +214,83 @@ describe('MapStageControl', () => {
       );
     });
     expect(document.body.querySelector('.map-stage-compare .map-stage-switch-thumb')).toBeNull();
+  });
+
+  it('can hide stage patterns and Compare and use a map-specific dialog title', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <MapStageControl
+          modes={modes}
+          selectedModeId="custom"
+          compare={false}
+          canManage={false}
+          showPatterns={false}
+          showCompare={false}
+          dialogTitle="Canyon Events"
+          modeLabels={{ Spring: 'Spring translated' }}
+          onOpenModeEditor={vi.fn()}
+          onSelectMode={vi.fn()}
+          onCompareChange={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.map-stage-mobile-trigger')?.textContent)
+      .toContain('Spring translated');
+    expect(container.querySelector('.map-stage-mobile-trigger .map-stage-pattern-dot')).toBeNull();
+    act(() => container?.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger')?.click());
+    expect(document.body.querySelector('.map-stage-sheet-title')?.textContent)
+      .toBe('Canyon Events');
+    expect(document.body.querySelectorAll('.map-stage-pattern-dot')).toHaveLength(0);
+    expect(document.body.querySelector('.map-stage-footer [role="switch"]')).toBeNull();
+  });
+
+  it('navigates adjacent stages and hides navigation at the list endpoints', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    const onSelectMode = vi.fn();
+    const onCompareChange = vi.fn();
+
+    const renderSelector = (selectedModeId: string) => (
+      <MapStageControl
+        modes={modes}
+        selectedModeId={selectedModeId}
+        compare={false}
+        canManage={false}
+        onOpenModeEditor={vi.fn()}
+        onSelectMode={onSelectMode}
+        onCompareChange={onCompareChange}
+      />
+    );
+
+    act(() => root?.render(renderSelector('custom')));
+    const previous = container.querySelector<HTMLButtonElement>(
+      '[data-stage-navigation="previous"]',
+    );
+    const next = container.querySelector<HTMLButtonElement>(
+      '[data-stage-navigation="next"]',
+    );
+    expect(previous).not.toBeNull();
+    expect(next).not.toBeNull();
+    act(() => previous?.click());
+    expect(onSelectMode).toHaveBeenLastCalledWith('initial');
+
+    act(() => root?.render(renderSelector('initial')));
+    expect(container.querySelector('[data-stage-navigation="previous"]')).toBeNull();
+    const nextFromFirst = container.querySelector<HTMLButtonElement>(
+      '[data-stage-navigation="next"]',
+    );
+    act(() => nextFromFirst?.click());
+    expect(onSelectMode).toHaveBeenLastCalledWith('custom');
+
+    act(() => root?.render(renderSelector('final')));
+    expect(container.querySelector('[data-stage-navigation="next"]')).toBeNull();
+    expect(container.querySelector('[data-stage-navigation="previous"]')).not.toBeNull();
   });
 
   it('shows edited names for built-in stages instead of their translated defaults', () => {
