@@ -11,6 +11,12 @@ export interface InteractiveMapAlliance {
   color: string;
 }
 
+const PLAYER_AVATAR_PLACEHOLDER =
+  'data:image/svg+xml;charset=UTF-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33465f"/><stop offset="1" stop-color="#1b2636"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#g)"/><circle cx="32" cy="24" r="11" fill="#91a9c3"/><path d="M14 54c2-12 9-18 18-18s16 6 18 18" fill="#91a9c3"/></svg>',
+  );
+
 interface UnassignedLevel {
   level: number;
   count: number;
@@ -39,6 +45,8 @@ interface InteractiveMapSidebarProps {
   autoFocusRename?: boolean;
   alliances: InteractiveMapAlliance[];
   isPersonalMap: boolean;
+  playerCentric?: boolean;
+  playerImageUrls?: Map<string, string>;
   showUnassignedCities?: boolean;
   allianceLimitReached: boolean;
   viewingAllianceTag: string | null;
@@ -81,6 +89,8 @@ export function InteractiveMapSidebar({
   autoFocusRename = false,
   alliances,
   isPersonalMap,
+  playerCentric = false,
+  playerImageUrls,
   showUnassignedCities = true,
   allianceLimitReached,
   viewingAllianceTag,
@@ -261,7 +271,7 @@ export function InteractiveMapSidebar({
         )}
         <section data-tour="alliance-list">
           <h3>
-            {t('pages.leadership.map.alliances')}
+            {playerCentric ? 'Players' : t('pages.leadership.map.alliances')}
             {isPersonalMap && (
               <div className="map-alliance-heading-actions">
                 {onImportAlliances && (
@@ -283,8 +293,10 @@ export function InteractiveMapSidebar({
                   data-tour="alliance-add"
                   disabled={isSaving || allianceLimitReached}
                   onClick={onAddAlliance}
-                  title={allianceLimitReached ? t('personalMap.allianceLimit') : t('personalMap.addAlliance')}
-                  aria-label={t('personalMap.addAlliance')}
+                  title={allianceLimitReached
+                    ? t('personalMap.allianceLimit')
+                    : playerCentric ? 'Add player' : t('personalMap.addAlliance')}
+                  aria-label={playerCentric ? 'Add player' : t('personalMap.addAlliance')}
                 >
                   <Plus size={14} aria-hidden="true" />
                 </button>
@@ -304,7 +316,15 @@ export function InteractiveMapSidebar({
                   aria-pressed={viewingAllianceTag === alliance.tag}
                   onClick={() => onSelectAlliance(alliance.tag)}
                 >
-                  <span className="map-color-dot" style={{ background: alliance.color }} />
+                  {playerCentric ? (
+                    <img
+                      className="map-player-sidebar-image"
+                      src={playerImageUrls?.get(alliance.tag) ?? PLAYER_AVATAR_PLACEHOLDER}
+                      alt={`${alliance.name} picture`}
+                    />
+                  ) : (
+                    <span className="map-color-dot" style={{ background: alliance.color }} />
+                  )}
                   <span className="map-alliance-details">
                     {!isPersonalMap && <span className="map-alliance-tag">{alliance.tag}</span>}
                     <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
@@ -339,7 +359,7 @@ export function InteractiveMapSidebar({
                 onClick={onAddAlliance}
               >
                 <Plus size={14} aria-hidden="true" />
-                {t('personalMap.addAlliance')}
+                {playerCentric ? 'Add player' : t('personalMap.addAlliance')}
               </button>
             </div>
           )}

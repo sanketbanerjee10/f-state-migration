@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "選擇地圖",
             "title": "你想規劃什麼？",
-            "description": "選擇適合你計畫的地圖。隨時可以回到這裡切換規劃工具。",
             "backHome": "返回首頁",
             "caption": "選擇規劃空間",
             "sectionKicker": "地圖規劃工具",
-            "sectionTitle": "選擇規劃工具以開始",
             "options": {
                 "city": {
                     "eyebrow": "城市地圖",

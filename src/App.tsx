@@ -25,6 +25,9 @@ const CapitalWarMapPage = lazy(() =>
 const VolcanoWarMapPage = lazy(() =>
   import('./pages/VolcanoWarMapPage').then((module) => ({ default: module.VolcanoWarMapPage })),
 );
+const CanyonClashMapPage = lazy(() =>
+  import('./pages/CanyonClashMapPage').then((module) => ({ default: module.CanyonClashMapPage })),
+);
 const SharedPersonalMapPage = lazy(() =>
   import('./pages/SharedPersonalMapPage').then((module) => ({ default: module.SharedPersonalMapPage })),
 );
@@ -79,6 +82,7 @@ function App() {
           <Route path="/map/city/editor" component={InteractiveMapPage} />
           <Route path="/map/capital-war/editor" component={CapitalWarMapPage} />
           <Route path="/map/volcano-war/editor" component={VolcanoWarMapPage} />
+          <Route path="/map/canyon-clash/editor" component={CanyonClashMapPage} />
           <Route path="/map/city/share/:token" component={SharedPersonalMapPage} />
 
           {/* Isolated 565 Zombie Survival entry point */}

@@ -15,6 +15,10 @@ import {
   type VolcanoStructureModel,
 } from '@/lib/volcanoStructureModels';
 import {
+  createCanyonStructureLayer,
+  type CanyonMapView,
+} from '@/lib/canyonStructureLayer';
+import {
   applyOwnership,
   buildStructure,
   disposeSharedStructureMaterials,
@@ -44,6 +48,7 @@ interface ThreeMapStructuresLayerProps {
   pan: Point;
   allianceColors: Record<string, string | readonly string[]>;
   onRenderError: (error: unknown) => void;
+  onReady?: () => void;
 }
 
 interface StructureScene {
@@ -252,11 +257,14 @@ function ThreeMapStructuresLayerComponent(
     pan,
     allianceColors,
     onRenderError,
+    onReady,
   }: ThreeMapStructuresLayerProps,
   ref: Ref<ThreeMapStructuresHandle>,
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canyonCanvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<StructureScene | null>(null);
+  const canyonLayerRef = useRef<ReturnType<typeof createCanyonStructureLayer> | null>(null);
   const propsRef = useRef({
     cities,
     mapWidth,
@@ -266,6 +274,7 @@ function ThreeMapStructuresLayerComponent(
     allianceColors,
   });
   const onRenderErrorRef = useRef(onRenderError);
+  const onReadyRef = useRef(onReady);
   const [renderFailed, setRenderFailed] = useState(false);
 
   propsRef.current = {
@@ -277,6 +286,7 @@ function ThreeMapStructuresLayerComponent(
     allianceColors,
   };
   onRenderErrorRef.current = onRenderError;
+  onReadyRef.current = onReady;
 
   useImperativeHandle(ref, () => ({
     renderToCanvas(targetCanvas, view) {
@@ -315,6 +325,19 @@ function ThreeMapStructuresLayerComponent(
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.drawImage(canvas, 0, 0, targetCanvas.width, targetCanvas.height);
       context.restore();
+      const canyonCanvas = canyonCanvasRef.current;
+      if (canyonCanvas && propsRef.current.cities.some((city) =>
+        city.type === 'radome-tower'
+        || city.type === 'water-plant'
+        || city.type === 'field-hospital'
+        || city.type === 'power-furnace'
+        || city.type === 'command-tent'
+        || city.type === 'command-base')) {
+        context.save();
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.drawImage(canyonCanvas, 0, 0, targetCanvas.width, targetCanvas.height);
+        context.restore();
+      }
     },
     hitTestMapPoint(point) {
       const canvas = canvasRef.current;
@@ -342,7 +365,12 @@ function ThreeMapStructuresLayerComponent(
       const hits = sceneState.raycaster.intersectObjects(sceneState.hitTargets, false);
       const cityIds = new Set(currentCities.map(({ id }) => id));
       const hitId = hits[0]?.object.userData.structureId;
-      return typeof hitId === 'string' && cityIds.has(hitId) ? hitId : null;
+      if (typeof hitId === 'string' && cityIds.has(hitId)) return hitId;
+      const canyonHit = canyonLayerRef.current?.hitTest(
+        screenX,
+        screenY,
+      );
+      return typeof canyonHit === 'string' && cityIds.has(canyonHit) ? canyonHit : null;
     },
   }), []);
 
@@ -352,6 +380,10 @@ function ThreeMapStructuresLayerComponent(
     const current = propsRef.current;
     try {
       sceneRef.current = createStructureScene(canvas, current.cities);
+      if (canyonCanvasRef.current) {
+        canyonLayerRef.current = createCanyonStructureLayer(canyonCanvasRef.current);
+        canyonLayerRef.current.setStructures(current.cities);
+      }
       renderStructureScene(
         sceneRef.current,
         canvas,
@@ -362,6 +394,19 @@ function ThreeMapStructuresLayerComponent(
         current.pan,
         current.allianceColors,
       );
+      if (canyonCanvasRef.current && canyonLayerRef.current) {
+        const width = canyonCanvasRef.current.clientWidth;
+        const height = canyonCanvasRef.current.clientHeight;
+        const scale = Math.min(width / current.mapWidth, height / current.mapHeight) * current.zoom;
+        canyonLayerRef.current.render({
+          scale,
+          panX: (width - current.mapWidth * scale) / 2 + current.pan.x,
+          panY: (height - current.mapHeight * scale) / 2 + current.pan.y,
+          width,
+          height,
+        }, performance.now() / 1000);
+      }
+      onReadyRef.current?.();
     } catch (error) {
       setRenderFailed(true);
       onRenderErrorRef.current(error);
@@ -382,10 +427,26 @@ function ThreeMapStructuresLayerComponent(
         current.pan,
         current.allianceColors,
       );
+      const canyonCanvas = canyonCanvasRef.current;
+      if (canyonCanvas && canyonLayerRef.current) {
+        const width = canyonCanvas.clientWidth;
+        const height = canyonCanvas.clientHeight;
+        const scale = Math.min(width / current.mapWidth, height / current.mapHeight) * current.zoom;
+        canyonLayerRef.current.render({
+          scale,
+          panX: (width - current.mapWidth * scale) / 2 + current.pan.x,
+          panY: (height - current.mapHeight * scale) / 2 + current.pan.y,
+          width,
+          height,
+        }, performance.now() / 1000);
+      }
     });
     resizeObserver.observe(canvas);
+    if (canyonCanvasRef.current) {
+      resizeObserver.observe(canyonCanvasRef.current);
+    }
     let animationFrame = 0;
-    if (sceneRef.current.volcanoModels.size) {
+    if (sceneRef.current.volcanoModels.size || canyonLayerRef.current) {
       const animate = () => {
         const sceneState = sceneRef.current;
         if (!sceneState) return;
@@ -400,6 +461,19 @@ function ThreeMapStructuresLayerComponent(
           current.pan,
           current.allianceColors,
         );
+        const canyonCanvas = canyonCanvasRef.current;
+        if (canyonCanvas && canyonLayerRef.current) {
+          const width = canyonCanvas.clientWidth;
+          const height = canyonCanvas.clientHeight;
+          const scale = Math.min(width / current.mapWidth, height / current.mapHeight) * current.zoom;
+          canyonLayerRef.current.render({
+            scale,
+            panX: (width - current.mapWidth * scale) / 2 + current.pan.x,
+            panY: (height - current.mapHeight * scale) / 2 + current.pan.y,
+            width,
+            height,
+          }, performance.now() / 1000);
+        }
         animationFrame = window.requestAnimationFrame(animate);
       };
       animationFrame = window.requestAnimationFrame(animate);
@@ -409,6 +483,8 @@ function ThreeMapStructuresLayerComponent(
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       if (sceneRef.current) disposeStructureScene(sceneRef.current);
       sceneRef.current = null;
+      canyonLayerRef.current?.dispose();
+      canyonLayerRef.current = null;
     };
   }, []);
 
@@ -426,6 +502,24 @@ function ThreeMapStructuresLayerComponent(
       pan,
       allianceColors,
     );
+    const canyonCanvas = canyonCanvasRef.current;
+    if (canyonCanvas && canyonLayerRef.current) {
+      const width = canyonCanvas.clientWidth;
+      const height = canyonCanvas.clientHeight;
+      const scale = Math.min(width / mapWidth, height / mapHeight) * zoom;
+      canyonLayerRef.current.setStructures(cities);
+      canyonLayerRef.current.setAssignments(Object.fromEntries(
+        Object.entries(allianceColors).map(([id, colors]) =>
+          [id, typeof colors === 'string' ? [colors] : colors]),
+      ));
+      canyonLayerRef.current.render({
+        scale,
+        panX: (width - mapWidth * scale) / 2 + pan.x,
+        panY: (height - mapHeight * scale) / 2 + pan.y,
+        width,
+        height,
+      }, performance.now() / 1000);
+    }
   }, [allianceColors, cities, mapHeight, mapWidth, pan, zoom]);
 
   return (
@@ -435,6 +529,12 @@ function ThreeMapStructuresLayerComponent(
         className="map-structures-three-canvas"
         aria-hidden="true"
         data-testid="map-structures-three-canvas"
+      />
+      <canvas
+        ref={canyonCanvasRef}
+        className="map-structures-three-canvas"
+        aria-hidden="true"
+        data-testid="canyon-map-structures-three-canvas"
       />
       {renderFailed && (
         <div className="map-structures-render-error" role="alert">

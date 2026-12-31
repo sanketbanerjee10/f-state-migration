@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "选择地图",
             "title": "你想规划什么？",
-            "description": "选择适合你计划的地图。随时可以返回这里切换规划工具。",
             "backHome": "返回首页",
             "caption": "选择规划空间",
             "sectionKicker": "地图规划工具",
-            "sectionTitle": "选择一个规划工具",
             "options": {
                 "city": {
                     "eyebrow": "城市地图",

@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "mapWidth": 1086,
+  "mapHeight": 1086,
+  "meta": {
+    "source": {
+      "image": "1798696426787_image.png",
+      "imageSizePx": {
+        "width": 1086,
+        "height": 1448
+      }
+    },
+    "frame": {
+      "description": "Brown parchment playable area of the screenshot, trimmed to an exact 1086 x 1086 square centred on the horizontal cross line (17 px cut from the top and 23 px from the bottom; nothing is in those strips). The black bars and cream frame are excluded. All x/y values are pixels inside it.",
+      "originPx": {
+        "x": 0,
+        "y": 153
+      },
+      "sizePx": {
+        "width": 1086,
+        "height": 1086
+      },
+      "aspectRatio": 1
+    },
+    "coordinateSystem": {
+      "origin": "top-left",
+      "yAxis": "down",
+      "range": "x 0..1086, y 0..1086",
+      "toPixel": "px.x = x ; px.y = y + 153",
+      "note": "1 unit = 1 px on both axes of the source screenshot. Each city's pixel field already holds its position in the full screenshot."
+    },
+    "regionGeometry": {
+      "method": "The playable area is cut by the vertical and horizontal cross lines through the middle (x=549, y=543) into four quadrants. The inner rectangle is drawn as straight lines, fitted to the faint hand-drawn rectangle in the image (each side placed at the median position of its traced line), and splits each quadrant into an outer and an inner region. The faint square around the central structure is the Centre Zone; its bottom edge is hidden behind the structure and is mirrored from the top edge about the horizontal cross line. Regions: 4 outer, 4 inner, 1 centre. Shared borders use identical vertices.",
+      "partitionAreaCheck": 1179396,
+      "expectedArea": 1179396,
+      "simplificationTolerancePx": 0,
+      "borderConfidenceMeaning": "0.9 for all regions: straight lines positioned from the image (the line is faint and partly hidden behind icons)."
+    },
+    "structures": {
+      "representation": "Every structure is a circle placeholder centred on its icon in the image. Radii: central structure 100, bases 50, skull 45, outposts 42, field hospitals 36, water 26. Where icons were crowded the smaller structures were nudged so that every pair of circles has at least a 40 px clear gap.",
+      "minimumGapPx": 40
+    },
+    "terrain": {
+      "complete": false,
+      "note": "The dark debris mark in the top-right corner of the image is decorative and not included."
+    }
+  },
+  "alliances": [],
+  "cities": [
+    {
+      "id": "city-001",
+      "name": "Energy Tower",
+      "type": "power-furnace",
+      "level": 7,
+      "x": 550,
+      "y": 539,
+      "width": 150,
+      "height": 150,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 550,
+        "y": 692
+      }
+    },
+    {
+      "id": "city-002",
+      "name": "Enemy Base",
+      "type": "radome-tower",
+      "level": 1,
+      "x": 78.5,
+      "y": 92.5,
+      "width": 46.875,
+      "height": 46.875,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 77,
+        "y": 258
+      }
+    },
+    {
+      "id": "city-003",
+      "name": "Our Base",
+      "type": "radome-tower",
+      "level": 1,
+      "x": 1010.5,
+      "y": 995,
+      "width": 46.875,
+      "height": 46.875,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 1015,
+        "y": 1107
+      }
+    },
+    {
+      "id": "city-004",
+      "name": "Boss",
+      "type": "mutant-brute",
+      "level": 1,
+      "x": 1005.0724330812504,
+      "y": 76.79848786432633,
+      "width": 84.375,
+      "height": 84.375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 1017,
+        "y": 279
+      }
+    },
+    {
+      "id": "city-005",
+      "name": "Hospital 1",
+      "type": "field-hospital",
+      "level": 1,
+      "x": 356.4406023229481,
+      "y": 306.1322782154017,
+      "width": 74.25,
+      "height": 74.25,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 314.9,
+        "y": 472
+      }
+    },
+    {
+      "id": "city-006",
+      "name": "Hospital 2",
+      "type": "field-hospital",
+      "level": 1,
+      "x": 772.3226741558859,
+      "y": 763.9125382001067,
+      "width": 74.25,
+      "height": 74.25,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 809.5,
+        "y": 909.5
+      }
+    },
+    {
+      "id": "city-007",
+      "name": "Military 1",
+      "type": "command-tent",
+      "level": 1,
+      "x": 74.18096895233313,
+      "y": 808.1982053997176,
+      "width": 86.625,
+      "height": 86.625,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 104,
+        "y": 853
+      }
+    },
+    {
+      "id": "city-008",
+      "name": "Military 2",
+      "type": "command-tent",
+      "level": 1,
+      "x": 342.79869169064625,
+      "y": 1016.4038078642125,
+      "width": 86.625,
+      "height": 86.625,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 371,
+        "y": 1095
+      }
+    },
+    {
+      "id": "city-009",
+      "name": "Water 1",
+      "type": "water-plant",
+      "level": 1,
+      "x": 650.3546729956226,
+      "y": 210.2503944104036,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 582,
+        "y": 363
+      }
+    },
+    {
+      "id": "city-010",
+      "name": "Water 2",
+      "type": "water-plant",
+      "level": 1,
+      "x": 775.7908414682778,
+      "y": 319.36014350901985,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 749,
+        "y": 519
+      }
+    },
+    {
+      "id": "city-011",
+      "name": "Water 3",
+      "type": "water-plant",
+      "level": 1,
+      "x": 902.892529274396,
+      "y": 203.94904689932017,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 873,
+        "y": 432
+      }
+    },
+    {
+      "id": "city-012",
+      "name": "Water 4",
+      "type": "water-plant",
+      "level": 1,
+      "x": 907.0347659398201,
+      "y": 430.20621008091445,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 938,
+        "y": 660
+      }
+    },
+    {
+      "id": "city-013",
+      "name": "Water 5",
+      "type": "water-plant",
+      "level": 1,
+      "x": 927.5628448157133,
+      "y": 807.2896516371277,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 907.8,
+        "y": 939.6
+      }
+    },
+    {
+      "id": "city-014",
+      "name": "Water 6",
+      "type": "water-plant",
+      "level": 1,
+      "x": 779.1821283102763,
+      "y": 931.067116733394,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 812.1,
+        "y": 1011.5
+      }
+    },
+    {
+      "id": "city-015",
+      "name": "Water 7",
+      "type": "water-plant",
+      "level": 1,
+      "x": 468.0934290481344,
+      "y": 904.4193747780296,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 510,
+        "y": 1024
+      }
+    },
+    {
+      "id": "city-016",
+      "name": "Water 8",
+      "type": "water-plant",
+      "level": 1,
+      "x": 229.3803331635888,
+      "y": 872.6419305706834,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 240,
+        "y": 973
+      }
+    },
+    {
+      "id": "city-017",
+      "name": "Water 9",
+      "type": "water-plant",
+      "level": 1,
+      "x": 319.59023490540517,
+      "y": 759.8263313257747,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 337,
+        "y": 882
+      }
+    },
+    {
+      "id": "city-018",
+      "name": "Water 10",
+      "type": "water-plant",
+      "level": 1,
+      "x": 183.03420807926642,
+      "y": 647.9043140773117,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 189,
+        "y": 727
+      }
+    },
+    {
+      "id": "city-019",
+      "name": "Water 11",
+      "type": "water-plant",
+      "level": 1,
+      "x": 199.28990338133005,
+      "y": 301.5121159751225,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 215.6,
+        "y": 443.8
+      }
+    },
+    {
+      "id": "city-020",
+      "name": "Water 12",
+      "type": "water-plant",
+      "level": 1,
+      "x": 322.68941536236633,
+      "y": 165.30572090805663,
+      "width": 60.9375,
+      "height": 60.9375,
+      "allianceId": null,
+      "representation": "circle",
+      "pixel": {
+        "x": 310.6,
+        "y": 370.1
+      }
+    }
+  ],
+  "terrain": []
+}

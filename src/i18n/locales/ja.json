@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "マップを選択",
             "title": "何を計画しますか？",
-            "description": "計画に合うマップを選べます。ここに戻ればいつでもプランナーを切り替えられます。",
             "backHome": "ホームへ戻る",
             "caption": "計画スペースを選択",
             "sectionKicker": "マッププランナー",
-            "sectionTitle": "プランナーを選ぶ",
             "options": {
                 "city": {
                     "eyebrow": "都市マップ",

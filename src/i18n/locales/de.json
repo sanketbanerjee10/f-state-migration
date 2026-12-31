@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "KARTE AUSWÄHLEN",
             "title": "Was möchtest du planen?",
-            "description": "Wähle die passende Karte für dein Vorhaben. Du kannst jederzeit hierher zurückkehren und den Planer wechseln.",
             "backHome": "Zurück zur Startseite",
             "caption": "PLANUNGSBEREICH WÄHLEN",
             "sectionKicker": "KARTENPLANER",
-            "sectionTitle": "Wähle einen Planer",
             "options": {
                 "city": {
                     "eyebrow": "STADTKARTE",

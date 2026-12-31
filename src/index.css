@@ -1256,6 +1256,19 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   padding: 24px;
 }
 
+.map-canvas-loading-state {
+  inset: 0;
+  background:
+    linear-gradient(27deg, #0b1118 5%, transparent 5%) 0 5px,
+    linear-gradient(207deg, #0b1118 5%, transparent 5%) 10px 0,
+    linear-gradient(27deg, #101820 5%, transparent 5%) 0 10px,
+    linear-gradient(207deg, #101820 5%, transparent 5%) 10px 5px,
+    linear-gradient(90deg, #101820 10%, transparent 10%) 0 0,
+    linear-gradient(#0b1118 25%, #101820 25%, #101820 50%, #0b1118 50%, #0b1118 75%, #101820 75%);
+  background-size: 40px 70px;
+  background-color: #0b1118;
+}
+
 .personal-map-full-state > .personal-map-message-card {
   margin: 0;
 }
@@ -1523,6 +1536,116 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .personal-map-alliance-dialog__fields {
   display: grid;
   gap: 18px;
+}
+
+.map-player-image-dropzone {
+  min-height: 184px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1.5px dashed #53769a;
+  border-radius: 12px;
+  color: #b9cbe0;
+  background:
+    radial-gradient(circle at top right, rgba(116, 181, 237, 0.12), transparent 42%),
+    #182230;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.map-player-image-dropzone.is-dragging {
+  border-color: #74b5ed;
+  background: #203247;
+  transform: scale(1.01);
+}
+
+.map-player-image-preview {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.map-player-image-preview-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.map-player-image-preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: white;
+  background: rgba(10, 17, 26, 0.68);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.map-player-image-dropzone:hover .map-player-image-preview-overlay,
+.map-player-image-dropzone.is-dragging .map-player-image-preview-overlay {
+  opacity: 1;
+}
+
+.map-player-image-empty {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.map-player-image-empty strong {
+  color: #e5eef7;
+  font-size: 14px;
+}
+
+.map-player-image-empty span:last-child,
+.map-player-image-drop-hint {
+  color: #91a8bf;
+  font-size: 12px;
+}
+
+.map-player-image-empty-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #53769a;
+  border-radius: 50%;
+  color: #74b5ed;
+  background: #203247;
+}
+
+.map-player-image-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 0 auto;
+  padding: 4px 7px;
+  border: 0;
+  color: #e2a4a4;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.map-player-sidebar-image {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #53769a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .personal-map-alliance-import-dialog {
@@ -6161,11 +6284,12 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .map-planner-page {
   position: relative;
   display: grid;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  grid-template-rows: auto auto 1fr auto;
-  overflow: hidden;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-rows: auto auto auto auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   isolation: isolate;
   background-color: rgb(var(--welcome-background-rgb));
 }
@@ -6217,7 +6341,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   display: flex;
   width: min(1160px, calc(100% - 64px));
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   margin: 0 auto;
   padding: 0 0 14px;
 }
@@ -6226,6 +6350,12 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
   max-width: none;
+}
+
+@media (min-width: 1201px) {
+  .map-planner-card-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .map-planner-card-grid .welcome-card {
@@ -7867,7 +7997,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   width: 100%;
   height: 100%;
   display: block;
-  cursor: crosshair;
+  cursor: grab;
   touch-action: none;
 }
 

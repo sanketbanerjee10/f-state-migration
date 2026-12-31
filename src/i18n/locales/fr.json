@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "CHOISIS TA CARTE",
             "title": "Que veux-tu planifier ?",
-            "description": "Choisis la carte adaptée à ton projet. Tu peux changer de planificateur à tout moment en revenant ici.",
             "backHome": "Retour à l’accueil",
             "caption": "CHOISIS TON ESPACE DE PLANIFICATION",
             "sectionKicker": "PLANIFICATEURS DE CARTE",
-            "sectionTitle": "Choisis un planificateur",
             "options": {
                 "city": {
                     "eyebrow": "CARTE DE VILLE",

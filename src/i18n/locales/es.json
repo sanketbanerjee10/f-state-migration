@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "ELIGE TU MAPA",
             "title": "¿Qué quieres planificar?",
-            "description": "Elige el mapa que mejor se adapte a tus planes. Puedes cambiar de planificador desde aquí en cualquier momento.",
             "backHome": "Volver al inicio",
             "caption": "ELIGE TU ESPACIO DE PLANIFICACIÓN",
             "sectionKicker": "PLANIFICADORES DE MAPA",
-            "sectionTitle": "Elige un planificador",
             "options": {
                 "city": {
                     "eyebrow": "MAPA DE CIUDAD",

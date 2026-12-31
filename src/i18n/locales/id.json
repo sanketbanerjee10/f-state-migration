@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "PILIH PETAMU",
             "title": "Apa yang ingin kamu rencanakan?",
-            "description": "Pilih peta yang sesuai dengan rencanamu. Kamu bisa berpindah perencana kapan saja dari sini.",
             "backHome": "Kembali ke beranda",
             "caption": "PILIH TEMPAT MERENCANAKAN",
             "sectionKicker": "PERENCANA PETA",
-            "sectionTitle": "Pilih perencana untuk mulai",
             "options": {
                 "city": {
                     "eyebrow": "PETA KOTA",

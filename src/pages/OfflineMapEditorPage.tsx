@@ -47,6 +47,17 @@ interface OfflineMapEditorPageProps {
   sharedAllianceStorageKey?: string;
   initialZoom?: number;
   showMapFrame?: boolean;
+  showRegionBorders?: boolean;
+  structureOnlyAssignment?: boolean;
+  playerCentric?: boolean;
+  draggableStructures?: boolean;
+  showStructureCoordinates?: boolean;
+  regionHighlights?: Array<{
+    regionId: string;
+    fill?: string;
+    box: { left: number; top: number; right: number; bottom: number };
+    border: string;
+  }>;
   showAssignmentPatterns?: boolean;
   showRegionAllianceLabels?: boolean;
   curvedAllianceLabels?: boolean;
@@ -73,6 +84,8 @@ interface OfflineMapEditorPageProps {
   mapStageActions?: ReactNode;
   headerActions?: ReactNode;
   onSaveDraftReady?: (saveDraft: (() => Promise<void>) | null) => void;
+  onStructuresReady?: () => void;
+  mapStructuresLoading?: boolean;
   onSharedAlliancesChange?: (alliances: PersonalMapAlliance[]) => void;
   onExportMapRequest?: () => void;
   onImportMapBundle?: (bundle: PersonalMapFileBundle) => void | Promise<void>;
@@ -164,6 +177,12 @@ export function OfflineMapEditorPage({
   mapDefinition,
   initialZoom,
   showMapFrame = true,
+  showRegionBorders = true,
+  structureOnlyAssignment = false,
+  playerCentric = false,
+  draggableStructures = false,
+  showStructureCoordinates = true,
+  regionHighlights,
   showAssignmentPatterns = true,
   showRegionAllianceLabels = false,
   curvedAllianceLabels = false,
@@ -187,6 +206,8 @@ export function OfflineMapEditorPage({
   headerActions,
   sharedAllianceStorageKey,
   onSaveDraftReady,
+  onStructuresReady,
+  mapStructuresLoading = false,
   onSharedAlliancesChange,
   onExportMapRequest,
   onImportMapBundle,
@@ -283,10 +304,12 @@ export function OfflineMapEditorPage({
   }, [commitMap]);
 
   const addAlliance = useCallback(async (alliance: PersonalMapAllianceInput) => {
+    const id = createOfflineAllianceId();
     commitMap((current) => ({
       ...current,
-      alliances: [...current.alliances, { ...alliance, id: createOfflineAllianceId() }],
+      alliances: [...current.alliances, { ...alliance, id }],
     }));
+    return id;
   }, [commitMap]);
 
   const updateAlliance = useCallback(async (
@@ -623,6 +646,12 @@ export function OfflineMapEditorPage({
           setRenameMapError(null);
         }}
         showMapFrame={showMapFrame}
+        showRegionBorders={showRegionBorders}
+        structureOnlyAssignment={structureOnlyAssignment}
+        playerCentric={playerCentric}
+        draggableStructures={draggableStructures}
+        showStructureCoordinates={showStructureCoordinates}
+        regionHighlights={regionHighlights}
         showAssignmentPatterns={showAssignmentPatterns}
         showRegionAllianceLabels={showRegionAllianceLabels}
         curvedAllianceLabels={curvedAllianceLabels}
@@ -656,6 +685,8 @@ export function OfflineMapEditorPage({
         tutorialAddAllianceGuide={tutorialAddAllianceGuide}
         onTutorialBridgeChange={onTutorialBridgeChange}
         onSaveActionChange={setSaveAction}
+        onStructuresReady={onStructuresReady}
+        mapStructuresLoading={mapStructuresLoading}
         canvasRef={canvasRef}
         legendRef={legendRef}
         legendEntriesRef={legendEntriesRef}

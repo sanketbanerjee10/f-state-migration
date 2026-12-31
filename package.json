@@ -95,6 +95,7 @@
     "i18next-browser-languagedetector": "^8.2.3",
     "onnxruntime-web": "1.30.0",
     "ppu-paddle-ocr": "6.6.1",
+    "react-dropzone": "^20.2.3",
     "react-i18next": "^17.1.9",
     "tesseract.js": "^7.0.0",
     "three": "0.187.0",

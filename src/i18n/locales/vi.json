@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "CHỌN BẢN ĐỒ",
             "title": "Bạn muốn lập kế hoạch gì?",
-            "description": "Chọn bản đồ phù hợp với kế hoạch của bạn. Bạn có thể đổi công cụ lập kế hoạch bất cứ lúc nào từ đây.",
             "backHome": "Về trang chủ",
             "caption": "CHỌN KHÔNG GIAN LẬP KẾ HOẠCH",
             "sectionKicker": "CÔNG CỤ LẬP KẾ HOẠCH",
-            "sectionTitle": "Chọn công cụ để bắt đầu",
             "options": {
                 "city": {
                     "eyebrow": "BẢN ĐỒ THÀNH PHỐ",

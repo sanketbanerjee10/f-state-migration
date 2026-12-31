@@ -10,10 +10,43 @@ export const VOLCANO_STRUCTURE_TYPES = [
 
 export type VolcanoStructureType = typeof VOLCANO_STRUCTURE_TYPES[number];
 
+export const CANYON_THREE_STRUCTURE_TYPES = [
+  'radome-tower',
+  'water-plant',
+  'field-hospital',
+  'power-furnace',
+  'command-tent',
+  'mutant-brute',
+  'command-base',
+] as const;
+
+export type CanyonThreeStructureType = typeof CANYON_THREE_STRUCTURE_TYPES[number];
+
+export function isCanyonThreeStructureType(type: string): type is CanyonThreeStructureType {
+  return (CANYON_THREE_STRUCTURE_TYPES as readonly string[]).includes(type);
+}
+
 const volcanoStructureTypeSet: ReadonlySet<string> = new Set(VOLCANO_STRUCTURE_TYPES);
 
 export function isVolcanoStructureType(type: CityType): type is VolcanoStructureType {
   return volcanoStructureTypeSet.has(type);
+}
+
+export const CANYON_STRUCTURE_TYPES = [
+  'center',
+  'base',
+  'skull',
+  'hospital',
+  'outpost',
+  'water',
+] as const;
+
+export type CanyonStructureType = typeof CANYON_STRUCTURE_TYPES[number];
+
+const canyonStructureTypeSet: ReadonlySet<string> = new Set(CANYON_STRUCTURE_TYPES);
+
+export function isCanyonStructureType(type: CityType): type is CanyonStructureType {
+  return canyonStructureTypeSet.has(type);
 }
 
 export type CityType =
@@ -25,7 +58,9 @@ export type CityType =
   | 'trade-hub'
   | 'capital'
   | 'turret'
-  | VolcanoStructureType;
+  | VolcanoStructureType
+  | CanyonStructureType
+  | CanyonThreeStructureType;
 
 export interface Alliance {
   id: string;
@@ -64,6 +99,7 @@ export interface City {
   labelOffset?: Point;
   regionLabelOffset?: Point;
   labelPoint?: Point;
+  playerImageUrl?: string;
 }
 
 export interface MapExport {
@@ -125,6 +161,8 @@ const VALID_CITY_TYPES: CityType[] = [
   'capital',
   'turret',
   ...VOLCANO_STRUCTURE_TYPES,
+  ...CANYON_STRUCTURE_TYPES,
+  ...CANYON_THREE_STRUCTURE_TYPES,
 ];
 const LEVEL_TYPES: Record<number, CityType[]> = {
   1: ['small-town', 'trade-hub'],
@@ -344,8 +382,8 @@ export function parseMapData(
     !Number.isFinite(mapWidth) || !Number.isFinite(mapHeight)) {
     throw new Error('Map dimensions must be finite numbers.');
   }
-  if (!Array.isArray(value.alliances) || !Array.isArray(value.regions) || !Array.isArray(value.cities)) {
-    throw new Error('The map must contain alliance, region, and city arrays.');
+  if (!Array.isArray(value.alliances) || !Array.isArray(value.cities)) {
+    throw new Error('The map must contain alliance and city arrays.');
   }
   const nullableString = (item: unknown) => item === null || typeof item === 'string';
   const alliances = value.alliances.map((alliance): Alliance => {
@@ -354,7 +392,11 @@ export function parseMapData(
     }
     return { id: alliance.id, color: alliance.color };
   });
-  if (value.regions.some((region) => !isRecord(region) ||
+  const regions = value.regions ?? [];
+  if (!Array.isArray(regions)) {
+    throw new Error('The map regions value must be an array.');
+  }
+  if (regions.some((region) => !isRecord(region) ||
     typeof region.id !== 'string' || typeof region.name !== 'string' ||
     !Array.isArray(region.points) || !nullableString(region.allianceId) ||
     (region.level !== undefined && typeof region.level !== 'number') ||
@@ -370,7 +412,8 @@ export function parseMapData(
     typeof city.id !== 'string' || typeof city.name !== 'string' || typeof city.type !== 'string' ||
     typeof city.x !== 'number' || typeof city.y !== 'number' ||
     typeof city.width !== 'number' || typeof city.height !== 'number' ||
-    !nullableString(city.allianceId) || !nullableString(city.regionId) ||
+    (city.allianceId !== undefined && !nullableString(city.allianceId)) ||
+    (city.regionId !== undefined && !nullableString(city.regionId)) ||
     (city.level !== undefined && typeof city.level !== 'number') ||
     (city.representation !== undefined && typeof city.representation !== 'string'))) {
     throw new Error('Each city must have valid identity, type, coordinates, dimensions, and references.');
@@ -381,6 +424,14 @@ export function parseMapData(
     mapWidth,
     mapHeight,
     alliances,
+    regions,
+    cities: value.cities.map((city) => isRecord(city)
+      ? {
+        ...city,
+        allianceId: city.allianceId ?? null,
+        regionId: city.regionId ?? null,
+      }
+      : city),
   } as MapExport;
   const errors = validateMapData(parsed, profile);
   if (errors.length) throw new Error(errors.join('\n'));

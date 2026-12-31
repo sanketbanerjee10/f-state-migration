@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "맵 선택",
             "title": "무엇을 계획할까요?",
-            "description": "계획에 맞는 맵을 선택하세요. 언제든 여기로 돌아와 계획 도구를 바꿀 수 있습니다.",
             "backHome": "홈으로 돌아가기",
             "caption": "계획 공간 선택",
             "sectionKicker": "맵 계획 도구",
-            "sectionTitle": "시작할 계획 도구 선택",
             "options": {
                 "city": {
                     "eyebrow": "도시 맵",

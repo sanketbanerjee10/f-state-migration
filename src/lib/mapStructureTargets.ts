@@ -1,4 +1,11 @@
-import { isVolcanoStructureType, type City, type Point, type Region } from './interactiveMapData';
+import {
+  isCanyonThreeStructureType,
+  isCanyonStructureType,
+  isVolcanoStructureType,
+  type City,
+  type Point,
+  type Region,
+} from './interactiveMapData';
 
 export interface MapStructureAssignmentTarget {
   centralRegionId?: string;
@@ -198,6 +205,27 @@ export function getVolcanoStructureAssignmentTargets(
         visible: true,
         cityId: city.id,
       },
+    }];
+  });
+}
+
+export function getCanyonStructureAssignmentTargets(
+  _regions: Region[],
+  cities: City[],
+): MapStructureAssignmentTarget[] {
+  return cities.flatMap((city) => {
+    if (!isCanyonStructureType(city.type) && !isCanyonThreeStructureType(city.type)) return [];
+    return [{
+      city,
+      region: {
+        id: `structure-${city.id}`,
+        name: city.name,
+        points: createCirclePoints(city),
+        allianceId: null,
+        visible: true,
+        cityId: city.id,
+      },
+      hitScale: 1,
     }];
   });
 }

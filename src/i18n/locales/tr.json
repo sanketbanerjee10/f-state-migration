@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "HARİTANI SEÇ",
             "title": "Ne planlamak istiyorsun?",
-            "description": "Planına uygun haritayı seç. Buraya dönerek istediğin zaman planlayıcıyı değiştirebilirsin.",
             "backHome": "Ana sayfaya dön",
             "caption": "PLANLAMA ALANINI SEÇ",
             "sectionKicker": "HARİTA PLANLAYICILARI",
-            "sectionTitle": "Başlamak için bir planlayıcı seç",
             "options": {
                 "city": {
                     "eyebrow": "ŞEHİR HARİTASI",

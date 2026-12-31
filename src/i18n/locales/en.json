@@ -515,11 +515,9 @@
         "mapPlanner": {
             "eyebrow": "CHOOSE YOUR MAP",
             "title": "What do you want to plan?",
-            "description": "Choose the map that fits what you’re planning. You can switch planners any time by returning here.",
             "backHome": "Back to home",
             "caption": "PICK YOUR PLANNING SPACE",
             "sectionKicker": "MAP PLANNERS",
-            "sectionTitle": "Choose a planner to get started",
             "options": {
                 "city": {
                     "eyebrow": "CITY MAP",
@@ -544,14 +542,21 @@
                     "eyebrow": "CANYON CLASH MAP",
                     "title": "Canyon Clash",
                     "description": "Plan Canyon Clash routes and territory with your alliance.",
-                    "action": "Under consideration"
+                    "action": "Open Canyon Clash Editor",
+                    "editorAction": "Open Canyon Clash Editor"
+                },
+                "season6": {
+                    "eyebrow": "SEASON 6 MAP",
+                    "title": "Season 6 Map Builder",
+                    "description": "Prepare your alliance strategy for the State 565 Season 6 map.",
+                    "action": "Coming soon"
                 }
             },
-            "canyonClashDialog": {
-                "title": "🏜️ Canyon Clash Map:\nCurrently Held Hostage by Laziness",
-                "subtitle": "The canyon is ready; its map editor isn't.",
-                "message": "The Canyon Clash map is still under consideration. Translation: it exists in Sankeyyy's imagination, but nothing is happening yet.",
-                "motivation": "Want to speed things up? Send Sankeyyy flowers or shower him with compliments. He's easily distracted, and apparently, that's how development works around here.",
+            "season6Dialog": {
+                "title": "🗺️ Season 6 Map Builder:\nComing Soon",
+                "subtitle": "The Season 6 map is on the way.",
+                "message": "The State 565 Season 6 Map Builder is still under development. The map, territory planning, and alliance tools are being prepared.",
+                "motivation": "Want to help move the Season 6 builder along? Send Sankeyyy flowers or shower him with compliments.",
                 "briberyTitle": "How to make this happen?",
                 "flowersTitle": "Flowers",
                 "complimentsTitle": "Compliments",
