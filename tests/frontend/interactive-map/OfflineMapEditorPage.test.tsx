@@ -10,15 +10,41 @@ import {
   createEmptyLocalPersonalMap,
   writeLocalPersonalMapCollection,
 } from '@/lib/localPersonalMapStore';
+import { deletePlayerImages } from '@/lib/playerImageStore';
 import type { PersonalMapData } from '@/lib/personalMapApi';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
+vi.mock('@/lib/playerImageStore', () => ({
+  deletePlayerImages: vi.fn().mockResolvedValue(undefined),
+  readPlayerImage: vi.fn().mockResolvedValue(null),
+  savePlayerImage: vi.fn().mockResolvedValue(undefined),
+}));
+
 vi.mock('@/components/interactive-map/PersonalMapPageHeader', () => ({
-  PersonalMapPageHeader: ({ onCreateMap }: { onCreateMap?: () => void }) =>
-    React.createElement('button', { type: 'button', onClick: onCreateMap }, 'Create map'),
+  PersonalMapPageHeader: ({
+    onCreateMap,
+    onDeleteMap,
+  }: {
+    onCreateMap?: () => void;
+    onDeleteMap?: () => Promise<void>;
+  }) =>
+    React.createElement(
+      React.Fragment,
+      null,
+      React.createElement('button', { type: 'button', onClick: onCreateMap }, 'Create map'),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          'data-testid': 'delete-map',
+          onClick: () => { void onDeleteMap?.(); },
+        },
+        'Delete map',
+      ),
+    ),
 }));
 
 vi.mock('@/components/interactive-map/InteractiveMapEditor', () => ({
@@ -79,8 +105,66 @@ describe('offline map creation', () => {
     if (root) act(() => root?.unmount());
     container?.remove();
     window.localStorage.clear();
+    vi.clearAllMocks();
     root = null;
     container = null;
+  });
+
+  it('deletes only player images unused by the remaining Canyon maps', async () => {
+    const mapKey = 'test.canyon-clash-map-delete';
+    const mapToDelete = createEmptyLocalPersonalMap();
+    mapToDelete.alliances = [
+      { id: 'shared-player', tag: 'P001', name: 'Shared Player', color: '#718096' },
+      { id: 'orphan-player', tag: 'P002', name: 'Orphan Player', color: '#718096' },
+    ];
+    const remainingMap = createEmptyLocalPersonalMap();
+    remainingMap.alliances = [{
+      id: 'shared-player',
+      tag: 'P001',
+      name: 'Shared Player',
+      color: '#718096',
+    }];
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-to-delete',
+      maps: [
+        { id: 'map-to-delete', map: mapToDelete },
+        { id: 'remaining-map', map: remainingMap },
+      ],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          playerCentric
+          allowMultipleMaps
+        />,
+      );
+    });
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="delete-map"]')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(deletePlayerImages).toHaveBeenCalledWith(['orphan-player']);
+    const savedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { maps: Array<{ id: string }> };
+    expect(savedCollection.maps.map(({ id }) => id)).toEqual(['remaining-map']);
   });
 
   it('creates a player-centric map without copying players from the current map', async () => {

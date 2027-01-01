@@ -46,7 +46,7 @@ import {
   type PersonalMapPlayerImages,
 } from '@/lib/personalMapFile';
 import { importPersonalMapIntoCollection } from '@/lib/personalMapImport';
-import { readPlayerImage, savePlayerImage } from '@/lib/playerImageStore';
+import { deletePlayerImages, readPlayerImage, savePlayerImage } from '@/lib/playerImageStore';
 import {
   MAX_PERSONAL_MAP_PLAYERS,
   normalizePersonalAllianceTag,
@@ -722,6 +722,7 @@ export function OfflineMapEditorPage({
       const deletedMapIndex = current.maps.findIndex(({ id }) => id === current.selectedMapId);
       if (deletedMapIndex < 0) throw new Error('The selected offline map no longer exists.');
 
+      const deletedMap = current.maps[deletedMapIndex].map;
       const remainingMaps = current.maps.filter(({ id }) => id !== current.selectedMapId);
       const collection: LocalPersonalMapCollection = remainingMaps.length > 0
         ? {
@@ -743,7 +744,15 @@ export function OfflineMapEditorPage({
         };
 
       await saveMapCollection(collection);
-      await onMapCollectionChange?.(collection, 'delete', deletedMapId);
+      if (playerCentric) {
+        const remainingPlayerIds = new Set(
+          remainingMaps.flatMap(({ map }) => map.alliances.map(({ id }) => id)),
+        );
+        const orphanedPlayerIds = [...new Set(deletedMap.alliances.map(({ id }) => id))]
+          .filter((id) => !remainingPlayerIds.has(id));
+        await deletePlayerImages(orphanedPlayerIds);
+      }
+        await onMapCollectionChange?.(collection, 'delete', deletedMapId);
       const nextSelectedMap = collection.maps.find(({ id }) => id === collection.selectedMapId);
       if (!nextSelectedMap) throw new Error('The offline map collection has no selected map.');
       collectionRef.current = collection;

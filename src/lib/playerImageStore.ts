@@ -39,13 +39,23 @@ export async function readPlayerImage(playerId: string): Promise<Blob | null> {
   return image;
 }
 
-export async function deletePlayerImage(playerId: string): Promise<void> {
+export async function deletePlayerImages(playerIds: readonly string[]): Promise<void> {
+  if (playerIds.length === 0) return;
+
   const database = await openDatabase();
-  await new Promise<void>((resolve, reject) => {
-    const transaction = database.transaction(STORE_NAME, 'readwrite');
-    transaction.objectStore(STORE_NAME).delete(playerId);
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error);
-  });
-  database.close();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, 'readwrite');
+      const store = transaction.objectStore(STORE_NAME);
+      for (const playerId of playerIds) store.delete(playerId);
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } finally {
+    database.close();
+  }
+}
+
+export async function deletePlayerImage(playerId: string): Promise<void> {
+  await deletePlayerImages([playerId]);
 }
