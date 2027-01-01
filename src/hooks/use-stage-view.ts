@@ -3,6 +3,10 @@ import { neighborAfterDelete, type MapStageMode } from '@/lib/mapStageLogic';
 
 const MAP_MODE_QUERY_PARAM = 'mapMode';
 
+export function getStageModeQueryValue(mode: MapStageMode): string {
+  return mode.kind === 'initial' || mode.kind === 'final' ? mode.kind : mode.id;
+}
+
 function getInitialSelection(
   modes: MapStageMode[],
   defaultCompare: boolean,

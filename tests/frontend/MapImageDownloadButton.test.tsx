@@ -141,4 +141,72 @@ describe('MapImageDownloadButton', () => {
     expect(downloadedCanvas?.height).toBe(exportCanvas.height);
     expect(context.fillText).not.toHaveBeenCalled();
   });
+
+  it('opens the mode download dialog with a preview and allows stepping to the next mode', async () => {
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callback(performance.now());
+      return 0;
+    });
+    const context = {
+      measureText: vi.fn(() => ({ width: 10 })),
+      drawImage: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
+    const toDataURL = vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL')
+      .mockReturnValue('data:image/png;base64,preview');
+    const canvas = document.createElement('canvas');
+    canvas.width = 100;
+    Object.defineProperty(canvas, 'clientWidth', { value: 100 });
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = 100;
+    exportCanvas.height = 100;
+    const onModeChange = vi.fn();
+    const onPreviewModeChange = vi.fn();
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root?.render(
+        <MapImageDownloadButton
+          canvasRef={{ current: canvas }}
+          legendRef={{ current: null }}
+          exportCanvasRef={{ current: () => exportCanvas }}
+          mapName="Canyon Clash"
+          modes={[
+            { id: 'minute-5', name: 'Minute 5' },
+            { id: 'minute-10', name: 'Minute 10' },
+          ]}
+          selectedModeId="minute-5"
+          onModeChange={onModeChange}
+          onPreviewModeChange={onPreviewModeChange}
+        />,
+      );
+    });
+
+    act(() => container?.querySelector<HTMLButtonElement>('button')?.click());
+    await act(async () => {
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+    });
+
+    expect(document.querySelector('img')?.getAttribute('src'))
+      .toBe('data:image/png;base64,preview');
+    expect(toDataURL).toHaveBeenCalledTimes(2);
+    expect(document.querySelector<HTMLButtonElement>(
+      '.personal-map-image-download-mode[aria-pressed="true"]',
+    )?.textContent).toBe('Minute 5');
+    expect(onPreviewModeChange).toHaveBeenCalledWith('minute-10');
+    expect(onModeChange).not.toHaveBeenCalled();
+    act(() => {
+      document.querySelector<HTMLButtonElement>(
+        'button[aria-label="pages.leadership.map.nextMode"]',
+      )?.click();
+    });
+    expect(onModeChange).not.toHaveBeenCalled();
+    expect(document.querySelector<HTMLButtonElement>(
+      '.personal-map-image-download-mode[aria-pressed="true"]',
+    )?.textContent).toBe('Minute 10');
+    expect(onPreviewModeChange).toHaveBeenCalledWith(null);
+    expect(toDataURL).toHaveBeenCalledTimes(2);
+  });
 });

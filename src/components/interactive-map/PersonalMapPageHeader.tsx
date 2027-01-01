@@ -28,6 +28,7 @@ import {
   MapImageDownloadButton,
   type MapImageLegendEntry,
 } from '@/components/MapImageDownloadButton';
+import type { MapImageDownloadMode } from '@/components/MapImageDownloadDialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -102,6 +103,10 @@ interface PersonalMapPageHeaderProps {
   showAccountControls?: boolean;
   showShare?: boolean;
   showImageDownload?: boolean;
+  imageDownloadModes?: MapImageDownloadMode[];
+  selectedDownloadModeId?: string;
+  onDownloadModeChange?: (modeId: string) => void;
+  onPreviewDownloadModeChange?: (modeId: string | null) => void;
   showSaveButton?: boolean;
   includeImageLegend?: boolean;
   defaultMapName?: string;
@@ -149,6 +154,10 @@ export function PersonalMapPageHeader({
   showAccountControls = true,
   showShare = true,
   showImageDownload = false,
+  imageDownloadModes,
+  selectedDownloadModeId,
+  onDownloadModeChange,
+  onPreviewDownloadModeChange,
   showSaveButton = true,
   includeImageLegend = true,
   defaultMapName,
@@ -448,6 +457,10 @@ export function PersonalMapPageHeader({
             includeLegend={includeImageLegend}
             mapName={mapName}
             defaultMapName={defaultMapName}
+            modes={imageDownloadModes}
+            selectedModeId={selectedDownloadModeId}
+            onModeChange={onDownloadModeChange}
+            onPreviewModeChange={onPreviewDownloadModeChange}
             className="map-image-download personal-map-header-download"
           />
         )}

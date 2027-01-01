@@ -32,7 +32,7 @@ import {
   PLAYBACK_ZOOM_DURATION_MS,
   useMapModePlayback,
 } from '@/hooks/use-map-mode-playback';
-import { useStageView } from '@/hooks/use-stage-view';
+import { getStageModeQueryValue, useStageView } from '@/hooks/use-stage-view';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
   getAllianceDetailsAssignmentStage,
@@ -820,6 +820,8 @@ export interface InteractiveMapEditorProps {
     positions: Record<string, Point>,
   ) => void;
   savedStructurePositions?: Record<string, Point>;
+  requestedModeId?: string;
+  previewModeId?: string;
   onSelectedModeChange?: (modeId: string) => void;
   showStructureCoordinates?: boolean;
   regionHighlights?: Array<{
@@ -919,6 +921,8 @@ export function InteractiveMapEditor({
   onCanyonBeaconPlace,
   onStructurePositionChange,
   savedStructurePositions,
+  requestedModeId,
+  previewModeId,
   onSelectedModeChange,
   showStructureCoordinates = true,
   regionHighlights = [],
@@ -1116,7 +1120,10 @@ export function InteractiveMapEditor({
     () => sortModes(stageModes).map(({ id }) => id),
     [stageModes],
   );
-  const selectedPersonalModeId = isPersonalMap ? selectedModeId : null;
+  const activePersonalStageMode = stageModes.find(({ id }) => id === selectedModeId);
+  const selectedPersonalModeQueryValue = isPersonalMap && activePersonalStageMode
+    ? getStageModeQueryValue(activePersonalStageMode)
+    : null;
   const [assignmentStage, setAssignmentStage] = useState<MapAssignmentStage>('final');
   const [assignmentSets, setAssignmentSets] = useState<Record<string, Map<string, string[]>>>({
     initial: new Map(),
@@ -1756,8 +1763,12 @@ export function InteractiveMapEditor({
       : showAssignmentPatterns
         ? patternId
         : undefined;
-  const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedModeId);
-  const selectedStageMode = stageModes.find(({ id }) => id === selectedModeId);
+  const renderModeId = previewModeId && stageModes.some(({ id }) => id === previewModeId)
+    ? previewModeId
+    : selectedModeId;
+  const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === renderModeId);
+  const selectedStageMode = stageModes.find(({ id }) => id === renderModeId);
+  const actualStageMode = stageModes.find(({ id }) => id === selectedModeId);
   const visibleStructureTargets = useMemo(
     () => showCanyonStructureDetails
       ? structureTargets.filter(({ city }) =>
@@ -1771,7 +1782,7 @@ export function InteractiveMapEditor({
   );
   const mapMode: MapViewMode = compare
     ? 'both'
-    : selectedStageMode?.kind === 'initial' ? 'initial' : 'final';
+    : actualStageMode?.kind === 'initial' ? 'initial' : 'final';
   const isBothView = compare;
   const activeAssignmentStage: MapAssignmentStage = isBothView
     ? assignmentStage
@@ -1856,6 +1867,8 @@ export function InteractiveMapEditor({
   );
 
   const redraw = useCallback((targetCanvas?: HTMLCanvasElement, useDefaultView = false) => {
+    // Keep dialog previews on the export canvas without changing the visible map.
+    if (!targetCanvas && previewModeId) return;
     const canvas = targetCanvas ?? canvasRef.current;
     if (!canvas) return;
     const isExport = targetCanvas !== undefined;
@@ -2612,7 +2625,7 @@ export function InteractiveMapEditor({
       ctx.stroke();
       ctx.restore();
     }
-  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, curvedAllianceLabels, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, recentlyAddedPlayerStructureIds, regionHighlights, regionsById, selectedPersonalMode, selectedStageMode, selectedRegionIds, selectedStructureIds, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, showRegionBorders, structureTargets, visibleStructureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, curvedAllianceLabels, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, previewModeId, readOnly, recentlyAddedPlayerStructureIds, regionHighlights, regionsById, selectedPersonalMode, selectedStageMode, selectedRegionIds, selectedStructureIds, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, showRegionBorders, structureTargets, visibleStructureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -3497,7 +3510,7 @@ export function InteractiveMapEditor({
     const url = new URL(window.location.href);
     url.searchParams.set(
       MAP_MODE_QUERY_PARAM,
-      isPersonalMap && selectedPersonalModeId ? selectedPersonalModeId : mapMode,
+      selectedPersonalModeQueryValue ?? mapMode,
     );
     const legendQueryValue = isPersonalMap
       ? personalMap?.alliances.find((alliance) => alliance.id === viewingAllianceTag)?.tag
@@ -3508,7 +3521,13 @@ export function InteractiveMapEditor({
       url.searchParams.delete(MAP_LEGEND_QUERY_PARAM);
     }
     window.history.replaceState(window.history.state, '', url);
-  }, [isPersonalMap, mapMode, personalMap?.alliances, selectedPersonalModeId, viewingAllianceTag]);
+  }, [
+    isPersonalMap,
+    mapMode,
+    personalMap?.alliances,
+    selectedPersonalModeQueryValue,
+    viewingAllianceTag,
+  ]);
 
   const unassignedRegionsByLevel = Array.from({ length: 6 }, (_, index) => {
     const level = index + 1;
@@ -3983,6 +4002,16 @@ export function InteractiveMapEditor({
     startPlayerHqPositionTransition,
     startStageViewTransition,
   ]);
+  const requestedModeHandlerRef = useRef(handleSelectStageMode);
+  requestedModeHandlerRef.current = handleSelectStageMode;
+  const selectedModeIdRef = useRef(selectedModeId);
+  selectedModeIdRef.current = selectedModeId;
+  // The parent echoes local selections back; only a changed request should drive the editor.
+  useEffect(() => {
+    if (requestedModeId && requestedModeId !== selectedModeIdRef.current) {
+      requestedModeHandlerRef.current(requestedModeId);
+    }
+  }, [requestedModeId]);
   const handleCompareChange = useCallback((nextCompare: boolean) => {
     if (nextCompare && !compare) startStageViewTransition();
     setCompare(nextCompare);

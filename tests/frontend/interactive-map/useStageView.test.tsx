@@ -4,7 +4,7 @@ import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
-import { useStageView } from '@/hooks/use-stage-view';
+import { getStageModeQueryValue, useStageView } from '@/hooks/use-stage-view';
 import type { MapStageMode } from '@/lib/mapStageLogic';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -67,6 +67,15 @@ describe('useStageView', () => {
     container = null;
     view = null;
     window.history.replaceState({}, '', '/');
+  });
+
+  it('uses stable query values for built-in modes and mode IDs for custom modes', () => {
+    expect(getStageModeQueryValue({ ...modes[0], id: 'initial-uuid' })).toBe('initial');
+    expect(getStageModeQueryValue({
+      ...modes[1],
+      id: 'offline-preset-minute-5',
+    })).toBe('offline-preset-minute-5');
+    expect(getStageModeQueryValue({ ...modes[2], id: 'final-uuid' })).toBe('final');
   });
 
   it('switches Compare on and restores the last selected mode when it turns off', () => {

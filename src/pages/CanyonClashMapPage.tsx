@@ -170,6 +170,23 @@ export function CanyonClashMapPage() {
         allowMultiRegionAssignment={false}
         showResetAssignments={false}
         showImageDownload
+        imageDownloadModes={[
+          {
+            id: 'initial',
+            name: 'Initial',
+            label: t('pages.leadership.map.assignmentModes.startName'),
+          },
+          { id: 'offline-preset-minute-5', name: 'Minute 5', label: t('canyonClashMap.modes.minute5') },
+          { id: 'offline-preset-minute-10', name: 'Minute 10', label: t('canyonClashMap.modes.minute10') },
+          { id: 'offline-preset-minute-15', name: 'Minute 15', label: t('canyonClashMap.modes.minute15') },
+          { id: 'offline-preset-minute-20', name: 'Minute 20', label: t('canyonClashMap.modes.minute20') },
+          { id: 'offline-preset-minute-25', name: 'Minute 25', label: t('canyonClashMap.modes.minute25') },
+          {
+            id: 'final',
+            name: 'Final',
+            label: t('pages.leadership.map.assignmentModes.endName'),
+          },
+        ]}
         includeImageLegend={false}
         allowMultipleMaps
         onStructuresReady={() => setStructuresReady(true)}

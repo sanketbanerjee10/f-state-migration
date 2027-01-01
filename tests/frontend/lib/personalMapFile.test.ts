@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { PersonalMapData } from '@/lib/personalMapApi';
 import {
   getPersonalMapExportFilename,
+  getMapModeImageExportFilename,
   getPersonalMapImageExportFilename,
   parsePersonalMapBundleFile,
   parsePersonalMapFile,
@@ -158,6 +159,14 @@ describe('personal map file', () => {
       .toBe('Night-Assault.png');
     expect(getPersonalMapImageExportFilename(undefined, 'Volcano War'))
       .toBe('Volcano-War.png');
+  });
+
+  it('formats mode image exports with map name, date, and mode name', () => {
+    expect(getMapModeImageExportFilename(
+      'Canyon Clash',
+      'Minute 5',
+      new Date(2027, 0, 2),
+    )).toBe('Canyon-Clash-2027-01-02-Minute-5.png');
   });
 
   it('round-trips only the selected Attack and Defence maps in a bundle', () => {

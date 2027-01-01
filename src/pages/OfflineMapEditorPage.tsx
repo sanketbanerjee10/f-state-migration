@@ -40,6 +40,7 @@ import {
   type CanyonStructurePositionExport,
   type CanyonStructurePositions,
 } from '@/lib/canyonStructurePositions';
+import type { MapImageDownloadMode } from '@/components/MapImageDownloadDialog';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
 import {
   getPersonalMapExportFilename,
@@ -138,6 +139,7 @@ interface OfflineMapEditorPageProps {
   fixedOuterRegionPatternId?: PersonalMapModePatternId;
   showResetAssignments?: boolean;
   showImageDownload?: boolean;
+  imageDownloadModes?: MapImageDownloadMode[];
   includeImageLegend?: boolean;
   allowMultipleMaps?: boolean;
   tutorialAddAllianceGuide?: boolean;
@@ -397,6 +399,7 @@ export function OfflineMapEditorPage({
   fixedOuterRegionPatternId,
   showResetAssignments = false,
   showImageDownload = false,
+  imageDownloadModes,
   includeImageLegend = true,
   allowMultipleMaps = false,
   tutorialAddAllianceGuide = false,
@@ -436,6 +439,7 @@ export function OfflineMapEditorPage({
     mapId: string;
     modeId: string;
   } | null>(null);
+  const [previewModeId, setPreviewModeId] = useState<string | null>(null);
   const defaultCanyonModeId = selectedMapEntry.map.modes.find(({ kind }) => kind === 'initial')?.id
     ?? selectedMapEntry.map.modes[0]?.id
     ?? null;
@@ -1067,6 +1071,15 @@ export function OfflineMapEditorPage({
         showRenameControls={allowMultipleMaps}
         showMapControls={allowMultipleMaps}
         showImageDownload={showImageDownload}
+        imageDownloadModes={imageDownloadModes?.map((mode) => ({
+          ...mode,
+          id: selectedMapEntry.map.modes.find(({ name }) => name === mode.name)?.id ?? mode.id,
+        }))}
+        selectedDownloadModeId={selectedCanyonModeId ?? undefined}
+        onDownloadModeChange={(modeId) => {
+          setSelectedCanyonMode({ mapId: selectedMapEntry.id, modeId });
+        }}
+        onPreviewDownloadModeChange={setPreviewModeId}
         includeImageLegend={includeImageLegend}
         defaultMapName={mapName}
         headerActions={headerActions}
@@ -1120,7 +1133,11 @@ export function OfflineMapEditorPage({
         showCanyonBeacons={showCanyonBeacons}
         onCanyonBeaconPlace={showCanyonBeacons ? handleCanyonBeaconPlace : undefined}
         onStructurePositionChange={persistStructurePositions ? handleStructurePositionChange : undefined}
-        onSelectedModeChange={persistStructurePositions ? handleSelectedCanyonModeChange : undefined}
+        requestedModeId={selectedCanyonMode?.mapId === selectedMapEntry.id
+          ? selectedCanyonMode.modeId
+          : undefined}
+        previewModeId={previewModeId ?? undefined}
+        onSelectedModeChange={handleSelectedCanyonModeChange}
         showStructureCoordinates={showStructureCoordinates}
         regionHighlights={regionHighlights}
         showAssignmentPatterns={showAssignmentPatterns}

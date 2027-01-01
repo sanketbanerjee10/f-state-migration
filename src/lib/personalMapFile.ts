@@ -249,3 +249,25 @@ export function getPersonalMapImageExportFilename(
     .slice(0, 60);
   return `${safeName || 'Map'}.png`;
 }
+
+export function getMapModeImageExportFilename(
+  mapName: string | undefined,
+  modeName: string,
+  exportedAt = new Date(),
+  defaultMapName = 'Map',
+): string {
+  const mapFilename = getPersonalMapImageExportFilename(mapName, defaultMapName)
+    .replace(/\.png$/i, '');
+  const safeModeName = modeName
+    .normalize('NFKC')
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 60);
+  const date = [
+    exportedAt.getFullYear(),
+    String(exportedAt.getMonth() + 1).padStart(2, '0'),
+    String(exportedAt.getDate()).padStart(2, '0'),
+  ].join('-');
+  return `${mapFilename}-${date}-${safeModeName || 'Mode'}.png`;
+}
