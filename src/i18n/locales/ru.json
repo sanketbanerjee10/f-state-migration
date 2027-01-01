@@ -2685,6 +2685,57 @@
       "minute20": "Энергоядро · +100 000 очков",
       "minute25": "Капитан каньона 3 · Урон на поле боя +40%"
     },
+    "structureDetails": {
+      "openTime": "Время открытия",
+      "spawnTime": "Время появления",
+      "buffsGranted": "Получаемые бонусы",
+      "points": "Очки",
+      "firstCapture": "Первый захват",
+      "pointsPerMinute": "Очки/мин",
+      "objectives": {
+        "militaryBase": {
+          "name": "Военные базы (x2)",
+          "spawnOpenTime": "10-я минута",
+          "buffsGranted": "+30% к наносимому урону на поле боя, -5% получаемого урона",
+          "firstCapturePoints": "2 700 очков",
+          "sustainedPoints": "1 800"
+        },
+        "fieldHospital": {
+          "name": "Полевые госпитали (x2)",
+          "spawnOpenTime": "Начало",
+          "buffsGranted": "+50% к скорости лечения на поле боя, -5% к стоимости лечения",
+          "firstCapturePoints": "1 800 очков",
+          "sustainedPoints": "1 200"
+        },
+        "waterRefinery": {
+          "name": "Водоочистные станции",
+          "spawnOpenTime": "Начало",
+          "firstCapturePoints": "900 очков",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Энергетическая станция",
+          "spawnOpenTime": "20-я минута",
+          "returnLabel": "При возвращении к маяку альянса",
+          "returnPoints": "100 000 очков"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Капитан каньона (босс)",
+          "spawnOpenTime": "5-я минута",
+          "buffsGranted": "Скорость марша +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Капитан каньона (босс)",
+          "spawnOpenTime": "15-я минута",
+          "buffsGranted": "Очки +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Капитан каньона (босс)",
+          "spawnOpenTime": "25-я минута",
+          "buffsGranted": "Наносимый урон +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Не удалось прочитать сохранённые позиции построек Canyon Clash.",
     "structurePositionsSaveFailed": "Не удалось сохранить позиции построек Canyon Clash на этом устройстве."
   }

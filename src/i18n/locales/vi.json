@@ -2685,6 +2685,57 @@
       "minute20": "Lõi năng lượng · +100.000 điểm",
       "minute25": "Đội trưởng Hẻm núi 3 · Sát thương gây ra trên chiến trường +40%"
     },
+    "structureDetails": {
+      "openTime": "Thời gian mở",
+      "spawnTime": "Thời gian xuất hiện",
+      "buffsGranted": "Buff nhận được",
+      "points": "Điểm",
+      "firstCapture": "Chiếm lần đầu",
+      "pointsPerMinute": "Điểm/phút",
+      "objectives": {
+        "militaryBase": {
+          "name": "Căn cứ quân sự (x2)",
+          "spawnOpenTime": "Phút 10",
+          "buffsGranted": "+30% sát thương gây ra trên chiến trường, -5% sát thương nhận vào",
+          "firstCapturePoints": "2.700 điểm",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Bệnh viện dã chiến (x2)",
+          "spawnOpenTime": "Bắt đầu",
+          "buffsGranted": "Tốc độ hồi máu trên chiến trường +50%, chi phí hồi máu -5%",
+          "firstCapturePoints": "1.800 điểm",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Nhà máy lọc nước",
+          "spawnOpenTime": "Bắt đầu",
+          "firstCapturePoints": "900 điểm",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Trạm năng lượng",
+          "spawnOpenTime": "Phút 20",
+          "returnLabel": "Khi trở về đài hiệu triệu liên minh của bạn",
+          "returnPoints": "100.000 điểm"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Đội trưởng Hẻm núi (Boss)",
+          "spawnOpenTime": "Phút 5",
+          "buffsGranted": "Tốc độ hành quân +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Đội trưởng Hẻm núi (Boss)",
+          "spawnOpenTime": "Phút 15",
+          "buffsGranted": "Điểm +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Đội trưởng Hẻm núi (Boss)",
+          "spawnOpenTime": "Phút 25",
+          "buffsGranted": "Sát thương gây ra +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Không thể đọc vị trí công trình Canyon Clash đã lưu.",
     "structurePositionsSaveFailed": "Không thể lưu vị trí công trình Canyon Clash trên thiết bị này."
   }

@@ -2685,6 +2685,57 @@
       "minute20": "パワーコア · +100,000ポイント",
       "minute25": "キャニオンキャプテン3 · 戦場で与えるダメージ+40%"
     },
+    "structureDetails": {
+      "openTime": "開放時間",
+      "spawnTime": "出現時間",
+      "buffsGranted": "獲得バフ",
+      "points": "ポイント",
+      "firstCapture": "初回占領",
+      "pointsPerMinute": "ポイント/分",
+      "objectives": {
+        "militaryBase": {
+          "name": "軍事基地（x2）",
+          "spawnOpenTime": "10分",
+          "buffsGranted": "戦場で与えるダメージ+30%、受けるダメージ-5%",
+          "firstCapturePoints": "2,700ポイント",
+          "sustainedPoints": "1,800"
+        },
+        "fieldHospital": {
+          "name": "野戦病院（x2）",
+          "spawnOpenTime": "開始時",
+          "buffsGranted": "戦場での治療速度+50%、治療コスト-5%",
+          "firstCapturePoints": "1,800ポイント",
+          "sustainedPoints": "1,200"
+        },
+        "waterRefinery": {
+          "name": "水精製所",
+          "spawnOpenTime": "開始時",
+          "firstCapturePoints": "900ポイント",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "エネルギーステーション",
+          "spawnOpenTime": "20分",
+          "returnLabel": "同盟ビーコンに戻ると",
+          "returnPoints": "100,000ポイント"
+        },
+        "canyonCaptainMinute5": {
+          "name": "キャニオンキャプテン（ボス）",
+          "spawnOpenTime": "5分",
+          "buffsGranted": "行軍速度+50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "キャニオンキャプテン（ボス）",
+          "spawnOpenTime": "15分",
+          "buffsGranted": "ポイント+50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "キャニオンキャプテン（ボス）",
+          "spawnOpenTime": "25分",
+          "buffsGranted": "与ダメージ+40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "保存済みのキャニオンクラッシュ建物位置を読み込めませんでした。",
     "structurePositionsSaveFailed": "キャニオンクラッシュの建物位置をこの端末に保存できませんでした。"
   }

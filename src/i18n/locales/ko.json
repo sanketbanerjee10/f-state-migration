@@ -2685,6 +2685,57 @@
       "minute20": "파워 코어 · +100,000점",
       "minute25": "캐니언 대장 3 · 전장 피해 +40%"
     },
+    "structureDetails": {
+      "openTime": "개방 시간",
+      "spawnTime": "출현 시간",
+      "buffsGranted": "획득 버프",
+      "points": "포인트",
+      "firstCapture": "최초 점령",
+      "pointsPerMinute": "포인트/분",
+      "objectives": {
+        "militaryBase": {
+          "name": "군사 기지 (x2)",
+          "spawnOpenTime": "10분",
+          "buffsGranted": "전장 피해 +30%, 받는 피해 -5%",
+          "firstCapturePoints": "2,700 포인트",
+          "sustainedPoints": "1,800"
+        },
+        "fieldHospital": {
+          "name": "야전 병원 (x2)",
+          "spawnOpenTime": "시작 시",
+          "buffsGranted": "전장 치료 속도 +50%, 치료 비용 -5%",
+          "firstCapturePoints": "1,800 포인트",
+          "sustainedPoints": "1,200"
+        },
+        "waterRefinery": {
+          "name": "물 정제소",
+          "spawnOpenTime": "시작 시",
+          "firstCapturePoints": "900 포인트",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "에너지 스테이션",
+          "spawnOpenTime": "20분",
+          "returnLabel": "연맹 비콘으로 돌아오면",
+          "returnPoints": "100,000 포인트"
+        },
+        "canyonCaptainMinute5": {
+          "name": "캐니언 대장 (보스)",
+          "spawnOpenTime": "5분",
+          "buffsGranted": "행군 속도 +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "캐니언 대장 (보스)",
+          "spawnOpenTime": "15분",
+          "buffsGranted": "포인트 +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "캐니언 대장 (보스)",
+          "spawnOpenTime": "25분",
+          "buffsGranted": "가하는 피해 +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "저장된 캐니언 클래시 구조물 위치를 읽을 수 없습니다.",
     "structurePositionsSaveFailed": "이 기기에 캐니언 클래시 구조물 위치를 저장할 수 없습니다."
   }

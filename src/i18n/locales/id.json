@@ -2685,6 +2685,57 @@
       "minute20": "Inti daya · +100.000 poin",
       "minute25": "Kapten Canyon 3 · Kerusakan di medan perang +40%"
     },
+    "structureDetails": {
+      "openTime": "Waktu Buka",
+      "spawnTime": "Waktu Muncul",
+      "buffsGranted": "Bonus yang Diberikan",
+      "points": "Poin",
+      "firstCapture": "Penangkapan Pertama",
+      "pointsPerMinute": "Poin/menit",
+      "objectives": {
+        "militaryBase": {
+          "name": "Basis Militer (x2)",
+          "spawnOpenTime": "Menit 10",
+          "buffsGranted": "+30% damage di medan perang, -5% damage diterima",
+          "firstCapturePoints": "2.700 poin",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Rumah Sakit Lapangan (x2)",
+          "spawnOpenTime": "Mulai",
+          "buffsGranted": "+50% kecepatan penyembuhan di medan perang, -5% biaya penyembuhan",
+          "firstCapturePoints": "1.800 poin",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Kilang Air",
+          "spawnOpenTime": "Mulai",
+          "firstCapturePoints": "900 poin",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Stasiun Energi",
+          "spawnOpenTime": "Menit 20",
+          "returnLabel": "Saat kembali ke suar aliansimu",
+          "returnPoints": "100.000 poin"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Kapten Canyon (Bos)",
+          "spawnOpenTime": "Menit 5",
+          "buffsGranted": "Kecepatan barisan +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Kapten Canyon (Bos)",
+          "spawnOpenTime": "Menit 15",
+          "buffsGranted": "Poin diperoleh +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Kapten Canyon (Bos)",
+          "spawnOpenTime": "Menit 25",
+          "buffsGranted": "Kerusakan di medan perang +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Posisi struktur Canyon Clash yang tersimpan tidak dapat dibaca.",
     "structurePositionsSaveFailed": "Posisi struktur Canyon Clash tidak dapat disimpan di perangkat ini."
   }

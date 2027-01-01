@@ -2685,6 +2685,57 @@
       "minute20": "能量核心 · +100,000 分",
       "minute25": "峽谷隊長 3 · 戰場傷害 +40%"
     },
+    "structureDetails": {
+      "openTime": "開放時間",
+      "spawnTime": "出現時間",
+      "buffsGranted": "獲得增益",
+      "points": "積分",
+      "firstCapture": "首次佔領",
+      "pointsPerMinute": "積分/分鐘",
+      "objectives": {
+        "militaryBase": {
+          "name": "軍事基地（x2）",
+          "spawnOpenTime": "第10分鐘",
+          "buffsGranted": "戰場造成傷害+30%，受到傷害-5%",
+          "firstCapturePoints": "2,700積分",
+          "sustainedPoints": "1,800"
+        },
+        "fieldHospital": {
+          "name": "野戰醫院（x2）",
+          "spawnOpenTime": "開始時",
+          "buffsGranted": "戰場治療速度+50%，治療消耗-5%",
+          "firstCapturePoints": "1,800積分",
+          "sustainedPoints": "1,200"
+        },
+        "waterRefinery": {
+          "name": "水資源精煉廠",
+          "spawnOpenTime": "開始時",
+          "firstCapturePoints": "900積分",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "能源站",
+          "spawnOpenTime": "第20分鐘",
+          "returnLabel": "返回聯盟信標時",
+          "returnPoints": "100,000積分"
+        },
+        "canyonCaptainMinute5": {
+          "name": "峽谷隊長（首領）",
+          "spawnOpenTime": "第5分鐘",
+          "buffsGranted": "行軍速度+50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "峽谷隊長（首領）",
+          "spawnOpenTime": "第15分鐘",
+          "buffsGranted": "積分+50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "峽谷隊長（首領）",
+          "spawnOpenTime": "第25分鐘",
+          "buffsGranted": "造成傷害+40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "無法讀取已儲存的峽谷對決建築位置。",
     "structurePositionsSaveFailed": "無法在此裝置上儲存峽谷對決建築位置。"
   }

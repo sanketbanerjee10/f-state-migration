@@ -2685,6 +2685,57 @@
       "minute20": "Núcleo de energia · +100.000 pontos",
       "minute25": "Capitão do Canyon 3 · Dano causado no campo de batalha +40%"
     },
+    "structureDetails": {
+      "openTime": "Horário de abertura",
+      "spawnTime": "Horário de surgimento",
+      "buffsGranted": "Bônus concedidos",
+      "points": "Pontos",
+      "firstCapture": "Primeira captura",
+      "pointsPerMinute": "Pontos/min",
+      "objectives": {
+        "militaryBase": {
+          "name": "Bases militares (x2)",
+          "spawnOpenTime": "Minuto 10",
+          "buffsGranted": "+30% de dano causado no campo de batalha, -5% de dano recebido",
+          "firstCapturePoints": "2.700 pontos",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Hospitais de campanha (x2)",
+          "spawnOpenTime": "Início",
+          "buffsGranted": "Velocidade de cura no campo de batalha +50%, custo de cura -5%",
+          "firstCapturePoints": "1.800 pontos",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Refinarias de água",
+          "spawnOpenTime": "Início",
+          "firstCapturePoints": "900 pontos",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Estação de energia",
+          "spawnOpenTime": "Minuto 20",
+          "returnLabel": "Ao retornar ao sinalizador da aliança",
+          "returnPoints": "100.000 pontos"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Capitão do cânion (chefe)",
+          "spawnOpenTime": "Minuto 5",
+          "buffsGranted": "Velocidade de marcha +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Capitão do cânion (chefe)",
+          "spawnOpenTime": "Minuto 15",
+          "buffsGranted": "Pontos +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Capitão do cânion (chefe)",
+          "spawnOpenTime": "Minuto 25",
+          "buffsGranted": "Dano causado +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Não foi possível ler as posições salvas das estruturas de Canyon Clash.",
     "structurePositionsSaveFailed": "Não foi possível salvar as posições das estruturas de Canyon Clash neste dispositivo."
   }

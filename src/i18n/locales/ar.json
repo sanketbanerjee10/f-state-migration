@@ -2685,6 +2685,57 @@
       "minute20": "نواة الطاقة · +100,000 نقطة",
       "minute25": "قائد الوادي 3 · ضرر ساحة المعركة +40%"
     },
+    "structureDetails": {
+      "openTime": "وقت الفتح",
+      "spawnTime": "وقت الظهور",
+      "buffsGranted": "التعزيزات الممنوحة",
+      "points": "النقاط",
+      "firstCapture": "الاستيلاء الأول",
+      "pointsPerMinute": "النقاط/دقيقة",
+      "objectives": {
+        "militaryBase": {
+          "name": "القواعد العسكرية (x2)",
+          "spawnOpenTime": "الدقيقة 10",
+          "buffsGranted": "زيادة 30% في الضرر المُلحق بساحة المعركة وتقليل 5% من الضرر المتلقى",
+          "firstCapturePoints": "2,700 نقطة",
+          "sustainedPoints": "1,800"
+        },
+        "fieldHospital": {
+          "name": "المستشفيات الميدانية (x2)",
+          "spawnOpenTime": "البداية",
+          "buffsGranted": "زيادة 50% في سرعة العلاج بساحة المعركة وتقليل 5% من تكلفة العلاج",
+          "firstCapturePoints": "1,800 نقطة",
+          "sustainedPoints": "1,200"
+        },
+        "waterRefinery": {
+          "name": "محطات تنقية المياه",
+          "spawnOpenTime": "البداية",
+          "firstCapturePoints": "900 نقطة",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "محطة الطاقة",
+          "spawnOpenTime": "الدقيقة 20",
+          "returnLabel": "عند العودة إلى منارة تحالفك",
+          "returnPoints": "100,000 نقطة"
+        },
+        "canyonCaptainMinute5": {
+          "name": "قائد الوادي (زعيم)",
+          "spawnOpenTime": "الدقيقة 5",
+          "buffsGranted": "زيادة سرعة المسير 50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "قائد الوادي (زعيم)",
+          "spawnOpenTime": "الدقيقة 15",
+          "buffsGranted": "النقاط المكتسبة +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "قائد الوادي (زعيم)",
+          "spawnOpenTime": "الدقيقة 25",
+          "buffsGranted": "ضرر ساحة المعركة +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "تعذّرت قراءة مواقع مباني كانيون كلاش المحفوظة.",
     "structurePositionsSaveFailed": "تعذّر حفظ مواقع مباني كانيون كلاش على هذا الجهاز."
   }

@@ -2685,6 +2685,57 @@
       "minute20": "แกนพลังงาน · +100,000 คะแนน",
       "minute25": "กัปตันแคนยอน 3 · ความเสียหายในสนามรบ +40%"
     },
+    "structureDetails": {
+      "openTime": "เวลาเปิด",
+      "spawnTime": "เวลาเกิด",
+      "buffsGranted": "บัฟที่ได้รับ",
+      "points": "คะแนน",
+      "firstCapture": "ยึดครองครั้งแรก",
+      "pointsPerMinute": "คะแนน/นาที",
+      "objectives": {
+        "militaryBase": {
+          "name": "ฐานทัพ (x2)",
+          "spawnOpenTime": "นาทีที่ 10",
+          "buffsGranted": "สร้างความเสียหายในสนามรบ +30%, ได้รับความเสียหาย -5%",
+          "firstCapturePoints": "2,700 คะแนน",
+          "sustainedPoints": "1,800"
+        },
+        "fieldHospital": {
+          "name": "โรงพยาบาลสนาม (x2)",
+          "spawnOpenTime": "เริ่มเกม",
+          "buffsGranted": "ความเร็วการรักษาในสนามรบ +50%, ค่ารักษา -5%",
+          "firstCapturePoints": "1,800 คะแนน",
+          "sustainedPoints": "1,200"
+        },
+        "waterRefinery": {
+          "name": "โรงกลั่นน้ำ",
+          "spawnOpenTime": "เริ่มเกม",
+          "firstCapturePoints": "900 คะแนน",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "สถานีพลังงาน",
+          "spawnOpenTime": "นาทีที่ 20",
+          "returnLabel": "เมื่อกลับไปยังบีคอนพันธมิตรของคุณ",
+          "returnPoints": "100,000 คะแนน"
+        },
+        "canyonCaptainMinute5": {
+          "name": "กัปตันแคนยอน (บอส)",
+          "spawnOpenTime": "นาทีที่ 5",
+          "buffsGranted": "ความเร็วเดินทัพ +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "กัปตันแคนยอน (บอส)",
+          "spawnOpenTime": "นาทีที่ 15",
+          "buffsGranted": "คะแนนที่ได้รับ +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "กัปตันแคนยอน (บอส)",
+          "spawnOpenTime": "นาทีที่ 25",
+          "buffsGranted": "ความเสียหายในสนามรบ +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "อ่านตำแหน่งสิ่งปลูกสร้าง Canyon Clash ที่บันทึกไว้ไม่สำเร็จ",
     "structurePositionsSaveFailed": "บันทึกตำแหน่งสิ่งปลูกสร้าง Canyon Clash ลงในอุปกรณ์นี้ไม่สำเร็จ"
   }

@@ -2685,6 +2685,57 @@
       "minute20": "Energiekern · +100.000 Punkte",
       "minute25": "Canyon-Kapitän 3 · +40 % Schlachtfeldschaden"
     },
+    "structureDetails": {
+      "openTime": "Öffnungszeit",
+      "spawnTime": "Erscheinungszeit",
+      "buffsGranted": "Gewährte Boni",
+      "points": "Punkte",
+      "firstCapture": "Erste Eroberung",
+      "pointsPerMinute": "Punkte/min",
+      "objectives": {
+        "militaryBase": {
+          "name": "Militärbasen (x2)",
+          "spawnOpenTime": "Minute 10",
+          "buffsGranted": "+30 % ausgeteilter Schlachtfeldschaden, -5 % erlittener Schaden",
+          "firstCapturePoints": "2.700 Punkte",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Feldlazarette (x2)",
+          "spawnOpenTime": "Start",
+          "buffsGranted": "+50 % Heiltempo auf dem Schlachtfeld, -5 % Heilkosten",
+          "firstCapturePoints": "1.800 Punkte",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Wasserraffinerien",
+          "spawnOpenTime": "Start",
+          "firstCapturePoints": "900 Punkte",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Energie-Station",
+          "spawnOpenTime": "Minute 20",
+          "returnLabel": "Bei Rückkehr zu deinem Allianz-Leuchtfeuer",
+          "returnPoints": "100.000 Punkte"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Canyon-Kapitän (Boss)",
+          "spawnOpenTime": "Minute 5",
+          "buffsGranted": "Marschtempo +50 %"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Canyon-Kapitän (Boss)",
+          "spawnOpenTime": "Minute 15",
+          "buffsGranted": "Punkte +50 %"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Canyon-Kapitän (Boss)",
+          "spawnOpenTime": "Minute 25",
+          "buffsGranted": "Ausgeteilter Schaden +40 %"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Gespeicherte Gebäudepositionen in Canyon Clash konnten nicht gelesen werden.",
     "structurePositionsSaveFailed": "Gebäudepositionen in Canyon Clash konnten nicht auf diesem Gerät gespeichert werden."
   }

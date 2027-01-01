@@ -2685,6 +2685,57 @@
       "minute20": "Núcleo de energía · +100 000 puntos",
       "minute25": "Capitán del cañón 3 · +40 % de daño en el campo de batalla"
     },
+    "structureDetails": {
+      "openTime": "Hora de apertura",
+      "spawnTime": "Hora de aparición",
+      "buffsGranted": "Mejoras otorgadas",
+      "points": "Puntos",
+      "firstCapture": "Primera captura",
+      "pointsPerMinute": "Puntos/min",
+      "objectives": {
+        "militaryBase": {
+          "name": "Bases militares (x2)",
+          "spawnOpenTime": "Minuto 10",
+          "buffsGranted": "+30% de daño infligido en el campo de batalla, -5% de daño recibido",
+          "firstCapturePoints": "2.700 puntos",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Hospitales de campaña (x2)",
+          "spawnOpenTime": "Inicio",
+          "buffsGranted": "+50% de velocidad de curación en el campo de batalla, -5% de coste de curación",
+          "firstCapturePoints": "1.800 puntos",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Refinerías de agua",
+          "spawnOpenTime": "Inicio",
+          "firstCapturePoints": "900 puntos",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Estación de energía",
+          "spawnOpenTime": "Minuto 20",
+          "returnLabel": "Al volver a tu baliza de alianza",
+          "returnPoints": "100.000 puntos"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Capitán del cañón (jefe)",
+          "spawnOpenTime": "Minuto 5",
+          "buffsGranted": "Velocidad de marcha +50%"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Capitán del cañón (jefe)",
+          "spawnOpenTime": "Minuto 15",
+          "buffsGranted": "Puntos +50%"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Capitán del cañón (jefe)",
+          "spawnOpenTime": "Minuto 25",
+          "buffsGranted": "Daño infligido +40%"
+        }
+      }
+    },
     "structurePositionsReadFailed": "No se pudieron leer las posiciones guardadas de las estructuras de Canyon Clash.",
     "structurePositionsSaveFailed": "No se pudieron guardar las posiciones de las estructuras de Canyon Clash en este dispositivo."
   }

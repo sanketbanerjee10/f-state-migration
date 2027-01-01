@@ -2685,6 +2685,57 @@
       "minute20": "Güç Çekirdeği · +100.000 puan",
       "minute25": "Kanyon Kaptanı 3 · Savaş alanında verilen hasar +%40"
     },
+    "structureDetails": {
+      "openTime": "Açılma Zamanı",
+      "spawnTime": "Ortaya Çıkma Zamanı",
+      "buffsGranted": "Sağlanan Güçlendirmeler",
+      "points": "Puan",
+      "firstCapture": "İlk Ele Geçirme",
+      "pointsPerMinute": "Puan/dk",
+      "objectives": {
+        "militaryBase": {
+          "name": "Askeri Üsler (x2)",
+          "spawnOpenTime": "10. dakika",
+          "buffsGranted": "Savaş alanında verilen hasar +%30, alınan hasar -%5",
+          "firstCapturePoints": "2.700 puan",
+          "sustainedPoints": "1.800"
+        },
+        "fieldHospital": {
+          "name": "Sahra Hastaneleri (x2)",
+          "spawnOpenTime": "Başlangıçta",
+          "buffsGranted": "Savaş alanında iyileştirme hızı +%50, iyileştirme maliyeti -%5",
+          "firstCapturePoints": "1.800 puan",
+          "sustainedPoints": "1.200"
+        },
+        "waterRefinery": {
+          "name": "Su Rafinerileri",
+          "spawnOpenTime": "Başlangıçta",
+          "firstCapturePoints": "900 puan",
+          "sustainedPoints": "600"
+        },
+        "energyCell": {
+          "name": "Enerji İstasyonu",
+          "spawnOpenTime": "20. dakika",
+          "returnLabel": "İttifak işaretine döndüğünde",
+          "returnPoints": "100.000 puan"
+        },
+        "canyonCaptainMinute5": {
+          "name": "Kanyon Kaptanı (Boss)",
+          "spawnOpenTime": "5. dakika",
+          "buffsGranted": "Yürüyüş hızı +%50"
+        },
+        "canyonCaptainMinute15": {
+          "name": "Kanyon Kaptanı (Boss)",
+          "spawnOpenTime": "15. dakika",
+          "buffsGranted": "Kazanılan puan +%50"
+        },
+        "canyonCaptainMinute25": {
+          "name": "Kanyon Kaptanı (Boss)",
+          "spawnOpenTime": "25. dakika",
+          "buffsGranted": "Savaş alanında verilen hasar +%40"
+        }
+      }
+    },
     "structurePositionsReadFailed": "Kaydedilen Canyon Clash yapı konumları okunamadı.",
     "structurePositionsSaveFailed": "Canyon Clash yapı konumları bu cihaza kaydedilemedi."
   }
