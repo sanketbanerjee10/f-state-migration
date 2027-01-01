@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "{{name}} silinsin mi?",
         "deleteMapConfirmDescription": "Bu harita ve tüm atamalar kalıcı olarak silinecek. Bu işlem geri alınamaz.",
         "deleteMapFailed": "Harita silinemedi. Lütfen tekrar dene.",
+        "deleteMapProgressLabel": "Harita silme ilerlemesi",
+        "deleteMapProgressSaving": "Geçerli haritadaki değişiklikler kaydediliyor",
+        "deleteMapProgressReplacement": "Yedek harita oluşturuluyor",
+        "deleteMapProgressDeleting": "Seçili harita siliniyor",
+        "deleteMapProgressUpdating": "Harita listesi ve seçimi güncelleniyor",
         "accountSettings": "Hesap ayarları",
         "signedIn": "Oturum açıldı",
         "changeAvatar": "Avatarı değiştir",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "Birden fazla oyuncu ekle",
-        "description_one": "Her resim için bir oyuncu oluşturmak üzere birden fazla resim seç. İsimler dosya adlarından alınır ve sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
-        "description_other": "Her resim için bir oyuncu oluşturmak üzere birden fazla resim seç. İsimler dosya adlarından alınır ve sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
+        "description_one": "Oyuncuları otomatik oluşturmak için birden fazla fotoğraf yükle. Oyuncu isimleri daha sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
+        "description_other": "Oyuncuları otomatik oluşturmak için birden fazla fotoğraf yükle. Oyuncu isimleri daha sonra düzenlenebilir. {{count}} oyuncu daha ekleyebilirsin.",
         "selectionError_one": "Kalan {{count}} oyuncu yuvasına sığacak resimleri seç.",
         "selectionError_other": "Kalan {{count}} oyuncu yuvasına uygun resimleri seç.",
         "dropPictures": "Resimleri buraya bırak",
         "choosePictures": "Oyuncu resimlerini seç",
+        "reviewDescription": "Aşağıdaki resimleri gözden geçir ve eklemek istemediklerini kaldır.",
+        "addMorePictures": "Daha fazla resim ekle",
         "browseImages": "Göz atmak için tıkla veya birden fazla resmi sürükleyip bırak",
         "selectedPictures": "Seçilen oyuncu resimleri",
         "playerPictureAlt": "{{name}} resmi",
@@ -2679,7 +2686,7 @@
       "minute25": "25. dakika"
     },
     "modeDescriptions": {
-      "minute5": "Kanyon Kaptanı 1 · Yürüyüş hızı +%50",
+      "minute5": "Kanyon Kaptanı 1 · Bina ele geçirme hızı +%50",
       "minute10": "Askerî Üs · Hasar +%30",
       "minute15": "Kanyon Kaptanı 2 · Kazanılan puan +%50",
       "minute20": "Güç Çekirdeği · +100.000 puan",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "Kanyon Kaptanı (Boss)",
           "spawnOpenTime": "5. dakika",
-          "buffsGranted": "Yürüyüş hızı +%50"
+          "buffsGranted": "Bina ele geçirme hızı +%50"
         },
         "canyonCaptainMinute15": {
           "name": "Kanyon Kaptanı (Boss)",

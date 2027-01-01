@@ -29,7 +29,7 @@ vi.mock('@/components/interactive-map/PersonalMapPageHeader', () => ({
     onDeleteMap,
   }: {
     onCreateMap?: () => void;
-    onDeleteMap?: () => Promise<void>;
+    onDeleteMap?: (onProgress: (step: string) => void) => Promise<void>;
   }) =>
     React.createElement(
       React.Fragment,
@@ -40,7 +40,7 @@ vi.mock('@/components/interactive-map/PersonalMapPageHeader', () => ({
         {
           type: 'button',
           'data-testid': 'delete-map',
-          onClick: () => { void onDeleteMap?.(); },
+          onClick: () => { void onDeleteMap?.(() => {}); },
         },
         'Delete map',
       ),
@@ -165,6 +165,81 @@ describe('offline map creation', () => {
       window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
     ) as { maps: Array<{ id: string }> };
     expect(savedCollection.maps.map(({ id }) => id)).toEqual(['remaining-map']);
+  });
+
+  it('creates a replacement map before deleting the last map', async () => {
+    const mapKey = 'test.canyon-clash-last-map-delete';
+    const mapToDelete = createEmptyLocalPersonalMap();
+    mapToDelete.mapName = 'Last map';
+    mapToDelete.alliances = [{
+      id: 'last-map-player',
+      tag: 'P001',
+      name: 'Last Map Player',
+      color: '#718096',
+    }];
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-to-delete',
+      maps: [{ id: 'map-to-delete', map: mapToDelete }],
+    }, `${mapKey}.collection.v1`);
+    const onMapCollectionChange = vi.fn();
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          playerCentric
+          allowMultipleMaps
+          onMapCollectionChange={onMapCollectionChange}
+        />,
+      );
+    });
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="delete-map"]')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const createdCollection = onMapCollectionChange.mock.calls[0][0] as {
+      maps: Array<{ id: string; map: PersonalMapData }>;
+    };
+    const deletedCollection = onMapCollectionChange.mock.calls[1][0] as {
+      selectedMapId: string;
+      maps: Array<{ id: string }>;
+    };
+    expect(onMapCollectionChange.mock.calls.map(([, action]) => action))
+      .toEqual(['create', 'delete']);
+    expect(createdCollection.maps.map(({ id }) => id)).toContain('map-to-delete');
+    expect(createdCollection.maps).toHaveLength(2);
+    const replacementMap = createdCollection.maps.find(({ id }) => id !== 'map-to-delete')?.map;
+    expect(replacementMap?.alliances).toEqual([]);
+    expect(deletedCollection.maps.map(({ id }) => id)).toEqual(
+      createdCollection.maps
+        .map(({ id }) => id)
+        .filter((id) => id !== 'map-to-delete'),
+    );
+    expect(deletedCollection.selectedMapId).toBe(deletedCollection.maps[0].id);
+    const savedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { selectedMapId: string; maps: Array<{ id: string }> };
+    expect(savedCollection.maps).toHaveLength(1);
+    expect(savedCollection.maps[0].id).toBe(savedCollection.selectedMapId);
+    expect(savedCollection.maps[0].id).not.toBe('map-to-delete');
+    expect(deletePlayerImages).toHaveBeenCalledWith(['last-map-player']);
+    expect(container?.querySelector('[data-testid="current-player-count"]')?.textContent)
+      .toBe('0');
   });
 
   it('creates a player-centric map without copying players from the current map', async () => {

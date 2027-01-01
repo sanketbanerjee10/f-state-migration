@@ -1,22 +1,12 @@
 import * as THREE from 'three';
-import { isVolcanoStructureType, type City, type VolcanoStructureType } from './interactiveMapData';
+import type { City } from './interactiveMapData';
 
-const MAIN_VOLCANO_STRUCTURE_VISUAL_SCALE = 0.45;
-const LAVA_POOL_VISUAL_SCALE = 0.6;
-
-type VolcanoAnimation = (seconds: number) => void;
-type StructureBuilder = (
-  group: THREE.Group,
-  rig: VolcanoOwnershipRig,
-  animations: VolcanoAnimation[],
-) => void;
-
-interface VolcanoOwnershipRig {
-  setOwner: (colors?: readonly string[]) => void;
-  accent: () => THREE.MeshStandardMaterial;
-  beacon: () => THREE.MeshStandardMaterial;
-  dispose: () => void;
-}
+const PI = Math.PI;
+// Extra model tilt: turns the map camera's PI/7 view into the reference's ~3/4 view.
+// Set TILT to 0 if you lower the camera instead.
+const TILT = 0.5;
+const YAW = PI / 4;
+const noise = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 
 export interface VolcanoStructureModel {
   group: THREE.Group;
@@ -31,293 +21,333 @@ export interface VolcanoStructureFactory {
   dispose: () => void;
 }
 
-export function createVolcanoStructureFactory(): VolcanoStructureFactory {
-  const TAU = Math.PI * 2;
-  const standard = (
-    color: string,
-    metalness: number,
-    roughness: number,
-    emissive = '#000000',
-    emissiveIntensity = 0,
-  ) => new THREE.MeshStandardMaterial({
-    color,
-    metalness,
-    roughness,
-    emissive,
-    emissiveIntensity,
-    flatShading: true,
-    side: THREE.DoubleSide,
-  });
-  const materials = {
-    concrete: standard('#5d6e83', 0, 0.92),
-    dark: standard('#2d3a4b', 0, 0.88),
-    metal: standard('#40536a', 0.68, 0.42),
-    light: standard('#a3b3c6', 0.55, 0.48),
-    steel: standard('#9aaabd', 0.65, 0.38),
-    black: standard('#1b2230', 0.5, 0.5),
-    rock: standard('#4a3430', 0, 0.95),
-    rockDark: standard('#271c1d', 0, 0.95),
-    lava: standard('#ff5a0a', 0, 0.6, '#ff3b00', 0.9),
-    hot: standard('#ffd23a', 0, 0.5, '#ffaa00', 1),
-    yellow: standard('#e8b923', 0.2, 0.55),
-    crystal: standard('#59c8ff', 0.2, 0.2, '#1479d6', 0.8),
-    smoke: new THREE.MeshStandardMaterial({
-      color: '#4b4848',
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-      flatShading: true,
-    }),
-  };
+function canvasTexture(draw: (c: CanvasRenderingContext2D) => void) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  draw(canvas.getContext('2d')!);
+  const t = new THREE.CanvasTexture(canvas);
+  (t as any).colorSpace = 'srgb';
+  t.center.set(0.5, 0.5);
+  return t;
+}
 
-  const add = (
-    group: THREE.Group,
-    geometry: THREE.BufferGeometry,
-    material: THREE.Material,
-    x = 0,
-    y = 0,
-    z = 0,
-    rotationZ = 0,
-  ): THREE.Mesh => {
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(x, y, z);
-    mesh.rotation.z = rotationZ;
-    group.add(mesh);
-    return mesh;
-  };
-  const cylinder = (top: number, bottom: number, height: number, sides = 16) =>
-    new THREE.CylinderGeometry(top, bottom, height, sides).rotateX(Math.PI / 2);
-  const box = (x: number, y: number, z: number) => new THREE.BoxGeometry(x, y, z);
-  const gem = (radius: number) => new THREE.OctahedronGeometry(radius);
-  const rock = (radius: number) => new THREE.DodecahedronGeometry(radius);
-  const around = (
-    count: number,
-    radius: number,
-    callback: (x: number, y: number, angle: number, index: number) => void,
-    start = 0,
-  ) => {
-    for (let index = 0; index < count; index += 1) {
-      const angle = start + (index * TAU) / count;
-      callback(Math.cos(angle) * radius, Math.sin(angle) * radius, angle, index);
+export function createVolcanoStructureFactory() {
+  const std = (color: string, roughness = 0.75, metalness = 0.15) =>
+    new THREE.MeshStandardMaterial({ color, roughness, metalness, flatShading: true, side: THREE.DoubleSide });
+  const glow = (p: THREE.MeshBasicMaterialParameters) =>
+    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, ...p });
+
+  const lavaMap = canvasTexture((c) => {
+    c.fillStyle = '#f24a00'; c.fillRect(0, 0, 256, 256);
+    c.lineCap = 'round';
+    for (let i = 0; i < 70; i++) {
+      c.strokeStyle = ['#ff7a00', '#ffb000', '#ffe25a', '#c92d00'][i % 4];
+      c.lineWidth = 2 + noise(i) * 7;
+      const a = noise(i + 9) * 7;
+      c.beginPath();
+      c.arc(128 + (noise(i + 1) - 0.5) * 50, 128 + (noise(i + 2) - 0.5) * 50,
+        12 + noise(i + 3) * 115, a, a + 0.6 + noise(i + 4) * 2.2);
+      c.stroke();
     }
+  });
+  const signMap = canvasTexture((c) => {
+    c.fillStyle = '#f2c318'; c.fillRect(0, 0, 256, 256);
+    c.fillStyle = '#222';
+    for (let i = 0; i < 3; i++) {
+      const a = -PI / 2 + (i * PI * 2) / 3;
+      c.beginPath(); c.arc(128, 128, 100, a - PI / 6, a + PI / 6);
+      c.arc(128, 128, 35, a + PI / 6, a - PI / 6, true); c.fill();
+    }
+    c.beginPath(); c.arc(128, 128, 22, 0, PI * 2); c.fill();
+  });
+
+  const m = {
+    slab: std('#9b9da4'), edge: std('#585b64'), steel: std('#c3c8d0', 0.5), mid: std('#8a909b', 0.55),
+    dark: std('#3d4049'), yellow: std('#dcae24'), pipe: std('#77665f', 0.45, 0.35), metal: std('#b4bfce', 0.35, 0.45),
+    rock: std('#5a4348', 0.95, 0), rock2: std('#3d2c34', 0.95, 0), rock3: std('#735a5e', 0.95, 0),
+    lava: glow({ map: lavaMap }), orange: glow({ color: '#ff6a00' }), hot: glow({ color: '#ffd23a' }),
+    energyGlow: glow({ color: '#9bdcff' }),
+    stream: glow({ vertexColors: true }), sign: glow({ map: signMap }),
+    flame: glow({ color: '#ff7b00', transparent: true, opacity: 0.85, depthWrite: false }),
+    smoke: new THREE.MeshStandardMaterial({ color: '#6a625f', transparent: true, opacity: 0.6, depthWrite: false, flatShading: true }),
+    line: new THREE.LineBasicMaterial({ color: '#25242b', transparent: true, opacity: 0.65 }),
   };
 
-  function createOwnershipRig(): VolcanoOwnershipRig {
+  function create(city: City): VolcanoStructureModel {
+    const types = ['volcano', 'energy-tower', 'radiation-warehouse', 'lava-furnace', 'lava-pool'];
+    if (!types.includes(city.type)) throw new Error(`Unsupported structure: ${city.type}`);
+
+    const group = new THREE.Group();
+    const visual = new THREE.Group();
+    const scale = city.type === 'lava-pool' ? 0.6 : 0.45;
+    visual.scale.setScalar(scale);
+    visual.rotation.set(-TILT, 0, YAW);
+    group.add(visual);
+    const anims: ((t: number) => void)[] = [];
     const accents: THREE.MeshStandardMaterial[] = [];
-    const beacons: THREE.MeshStandardMaterial[] = [];
+    const ownerOnly: THREE.Object3D[] = [];
 
-    const createSlot = (slots: THREE.MeshStandardMaterial[]) => {
-      const material = standard('#7b8794', 0.3, 0.5);
-      slots.push(material);
-      return material;
+    const add = (g: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, outline = true) => {
+      const mesh = new THREE.Mesh(g, mat);
+      mesh.position.set(x, y, z);
+      if (outline && mat instanceof THREE.MeshStandardMaterial && !mat.transparent)
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), m.line));
+      visual.add(mesh);
+      return mesh;
     };
-    const paint = (material: THREE.MeshStandardMaterial, color: string | undefined, idle: string) => {
-      material.color.set(color ?? idle);
-      material.emissive.set(color ?? '#000000');
-      material.emissiveIntensity = color ? 0.45 : 0;
+    // x, y = centre; z = bottom
+    const box = (w: number, d: number, h: number, mat: THREE.Material, x: number, y: number, z: number) =>
+      add(new THREE.BoxGeometry(w, d, h), mat, x, y, z + h / 2);
+    const cyl = (top: number, bot: number, h: number, mat: THREE.Material, x: number, y: number, z: number, n = 18) =>
+      add(new THREE.CylinderGeometry(top, bot, h, n).rotateX(PI / 2), mat, x, y, z + h / 2);
+    const disc = (r: number, mat: THREE.Material, x: number, y: number, z: number) =>
+      add(new THREE.CircleGeometry(r, 32), mat, x, y, z);
+    const ring = (r: number, tube: number, mat: THREE.Material, x: number, y: number, z: number) =>
+      add(new THREE.TorusGeometry(r, tube, 6, 24), mat, x, y, z, false);
+    const accent = () => {
+      const mat = std('#dcae24');
+      accents.push(mat);
+      return mat;
     };
-    const setOwner = (colors: readonly string[] = []) => {
-      const ownedColors = colors.filter(Boolean);
-      accents.forEach((material, index) =>
-        paint(material, ownedColors.length ? ownedColors[index % ownedColors.length] : undefined, '#7b8794'));
-      beacons.forEach((material) => paint(material, ownedColors[0], '#94a3b8'));
+    const crate = (x: number, y: number, s = 6) => {
+      box(s, s, s * 0.8, accent(), x, y, 5);
+      box(s * 0.6, s * 0.6, 1.5, m.dark, x, y, 5 + s * 0.8);
+    };
+    const platform = () => {
+      box(68, 68, 3, m.edge, 0, 0, 0);
+      box(64, 64, 2, m.slab, 0, 0, 3);
+      for (const i of [-1, 1]) for (const j of [-1, 1]) box(5, 5, 3, m.mid, i * 31, j * 31, 3);
+    };
+    // open chimney standing on the platform
+    const stack = (x: number, y: number, r: number, h: number, inner: THREE.Material = m.dark, z = 5) => {
+      cyl(r, r * 1.15, h, m.mid, x, y, z);
+      cyl(r * 1.18, r * 1.18, 3, m.dark, x, y, z + h * 0.35);
+      cyl(r * 1.15, r * 1.15, 3, m.steel, x, y, z + h);
+      disc(r * 0.75, inner, x, y, z + h + 3.1);
+    };
+    const smoke = (x: number, y: number, z: number, size: number) => {
+      for (let i = 0; i < 5; i++) {
+        const puff = add(new THREE.IcosahedronGeometry(size, 1), m.smoke, x, y, z);
+        anims.push((t) => {
+          const p = (t * 0.12 + i / 5) % 1;
+          puff.position.set(x + p * 12 + Math.sin(i * 2) * 4, y + p * 5, z + p * 34);
+          puff.scale.setScalar((0.4 + p) * Math.min(1, (1 - p) * 3));
+        });
+      }
+    };
+    const flames = (x: number, y: number, z: number, size: number) => {
+      for (let i = 0; i < 7; i++) {
+        const h = size * (i ? 1 + noise(i) : 2.6);
+        const g = new THREE.ConeGeometry(size * (i ? 0.45 : 0.7), h, 6).rotateX(PI / 2).translate(0, 0, h / 2);
+        const a = i * 1.05;
+        const f = add(g, i % 2 ? m.hot : m.flame, x + (i ? Math.cos(a) * size * 0.8 : 0), y + (i ? Math.sin(a) * size * 0.8 : 0), z);
+        anims.push((t) => { f.scale.z = 1 + Math.sin(t * 7 + i * 2) * 0.2; });
+      }
+    };
+    const rock = (x: number, y: number, z: number, r: number, tall: number, i: number) => {
+      const mesh = add(new THREE.DodecahedronGeometry(r), [m.rock, m.rock2, m.rock3][i % 3], x, y, z);
+      mesh.scale.set(1, 0.8 + noise(i) * 0.4, tall);
+      mesh.rotation.set((noise(i + 1) - 0.5) * 0.5, (noise(i + 2) - 0.5) * 0.5, noise(i + 3) * 6);
+    };
+    const flag = (x: number, y: number) => {
+      ownerOnly.push(cyl(0.8, 1, 30, m.steel, x, y, 0, 6), box(12, 1, 8, accent(), x + 6, y, 22));
     };
 
-    return {
-      setOwner,
-      accent: () => createSlot(accents),
-      beacon: () => createSlot(beacons),
-      dispose: () => {
-        accents.forEach((material) => material.dispose());
-        beacons.forEach((material) => material.dispose());
-      },
+    if (city.type === 'volcano') {
+      const COLS = 48, ROWS = 9, H = 78;
+      const streams = [21, 27, 35, 10];
+      const point = (i: number, j: number) => {
+        const u = i / ROWS, col = ((j % COLS) + COLS) % COLS, a = (col / COLS) * PI * 2;
+        const ridge = col % 4 === 0 ? 1.18 : col % 2 ? 0.98 : 0.88;
+        const r = (66 - 51 * Math.pow(u, 0.8)) * (ridge + (noise(i * 53 + col) - 0.5) * 0.18);
+        const z = u * H + (i && i < ROWS ? (noise(col * 7 + i) - 0.5) * 7 : i ? noise(col) * 9 : 0);
+        return [Math.cos(a) * r, Math.sin(a) * r, z];
+      };
+      const rocks: number[][] = [[], [], []], lava: number[] = [], colors: number[] = [];
+      for (let i = 0; i < ROWS; i++) for (let j = 0; j < COLS; j++) {
+        const shift = Math.round(Math.sin(i * 1.4) * 1.2);
+        const side = streams.map((s) => j - s - shift).find((d) => d === 0 || d === 1);
+        const q = [[i, j], [i, j + 1], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i + 1, j]];
+        q.forEach(([a, b]) => {
+          const p = point(a, b);
+          if (side === undefined) rocks[(j >> 1) % 3].push(...p);
+          else {
+            lava.push(...p);
+            const c = new THREE.Color(b - j === (side ? 0 : 1) ? '#ffe04a' : '#ff4a00');
+            colors.push(c.r, c.g, c.b);
+          }
+        });
+      }
+      const geo = (v: number[]) => {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+        g.computeVertexNormals();
+        return g;
+      };
+      rocks.forEach((v, k) => add(geo(v), [m.rock, m.rock2, m.rock3][k]));
+      add(geo(lava).setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)), m.stream);
+      disc(16, m.lava, 0, 0, H - 2);
+      flames(0, 0, H - 2, 8);
+      smoke(0, 0, H + 22, 8);
+      for (let i = 0; i < 46; i++) {
+        const a = i * 2.4, r = 59 + noise(i) * 13;
+        if (streams.some((s) => Math.abs(Math.atan2(Math.sin(a - (s / COLS) * PI * 2), Math.cos(a - (s / COLS) * PI * 2))) < 0.13)) continue;
+        rock(Math.cos(a) * r, Math.sin(a) * r, 3, 3 + noise(i + 5) * 6, 1.4, i);
+      }
+      flag(-62, -40);
+    } else if (city.type === 'lava-pool') {
+      const pool = disc(33, m.lava, 0, 0, 4);
+      anims.push((t) => { lavaMap.rotation = t * 0.08; pool.scale.setScalar(1 + Math.sin(t * 2.4) * 0.01); });
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * PI * 2;
+        const back = (Math.sin(a + YAW) + 1) / 2; // taller at the back
+        rock(Math.cos(a) * 35, Math.sin(a) * 35, 4, 7 + noise(i) * 3, 0.9 + back * 0.8, i);
+      }
+      for (let i = 0; i < 44; i++) {
+        const a = i * 2.4, r = 41 + noise(i) * 6;
+        rock(Math.cos(a) * r, Math.sin(a) * r, 2, 1.5 + noise(i + 7) * 4, 1, i + 1);
+      }
+      flames(19, 10, 4, 6);
+      smoke(19, 10, 28, 6);
+      flag(-42, 12);
+    } else if (city.type === 'lava-furnace') {
+      platform();
+      cyl(21, 24, 12, m.dark, 7, 7, 5);
+      const profile = [[23, 16], [21, 28], [15, 44], [13.5, 55]].map(([r, z]) => new THREE.Vector2(r, z));
+      add(new THREE.LatheGeometry(profile, 14).rotateX(PI / 2), m.steel, 7, 7, 0);
+      cyl(15.5, 15.5, 7, m.mid, 7, 7, 53);
+      ring(13, 2.5, m.steel, 7, 7, 61);
+      disc(11, m.lava, 7, 7, 60.5);
+      for (let i = 0; i < 10; i++) box(3, 3, 3, accent(), 7 + Math.cos(i * 0.628) * 15.5, 7 + Math.sin(i * 0.628) * 15.5, 54);
+      // furnace mouth and fire basin
+      for (const s of [-1, 1]) {
+        const jamb = box(5, 6, 22, m.dark, -11 + s * 9, -11 - s * 9, 5);
+        jamb.rotation.z = -PI / 4;
+      }
+      box(28, 7, 5, m.mid, -11, -11, 27).rotation.z = -PI / 4;
+      disc(11, m.orange, -10.5, -10.5, 17).rotation.set(PI / 2, 0, -PI / 4, 'ZYX');
+      box(26, 26, 5, m.pipe, -14, -14, 5);
+      box(21, 21, 1, m.lava, -14, -14, 10);
+      flames(-11, -11, 11, 7);
+      // side machinery
+      box(16, 20, 17, m.mid, -22, 13, 5); box(17, 14, 4, m.steel, -22, 13, 22);
+      stack(-23, 4, 6, 22);
+      box(1, 6, 9, m.hot, -30.5, 15, 8);
+      const drum = (r: number, len: number, mat: THREE.Material, y: number) =>
+        add(new THREE.CylinderGeometry(r, r, len, 18), mat, 21, y, 16);
+      drum(11, 20, m.steel, -10); drum(12, 4, m.mid, -14); drum(8, 5, m.dark, -21); drum(6, 6, m.mid, -22);
+      stack(25, 10, 5, 40);
+      crate(5, -27, 7); crate(-28, -8, 5);
+    } else if (city.type === 'radiation-warehouse') {
+      platform();
+      const tower = (x: number, y: number, h: number) => {
+        box(15, 15, h, m.steel, x, y, 5);
+        box(17, 17, 4, m.mid, x, y, 5);
+        box(17, 17, 6, m.mid, x, y, h + 2);
+        for (let i = -1; i <= 1; i++) box(3, 13, 2, m.dark, x + i * 5, y, h + 8);
+      };
+      tower(-7, 20, 58);
+      tower(15, 6, 52);
+      box(0.6, 3, 40, m.orange, -14.8, 19, 13);
+      add(new THREE.PlaneGeometry(10, 10).rotateX(PI / 2).rotateZ(-PI / 2), m.sign, 7.2, 6, 43);
+      // Metal pipe run: straight sections, round elbows, bolted flanges where it meets a building.
+      const pipe = (r: number, ...points: number[][]) => {
+        const v = points.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+        v.slice(1).forEach((b, i) => {
+          const a = v[i], dir = b.clone().sub(a), length = dir.length();
+          const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+          const part = (radius: number, len: number, mat: THREE.Material, at: THREE.Vector3) => {
+            add(new THREE.CylinderGeometry(radius, radius, len, 14), mat, at.x, at.y, at.z).quaternion.copy(turn);
+          };
+          part(r, length, m.metal, a.clone().lerp(b, 0.5));
+          if (length > 15) part(r * 1.25, 1.2, m.mid, a.clone().lerp(b, 0.5));
+          if (i === 0) part(r * 1.45, 1.6, m.dark, a.clone().addScaledVector(dir, 0.8));
+          if (i === v.length - 2) part(r * 1.45, 1.6, m.dark, b.clone().addScaledVector(dir, -0.8));
+          else add(new THREE.SphereGeometry(r * 1.08, 14, 10), m.metal, b.x, b.y, b.z);
+        });
+      };
+      // pump house that feeds both towers
+      box(11, 12, 22, m.mid, -25, 9, 5);
+      box(12.5, 13.5, 3, m.steel, -25, 9, 27);
+      pipe(2.8, [-19.5, 6, 11], [7.5, 6, 11]);
+      pipe(2, [-19.5, 14, 18], [-14.5, 14, 18]);
+      pipe(2.4, [-25, 9, 30], [-25, 9, 38], [-25, 24, 38], [-14.5, 24, 38]);
+      pipe(2.4, [-3, 12.5, 36], [-3, 7, 36], [7.5, 7, 36]);
+      box(13, 11, 27, m.mid, -24, 24, 5);
+      ring(3, 1.2, m.dark, -24, 24, 33);
+      box(16, 18, 22, m.mid, 23, -16, 5);
+      box(18, 20, 3, m.steel, 23, -16, 27);
+      stack(22, -12, 3.5, 17, m.dark, 30); stack(27, -20, 3.5, 17, m.dark, 30);
+      add(new THREE.CylinderGeometry(7, 7, 9, 16), m.steel, 19, -4, 20);
+      // fire pit
+      box(25, 25, 0.6, m.lava, -9, -13, 5);
+      for (const s of [-1, 1]) {
+        box(30, 3, 4, m.slab, -9, -13 + s * 13.5, 5);
+        box(3, 24, 4, m.slab, -9 + s * 13.5, -13, 5);
+      }
+      flames(-6, -10, 6, 5);
+      crate(8, -27); crate(-26, -20, 5); crate(9, -6, 5);
+    } else {
+      platform();
+      const profile = [[22, 5], [17, 25], [13.5, 43], [13, 52], [15, 60]].map(([r, z]) => new THREE.Vector2(r, z));
+      add(new THREE.LatheGeometry(profile, 24).rotateX(PI / 2), m.steel, 1, 14, 0);
+      ring(15, 2.2, m.mid, 1, 14, 60);
+      disc(13, m.energyGlow, 1, 14, 56);
+      ring(17.5, 1.2, m.dark, 1, 14, 24);
+      stack(-23, 5, 7.5, 20); stack(-16, -14, 7.5, 18);
+      for (const [x, y] of [[-1, -23], [12, -23]]) {
+        cyl(5.5, 5.5, 10, m.steel, x, y, 5);
+        add(new THREE.SphereGeometry(5.5, 12, 6, 0, PI * 2, 0, PI / 2).rotateX(PI / 2), m.steel, x, y, 15);
+        ring(5.7, 0.6, m.mid, x, y, 11);
+      }
+      // yellow gantry crane
+      for (const y of [-10, -2]) box(3, 3, 36, m.yellow, 25, y, 5);
+      for (const z of [39, 45]) box(34, 2, 2, m.yellow, 12, -6, z);
+      for (let i = 0; i < 7; i++) box(1.5, 2, 9, m.yellow, -3 + i * 5, -6, 39).rotation.y = i % 2 ? 0.6 : -0.6;
+      box(7, 9, 9, accent(), -6, -6, 37);
+      box(6, 12, 7, m.dark, 27, -6, 41);
+      for (let x = -30; x <= 30; x += 7.5) box(1, 1, 6, m.yellow, x, -31, 5);
+      box(61, 1, 1, m.yellow, 0, -31, 11);
+      crate(-28, -8); crate(24, -23, 7); crate(29, 14, 5);
+    }
+
+    const radius = (city.width * scale) / 2;
+    const height = (city.type === 'volcano' ? 120 : city.type === 'lava-pool' ? 40 : 90) * scale;
+    const hitMaterial = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 16).rotateX(PI / 2), hitMaterial);
+    hit.rotation.x = -TILT;
+    hit.position.set(0, Math.sin(TILT) * height / 2, Math.cos(TILT) * height / 2);
+    hit.userData.cityId = city.id;
+    group.add(hit);
+
+    // Neutral = the artwork's own colours; owner colours appear on trim (and flags).
+    const setOwner = (list: readonly string[] = []) => {
+      const owned = list.filter(Boolean);
+      accents.forEach((mat, i) => {
+        const color = owned.length ? owned[i % owned.length] : undefined;
+        mat.color.set(color ?? '#dcae24');
+        mat.emissive.set(color ?? '#000000');
+        mat.emissiveIntensity = color ? 0.45 : 0;
+      });
+      ownerOnly.forEach((o) => { o.visible = owned.length > 0; });
     };
+    setOwner();
+    const animate = (t: number) => anims.forEach((fn) => fn(t));
+    animate(0);
+
+    const dispose = () => {
+      group.traverse((o: any) => o.geometry?.dispose());
+      accents.forEach((mat) => mat.dispose());
+      hitMaterial.dispose();
+      group.removeFromParent();
+    };
+    return { group, hit, setOwner, animate, dispose };
   }
 
-  const addFlag = (
-    group: THREE.Group,
-    rig: VolcanoOwnershipRig,
-    x: number,
-    y: number,
-    height: number,
-  ) => {
-    add(group, cylinder(0.9, 1.2, height, 6), materials.light, x, y, height / 2);
-    add(group, box(11, 1, 8), rig.accent(), x + 6, y, height - 6);
-    add(group, gem(3), rig.beacon(), x, y, height + 3);
+  const dispose = () => {
+    Object.values(m).forEach((mat) => mat.dispose());
+    lavaMap.dispose();
+    signMap.dispose();
   };
-
-  const builders: Record<VolcanoStructureType, StructureBuilder> = {
-    volcano(group, rig, animations) {
-      const height = 90;
-      const wobble = (angle: number, z: number) =>
-        1 + 0.12 * Math.sin(angle * 7 + z * 0.13) + 0.07 * Math.sin(angle * 13 - z * 0.2);
-      const radiusAt = (angle: number, z: number) => (66 - (50 * z) / height) * wobble(angle, z);
-      const geometry = new THREE.CylinderGeometry(16, 66, height, 52, 8, true)
-        .rotateX(Math.PI / 2)
-        .translate(0, 0, height / 2);
-      const positions = geometry.attributes.position;
-      for (let index = 0; index < positions.count; index += 1) {
-        const x = positions.getX(index);
-        const y = positions.getY(index);
-        const multiplier = wobble(Math.atan2(y, x), positions.getZ(index));
-        positions.setXY(index, x * multiplier, y * multiplier);
-      }
-      geometry.computeVertexNormals();
-      add(group, geometry, materials.rock);
-      add(group, new THREE.CircleGeometry(16, 24), materials.hot, 0, 0, height - 5);
-      [-2.5, -1.8, -1.1, -0.3, 0.8, 2.2, 3.0].forEach((startAngle, index) => {
-        const end = index % 2 ? 22 : 3;
-        const points = Array.from({ length: 10 }, (_, pointIndex) => {
-          const z = height - ((height - end) * pointIndex) / 9;
-          const angle = startAngle + Math.sin(pointIndex * 1.7 + index) * 0.07;
-          const radius = radiusAt(angle, z) + 1;
-          return new THREE.Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
-        });
-        add(
-          group,
-          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 36, index % 2 ? 1.8 : 2.8, 6),
-          index % 3 ? materials.lava : materials.hot,
-        );
-      });
-      around(18, 66, (x, y, angle, index) =>
-        add(group, rock(6 + (index % 3) * 2.5), index % 2 ? materials.rockDark : materials.rock, x, y, 4, angle));
-      around(4, 75, (x, y) => addFlag(group, rig, x, y, 28), Math.PI / 4);
-      const smokePuffs = [0, 1, 2, 3].map((index) =>
-        add(group, new THREE.IcosahedronGeometry(8 + index * 2.5, 1), materials.smoke));
-      animations.push((seconds) => smokePuffs.forEach((puff, index) => {
-        const progress = (seconds * 0.12 + index / 4) % 1;
-        puff.position.set(progress * 16, progress * 6, height + 4 + progress * 55);
-        puff.scale.setScalar(0.45 + progress * 0.8);
-      }));
-    },
-    'energy-tower'(group, rig) {
-      add(group, cylinder(40, 44, 5, 6), materials.dark, 0, 0, 2.5);
-      add(group, cylinder(33, 36, 5, 6), materials.concrete, 0, 0, 7.5);
-      around(4, 29, (x, y, angle) => {
-        add(group, box(11, 11, 18), materials.metal, x, y, 19, angle);
-        add(group, box(12, 12, 2), rig.accent(), x, y, 29, angle);
-        add(group, gem(5), materials.crystal, x, y, 39).scale.z = 1.8;
-      }, Math.PI / 4);
-      add(group, cylinder(13, 17, 48, 8), materials.light, 0, 0, 34);
-      add(group, cylinder(16.4, 16.4, 3, 8), rig.beacon(), 0, 0, 28);
-      around(4, 14.5, (x, y, angle) =>
-        add(group, box(3, 5, 30), materials.crystal, x, y, 40, angle));
-      add(group, cylinder(17, 15, 4, 8), materials.steel, 0, 0, 60);
-      add(group, cylinder(9, 12, 8, 8), materials.metal, 0, 0, 66);
-      add(group, new THREE.TorusGeometry(16, 1.2, 6, 32), materials.crystal, 0, 0, 74);
-      add(group, gem(9), materials.crystal, 0, 0, 83).scale.z = 1.7;
-      add(group, gem(3.5), rig.beacon(), 0, 0, 102);
-    },
-    'radiation-warehouse'(group, rig) {
-      add(group, cylinder(41, 45, 5, 10), materials.dark, 0, 0, 2.5);
-      add(group, cylinder(30, 33, 6, 10), materials.concrete, 0, 0, 8);
-      add(group, cylinder(20, 23, 40, 20), materials.metal, 0, 0, 31);
-      add(group, cylinder(22.8, 23.4, 4, 20), materials.yellow, 0, 0, 19);
-      add(group, cylinder(21.4, 21.8, 4, 20), rig.beacon(), 0, 0, 34);
-      add(group, cylinder(22, 22, 5, 20), materials.steel, 0, 0, 53);
-      add(group, cylinder(16, 16, 1.5, 24), materials.yellow, 0, 0, 56.2);
-      [0, 1, 2].forEach((index) =>
-        add(group, new THREE.RingGeometry(4.5, 13, 8, 1, Math.PI / 2 - 0.52 + index * TAU / 3, 1.04), materials.black, 0, 0, 57.2));
-      add(group, new THREE.CircleGeometry(3, 16), materials.black, 0, 0, 57.3);
-      around(7, 35, (x, y) => {
-        add(group, cylinder(4.5, 4.5, 13, 10), materials.yellow, x, y, 11.5);
-        add(group, cylinder(4.8, 4.8, 2, 10), materials.black, x, y, 12);
-        add(group, cylinder(3, 3, 2, 10), materials.steel, x, y, 19);
-      }, -2.9);
-      [-1, 1].forEach((side) => {
-        add(group, cylinder(3, 3, 34, 8), materials.light, side * 27, 8, 26);
-        add(group, box(10, 4, 4), materials.steel, side * 22, 8, 43);
-        add(group, box(8, 8, 5), rig.accent(), side * 27, 8, 45);
-      });
-    },
-    'lava-furnace'(group, rig, animations) {
-      add(group, cylinder(43, 46, 5, 8), materials.dark, 0, 0, 2.5, Math.PI / 8);
-      add(group, box(52, 30, 28), materials.metal, 0, 9, 19);
-      [-1, 1].forEach((side) => {
-        add(group, box(26, 31, 4), rig.accent(), side * 14, 9, 35);
-        add(group, box(9, 26, 18), materials.concrete, side * 31, -5, 14);
-      });
-      [[-20, 16, 44], [19, 13, 58]].forEach(([x, y, height]) => {
-        add(group, cylinder(7, 9, height, 12), materials.steel, x, y, 5 + height / 2);
-        add(group, cylinder(8.5, 8.5, 4, 12), rig.beacon(), x, y, height - 5);
-        add(group, cylinder(9, 8, 5, 12), materials.black, x, y, height + 6);
-        add(group, new THREE.CircleGeometry(6, 12), materials.lava, x, y, height + 8.7);
-      });
-      add(group, box(20, 2, 15), materials.hot, 0, -6.5, 15);
-      [-7, 0, 7].forEach((x) => add(group, box(2, 2, 17), materials.black, x, -8, 15));
-      add(group, cylinder(19, 21, 7, 8), materials.black, 0, -22, 8, Math.PI / 8);
-      const lavaPool = add(group, new THREE.CircleGeometry(16, 8, Math.PI / 8), materials.lava, 0, -22, 11.8);
-      add(group, box(9, 10, 1), materials.hot, 0, -10, 12);
-      animations.push((seconds) => lavaPool.scale.setScalar(1 + Math.sin(seconds * 3) * 0.03));
-    },
-    'lava-pool'(group, rig, animations) {
-      add(group, new THREE.CircleGeometry(31, 32), materials.lava, 0, 0, 4);
-      const core = add(group, new THREE.CircleGeometry(18, 7), materials.hot, 0, 0, 4.3);
-      around(9, 20, (x, y, angle) =>
-        add(group, box(13, 1.6, 1), materials.yellow, x, y, 4.6, angle + 1.2));
-      around(16, 30, (x, y, angle, index) => {
-        const height = 9 + ((index * 5) % 7);
-        add(group, rock(7), materials.rockDark, x, y, 4, angle).scale.z = height / 9;
-        if (index % 2) {
-          const cone = new THREE.ConeGeometry(3.5, height, 5).rotateX(Math.PI / 2);
-          add(group, cone, materials.rock, x, y, height + 3);
-        }
-      });
-      addFlag(group, rig, -31, 19, 30);
-      animations.push((seconds) => core.scale.setScalar(1 + Math.sin(seconds * 2.4) * 0.08));
-    },
-  };
-
-  return {
-    build(city) {
-      if (!isVolcanoStructureType(city.type)) {
-        throw new Error(`Unsupported volcano structure type: ${city.type}.`);
-      }
-      const group = new THREE.Group();
-      const visualGroup = new THREE.Group();
-      const visualScale = city.type === 'lava-pool'
-        ? LAVA_POOL_VISUAL_SCALE
-        : MAIN_VOLCANO_STRUCTURE_VISUAL_SCALE;
-      visualGroup.scale.setScalar(visualScale);
-      group.add(visualGroup);
-      const rig = createOwnershipRig();
-      const animations: VolcanoAnimation[] = [];
-      builders[city.type](visualGroup, rig, animations);
-      const hitHeight = (city.type === 'volcano' ? 120 : city.type === 'lava-pool' ? 40 : 90)
-        * visualScale;
-      const hit = add(
-        group,
-        cylinder(
-          city.width * visualScale / 2,
-          city.width * visualScale / 2,
-          hitHeight,
-        ),
-        new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
-        0,
-        0,
-        hitHeight / 2,
-      );
-      hit.userData.cityId = city.id;
-      rig.setOwner([]);
-      const animate = (seconds: number) => animations.forEach((animation) => animation(seconds));
-      animate(0);
-
-      return {
-        group,
-        hit,
-        setOwner: rig.setOwner,
-        animate,
-        dispose: () => {
-          group.traverse((object) => {
-            if (object instanceof THREE.Mesh) object.geometry.dispose();
-          });
-          rig.dispose();
-          if (Array.isArray(hit.material)) hit.material.forEach((material) => material.dispose());
-          else hit.material.dispose();
-          group.removeFromParent();
-        },
-      };
-    },
-    dispose: () => Object.values(materials).forEach((material) => material.dispose()),
-  };
+  return { build: create, dispose };
 }

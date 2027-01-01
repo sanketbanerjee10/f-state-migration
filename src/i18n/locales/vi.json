@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "Xóa {{name}}?",
         "deleteMapConfirmDescription": "Thao tác này sẽ xóa vĩnh viễn bản đồ và mọi phân công của nó. Không thể hoàn tác.",
         "deleteMapFailed": "Không thể xóa bản đồ. Vui lòng thử lại.",
+        "deleteMapProgressLabel": "Tiến trình xóa bản đồ",
+        "deleteMapProgressSaving": "Đang lưu thay đổi của bản đồ hiện tại",
+        "deleteMapProgressReplacement": "Đang tạo bản đồ thay thế",
+        "deleteMapProgressDeleting": "Đang xóa bản đồ đã chọn",
+        "deleteMapProgressUpdating": "Đang cập nhật danh sách và lựa chọn bản đồ",
         "accountSettings": "Cài đặt tài khoản",
         "signedIn": "Đã đăng nhập",
         "changeAvatar": "Đổi ảnh đại diện",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "Thêm nhiều người chơi",
-        "description_one": "Chọn nhiều ảnh để tạo mỗi ảnh thành một người chơi. Tên lấy từ tên tệp và có thể sửa sau. Bạn có thể thêm {{count}} người nữa.",
-        "description_other": "Chọn nhiều ảnh để tạo mỗi ảnh thành một người chơi. Tên lấy từ tên tệp và có thể sửa sau. Bạn có thể thêm {{count}} người nữa.",
+        "description_one": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
+        "description_other": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
         "selectionError_one": "Chọn ảnh trong giới hạn {{count}} chỗ trống còn lại.",
         "selectionError_other": "Chọn ảnh phù hợp với {{count}} chỗ trống còn lại.",
         "dropPictures": "Thả ảnh vào đây",
         "choosePictures": "Chọn ảnh người chơi",
+        "reviewDescription": "Xem lại ảnh bên dưới và xóa những ảnh bạn không muốn thêm.",
+        "addMorePictures": "Thêm ảnh",
         "browseImages": "Nhấp để chọn hoặc kéo thả nhiều ảnh",
         "selectedPictures": "Ảnh người chơi đã chọn",
         "playerPictureAlt": "Ảnh của {{name}}",
@@ -2679,7 +2686,7 @@
       "minute25": "Phút 25"
     },
     "modeDescriptions": {
-      "minute5": "Đội trưởng Hẻm núi 1 · Tốc độ hành quân +50%",
+      "minute5": "Đội trưởng Hẻm núi 1 · Tốc độ chiếm công trình +50%",
       "minute10": "Căn cứ quân sự · Sát thương +30%",
       "minute15": "Đội trưởng Hẻm núi 2 · Điểm nhận được +50%",
       "minute20": "Lõi năng lượng · +100.000 điểm",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "Đội trưởng Hẻm núi (Boss)",
           "spawnOpenTime": "Phút 5",
-          "buffsGranted": "Tốc độ hành quân +50%"
+          "buffsGranted": "Tốc độ chiếm công trình +50%"
         },
         "canyonCaptainMinute15": {
           "name": "Đội trưởng Hẻm núi (Boss)",

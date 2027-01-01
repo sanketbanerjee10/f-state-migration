@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "删除 {{name}}？",
         "deleteMapConfirmDescription": "这会永久删除此地图及其所有分配。此操作无法撤销。",
         "deleteMapFailed": "无法删除地图，请重试。",
+        "deleteMapProgressLabel": "地图删除进度",
+        "deleteMapProgressSaving": "正在保存当前地图更改",
+        "deleteMapProgressReplacement": "正在创建替代地图",
+        "deleteMapProgressDeleting": "正在删除所选地图",
+        "deleteMapProgressUpdating": "正在更新地图列表和选择项",
         "accountSettings": "账户设置",
         "signedIn": "已登录",
         "changeAvatar": "更换头像",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "批量添加玩家",
-        "description_one": "选择多张图片，每张图片创建一名玩家。名称取自文件名，之后可编辑。还可添加 {{count}} 名玩家。",
-        "description_other": "选择多张图片，每张图片创建一名玩家。名称取自文件名，之后可编辑。还可添加 {{count}} 名玩家。",
+        "description_one": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
+        "description_other": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
         "selectionError_one": "请选择图片，剩余玩家名额为 {{count}}。",
         "selectionError_other": "请选择不超过剩余 {{count}} 个名额的图片。",
         "dropPictures": "将图片拖放到此处",
         "choosePictures": "选择玩家图片",
+        "reviewDescription": "查看下方图片，并移除不想添加的图片。",
+        "addMorePictures": "添加更多图片",
         "browseImages": "点击浏览或拖放多张图片",
         "selectedPictures": "已选玩家图片",
         "playerPictureAlt": "{{name}}的图片",
@@ -2679,7 +2686,7 @@
       "minute25": "第25分钟"
     },
     "modeDescriptions": {
-      "minute5": "峡谷队长1 · 行军速度 +50%",
+      "minute5": "峡谷队长1 · 建筑占领速度 +50%",
       "minute10": "军事基地 · 伤害 +30%",
       "minute15": "峡谷队长2 · 获得积分 +50%",
       "minute20": "能量核心 · +100,000分",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "峡谷队长（首领）",
           "spawnOpenTime": "第5分钟",
-          "buffsGranted": "行军速度+50%"
+          "buffsGranted": "建筑占领速度+50%"
         },
         "canyonCaptainMinute15": {
           "name": "峡谷队长（首领）",

@@ -100,8 +100,6 @@ export interface City {
   regionLabelOffset?: Point;
   labelPoint?: Point;
   playerImageUrl?: string;
-  playerStructureAuraSelected?: boolean;
-  playerStructureAuraUntil?: number;
 }
 
 export interface MapExport {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { City, VolcanoStructureType } from '@/lib/interactiveMapData';
 import { createVolcanoStructureFactory } from '@/lib/volcanoStructureModels';
 
@@ -10,8 +10,29 @@ const structureTypes: VolcanoStructureType[] = [
   'lava-pool',
 ];
 
+afterEach(() => vi.unstubAllGlobals());
+
 describe('Volcano structure models', () => {
   it('builds raycastable, animatable models for every volcano structure type', () => {
+    const context = {
+      fillStyle: '',
+      lineCap: '',
+      lineWidth: 0,
+      strokeStyle: '',
+      fillRect: () => {},
+      beginPath: () => {},
+      arc: () => {},
+      stroke: () => {},
+      fill: () => {},
+    };
+    vi.stubGlobal('document', {
+      createElement: () => ({
+        width: 0,
+        height: 0,
+        getContext: () => context,
+      }),
+    });
+
     const factory = createVolcanoStructureFactory();
 
     for (const [index, type] of structureTypes.entries()) {

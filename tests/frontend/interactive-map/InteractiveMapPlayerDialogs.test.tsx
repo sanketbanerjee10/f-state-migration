@@ -93,7 +93,7 @@ describe('interactive map player dialog', () => {
     expect(onDelete).toHaveBeenCalledOnce();
   });
 
-  it('previews bulk-selected players with the same picture-and-name row as the player list', () => {
+  it('shows a large image review grid and an add-more control for selected players', () => {
     vi.stubGlobal('URL', Object.assign(class extends URL {}, {
       createObjectURL: vi.fn(() => 'blob:alpha-player'),
       revokeObjectURL: vi.fn(),
@@ -108,6 +108,7 @@ describe('interactive map player dialog', () => {
           <InteractiveMapBulkPlayersDialog
             open
             busy={false}
+            progress={null}
             error={null}
             remainingSlots={10}
             onOpenChange={vi.fn()}
@@ -117,15 +118,59 @@ describe('interactive map player dialog', () => {
       );
     });
 
+    const initialDialog = document.body.querySelector('[role="dialog"]');
+    expect(initialDialog?.classList.contains('personal-map-bulk-dialog')).toBe(false);
+
     act(() => {
       document.body.querySelector('.map-player-image-dropzone')
         ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
     const dialog = document.body.querySelector('[role="dialog"]');
-    const playerImage = dialog?.querySelector('.map-player-sidebar-image');
+    expect(dialog?.classList.contains('personal-map-bulk-dialog')).toBe(true);
+    const playerImage = dialog?.querySelector('.map-player-bulk-preview');
     expect(playerImage?.getAttribute('src')).toBe('blob:alpha-player');
-    expect(playerImage?.getAttribute('alt')).toBe('Alpha Player picture');
-    expect(dialog?.querySelector('.map-alliance-name')?.textContent).toBe('Alpha Player');
+    expect(playerImage?.getAttribute('alt')).toBe('Player 1 picture');
+    expect(dialog?.querySelector('.map-player-bulk-file-name')).toBeNull();
+    expect(dialog?.textContent).not.toContain('Alpha Player');
+    expect(dialog?.querySelector('.map-player-bulk-add-more')?.textContent?.trim())
+      .toBe('Add more pictures');
+    expect(dialog?.querySelector('.personal-map-alliance-dialog__description')?.textContent)
+      .toContain('Review the images below');
+    expect(dialog?.querySelector('[aria-label="Remove Player 1"] svg')?.getAttribute('width'))
+      .toBe('12');
+
+    act(() => {
+      dialog?.querySelector('.map-player-bulk-add-more')
+        ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(dialog?.querySelectorAll('.map-player-bulk-file-card')).toHaveLength(2);
+
+    act(() => {
+      dialog?.querySelector<HTMLButtonElement>('[aria-label="Remove Player 1"]')
+        ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(dialog?.querySelectorAll('.map-player-bulk-file-card')).toHaveLength(1);
+
+    act(() => {
+      root?.render(
+        <I18nextProvider i18n={testI18n}>
+          <InteractiveMapBulkPlayersDialog
+            open
+            busy
+            progress={{ created: 2, total: 3 }}
+            error={null}
+            remainingSlots={10}
+            onOpenChange={vi.fn()}
+            onAdd={vi.fn().mockResolvedValue(undefined)}
+          />
+        </I18nextProvider>,
+      );
+    });
+    const progressBar = dialog?.querySelector('[role="progressbar"]');
+    expect(progressBar?.getAttribute('aria-valuenow')).toBe('2');
+    expect(progressBar?.getAttribute('aria-valuemax')).toBe('3');
+    expect(dialog?.querySelector('.map-player-bulk-progress-overlay')?.textContent)
+      .toContain('Adding players… 2 / 3');
   });
 });

@@ -1480,6 +1480,28 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   font-size: 14px;
 }
 
+.personal-map-bulk-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, calc(100vw - 32px));
+  height: 95vh;
+  height: 95dvh;
+  max-height: 95vh;
+  max-height: 95dvh;
+  overflow: hidden;
+}
+
+.personal-map-bulk-dialog > div:first-child,
+.personal-map-bulk-dialog > .personal-map-alliance-dialog__footer,
+.personal-map-bulk-dialog > .personal-map-form-error {
+  flex: 0 0 auto;
+}
+
+.personal-map-bulk-dialog > .map-player-image-dropzone {
+  flex: 1 1 auto;
+  min-height: 184px;
+}
+
 .personal-map-alliance-dialog[data-tour-walkthrough] {
   max-height: min(88vh, 760px);
   overflow-x: hidden;
@@ -1572,32 +1594,165 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-player-bulk-file-list {
   display: grid;
-  gap: 6px;
-  max-height: 180px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
   overflow-y: auto;
   margin: 0;
-  padding: 0;
+  padding: 2px;
   list-style: none;
 }
 
-.map-player-bulk-file-list li {
+.map-player-bulk-preview-section {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.map-player-bulk-progress-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-radius: 10px;
+  background: rgba(9, 15, 22, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.map-player-bulk-progress-content {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(420px, 100%);
+  padding: 18px;
+  border: 1px solid rgba(116, 181, 237, 0.3);
+  border-radius: 12px;
+  color: #e7eef6;
+  background: #111c27;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.map-player-bulk-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #26394d;
+}
+
+.map-player-bulk-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5ca4e5, #9bd4ff);
+  transition: width 180ms ease;
+}
+
+.map-player-bulk-review-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-width: 0;
-  padding: 5px 8px;
-  border: 1px solid rgba(116, 181, 237, 0.18);
-  border-radius: 8px;
-  color: #d3e1ef;
-  background: rgba(25, 39, 55, 0.82);
-  font-size: 12px;
+  gap: 12px;
+  color: #cbd8e5;
+  font-size: 13px;
 }
 
-.map-player-bulk-file-list li > span {
+.map-player-bulk-add-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid rgba(116, 181, 237, 0.42);
+  border-radius: 8px;
+  color: #d7eaff;
+  background: #203247;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.map-player-bulk-add-more:hover,
+.map-player-bulk-add-more.is-dragging {
+  border-color: #74b5ed;
+  background: #29425c;
+}
+
+.map-player-bulk-add-more.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.map-player-bulk-file-list li.map-player-bulk-file-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(116, 181, 237, 0.22);
+  border-radius: 10px;
+  color: #d3e1ef;
+  background: rgba(25, 39, 55, 0.82);
+}
+
+.map-player-bulk-file-info {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.map-player-bulk-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #0c141c;
+}
+
+.map-player-bulk-file-name {
+  width: 100%;
   overflow: hidden;
+  color: #d3e1ef;
+  font-size: 12px;
+  text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.map-player-bulk-file-card > .personal-map-icon-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (max-width: 480px) {
+  .map-player-bulk-file-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personal-map-bulk-dialog {
+    width: calc(100vw - 16px);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 720px) {
+  .map-player-bulk-file-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .map-player-image-preview {
@@ -1701,6 +1856,17 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .personal-map-alliance-import-dialog {
   gap: 16px;
+}
+
+.personal-map-alliance-import-dialog.is-player-import {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, calc(100vw - 32px));
+  height: 95vh;
+  height: 95dvh;
+  max-height: 95vh;
+  max-height: 95dvh;
+  overflow: hidden;
 }
 
 .personal-map-alliance-import-source {
@@ -1810,6 +1976,72 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   min-height: 50px;
 }
 
+.personal-map-alliance-import-list.is-player-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  gap: 10px;
+  padding: 8px;
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid rgba(144, 175, 207, 0.18);
+  border-radius: 7px;
+  background: rgba(18, 30, 42, 0.55);
+  text-align: center;
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-item:hover {
+  border-color: rgba(116, 181, 237, 0.45);
+  background: rgba(101, 151, 197, 0.1);
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-item:has(input:checked) {
+  border-color: rgba(116, 181, 237, 0.7);
+  background: var(--map-control-selection-background);
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-item input {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-item.is-duplicate input {
+  display: none;
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-duplicate {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  padding: 4px 6px;
+  border: 1px solid rgba(166, 194, 222, 0.3);
+  border-radius: 5px;
+  color: #e7eef6;
+  background: rgba(17, 28, 39, 0.88);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .personal-map-alliance-import-player-image,
 .personal-map-alliance-import-player-placeholder {
   width: 34px;
@@ -1831,6 +2063,16 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   background: #33465f;
 }
 
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-player-image,
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-player-placeholder {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+  flex: 0 0 auto;
+  border-radius: 5px;
+}
+
 .personal-map-alliance-import-player-name {
   min-width: 0;
   flex: 1;
@@ -1839,6 +2081,12 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.personal-map-alliance-import-list.is-player-list .personal-map-alliance-import-player-name {
+  width: 100%;
+  flex: 0 0 auto;
+  text-align: center;
 }
 
 .personal-map-alliance-import-empty,
@@ -2119,6 +2367,47 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   gap: 10px;
 }
 
+.personal-map-delete-progress {
+  display: grid;
+  gap: 12px;
+  color: #cbd6e2;
+}
+
+.personal-map-delete-progress__steps {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personal-map-delete-progress__step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8797a8;
+}
+
+.personal-map-delete-progress__step.is-active {
+  color: #fff;
+}
+
+.personal-map-delete-progress__step.is-complete {
+  color: #a7d6b3;
+}
+
+.personal-map-delete-progress__indicator {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
 .personal-map-delete-confirm .button {
   min-height: 40px;
   margin-top: 0;
@@ -2172,6 +2461,21 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   background: rgba(101, 151, 197, 0.18);
 }
 
+.map-player-bulk-file-card > .personal-map-icon-button {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(166, 194, 222, 0.35);
+  border-radius: 6px;
+  color: #fff;
+  background: rgba(17, 28, 39, 0.9);
+}
+
+.map-player-bulk-file-card > .personal-map-icon-button:hover:not(:disabled) {
+  border-color: #f08a8a;
+  color: #fff;
+  background: #963d3d;
+}
+
 .personal-map-icon-button:disabled,
 .map-alliance-add:disabled {
   cursor: not-allowed;
@@ -2208,6 +2512,14 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 .map-alliance-list:empty {
   display: none;
+}
+
+.map-player-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
 }
 
 .map-alliance-empty {
@@ -2265,6 +2577,82 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 .map-personal-alliance-row.map-player-row .map-list-row {
   padding-block: 8px;
   border-radius: 0;
+}
+
+.map-player-list .map-player-row {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(144, 175, 207, 0.18);
+  border-radius: 7px;
+  background: rgba(18, 30, 42, 0.55);
+}
+
+.map-player-list .map-player-row + .map-player-row {
+  border-top: 0;
+}
+
+.map-player-list .map-player-row.selected {
+  border-color: rgba(116, 181, 237, 0.6);
+  background: var(--map-control-selection-background);
+}
+
+.map-player-list .map-player-row .map-player-card {
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  text-align: center;
+}
+
+.map-player-list .map-player-sidebar-image,
+.map-player-list .map-player-sidebar-placeholder {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border-radius: 5px;
+}
+
+.map-player-list .map-alliance-details {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.map-player-list .map-alliance-name {
+  width: 100%;
+  text-align: center;
+}
+
+.map-player-list .map-player-edit-overlay {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 5px;
+  padding: 0;
+}
+
+.map-player-list .map-player-edit-overlay .personal-map-icon-button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(166, 194, 222, 0.35);
+  background: rgba(17, 28, 39, 0.82);
+}
+
+.map-player-list .map-player-edit-overlay .personal-map-icon-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.map-player-list .map-player-edit-overlay .personal-map-icon-button:hover:not(:disabled) {
+  border-color: rgba(209, 226, 242, 0.85);
+  color: #fff;
+  background: #172738;
+  opacity: 1;
 }
 
 .map-personal-alliance-row .map-list-row:hover,

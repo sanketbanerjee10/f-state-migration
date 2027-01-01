@@ -15,7 +15,6 @@ const C = {
   red: 0xff2a1a,
   hole: 0x4a2e1c,
   shot: 0xff9d14,
-  flash: 0xffe36a,
 };
 const { PI, sin, cos, atan } = Math;
 
@@ -205,52 +204,22 @@ export function buildCommandBase({
     box(C.grey, 8, 3, 5, 1, 6.5, 3),
   );
 
-  const barrels = [-2.6, 2.6].map((y) => {
+  [-2.6, 2.6].forEach((y) => {
     const gun = new THREE.Group();
     gun.position.set(0, y, 7);
     const barrel = add(new THREE.CylinderGeometry(1.3, 1.3, 16, 10).rotateZ(PI / 2), C.dark, -12, 0, 0);
     const muzzle = box(C.grey, 4, 3.6, 3.6, -20, 0, -1.8);
     gun.add(barrel, muzzle);
     turret.add(gun);
-    return gun;
   });
 
-  const shotCount = 8;
   const cycleDuration = 3.4;
-  const firstShotTime = 1.6;
-  const shotGap = 0.15;
-  const shotLifetime = 0.5;
-  const bullets = Array.from({ length: shotCount }, () => {
-    const bullet = box(C.shot, 3.4, 1.1, 1.1, 0, 0, 0, true);
-    bullet.visible = false;
-    turret.add(bullet);
-    return bullet;
-  });
-  const flashes = barrels.map((gun) => {
-    const flash = add(new THREE.OctahedronGeometry(2.6), C.flash, -23.5, 0, 0, true);
-    flash.visible = false;
-    gun.add(flash);
-    return flash;
-  });
   const bearing = (index: number) => -0.5 + sin(index * 2.4) * 1.9;
   ticks.push((time) => {
     const cycle = Math.floor(time / cycleDuration);
     const phase = time - cycle * cycleDuration;
     const progress = THREE.MathUtils.smoothstep(phase, 0, 1.3);
     turret.rotation.z = THREE.MathUtils.lerp(bearing(cycle - 1), bearing(cycle), progress);
-    barrels.forEach((gun) => { gun.position.x = 0; });
-    flashes.forEach((flash) => { flash.visible = false; });
-    bullets.forEach((bullet, index) => {
-      const age = phase - firstShotTime - index * shotGap;
-      const side = index % 2;
-      bullet.visible = age >= 0 && age < shotLifetime;
-      if (!bullet.visible) return;
-      bullet.position.set(-23 - age * 120, side ? 2.6 : -2.6, 7);
-      if (age < 0.07) {
-        flashes[side].visible = true;
-        barrels[side].position.x = 1.6;
-      }
-    });
   });
   return 86;
 }

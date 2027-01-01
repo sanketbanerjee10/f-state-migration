@@ -241,7 +241,10 @@ export function buildBrute(group: THREE.Group, ticks: ((t: number) => void)[], o
   inner.rotation.z = -Math.PI / 4; // cancels the layer's 45° yaw so it faces the viewer
   body.position.z = -new THREE.Box3().setFromObject(body).min.z;
   inner.add(body);
-  group.add(inner);
+  const riseGroup = new THREE.Group();
+  riseGroup.name = 'brute-rise';
+  riseGroup.add(inner);
+  group.add(riseGroup);
   ticks.push(t => { inner.scale.z = 1 + 0.01 * Math.sin(t * 2); }); // breathing
   return 92;
 }

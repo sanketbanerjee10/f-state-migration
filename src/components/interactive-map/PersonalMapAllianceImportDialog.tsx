@@ -83,6 +83,12 @@ export function PersonalMapAllianceImportDialog({
     (playerCentric ? MAX_PERSONAL_MAP_PLAYERS : MAX_PERSONAL_MAP_ALLIANCES)
       - currentAlliances.length,
   );
+  const orderedSourceAlliances = playerCentric
+    ? [
+      ...sourceAlliances.filter((alliance) => !isDuplicateAlliance(alliance, currentAlliances)),
+      ...sourceAlliances.filter((alliance) => isDuplicateAlliance(alliance, currentAlliances)),
+    ]
+    : sourceAlliances;
   const remainingSlotsRef = useRef(remainingSlots);
 
   useEffect(() => {
@@ -241,7 +247,9 @@ export function PersonalMapAllianceImportDialog({
         if (!busy) onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="personal-map-dialog personal-map-alliance-import-dialog">
+      <DialogContent
+        className={`personal-map-dialog personal-map-alliance-import-dialog${playerCentric ? ' is-player-import' : ''}`}
+      >
         <DialogHeader>
           <DialogTitle>
             {playerCentric ? t('personalMap.playerImport.title') : t('personalMap.importAlliancesTitle')}
@@ -302,7 +310,7 @@ export function PersonalMapAllianceImportDialog({
           </p>
         )}
         <fieldset
-          className={`personal-map-alliance-import-list${sourceAlliances.length > 0 && sourceAlliances.length < 5 ? ' has-fewer-than-five' : ''}`}
+          className={`personal-map-alliance-import-list${playerCentric ? ' is-player-list' : ''}${sourceAlliances.length > 0 && sourceAlliances.length < 5 ? ' has-fewer-than-five' : ''}`}
           disabled={busy || loading}
           aria-label={playerCentric
             ? t('personalMap.playerImport.listLabel')
@@ -352,7 +360,7 @@ export function PersonalMapAllianceImportDialog({
               )}
             </div>
           ) : (
-            sourceAlliances.map((alliance) => {
+            orderedSourceAlliances.map((alliance) => {
               const checked = selectedAllianceIds.includes(alliance.id);
               const duplicate = isDuplicateAlliance(alliance, currentAlliances);
               const atCapacity = selectedAllianceIds.length >= remainingSlots;

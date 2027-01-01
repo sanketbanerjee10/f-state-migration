@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getBossGroundTransitionProgress,
+} from '@/lib/canyonStructureLayer';
+import {
   getCanyonBossEventMode,
   isEnergyStationActive,
   isCanyonStructureVisible,
@@ -7,6 +10,18 @@ import {
 } from '@/lib/canyonStructureVisibility';
 
 describe('Canyon Clash structure visibility', () => {
+  it('animates the boss up from and back into the ground, including a reversed transition', () => {
+    const rising = { from: 0, to: 1, startedAt: 1000 };
+    expect(getBossGroundTransitionProgress(rising, 1000)).toBe(0);
+    expect(getBossGroundTransitionProgress(rising, 1450)).toBeCloseTo(0.5);
+    expect(getBossGroundTransitionProgress(rising, 1900)).toBe(1);
+
+    const sinking = { from: 0.5, to: 0, startedAt: 2000 };
+    expect(getBossGroundTransitionProgress(sinking, 2000)).toBe(0.5);
+    expect(getBossGroundTransitionProgress(sinking, 2450)).toBeCloseTo(0.25);
+    expect(getBossGroundTransitionProgress(sinking, 2900)).toBe(0);
+  });
+
   it('shows the boss only for Minutes 5, 15, and 25', () => {
     for (const mode of ['Minute 5', 'Minute 15', 'Minute 25']) {
       expect(isCanyonStructureVisible('mutant-brute', mode)).toBe(true);

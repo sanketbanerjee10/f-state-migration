@@ -4,7 +4,10 @@ import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
+import {
+  PersonalMapPageHeader,
+  type PersonalMapDeleteProgressStep,
+} from '@/components/interactive-map/PersonalMapPageHeader';
 import { createDefaultGamePlayerAvatar } from '@/lib/gamePlayerAvatar';
 
 (globalThis as typeof globalThis & { React?: typeof React }).React = React;
@@ -369,6 +372,54 @@ describe('personal map page header save button', () => {
       await Promise.resolve();
     });
     expect(onDeleteMap).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the delete dialog open and locked while showing deletion progress', async () => {
+    let finishDelete: (() => void) | undefined;
+    const onDeleteMap = vi.fn((onProgress: (step: PersonalMapDeleteProgressStep) => void) =>
+      new Promise<void>((resolve) => {
+        finishDelete = resolve;
+        onProgress('deleting');
+      }));
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          mapName="Canyon Clash"
+          onDeleteMap={onDeleteMap}
+          saveAction={null}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+        />,
+      );
+    });
+
+    act(() => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="delete-map"]')?.click();
+    });
+    await act(async () => {
+      document.body.querySelector<HTMLButtonElement>('[data-testid="confirm-delete-map"]')?.click();
+      await Promise.resolve();
+    });
+
+    const dialog = document.body.querySelector('[role="alertdialog"]');
+    expect(dialog?.querySelector('[data-testid="delete-map-progress"]')?.textContent)
+      .toContain('personalMap.deleteMapProgressSaving');
+    expect(dialog?.textContent).toContain('personalMap.deleteMapProgressReplacement');
+    expect(dialog?.textContent).toContain('personalMap.deleteMapProgressDeleting');
+    expect(dialog?.textContent).toContain('personalMap.deleteMapProgressUpdating');
+    expect(dialog?.querySelector<HTMLButtonElement>('.personal-map-delete-confirm__footer .button-secondary')
+      ?.disabled).toBe(true);
+
+    await act(async () => {
+      finishDelete?.();
+      await Promise.resolve();
+    });
+    expect(document.body.querySelector('[role="alertdialog"]')).toBeNull();
   });
 
   it('switches the map title to an input with confirm and cancel actions while editing', () => {

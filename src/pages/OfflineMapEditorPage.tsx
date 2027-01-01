@@ -7,7 +7,10 @@ import {
   type PersonalMapTutorialBridge,
   type PersonalMapToolbarSaveAction,
 } from '@/components/interactive-map/InteractiveMapEditor';
-import { PersonalMapPageHeader } from '@/components/interactive-map/PersonalMapPageHeader';
+import {
+  PersonalMapPageHeader,
+  type PersonalMapDeleteProgressStep,
+} from '@/components/interactive-map/PersonalMapPageHeader';
 import type {
   PersonalMapAllianceInput,
   PersonalMapAlliance,
@@ -714,60 +717,73 @@ export function OfflineMapEditorPage({
     saveMapCollection,
   ]);
 
-  const handleDeleteMap = useCallback(async () => {
-    try {
-      await saveLocalDraft();
-      const current = collectionRef.current;
-      const deletedMapId = current.selectedMapId;
-      const deletedMapIndex = current.maps.findIndex(({ id }) => id === current.selectedMapId);
-      if (deletedMapIndex < 0) throw new Error('The selected offline map no longer exists.');
+  const handleDeleteMap = useCallback(async (
+    onProgress: (step: PersonalMapDeleteProgressStep) => void,
+  ) => {
+    onProgress('saving');
+    await saveLocalDraft();
+    const current = collectionRef.current;
+    const deletedMapId = current.selectedMapId;
+    const deletedMapIndex = current.maps.findIndex(({ id }) => id === deletedMapId);
+    if (deletedMapIndex < 0) throw new Error('The selected offline map no longer exists.');
 
-      const deletedMap = current.maps[deletedMapIndex].map;
-      const remainingMaps = current.maps.filter(({ id }) => id !== current.selectedMapId);
-      const collection: LocalPersonalMapCollection = remainingMaps.length > 0
-        ? {
-          selectedMapId: remainingMaps[Math.min(deletedMapIndex, remainingMaps.length - 1)].id,
-          maps: remainingMaps,
-        }
-        : {
-          selectedMapId: 'default',
-          maps: [{
-            id: 'default',
-            map: {
-              ...ensurePresetModes(
-                createInitialMapState(mapDefinition, mapName),
-                presetModes,
-              ),
-              alliances: mapRef.current.alliances,
-            },
-          }],
-        };
-
-      await saveMapCollection(collection);
-      if (playerCentric) {
-        const remainingPlayerIds = new Set(
-          remainingMaps.flatMap(({ map }) => map.alliances.map(({ id }) => id)),
-        );
-        const orphanedPlayerIds = [...new Set(deletedMap.alliances.map(({ id }) => id))]
-          .filter((id) => !remainingPlayerIds.has(id));
-        await deletePlayerImages(orphanedPlayerIds);
-      }
-        await onMapCollectionChange?.(collection, 'delete', deletedMapId);
-      const nextSelectedMap = collection.maps.find(({ id }) => id === collection.selectedMapId);
-      if (!nextSelectedMap) throw new Error('The offline map collection has no selected map.');
-      collectionRef.current = collection;
-      mapRef.current = nextSelectedMap.map;
-      setStoredState({ collection, error: null });
-      setLocalDraftDirty(false);
-    } catch (error) {
-      reportMapActionError(error, 'Unable to delete the offline map.');
+    if (current.maps.length === 1) {
+      onProgress('creatingReplacement');
+      const replacementMap = {
+        ...ensurePresetModes(
+          createInitialMapState(mapDefinition, mapName),
+          presetModes,
+        ),
+        alliances: playerCentric ? [] : mapRef.current.alliances,
+      };
+      const replacementEntry = { id: createOfflineMapId(), map: replacementMap };
+      const collectionWithReplacement: LocalPersonalMapCollection = {
+        selectedMapId: current.selectedMapId,
+        maps: [...current.maps, replacementEntry],
+      };
+      await saveMapCollection(collectionWithReplacement);
+      collectionRef.current = collectionWithReplacement;
+      setStoredState({ collection: collectionWithReplacement, error: null });
+      await onMapCollectionChange?.(collectionWithReplacement, 'create');
     }
+
+    onProgress('deleting');
+    const collectionBeforeDelete = collectionRef.current;
+    const deletedMap = collectionBeforeDelete.maps.find(({ id }) => id === deletedMapId)?.map;
+    if (!deletedMap) throw new Error('The selected offline map no longer exists.');
+    const remainingMaps = collectionBeforeDelete.maps.filter(({ id }) => id !== deletedMapId);
+    if (remainingMaps.length === 0) {
+      throw new Error('A replacement map must exist before deleting the last offline map.');
+    }
+    const nextSelectedMap = remainingMaps[
+      Math.min(deletedMapIndex, remainingMaps.length - 1)
+    ];
+    const collection: LocalPersonalMapCollection = {
+      selectedMapId: nextSelectedMap.id,
+      maps: remainingMaps,
+    };
+
+    await saveMapCollection(collection);
+    if (playerCentric) {
+      const remainingPlayerIds = new Set(
+        remainingMaps.flatMap(({ map }) => map.alliances.map(({ id }) => id)),
+      );
+      const orphanedPlayerIds = [...new Set(deletedMap.alliances.map(({ id }) => id))]
+        .filter((id) => !remainingPlayerIds.has(id));
+      await deletePlayerImages(orphanedPlayerIds);
+    }
+    onProgress('updating');
+    await onMapCollectionChange?.(collection, 'delete', deletedMapId);
+    collectionRef.current = collection;
+    mapRef.current = nextSelectedMap.map;
+    setStoredState({ collection, error: null });
+    setLocalDraftDirty(false);
   }, [
     mapDefinition,
     mapName,
     onMapCollectionChange,
+    playerCentric,
     presetModes,
-    reportMapActionError,
     saveLocalDraft,
     saveMapCollection,
   ]);

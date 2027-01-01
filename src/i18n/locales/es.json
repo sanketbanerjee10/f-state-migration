@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "¿Eliminar {{name}}?",
         "deleteMapConfirmDescription": "Esta acción eliminará permanentemente este mapa y todas sus asignaciones. No se puede deshacer.",
         "deleteMapFailed": "No se pudo eliminar el mapa. Inténtalo de nuevo.",
+        "deleteMapProgressLabel": "Progreso de eliminación del mapa",
+        "deleteMapProgressSaving": "Guardando los cambios del mapa actual",
+        "deleteMapProgressReplacement": "Creando un mapa de reemplazo",
+        "deleteMapProgressDeleting": "Eliminando el mapa seleccionado",
+        "deleteMapProgressUpdating": "Actualizando la lista y la selección de mapas",
         "accountSettings": "Configuración de la cuenta",
         "signedIn": "Sesión iniciada",
         "changeAvatar": "Cambiar avatar",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "Añadir varios jugadores",
-        "description_one": "Elige varias imágenes para crear un jugador por cada una. Los nombres se obtienen de los archivos y puedes editarlos después. Puedes añadir {{count}} jugador más.",
-        "description_other": "Elige varias imágenes para crear un jugador por cada una. Los nombres se obtienen de los archivos y puedes editarlos después. Puedes añadir {{count}} jugadores más.",
+        "description_one": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugador más.",
+        "description_other": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugadores más.",
         "selectionError_one": "Elige imágenes para la {{count}} plaza de jugador disponible.",
         "selectionError_other": "Elige imágenes para las {{count}} plazas de jugador disponibles.",
         "dropPictures": "Suelta las imágenes aquí",
         "choosePictures": "Elegir imágenes de jugadores",
+        "reviewDescription": "Revisa las imágenes y elimina las que no quieras añadir.",
+        "addMorePictures": "Añadir más imágenes",
         "browseImages": "Haz clic para buscar o arrastra varias imágenes",
         "selectedPictures": "Imágenes de jugadores seleccionadas",
         "playerPictureAlt": "Imagen de {{name}}",
@@ -2679,7 +2686,7 @@
       "minute25": "Minuto 25"
     },
     "modeDescriptions": {
-      "minute5": "Capitán del cañón 1 · +50 % velocidad de marcha",
+      "minute5": "Capitán del cañón 1 · +50 % velocidad de captura de edificios",
       "minute10": "Base militar · +30 % de daño",
       "minute15": "Capitán del cañón 2 · +50 % puntos obtenidos",
       "minute20": "Núcleo de energía · +100 000 puntos",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "Capitán del cañón (jefe)",
           "spawnOpenTime": "Minuto 5",
-          "buffsGranted": "Velocidad de marcha +50%"
+          "buffsGranted": "Velocidad de captura de edificios +50%"
         },
         "canyonCaptainMinute15": {
           "name": "Capitán del cañón (jefe)",

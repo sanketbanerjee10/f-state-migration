@@ -142,6 +142,57 @@ describe('personal map alliance import dialog', () => {
     expect(dialog?.querySelectorAll('.personal-map-alliance-import-item')).toHaveLength(1);
   });
 
+  it('shows players already in the map after importable players', async () => {
+    const alreadyInMap: PersonalMapAlliance = {
+      id: 'source-player-existing',
+      tag: 'PLY1',
+      name: 'Already In Map',
+      color: '#123456',
+    };
+    const importablePlayer: PersonalMapAlliance = {
+      id: 'source-player-new',
+      tag: 'PLY2',
+      name: 'New Player',
+      color: '#654321',
+    };
+    const loadMapAlliances = vi.fn().mockResolvedValue([alreadyInMap, importablePlayer]);
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <PersonalMapAllianceImportDialog
+          open
+          onOpenChange={vi.fn()}
+          personalMaps={[{
+            id: 'source-map',
+            mapName: 'Source map',
+            createdAt: '2026-12-14T00:00:00.000Z',
+            updatedAt: '2026-12-14T00:00:00.000Z',
+            shareSlug: null,
+          }]}
+          currentMapId="current-map"
+          currentAlliances={[{
+            id: 'current-player',
+            tag: 'PLY1',
+            name: 'Already In Map',
+            color: '#123456',
+          }]}
+          playerCentric
+          loadMapAlliances={loadMapAlliances}
+          onImportAlliance={vi.fn().mockResolvedValue(undefined)}
+        />,
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const playerNames = [
+      ...document.body.querySelectorAll('.personal-map-alliance-import-player-name'),
+    ].map((name) => name.textContent);
+    expect(playerNames).toEqual(['New Player', 'Already In Map']);
+  });
+
   it('shows a loading state and reuses loaded source alliances from cache', async () => {
     let resolveMap: ((map: PersonalMapData) => void) | undefined;
     const mapRequest = new Promise<PersonalMapData>((resolve) => {
@@ -303,11 +354,20 @@ describe('personal map alliance import dialog', () => {
 
     const dialog = document.body.querySelector('[role="dialog"]');
     expect(dialog?.textContent).toContain('Import players');
+    expect(dialog?.classList.contains('is-player-import')).toBe(true);
     expect(loadMapAlliances).toHaveBeenCalledWith('source-map');
     expect(getPersonalMap).not.toHaveBeenCalled();
     expect(dialog?.querySelector('.personal-map-alliance-import-color')).toBeNull();
-    expect(dialog?.querySelector('.personal-map-alliance-import-player-placeholder svg')).not.toBeNull();
-    expect(dialog?.querySelector('.personal-map-alliance-import-player-name')?.textContent).toBe('Player One');
+    const playerList = dialog?.querySelector('.personal-map-alliance-import-list');
+    expect(playerList?.classList.contains('is-player-list')).toBe(true);
+    const playerCard = playerList?.querySelector('.personal-map-alliance-import-item');
+    expect(playerCard?.querySelector('.personal-map-alliance-import-player-placeholder svg'))
+      .not.toBeNull();
+    expect(playerCard?.lastElementChild?.classList.contains('personal-map-alliance-import-player-name'))
+      .toBe(true);
+    expect(playerCard?.querySelector('.personal-map-alliance-import-player-name')?.textContent)
+      .toBe('Player One');
+    expect(playerCard?.querySelector('input[type="checkbox"]')).not.toBeNull();
     expect(dialog?.querySelector('.personal-map-alliance-import-item')?.textContent).not.toContain('P001');
     expect(readPlayerImage).toHaveBeenCalledWith('source-player-1');
 

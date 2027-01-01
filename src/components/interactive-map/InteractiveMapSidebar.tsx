@@ -313,7 +313,7 @@ export function InteractiveMapSidebar({
               </div>
             )}
           </h3>
-          <div className="map-alliance-list">
+          <div className={`map-alliance-list${playerCentric ? ' map-player-list' : ''}`}>
             {alliances.map((alliance) => (
               <div
                 className={`map-personal-alliance-row${playerCentric ? ' map-player-row' : ''}${viewingAllianceTag === alliance.tag ? ' selected' : ''}`}
@@ -321,7 +321,7 @@ export function InteractiveMapSidebar({
               >
                 <button
                   type="button"
-                  className="map-list-row map-alliance-row"
+                  className={`map-list-row map-alliance-row${playerCentric ? ' map-player-card' : ''}`}
                   aria-label={alliance.name}
                   aria-pressed={viewingAllianceTag === alliance.tag}
                   onClick={() => onSelectAlliance(alliance.tag)}
@@ -341,10 +341,12 @@ export function InteractiveMapSidebar({
                   ) : (
                     <span className="map-color-dot" style={{ background: alliance.color }} />
                   )}
-                  <span className="map-alliance-details">
-                    {!isPersonalMap && <span className="map-alliance-tag">{alliance.tag}</span>}
-                    <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
-                  </span>
+                  {(!playerCentric || alliance.name.trim()) && (
+                    <span className="map-alliance-details">
+                      {!isPersonalMap && <span className="map-alliance-tag">{alliance.tag}</span>}
+                      <span className="map-alliance-name" title={alliance.name}>{alliance.name}</span>
+                    </span>
+                  )}
                   {!playerCentric && (
                     <span className="map-region-count">
                       {allianceRegionCounts.get(alliance.tag) ?? 0}
@@ -352,7 +354,7 @@ export function InteractiveMapSidebar({
                   )}
                 </button>
                 {isPersonalMap && (
-                  <div className="map-alliance-row-actions">
+                  <div className={`map-alliance-row-actions${playerCentric ? ' map-player-edit-overlay' : ''}`}>
                     <button
                       type="button"
                       className="personal-map-icon-button"

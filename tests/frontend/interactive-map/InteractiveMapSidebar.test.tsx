@@ -564,10 +564,13 @@ describe('interactive map sidebar map controls', () => {
       root?.render(<InteractiveMapSidebar {...sharedProps} playerCentric />);
     });
     expect(container.querySelector('.map-region-count')).toBeNull();
+    expect(container.querySelector('.map-alliance-list')?.classList.contains('map-player-list'))
+      .toBe(true);
     expect(container.querySelector('.map-personal-alliance-row')?.classList.contains('map-player-row'))
       .toBe(true);
     expect(container.querySelector('.map-player-sidebar-placeholder svg')).not.toBeNull();
-    expect(container.querySelector('[data-tour="alliance-edit"]')).not.toBeNull();
+    expect(container.querySelector('.map-player-edit-overlay [data-tour="alliance-edit"]'))
+      .not.toBeNull();
 
     act(() => {
       root?.render(
@@ -580,6 +583,22 @@ describe('interactive map sidebar map controls', () => {
     });
     expect(container.querySelector<HTMLImageElement>('.map-player-sidebar-image')?.src)
       .toBe('blob:player-image');
+    const playerCard = container.querySelector('.map-player-card');
+    expect(playerCard?.firstElementChild?.classList.contains('map-player-sidebar-image'))
+      .toBe(true);
+    expect(playerCard?.lastElementChild?.textContent).toBe('Player One');
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          {...sharedProps}
+          alliances={[{ ...sharedProps.alliances[0], name: '' }]}
+          playerCentric
+        />,
+      );
+    });
+    expect(container.querySelector('.map-player-sidebar-placeholder')).not.toBeNull();
+    expect(container.querySelector('.map-player-card .map-alliance-details')).toBeNull();
 
     act(() => {
       root?.render(<InteractiveMapSidebar {...sharedProps} />);

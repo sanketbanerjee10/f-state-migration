@@ -331,10 +331,12 @@ function PersonalMapPageContent() {
     return savedMode;
   }, [commitLocalMap]);
   const addLocalAlliance = useCallback(async (alliance: PersonalMapAllianceInput) => {
+    const id = createLocalAllianceId();
     commitLocalMap((current) => ({
       ...current,
-      alliances: [...current.alliances, { ...alliance, id: createLocalAllianceId() }],
+      alliances: [...current.alliances, { ...alliance, id }],
     }));
+    return id;
   }, [commitLocalMap]);
   const updateLocalAlliance = useCallback(async (id: string, alliance: PersonalMapAllianceInput) => {
     commitLocalMap((current) => ({
@@ -485,11 +487,15 @@ function PersonalMapPageContent() {
 
   const addAlliance = useCallback(async (alliance: PersonalMapAllianceInput) => {
     if (localOnly) {
-      await addLocalAlliance(alliance);
-      return;
+      return addLocalAlliance(alliance);
     }
     if (!accountMap?.id) throw new Error(t('personalMap.mapNotSelected'));
-    updateMapCache(await addPersonalMapAlliance(accountMap.id, alliance));
+    const updatedMap = await addPersonalMapAlliance(accountMap.id, alliance);
+    updateMapCache(updatedMap);
+    const createdAlliance = updatedMap.alliances.find((item) =>
+      item.tag.toUpperCase() === alliance.tag.toUpperCase());
+    if (!createdAlliance) throw new Error('The saved map does not include the new player.');
+    return createdAlliance.id;
   }, [accountMap, addLocalAlliance, localOnly, t, updateMapCache]);
   const editAlliance = useCallback(async (id: string, alliance: PersonalMapAllianceInput) => {
     if (localOnly) {

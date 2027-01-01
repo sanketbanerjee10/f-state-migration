@@ -84,6 +84,11 @@
         "deleteMapConfirmTitle": "Delete {{name}}?",
         "deleteMapConfirmDescription": "This will permanently delete this map and all of its assignments. This action cannot be undone.",
         "deleteMapFailed": "The map could not be deleted. Please try again.",
+        "deleteMapProgressLabel": "Map deletion progress",
+        "deleteMapProgressSaving": "Saving current map changes",
+        "deleteMapProgressReplacement": "Creating a replacement map",
+        "deleteMapProgressDeleting": "Deleting the selected map",
+        "deleteMapProgressUpdating": "Refreshing the map list and selection",
         "accountSettings": "Account settings",
         "signedIn": "Signed in",
         "changeAvatar": "Change avatar",
@@ -159,12 +164,14 @@
         },
         "bulkPlayersDialog": {
             "title": "Bulk add players",
-            "description_one": "Choose multiple pictures to create one player for each. Names come from the file names and can be edited later. You can add {{count}} more player.",
-            "description_other": "Choose multiple pictures to create one player for each. Names come from the file names and can be edited later. You can add {{count}} more players.",
+            "description_one": "Upload multiple photos to auto-create players. Player names can be edited later. You can add {{count}} more player.",
+            "description_other": "Upload multiple photos to auto-create players. Player names can be edited later. You can add {{count}} more players.",
             "selectionError_one": "Choose image files within the {{count}} remaining player slot.",
             "selectionError_other": "Choose image files within the {{count}} remaining player slots.",
             "dropPictures": "Drop pictures here",
             "choosePictures": "Choose player pictures",
+            "reviewDescription": "Review the images below and remove any you don't want to add.",
+            "addMorePictures": "Add more pictures",
             "browseImages": "Click to browse or drag and drop multiple images",
             "selectedPictures": "Selected player pictures",
             "playerPictureAlt": "{{name}} picture",
@@ -2647,7 +2654,7 @@
             "minute25": "Minute 25"
         },
         "modeDescriptions": {
-            "minute5": "Canyon Captain 1 · +50% march speed",
+            "minute5": "Canyon Captain 1 · +50% building capture speed",
             "minute10": "Military Base · +30% damage",
             "minute15": "Canyon Captain 2 · +50% points earned",
             "minute20": "Power Core · +100,000 points",
@@ -2690,7 +2697,7 @@
                 "canyonCaptainMinute5": {
                     "name": "Canyon Captain (Boss)",
                     "spawnOpenTime": "Minute 5",
-                    "buffsGranted": "+50% March Speed"
+                    "buffsGranted": "+50% Building Capture Speed"
                 },
                 "canyonCaptainMinute15": {
                     "name": "Canyon Captain (Boss)",

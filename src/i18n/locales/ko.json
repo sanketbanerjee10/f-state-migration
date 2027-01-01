@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "{{name}}을(를) 삭제할까요?",
         "deleteMapConfirmDescription": "이 맵과 모든 지역 배정을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
         "deleteMapFailed": "맵을 삭제하지 못했습니다. 다시 시도해 주세요.",
+        "deleteMapProgressLabel": "맵 삭제 진행 상황",
+        "deleteMapProgressSaving": "현재 맵 변경 사항 저장 중",
+        "deleteMapProgressReplacement": "대체 맵 생성 중",
+        "deleteMapProgressDeleting": "선택한 맵 삭제 중",
+        "deleteMapProgressUpdating": "맵 목록 및 선택 항목 업데이트 중",
         "accountSettings": "계정 설정",
         "signedIn": "로그인됨",
         "changeAvatar": "아바타 변경",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "플레이어 일괄 추가",
-        "description_one": "사진을 여러 장 선택하면 사진마다 플레이어가 생성됩니다. 이름은 파일명으로 지정되며 나중에 수정할 수 있습니다. {{count}}명 더 추가할 수 있습니다.",
-        "description_other": "사진을 여러 장 선택하면 사진마다 플레이어가 생성됩니다. 이름은 파일명으로 지정되며 나중에 수정할 수 있습니다. {{count}}명 더 추가할 수 있습니다.",
+        "description_one": "사진을 여러 장 업로드하면 플레이어가 자동으로 생성됩니다. 플레이어 이름은 나중에 수정할 수 있습니다. {{count}}명을 더 추가할 수 있습니다.",
+        "description_other": "사진을 여러 장 업로드하면 플레이어가 자동으로 생성됩니다. 플레이어 이름은 나중에 수정할 수 있습니다. {{count}}명을 더 추가할 수 있습니다.",
         "selectionError_one": "남은 플레이어 슬롯 {{count}}개에 맞는 사진 파일을 선택하세요.",
         "selectionError_other": "남은 플레이어 슬롯 {{count}}개에 맞는 사진 파일을 선택하세요.",
         "dropPictures": "여기에 사진을 놓으세요",
         "choosePictures": "플레이어 사진 선택",
+        "reviewDescription": "아래 사진을 확인하고 추가하지 않을 사진은 삭제하세요.",
+        "addMorePictures": "사진 더 추가",
         "browseImages": "클릭하여 찾거나 여러 이미지를 끌어다 놓으세요",
         "selectedPictures": "선택한 플레이어 사진",
         "playerPictureAlt": "{{name}} 사진",
@@ -2679,7 +2686,7 @@
       "minute25": "25분"
     },
     "modeDescriptions": {
-      "minute5": "캐니언 대장 1 · 행군 속도 +50%",
+      "minute5": "캐니언 대장 1 · 건물 점령 속도 +50%",
       "minute10": "군사 기지 · 피해 +30%",
       "minute15": "캐니언 대장 2 · 획득 점수 +50%",
       "minute20": "파워 코어 · +100,000점",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "캐니언 대장 (보스)",
           "spawnOpenTime": "5분",
-          "buffsGranted": "행군 속도 +50%"
+          "buffsGranted": "건물 점령 속도 +50%"
         },
         "canyonCaptainMinute15": {
           "name": "캐니언 대장 (보스)",

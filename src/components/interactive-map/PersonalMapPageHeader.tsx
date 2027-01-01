@@ -52,6 +52,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Progress } from '@/components/ui/progress';
 import { MapModePlaybackButton } from './MapModePlaybackButton';
 import {
   getGamePlayerAvatarBackground,
@@ -69,6 +70,12 @@ import type {
   PersonalMapAccountSurface,
 } from './PersonalMapAccountSettingsDialog';
 
+export type PersonalMapDeleteProgressStep =
+  | 'saving'
+  | 'creatingReplacement'
+  | 'deleting'
+  | 'updating';
+
 interface PersonalMapPageHeaderProps {
   backHref?: string;
   username?: string;
@@ -79,7 +86,9 @@ interface PersonalMapPageHeaderProps {
   mapsLoading?: boolean;
   onMapChange?: (mapId: string) => void;
   onCreateMap?: () => void;
-  onDeleteMap?: () => Promise<void>;
+  onDeleteMap?: (
+    onProgress: (step: PersonalMapDeleteProgressStep) => void,
+  ) => Promise<void>;
   isRenamingMap?: boolean;
   renameMapValue?: string;
   renameMapBusy?: boolean;
@@ -164,6 +173,8 @@ export function PersonalMapPageHeader({
   const [resetAssignmentsOpen, setResetAssignmentsOpen] = useState(false);
   const [deleteMapOpen, setDeleteMapOpen] = useState(false);
   const [isDeletingMap, setIsDeletingMap] = useState(false);
+  const [deleteMapStep, setDeleteMapStep] = useState<PersonalMapDeleteProgressStep | null>(null);
+  const [deleteMapNeedsReplacement, setDeleteMapNeedsReplacement] = useState(false);
   const [mapFileActionsOpen, setMapFileActionsOpen] = useState(false);
   const mapImportInputRef = useRef<HTMLInputElement | null>(null);
   const saveActionLabel = saveAction?.state === 'saving'
@@ -183,16 +194,37 @@ export function PersonalMapPageHeader({
   const confirmDeleteMap = async () => {
     if (!onDeleteMap) return;
     setIsDeletingMap(true);
+    setDeleteMapStep('saving');
+    setDeleteMapNeedsReplacement(maps.length <= 1);
     try {
-      await onDeleteMap();
+      await onDeleteMap(setDeleteMapStep);
       setDeleteMapOpen(false);
     } catch (error) {
       console.error('Unable to delete the offline map.', error);
       toast.error(t('personalMap.deleteMapFailed'));
     } finally {
       setIsDeletingMap(false);
+      setDeleteMapStep(null);
     }
   };
+  const deleteMapSteps: {
+    id: PersonalMapDeleteProgressStep;
+    label: string;
+  }[] = [
+    { id: 'saving', label: t('personalMap.deleteMapProgressSaving') },
+    ...(deleteMapNeedsReplacement
+      ? [{
+        id: 'creatingReplacement' as const,
+        label: t('personalMap.deleteMapProgressReplacement'),
+      }]
+      : []),
+    { id: 'deleting', label: t('personalMap.deleteMapProgressDeleting') },
+    { id: 'updating', label: t('personalMap.deleteMapProgressUpdating') },
+  ];
+  const activeDeleteMapStepIndex = deleteMapSteps.findIndex(({ id }) => id === deleteMapStep);
+  const deleteMapProgress = activeDeleteMapStepIndex < 0
+    ? 0
+    : ((activeDeleteMapStepIndex + 1) / deleteMapSteps.length) * 100;
 
   return (
     <header className="interactive-map-header">
@@ -585,6 +617,45 @@ export function PersonalMapPageHeader({
                 {t('personalMap.deleteMapConfirmDescription')}
               </AlertDialogDescription>
             </AlertDialogHeader>
+            {isDeletingMap && (
+              <div
+                className="personal-map-delete-progress"
+                role="status"
+                aria-live="polite"
+                data-testid="delete-map-progress"
+              >
+                <Progress
+                  aria-label={t('personalMap.deleteMapProgressLabel')}
+                  value={deleteMapProgress}
+                />
+                <ol className="personal-map-delete-progress__steps">
+                  {deleteMapSteps.map(({ id, label }, index) => {
+                    const isComplete = index < activeDeleteMapStepIndex;
+                    const isActive = id === deleteMapStep;
+                    return (
+                      <li
+                        key={id}
+                        className={isActive
+                          ? 'personal-map-delete-progress__step is-active'
+                          : isComplete
+                            ? 'personal-map-delete-progress__step is-complete'
+                            : 'personal-map-delete-progress__step'}
+                        aria-current={isActive ? 'step' : undefined}
+                      >
+                        <span className="personal-map-delete-progress__indicator" aria-hidden="true">
+                          {isComplete
+                            ? <Check size={14} />
+                            : isActive
+                              ? <LoaderCircle size={14} className="spin" />
+                              : index + 1}
+                        </span>
+                        <span>{label}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
             <AlertDialogFooter className="personal-map-delete-confirm__footer">
               <AlertDialogCancel className="button button-secondary" disabled={isDeletingMap}>
                 {t('common.actions.cancel')}

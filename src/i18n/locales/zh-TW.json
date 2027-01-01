@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "刪除 {{name}}？",
         "deleteMapConfirmDescription": "這會永久刪除此地圖及其所有分配。此操作無法復原。",
         "deleteMapFailed": "無法刪除地圖，請再試一次。",
+        "deleteMapProgressLabel": "地圖刪除進度",
+        "deleteMapProgressSaving": "正在儲存目前地圖的變更",
+        "deleteMapProgressReplacement": "正在建立替代地圖",
+        "deleteMapProgressDeleting": "正在刪除所選地圖",
+        "deleteMapProgressUpdating": "正在更新地圖清單與選取項目",
         "accountSettings": "帳戶設定",
         "signedIn": "已登入",
         "changeAvatar": "更換頭像",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "批次新增玩家",
-        "description_one": "選取多張圖片，每張圖片會建立一位玩家。名稱取自檔名，之後可編輯。還可新增 {{count}} 位玩家。",
-        "description_other": "選取多張圖片，每張圖片會建立一位玩家。名稱取自檔名，之後可編輯。還可新增 {{count}} 位玩家。",
+        "description_one": "上傳多張照片即可自動建立玩家。之後可以編輯玩家名稱。還可新增 {{count}} 位玩家。",
+        "description_other": "上傳多張照片即可自動建立玩家。之後可以編輯玩家名稱。還可新增 {{count}} 位玩家。",
         "selectionError_one": "請選取圖片，剩餘玩家名額為 {{count}}。",
         "selectionError_other": "請選取不超過剩餘 {{count}} 個名額的圖片。",
         "dropPictures": "將圖片拖放至此處",
         "choosePictures": "選取玩家圖片",
+        "reviewDescription": "查看下方圖片，並移除不想新增的圖片。",
+        "addMorePictures": "新增更多圖片",
         "browseImages": "點擊瀏覽或拖放多張圖片",
         "selectedPictures": "已選取的玩家圖片",
         "playerPictureAlt": "{{name}}的圖片",
@@ -2679,7 +2686,7 @@
       "minute25": "第 25 分鐘"
     },
     "modeDescriptions": {
-      "minute5": "峽谷隊長 1 · 行軍速度 +50%",
+      "minute5": "峽谷隊長 1 · 建築佔領速度 +50%",
       "minute10": "軍事基地 · 傷害 +30%",
       "minute15": "峽谷隊長 2 · 獲得積分 +50%",
       "minute20": "能量核心 · +100,000 分",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "峽谷隊長（首領）",
           "spawnOpenTime": "第5分鐘",
-          "buffsGranted": "行軍速度+50%"
+          "buffsGranted": "建築佔領速度+50%"
         },
         "canyonCaptainMinute15": {
           "name": "峽谷隊長（首領）",

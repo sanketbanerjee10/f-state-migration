@@ -24,6 +24,7 @@ export interface CanyonStructureModel {
   height: number;
   setOwner: (colors?: readonly string[]) => void;
   setActive: (active: boolean) => void;
+  setGroundRiseProgress?: (progress: number) => void;
   animate: (seconds: number) => void;
   dispose: () => void;
 }
@@ -475,6 +476,9 @@ export function createCanyonStructureFactory() {
     const kit = createKit(mat, ink, drawEdges);
     const owned = kit.owned;
     const height = builders[structure.type](kit);
+    const bruteRise = structure.type === 'mutant-brute'
+      ? kit.group.getObjectByName('brute-rise')
+      : undefined;
     const hit = new THREE.Mesh(
       new THREE.CylinderGeometry(50, 50, height, 24).rotateX(Math.PI / 2),
       hitMaterial,
@@ -515,6 +519,11 @@ export function createCanyonStructureFactory() {
         });
       },
       setActive: kit.setActive,
+      ...(bruteRise && {
+        setGroundRiseProgress(progress) {
+          bruteRise.scale.z = progress;
+        },
+      }),
       animate: (seconds) => kit.ticks.forEach((tick) => tick(seconds)),
       dispose() {
         clearRig();

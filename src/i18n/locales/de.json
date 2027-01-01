@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "{{name}} löschen?",
         "deleteMapConfirmDescription": "Dadurch werden diese Karte und alle ihre Zuweisungen dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
         "deleteMapFailed": "Die Karte konnte nicht gelöscht werden. Bitte versuche es erneut.",
+        "deleteMapProgressLabel": "Fortschritt beim Löschen der Karte",
+        "deleteMapProgressSaving": "Änderungen an der aktuellen Karte speichern",
+        "deleteMapProgressReplacement": "Ersatzkarte erstellen",
+        "deleteMapProgressDeleting": "Ausgewählte Karte löschen",
+        "deleteMapProgressUpdating": "Kartenliste und Auswahl aktualisieren",
         "accountSettings": "Kontoeinstellungen",
         "signedIn": "Angemeldet",
         "changeAvatar": "Profilbild ändern",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "Spieler gesammelt hinzufügen",
-        "description_one": "Wähle mehrere Bilder aus, um je einen Spieler anzulegen. Namen stammen aus Dateinamen und lassen sich später ändern. Noch {{count}} Spieler möglich.",
-        "description_other": "Wähle mehrere Bilder aus, um je einen Spieler anzulegen. Namen stammen aus Dateinamen und lassen sich später ändern. Noch {{count}} Spieler möglich.",
+        "description_one": "Lade mehrere Fotos hoch, um automatisch Spieler anzulegen. Spielernamen können später geändert werden. Du kannst noch {{count}} Spieler hinzufügen.",
+        "description_other": "Lade mehrere Fotos hoch, um automatisch Spieler anzulegen. Spielernamen können später geändert werden. Du kannst noch {{count}} Spieler hinzufügen.",
         "selectionError_one": "Wähle Bilddateien für den {{count}} freien Spielerplatz aus.",
         "selectionError_other": "Wähle Bilddateien für die {{count}} freien Spielerplätze aus.",
         "dropPictures": "Bilder hier ablegen",
         "choosePictures": "Spielerbilder auswählen",
+        "reviewDescription": "Überprüfe die Bilder unten und entferne alle, die du nicht hinzufügen möchtest.",
+        "addMorePictures": "Weitere Bilder hinzufügen",
         "browseImages": "Klicken oder mehrere Bilder hier ablegen",
         "selectedPictures": "Ausgewählte Spielerbilder",
         "playerPictureAlt": "Bild von {{name}}",
@@ -2679,7 +2686,7 @@
       "minute25": "Minute 25"
     },
     "modeDescriptions": {
-      "minute5": "Canyon-Kapitän 1 · +50 % Marschtempo",
+      "minute5": "Canyon-Kapitän 1 · +50 % Eroberungsgeschwindigkeit für Gebäude",
       "minute10": "Militärbasis · +30 % Schaden",
       "minute15": "Canyon-Kapitän 2 · +50 % Punkte",
       "minute20": "Energiekern · +100.000 Punkte",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "Canyon-Kapitän (Boss)",
           "spawnOpenTime": "Minute 5",
-          "buffsGranted": "Marschtempo +50 %"
+          "buffsGranted": "Eroberungsgeschwindigkeit für Gebäude +50 %"
         },
         "canyonCaptainMinute15": {
           "name": "Canyon-Kapitän (Boss)",

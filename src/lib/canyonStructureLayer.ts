@@ -6,7 +6,6 @@ import {
   type CanyonStructureModel,
 } from './canyonStructureModels';
 import {
-  PLAYER_HQ_AURA_DURATION_MS,
   PLAYER_AVATAR_RIGHT_OFFSET,
   PLAYER_AVATAR_RISE_PX,
   PLAYER_AVATAR_SIZE,
@@ -24,9 +23,28 @@ export interface CanyonMapView {
 
 const ELEVATION = THREE.MathUtils.degToRad(35.264);
 const MILITARY_SHIELD_TRANSITION_DURATION_MS = 700;
+const BOSS_GROUND_TRANSITION_DURATION_MS = 900;
 const STRUCTURE_ROTATION_INVERSE = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(ELEVATION - Math.PI / 2, 0, Math.PI / 4),
 ).invert();
+
+interface GroundTransition {
+  from: number;
+  to: number;
+  startedAt: number;
+}
+
+export function getBossGroundTransitionProgress(
+  transition: GroundTransition,
+  now: number,
+): number {
+  const progress = Math.min(
+    1,
+    Math.max(0, (now - transition.startedAt) / BOSS_GROUND_TRANSITION_DURATION_MS),
+  );
+  const easedProgress = progress * progress * (3 - 2 * progress);
+  return transition.from + (transition.to - transition.from) * easedProgress;
+}
 
 interface MilitaryShieldTransition {
   from: number;
@@ -44,9 +62,8 @@ interface RenderedStructure {
   avatarMaterial?: THREE.SpriteMaterial;
   avatarUrl: string | null;
   avatarRequest: number;
-  aura?: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>;
-  auraExpiresAt?: number;
-  auraSelected?: boolean;
+  groundProgress?: number;
+  groundTransition?: GroundTransition;
 }
 
 function createMilitaryCenterShield() {
@@ -107,25 +124,6 @@ function createAvatarTexture(image: HTMLImageElement): THREE.CanvasTexture {
   return texture;
 }
 
-function createPlayerAuraTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 128;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Unable to create the player HQ aura.');
-  const gradient = context.createRadialGradient(64, 64, 40, 64, 64, 64);
-  gradient.addColorStop(0, 'rgba(0, 130, 255, 0)');
-  gradient.addColorStop(0.7, 'rgba(0, 130, 255, 0)');
-  gradient.addColorStop(0.82, 'rgba(0, 150, 255, 0.62)');
-  gradient.addColorStop(0.92, 'rgba(55, 190, 255, 0.9)');
-  gradient.addColorStop(1, 'rgba(0, 130, 255, 0)');
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
 export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -157,6 +155,28 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
   let energyStationActive = true;
   let playerHqPositionTransition: PlayerHqPositionTransition | null = null;
   let view: CanyonMapView = { scale: 1, panX: 0, panY: 0, width: 1, height: 1 };
+
+  const getGroundProgress = (entry: RenderedStructure, now: number) => (
+    entry.groundTransition
+      ? getBossGroundTransitionProgress(entry.groundTransition, now)
+      : entry.groundProgress ?? 1
+  );
+
+  const transitionBossGround = (
+    entry: RenderedStructure,
+    target: number,
+    now: number,
+  ) => {
+    if (!entry.model.setGroundRiseProgress) return;
+    const current = getGroundProgress(entry, now);
+    if (current === target) {
+      entry.groundProgress = target;
+      entry.groundTransition = undefined;
+      return;
+    }
+    entry.groundProgress = current;
+    entry.groundTransition = { from: current, to: target, startedAt: now };
+  };
 
   const getMilitaryShieldProgress = (now: number) => {
     const linearProgress = Math.min(
@@ -217,51 +237,6 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
     image.src = nextUrl;
   };
 
-  const removeAura = (entry: RenderedStructure) => {
-    if (!entry.aura) return;
-    entry.aura.geometry.dispose();
-    entry.aura.material.map?.dispose();
-    entry.aura.material.dispose();
-    entry.aura.removeFromParent();
-    entry.aura = undefined;
-    entry.auraExpiresAt = undefined;
-    entry.auraSelected = false;
-  };
-
-  const addAura = (
-    entry: RenderedStructure,
-    expiresAt: number | undefined,
-    selected = false,
-  ) => {
-    if (!selected && (!expiresAt || expiresAt <= Date.now())) return;
-    if (entry.aura) {
-      if (selected) {
-        entry.auraSelected = true;
-        entry.auraExpiresAt = undefined;
-      } else if (!entry.auraSelected && expiresAt !== undefined) {
-        entry.auraExpiresAt = Math.max(entry.auraExpiresAt ?? 0, expiresAt);
-      }
-      return;
-    }
-    const material = new THREE.MeshBasicMaterial({
-      map: createPlayerAuraTexture(),
-      color: 0x168cff,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      toneMapped: false,
-    });
-    const aura = new THREE.Mesh(new THREE.CircleGeometry(72, 64), material);
-    aura.position.z = 1.5;
-    aura.renderOrder = 1;
-    entry.model.group.add(aura);
-    entry.aura = aura;
-    entry.auraSelected = selected;
-    entry.auraExpiresAt = selected ? undefined : expiresAt;
-  };
-
   const disposeEntry = (entry: RenderedStructure) => {
     entry.avatarRequest += 1;
     entry.avatarMaterial?.map?.dispose();
@@ -275,7 +250,6 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
         materials.forEach((material) => material.dispose());
       }
     });
-    removeAura(entry);
     entry.model.dispose();
   };
 
@@ -288,27 +262,26 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
       const next = new Map(structures
         .filter((city) => isBaseStructureType(city.type))
         .map((city) => [city.id, city]));
+      const now = performance.now();
       models.forEach((entry, id) => {
-        if (next.get(id)?.type !== entry.city.type) {
-          disposeEntry(entry);
-          models.delete(id);
+        const nextCity = next.get(id);
+        if (nextCity?.type === entry.city.type) return;
+        if (!nextCity && entry.city.type === 'mutant-brute') {
+          if (entry.groundTransition?.to !== 0) {
+            transitionBossGround(entry, 0, now);
+          }
+          return;
         }
+        disposeEntry(entry);
+        models.delete(id);
       });
       next.forEach((city, id) => {
         const entry = models.get(id);
         if (entry) {
-          if (entry.aura && (entry.city.x !== city.x || entry.city.y !== city.y)) {
-            removeAura(entry);
+          if (city.type === 'mutant-brute' && entry.groundTransition?.to !== 1) {
+            transitionBossGround(entry, 1, now);
           }
           entry.city = city;
-          if (city.id.startsWith('player-structure-')) {
-            if (city.playerStructureAuraSelected) {
-              addAura(entry, undefined, true);
-            } else {
-              if (entry.auraSelected) removeAura(entry);
-              addAura(entry, city.playerStructureAuraUntil);
-            }
-          }
           setAvatar(entry, city.playerImageUrl);
           return;
         }
@@ -333,14 +306,14 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
           militaryShieldRim: militaryShield?.rim,
           avatarUrl: null,
           avatarRequest: 0,
+          ...(city.type === 'mutant-brute' && {
+            groundProgress: 0,
+            groundTransition: { from: 0, to: 1, startedAt: now },
+          }),
         };
         models.set(id, rendered);
-        if (isPlayerStructure) {
-          addAura(
-            rendered,
-            city.playerStructureAuraUntil,
-            city.playerStructureAuraSelected,
-          );
+        if (rendered.groundProgress !== undefined) {
+          model.setGroundRiseProgress?.(rendered.groundProgress);
         }
         setAvatar(rendered, city.playerImageUrl);
       });
@@ -381,7 +354,21 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
       view = nextView;
       const militaryShieldProgress = getMilitaryShieldProgress(seconds * 1000);
       models.forEach((entry) => {
-        const { city, model, avatar, aura, auraExpiresAt } = entry;
+        const { city, model, avatar } = entry;
+        if (entry.groundTransition) {
+          const progress = getGroundProgress(entry, seconds * 1000);
+          entry.groundProgress = progress;
+          model.setGroundRiseProgress?.(progress);
+          if (progress === entry.groundTransition.to) {
+            const target = entry.groundTransition.to;
+            entry.groundTransition = undefined;
+            if (target === 0) {
+              disposeEntry(entry);
+              models.delete(city.id);
+              return;
+            }
+          }
+        }
         const displayCity = {
           ...city,
           ...getPlayerHqDisplayPosition(
@@ -415,19 +402,6 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
         if (entry.militaryShieldRim) {
           entry.militaryShieldRim.material.opacity =
             (0.58 + shieldPulse * 0.24) * militaryShieldProgress;
-        }
-        if (aura) {
-          if (entry.auraSelected) {
-            aura.scale.setScalar(1 + 0.04 * Math.sin(seconds * 6));
-          } else if (auraExpiresAt !== undefined) {
-            const remaining = auraExpiresAt - Date.now();
-            if (remaining <= 0) {
-              removeAura(entry);
-            } else {
-              aura.material.opacity = 0.9 * Math.min(1, remaining / 1500);
-              aura.scale.setScalar(1 + 0.04 * Math.sin(seconds * 6));
-            }
-          }
         }
         model.animate(seconds);
       });

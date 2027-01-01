@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/dialog';
 import {
   MAX_PERSONAL_ALLIANCE_NAME_LENGTH,
-  normalizePersonalAllianceName,
 } from '@/lib/personalMapValidation';
 
 export interface InteractiveMapPlayerDialogProps {
@@ -197,21 +196,17 @@ export function InteractiveMapPlayerDialog({
 export interface InteractiveMapBulkPlayersDialogProps {
   open: boolean;
   busy: boolean;
+  progress: { created: number; total: number } | null;
   error: string | null;
   remainingSlots: number;
   onOpenChange: (open: boolean) => void;
   onAdd: (files: File[]) => Promise<void>;
 }
 
-function getBulkPlayerName(file: File, index: number, defaultName: (number: number) => string) {
-  const fileName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-  const name = normalizePersonalAllianceName(fileName).slice(0, MAX_PERSONAL_ALLIANCE_NAME_LENGTH);
-  return name || defaultName(index + 1);
-}
-
 export function InteractiveMapBulkPlayersDialog({
   open,
   busy,
+  progress,
   error,
   remainingSlots,
   onOpenChange,
@@ -260,72 +255,110 @@ export function InteractiveMapBulkPlayersDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {open && (
-        <DialogContent className="personal-map-dialog personal-map-alliance-dialog">
+        <DialogContent
+          className={`personal-map-dialog personal-map-alliance-dialog${files.length > 0 ? ' personal-map-bulk-dialog' : ''}`}
+        >
           <DialogHeader>
             <DialogTitle className="personal-map-alliance-dialog__title">
               {t('personalMap.bulkPlayersDialog.title')}
             </DialogTitle>
             <DialogDescription className="personal-map-alliance-dialog__description">
-              {t('personalMap.bulkPlayersDialog.description', { count: remainingSlots })}
+              {t(files.length > 0
+                ? 'personalMap.bulkPlayersDialog.reviewDescription'
+                : 'personalMap.bulkPlayersDialog.description', { count: remainingSlots })}
             </DialogDescription>
           </DialogHeader>
-          <div
-            {...getRootProps({
-              className: `map-player-image-dropzone${isDragActive ? ' is-dragging' : ''}`,
-            })}
-          >
-            <input {...getInputProps()} />
-            <div className="map-player-image-empty">
-              <span className="map-player-image-empty-icon">
-                <ImagePlus size={26} aria-hidden="true" />
-              </span>
-              <strong>
-                {t(isDragActive
-                  ? 'personalMap.bulkPlayersDialog.dropPictures'
-                  : 'personalMap.bulkPlayersDialog.choosePictures')}
-              </strong>
-              <span>{t('personalMap.bulkPlayersDialog.browseImages')}</span>
-            </div>
-          </div>
-          {files.length > 0 && (
-            <ul
-              className="map-player-bulk-file-list"
-              aria-label={t('personalMap.bulkPlayersDialog.selectedPictures')}
-            >
-              {files.map((file, index) => {
-                const playerName = getBulkPlayerName(
-                  file,
-                  index,
-                  (number) => t('personalMap.playerDialog.defaultPlayerName', { number }),
-                );
-                const previewUrl = previewUrls.get(file);
-                return (
-                  <li key={`${file.name}-${index}`}>
-                    <div className="map-player-bulk-file-info">
-                      {previewUrl && (
-                        <img
-                          className="map-player-sidebar-image"
-                          src={previewUrl}
-                          alt={t('personalMap.bulkPlayersDialog.playerPictureAlt', { name: playerName })}
-                        />
-                      )}
-                      <span className="map-alliance-name" title={playerName}>
-                        {playerName}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="personal-map-icon-button"
-                      aria-label={t('personalMap.bulkPlayersDialog.removePlayer', { name: playerName })}
-                      onClick={() => removeFile(file)}
-                      disabled={busy}
-                    >
-                      <X size={14} aria-hidden="true" />
-                    </button>
-                  </li>
-                );
+          {files.length === 0 ? (
+            <div
+              {...getRootProps({
+                className: `map-player-image-dropzone${isDragActive ? ' is-dragging' : ''}`,
               })}
-            </ul>
+            >
+              <input {...getInputProps()} />
+              <div className="map-player-image-empty">
+                <span className="map-player-image-empty-icon">
+                  <ImagePlus size={26} aria-hidden="true" />
+                </span>
+                <strong>
+                  {t(isDragActive
+                    ? 'personalMap.bulkPlayersDialog.dropPictures'
+                    : 'personalMap.bulkPlayersDialog.choosePictures')}
+                </strong>
+                <span>{t('personalMap.bulkPlayersDialog.browseImages')}</span>
+              </div>
+            </div>
+          ) : (
+            <div className="map-player-bulk-review-header">
+              <span>{t('personalMap.bulkPlayersDialog.selectedPictures')}</span>
+              <div
+                {...getRootProps({
+                  className: `map-player-bulk-add-more${isDragActive ? ' is-dragging' : ''}${busy || remainingSlots <= files.length ? ' is-disabled' : ''}`,
+                  role: 'button',
+                  tabIndex: busy || remainingSlots <= files.length ? -1 : 0,
+                  'aria-label': t('personalMap.bulkPlayersDialog.addMorePictures'),
+                  'aria-disabled': busy || remainingSlots <= files.length,
+                })}
+              >
+                <input {...getInputProps()} />
+                <ImagePlus size={16} aria-hidden="true" />
+                <span>{t('personalMap.bulkPlayersDialog.addMorePictures')}</span>
+              </div>
+            </div>
+          )}
+          {files.length > 0 && (
+            <div className="map-player-bulk-preview-section">
+              <ul
+                className="map-player-bulk-file-list"
+                aria-label={t('personalMap.bulkPlayersDialog.selectedPictures')}
+              >
+                {files.map((file, index) => {
+                  const playerLabel = t('personalMap.playerDialog.defaultPlayerName', { number: index + 1 });
+                  const previewUrl = previewUrls.get(file);
+                  return (
+                    <li className="map-player-bulk-file-card" key={`${file.name}-${index}`}>
+                      <div className="map-player-bulk-file-info">
+                        {previewUrl && (
+                          <img
+                            className="map-player-bulk-preview"
+                            src={previewUrl}
+                            alt={t('personalMap.bulkPlayersDialog.playerPictureAlt', { name: playerLabel })}
+                          />
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        className="personal-map-icon-button"
+                        aria-label={t('personalMap.bulkPlayersDialog.removePlayer', { name: playerLabel })}
+                        onClick={() => removeFile(file)}
+                        disabled={busy}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {busy && progress && (
+                <div className="map-player-bulk-progress-overlay" role="status" aria-live="polite">
+                  <div className="map-player-bulk-progress-content">
+                    <strong>
+                      {t('personalMap.bulkPlayersDialog.adding')} {progress.created} / {progress.total}
+                    </strong>
+                    <div
+                      className="map-player-bulk-progress-track"
+                      role="progressbar"
+                      aria-label={t('personalMap.bulkPlayersDialog.adding')}
+                      aria-valuemin={0}
+                      aria-valuemax={progress.total}
+                      aria-valuenow={progress.created}
+                      aria-valuetext={`${progress.created} / ${progress.total}`}
+                    >
+                      <span style={{ width: `${(progress.created / progress.total) * 100}%` }} />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
           {(selectionError || error) && (
             <p className="personal-map-form-error" role="alert">{selectionError ?? error}</p>

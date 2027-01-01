@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "Hapus {{name}}?",
         "deleteMapConfirmDescription": "Ini akan menghapus peta beserta semua penugasannya secara permanen. Tindakan ini tidak dapat dibatalkan.",
         "deleteMapFailed": "Peta tidak dapat dihapus. Silakan coba lagi.",
+        "deleteMapProgressLabel": "Progres penghapusan peta",
+        "deleteMapProgressSaving": "Menyimpan perubahan peta saat ini",
+        "deleteMapProgressReplacement": "Membuat peta pengganti",
+        "deleteMapProgressDeleting": "Menghapus peta yang dipilih",
+        "deleteMapProgressUpdating": "Memperbarui daftar dan pilihan peta",
         "accountSettings": "Pengaturan akun",
         "signedIn": "Sudah masuk",
         "changeAvatar": "Ubah avatar",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "Tambah banyak pemain",
-        "description_one": "Pilih beberapa foto untuk membuat satu pemain dari tiap foto. Nama diambil dari nama file dan bisa diedit nanti. Kamu bisa menambah {{count}} pemain lagi.",
-        "description_other": "Pilih beberapa foto untuk membuat satu pemain dari tiap foto. Nama diambil dari nama file dan bisa diedit nanti. Kamu bisa menambah {{count}} pemain lagi.",
+        "description_one": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
+        "description_other": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
         "selectionError_one": "Pilih file foto untuk {{count}} slot pemain yang tersisa.",
         "selectionError_other": "Pilih file foto sesuai {{count}} slot pemain yang tersisa.",
         "dropPictures": "Letakkan foto di sini",
         "choosePictures": "Pilih foto pemain",
+        "reviewDescription": "Tinjau foto di bawah dan hapus foto yang tidak ingin ditambahkan.",
+        "addMorePictures": "Tambah foto lagi",
         "browseImages": "Klik untuk memilih atau seret beberapa foto ke sini",
         "selectedPictures": "Foto pemain yang dipilih",
         "playerPictureAlt": "Foto {{name}}",
@@ -2679,7 +2686,7 @@
       "minute25": "Menit 25"
     },
     "modeDescriptions": {
-      "minute5": "Kapten Canyon 1 · Kecepatan barisan +50%",
+      "minute5": "Kapten Canyon 1 · Kecepatan merebut bangunan +50%",
       "minute10": "Pangkalan militer · Kerusakan +30%",
       "minute15": "Kapten Canyon 2 · Poin diperoleh +50%",
       "minute20": "Inti daya · +100.000 poin",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "Kapten Canyon (Bos)",
           "spawnOpenTime": "Menit 5",
-          "buffsGranted": "Kecepatan barisan +50%"
+          "buffsGranted": "Kecepatan merebut bangunan +50%"
         },
         "canyonCaptainMinute15": {
           "name": "Kapten Canyon (Bos)",

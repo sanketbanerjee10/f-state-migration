@@ -146,7 +146,7 @@ describe('MapStageControl', () => {
           selectedModeId="custom"
           compare={false}
           canManage={false}
-          modeDescriptions={{ Spring: 'Canyon Captain 1 · +50% march speed' }}
+          modeDescriptions={{ Spring: 'Canyon Captain 1 · +50% building capture speed' }}
           onOpenModeEditor={vi.fn()}
           onSelectMode={vi.fn()}
           onCompareChange={vi.fn()}
@@ -155,12 +155,12 @@ describe('MapStageControl', () => {
     });
 
     const trigger = container.querySelector<HTMLButtonElement>('.map-stage-mobile-trigger');
-    expect(trigger?.title).toBe('Spring: Canyon Captain 1 · +50% march speed');
+    expect(trigger?.title).toBe('Spring: Canyon Captain 1 · +50% building capture speed');
     act(() => trigger?.click());
     expect(document.body.querySelector('.map-stage-mobile-list')?.classList.contains('has-descriptions'))
       .toBe(true);
     expect(document.body.querySelector('.map-stage-mobile-row.has-description .map-stage-tab-description')
-      ?.textContent).toBe('Canyon Captain 1 · +50% march speed');
+      ?.textContent).toBe('Canyon Captain 1 · +50% building capture speed');
   });
 
   it('uses the modal stage selector on desktop and switches to an Initial/Final-only Compare view', () => {

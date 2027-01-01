@@ -83,6 +83,11 @@
         "deleteMapConfirmTitle": "{{name}}を削除しますか？",
         "deleteMapConfirmDescription": "このマップとすべての割り当てが完全に削除されます。この操作は取り消せません。",
         "deleteMapFailed": "マップを削除できませんでした。もう一度お試しください。",
+        "deleteMapProgressLabel": "マップ削除の進行状況",
+        "deleteMapProgressSaving": "現在のマップの変更を保存中",
+        "deleteMapProgressReplacement": "代わりのマップを作成中",
+        "deleteMapProgressDeleting": "選択したマップを削除中",
+        "deleteMapProgressUpdating": "マップ一覧と選択内容を更新中",
         "accountSettings": "アカウント設定",
         "signedIn": "ログイン中",
         "changeAvatar": "アバターを変更",
@@ -356,12 +361,14 @@
       },
       "bulkPlayersDialog": {
         "title": "プレイヤーを一括追加",
-        "description_one": "複数の画像を選ぶと、画像ごとにプレイヤーを作成します。名前はファイル名から設定され、後で編集できます。あと{{count}}人追加できます。",
-        "description_other": "複数の画像を選ぶと、画像ごとにプレイヤーを作成します。名前はファイル名から設定され、後で編集できます。あと{{count}}人追加できます。",
+        "description_one": "写真を複数アップロードすると、プレイヤーが自動で作成されます。プレイヤー名は後から編集できます。あと{{count}}人追加できます。",
+        "description_other": "写真を複数アップロードすると、プレイヤーが自動で作成されます。プレイヤー名は後から編集できます。あと{{count}}人追加できます。",
         "selectionError_one": "残り{{count}}人分の枠に収まる画像を選択してください。",
         "selectionError_other": "残り{{count}}人分の枠に収まる画像を選択してください。",
         "dropPictures": "ここに画像をドロップ",
         "choosePictures": "プレイヤー画像を選択",
+        "reviewDescription": "下の画像を確認し、追加しない画像を削除してください。",
+        "addMorePictures": "画像を追加",
         "browseImages": "クリックして選択、または複数の画像をドラッグ＆ドロップ",
         "selectedPictures": "選択したプレイヤー画像",
         "playerPictureAlt": "{{name}}の画像",
@@ -2679,7 +2686,7 @@
       "minute25": "25分"
     },
     "modeDescriptions": {
-      "minute5": "キャニオンキャプテン1 · 行軍速度+50%",
+      "minute5": "キャニオンキャプテン1 · 建物占領速度+50%",
       "minute10": "軍事基地 · ダメージ+30%",
       "minute15": "キャニオンキャプテン2 · 獲得ポイント+50%",
       "minute20": "パワーコア · +100,000ポイント",
@@ -2722,7 +2729,7 @@
         "canyonCaptainMinute5": {
           "name": "キャニオンキャプテン（ボス）",
           "spawnOpenTime": "5分",
-          "buffsGranted": "行軍速度+50%"
+          "buffsGranted": "建物占領速度+50%"
         },
         "canyonCaptainMinute15": {
           "name": "キャニオンキャプテン（ボス）",

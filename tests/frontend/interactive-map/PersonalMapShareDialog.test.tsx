@@ -13,6 +13,18 @@ const { isSlugAvailable } = vi.hoisted(() => ({
 vi.mock('@/lib/personalMapApi', () => ({
   MIN_PERSONAL_MAP_SHARE_PASSWORD_LENGTH: 4,
   MAX_PERSONAL_MAP_SHARE_PASSWORD_LENGTH: 32,
+  PERSONAL_MAP_MODE_PATTERN_IDS: [
+    'pattern-01',
+    'pattern-02',
+    'pattern-03',
+    'pattern-04',
+    'pattern-05',
+    'pattern-06',
+    'pattern-07',
+    'pattern-08',
+    'pattern-09',
+    'pattern-10',
+  ],
   isPersonalMapShareSlugAvailable: isSlugAvailable,
 }));
 
