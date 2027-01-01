@@ -23,9 +23,16 @@ export interface CanyonMapView {
 }
 
 const ELEVATION = THREE.MathUtils.degToRad(35.264);
+const MILITARY_SHIELD_TRANSITION_DURATION_MS = 700;
 const STRUCTURE_ROTATION_INVERSE = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(ELEVATION - Math.PI / 2, 0, Math.PI / 4),
 ).invert();
+
+interface MilitaryShieldTransition {
+  from: number;
+  to: number;
+  startedAt: number;
+}
 
 interface RenderedStructure {
   city: City;
@@ -142,9 +149,24 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
   const models = new Map<string, RenderedStructure>();
   const raycaster = new THREE.Raycaster();
   let militaryCenterShieldVisible = false;
+  let militaryShieldTransition: MilitaryShieldTransition = {
+    from: 0,
+    to: 0,
+    startedAt: 0,
+  };
   let energyStationActive = true;
   let playerHqPositionTransition: PlayerHqPositionTransition | null = null;
   let view: CanyonMapView = { scale: 1, panX: 0, panY: 0, width: 1, height: 1 };
+
+  const getMilitaryShieldProgress = (now: number) => {
+    const linearProgress = Math.min(
+      1,
+      Math.max(0, (now - militaryShieldTransition.startedAt) / MILITARY_SHIELD_TRANSITION_DURATION_MS),
+    );
+    const easedProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
+    return militaryShieldTransition.from
+      + (militaryShieldTransition.to - militaryShieldTransition.from) * easedProgress;
+  };
 
   const toScreen = (city: City) => ({
     x: city.x * view.scale + view.panX,
@@ -297,7 +319,8 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
           ? createMilitaryCenterShield()
           : undefined;
         if (militaryShield) {
-          militaryShield.group.visible = militaryCenterShieldVisible;
+          militaryShield.group.visible = militaryCenterShieldVisible
+            || getMilitaryShieldProgress(performance.now()) > 0;
           model.group.add(militaryShield.group);
         }
         const isPlayerStructure = city.id.startsWith('player-structure-');
@@ -326,9 +349,17 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
       models.forEach(({ model }, id) => model.setOwner(colorsById[id]));
     },
     setMilitaryCenterShield(visible: boolean) {
+      if (visible === militaryCenterShieldVisible) return;
+      const now = performance.now();
+      const currentProgress = getMilitaryShieldProgress(now);
       militaryCenterShieldVisible = visible;
+      militaryShieldTransition = {
+        from: currentProgress,
+        to: visible ? 1 : 0,
+        startedAt: now,
+      };
       models.forEach(({ militaryShield }) => {
-        if (militaryShield) militaryShield.visible = visible;
+        if (militaryShield) militaryShield.visible = visible || currentProgress > 0;
       });
     },
     setEnergyStationActive(active: boolean) {
@@ -348,6 +379,7 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
         camera.updateProjectionMatrix();
       }
       view = nextView;
+      const militaryShieldProgress = getMilitaryShieldProgress(seconds * 1000);
       models.forEach((entry) => {
         const { city, model, avatar, aura, auraExpiresAt } = entry;
         const displayCity = {
@@ -371,11 +403,18 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
           ).applyQuaternion(STRUCTURE_ROTATION_INVERSE);
         }
         const shieldPulse = 0.5 + 0.5 * Math.sin(seconds * 2.4);
+        if (entry.militaryShield) {
+          entry.militaryShield.visible = militaryCenterShieldVisible
+            || militaryShieldProgress > 0;
+          entry.militaryShield.scale.setScalar(0.94 + militaryShieldProgress * 0.06);
+        }
         if (entry.militaryShieldSurface) {
-          entry.militaryShieldSurface.material.opacity = 0.16 + shieldPulse * 0.06;
+          entry.militaryShieldSurface.material.opacity =
+            (0.16 + shieldPulse * 0.06) * militaryShieldProgress;
         }
         if (entry.militaryShieldRim) {
-          entry.militaryShieldRim.material.opacity = 0.58 + shieldPulse * 0.24;
+          entry.militaryShieldRim.material.opacity =
+            (0.58 + shieldPulse * 0.24) * militaryShieldProgress;
         }
         if (aura) {
           if (entry.auraSelected) {

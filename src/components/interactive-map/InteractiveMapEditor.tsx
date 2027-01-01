@@ -2365,7 +2365,7 @@ export function InteractiveMapEditor({
       ctx.restore();
     }
 
-    const allianceTagFontSize = (window.matchMedia('(max-width: 680px)').matches ? 9 : 12)
+    const allianceTagFontSize = (window.matchMedia('(max-width: 680px)').matches ? 14 : 12)
       * (isExport && showRegionAllianceLabels ? 1.5 : 1);
     for (const city of data.cities) {
       if (structureTargets.some((target) => target.city.id === city.id)) continue;

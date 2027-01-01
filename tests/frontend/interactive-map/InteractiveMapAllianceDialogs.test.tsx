@@ -66,4 +66,34 @@ describe('interactive map alliance deletion confirmation', () => {
     expect(dialog?.querySelectorAll('button')[1]?.textContent).toBe('Delete');
     expect(dialog?.textContent).not.toContain('alliance');
   });
+
+  it('runs the confirmed delete action without letting the alert auto-close early', () => {
+    const onConfirm = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapAllianceDeleteConfirmation
+          open
+          allianceName="Player One"
+          assignedRegionCount={0}
+          playerCentric
+          error={null}
+          busy={false}
+          onOpenChange={vi.fn()}
+          onConfirm={onConfirm}
+        />,
+      );
+    });
+
+    const dialog = document.body.querySelector('[role="alertdialog"]');
+    act(() => {
+      dialog?.querySelectorAll('button')[1]
+        ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    expect(onConfirm).toHaveBeenCalledOnce();
+  });
 });

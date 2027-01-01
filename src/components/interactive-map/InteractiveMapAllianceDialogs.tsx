@@ -301,7 +301,7 @@ export function InteractiveMapAllianceDeleteConfirmation({
           <AlertDialogAction
             className="button button-danger"
             disabled={busy}
-            onSelect={(event) => {
+            onClick={(event) => {
               event.preventDefault();
               onConfirm();
             }}

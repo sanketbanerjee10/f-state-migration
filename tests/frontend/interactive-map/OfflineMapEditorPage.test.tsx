@@ -137,6 +137,56 @@ describe('offline map creation', () => {
     expect(savedCollection.maps.find(({ id }) => id !== 'map-1')?.map.alliances).toEqual([]);
   });
 
+  it('deletes a player and its map assignments from the offline collection', async () => {
+    const mapKey = 'test.canyon-clash-delete';
+    const map = createEmptyLocalPersonalMap();
+    map.alliances = [{
+      id: 'player-1',
+      tag: 'P001',
+      name: 'Player One',
+      color: '#718096',
+    }];
+    map.modes[0].assignments = [{ regionId: 'region-001', allianceId: 'player-1' }];
+    writeLocalPersonalMapCollection({
+      selectedMapId: 'map-1',
+      maps: [{ id: 'map-1', map }],
+    }, `${mapKey}.collection.v1`);
+
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(
+        <OfflineMapEditorPage
+          mapKey={mapKey}
+          mapName="Canyon Clash"
+          mapDefinition={{
+            version: 1,
+            mapWidth: 100,
+            mapHeight: 100,
+            alliances: [],
+            regions: [],
+            cities: [],
+          }}
+          playerCentric
+        />,
+      );
+    });
+
+    await act(async () => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="delete-player"]')?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.querySelector('[data-testid="current-player-count"]')?.textContent).toBe('0');
+    const savedCollection = JSON.parse(
+      window.localStorage.getItem(`${mapKey}.collection.v1`) ?? 'null',
+    ) as { maps: Array<{ map: PersonalMapData }> };
+    expect(savedCollection.maps[0].map.alliances).toEqual([]);
+    expect(savedCollection.maps[0].map.modes[0].assignments).toEqual([]);
+  });
+
   it('adds preset stages to existing and newly created maps without replacing assignments', async () => {
     const mapKey = 'test.canyon-clash-stages';
     const map = createEmptyLocalPersonalMap();

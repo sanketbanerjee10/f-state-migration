@@ -51,6 +51,8 @@ const C = {
   blue: 0x2767b0,
 };
 
+const ENERGY_STATION_TRANSITION_DURATION_SECONDS = 0.7;
+
 type V3 = [number, number, number];
 const HALF = 35;
 
@@ -293,8 +295,14 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
     lantern(-16, -25, 12);
     return 36;
   },
-  'power-furnace': ({ ticks, add, box, cyl, arc, onActiveStateChange }) => {
+  'power-furnace': ({ group, ticks, add, box, cyl, arc, onActiveStateChange }) => {
     const activeLights: THREE.Object3D[] = [];
+    const activeGroup = new THREE.Group();
+    const inactiveGroup = new THREE.Group();
+    activeGroup.name = 'energy-station-active';
+    inactiveGroup.name = 'energy-station-inactive';
+    inactiveGroup.visible = false;
+    group.add(activeGroup, inactiveGroup);
     const slab = new THREE.Shape([
       [-19, -35],
       [35, -35],
@@ -358,9 +366,36 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
       box(C.yellow, 4, 13, 0.5, 0, 0, 82.6, true),
     ];
     activeLights.push(cap, ...marks);
+    activeGroup.add(...activeLights);
+    inactiveGroup.add(darkCap);
+    let targetActive = true;
+    let transitionFrom = 1;
+    let transitionTo = 1;
+    let transitionStartedAt = 0;
+    const getActiveProgress = (time: number) => {
+      const linearProgress = Math.min(
+        1,
+        Math.max(0, (time - transitionStartedAt) / ENERGY_STATION_TRANSITION_DURATION_SECONDS),
+      );
+      const easedProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
+      return transitionFrom + (transitionTo - transitionFrom) * easedProgress;
+    };
     onActiveStateChange((active) => {
-      darkCap.visible = !active;
-      activeLights.forEach((light) => { light.visible = active; });
+      if (active === targetActive) return;
+      const now = performance.now() / 1000;
+      transitionFrom = getActiveProgress(now);
+      transitionTo = active ? 1 : 0;
+      transitionStartedAt = now;
+      targetActive = active;
+      activeGroup.visible = active || transitionFrom > 0;
+      inactiveGroup.visible = !active || transitionFrom < 1;
+    });
+    ticks.push((time) => {
+      const progress = getActiveProgress(time);
+      activeGroup.scale.setScalar(progress);
+      inactiveGroup.scale.setScalar(1 - progress);
+      activeGroup.visible = progress > 0;
+      inactiveGroup.visible = progress < 1;
     });
     ticks.push((time) => marks.forEach((mark) => {
       mark.scale.set(
