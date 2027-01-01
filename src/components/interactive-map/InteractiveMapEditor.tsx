@@ -19,6 +19,8 @@ import { toast } from 'sonner';
 import {
   createInitialMap,
   isCanyonStructureType,
+  CANYON_ENERGY_TOWER_HEIGHT,
+  CANYON_MAP_ELEVATION_DEGREES,
   type City,
   type MapExport,
   type Point,
@@ -531,7 +533,12 @@ function drawStructureLabel(
   const topLabelOffset = position === 'top' ? 20 : 11;
   const labelY = position === 'bottom'
     ? city.y + halfHeight + gap / screenCompensatedScale
-    : city.y - halfHeight - topLabelOffset / screenCompensatedScale;
+    : city.type === 'canyon-beacon'
+      ? city.y
+        - (CANYON_ENERGY_TOWER_HEIGHT * city.width
+          * Math.cos((CANYON_MAP_ELEVATION_DEGREES * Math.PI) / 180)) / 100
+        - 8 / screenCompensatedScale
+      : city.y - halfHeight - topLabelOffset / screenCompensatedScale;
   const textX = fixedPoint?.x ?? labelX;
   const textY = fixedPoint?.y ?? labelY;
   if (fixedPoint?.z) {
@@ -805,6 +812,8 @@ export interface InteractiveMapEditorProps {
   structureOnlyAssignment?: boolean;
   playerCentric?: boolean;
   draggableStructures?: boolean;
+  showCanyonBeacons?: boolean;
+  onCanyonBeaconPlace?: (beaconId: string, position: Point) => void;
   onStructurePositionChange?: (
     cityId: string,
     position: Point,
@@ -906,6 +915,8 @@ export function InteractiveMapEditor({
   structureOnlyAssignment = false,
   playerCentric = false,
   draggableStructures = false,
+  showCanyonBeacons = false,
+  onCanyonBeaconPlace,
   onStructurePositionChange,
   savedStructurePositions,
   onSelectedModeChange,
@@ -1031,6 +1042,7 @@ export function InteractiveMapEditor({
     const cityPositions = new Map(mapDefinition.cities.map((city) => [city.id, city]));
     setData((current) => {
       let changed = false;
+      const currentCityIds = new Set(current.cities.map(({ id }) => id));
       const cities = current.cities.map((city) => {
         const positionedCity = cityPositions.get(city.id);
         if (
@@ -1042,7 +1054,10 @@ export function InteractiveMapEditor({
         changed = true;
         return { ...city, x: positionedCity.x, y: positionedCity.y };
       });
-      return changed ? { ...current, cities } : current;
+      const newBeacons = mapDefinition.cities.filter((city) =>
+        city.type === 'canyon-beacon' && !currentCityIds.has(city.id));
+      if (newBeacons.length > 0) changed = true;
+      return changed ? { ...current, cities: [...cities, ...newBeacons] } : current;
     });
   }, [mapDefinition]);
   const centralStructureTargets = useMemo(
@@ -2440,15 +2455,20 @@ export function InteractiveMapEditor({
         : currentTags;
       const displayAllianceTags = displayTags.map(getAllianceDisplayName);
       const isPlayerStructure = displayTarget.city.id.startsWith('player-structure-');
-      const allianceTagLabel = getStructureAssignmentLabel(
-        displayTarget.city.name,
-        displayAllianceTags,
-        shouldShowStructureNameLabel(
-          displayTarget.city,
-          hideStructureNameLabelsForTypes,
-        ),
-      );
-      const labelPosition = displayTarget.city.name === 'Turret 1'
+      const isCanyonBeacon = displayTarget.city.type === 'canyon-beacon';
+      const allianceTagLabel = isCanyonBeacon
+        ? getStructureAssignmentLabel(displayTarget.city.name, displayAllianceTags, false)
+        : getStructureAssignmentLabel(
+          displayTarget.city.name,
+          displayAllianceTags,
+          shouldShowStructureNameLabel(
+            displayTarget.city,
+            hideStructureNameLabelsForTypes,
+          ),
+        );
+      const labelPosition = isCanyonBeacon
+        ? 'bottom'
+        : displayTarget.city.name === 'Turret 1'
         ? 'top'
         : displayTarget.city.name === 'Turret 3'
           ? 'top-left'
@@ -2581,7 +2601,7 @@ export function InteractiveMapEditor({
       ...recentlyAddedPlayerStructureIds,
     ]);
     for (const city of data.cities) {
-      if (!highlightedStructureIds.has(city.id)) continue;
+      if (city.type === 'canyon-beacon' || !highlightedStructureIds.has(city.id)) continue;
       ctx.save();
       ctx.beginPath();
       ctx.arc(city.x, city.y, Math.max(city.width, city.height) * 0.64, 0, Math.PI * 2);
@@ -2889,6 +2909,7 @@ export function InteractiveMapEditor({
         selectionModifier,
         selectionBeforeDrag: selectedStructureIds,
       };
+
       setSelectedStructureIds(dragCityIds);
       setDrag(null);
       setIsDraggingStructure(true);
@@ -2916,6 +2937,30 @@ export function InteractiveMapEditor({
       setDrag({ startX: event.clientX, startY: event.clientY, panX: pan.x, panY: pan.y });
     }
     event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const placeCanyonBeacon = (letter: string) => {
+    const id = `canyon-beacon-${letter}`;
+    if (data.cities.some((city) => city.id === id)) return;
+    const beaconSize = data.cities.find((city) => city.name === 'Energy Tower')?.width ?? 150;
+    const position = {
+      x: data.mapWidth / 2
+        + (['A', 'B', 'C', 'D'].indexOf(letter) - 1.5) * beaconSize * 1.2,
+      y: data.mapHeight / 2,
+    };
+    const beacon: City = {
+      id,
+      name: letter,
+      type: 'canyon-beacon',
+      x: position.x,
+      y: position.y,
+      width: beaconSize,
+      height: beaconSize,
+      allianceId: null,
+      regionId: null,
+    };
+    setData((current) => ({ ...current, cities: [...current.cities, beacon] }));
+    onCanyonBeaconPlace?.(id, position);
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -4060,6 +4105,11 @@ export function InteractiveMapEditor({
             alliances={allianceData ?? []}
             isPersonalMap={isPersonalMap}
             playerCentric={playerCentric}
+            showCanyonBeacons={showCanyonBeacons}
+            placedCanyonBeacons={data.cities
+              .filter((city) => city.type === 'canyon-beacon')
+              .map((city) => city.id.slice('canyon-beacon-'.length))}
+            onPlaceCanyonBeacon={showCanyonBeacons ? placeCanyonBeacon : undefined}
             playerImageUrls={playerImageUrls}
             showUnassignedCities={showUnassignedCities}
             allianceLimitReached={(personalMap?.alliances.length ?? 0) >= personalMapEntryLimit}

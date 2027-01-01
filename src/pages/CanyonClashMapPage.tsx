@@ -104,6 +104,7 @@ export function CanyonClashMapPage() {
         ]}
         playerCentric
         draggableStructures
+        showCanyonBeacons
         persistStructurePositions
         showStructureCoordinates={false}
         regionHighlights={[

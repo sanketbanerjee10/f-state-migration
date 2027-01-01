@@ -23,6 +23,59 @@ describe('interactive map sidebar map controls', () => {
     container = null;
   });
 
+  it('places Canyon beacons above player controls and marks used beacons unavailable', () => {
+    const onPlaceCanyonBeacon = vi.fn();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <InteractiveMapSidebar
+          isMobileOpen={false}
+          onCloseMobile={vi.fn()}
+          isCollapsed={false}
+          isDesktopCollapsed={false}
+          onToggleDesktop={vi.fn()}
+          alliances={[]}
+          isPersonalMap
+          playerCentric
+          showCanyonBeacons
+          placedCanyonBeacons={['A']}
+          onPlaceCanyonBeacon={onPlaceCanyonBeacon}
+          allianceLimitReached={false}
+          viewingAllianceTag={null}
+          allianceRegionCounts={new Map()}
+          isSaving={false}
+          isAllianceLoading={false}
+          isAllianceError={false}
+          hasAllianceData
+          allianceActionError={null}
+          unassignedRegionsByLevel={[]}
+          highlightedUnassignedLevel={null}
+          onSelectAlliance={vi.fn()}
+          onAddAlliance={vi.fn()}
+          onEditAlliance={vi.fn()}
+          onToggleUnassignedLevel={vi.fn()}
+          onRetryAlliances={vi.fn()}
+        />,
+      );
+    });
+
+    const beaconSection = container.querySelector('[aria-label="Canyon Clash beacons"]');
+    const playersSection = container.querySelector('[data-tour="alliance-list"]');
+    expect(beaconSection?.compareDocumentPosition(playersSection!))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(container.querySelectorAll('[data-testid^="place-canyon-beacon-"]')).toHaveLength(4);
+    expect(container.querySelector<HTMLButtonElement>('[data-testid="place-canyon-beacon-a"]')?.disabled)
+      .toBe(true);
+
+    act(() => {
+      container?.querySelector<HTMLButtonElement>('[data-testid="place-canyon-beacon-b"]')?.click();
+    });
+    expect(onPlaceCanyonBeacon).toHaveBeenCalledWith('B');
+  });
+
   it('closes the mobile sidebar when the backdrop is clicked', () => {
     const onCloseMobile = vi.fn();
     container = document.createElement('div');

@@ -93,6 +93,26 @@ describe('personal map page header save button', () => {
     expect(save).toHaveBeenCalledOnce();
   });
 
+  it('can hide the save button while automatic saving remains enabled', () => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+
+    act(() => {
+      root?.render(
+        <PersonalMapPageHeader
+          saveAction={{ state: 'saving', autoSaving: true, save: vi.fn() }}
+          showSaveButton={false}
+          canvasRef={React.createRef<HTMLCanvasElement | null>()}
+          legendRef={React.createRef<HTMLElement | null>()}
+          exportCanvasRef={React.createRef<(() => HTMLCanvasElement | null) | null>()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('.personal-map-toolbar-save')).toBeNull();
+  });
+
   it.each([
     ['saved', 'svg.map-save-icon-success'],
     ['error', 'svg.map-save-icon-error'],

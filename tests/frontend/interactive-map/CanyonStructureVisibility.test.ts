@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment jsdom
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   getBossGroundTransitionProgress,
 } from '@/lib/canyonStructureLayer';
@@ -8,6 +10,12 @@ import {
   isCanyonStructureVisible,
   isMilitaryCenterShieldVisible,
 } from '@/lib/canyonStructureVisibility';
+import { createCanyonStructureFactory } from '@/lib/canyonStructureModels';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe('Canyon Clash structure visibility', () => {
   it('animates the boss up from and back into the ground, including a reversed transition', () => {
@@ -35,6 +43,61 @@ describe('Canyon Clash structure visibility', () => {
   it('keeps other Canyon structures visible in every mode', () => {
     expect(isCanyonStructureVisible('field-hospital', 'Minute 10')).toBe(true);
     expect(isCanyonStructureVisible('field-hospital', undefined)).toBe(true);
+    expect(isCanyonStructureVisible('canyon-beacon', 'Minute 10')).toBe(true);
+    expect(isCanyonStructureVisible('canyon-beacon', undefined)).toBe(true);
+  });
+
+  it('builds an energy-tower-height Three.js Canyon beacon placeholder', () => {
+    const gradient = { addColorStop: vi.fn() };
+    const canvasContext = {
+      addColorStop: vi.fn(),
+      arc: vi.fn(),
+      beginPath: vi.fn(),
+      clip: vi.fn(),
+      createLinearGradient: vi.fn(() => gradient),
+      createRadialGradient: vi.fn(() => gradient),
+      fill: vi.fn(),
+      fillRect: vi.fn(),
+      restore: vi.fn(),
+      save: vi.fn(),
+      scale: vi.fn(),
+      stroke: vi.fn(),
+      translate: vi.fn(),
+    };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(canvasContext as unknown as CanvasRenderingContext2D);
+    vi.stubGlobal('Path2D', class {});
+    const factory = createCanyonStructureFactory();
+    const beacon = factory.build({
+      id: 'canyon-beacon-A',
+      name: 'A',
+      type: 'canyon-beacon',
+      x: 100,
+      y: 100,
+      width: 48,
+      height: 48,
+      allianceId: null,
+      regionId: null,
+    });
+    const energyTower = factory.build({
+      id: 'energy-tower',
+      name: 'Energy Tower',
+      type: 'power-furnace',
+      x: 100,
+      y: 100,
+      width: 150,
+      height: 150,
+      allianceId: null,
+      regionId: null,
+    });
+
+    expect(beacon.height).toBeGreaterThan(0);
+    expect(beacon.height).toBe(energyTower.height);
+    expect(beacon.group.children.length).toBeGreaterThan(0);
+    expect(beacon.hit.userData.structureId).toBe('canyon-beacon-A');
+    beacon.dispose();
+    energyTower.dispose();
+    factory.dispose();
   });
 
   it.each([

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type { City } from './interactiveMapData';
+import { CANYON_ENERGY_TOWER_HEIGHT, type City } from './interactiveMapData';
+import { createCanyonBeaconFactory } from './canyonBeaconModel';
 import { buildBrute } from './canyonBruteModel';
 import { buildCommandBase } from './playerCommandBaseModel';
 
@@ -11,6 +12,7 @@ export const BASE_STRUCTURE_TYPES = [
   'command-tent',
   'mutant-brute',
   'command-base',
+  'canyon-beacon',
 ] as const;
 
 export type BaseStructureType = typeof BASE_STRUCTURE_TYPES[number];
@@ -203,7 +205,7 @@ function createKit(
 
 export type Kit = ReturnType<typeof createKit>;
 
-const builders: Record<BaseStructureType, (kit: Kit) => number> = {
+const builders: Record<Exclude<BaseStructureType, 'canyon-beacon'>, (kit: Kit) => number> = {
   'mutant-brute': ({ group, ticks, owned }) => buildBrute(group, ticks, owned),
   'command-base': buildCommandBase,
   'radome-tower': ({ group, ticks, add, box, cyl }) => {
@@ -406,7 +408,7 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
       );
     }));
     cap.name = 'furnace-cap';
-    return 86;
+    return CANYON_ENERGY_TOWER_HEIGHT;
   },
   'command-tent': ({ ticks, add, box, cyl, prism, tube, crate, sandbags, lantern }) => {
     box(C.earth, 66, 66, 2);
@@ -456,11 +458,13 @@ export function createCanyonStructureFactory() {
   const materials = new Map<string, THREE.Material>();
   const ink = new THREE.LineBasicMaterial({ color: 0x3b2a18 });
   const hitMaterial = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const beaconFactory = createCanyonBeaconFactory();
 
   const build = (structure: City): CanyonStructureModel => {
     if (!isBaseStructureType(structure.type)) {
       throw new Error(`Unknown Canyon structure type: ${structure.type}`);
     }
+    if (structure.type === 'canyon-beacon') return beaconFactory.build(structure);
     const drawEdges = structure.type !== 'command-base';
     const mat = (color: number, glow = false) => {
       const key = `${color}-${glow}-${drawEdges}`;
@@ -540,6 +544,7 @@ export function createCanyonStructureFactory() {
   return {
     build,
     dispose() {
+      beaconFactory.dispose();
       materials.forEach((material) => material.dispose());
       materials.clear();
       ink.dispose();

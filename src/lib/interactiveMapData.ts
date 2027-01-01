@@ -18,9 +18,14 @@ export const CANYON_THREE_STRUCTURE_TYPES = [
   'command-tent',
   'mutant-brute',
   'command-base',
+  'canyon-beacon',
 ] as const;
 
 export type CanyonThreeStructureType = typeof CANYON_THREE_STRUCTURE_TYPES[number];
+
+export const CANYON_ENERGY_TOWER_HEIGHT = 86;
+export const CANYON_BEACON_TILT = 0.72;
+export const CANYON_MAP_ELEVATION_DEGREES = 35.264;
 
 export function isCanyonThreeStructureType(type: string): type is CanyonThreeStructureType {
   return (CANYON_THREE_STRUCTURE_TYPES as readonly string[]).includes(type);

@@ -214,7 +214,7 @@ export function resolveCanyonStructurePositions(
   let positions = defaultPositions;
   for (const mode of sortModes(modes)) {
     const savedMode = modePositions[mode.id];
-    if (savedMode?.edited) positions = savedMode.positions;
+    if (savedMode?.edited) positions = { ...defaultPositions, ...savedMode.positions };
     if (mode.id === selectedModeId) return positions;
   }
   return defaultPositions;

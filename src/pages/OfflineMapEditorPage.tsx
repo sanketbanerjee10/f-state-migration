@@ -35,6 +35,7 @@ import {
   readCanyonStructureModePositions,
   resolveCanyonStructurePositions,
   saveCanyonStructureModePositions,
+  saveCanyonStructurePosition,
   saveCanyonStructurePositionExport,
   type CanyonStructurePositionExport,
   type CanyonStructurePositions,
@@ -108,6 +109,7 @@ interface OfflineMapEditorPageProps {
   showStructureAssignmentPopup?: boolean;
   playerCentric?: boolean;
   draggableStructures?: boolean;
+  showCanyonBeacons?: boolean;
   persistStructurePositions?: boolean;
   showStructureCoordinates?: boolean;
   regionHighlights?: Array<{
@@ -371,6 +373,7 @@ export function OfflineMapEditorPage({
   showStructureAssignmentPopup = true,
   playerCentric = false,
   draggableStructures = false,
+  showCanyonBeacons = false,
   persistStructurePositions = false,
   showStructureCoordinates = true,
   regionHighlights,
@@ -442,7 +445,7 @@ export function OfflineMapEditorPage({
   const [structurePositionRevision, setStructurePositionRevision] = useState(0);
   const structurePositionState = useMemo(() => {
     if (!persistStructurePositions) {
-      return { positions: {} as CanyonStructurePositions, error: null };
+      return { positions: {} as CanyonStructurePositions, beaconIds: [] as string[], error: null };
     }
     try {
       const defaultPositions = readCanyonStructurePositions(selectedMapEntry.id);
@@ -457,12 +460,16 @@ export function OfflineMapEditorPage({
           defaultPositions,
           modePositions,
         ),
+        beaconIds: showCanyonBeacons
+          ? Object.keys(defaultPositions).filter((id) => /^canyon-beacon-[ABCD]$/.test(id))
+          : [],
         error: null,
       };
     } catch (error) {
       console.error('Unable to read Canyon Clash structure positions.', error);
       return {
         positions: {} as CanyonStructurePositions,
+        beaconIds: [],
         error: error instanceof Error
           ? error.message
           : t('canyonClashMap.structurePositionsReadFailed'),
@@ -471,16 +478,39 @@ export function OfflineMapEditorPage({
   }, [
     mapDefinition.cities,
     persistStructurePositions,
+    showCanyonBeacons,
     selectedCanyonModeId,
     selectedMapEntry.id,
     selectedMapEntry.map.modes,
     structurePositionRevision,
     t,
   ]);
-  const positionedMapDefinition = useMemo(
-    () => applyCanyonStructurePositions(mapDefinition, structurePositionState.positions),
-    [mapDefinition, structurePositionState.positions],
-  );
+  const positionedMapDefinition = useMemo(() => {
+    const positioned = applyCanyonStructurePositions(mapDefinition, structurePositionState.positions);
+    if (structurePositionState.beaconIds.length === 0) return positioned;
+    const beaconSize = mapDefinition.cities.find((city) => city.name === 'Energy Tower')?.width ?? 150;
+    return {
+      ...positioned,
+      cities: [
+        ...positioned.cities,
+        ...structurePositionState.beaconIds.map((id): City => {
+          const letter = id.slice('canyon-beacon-'.length);
+          const position = structurePositionState.positions[id];
+          return {
+            id,
+            name: letter,
+            type: 'canyon-beacon',
+            x: position?.x ?? mapDefinition.mapWidth / 2,
+            y: position?.y ?? mapDefinition.mapHeight / 2,
+            width: beaconSize,
+            height: beaconSize,
+            allianceId: null,
+            regionId: null,
+          };
+        }),
+      ],
+    };
+  }, [mapDefinition, structurePositionState.beaconIds, structurePositionState.positions]);
   const [structurePositionSaveError, setStructurePositionSaveError] = useState<string | null>(null);
   const mapRef = useRef(selectedMapEntry.map);
   const [localDraftDirty, setLocalDraftDirty] = useState(false);
@@ -658,6 +688,24 @@ export function OfflineMapEditorPage({
         : t('canyonClashMap.structurePositionsSaveFailed'));
     }
   }, [persistStructurePositions, selectedCanyonModeId, selectedMapEntry.id, t]);
+
+  const handleCanyonBeaconPlace = useCallback((
+    beaconId: string,
+    position: { x: number; y: number },
+  ) => {
+    if (!persistStructurePositions) return;
+    try {
+      const positions = readCanyonStructurePositions(selectedMapEntry.id);
+      saveCanyonStructurePosition(selectedMapEntry.id, positions, beaconId, position);
+      setStructurePositionRevision((revision) => revision + 1);
+      setStructurePositionSaveError(null);
+    } catch (error) {
+      console.error('Unable to save Canyon Clash beacon placement.', error);
+      setStructurePositionSaveError(error instanceof Error
+        ? error.message
+        : t('canyonClashMap.structurePositionsSaveFailed'));
+    }
+  }, [persistStructurePositions, selectedMapEntry.id, t]);
 
   const handleSelectedCanyonModeChange = useCallback((modeId: string) => {
     setSelectedCanyonMode({ mapId: selectedMapEntry.id, modeId });
@@ -944,6 +992,7 @@ export function OfflineMapEditorPage({
           collection.selectedMapId,
           importedCanyonStructurePositions,
         );
+        setStructurePositionRevision((revision) => revision + 1);
       }
       if (playerCentric && importedPlayerImages) {
         for (const [sourcePlayerId, dataUrl] of Object.entries(importedPlayerImages)) {
@@ -1023,6 +1072,7 @@ export function OfflineMapEditorPage({
         headerActions={headerActions}
         onResetAssignments={showResetAssignments ? handleResetAssignments : undefined}
         saveAction={saveAction}
+        showSaveButton={false}
         canvasRef={canvasRef}
         legendRef={legendRef}
         legendEntriesRef={legendEntriesRef}
@@ -1067,6 +1117,8 @@ export function OfflineMapEditorPage({
         showStructureAssignmentPopup={showStructureAssignmentPopup}
         playerCentric={playerCentric}
         draggableStructures={draggableStructures}
+        showCanyonBeacons={showCanyonBeacons}
+        onCanyonBeaconPlace={showCanyonBeacons ? handleCanyonBeaconPlace : undefined}
         onStructurePositionChange={persistStructurePositions ? handleStructurePositionChange : undefined}
         onSelectedModeChange={persistStructurePositions ? handleSelectedCanyonModeChange : undefined}
         showStructureCoordinates={showStructureCoordinates}

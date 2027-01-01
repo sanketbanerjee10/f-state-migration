@@ -102,6 +102,7 @@ interface PersonalMapPageHeaderProps {
   showAccountControls?: boolean;
   showShare?: boolean;
   showImageDownload?: boolean;
+  showSaveButton?: boolean;
   includeImageLegend?: boolean;
   defaultMapName?: string;
   onImportMap?: (file: File) => void;
@@ -148,6 +149,7 @@ export function PersonalMapPageHeader({
   showAccountControls = true,
   showShare = true,
   showImageDownload = false,
+  showSaveButton = true,
   includeImageLegend = true,
   defaultMapName,
   onImportMap,
@@ -449,7 +451,7 @@ export function PersonalMapPageHeader({
             className="map-image-download personal-map-header-download"
           />
         )}
-        {saveAction && (
+        {showSaveButton && saveAction && (
           <button
             type="button"
             className="button button-secondary language-selector-companion map-image-download personal-map-toolbar-save"

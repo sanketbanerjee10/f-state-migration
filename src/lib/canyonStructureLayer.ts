@@ -1,5 +1,8 @@
 import * as THREE from 'three';
-import type { City } from './interactiveMapData';
+import {
+  CANYON_MAP_ELEVATION_DEGREES,
+  type City,
+} from './interactiveMapData';
 import {
   createCanyonStructureFactory,
   isBaseStructureType,
@@ -21,7 +24,7 @@ export interface CanyonMapView {
   height: number;
 }
 
-const ELEVATION = THREE.MathUtils.degToRad(35.264);
+const ELEVATION = THREE.MathUtils.degToRad(CANYON_MAP_ELEVATION_DEGREES);
 const MILITARY_SHIELD_TRANSITION_DURATION_MS = 700;
 const BOSS_GROUND_TRANSITION_DURATION_MS = 900;
 const STRUCTURE_ROTATION_INVERSE = new THREE.Quaternion().setFromEuler(
@@ -129,6 +132,7 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
     canvas,
     alpha: true,
     antialias: true,
+    preserveDrawingBuffer: true,
   });
   renderer.autoClear = false;
   const scene = new THREE.Scene();
@@ -253,6 +257,77 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
     entry.model.dispose();
   };
 
+  const resizeRenderer = (width: number, height: number, pixelRatio: number) => {
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);
+    camera.right = width;
+    camera.bottom = -height;
+    camera.updateProjectionMatrix();
+  };
+
+  const renderFrame = (nextView: CanyonMapView, seconds: number) => {
+    view = nextView;
+    const militaryShieldProgress = getMilitaryShieldProgress(seconds * 1000);
+    models.forEach((entry) => {
+      const { city, model, avatar } = entry;
+      if (entry.groundTransition) {
+        const progress = getGroundProgress(entry, seconds * 1000);
+        entry.groundProgress = progress;
+        model.setGroundRiseProgress?.(progress);
+        if (progress === entry.groundTransition.to) {
+          const target = entry.groundTransition.to;
+          entry.groundTransition = undefined;
+          if (target === 0) {
+            disposeEntry(entry);
+            models.delete(city.id);
+            return;
+          }
+        }
+      }
+      const displayCity = {
+        ...city,
+        ...getPlayerHqDisplayPosition(
+          city,
+          playerHqPositionTransition,
+          seconds * 1000,
+        ),
+      };
+      const { x, y } = toScreen(displayCity);
+      model.group.position.set(x, -y, y / Math.tan(ELEVATION));
+      model.group.rotation.set(ELEVATION - Math.PI / 2, 0, Math.PI / 4);
+      const structureScale = (city.width / 100) * view.scale;
+      model.group.scale.setScalar(structureScale);
+      if (avatar) {
+        avatar.position.set(
+          PLAYER_AVATAR_RIGHT_OFFSET,
+          PLAYER_AVATAR_RISE_PX / structureScale,
+          model.height * 0.5,
+        ).applyQuaternion(STRUCTURE_ROTATION_INVERSE);
+      }
+      const shieldPulse = 0.5 + 0.5 * Math.sin(seconds * 2.4);
+      if (entry.militaryShield) {
+        entry.militaryShield.visible = militaryCenterShieldVisible
+          || militaryShieldProgress > 0;
+        entry.militaryShield.scale.setScalar(0.94 + militaryShieldProgress * 0.06);
+      }
+      if (entry.militaryShieldSurface) {
+        entry.militaryShieldSurface.material.opacity =
+          (0.16 + shieldPulse * 0.06) * militaryShieldProgress;
+      }
+      if (entry.militaryShieldRim) {
+        entry.militaryShieldRim.material.opacity =
+          (0.58 + shieldPulse * 0.24) * militaryShieldProgress;
+      }
+      model.animate(seconds);
+    });
+    scene.updateMatrixWorld();
+    playerScene.updateMatrixWorld();
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.clearDepth();
+    renderer.render(playerScene, camera);
+  };
+
   return {
     setStructures(
       structures: City[],
@@ -297,7 +372,10 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
           model.group.add(militaryShield.group);
         }
         const isPlayerStructure = city.id.startsWith('player-structure-');
-        (isPlayerStructure ? playerScene : scene).add(model.group);
+        const targetScene = isPlayerStructure || city.type === 'canyon-beacon'
+          ? playerScene
+          : scene;
+        targetScene.add(model.group);
         const rendered: RenderedStructure = {
           city,
           model,
@@ -345,71 +423,35 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
         || nextView.height !== view.height
         || camera.right === 1
       ) {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio * 2, 3));
-        renderer.setSize(nextView.width, nextView.height, false);
-        camera.right = nextView.width;
-        camera.bottom = -nextView.height;
-        camera.updateProjectionMatrix();
+        resizeRenderer(
+          nextView.width,
+          nextView.height,
+          Math.min(window.devicePixelRatio * 2, 3),
+        );
       }
-      view = nextView;
-      const militaryShieldProgress = getMilitaryShieldProgress(seconds * 1000);
-      models.forEach((entry) => {
-        const { city, model, avatar } = entry;
-        if (entry.groundTransition) {
-          const progress = getGroundProgress(entry, seconds * 1000);
-          entry.groundProgress = progress;
-          model.setGroundRiseProgress?.(progress);
-          if (progress === entry.groundTransition.to) {
-            const target = entry.groundTransition.to;
-            entry.groundTransition = undefined;
-            if (target === 0) {
-              disposeEntry(entry);
-              models.delete(city.id);
-              return;
-            }
-          }
+      renderFrame(nextView, seconds);
+    },
+    renderToCanvas(targetCanvas: HTMLCanvasElement, nextView: CanyonMapView, seconds: number) {
+      if (!targetCanvas.width || !targetCanvas.height) {
+        throw new Error('Unable to render Canyon Clash structures for image export.');
+      }
+      const liveView = view;
+      const pixelRatio = Math.min(window.devicePixelRatio * 2, 3);
+      try {
+        resizeRenderer(targetCanvas.width, targetCanvas.height, 1);
+        renderFrame(nextView, seconds);
+        const context = targetCanvas.getContext('2d');
+        if (!context) {
+          throw new Error('Unable to access the map image export canvas.');
         }
-        const displayCity = {
-          ...city,
-          ...getPlayerHqDisplayPosition(
-            city,
-            playerHqPositionTransition,
-            seconds * 1000,
-          ),
-        };
-        const { x, y } = toScreen(displayCity);
-        model.group.position.set(x, -y, y / Math.tan(ELEVATION));
-        model.group.rotation.set(ELEVATION - Math.PI / 2, 0, Math.PI / 4);
-        const structureScale = (city.width / 100) * view.scale;
-        model.group.scale.setScalar(structureScale);
-        if (avatar) {
-          avatar.position.set(
-            PLAYER_AVATAR_RIGHT_OFFSET,
-            PLAYER_AVATAR_RISE_PX / structureScale,
-            model.height * 0.5,
-          ).applyQuaternion(STRUCTURE_ROTATION_INVERSE);
-        }
-        const shieldPulse = 0.5 + 0.5 * Math.sin(seconds * 2.4);
-        if (entry.militaryShield) {
-          entry.militaryShield.visible = militaryCenterShieldVisible
-            || militaryShieldProgress > 0;
-          entry.militaryShield.scale.setScalar(0.94 + militaryShieldProgress * 0.06);
-        }
-        if (entry.militaryShieldSurface) {
-          entry.militaryShieldSurface.material.opacity =
-            (0.16 + shieldPulse * 0.06) * militaryShieldProgress;
-        }
-        if (entry.militaryShieldRim) {
-          entry.militaryShieldRim.material.opacity =
-            (0.58 + shieldPulse * 0.24) * militaryShieldProgress;
-        }
-        model.animate(seconds);
-      });
-      scene.updateMatrixWorld();
-      playerScene.updateMatrixWorld();
-      renderer.render(scene, camera);
-      renderer.clearDepth();
-      renderer.render(playerScene, camera);
+        context.save();
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.drawImage(renderer.domElement, 0, 0, targetCanvas.width, targetCanvas.height);
+        context.restore();
+      } finally {
+        resizeRenderer(liveView.width, liveView.height, pixelRatio);
+        renderFrame(liveView, seconds);
+      }
     },
     hitTest(x: number, y: number): string | null {
       scene.updateMatrixWorld();

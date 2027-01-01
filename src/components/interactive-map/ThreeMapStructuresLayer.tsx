@@ -338,18 +338,21 @@ function ThreeMapStructuresLayerComponent(
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.drawImage(canvas, 0, 0, targetCanvas.width, targetCanvas.height);
       context.restore();
-      const canyonCanvas = canyonCanvasRef.current;
-      if (canyonCanvas && propsRef.current.cities.some((city) =>
+      if (canyonCanvasRef.current && canyonLayerRef.current && propsRef.current.cities.some((city) =>
         city.type === 'radome-tower'
         || city.type === 'water-plant'
         || city.type === 'field-hospital'
         || city.type === 'power-furnace'
         || city.type === 'command-tent'
-        || city.type === 'command-base')) {
-        context.save();
-        context.setTransform(1, 0, 0, 1, 0, 0);
-        context.drawImage(canyonCanvas, 0, 0, targetCanvas.width, targetCanvas.height);
-        context.restore();
+        || city.type === 'command-base'
+        || city.type === 'canyon-beacon')) {
+        canyonLayerRef.current.renderToCanvas(targetCanvas, {
+          scale: view.scale,
+          panX: view.offsetX,
+          panY: view.offsetY,
+          width: targetCanvas.width,
+          height: targetCanvas.height,
+        }, performance.now() / 1000);
       }
     },
     hitTestMapPoint(point) {

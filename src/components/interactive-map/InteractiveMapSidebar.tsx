@@ -40,6 +40,9 @@ interface InteractiveMapSidebarProps {
   alliances: InteractiveMapAlliance[];
   isPersonalMap: boolean;
   playerCentric?: boolean;
+  showCanyonBeacons?: boolean;
+  placedCanyonBeacons?: readonly string[];
+  onPlaceCanyonBeacon?: (letter: string) => void;
   playerImageUrls?: Map<string, string>;
   showUnassignedCities?: boolean;
   allianceLimitReached: boolean;
@@ -85,6 +88,9 @@ export function InteractiveMapSidebar({
   alliances,
   isPersonalMap,
   playerCentric = false,
+  showCanyonBeacons = false,
+  placedCanyonBeacons = [],
+  onPlaceCanyonBeacon,
   playerImageUrls,
   showUnassignedCities = true,
   allianceLimitReached,
@@ -264,6 +270,29 @@ export function InteractiveMapSidebar({
               </>
             )}
           </div>
+        )}
+        {showCanyonBeacons && (
+          <section aria-label="Canyon Clash beacons">
+            <h3>Beacons</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {['A', 'B', 'C', 'D'].map((letter) => (
+                <button
+                  key={letter}
+                  type="button"
+                  className="button button-secondary"
+                  aria-label={`Place beacon ${letter}`}
+                  data-testid={`place-canyon-beacon-${letter.toLowerCase()}`}
+                  disabled={placedCanyonBeacons.includes(letter)}
+                  onClick={() => {
+                    onPlaceCanyonBeacon?.(letter);
+                    if (isMobileOpen) onCloseMobile();
+                  }}
+                >
+                  {letter}
+                </button>
+              ))}
+            </div>
+          </section>
         )}
         <section data-tour="alliance-list">
           <h3>

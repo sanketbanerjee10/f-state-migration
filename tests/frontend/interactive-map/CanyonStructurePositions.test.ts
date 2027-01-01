@@ -137,4 +137,23 @@ describe('Canyon Clash structure positions', () => {
     expect(localStorage.getItem(getCanyonStructureModePositionsStorageKey('map-one'))).not.toBeNull();
     expect(resolveCanyonStructurePositions(modes, 'minute-10', defaults, storedModePositions)).toEqual(secondEdit);
   });
+
+  it('adds newly placed structures to modes with older saved position snapshots', () => {
+    const modes = [
+      { id: 'initial', kind: 'initial' as const, name: 'Initial', patternId: 'pattern-01' as const, startDate: null, endDate: null, order: 0 },
+      { id: 'minute-5', kind: 'custom' as const, name: 'Minute 5', patternId: 'pattern-02' as const, startDate: null, endDate: null, order: 0 },
+    ];
+    const defaults = {
+      'city-002': { x: 100, y: 200 },
+      'canyon-beacon-A': { x: 540, y: 416 },
+    };
+    const modePositions = {
+      'minute-5': { edited: true as const, positions: { 'city-002': { x: 150, y: 250 } } },
+    };
+
+    expect(resolveCanyonStructurePositions(modes, 'minute-5', defaults, modePositions)).toEqual({
+      'city-002': { x: 150, y: 250 },
+      'canyon-beacon-A': { x: 540, y: 416 },
+    });
+  });
 });
