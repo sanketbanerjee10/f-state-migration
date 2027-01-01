@@ -1,5 +1,18 @@
 import type { Point } from './interactiveMapData';
 
+export function isMapPointerTap(
+  start: Point | undefined,
+  end: Point,
+  pointerType: string,
+  button: number,
+): boolean {
+  return Boolean(
+    start
+    && Math.hypot(end.x - start.x, end.y - start.y) <= 5
+    && (pointerType === 'touch' || button === 0),
+  );
+}
+
 export function constrainMapPan(
   pan: Point,
   zoom: number,

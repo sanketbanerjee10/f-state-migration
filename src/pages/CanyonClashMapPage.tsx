@@ -93,6 +93,15 @@ export function CanyonClashMapPage() {
         showMapFrame
         showRegionBorders={false}
         structureOnlyAssignment
+        showCanyonStructureDetails
+        showStructureAssignmentPopup={false}
+        hideStructureNameLabelsForTypes={[
+          'power-furnace',
+          'water-plant',
+          'field-hospital',
+          'command-tent',
+          'mutant-brute',
+        ]}
         playerCentric
         draggableStructures
         persistStructurePositions

@@ -10,6 +10,8 @@ import {
   PLAYER_AVATAR_RIGHT_OFFSET,
   PLAYER_AVATAR_RISE_PX,
   PLAYER_AVATAR_SIZE,
+  getPlayerHqDisplayPosition,
+  type PlayerHqPositionTransition,
 } from './playerStructureLayout';
 
 export interface CanyonMapView {
@@ -28,6 +30,9 @@ const STRUCTURE_ROTATION_INVERSE = new THREE.Quaternion().setFromEuler(
 interface RenderedStructure {
   city: City;
   model: CanyonStructureModel;
+  militaryShield?: THREE.Group;
+  militaryShieldSurface?: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
+  militaryShieldRim?: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>;
   avatar?: THREE.Sprite;
   avatarMaterial?: THREE.SpriteMaterial;
   avatarUrl: string | null;
@@ -35,6 +40,49 @@ interface RenderedStructure {
   aura?: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>;
   auraExpiresAt?: number;
   auraSelected?: boolean;
+}
+
+function createMilitaryCenterShield() {
+  const radius = 60;
+  const group = new THREE.Group();
+  const surfaceMaterial = new THREE.MeshBasicMaterial({
+    color: 0x72d9ff,
+    transparent: true,
+    opacity: 0.2,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  const surfaceGeometry = new THREE.SphereGeometry(
+    radius,
+    40,
+    24,
+    0,
+    Math.PI * 2,
+    0,
+    Math.PI / 2,
+  );
+  surfaceGeometry.rotateX(Math.PI / 2);
+  const surface = new THREE.Mesh(surfaceGeometry, surfaceMaterial);
+  surface.renderOrder = 2;
+  group.add(surface);
+
+  const rimMaterial = new THREE.MeshBasicMaterial({
+    color: 0x8be4ff,
+    transparent: true,
+    opacity: 0.75,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(radius, 1.5, 8, 64),
+    rimMaterial,
+  );
+  rim.position.z = 1;
+  rim.renderOrder = 3;
+  group.add(rim);
+  return { group, surface, rim };
 }
 
 function createAvatarTexture(image: HTMLImageElement): THREE.CanvasTexture {
@@ -93,6 +141,9 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
   const factory = createCanyonStructureFactory();
   const models = new Map<string, RenderedStructure>();
   const raycaster = new THREE.Raycaster();
+  let militaryCenterShieldVisible = false;
+  let energyStationActive = true;
+  let playerHqPositionTransition: PlayerHqPositionTransition | null = null;
   let view: CanyonMapView = { scale: 1, panX: 0, panY: 0, width: 1, height: 1 };
 
   const toScreen = (city: City) => ({
@@ -194,12 +245,24 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
     entry.avatarMaterial?.map?.dispose();
     entry.avatarMaterial?.dispose();
     entry.avatar?.removeFromParent();
+    entry.militaryShield?.traverse((object) => {
+      if (object instanceof THREE.Mesh) {
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+        materials.forEach((material) => material.dispose());
+      }
+    });
     removeAura(entry);
     entry.model.dispose();
   };
 
   return {
-    setStructures(structures: City[]) {
+    setStructures(
+      structures: City[],
+      positionTransition?: PlayerHqPositionTransition | null,
+    ) {
+      playerHqPositionTransition = positionTransition ?? null;
       const next = new Map(structures
         .filter((city) => isBaseStructureType(city.type))
         .map((city) => [city.id, city]));
@@ -228,11 +291,23 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
           return;
         }
         const model = factory.build(city);
+        model.setActive(energyStationActive);
+        const militaryShield = city.type === 'command-tent' &&
+            (city.name === 'Military 1' || city.name === 'Military 2')
+          ? createMilitaryCenterShield()
+          : undefined;
+        if (militaryShield) {
+          militaryShield.group.visible = militaryCenterShieldVisible;
+          model.group.add(militaryShield.group);
+        }
         const isPlayerStructure = city.id.startsWith('player-structure-');
         (isPlayerStructure ? playerScene : scene).add(model.group);
         const rendered: RenderedStructure = {
           city,
           model,
+          militaryShield: militaryShield?.group,
+          militaryShieldSurface: militaryShield?.surface,
+          militaryShieldRim: militaryShield?.rim,
           avatarUrl: null,
           avatarRequest: 0,
         };
@@ -250,6 +325,16 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
     setAssignments(colorsById: Record<string, readonly string[]>) {
       models.forEach(({ model }, id) => model.setOwner(colorsById[id]));
     },
+    setMilitaryCenterShield(visible: boolean) {
+      militaryCenterShieldVisible = visible;
+      models.forEach(({ militaryShield }) => {
+        if (militaryShield) militaryShield.visible = visible;
+      });
+    },
+    setEnergyStationActive(active: boolean) {
+      energyStationActive = active;
+      models.forEach(({ model }) => model.setActive(active));
+    },
     render(nextView: CanyonMapView, seconds: number) {
       if (
         nextView.width !== view.width
@@ -265,7 +350,15 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
       view = nextView;
       models.forEach((entry) => {
         const { city, model, avatar, aura, auraExpiresAt } = entry;
-        const { x, y } = toScreen(city);
+        const displayCity = {
+          ...city,
+          ...getPlayerHqDisplayPosition(
+            city,
+            playerHqPositionTransition,
+            seconds * 1000,
+          ),
+        };
+        const { x, y } = toScreen(displayCity);
         model.group.position.set(x, -y, y / Math.tan(ELEVATION));
         model.group.rotation.set(ELEVATION - Math.PI / 2, 0, Math.PI / 4);
         const structureScale = (city.width / 100) * view.scale;
@@ -276,6 +369,13 @@ export function createCanyonStructureLayer(canvas: HTMLCanvasElement) {
             PLAYER_AVATAR_RISE_PX / structureScale,
             model.height * 0.5,
           ).applyQuaternion(STRUCTURE_ROTATION_INVERSE);
+        }
+        const shieldPulse = 0.5 + 0.5 * Math.sin(seconds * 2.4);
+        if (entry.militaryShieldSurface) {
+          entry.militaryShieldSurface.material.opacity = 0.16 + shieldPulse * 0.06;
+        }
+        if (entry.militaryShieldRim) {
+          entry.militaryShieldRim.material.opacity = 0.58 + shieldPulse * 0.24;
         }
         if (aura) {
           if (entry.auraSelected) {

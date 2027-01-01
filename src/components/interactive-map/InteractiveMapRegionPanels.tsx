@@ -1,11 +1,21 @@
-import { ChevronDown, X } from 'lucide-react';
+import { ChevronDown, Clock, Coins, Sparkles, Timer, Trophy, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { City } from '@/lib/interactiveMapData';
 import type { MapViewMode } from '@/lib/mapAssignments';
 
+export type StructureObjectiveKey =
+  | 'militaryBase'
+  | 'fieldHospital'
+  | 'waterRefinery'
+  | 'energyCell'
+  | 'canyonCaptainMinute5'
+  | 'canyonCaptainMinute15'
+  | 'canyonCaptainMinute25';
+
 interface SelectedRegionPanelProps {
   regionName: string;
   city?: City;
+  objectiveDetails?: StructureObjectiveKey;
   viewingAllianceTag: string | null;
   mapMode: MapViewMode;
   initialAllianceName: string;
@@ -18,6 +28,7 @@ interface SelectedRegionPanelProps {
 export function SelectedRegionPanel({
   regionName,
   city,
+  objectiveDetails,
   viewingAllianceTag,
   mapMode,
   initialAllianceName,
@@ -27,15 +38,30 @@ export function SelectedRegionPanel({
   onClose,
 }: SelectedRegionPanelProps) {
   const { t } = useTranslation();
+  const objectiveKey = objectiveDetails
+    ? `canyonClashMap.structureDetails.objectives.${objectiveDetails}`
+    : undefined;
+  const buffsGranted = objectiveKey
+    ? t(`${objectiveKey}.buffsGranted`, { defaultValue: '' })
+    : '';
+  const objectiveNote = objectiveKey
+    ? t(`${objectiveKey}.note`, { defaultValue: '' })
+    : '';
+  const timingLabel = objectiveDetails?.startsWith('canyonCaptain')
+    ? 'spawnTime'
+    : 'openTime';
+  const hasPointYields = Boolean(
+    objectiveDetails && !objectiveDetails.startsWith('canyonCaptain'),
+  );
 
   return (
     <section
-      className={`map-selected-region${viewingAllianceTag ? ' map-selected-region-with-alliance' : ''}`}
+      className={`map-selected-region${viewingAllianceTag ? ' map-selected-region-with-alliance' : ''}${objectiveDetails ? ' map-selected-region-objective' : ''}`}
       aria-live="polite"
       data-testid="map-selected-region"
     >
       <div className="map-selected-region-heading">
-        <h2>{regionName}</h2>
+        <h2>{objectiveKey ? t(`${objectiveKey}.name`) : regionName}</h2>
         <button
           type="button"
           className="map-assignment-close"
@@ -45,21 +71,74 @@ export function SelectedRegionPanel({
           <X size={14} />
         </button>
       </div>
-      {showCityCoordinates && city && (
-        <p data-testid="map-selected-city-coordinates">
-          {t('pages.leadership.map.coordinates', {
-            x: city.x.toFixed(1),
-            y: city.y.toFixed(1),
-          })}
-        </p>
+      {objectiveNote && (
+        <p className="map-selected-region-objective-note">{objectiveNote}</p>
       )}
-      {mapMode === 'both' ? (
-        <>
-          <p>{t('pages.leadership.map.assignmentModes.initial')}: {initialAllianceName}</p>
-          <p>{t('pages.leadership.map.assignmentModes.final')}: {finalAllianceName}</p>
-        </>
+      {objectiveDetails ? (
+        <dl className="map-selected-region-objective-details">
+          <div>
+            <dt><Clock size={14} aria-hidden="true" />{t(`canyonClashMap.structureDetails.${timingLabel}`)}</dt>
+            <dd>{objectiveKey && t(`${objectiveKey}.spawnOpenTime`)}</dd>
+          </div>
+          {buffsGranted && (
+            <div>
+              <dt><Sparkles size={14} aria-hidden="true" />{t('canyonClashMap.structureDetails.buffsGranted')}</dt>
+              <dd>{buffsGranted}</dd>
+            </div>
+          )}
+          {hasPointYields && (
+            <div>
+              <dt><Coins size={14} aria-hidden="true" />{t('canyonClashMap.structureDetails.points')}</dt>
+              <dd className={`map-selected-region-point-yields${objectiveDetails === 'energyCell' ? ' map-selected-region-point-yields-single' : ''}`}>
+                {objectiveDetails === 'energyCell' ? (
+                  <span className="map-selected-region-point-card">
+                    <span className="map-selected-region-point-card-heading">
+                      <Trophy size={13} aria-hidden="true" />
+                      <span>{objectiveKey && t(`${objectiveKey}.returnLabel`)}</span>
+                    </span>
+                    <strong>{objectiveKey && t(`${objectiveKey}.returnPoints`)}</strong>
+                  </span>
+                ) : (
+                  <>
+                    <span className="map-selected-region-point-card">
+                      <span className="map-selected-region-point-card-heading">
+                        <Trophy size={13} aria-hidden="true" />
+                        <span>{t('canyonClashMap.structureDetails.firstCapture')}</span>
+                      </span>
+                      <strong>{objectiveKey && t(`${objectiveKey}.firstCapturePoints`)}</strong>
+                    </span>
+                    <span className="map-selected-region-point-card">
+                      <span className="map-selected-region-point-card-heading">
+                        <Timer size={13} aria-hidden="true" />
+                        <span>{t('canyonClashMap.structureDetails.pointsPerMinute')}</span>
+                      </span>
+                      <strong>{objectiveKey && t(`${objectiveKey}.sustainedPoints`)}</strong>
+                    </span>
+                  </>
+                )}
+              </dd>
+            </div>
+          )}
+        </dl>
       ) : (
-        <p>{t('pages.leadership.map.alliance')}: {currentAllianceName}</p>
+        <>
+          {showCityCoordinates && city && (
+            <p data-testid="map-selected-city-coordinates">
+              {t('pages.leadership.map.coordinates', {
+                x: city.x.toFixed(1),
+                y: city.y.toFixed(1),
+              })}
+            </p>
+          )}
+          {mapMode === 'both' ? (
+            <>
+              <p>{t('pages.leadership.map.assignmentModes.initial')}: {initialAllianceName}</p>
+              <p>{t('pages.leadership.map.assignmentModes.final')}: {finalAllianceName}</p>
+            </>
+          ) : (
+            <p>{t('pages.leadership.map.alliance')}: {currentAllianceName}</p>
+          )}
+        </>
       )}
     </section>
   );

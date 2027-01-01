@@ -7895,6 +7895,102 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   font-size: 13px;
 }
 
+.map-selected-region-objective {
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+}
+
+.map-selected-region-objective-details {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.map-selected-region-objective-details div {
+  display: grid;
+  gap: 3px;
+}
+
+.map-selected-region-objective-details dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8fa4b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.map-selected-region-objective-details dt svg {
+  flex: 0 0 auto;
+  color: #79baff;
+}
+
+.map-selected-region-objective-details dd {
+  margin: 0;
+  color: #dce8f4;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.map-selected-region-objective-details > div:not(:last-child) {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(144, 175, 207, 0.16);
+}
+
+.map-selected-region-objective-note {
+  margin: 5px 0 0;
+  color: #9eb1c5;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.map-selected-region-objective-details .map-selected-region-point-yields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.map-selected-region-objective-details .map-selected-region-point-yields-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.map-selected-region-point-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(144, 175, 207, 0.18);
+  border-radius: 7px;
+  background: rgba(144, 175, 207, 0.07);
+}
+
+.map-selected-region-point-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-selected-region-point-card-heading > svg {
+  flex: 0 0 auto;
+  color: #f5c96a;
+}
+
+.map-selected-region-point-card-heading > span {
+  color: #9eb1c5;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.map-selected-region-point-card strong {
+  margin: 0;
+  color: #f3f7fb;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .map-alliance-summary {
   position: absolute;
   z-index: 12;
@@ -9961,6 +10057,10 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
     right: 8px;
     width: calc(min(240px, 50vw) - 30px);
     padding: 9px;
+  }
+
+  .map-selected-region-objective {
+    width: min(360px, calc(100% - 16px));
   }
 
   .map-selected-region h2 {

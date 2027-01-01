@@ -48,8 +48,15 @@ import {
   type MapViewMode,
   type RegionAllianceAssignment,
 } from '@/lib/mapAssignments';
-import { calculatePinchMapView, constrainMapPan } from '@/lib/mapViewport';
+import { calculatePinchMapView, constrainMapPan, isMapPointerTap } from '@/lib/mapViewport';
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '@/lib/mapConstants';
+import {
+  getCanyonBossEventMode,
+  isEnergyStationActive,
+  isCanyonStructureVisible,
+  isMilitaryCenterShieldVisible,
+  type CanyonBossEventMode,
+} from '@/lib/canyonStructureVisibility';
 import { InteractiveMapSidebar } from './InteractiveMapSidebar';
 import { InteractiveMapZoomControls } from './InteractiveMapZoomControls';
 import { MapStageControl } from './MapStageControl';
@@ -57,6 +64,7 @@ import { PersonalMapModeEditorDialog } from './PersonalMapModeEditorDialog';
 import {
   AllianceSummaryPanel,
   SelectedRegionPanel,
+  type StructureObjectiveKey,
 } from './InteractiveMapRegionPanels';
 import {
   InteractiveMapAllianceDialog,
@@ -107,9 +115,12 @@ import {
 import { getPersonalMapAllianceTag } from '@/lib/personalMapApi';
 import { deletePlayerImage, readPlayerImage, savePlayerImage } from '@/lib/playerImageStore';
 import {
+  getPlayerHqDisplayPosition,
   PLAYER_HQ_AURA_DURATION_MS,
+  PLAYER_HQ_POSITION_TRANSITION_DURATION_MS,
   PLAYER_AVATAR_RIGHT_OFFSET,
   PLAYER_AVATAR_SIZE,
+  type PlayerHqPositionTransition,
 } from '@/lib/playerStructureLayout';
 import {
   getAssignableMapRegions,
@@ -117,6 +128,7 @@ import {
   getStructureAssignmentLabel,
   getStructureAwareRegionSelection,
   getCanyonStructureAssignmentTargets,
+  shouldShowStructureNameLabel,
   toggleStructureAllianceAssignment,
   getVolcanoStructureAssignmentTargets,
   isPointInStructureTarget,
@@ -245,6 +257,21 @@ const CITY_CAPTURE_BUFFS: Partial<Record<number, { type: CityCaptureBuffType; pe
   4: { type: 'constructionSpeed', percent: 10 },
   5: { type: 'troopAtk', percent: 10 },
   6: { type: 'troopAtk', percent: 15 },
+};
+
+const CANYON_STRUCTURE_OBJECTIVE_KEYS: Partial<
+  Record<City['type'], StructureObjectiveKey>
+> = {
+  'command-tent': 'militaryBase',
+  'field-hospital': 'fieldHospital',
+  'water-plant': 'waterRefinery',
+  'power-furnace': 'energyCell',
+};
+
+const CANYON_BOSS_OBJECTIVE_KEYS: Record<CanyonBossEventMode, StructureObjectiveKey> = {
+  minute5: 'canyonCaptainMinute5',
+  minute15: 'canyonCaptainMinute15',
+  minute25: 'canyonCaptainMinute25',
 };
 
 function regionDisplayName(name: string, t: (key: string, options?: Record<string, unknown>) => string): string {
@@ -806,6 +833,9 @@ export interface InteractiveMapEditorProps {
   fixedOuterRegionPatternId?: PersonalMapModePatternId;
   mapStageActions?: ReactNode;
   showUnassignedCities?: boolean;
+  hideStructureNameLabelsForTypes?: readonly City['type'][];
+  showCanyonStructureDetails?: boolean;
+  showStructureAssignmentPopup?: boolean;
   availablePersonalMaps?: PersonalMapSummary[];
   selectedMapId?: string | null;
   mapsLoading?: boolean;
@@ -895,6 +925,9 @@ export function InteractiveMapEditor({
   fixedOuterRegionPatternId,
   mapStageActions,
   showUnassignedCities = true,
+  hideStructureNameLabelsForTypes = [],
+  showCanyonStructureDetails = false,
+  showStructureAssignmentPopup = true,
   availablePersonalMaps = [],
   selectedMapId,
   mapsLoading = false,
@@ -1108,6 +1141,7 @@ export function InteractiveMapEditor({
   const serverAssignmentVersionsRef = useRef<Record<string, number>>({ initial: 0, final: 0 });
   const assignmentAnimationsRef = useRef(new Map<string, AssignmentAnimation>());
   const stageViewTransitionRef = useRef<StageViewTransition | null>(null);
+  const playerHqPositionTransitionRef = useRef<PlayerHqPositionTransition | null>(null);
   const savePromiseRef = useRef<Promise<void> | null>(null);
   const saveResultTimeoutRef = useRef<number | null>(null);
   const saveQueueRef = useRef(new SerializedSaveQueue());
@@ -1708,6 +1742,17 @@ export function InteractiveMapEditor({
         : undefined;
   const selectedPersonalMode = personalMap?.modes.find(({ id }) => id === selectedModeId);
   const selectedStageMode = stageModes.find(({ id }) => id === selectedModeId);
+  const visibleStructureTargets = useMemo(
+    () => showCanyonStructureDetails
+      ? structureTargets.filter(({ city }) =>
+        isCanyonStructureVisible(city.type, selectedStageMode?.name))
+      : structureTargets,
+    [selectedStageMode?.name, showCanyonStructureDetails, structureTargets],
+  );
+  const visibleStructureCities = useMemo(
+    () => visibleStructureTargets.map(({ city }) => city),
+    [visibleStructureTargets],
+  );
   const mapMode: MapViewMode = compare
     ? 'both'
     : selectedStageMode?.kind === 'initial' ? 'initial' : 'final';
@@ -2353,12 +2398,31 @@ export function InteractiveMapEditor({
         allianceTagFontSize,
       );
     }
-    for (const target of structureTargets) {
-      if (isCanyonStructureType(target.city.type)) {
+    for (const target of visibleStructureTargets) {
+      const position = getPlayerHqDisplayPosition(
+        target.city,
+        playerHqPositionTransitionRef.current,
+        window.performance.now(),
+      );
+      const deltaX = position.x - target.city.x;
+      const deltaY = position.y - target.city.y;
+      const displayTarget = deltaX === 0 && deltaY === 0
+        ? target
+        : {
+          ...target,
+          city: { ...target.city, ...position },
+          labelPoint: target.labelPoint
+            ? {
+              x: target.labelPoint.x + deltaX,
+              y: target.labelPoint.y + deltaY,
+            }
+            : undefined,
+        };
+      if (isCanyonStructureType(displayTarget.city.type)) {
         drawCityMarking(
           ctx,
-          target.city,
-          target.city.name,
+          displayTarget.city,
+          displayTarget.city.name,
           false,
           viewZoom,
           undefined,
@@ -2366,38 +2430,47 @@ export function InteractiveMapEditor({
           allianceTagFontSize,
         );
       }
-      const currentTags = activeAssignmentSet.get(target.region.id) ?? [];
+      const currentTags = activeAssignmentSet.get(displayTarget.region.id) ?? [];
       const displayTags = isBothView
         ? Array.from(new Set([
-          ...(initialAssignmentSet.get(target.region.id) ?? []),
-          ...(finalAssignmentSet.get(target.region.id) ?? []),
+          ...(initialAssignmentSet.get(displayTarget.region.id) ?? []),
+          ...(finalAssignmentSet.get(displayTarget.region.id) ?? []),
         ]))
         : currentTags;
       const displayAllianceTags = displayTags.map(getAllianceDisplayName);
-      const allianceTagLabel = getStructureAssignmentLabel(target.city.name, displayAllianceTags);
-      const labelPosition = target.city.name === 'Turret 1'
+      const isPlayerStructure = displayTarget.city.id.startsWith('player-structure-');
+      const allianceTagLabel = getStructureAssignmentLabel(
+        displayTarget.city.name,
+        displayAllianceTags,
+        shouldShowStructureNameLabel(
+          displayTarget.city,
+          hideStructureNameLabelsForTypes,
+        ),
+      );
+      const labelPosition = displayTarget.city.name === 'Turret 1'
         ? 'top'
-        : target.city.name === 'Turret 3'
+        : displayTarget.city.name === 'Turret 3'
           ? 'top-left'
           : 'bottom';
-      const isPlayerStructure = target.city.id.startsWith('player-structure-');
       const labelContext = isPlayerStructure && playerLabelsCtx ? playerLabelsCtx : ctx;
-      drawStructureLabel(
-        labelContext,
-        target.city,
-        allianceTagLabel,
-        view.scale,
-        allianceTagFontSize,
-        labelPosition,
-        target.hitScale ?? 1,
-        isPlayerStructure ? 11 : target.hitScale ? 3 : 11,
-        target.labelPoint,
-        dpr,
-        isPlayerStructure && target.city.playerImageUrl
-          ? (target.city.width
-            * (2 * PLAYER_AVATAR_RIGHT_OFFSET + PLAYER_AVATAR_SIZE - 100)) / 400
-          : 0,
-      );
+      if (allianceTagLabel) {
+        drawStructureLabel(
+          labelContext,
+          displayTarget.city,
+          allianceTagLabel,
+          view.scale,
+          allianceTagFontSize,
+          labelPosition,
+          displayTarget.hitScale ?? 1,
+          isPlayerStructure ? 11 : displayTarget.hitScale ? 3 : 11,
+          displayTarget.labelPoint,
+          dpr,
+          isPlayerStructure && displayTarget.city.playerImageUrl
+            ? (displayTarget.city.width
+              * (2 * PLAYER_AVATAR_RIGHT_OFFSET + PLAYER_AVATAR_SIZE - 100)) / 400
+            : 0,
+        );
+      }
     }
 
     if (showRegionAllianceLabels) {
@@ -2430,7 +2503,7 @@ export function InteractiveMapEditor({
 
         let curvedLabelRendered = false;
         if (curvedAllianceLabels) {
-          for (const target of structureTargets) {
+          for (const target of visibleStructureTargets) {
             const matchesAssignment = groupRegions.some((region) =>
               target.sectorRegions?.some((sectorRegion) => sectorRegion.id === region.id));
             if (!matchesAssignment) continue;
@@ -2502,7 +2575,7 @@ export function InteractiveMapEditor({
         ctx.restore();
       }
     }
-  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, curvedAllianceLabels, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionHighlights, regionsById, selectedPersonalMode, selectedStageMode, selectedRegionIds, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, showRegionBorders, structureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
+  }, [activeAssignmentKey, activeAssignmentSet, allianceGroupLabelCenters, assignmentRegions, assignmentSets, assignmentStage, capitalMapAllianceGroupBoundaries, capitalMapAllianceGroups, capitalMapRegionAdjacencies, curvedAllianceLabels, data, finalAssignmentKey, finalAssignmentSet, finalStagePatternId, getAllianceColor, getAllianceDisplayName, getView, highlightedUnassignedLevel, hover, initialAssignmentKey, initialAssignmentSet, initialStagePatternId, isBothView, isPersonalMap, mapMode, personalMap?.alliances, readOnly, regionHighlights, regionsById, selectedPersonalMode, selectedStageMode, selectedRegionIds, selection, showAssignmentPatterns, showMapFrame, showRegionAllianceLabels, showRegionBorders, structureTargets, visibleStructureTargets, t, tutorialHighlightAssignmentRegion, unassignableCentralRegionId, viewingAllianceTag, zoom]);
 
   useEffect(() => {
     if (!exportCanvasRef) return;
@@ -2570,11 +2643,24 @@ export function InteractiveMapEditor({
       }
       return true;
     };
+    const hasActivePlayerHqPositionTransition = () => {
+      const transition = playerHqPositionTransitionRef.current;
+      if (!transition?.fromPositions.size) return false;
+      if (
+        window.performance.now() - transition.startedAt >=
+        PLAYER_HQ_POSITION_TRANSITION_DURATION_MS
+      ) {
+        playerHqPositionTransitionRef.current = null;
+        return false;
+      }
+      return true;
+    };
     if (
       !animateAllianceGlow &&
       !animateSelectedRegions &&
       !hasActiveAssignmentAnimations() &&
-      !hasActiveStageTransition()
+      !hasActiveStageTransition() &&
+      !hasActivePlayerHqPositionTransition()
     ) return;
     let frameId = 0;
     const animate = () => {
@@ -2583,7 +2669,8 @@ export function InteractiveMapEditor({
         animateAllianceGlow ||
         animateSelectedRegions ||
         hasActiveAssignmentAnimations() ||
-        hasActiveStageTransition()
+        hasActiveStageTransition() ||
+        hasActivePlayerHqPositionTransition()
       ) {
         frameId = window.requestAnimationFrame(animate);
       }
@@ -2674,6 +2761,16 @@ export function InteractiveMapEditor({
     if (compare) return;
     const mapPoint = screenToMap(clientX, clientY);
     const region = hitTest(mapPoint);
+    if (
+      region
+      && !showStructureAssignmentPopup
+      && structureTargets.some(({ region: targetRegion }) => targetRegion.id === region.id)
+    ) {
+      setSelection(region);
+      setAssignmentPopup(null);
+      setSelectedRegionIds([]);
+      return;
+    }
     if (region && mapAssignmentsLoaded && stageRef.current) {
       const bounds = stageRef.current.getBoundingClientRect();
       const anchorX = clientX - bounds.left;
@@ -2794,6 +2891,10 @@ export function InteractiveMapEditor({
     updateCursorPosition(event.clientX, event.clientY, event.currentTarget);
     const structureDrag = structureDragRef.current;
     if (structureDrag?.pointerId === event.pointerId) {
+      if (Math.hypot(
+        event.clientX - structureDrag.startClient.x,
+        event.clientY - structureDrag.startClient.y,
+      ) <= 5) return;
       const mapPoint = screenToMap(event.clientX, event.clientY);
       const startPoint = screenToMap(structureDrag.startClient.x, structureDrag.startClient.y);
       const delta = { x: mapPoint.x - startPoint.x, y: mapPoint.y - startPoint.y };
@@ -2871,24 +2972,36 @@ export function InteractiveMapEditor({
   const handlePointerUp = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     if (structureDragRef.current?.pointerId === event.pointerId) {
       const { cityId, position, startMap } = structureDragRef.current;
+      const isTap = isMapPointerTap(
+        pointerStartPositionsRef.current.get(event.pointerId),
+        { x: event.clientX, y: event.clientY },
+        event.pointerType,
+        event.button,
+      );
       if (position.x !== startMap.x || position.y !== startMap.y) {
-        onStructurePositionChange?.(
-          cityId,
-          position,
-          Object.fromEntries(data.cities.map(({ id, x, y }) => [id, { x, y }])),
-        );
+        if (!isTap) {
+          onStructurePositionChange?.(
+            cityId,
+            position,
+            Object.fromEntries(data.cities.map(({ id, x, y }) => [id, { x, y }])),
+          );
+        }
       }
       structureDragRef.current = null;
       pointerStartPositionsRef.current.delete(event.pointerId);
       activePointersRef.current.delete(event.pointerId);
       setDrag(null);
+      if (isTap) openAssignmentAt(event.clientX, event.clientY);
       return;
     }
     const pointerStart = pointerStartPositionsRef.current.get(event.pointerId);
     const wasPinch = pinchGestureRef.current;
-    const isTap = pointerStart
-      && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) <= 5
-      && (event.pointerType === 'touch' || event.button === 0);
+    const isTap = isMapPointerTap(
+      pointerStart,
+      { x: event.clientX, y: event.clientY },
+      event.pointerType,
+      event.button,
+    );
     if (isTap && !wasPinch) {
       if (readOnly) {
         setSelection(hitTest(screenToMap(event.clientX, event.clientY)));
@@ -3065,6 +3178,14 @@ export function InteractiveMapEditor({
     : [];
   const selectedRegionCity = selectedRegion
     ? getRegionPrimaryCity(selectedRegion, assignmentCities)
+    : undefined;
+  const selectedBossEventMode = getCanyonBossEventMode(selectedStageMode?.name);
+  const selectedStructureObjectiveDetails = showCanyonStructureDetails && selectedRegionCity
+    ? selectedRegionCity.type === 'mutant-brute'
+      ? selectedBossEventMode
+        ? CANYON_BOSS_OBJECTIVE_KEYS[selectedBossEventMode]
+        : undefined
+      : CANYON_STRUCTURE_OBJECTIVE_KEYS[selectedRegionCity.type]
     : undefined;
   const selectedRegionLevel = selectedRegion
     ? getRegionLevel(selectedRegion, assignmentCities)
@@ -3654,6 +3775,26 @@ export function InteractiveMapEditor({
     selectedPersonalMode?.patternId,
     selectedStageMode?.kind,
   ]);
+  const startPlayerHqPositionTransition = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      playerHqPositionTransitionRef.current = null;
+      return;
+    }
+    const startedAt = window.performance.now();
+    const fromPositions = new Map(
+      data.cities
+        .filter((city) => city.id.startsWith('player-structure-'))
+        .map((city) => [
+          city.id,
+          getPlayerHqDisplayPosition(
+            city,
+            playerHqPositionTransitionRef.current,
+            startedAt,
+          ),
+        ]),
+    );
+    playerHqPositionTransitionRef.current = { fromPositions, startedAt };
+  }, [data.cities]);
   const handlePersonalModeCreated = useCallback((mode: PersonalMapMode) => {
     startStageViewTransition();
     const nextSets = { ...assignmentSetsRef.current, [mode.id]: new Map<string, string[]>() };
@@ -3672,6 +3813,7 @@ export function InteractiveMapEditor({
     if (!mode) return;
     if (!compare && modeId !== selectedModeId) {
       startStageViewTransition();
+      startPlayerHqPositionTransition();
     } else if (compare) {
       stageViewTransitionRef.current = null;
     }
@@ -3685,6 +3827,7 @@ export function InteractiveMapEditor({
     selectMode,
     selectedModeId,
     stageModes,
+    startPlayerHqPositionTransition,
     startStageViewTransition,
   ]);
   const handleCompareChange = useCallback((nextCompare: boolean) => {
@@ -3947,7 +4090,12 @@ export function InteractiveMapEditor({
             <Suspense fallback={null}>
               <ThreeMapStructuresLayer
                 ref={threeStructuresRef}
-                cities={structureCities}
+                cities={visibleStructureCities}
+                energyStationActive={showCanyonStructureDetails &&
+                  isEnergyStationActive(selectedStageMode)}
+                playerHqPositionTransition={playerHqPositionTransitionRef.current}
+                showMilitaryCenterShield={showCanyonStructureDetails &&
+                  isMilitaryCenterShieldVisible(selectedStageMode)}
                 mapWidth={data.mapWidth}
                 mapHeight={data.mapHeight}
                 zoom={zoom}
@@ -4069,17 +4217,18 @@ export function InteractiveMapEditor({
               </div>
             </aside>
           )}
-          {readOnly && selectedRegion && (
+          {selectedRegion && (readOnly || selectedStructureObjectiveDetails) && (
             <SelectedRegionPanel
               regionName={selectedRegionName}
               city={selectedRegionCity}
+              objectiveDetails={selectedStructureObjectiveDetails}
               viewingAllianceTag={viewingAllianceTag}
               mapMode={mapMode}
               initialAllianceName={getAssignmentDisplayName(initialSelectedAllianceTag)}
               finalAllianceName={getAssignmentDisplayName(finalSelectedAllianceTag)}
               currentAllianceName={currentAllianceName}
               showCityCoordinates={showSelectedCityCoordinates}
-              onClose={() => setSelection(null)}
+              onClose={dismissAssignment}
             />
           )}
           {showAllianceOverlays && viewingAlliance && (

@@ -11,6 +11,7 @@ import {
   resolveCanyonStructurePositions,
   saveCanyonStructureModePositions,
   saveCanyonStructurePosition,
+  saveCanyonStructurePositionExport,
 } from '@/lib/canyonStructurePositions';
 import { parseMapData } from '@/lib/interactiveMapData';
 import canyonClashMapJson from '@/lib/maps/canyon-clash-map.json';
@@ -86,6 +87,27 @@ describe('Canyon Clash structure positions', () => {
     expect(readCanyonStructurePositions('map-one')).toEqual({
       'player-structure-player-1': { x: 275, y: 840 },
     });
+  });
+
+  it('restores imported default and per-mode structure positions', () => {
+    const positionExport = {
+      defaultPositions: { 'city-002': { x: 100, y: 200 } },
+      modePositions: {
+        'minute-5': {
+          edited: true as const,
+          positions: { 'city-002': { x: 150, y: 250 } },
+        },
+        'minute-10': {
+          edited: true as const,
+          positions: { 'city-002': { x: 180, y: 280 } },
+        },
+      },
+    };
+
+    saveCanyonStructurePositionExport('imported-map', positionExport);
+
+    expect(readCanyonStructurePositions('imported-map')).toEqual(positionExport.defaultPositions);
+    expect(readCanyonStructureModePositions('imported-map')).toEqual(positionExport.modePositions);
   });
 
   it('inherits unedited mode positions and isolates edited mode snapshots', () => {

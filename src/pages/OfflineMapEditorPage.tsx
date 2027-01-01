@@ -25,13 +25,15 @@ import {
   writeLocalPersonalMapCollection,
   type LocalPersonalMapCollection,
 } from '@/lib/localPersonalMapStore';
-import type { MapExport } from '@/lib/interactiveMapData';
+import type { City, MapExport } from '@/lib/interactiveMapData';
 import {
   applyCanyonStructurePositions,
   readCanyonStructurePositions,
   readCanyonStructureModePositions,
   resolveCanyonStructurePositions,
   saveCanyonStructureModePositions,
+  saveCanyonStructurePositionExport,
+  type CanyonStructurePositionExport,
   type CanyonStructurePositions,
 } from '@/lib/canyonStructurePositions';
 import type { MapImageLegendEntry } from '@/components/MapImageDownloadButton';
@@ -41,13 +43,49 @@ import {
   parsePersonalMapFile,
   serializePersonalMapFile,
   type PersonalMapFileBundle,
+  type PersonalMapPlayerImages,
 } from '@/lib/personalMapFile';
 import { importPersonalMapIntoCollection } from '@/lib/personalMapImport';
-import { MAX_PERSONAL_MAP_PLAYERS } from '@/lib/personalMapValidation';
+import { readPlayerImage, savePlayerImage } from '@/lib/playerImageStore';
+import {
+  MAX_PERSONAL_MAP_PLAYERS,
+  normalizePersonalAllianceTag,
+} from '@/lib/personalMapValidation';
 import {
   getAssignableMapRegions,
   getCentralStructureAssignmentTargets,
 } from '@/lib/mapStructureTargets';
+
+function readBlobAsDataUrl(blob: Blob): Promise<string> {
+  if (!blob.type.startsWith('image/')) {
+    return Promise.reject(new Error('A saved player picture is not a valid image.'));
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('Unable to read a player image for map export.'));
+        return;
+      }
+      resolve(reader.result);
+    };
+    reader.onerror = () => reject(
+      reader.error ?? new Error('Unable to read a player image for map export.'),
+    );
+    reader.readAsDataURL(blob);
+  });
+}
+
+function playerImageFromDataUrl(dataUrl: string): Blob {
+  const commaIndex = dataUrl.indexOf(',');
+  const mimeType = dataUrl.slice(5, dataUrl.indexOf(';'));
+  const binary = window.atob(dataUrl.slice(commaIndex + 1));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return new Blob([bytes], { type: mimeType });
+}
 
 type OfflinePresetMode = Pick<PersonalMapMode, 'name' | 'patternId'> & {
   description?: string;
@@ -62,6 +100,9 @@ interface OfflineMapEditorPageProps {
   showMapFrame?: boolean;
   showRegionBorders?: boolean;
   structureOnlyAssignment?: boolean;
+  hideStructureNameLabelsForTypes?: readonly City['type'][];
+  showCanyonStructureDetails?: boolean;
+  showStructureAssignmentPopup?: boolean;
   playerCentric?: boolean;
   draggableStructures?: boolean;
   persistStructurePositions?: boolean;
@@ -322,6 +363,9 @@ export function OfflineMapEditorPage({
   showMapFrame = true,
   showRegionBorders = true,
   structureOnlyAssignment = false,
+  hideStructureNameLabelsForTypes,
+  showCanyonStructureDetails = false,
+  showStructureAssignmentPopup = true,
   playerCentric = false,
   draggableStructures = false,
   persistStructurePositions = false,
@@ -760,9 +804,45 @@ export function OfflineMapEditorPage({
     }));
   }, [commitMap]);
 
-  const handleExportMap = useCallback(() => {
+  const handleExportMap = useCallback(async () => {
+    setMapFileBusy(true);
     try {
-      const contents = serializePersonalMapFile(mapRef.current);
+      let canyonStructurePositionExport: CanyonStructurePositionExport | undefined;
+      if (persistStructurePositions) {
+        const defaultPositions = readCanyonStructurePositions(selectedMapEntry.id);
+        for (const city of mapDefinition.cities) {
+          defaultPositions[city.id] ??= { x: city.x, y: city.y };
+        }
+        const savedModePositions = readCanyonStructureModePositions(selectedMapEntry.id);
+        const modePositions = Object.fromEntries(mapRef.current.modes.map((mode) => [
+          mode.id,
+          {
+            edited: true as const,
+            positions: resolveCanyonStructurePositions(
+              mapRef.current.modes,
+              mode.id,
+              defaultPositions,
+              savedModePositions,
+            ),
+          },
+        ]));
+        canyonStructurePositionExport = { defaultPositions, modePositions };
+      }
+      let playerImages: PersonalMapPlayerImages | undefined;
+      if (playerCentric) {
+        const entries = await Promise.all(mapRef.current.alliances.map(async ({ id }) => {
+          const image = await readPlayerImage(id);
+          return image ? [id, await readBlobAsDataUrl(image)] as const : null;
+        }));
+        playerImages = Object.fromEntries(
+          entries.filter((entry): entry is readonly [string, string] => entry !== null),
+        );
+      }
+      const contents = serializePersonalMapFile(
+        mapRef.current,
+        canyonStructurePositionExport,
+        playerImages,
+      );
       const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
       const link = document.createElement('a');
       link.href = url;
@@ -772,8 +852,17 @@ export function OfflineMapEditorPage({
       toast.success(t('personalMap.mapExportSuccess'));
     } catch (error) {
       reportMapActionError(error, 'Unable to export the current map.');
+    } finally {
+      setMapFileBusy(false);
     }
-  }, [reportMapActionError, t]);
+  }, [
+    mapDefinition.cities,
+    persistStructurePositions,
+    playerCentric,
+    reportMapActionError,
+    selectedMapEntry.id,
+    t,
+  ]);
 
   const handleImportMap = useCallback(async (file: File) => {
     setMapFileBusy(true);
@@ -797,12 +886,17 @@ export function OfflineMapEditorPage({
       ).map(({ id }) => id));
       const maxEntries = playerCentric ? MAX_PERSONAL_MAP_PLAYERS : undefined;
       const entryType = playerCentric ? 'player' : undefined;
-      const importedMapData = parsePersonalMapFile(
+      const parsedMapData = parsePersonalMapFile(
         contents,
         validRegionIds,
         maxEntries,
         entryType,
       );
+      const {
+        canyonStructurePositions: importedCanyonStructurePositions,
+        playerImages: importedPlayerImages,
+        ...importedMapData
+      } = parsedMapData;
       const current = collectionRef.current;
       const sharedAlliances = sharedAllianceStorageKey
         ? current.maps[0]?.map.alliances ?? []
@@ -820,6 +914,23 @@ export function OfflineMapEditorPage({
       };
       const importedMap = collection.maps.find(({ id }) => id === collection.selectedMapId)?.map;
       if (!importedMap) throw new Error('The imported map could not be selected.');
+      if (persistStructurePositions && importedCanyonStructurePositions) {
+        saveCanyonStructurePositionExport(
+          collection.selectedMapId,
+          importedCanyonStructurePositions,
+        );
+      }
+      if (playerCentric && importedPlayerImages) {
+        for (const [sourcePlayerId, dataUrl] of Object.entries(importedPlayerImages)) {
+          const sourcePlayer = importedMapData.alliances.find(({ id }) => id === sourcePlayerId);
+          const importedPlayer = sourcePlayer && importedMap.alliances.find(({ tag }) =>
+            normalizePersonalAllianceTag(tag) === normalizePersonalAllianceTag(sourcePlayer.tag));
+          if (!importedPlayer) {
+            throw new Error('An imported player image could not be matched to its player.');
+          }
+          await savePlayerImage(importedPlayer.id, playerImageFromDataUrl(dataUrl));
+        }
+      }
       if (imported.sharedAlliances && sharedAllianceStorageKey) {
         writeLocalPersonalMapAlliances(imported.sharedAlliances, sharedAllianceStorageKey);
         onSharedAlliancesChange?.(imported.sharedAlliances);
@@ -840,6 +951,8 @@ export function OfflineMapEditorPage({
     mapDefinition.regions,
     onImportMapBundle,
     onMapCollectionChange,
+    persistStructurePositions,
+    playerCentric,
     onSharedAlliancesChange,
     reportMapActionError,
     saveMapCollection,
@@ -924,6 +1037,9 @@ export function OfflineMapEditorPage({
         showMapFrame={showMapFrame}
         showRegionBorders={showRegionBorders}
         structureOnlyAssignment={structureOnlyAssignment}
+        hideStructureNameLabelsForTypes={hideStructureNameLabelsForTypes}
+        showCanyonStructureDetails={showCanyonStructureDetails}
+        showStructureAssignmentPopup={showStructureAssignmentPopup}
         playerCentric={playerCentric}
         draggableStructures={draggableStructures}
         onStructurePositionChange={persistStructurePositions ? handleStructurePositionChange : undefined}

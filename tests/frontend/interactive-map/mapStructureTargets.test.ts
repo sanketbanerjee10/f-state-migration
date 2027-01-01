@@ -9,6 +9,7 @@ import {
   getStructureAwareRegionSelection,
   getTurretHeadingAngle,
   isPointInStructureTarget,
+  shouldShowStructureNameLabel,
 } from '../../../src/lib/mapStructureTargets';
 
 const map = parseMapData(svsMapJson, 'generic');
@@ -60,6 +61,8 @@ describe('central structure assignment targets', () => {
     )).toBe(false);
     expect(getStructureAssignmentLabel('Capital', ['VIES'])).toBe('Capital: VIES');
     expect(getStructureAssignmentLabel('Turret 1', [])).toBe('Turret 1');
+    expect(getStructureAssignmentLabel('Water 1', ['VIES'], false)).toBe('VIES');
+    expect(getStructureAssignmentLabel('Water 1', [], false)).toBe('');
     expect(getCentralStructureAssignmentTargets(
       map.regions,
       map.cities.map((city) => city.type === 'capital'
@@ -75,6 +78,19 @@ describe('central structure assignment targets', () => {
     for (const { city } of targets) {
       expect(getStructureAssignmentLabel(city.name, [])).toBe(city.name);
     }
+  });
+
+  it('keeps player HQ names visible even when their structure type is hidden', () => {
+    const hiddenTypes = ['command-base'] as const;
+
+    expect(shouldShowStructureNameLabel({
+      id: 'player-structure-player-1',
+      type: 'command-base',
+    }, hiddenTypes)).toBe(true);
+    expect(shouldShowStructureNameLabel({
+      id: 'city-command-base',
+      type: 'command-base',
+    }, hiddenTypes)).toBe(false);
   });
 
   it('excludes the central hex from assignment while retaining its structure targets', () => {

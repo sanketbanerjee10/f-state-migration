@@ -23,6 +23,7 @@ export interface CanyonStructureModel {
   hit: THREE.Mesh;
   height: number;
   setOwner: (colors?: readonly string[]) => void;
+  setActive: (active: boolean) => void;
   animate: (seconds: number) => void;
   dispose: () => void;
 }
@@ -61,6 +62,16 @@ function createKit(
   const group = new THREE.Group();
   const ticks: ((time: number) => void)[] = [];
   const owned: THREE.Material[] = [];
+  const activeStateCallbacks: ((active: boolean) => void)[] = [];
+  let active = true;
+  const setActive = (nextActive: boolean) => {
+    active = nextActive;
+    activeStateCallbacks.forEach((callback) => callback(active));
+  };
+  const onActiveStateChange = (callback: (active: boolean) => void) => {
+    activeStateCallbacks.push(callback);
+    callback(active);
+  };
   const add = (
     geometry: THREE.BufferGeometry,
     color: number,
@@ -169,7 +180,22 @@ function createKit(
     box(C.dark, 4, 4, 1, x, y, height + 3.6);
     ticks.push((time) => lamp.scale.setScalar(1 + 0.08 * Math.sin(time * 9 + x)));
   };
-  return { group, ticks, owned, add, box, cyl, arc, prism, tube, crate, sandbags, lantern };
+  return {
+    group,
+    ticks,
+    owned,
+    add,
+    box,
+    cyl,
+    arc,
+    prism,
+    tube,
+    crate,
+    sandbags,
+    lantern,
+    setActive,
+    onActiveStateChange,
+  };
 }
 
 export type Kit = ReturnType<typeof createKit>;
@@ -267,7 +293,8 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
     lantern(-16, -25, 12);
     return 36;
   },
-  'power-furnace': ({ ticks, add, box, cyl, arc }) => {
+  'power-furnace': ({ ticks, add, box, cyl, arc, onActiveStateChange }) => {
+    const activeLights: THREE.Object3D[] = [];
     const slab = new THREE.Shape([
       [-19, -35],
       [35, -35],
@@ -282,7 +309,8 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
     box(C.stone, 54, 5, 8, 8, -32.5, 5);
     box(C.stone, 23, 5, 8, -25.5, -25.5, 5).rotation.z = -Math.PI / 4;
     for (const [x, y] of [[-20, 20], [20, -20]]) {
-      box(C.fire, 19, 19, 1, x, y, 5, true);
+      box(C.dark, 21, 21, 2, x, y, 4.5);
+      activeLights.push(box(C.fire, 19, 19, 1, x, y, 5, true));
       [[0, 0], [-5, 4], [5, -3], [-3, -5], [4, 5]].forEach(([dx, dy], index) => {
         const flame = add(
           new THREE.ConeGeometry(3.2, 13, 6).rotateX(Math.PI / 2).translate(0, 0, 6.5),
@@ -292,6 +320,7 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
           6,
           true,
         );
+        activeLights.push(flame);
         ticks.push((time) => {
           flame.scale.z = 0.8 + 0.3 * Math.sin(time * 7 + index * 2 + x);
         });
@@ -299,7 +328,8 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
     }
     cyl(C.bronze, 21, 24, 0, 0, 5);
     cyl(C.brass, 23, 4, 0, 0, 29);
-    box(C.fire, 1.5, 11, 13, -21, -1, 8, true);
+    box(C.dark, 2, 11.5, 13.5, -21, -1, 8);
+    activeLights.push(box(C.fire, 1.5, 11, 13, -21, -1, 8.1, true));
     for (const angle of [2.4, 4.6, 5.5, 0.8]) {
       const x = Math.cos(angle) * 23;
       const y = Math.sin(angle) * 23;
@@ -310,15 +340,28 @@ const builders: Record<BaseStructureType, (kit: Kit) => number> = {
     cyl(C.bronze, 12, 44, 0, 0, 33);
     cyl(C.brass, 13.5, 5, 0, 0, 77);
     arc(C.cream, 12.2, 40, 35, -0.5, 1);
-    arc(C.fire, 12.4, 38, 36, 4.62, 0.7, true);
+    activeLights.push(arc(C.fire, 12.4, 38, 36, 4.62, 0.7, true));
     for (let z = 40; z <= 70; z += 6) {
-      add(new THREE.OctahedronGeometry(2.4), C.yellow, Math.cos(3.4) * 12.4, Math.sin(3.4) * 12.4, z, true);
+      activeLights.push(add(
+        new THREE.OctahedronGeometry(2.4),
+        C.yellow,
+        Math.cos(3.4) * 12.4,
+        Math.sin(3.4) * 12.4,
+        z,
+        true,
+      ));
     }
-    const cap = cyl(C.fire, 9, 0.6, 0, 0, 82);
+    const darkCap = cyl(C.dark, 9, 0.6, 0, 0, 82);
+    const cap = cyl(C.fire, 9, 0.6, 0, 0, 82.1);
     const marks = [
       box(C.yellow, 13, 4, 0.5, 0, 0, 82.6, true),
       box(C.yellow, 4, 13, 0.5, 0, 0, 82.6, true),
     ];
+    activeLights.push(cap, ...marks);
+    onActiveStateChange((active) => {
+      darkCap.visible = !active;
+      activeLights.forEach((light) => { light.visible = active; });
+    });
     ticks.push((time) => marks.forEach((mark) => {
       mark.scale.set(
         1 + 0.08 * Math.sin(time * 3),
@@ -436,6 +479,7 @@ export function createCanyonStructureFactory() {
           rig.add(ring);
         });
       },
+      setActive: kit.setActive,
       animate: (seconds) => kit.ticks.forEach((tick) => tick(seconds)),
       dispose() {
         clearRig();

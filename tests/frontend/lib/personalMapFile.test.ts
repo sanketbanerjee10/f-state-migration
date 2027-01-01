@@ -61,6 +61,53 @@ describe('personal map file', () => {
     expect(contents).not.toContain('passwordProtected');
   });
 
+  it('round-trips Canyon structure layouts for the default and every mode', () => {
+    const canyonStructurePositions = {
+      defaultPositions: { 'city-002': { x: 100, y: 200 } },
+      modePositions: {
+        'minute-5': {
+          edited: true as const,
+          positions: { 'city-002': { x: 150, y: 250 } },
+        },
+        'minute-10': {
+          edited: true as const,
+          positions: { 'city-002': { x: 180, y: 280 } },
+        },
+      },
+    };
+    const playerImages = { 'alliance-a': 'data:image/png;base64,AA==' };
+    const contents = serializePersonalMapFile(sampleMap, canyonStructurePositions);
+
+    expect(parsePersonalMapFile(contents).canyonStructurePositions)
+      .toEqual(canyonStructurePositions);
+    expect(parsePersonalMapFile(
+      serializePersonalMapFile(sampleMap, canyonStructurePositions, playerImages),
+    ).playerImages).toEqual(playerImages);
+  });
+
+  it('rejects invalid or unassociated player images in map files', () => {
+    const invalidImageFile = JSON.parse(serializePersonalMapFile(sampleMap)) as Record<string, unknown>;
+    invalidImageFile.playerImages = { 'alliance-a': 'data:text/html;base64,AA==' };
+    expect(() => parsePersonalMapFile(JSON.stringify(invalidImageFile)))
+      .toThrow('The map file contains invalid player images.');
+
+    const unknownPlayerImageFile = JSON.parse(serializePersonalMapFile(sampleMap)) as Record<string, unknown>;
+    unknownPlayerImageFile.playerImages = { 'unknown-player': 'data:image/png;base64,AA==' };
+    expect(() => parsePersonalMapFile(JSON.stringify(unknownPlayerImageFile)))
+      .toThrow('The map file contains player images for unknown players.');
+  });
+
+  it('rejects invalid Canyon structure layouts in imported map files', () => {
+    const file = JSON.parse(serializePersonalMapFile(sampleMap)) as Record<string, unknown>;
+    file.canyonStructurePositions = {
+      defaultPositions: { 'city-002': { x: 'bad', y: 2 } },
+      modePositions: {},
+    };
+
+    expect(() => parsePersonalMapFile(JSON.stringify(file)))
+      .toThrow('The map file contains invalid Canyon Clash structure positions.');
+  });
+
   it('rejects assignments for regions outside the selected map', () => {
     const contents = serializePersonalMapFile(sampleMap);
 

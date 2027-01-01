@@ -18,6 +18,7 @@ import {
   createCanyonStructureLayer,
   type CanyonMapView,
 } from '@/lib/canyonStructureLayer';
+import type { PlayerHqPositionTransition } from '@/lib/playerStructureLayout';
 import {
   applyOwnership,
   buildStructure,
@@ -42,6 +43,9 @@ export interface MapStructureView {
 
 interface ThreeMapStructuresLayerProps {
   cities: City[];
+  energyStationActive?: boolean;
+  playerHqPositionTransition?: PlayerHqPositionTransition | null;
+  showMilitaryCenterShield?: boolean;
   mapWidth: number;
   mapHeight: number;
   zoom: number;
@@ -251,6 +255,9 @@ function disposeStructureScene(sceneState: StructureScene): void {
 function ThreeMapStructuresLayerComponent(
   {
     cities,
+    showMilitaryCenterShield = false,
+    energyStationActive = true,
+    playerHqPositionTransition,
     mapWidth,
     mapHeight,
     zoom,
@@ -267,6 +274,9 @@ function ThreeMapStructuresLayerComponent(
   const canyonLayerRef = useRef<ReturnType<typeof createCanyonStructureLayer> | null>(null);
   const propsRef = useRef({
     cities,
+    energyStationActive: energyStationActive ?? true,
+    playerHqPositionTransition,
+    showMilitaryCenterShield: showMilitaryCenterShield ?? false,
     mapWidth,
     mapHeight,
     zoom,
@@ -279,6 +289,9 @@ function ThreeMapStructuresLayerComponent(
 
   propsRef.current = {
     cities,
+    energyStationActive: energyStationActive ?? true,
+    playerHqPositionTransition,
+    showMilitaryCenterShield: showMilitaryCenterShield ?? false,
     mapWidth,
     mapHeight,
     zoom,
@@ -382,7 +395,12 @@ function ThreeMapStructuresLayerComponent(
       sceneRef.current = createStructureScene(canvas, current.cities);
       if (canyonCanvasRef.current) {
         canyonLayerRef.current = createCanyonStructureLayer(canyonCanvasRef.current);
-        canyonLayerRef.current.setStructures(current.cities);
+        canyonLayerRef.current.setStructures(
+          current.cities,
+          current.playerHqPositionTransition,
+        );
+        canyonLayerRef.current.setMilitaryCenterShield(current.showMilitaryCenterShield);
+        canyonLayerRef.current.setEnergyStationActive(current.energyStationActive);
       }
       renderStructureScene(
         sceneRef.current,
@@ -507,7 +525,9 @@ function ThreeMapStructuresLayerComponent(
       const width = canyonCanvas.clientWidth;
       const height = canyonCanvas.clientHeight;
       const scale = Math.min(width / mapWidth, height / mapHeight) * zoom;
-      canyonLayerRef.current.setStructures(cities);
+      canyonLayerRef.current.setStructures(cities, playerHqPositionTransition);
+      canyonLayerRef.current.setMilitaryCenterShield(showMilitaryCenterShield ?? false);
+      canyonLayerRef.current.setEnergyStationActive(energyStationActive ?? true);
       canyonLayerRef.current.setAssignments(Object.fromEntries(
         Object.entries(allianceColors).map(([id, colors]) =>
           [id, typeof colors === 'string' ? [colors] : colors]),
@@ -520,7 +540,17 @@ function ThreeMapStructuresLayerComponent(
         height,
       }, performance.now() / 1000);
     }
-  }, [allianceColors, cities, mapHeight, mapWidth, pan, zoom]);
+  }, [
+    allianceColors,
+    cities,
+    energyStationActive,
+    mapHeight,
+    mapWidth,
+    pan,
+    playerHqPositionTransition,
+    showMilitaryCenterShield,
+    zoom,
+  ]);
 
   return (
     <>

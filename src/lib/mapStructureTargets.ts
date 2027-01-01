@@ -260,8 +260,17 @@ export function isPointInStructureTarget(point: Point, target: MapStructureAssig
 export function getStructureAssignmentLabel(
   structureName: string,
   allianceTags: string[],
+  includeStructureName = true,
 ): string {
+  if (!includeStructureName) return allianceTags.join(' / ');
   return allianceTags.length ? `${structureName}: ${allianceTags.join(' / ')}` : structureName;
+}
+
+export function shouldShowStructureNameLabel(
+  city: Pick<City, 'id' | 'type'>,
+  hiddenTypes: readonly City['type'][],
+): boolean {
+  return city.id.startsWith('player-structure-') || !hiddenTypes.includes(city.type);
 }
 
 export function toggleStructureAllianceAssignment(

@@ -4,14 +4,19 @@ import {
   MAX_PERSONAL_MAP_ALLIANCES,
   validatePersonalAllianceDrafts,
 } from './personalMapValidation';
+import {
+  parseCanyonStructurePositionExport,
+  type CanyonStructurePositionExport,
+} from './canyonStructurePositions';
 
 const PERSONAL_MAP_FILE_FORMAT = 'state565-personal-map';
 const PERSONAL_MAP_FILE_VERSION = 1;
 const PERSONAL_MAP_BUNDLE_FORMAT = 'state565-capital-war-map';
 const PERSONAL_MAP_BUNDLE_VERSION = 1;
-const MAX_PERSONAL_MAP_FILE_LENGTH = 2_000_000;
+const MAX_PERSONAL_MAP_FILE_LENGTH = 64_000_000;
 
 export type CapitalWarMapSide = 'attack' | 'defence';
+export type PersonalMapPlayerImages = Record<string, string>;
 
 export interface PersonalMapFileBundle {
   maps: Partial<Record<CapitalWarMapSide, SharedPersonalMapData>>;
@@ -33,12 +38,22 @@ function toPortableMap(map: PersonalMapData): SharedPersonalMapData {
   };
 }
 
-export function serializePersonalMapFile(map: PersonalMapData): string {
-  return JSON.stringify({
+export function serializePersonalMapFile(
+  map: PersonalMapData,
+  canyonStructurePositions?: CanyonStructurePositionExport,
+  playerImages?: PersonalMapPlayerImages,
+): string {
+  const contents = JSON.stringify({
     format: PERSONAL_MAP_FILE_FORMAT,
     version: PERSONAL_MAP_FILE_VERSION,
     map: toPortableMap(map),
+    ...(canyonStructurePositions ? { canyonStructurePositions } : {}),
+    ...(playerImages ? { playerImages } : {}),
   }, null, 2);
+  if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
+    throw new Error('The map file is too large to export.');
+  }
+  return contents;
 }
 
 export function serializePersonalMapBundleFile(
@@ -98,6 +113,26 @@ export function validatePersonalMapFileData(
   }
 }
 
+function parsePersonalMapPlayerImages(value: unknown): PersonalMapPlayerImages {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error('The map file contains invalid player images.');
+  }
+
+  const images: PersonalMapPlayerImages = {};
+  for (const [playerId, dataUrl] of Object.entries(value)) {
+    if (
+      !playerId
+      || typeof dataUrl !== 'string'
+      || dataUrl.endsWith(',')
+      || !/^data:image\/[a-zA-Z0-9.+-]+;base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(dataUrl)
+    ) {
+      throw new Error('The map file contains invalid player images.');
+    }
+    images[playerId] = dataUrl;
+  }
+  return images;
+}
+
 export function parsePersonalMapBundleFile(contents: string): PersonalMapFileBundle | null {
   if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
     throw new Error('The map file is too large to import.');
@@ -138,7 +173,10 @@ export function parsePersonalMapFile(
   validRegionIds?: ReadonlySet<string>,
   maxCount = MAX_PERSONAL_MAP_ALLIANCES,
   entryType: 'alliance' | 'player' = 'alliance',
-): SharedPersonalMapData {
+): SharedPersonalMapData & {
+  canyonStructurePositions?: CanyonStructurePositionExport;
+  playerImages?: PersonalMapPlayerImages;
+} {
   if (contents.length > MAX_PERSONAL_MAP_FILE_LENGTH) {
     throw new Error('The map file is too large to import.');
   }
@@ -161,7 +199,20 @@ export function parsePersonalMapFile(
 
   const map = parseSharedPersonalMapResponse(value.map);
   validatePersonalMapFileData(map, validRegionIds, maxCount, entryType);
-  return map;
+  const playerImages = value.playerImages === undefined
+    ? undefined
+    : parsePersonalMapPlayerImages(value.playerImages);
+  if (playerImages && Object.keys(playerImages).some((playerId) =>
+    !map.alliances.some(({ id }) => id === playerId))) {
+    throw new Error('The map file contains player images for unknown players.');
+  }
+  return {
+    ...map,
+    ...(value.canyonStructurePositions === undefined
+      ? {}
+      : { canyonStructurePositions: parseCanyonStructurePositionExport(value.canyonStructurePositions) }),
+    ...(playerImages ? { playerImages } : {}),
+  };
 }
 
 export function getPersonalMapExportFilename(

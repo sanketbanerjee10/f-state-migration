@@ -2653,6 +2653,57 @@
             "minute20": "Power Core · +100,000 points",
             "minute25": "Canyon Captain 3 · +40% battlefield damage dealt"
         },
+        "structureDetails": {
+            "openTime": "Open Time",
+            "spawnTime": "Spawn Time",
+            "buffsGranted": "Buffs Granted",
+            "points": "Points",
+            "firstCapture": "First Capture",
+            "pointsPerMinute": "Points/min",
+            "objectives": {
+                "militaryBase": {
+                    "name": "Military Bases (x2)",
+                    "spawnOpenTime": "Minute 10",
+                    "buffsGranted": "+30% battlefield damage dealt and -5% damage taken",
+                    "firstCapturePoints": "2,700 points",
+                    "sustainedPoints": "1,800"
+                },
+                "fieldHospital": {
+                    "name": "Field Hospitals (x2)",
+                    "spawnOpenTime": "Start",
+                    "buffsGranted": "+50% battlefield healing speed and -5% healing cost",
+                    "firstCapturePoints": "1,800 points",
+                    "sustainedPoints": "1,200"
+                },
+                "waterRefinery": {
+                    "name": "Water Refineries",
+                    "spawnOpenTime": "Start",
+                    "firstCapturePoints": "900 points",
+                    "sustainedPoints": "600"
+                },
+                "energyCell": {
+                    "name": "Energy Station",
+                    "spawnOpenTime": "Minute 20",
+                    "returnLabel": "Upon return to your alliance beacon",
+                    "returnPoints": "100,000 points"
+                },
+                "canyonCaptainMinute5": {
+                    "name": "Canyon Captain (Boss)",
+                    "spawnOpenTime": "Minute 5",
+                    "buffsGranted": "+50% March Speed"
+                },
+                "canyonCaptainMinute15": {
+                    "name": "Canyon Captain (Boss)",
+                    "spawnOpenTime": "Minute 15",
+                    "buffsGranted": "+50% Points"
+                },
+                "canyonCaptainMinute25": {
+                    "name": "Canyon Captain (Boss)",
+                    "spawnOpenTime": "Minute 25",
+                    "buffsGranted": "+40% Damage Dealt"
+                }
+            }
+        },
         "structurePositionsReadFailed": "Saved Canyon Clash structure positions could not be read.",
         "structurePositionsSaveFailed": "Canyon Clash structure positions could not be saved on this device."
     },

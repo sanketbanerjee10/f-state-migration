@@ -9,6 +9,10 @@ export type CanyonStructureModePositions = Record<
   string,
   { edited: true; positions: CanyonStructurePositions }
 >;
+export interface CanyonStructurePositionExport {
+  defaultPositions: CanyonStructurePositions;
+  modePositions: CanyonStructureModePositions;
+}
 
 export function getCanyonStructurePositionsStorageKey(mapId: string): string {
   return `${CANYON_STRUCTURE_POSITIONS_STORAGE_KEY}.${encodeURIComponent(mapId)}`;
@@ -78,6 +82,14 @@ export function saveCanyonStructurePosition(
   return nextPositions;
 }
 
+export function saveCanyonStructurePositions(
+  mapId: string,
+  positions: CanyonStructurePositions,
+  storage: Storage = window.localStorage,
+): void {
+  storage.setItem(getCanyonStructurePositionsStorageKey(mapId), JSON.stringify(positions));
+}
+
 export function readCanyonStructureModePositions(
   mapId: string,
   storage: Storage = window.localStorage,
@@ -134,6 +146,63 @@ export function saveCanyonStructureModePositions(
     JSON.stringify(nextModePositions),
   );
   return nextModePositions;
+}
+
+export function saveCanyonStructurePositionExport(
+  mapId: string,
+  positionExport: CanyonStructurePositionExport,
+  storage: Storage = window.localStorage,
+): void {
+  saveCanyonStructurePositions(mapId, positionExport.defaultPositions, storage);
+  storage.setItem(
+    getCanyonStructureModePositionsStorageKey(mapId),
+    JSON.stringify(positionExport.modePositions),
+  );
+}
+
+export function parseCanyonStructurePositionExport(
+  value: unknown,
+): CanyonStructurePositionExport {
+  if (
+    typeof value !== 'object'
+    || value === null
+    || Array.isArray(value)
+    || !('defaultPositions' in value)
+    || !('modePositions' in value)
+    || typeof value.modePositions !== 'object'
+    || value.modePositions === null
+    || Array.isArray(value.modePositions)
+  ) {
+    throw new Error('The map file contains invalid Canyon Clash structure positions.');
+  }
+
+  let defaultPositions: CanyonStructurePositions;
+  try {
+    defaultPositions = parseStructurePositions(value.defaultPositions);
+  } catch {
+    throw new Error('The map file contains invalid Canyon Clash structure positions.');
+  }
+  const modePositions: CanyonStructureModePositions = {};
+  for (const [modeId, modeState] of Object.entries(value.modePositions)) {
+    if (
+      typeof modeState !== 'object'
+      || modeState === null
+      || !('edited' in modeState)
+      || modeState.edited !== true
+      || !('positions' in modeState)
+    ) {
+      throw new Error('The map file contains invalid Canyon Clash structure positions.');
+    }
+    try {
+      modePositions[modeId] = {
+        edited: true,
+        positions: parseStructurePositions(modeState.positions),
+      };
+    } catch {
+      throw new Error('The map file contains invalid Canyon Clash structure positions.');
+    }
+  }
+  return { defaultPositions, modePositions };
 }
 
 export function resolveCanyonStructurePositions(

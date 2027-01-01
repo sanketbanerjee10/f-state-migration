@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { calculatePinchMapView, constrainMapPan } from '../../../src/lib/mapViewport';
+import {
+  calculatePinchMapView,
+  constrainMapPan,
+  isMapPointerTap,
+} from '../../../src/lib/mapViewport';
 
 describe('constrainMapPan', () => {
+  it('recognizes a primary pointer tap but excludes drags and non-primary clicks', () => {
+    expect(isMapPointerTap({ x: 10, y: 10 }, { x: 13, y: 14 }, 'mouse', 0)).toBe(true);
+    expect(isMapPointerTap({ x: 10, y: 10 }, { x: 16, y: 10 }, 'mouse', 0)).toBe(false);
+    expect(isMapPointerTap({ x: 10, y: 10 }, { x: 10, y: 10 }, 'mouse', 2)).toBe(false);
+    expect(isMapPointerTap({ x: 10, y: 10 }, { x: 16, y: 10 }, 'touch', -1)).toBe(false);
+  });
+
   it('keeps the map within the viewport when zoomed in', () => {
     expect(constrainMapPan({ x: 1200, y: -1000 }, 2, 1000, 800, 1000, 800))
       .toEqual({ x: 1000, y: -800 });
