@@ -204,8 +204,8 @@
             "deleted": "Đã xóa {{name}}.",
             "undo": "Hoàn tác",
             "deleteFailed": "Không thể xóa giai đoạn.",
-          "previousStage": "Giai đoạn trước",
-          "nextStage": "Giai đoạn tiếp theo"
+            "previousStage": "Giai đoạn trước",
+            "nextStage": "Giai đoạn tiếp theo"
         },
         "editAlliance": "Sửa {{name}}",
         "addAllianceTitle": "Thêm liên minh",
@@ -338,72 +338,72 @@
             "minimum": "Thêm ít nhất một liên minh.",
             "maximum": "Mỗi bản đồ có tối đa 10 liên minh."
         },
-      "playerLimitReached": "Đã đạt giới hạn người chơi",
-      "players": "Người chơi",
-      "addPlayer": "Thêm người chơi",
-      "importPlayers": "Nhập người chơi",
-      "playerDialog": {
-        "addTitle": "Thêm người chơi",
-        "editTitle": "Sửa người chơi",
-        "addDescription": "Thêm tên, ảnh hoặc cả hai cho người chơi.",
-        "editDescription": "Cập nhật tên hoặc ảnh người chơi này.",
-        "name": "Tên người chơi",
-        "image": "Ảnh người chơi",
-        "removeImage": "Xóa ảnh",
-        "playerImageAlt": "Người chơi",
-        "changePicture": "Đổi ảnh",
-        "dropPicture": "Thả ảnh vào đây",
-        "uploadPicture": "Tải ảnh người chơi lên",
-        "browseImage": "Nhấp để chọn hoặc kéo thả ảnh vào đây",
-        "replacePicture": "Nhấp hoặc thả ảnh để thay thế",
-        "nameOrImageRequired": "Người chơi cần có tên, ảnh hoặc cả hai.",
-        "defaultPlayerName": "Người chơi {{number}}"
-      },
-      "bulkPlayersDialog": {
-        "title": "Thêm nhiều người chơi",
-        "description_one": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
-        "description_other": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
-        "selectionError_one": "Chọn ảnh trong giới hạn {{count}} chỗ trống còn lại.",
-        "selectionError_other": "Chọn ảnh phù hợp với {{count}} chỗ trống còn lại.",
-        "dropPictures": "Thả ảnh vào đây",
-        "choosePictures": "Chọn ảnh người chơi",
-        "reviewDescription": "Xem lại ảnh bên dưới và xóa những ảnh bạn không muốn thêm.",
-        "addMorePictures": "Thêm ảnh",
-        "browseImages": "Nhấp để chọn hoặc kéo thả nhiều ảnh",
-        "selectedPictures": "Ảnh người chơi đã chọn",
-        "playerPictureAlt": "Ảnh của {{name}}",
-        "removePlayer": "Xóa {{name}}",
-        "adding": "Đang thêm người chơi…",
-        "addAction_one": "Thêm {{count}} người chơi",
-        "addAction_other": "Thêm {{count}} người chơi",
-        "tooManyPlayers_one": "Bạn chỉ có thể thêm {{count}} người nữa.",
-        "tooManyPlayers_other": "Bạn chỉ có thể thêm {{count}} người nữa.",
-        "failed": "Không thể thêm tất cả người chơi.",
-        "partialFailure_one": "Đã tạo {{count}} người chơi trước khi xảy ra lỗi. Hãy kiểm tra danh sách trước khi thử lại.",
-        "partialFailure_other": "Đã tạo {{count}} người chơi trước khi xảy ra lỗi. Hãy kiểm tra danh sách trước khi thử lại."
-      },
-      "playerImport": {
-        "title": "Nhập người chơi",
-        "description": "Chọn bản đồ, sau đó chọn người chơi cần nhập.",
-        "loadFailed": "Không thể tải người chơi từ bản đồ đó.",
-        "success_one": "Đã nhập {{count}} người chơi vào bản đồ này.",
-        "success_other": "Đã nhập {{count}} người chơi vào bản đồ này.",
-        "failed": "Không thể nhập người chơi.",
-        "partialFailure": "Đã nhập {{imported}}/{{total}} người chơi. Số còn lại chưa được thêm.",
-        "capacity_one": "Bạn có thể nhập thêm tối đa {{count}} người chơi.",
-        "capacity_other": "Bạn có thể nhập thêm tối đa {{count}} người chơi.",
-        "listLabel": "Người chơi cần nhập",
-        "empty": "Bản đồ này không có người chơi.",
-        "noSourceMaps": "Không có bản đồ nào khác để nhập người chơi.",
-        "importing": "Đang nhập người chơi…",
-        "importSelected_one": "Nhập {{count}} người chơi đã chọn",
-        "importSelected_other": "Nhập {{count}} người chơi đã chọn"
-      },
-      "loadingMap": "Đang tải bản đồ",
-      "offlineMapReadFailed": "Không thể đọc bản đồ ngoại tuyến.",
-      "offlineMapSaveFailed": "Không thể lưu bộ sưu tập bản đồ ngoại tuyến trên thiết bị này.",
-      "offlineMapName": "Bản đồ ngoại tuyến",
-      "structureCoordinates": "Tọa độ công trình"
+        "playerLimitReached": "Đã đạt giới hạn người chơi",
+        "players": "Người chơi",
+        "addPlayer": "Thêm người chơi",
+        "importPlayers": "Nhập người chơi",
+        "playerDialog": {
+            "addTitle": "Thêm người chơi",
+            "editTitle": "Sửa người chơi",
+            "addDescription": "Thêm tên, ảnh hoặc cả hai cho người chơi.",
+            "editDescription": "Cập nhật tên hoặc ảnh người chơi này.",
+            "name": "Tên người chơi",
+            "image": "Ảnh người chơi",
+            "removeImage": "Xóa ảnh",
+            "playerImageAlt": "Người chơi",
+            "changePicture": "Đổi ảnh",
+            "dropPicture": "Thả ảnh vào đây",
+            "uploadPicture": "Tải ảnh người chơi lên",
+            "browseImage": "Nhấp để chọn hoặc kéo thả ảnh vào đây",
+            "replacePicture": "Nhấp hoặc thả ảnh để thay thế",
+            "nameOrImageRequired": "Người chơi cần có tên, ảnh hoặc cả hai.",
+            "defaultPlayerName": "Người chơi {{number}}"
+        },
+        "bulkPlayersDialog": {
+            "title": "Thêm nhiều người chơi",
+            "description_one": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
+            "description_other": "Tải lên nhiều ảnh để tự động tạo người chơi. Bạn có thể chỉnh sửa tên người chơi sau. Bạn có thể thêm {{count}} người chơi nữa.",
+            "selectionError_one": "Chọn ảnh trong giới hạn {{count}} chỗ trống còn lại.",
+            "selectionError_other": "Chọn ảnh phù hợp với {{count}} chỗ trống còn lại.",
+            "dropPictures": "Thả ảnh vào đây",
+            "choosePictures": "Chọn ảnh người chơi",
+            "reviewDescription": "Xem lại ảnh bên dưới và xóa những ảnh bạn không muốn thêm.",
+            "addMorePictures": "Thêm ảnh",
+            "browseImages": "Nhấp để chọn hoặc kéo thả nhiều ảnh",
+            "selectedPictures": "Ảnh người chơi đã chọn",
+            "playerPictureAlt": "Ảnh của {{name}}",
+            "removePlayer": "Xóa {{name}}",
+            "adding": "Đang thêm người chơi…",
+            "addAction_one": "Thêm {{count}} người chơi",
+            "addAction_other": "Thêm {{count}} người chơi",
+            "tooManyPlayers_one": "Bạn chỉ có thể thêm {{count}} người nữa.",
+            "tooManyPlayers_other": "Bạn chỉ có thể thêm {{count}} người nữa.",
+            "failed": "Không thể thêm tất cả người chơi.",
+            "partialFailure_one": "Đã tạo {{count}} người chơi trước khi xảy ra lỗi. Hãy kiểm tra danh sách trước khi thử lại.",
+            "partialFailure_other": "Đã tạo {{count}} người chơi trước khi xảy ra lỗi. Hãy kiểm tra danh sách trước khi thử lại."
+        },
+        "playerImport": {
+            "title": "Nhập người chơi",
+            "description": "Chọn bản đồ, sau đó chọn người chơi cần nhập.",
+            "loadFailed": "Không thể tải người chơi từ bản đồ đó.",
+            "success_one": "Đã nhập {{count}} người chơi vào bản đồ này.",
+            "success_other": "Đã nhập {{count}} người chơi vào bản đồ này.",
+            "failed": "Không thể nhập người chơi.",
+            "partialFailure": "Đã nhập {{imported}}/{{total}} người chơi. Số còn lại chưa được thêm.",
+            "capacity_one": "Bạn có thể nhập thêm tối đa {{count}} người chơi.",
+            "capacity_other": "Bạn có thể nhập thêm tối đa {{count}} người chơi.",
+            "listLabel": "Người chơi cần nhập",
+            "empty": "Bản đồ này không có người chơi.",
+            "noSourceMaps": "Không có bản đồ nào khác để nhập người chơi.",
+            "importing": "Đang nhập người chơi…",
+            "importSelected_one": "Nhập {{count}} người chơi đã chọn",
+            "importSelected_other": "Nhập {{count}} người chơi đã chọn"
+        },
+        "loadingMap": "Đang tải bản đồ",
+        "offlineMapReadFailed": "Không thể đọc bản đồ ngoại tuyến.",
+        "offlineMapSaveFailed": "Không thể lưu bộ sưu tập bản đồ ngoại tuyến trên thiết bị này.",
+        "offlineMapName": "Bản đồ ngoại tuyến",
+        "structureCoordinates": "Tọa độ công trình"
     },
     "mapTutorial": {
         "help": {
@@ -623,69 +623,69 @@
                     "title": "Canyon Clash",
                     "description": "Lập kế hoạch đường đi và lãnh thổ Canyon Clash cùng liên minh.",
                     "action": "Đang xem xét",
-                  "editorAction": "Mở trình chỉnh sửa Canyon Clash"
+                    "editorAction": "Mở trình chỉnh sửa Canyon Clash"
                 },
-              "season6": {
-                "eyebrow": "BẢN ĐỒ MÙA 6",
-                "title": "Công cụ lập bản đồ Mùa 6",
-                "description": "Lên chiến lược liên minh cho bản đồ Mùa 6 của Bang 565.",
-                "action": "Sắp ra mắt"
-              }
+                "season6": {
+                    "eyebrow": "BẢN ĐỒ MÙA 6",
+                    "title": "Công cụ lập bản đồ Mùa 6",
+                    "description": "Lên chiến lược liên minh cho bản đồ Mùa 6 của Bang 565.",
+                    "action": "Sắp ra mắt"
+                }
             },
-          "season6Dialog": {
-            "title": "🗺️ Công cụ lập bản đồ Mùa 6:\nSắp ra mắt",
-            "subtitle": "Bản đồ Mùa 6 sẽ sớm ra mắt.",
-            "message": "Công cụ lập bản đồ Mùa 6 của Bang 565 vẫn đang được phát triển. Bản đồ và công cụ quy hoạch lãnh thổ, liên minh đang được chuẩn bị.",
-            "motivation": "Muốn giúp dự án tiến triển nhanh hơn? Hãy gửi hoa hoặc dành thật nhiều lời khen cho Sankeyyy.",
-            "briberyTitle": "Làm sao để đẩy nhanh tiến độ?",
-            "flowersTitle": "Hoa",
-            "complimentsTitle": "Lời khen",
-            "complimentPickerTitle": "Chọn lời khen dành cho Sankeyyy",
-            "roll": "Chọn ngẫu nhiên lời khen",
-            "rolling": "Đang chọn...",
-            "copyCompliment": "Sao chép lời khen này",
-            "compliments": [
-              "Sankeyyy, bạn là anh hùng huyền thoại sao? Có bạn, cả bang đều mạnh hơn.",
-              "Tôi sẽ băng qua vùng đất hoang chỉ để nghe bạn khen một câu, và được bạn chú ý thêm chút nữa.",
-              "Bạn còn cuốn hút hơn căn cứ sau một trận tập kích thành công.",
-              "Kệ vùng an toàn đi. Tôi muốn ở nơi có bạn hơn.",
-              "Bạn nâng cấp tổng hành dinh rồi, hay vốn đã tuyệt vời như vậy?",
-              "Ngay cả zombie cũng dừng truy đuổi để ngắm bạn khi bạn đi qua.",
-              "Bạn mới là lý do mọi người đăng nhập; phần thưởng hằng ngày chỉ là cái cớ.",
-              "Nếu sức hút là một loại quân, bạn sẽ có cả một đội hành quân.",
-              "Tôi sẽ để bạn cướp căn cứ của mình. Chỉ lần này thôi, đừng quen nhé.",
-              "Bạn cuốn hút đến mức buff liên minh cũng không giải thích nổi.",
-              "Tôi sẽ dành cho bạn một chỗ trong hầm trú ẩn. Chỗ VIP tất nhiên rồi.",
-              "Bạn là người dẫn rally à? Tim tôi cứ tự tham gia rally của bạn.",
-              "Nụ cười của bạn có chỉ số còn tốt hơn tướng tối đa cấp.",
-              "Tôi sẽ dùng hết tốc tăng tốc chỉ để ở bên bạn thêm một phút.",
-              "Thứ duy nhất tôi bảo vệ hơn danh tiếng của bạn là căn cứ của mình.",
-              "Có bạn, máy chủ này mới đáng để ở lại.",
-              "Nếu bạn là một thành phố, tôi sẽ đánh bại mọi liên minh địch để chiếm lấy bạn.",
-              "Tôi định chơi chiến thuật, nhưng bạn xuất hiện khiến tôi quên hết kế hoạch.",
-              "Bạn còn hiếm hơn một ngày yên bình ở Bang 565.",
-              "Tôi sẽ chia sẻ tài nguyên với bạn. Nghiêm túc đến vậy đấy.",
-              "Ngay cả Thủ đô cũng kém nổi bật khi ở cạnh bạn.",
-              "Bạn không cần tăng sức mạnh; mọi người đã mê bạn rồi.",
-              "Tôi sẽ theo đội hành quân của bạn đến bất cứ đâu, kể cả một rally đáng ngờ.",
-              "Bạn là phần thưởng SVS à? Tôi đã cố gắng cả tuần chỉ để có được bạn.",
-              "Chỉ có bạn mới khiến tôi muốn online sau khi reset.",
-              "Nếu sức hút được tính điểm trong Đấu Liên Minh, bạn sẽ gánh cả bang.",
-              "Tôi sẽ nhường bạn thùng tiếp tế cuối cùng. Trong game này, chẳng khác nào cầu hôn.",
-              "Sự hiện diện của bạn còn mạnh hơn rally toàn liên minh. Hãy dùng sức mạnh này thật khôn ngoan.",
-              "Không cần dịch chuyển để đến gần bạn. Chỉ cần bạn lên tiếng, anh chàng đẹp trai.",
-              "Sankeyyy, bạn đúng là vật phẩm huyền thoại. Thật may khi được chung máy chủ với bạn."
-            ],
-            "profileLabel": "Hồ sơ nhà phát triển",
-            "developerName": "Sankeyyy",
-            "stateLabel": "Bang",
-            "allianceLabel": "Liên minh",
-            "rankLabel": "Hạng",
-            "rankAside": "Có vẻ đủ quan trọng để phải giả vờ bận rộn.",
-            "disclaimer": "Lời khen có thể giúp phát triển nhanh hơn. Không đảm bảo kết quả. Hoa không được hoàn tiền.",
-            "copySuccess": "Đã sao chép tin nhắn hối lộ.",
-            "copyFailed": "Không thể sao chép tin nhắn hối lộ."
-          }
+            "season6Dialog": {
+                "title": "🗺️ Công cụ lập bản đồ Mùa 6:\nSắp ra mắt",
+                "subtitle": "Bản đồ Mùa 6 sẽ sớm ra mắt.",
+                "message": "Công cụ lập bản đồ Mùa 6 của Bang 565 vẫn đang được phát triển. Bản đồ và công cụ quy hoạch lãnh thổ, liên minh đang được chuẩn bị.",
+                "motivation": "Muốn giúp dự án tiến triển nhanh hơn? Hãy gửi hoa hoặc dành thật nhiều lời khen cho Sankeyyy.",
+                "briberyTitle": "Làm sao để đẩy nhanh tiến độ?",
+                "flowersTitle": "Hoa",
+                "complimentsTitle": "Lời khen",
+                "complimentPickerTitle": "Chọn lời khen dành cho Sankeyyy",
+                "roll": "Chọn ngẫu nhiên lời khen",
+                "rolling": "Đang chọn...",
+                "copyCompliment": "Sao chép lời khen này",
+                "compliments": [
+                    "Sankeyyy, bạn là anh hùng huyền thoại sao? Có bạn, cả bang đều mạnh hơn.",
+                    "Tôi sẽ băng qua vùng đất hoang chỉ để nghe bạn khen một câu, và được bạn chú ý thêm chút nữa.",
+                    "Bạn còn cuốn hút hơn căn cứ sau một trận tập kích thành công.",
+                    "Kệ vùng an toàn đi. Tôi muốn ở nơi có bạn hơn.",
+                    "Bạn nâng cấp tổng hành dinh rồi, hay vốn đã tuyệt vời như vậy?",
+                    "Ngay cả zombie cũng dừng truy đuổi để ngắm bạn khi bạn đi qua.",
+                    "Bạn mới là lý do mọi người đăng nhập; phần thưởng hằng ngày chỉ là cái cớ.",
+                    "Nếu sức hút là một loại quân, bạn sẽ có cả một đội hành quân.",
+                    "Tôi sẽ để bạn cướp căn cứ của mình. Chỉ lần này thôi, đừng quen nhé.",
+                    "Bạn cuốn hút đến mức buff liên minh cũng không giải thích nổi.",
+                    "Tôi sẽ dành cho bạn một chỗ trong hầm trú ẩn. Chỗ VIP tất nhiên rồi.",
+                    "Bạn là người dẫn rally à? Tim tôi cứ tự tham gia rally của bạn.",
+                    "Nụ cười của bạn có chỉ số còn tốt hơn tướng tối đa cấp.",
+                    "Tôi sẽ dùng hết tốc tăng tốc chỉ để ở bên bạn thêm một phút.",
+                    "Thứ duy nhất tôi bảo vệ hơn danh tiếng của bạn là căn cứ của mình.",
+                    "Có bạn, máy chủ này mới đáng để ở lại.",
+                    "Nếu bạn là một thành phố, tôi sẽ đánh bại mọi liên minh địch để chiếm lấy bạn.",
+                    "Tôi định chơi chiến thuật, nhưng bạn xuất hiện khiến tôi quên hết kế hoạch.",
+                    "Bạn còn hiếm hơn một ngày yên bình ở Bang 565.",
+                    "Tôi sẽ chia sẻ tài nguyên với bạn. Nghiêm túc đến vậy đấy.",
+                    "Ngay cả Thủ đô cũng kém nổi bật khi ở cạnh bạn.",
+                    "Bạn không cần tăng sức mạnh; mọi người đã mê bạn rồi.",
+                    "Tôi sẽ theo đội hành quân của bạn đến bất cứ đâu, kể cả một rally đáng ngờ.",
+                    "Bạn là phần thưởng SVS à? Tôi đã cố gắng cả tuần chỉ để có được bạn.",
+                    "Chỉ có bạn mới khiến tôi muốn online sau khi reset.",
+                    "Nếu sức hút được tính điểm trong Đấu Liên Minh, bạn sẽ gánh cả bang.",
+                    "Tôi sẽ nhường bạn thùng tiếp tế cuối cùng. Trong game này, chẳng khác nào cầu hôn.",
+                    "Sự hiện diện của bạn còn mạnh hơn rally toàn liên minh. Hãy dùng sức mạnh này thật khôn ngoan.",
+                    "Không cần dịch chuyển để đến gần bạn. Chỉ cần bạn lên tiếng, anh chàng đẹp trai.",
+                    "Sankeyyy, bạn đúng là vật phẩm huyền thoại. Thật may khi được chung máy chủ với bạn."
+                ],
+                "profileLabel": "Hồ sơ nhà phát triển",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Bang",
+                "allianceLabel": "Liên minh",
+                "rankLabel": "Hạng",
+                "rankAside": "Có vẻ đủ quan trọng để phải giả vờ bận rộn.",
+                "disclaimer": "Lời khen có thể giúp phát triển nhanh hơn. Không đảm bảo kết quả. Hoa không được hoàn tiền.",
+                "copySuccess": "Đã sao chép tin nhắn hối lộ.",
+                "copyFailed": "Không thể sao chép tin nhắn hối lộ."
+            }
         },
         "welcome": {
             "heroEyebrow": "CHƯƠNG MỚI BẮT ĐẦU TỪ ĐÂY",
@@ -720,7 +720,13 @@
                     "title": "Mở trình chỉnh sửa bản đồ",
                     "description": "Tạo và khám phá bản đồ di cư tương tác, sắp xếp liên minh và quy hoạch lãnh thổ.",
                     "action": "Bắt đầu lập kế hoạch"
+                },                "profileSignature": {
+                    "eyebrow": "HỒ SƠ CỦA BẠN",
+                    "title": "Tạo chữ ký hồ sơ",
+                    "description": "Tạo biểu ngữ hồ sơ và chữ ký tùy chỉnh cho tài khoản của bạn.",
+                    "action": "Mở công cụ tạo chữ ký"
                 }
+
             }
         },
         "confirmation": {
@@ -881,32 +887,154 @@
                 "peopleDescription": "Chúng tôi muốn chiến thắng, nhưng không đánh đổi cộng đồng. Không sự kiện hay thứ hạng nào đáng để khiến mọi người khổ sở trong một trò chơi vốn để giải trí."
             }
         },
-      "capitalWar": {
-        "modeSelectorLabel": "Chế độ bản đồ Chiến tranh Thủ đô",
-        "attack": "Tấn công",
-        "attackMap": "Bản đồ tấn công",
-        "defence": "Phòng thủ",
-        "defenceMap": "Bản đồ phòng thủ"
-      },
-      "notFound": {
-        "status": "Không có đường dẫn",
-        "kicker": "Bạn đi chệch đường rồi?",
-        "title": "Trang này không tồn tại.",
-        "subtitle": "Có vẻ bạn đã rẽ nhầm đường.",
-        "description": "Đừng lo, ngay cả nhà thám hiểm giỏi nhất đôi khi cũng lạc lối. Hãy chọn điểm đến, chúng tôi sẽ giúp bạn quay lại đúng đường.",
-        "mapCaption": "Bạn đang ở đây… đâu đó",
-        "destinations": {
-          "label": "Điểm đến hữu ích",
-          "migrationTitle": "Di cư",
-          "migrationDescription": "Tìm đường đến Bang 565",
-          "aboutTitle": "Giới thiệu",
-          "aboutDescription": "Gặp gỡ cộng đồng 565",
-          "gameTitle": "Chơi trò chơi",
-          "gameDescription": "Tạm nghỉ tìm kiếm một chút",
-          "mapTitle": "Trình chỉnh sửa bản đồ",
-          "mapDescription": "Khám phá và tạo bản đồ di cư"
+        "capitalWar": {
+            "modeSelectorLabel": "Chế độ bản đồ Chiến tranh Thủ đô",
+            "attack": "Tấn công",
+            "attackMap": "Bản đồ tấn công",
+            "defence": "Phòng thủ",
+            "defenceMap": "Bản đồ phòng thủ"
+        },
+        "signatureCreation": {
+            "header": {
+                "eyebrow": "STATE 565 · CÔNG CỤ TẠO",
+                "title": "Tạo chữ ký",
+                "description": "Chuyển ảnh thành nghệ thuật pixel được tạo từ rich text TextMeshPro. Ảnh của bạn luôn ở trên thiết bị này.",
+                "back": "Trang chủ",
+                "backAria": "Quay về trang chủ"
+            },
+            "prompt": {
+                "kicker": "LỜI NHẮC / MẪU ẢNH",
+                "title": "Bắt đầu với hình ảnh phù hợp",
+                "description": "Chỉnh ý tưởng, văn bản banner chính xác và chủ đề màu bên dưới, sau đó sao chép lời nhắc này vào công cụ tạo ảnh.",
+                "copy": "Sao chép lời nhắc",
+                "label": "Lời nhắc ảnh banner nghệ thuật pixel có thể chỉnh sửa",
+                "copied": "Đã sao chép lời nhắc ảnh.",
+                "copyFallback": "Chọn lời nhắc được đánh dấu rồi sao chép.",
+                "copyLog": "Không thể sao chép lời nhắc ảnh.",
+                "outputOnly": "ĐẦU RA\n- Chỉ trả về hình ảnh cuối cùng.\n- Không thêm văn bản, chú thích, giải thích hoặc hình ảnh phụ.",
+                "template": "Tạo một banner pixel art.\n\nÝ TƯỞNG CỦA TÔI (chỉnh các dòng này)\nChủ thể: [describe your character, object or scene]\nVăn bản trên banner, viết chính xác: [YOUR NAME, or \"no text\"]\nChủ đề màu: [for example, purple and white]\n\nHÌNH DẠNG VÀ BỐ CỤC\n- Banner rất rộng, tỷ lệ 5.5:1 (ví dụ 1920 x 350 pixel).\n- Nếu không có đúng tỷ lệ đó, hãy dùng tỷ lệ rộng nhất có thể và giữ mọi thứ trong một dải ngang căn giữa 5.5:1. Điền phần còn lại bằng nền trơn.\n- Có văn bản: chủ thể chính ở bên trái (khoảng một phần ba chiều rộng), văn bản ở bên phải (khoảng hai phần ba), với khoảng trống dọc rõ ràng giữa hai phần.\n- Không có văn bản: trải bố cục trên toàn chiều rộng.\n- Dùng toàn bộ chiều cao dải và chỉ để lề nhỏ.\n- Làm chữ thật lớn, đậm và dày, ít nhất 60% chiều cao dải, với khoảng cách rõ ràng giữa các chữ.\n\nKIỂU DÁNG\n- Hình sẽ được thu nhỏ thành lưới chỉ 192 x 35 ô, vì vậy hãy dùng các hình lớn, đơn giản và chắc chắn.\n- Không có nét, khoảng trống hay chi tiết nào mảnh hơn 1/35 chiều cao dải.\n- Chỉ dùng màu đặc phẳng, tối đa 8 màu kể cả nền.\n- Nền đặc rất tối (#050108).\n- Tương phản mạnh giữa chủ thể và nền.\n- Cạnh pixel sắc.\n\nTRÁNH\nChuyển màu, ánh sáng mềm, làm mờ, cạnh mượt, nhiễu, kết cấu, ánh lấp lánh nhỏ, đường viền mảnh, khung, viền, hình mờ, chữ ký và bản mô phỏng."
+            },
+            "source": {
+                "step": "01 / NGUỒN",
+                "title": "Chọn ảnh của bạn",
+                "private": "Riêng tư trên thiết bị",
+                "fileInput": "Chọn tệp hình ảnh",
+                "dropTitle": "Thả ảnh vào đây",
+                "dropDescription": "hoặc nhấp để duyệt · dán ảnh bằng Ctrl/⌘ + V",
+                "fileTypes": "PNG, JPEG, WebP · xử lý tại máy",
+                "pastedImage": "Ảnh đã dán",
+                "browserReadError": "Trình duyệt của bạn không thể đọc ảnh này.",
+                "invalidFile": "Hãy chọn tệp hình ảnh để tạo banner.",
+                "readError": "Không thể mở ảnh này. Hãy thử ảnh PNG, JPEG hoặc WebP.",
+                "readLog": "Không thể đọc ảnh chữ ký đã chọn.",
+                "convertError": "Không thể tạo banner bằng các thiết lập này.",
+                "convertLog": "Không thể chuyển ảnh thành banner chữ ký.",
+                "sourceAlt": "Ảnh nguồn {{fileName}}. Kéo để chọn vùng cắt.",
+                "replace": "Thay thế",
+                "resetCrop": "Đặt lại vùng cắt",
+                "clearParts_one": "Xóa {{count}} phần",
+                "clearParts_other": "Xóa {{count}} phần",
+                "partsHelp_none": "Kéo khung quanh từng đối tượng. Các phần được sắp xếp từ trái sang phải.",
+                "partsHelp_some_one": "Kéo khung quanh từng đối tượng · đã chọn {{count}} phần. Các phần được sắp xếp từ trái sang phải.",
+                "partsHelp_some_other": "Kéo khung quanh từng đối tượng · đã chọn {{count}} phần. Các phần được sắp xếp từ trái sang phải.",
+                "autoHelp": "Chế độ tự động tìm và sắp xếp các khối đối tượng. Kéo vùng cắt để giới hạn khu vực quét.",
+                "cropHelp": "Kéo trên ảnh để cắt.",
+                "conversionSizeNote": "Quá trình chuyển đổi dùng ảnh tối đa 2400 px."
+            },
+            "settings": {
+                "step": "02 / Điều chỉnh",
+                "title": "Cài đặt banner",
+                "width": "Chiều rộng",
+                "widthRange": "8–400",
+                "height": "Chiều cao",
+                "heightRange": "4–200",
+                "fit": "Căn vừa",
+                "fitAuto": "Tự động · sắp xếp phần",
+                "fitParts": "Phần · vẽ khung",
+                "fitContain": "Chứa vừa",
+                "fitFill": "Lấp đầy · cắt",
+                "fitStretch": "Kéo giãn",
+                "maxStretch": "Độ giãn tối đa",
+                "maxStretchAria": "Độ giãn tự động tối đa của từng phần",
+                "position": "Vị trí",
+                "positionAria": "Vị trí ảnh trong banner",
+                "mode": "Chế độ",
+                "modeSharp": "Sắc nét",
+                "modeSmooth": "Mượt",
+                "colors": "Màu",
+                "colorCount": "{{count}} màu",
+                "colorAll": "Tất cả màu",
+                "characterLimit": "Giới hạn ký tự",
+                "noLimit": "0 = không giới hạn",
+                "keepThinLines": "Giữ đường nét mảnh",
+                "keepThinLinesHelp": "Bảo toàn chi tiết sáng khi giảm số màu.",
+                "backgroundTitle": "Màu nền",
+                "detectBackground": "Tự động nhận diện",
+                "chooseBackground": "Chọn màu nền",
+                "tagsTitle": "Thẻ TextMeshPro",
+                "tagSize": "Kích thước",
+                "tagMspace": "Đơn khoảng cách",
+                "tagLineHeight": "Chiều cao dòng",
+                "tagFill": "Ký tự lấp đầy"
+            },
+            "preview": {
+                "step": "03 / Xem trước",
+                "title": "Xem trước pixel",
+                "aria": "Xem trước banner pixel, {{width}} cột × {{height}} hàng. Nhấp hoặc kéo để tô bằng màu đã chọn.",
+                "statusUpdating": "Đang cập nhật bản xem trước…",
+                "statusOverLimit": "Vượt giới hạn {{limit}} ký tự thêm {{overBy}}. Hãy thử chiều rộng và chiều cao nhỏ hơn.",
+                "statusExact": "Bản sao chính xác: mọi pixel khớp với ảnh của bạn.",
+                "statusReduced": "Một số chi tiết hoặc màu đã được giảm để vừa với lưới.",
+                "statusEmpty": "Chọn ảnh để tạo banner của bạn.",
+                "colorsLowered": "Đã giảm màu xuống còn {{count}} để đạt giới hạn ký tự.",
+                "sourceScaled": "Nguồn lớn được thu nhỏ thành {{width}} × {{height}} px trước khi chuyển đổi.",
+                "touchUp": "Chỉnh pixel",
+                "brushColor": "Màu cọ",
+                "undoAria": "Hoàn tác nét vẽ gần nhất",
+                "undo": "Hoàn tác",
+                "clearEdits": "Xóa chỉnh sửa",
+                "row": "Hàng",
+                "column": "Cột",
+                "paintSelected": "Tô pixel đã chọn",
+                "paintHelp": "Nhấp hoặc kéo trên bản xem trước để tô. Tọa độ bắt đầu từ hàng 0, cột 0.",
+                "emptyPreview": "Bản xem trước banner pixel của bạn sẽ xuất hiện ở đây."
+            },
+            "output": {
+                "step": "04 / XUẤT",
+                "title": "Mã đã tạo",
+                "characters": "{{count}} ký tự",
+                "codeLabel": "Mã rich text TextMeshPro đã tạo",
+                "placeholder": "Chọn ảnh để tạo mã TextMeshPro…",
+                "copy": "Sao chép mã",
+                "copied": "Đã sao chép mã banner.",
+                "copyFallback": "Chọn mã được đánh dấu rồi sao chép.",
+                "copyLog": "Không thể sao chép mã banner chữ ký.",
+                "clipboardUnavailable": "Không thể truy cập bảng nhớ tạm.",
+                "download": "Tải xuống .txt",
+                "filename": "signature-banner.txt",
+                "privacy": "Ảnh được xử lý tại máy trong trình duyệt và không bao giờ được tải lên.",
+                "back": "Quay lại State 565"
+            }
+        },
+        "notFound": {
+            "status": "Không có đường dẫn",
+            "kicker": "Bạn đi chệch đường rồi?",
+            "title": "Trang này không tồn tại.",
+            "subtitle": "Có vẻ bạn đã rẽ nhầm đường.",
+            "description": "Đừng lo, ngay cả nhà thám hiểm giỏi nhất đôi khi cũng lạc lối. Hãy chọn điểm đến, chúng tôi sẽ giúp bạn quay lại đúng đường.",
+            "mapCaption": "Bạn đang ở đây… đâu đó",
+            "destinations": {
+                "label": "Điểm đến hữu ích",
+                "migrationTitle": "Di cư",
+                "migrationDescription": "Tìm đường đến Bang 565",
+                "aboutTitle": "Giới thiệu",
+                "aboutDescription": "Gặp gỡ cộng đồng 565",
+                "gameTitle": "Chơi trò chơi",
+                "gameDescription": "Tạm nghỉ tìm kiếm một chút",
+                "mapTitle": "Trình chỉnh sửa bản đồ",
+                "mapDescription": "Khám phá và tạo bản đồ di cư"
+            }
         }
-      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1804,10 +1932,10 @@
             "littleThings": "Những chi tiết nhỏ",
             "effectsVolume": "Âm lượng hiệu ứng",
             "soundEffectFootnote": "Vật phẩm, sát thương và tín hiệu chiến đấu.",
-          "cameraControlsDescription": "Điều chỉnh camera cho chế độ Sinh tồn và Chiến dịch",
-          "gameControls": "Điều khiển trò chơi",
-          "mouseSensitivity": "Độ nhạy chuột",
-          "touchTurnSensitivity": "Độ nhạy xoay bằng cảm ứng"
+            "cameraControlsDescription": "Điều chỉnh camera cho chế độ Sinh tồn và Chiến dịch",
+            "gameControls": "Điều khiển trò chơi",
+            "mouseSensitivity": "Độ nhạy chuột",
+            "touchTurnSensitivity": "Độ nhạy xoay bằng cảm ứng"
         },
         "hud": {
             "runStatus": "Trạng thái trận",
@@ -1835,7 +1963,7 @@
             "movement": "Cần di chuyển: Kéo để đi. Có thể dùng WASD hoặc phím mũi tên khi trò chơi được chọn.",
             "aim": "Cần ngắm: Kéo để ngắm. Khi thả tay, hướng ngắm được giữ nguyên.",
             "useBomb": "Dùng bom, còn {{count}}",
-          "aimCrosshair": "Tâm ngắm"
+            "aimCrosshair": "Tâm ngắm"
         },
         "pause": {
             "title": "Đã tạm dừng",
@@ -2481,21 +2609,21 @@
                 "description": "Thùng chứa gia cố bằng kim loại bền, có thể rơi vật phẩm."
             }
         },
-      "stressTest": {
-        "scene": "Cảnh kiểm tra tải Three.js",
-        "initializing": "Đang khởi tạo WebGL...",
-        "webglUnavailable": "WebGL không khả dụng: {{error}}",
-        "contextLost": "Mất kết nối WebGL — đang chờ khôi phục",
-        "contextRestored": "Đã khôi phục WebGL",
-        "version": "THREE v{{version}}",
-        "fps": "FPS: {{fps}}",
-        "frame": "Khung hình: TB {{average}} ms / p95 {{p95}} ms",
-        "simulation": "Mô phỏng: {{milliseconds}} ms",
-        "render": "Kết xuất: {{milliseconds}} ms",
-        "drawCalls": "Lệnh vẽ: {{count}}",
-        "triangles": "Tam giác: {{count}}",
-        "entities": "Thực thể: {{enemies}} kẻ địch / {{projectiles}} đạn"
-      }
+        "stressTest": {
+            "scene": "Cảnh kiểm tra tải Three.js",
+            "initializing": "Đang khởi tạo WebGL...",
+            "webglUnavailable": "WebGL không khả dụng: {{error}}",
+            "contextLost": "Mất kết nối WebGL — đang chờ khôi phục",
+            "contextRestored": "Đã khôi phục WebGL",
+            "version": "THREE v{{version}}",
+            "fps": "FPS: {{fps}}",
+            "frame": "Khung hình: TB {{average}} ms / p95 {{p95}} ms",
+            "simulation": "Mô phỏng: {{milliseconds}} ms",
+            "render": "Kết xuất: {{milliseconds}} ms",
+            "drawCalls": "Lệnh vẽ: {{count}}",
+            "triangles": "Tam giác: {{count}}",
+            "entities": "Thực thể: {{enemies}} kẻ địch / {{projectiles}} đạn"
+        }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2673,86 +2801,86 @@
         "carousel": "băng chuyền",
         "slide": "trang chiếu"
     },
-  "canyonClashMapDisclaimer": {
-    "title": "Trước khi vào bản đồ Canyon Clash",
-    "intro": "Lưu ý nhanh trước khi tiếp tục.",
-    "sensitivity": "Chiến lược Canyon Clash là thông tin nhạy cảm. Quyết định tại đây có thể ảnh hưởng trực tiếp đến cơ hội thắng thua của Bang.",
-    "securityLead": "Vì lý do bảo mật,",
-    "localData": "toàn bộ dữ liệu bản đồ chỉ nằm trên thiết bị của bạn. Chúng tôi không tải lên máy chủ, theo dõi hay sao lưu.",
-    "responsibility": "Bạn tự chịu trách nhiệm về dữ liệu. Xóa trình duyệt, đổi thiết bị, lỗi hoặc vô tình xóa có thể khiến dữ liệu mất vĩnh viễn.",
-    "recovery": "Chúng tôi không giám sát, khôi phục hay đảm bảo an toàn dữ liệu bản đồ. Nếu chiến lược quan trọng, hãy tự sao lưu.",
-    "acknowledgment": "Khi tiếp tục, bạn xác nhận dữ liệu chỉ được lưu trên thiết bị và bạn chịu trách nhiệm bảo vệ dữ liệu.",
-    "continue": "Tôi hiểu, tiếp tục",
-    "goBack": "Quay lại"
-  },
-  "canyonClashMap": {
-    "modeSelectorTitle": "Sự kiện Hẻm núi",
-    "modes": {
-      "minute5": "Phút 5",
-      "minute10": "Phút 10",
-      "minute15": "Phút 15",
-      "minute20": "Phút 20",
-      "minute25": "Phút 25"
+    "canyonClashMapDisclaimer": {
+        "title": "Trước khi vào bản đồ Canyon Clash",
+        "intro": "Lưu ý nhanh trước khi tiếp tục.",
+        "sensitivity": "Chiến lược Canyon Clash là thông tin nhạy cảm. Quyết định tại đây có thể ảnh hưởng trực tiếp đến cơ hội thắng thua của Bang.",
+        "securityLead": "Vì lý do bảo mật,",
+        "localData": "toàn bộ dữ liệu bản đồ chỉ nằm trên thiết bị của bạn. Chúng tôi không tải lên máy chủ, theo dõi hay sao lưu.",
+        "responsibility": "Bạn tự chịu trách nhiệm về dữ liệu. Xóa trình duyệt, đổi thiết bị, lỗi hoặc vô tình xóa có thể khiến dữ liệu mất vĩnh viễn.",
+        "recovery": "Chúng tôi không giám sát, khôi phục hay đảm bảo an toàn dữ liệu bản đồ. Nếu chiến lược quan trọng, hãy tự sao lưu.",
+        "acknowledgment": "Khi tiếp tục, bạn xác nhận dữ liệu chỉ được lưu trên thiết bị và bạn chịu trách nhiệm bảo vệ dữ liệu.",
+        "continue": "Tôi hiểu, tiếp tục",
+        "goBack": "Quay lại"
     },
-    "modeDescriptions": {
-      "minute5": "Đội trưởng Hẻm núi 1 · Tốc độ chiếm công trình +50%",
-      "minute10": "Căn cứ quân sự · Sát thương +30%",
-      "minute15": "Đội trưởng Hẻm núi 2 · Điểm nhận được +50%",
-      "minute20": "Lõi năng lượng · +100.000 điểm",
-      "minute25": "Đội trưởng Hẻm núi 3 · Sát thương gây ra trên chiến trường +40%"
-    },
-    "structureDetails": {
-      "openTime": "Thời gian mở",
-      "spawnTime": "Thời gian xuất hiện",
-      "buffsGranted": "Buff nhận được",
-      "points": "Điểm",
-      "firstCapture": "Chiếm lần đầu",
-      "pointsPerMinute": "Điểm/phút",
-      "objectives": {
-        "militaryBase": {
-          "name": "Căn cứ quân sự (x2)",
-          "spawnOpenTime": "Phút 10",
-          "buffsGranted": "+30% sát thương gây ra trên chiến trường, -5% sát thương nhận vào",
-          "firstCapturePoints": "2.700 điểm",
-          "sustainedPoints": "1.800"
+    "canyonClashMap": {
+        "modeSelectorTitle": "Sự kiện Hẻm núi",
+        "modes": {
+            "minute5": "Phút 5",
+            "minute10": "Phút 10",
+            "minute15": "Phút 15",
+            "minute20": "Phút 20",
+            "minute25": "Phút 25"
         },
-        "fieldHospital": {
-          "name": "Bệnh viện dã chiến (x2)",
-          "spawnOpenTime": "Bắt đầu",
-          "buffsGranted": "Tốc độ hồi máu trên chiến trường +50%, chi phí hồi máu -5%",
-          "firstCapturePoints": "1.800 điểm",
-          "sustainedPoints": "1.200"
+        "modeDescriptions": {
+            "minute5": "Đội trưởng Hẻm núi 1 · Tốc độ chiếm công trình +50%",
+            "minute10": "Căn cứ quân sự · Sát thương +30%",
+            "minute15": "Đội trưởng Hẻm núi 2 · Điểm nhận được +50%",
+            "minute20": "Lõi năng lượng · +100.000 điểm",
+            "minute25": "Đội trưởng Hẻm núi 3 · Sát thương gây ra trên chiến trường +40%"
         },
-        "waterRefinery": {
-          "name": "Nhà máy lọc nước",
-          "spawnOpenTime": "Bắt đầu",
-          "firstCapturePoints": "900 điểm",
-          "sustainedPoints": "600"
+        "structureDetails": {
+            "openTime": "Thời gian mở",
+            "spawnTime": "Thời gian xuất hiện",
+            "buffsGranted": "Buff nhận được",
+            "points": "Điểm",
+            "firstCapture": "Chiếm lần đầu",
+            "pointsPerMinute": "Điểm/phút",
+            "objectives": {
+                "militaryBase": {
+                    "name": "Căn cứ quân sự (x2)",
+                    "spawnOpenTime": "Phút 10",
+                    "buffsGranted": "+30% sát thương gây ra trên chiến trường, -5% sát thương nhận vào",
+                    "firstCapturePoints": "2.700 điểm",
+                    "sustainedPoints": "1.800"
+                },
+                "fieldHospital": {
+                    "name": "Bệnh viện dã chiến (x2)",
+                    "spawnOpenTime": "Bắt đầu",
+                    "buffsGranted": "Tốc độ hồi máu trên chiến trường +50%, chi phí hồi máu -5%",
+                    "firstCapturePoints": "1.800 điểm",
+                    "sustainedPoints": "1.200"
+                },
+                "waterRefinery": {
+                    "name": "Nhà máy lọc nước",
+                    "spawnOpenTime": "Bắt đầu",
+                    "firstCapturePoints": "900 điểm",
+                    "sustainedPoints": "600"
+                },
+                "energyCell": {
+                    "name": "Trạm năng lượng",
+                    "spawnOpenTime": "Phút 20",
+                    "returnLabel": "Khi trở về đài hiệu triệu liên minh của bạn",
+                    "returnPoints": "100.000 điểm"
+                },
+                "canyonCaptainMinute5": {
+                    "name": "Đội trưởng Hẻm núi (Boss)",
+                    "spawnOpenTime": "Phút 5",
+                    "buffsGranted": "Tốc độ chiếm công trình +50%"
+                },
+                "canyonCaptainMinute15": {
+                    "name": "Đội trưởng Hẻm núi (Boss)",
+                    "spawnOpenTime": "Phút 15",
+                    "buffsGranted": "Điểm +50%"
+                },
+                "canyonCaptainMinute25": {
+                    "name": "Đội trưởng Hẻm núi (Boss)",
+                    "spawnOpenTime": "Phút 25",
+                    "buffsGranted": "Sát thương gây ra +40%"
+                }
+            }
         },
-        "energyCell": {
-          "name": "Trạm năng lượng",
-          "spawnOpenTime": "Phút 20",
-          "returnLabel": "Khi trở về đài hiệu triệu liên minh của bạn",
-          "returnPoints": "100.000 điểm"
-        },
-        "canyonCaptainMinute5": {
-          "name": "Đội trưởng Hẻm núi (Boss)",
-          "spawnOpenTime": "Phút 5",
-          "buffsGranted": "Tốc độ chiếm công trình +50%"
-        },
-        "canyonCaptainMinute15": {
-          "name": "Đội trưởng Hẻm núi (Boss)",
-          "spawnOpenTime": "Phút 15",
-          "buffsGranted": "Điểm +50%"
-        },
-        "canyonCaptainMinute25": {
-          "name": "Đội trưởng Hẻm núi (Boss)",
-          "spawnOpenTime": "Phút 25",
-          "buffsGranted": "Sát thương gây ra +40%"
-        }
-      }
-    },
-    "structurePositionsReadFailed": "Không thể đọc vị trí công trình Canyon Clash đã lưu.",
-    "structurePositionsSaveFailed": "Không thể lưu vị trí công trình Canyon Clash trên thiết bị này."
-  }
+        "structurePositionsReadFailed": "Không thể đọc vị trí công trình Canyon Clash đã lưu.",
+        "structurePositionsSaveFailed": "Không thể lưu vị trí công trình Canyon Clash trên thiết bị này."
+    }
 }

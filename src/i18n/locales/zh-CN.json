@@ -204,8 +204,8 @@
             "deleted": "已删除 {{name}}。",
             "undo": "撤销",
             "deleteFailed": "无法删除阶段。",
-          "previousStage": "上一个阶段",
-          "nextStage": "下一个阶段"
+            "previousStage": "上一个阶段",
+            "nextStage": "下一个阶段"
         },
         "editAlliance": "编辑{{name}}",
         "addAllianceTitle": "添加联盟",
@@ -338,72 +338,72 @@
             "minimum": "请至少添加一个联盟。",
             "maximum": "地图最多可添加10个联盟。"
         },
-      "playerLimitReached": "已达到玩家上限",
-      "players": "玩家",
-      "addPlayer": "添加玩家",
-      "importPlayers": "导入玩家",
-      "playerDialog": {
-        "addTitle": "添加玩家",
-        "editTitle": "编辑玩家",
-        "addDescription": "添加玩家名称、图片或两者。",
-        "editDescription": "更新此玩家的名称或图片。",
-        "name": "玩家名称",
-        "image": "玩家图片",
-        "removeImage": "移除图片",
-        "playerImageAlt": "玩家",
-        "changePicture": "更换图片",
-        "dropPicture": "将图片拖放到此处",
-        "uploadPicture": "上传玩家图片",
-        "browseImage": "点击浏览，或拖放图片",
-        "replacePicture": "点击或拖放图片以替换",
-        "nameOrImageRequired": "玩家需要名称、图片或两者。",
-        "defaultPlayerName": "玩家 {{number}}"
-      },
-      "bulkPlayersDialog": {
-        "title": "批量添加玩家",
-        "description_one": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
-        "description_other": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
-        "selectionError_one": "请选择图片，剩余玩家名额为 {{count}}。",
-        "selectionError_other": "请选择不超过剩余 {{count}} 个名额的图片。",
-        "dropPictures": "将图片拖放到此处",
-        "choosePictures": "选择玩家图片",
-        "reviewDescription": "查看下方图片，并移除不想添加的图片。",
-        "addMorePictures": "添加更多图片",
-        "browseImages": "点击浏览或拖放多张图片",
-        "selectedPictures": "已选玩家图片",
-        "playerPictureAlt": "{{name}}的图片",
-        "removePlayer": "移除 {{name}}",
-        "adding": "正在添加玩家…",
-        "addAction_one": "添加 {{count}} 名玩家",
-        "addAction_other": "添加 {{count}} 名玩家",
-        "tooManyPlayers_one": "还可添加 {{count}} 名玩家。",
-        "tooManyPlayers_other": "还可添加 {{count}} 名玩家。",
-        "failed": "未能添加所有玩家。",
-        "partialFailure_one": "出错前已创建 {{count}} 名玩家。重试前请检查玩家列表。",
-        "partialFailure_other": "出错前已创建 {{count}} 名玩家。重试前请检查玩家列表。"
-      },
-      "playerImport": {
-        "title": "导入玩家",
-        "description": "选择地图，然后选择要导入的玩家。",
-        "loadFailed": "无法从该地图加载玩家。",
-        "success_one": "已向此地图导入 {{count}} 名玩家。",
-        "success_other": "已向此地图导入 {{count}} 名玩家。",
-        "failed": "无法导入玩家。",
-        "partialFailure": "已导入 {{imported}}/{{total}} 名玩家。其余玩家未添加。",
-        "capacity_one": "还可导入最多 {{count}} 名玩家。",
-        "capacity_other": "还可导入最多 {{count}} 名玩家。",
-        "listLabel": "要导入的玩家",
-        "empty": "此地图没有玩家。",
-        "noSourceMaps": "没有其他可供导入玩家的地图。",
-        "importing": "正在导入玩家…",
-        "importSelected_one": "导入已选的 {{count}} 名玩家",
-        "importSelected_other": "导入已选的 {{count}} 名玩家"
-      },
-      "loadingMap": "正在加载地图",
-      "offlineMapReadFailed": "无法读取离线地图。",
-      "offlineMapSaveFailed": "无法在此设备上保存离线地图集。",
-      "offlineMapName": "离线地图",
-      "structureCoordinates": "建筑坐标"
+        "playerLimitReached": "已达到玩家上限",
+        "players": "玩家",
+        "addPlayer": "添加玩家",
+        "importPlayers": "导入玩家",
+        "playerDialog": {
+            "addTitle": "添加玩家",
+            "editTitle": "编辑玩家",
+            "addDescription": "添加玩家名称、图片或两者。",
+            "editDescription": "更新此玩家的名称或图片。",
+            "name": "玩家名称",
+            "image": "玩家图片",
+            "removeImage": "移除图片",
+            "playerImageAlt": "玩家",
+            "changePicture": "更换图片",
+            "dropPicture": "将图片拖放到此处",
+            "uploadPicture": "上传玩家图片",
+            "browseImage": "点击浏览，或拖放图片",
+            "replacePicture": "点击或拖放图片以替换",
+            "nameOrImageRequired": "玩家需要名称、图片或两者。",
+            "defaultPlayerName": "玩家 {{number}}"
+        },
+        "bulkPlayersDialog": {
+            "title": "批量添加玩家",
+            "description_one": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
+            "description_other": "上传多张照片即可自动创建玩家。之后可以编辑玩家名称。还可添加 {{count}} 名玩家。",
+            "selectionError_one": "请选择图片，剩余玩家名额为 {{count}}。",
+            "selectionError_other": "请选择不超过剩余 {{count}} 个名额的图片。",
+            "dropPictures": "将图片拖放到此处",
+            "choosePictures": "选择玩家图片",
+            "reviewDescription": "查看下方图片，并移除不想添加的图片。",
+            "addMorePictures": "添加更多图片",
+            "browseImages": "点击浏览或拖放多张图片",
+            "selectedPictures": "已选玩家图片",
+            "playerPictureAlt": "{{name}}的图片",
+            "removePlayer": "移除 {{name}}",
+            "adding": "正在添加玩家…",
+            "addAction_one": "添加 {{count}} 名玩家",
+            "addAction_other": "添加 {{count}} 名玩家",
+            "tooManyPlayers_one": "还可添加 {{count}} 名玩家。",
+            "tooManyPlayers_other": "还可添加 {{count}} 名玩家。",
+            "failed": "未能添加所有玩家。",
+            "partialFailure_one": "出错前已创建 {{count}} 名玩家。重试前请检查玩家列表。",
+            "partialFailure_other": "出错前已创建 {{count}} 名玩家。重试前请检查玩家列表。"
+        },
+        "playerImport": {
+            "title": "导入玩家",
+            "description": "选择地图，然后选择要导入的玩家。",
+            "loadFailed": "无法从该地图加载玩家。",
+            "success_one": "已向此地图导入 {{count}} 名玩家。",
+            "success_other": "已向此地图导入 {{count}} 名玩家。",
+            "failed": "无法导入玩家。",
+            "partialFailure": "已导入 {{imported}}/{{total}} 名玩家。其余玩家未添加。",
+            "capacity_one": "还可导入最多 {{count}} 名玩家。",
+            "capacity_other": "还可导入最多 {{count}} 名玩家。",
+            "listLabel": "要导入的玩家",
+            "empty": "此地图没有玩家。",
+            "noSourceMaps": "没有其他可供导入玩家的地图。",
+            "importing": "正在导入玩家…",
+            "importSelected_one": "导入已选的 {{count}} 名玩家",
+            "importSelected_other": "导入已选的 {{count}} 名玩家"
+        },
+        "loadingMap": "正在加载地图",
+        "offlineMapReadFailed": "无法读取离线地图。",
+        "offlineMapSaveFailed": "无法在此设备上保存离线地图集。",
+        "offlineMapName": "离线地图",
+        "structureCoordinates": "建筑坐标"
     },
     "mapTutorial": {
         "help": {
@@ -623,69 +623,69 @@
                     "title": "峡谷冲突",
                     "description": "与联盟一起规划峡谷冲突的路线和领地。",
                     "action": "正在考虑",
-                  "editorAction": "打开峡谷对决编辑器"
+                    "editorAction": "打开峡谷对决编辑器"
                 },
-              "season6": {
-                "eyebrow": "第6赛季地图",
-                "title": "第6赛季地图规划器",
-                "description": "为565州第6赛季地图制定联盟策略。",
-                "action": "即将推出"
-              }
+                "season6": {
+                    "eyebrow": "第6赛季地图",
+                    "title": "第6赛季地图规划器",
+                    "description": "为565州第6赛季地图制定联盟策略。",
+                    "action": "即将推出"
+                }
             },
-          "season6Dialog": {
-            "title": "🗺️ 第6赛季地图规划器：\n即将推出",
-            "subtitle": "第6赛季地图即将上线。",
-            "message": "565州第6赛季地图规划器仍在开发中，地图、领地规划和联盟工具都在准备中。",
-            "motivation": "想帮忙加快进度？给 Sankeyyy 送花，或多夸夸他。",
-            "briberyTitle": "怎样才能加快进度？",
-            "flowersTitle": "鲜花",
-            "complimentsTitle": "赞美",
-            "complimentPickerTitle": "选一句赞美送给 Sankeyyy",
-            "roll": "抽一句赞美",
-            "rolling": "抽取中...",
-            "copyCompliment": "复制这句赞美",
-            "compliments": [
-              "Sankeyyy，你是传奇英雄吗？有你在，全州都更强了。",
-              "我愿穿越整片荒地，只为听你夸我一句，再多看我一眼。",
-              "你比成功突袭后的基地还耀眼。",
-              "安全区算什么？我更想待在你身边。",
-              "你的总部升级了吗？还是你本来就这么出色？",
-              "连僵尸见你路过都会停下，忍不住多看一眼。",
-              "大家上线真正的原因是你，每日奖励只是借口。",
-              "如果魅力也是兵种，你的行军队伍一定满编。",
-              "我愿让你掠夺我的基地，就这一次，别当真。",
-              "你太有魅力了，连联盟增益都解释不了。",
-              "我会给你留个避难所VIP位，当然是最好的位置。",
-              "你是集结指挥官吗？我的心总是不请自来地加入你的集结。",
-              "你的笑容比满级英雄的属性还亮眼。",
-              "我愿用完所有加速，只为多陪你一分钟。",
-              "除了基地，我最想守护的就是你的名声。",
-              "有你在，这个服务器就值得留下。",
-              "如果你是一座城，我会击败所有敌盟把你占领。",
-              "我本想讲策略，你一出现我就忘了计划。",
-              "你比565州的太平日子还稀有。",
-              "我愿意和你分享资源，这可是认真的表现。",
-              "你在时，连首都都没那么耀眼。",
-              "你不需要战力加成，大家早已被你迷住。",
-              "你的行军去哪我都跟，哪怕是个不靠谱的集结。",
-              "你是SVS奖励吗？我整周努力就盼着把你赢回来。",
-              "只有你能让我重置后还愿意继续在线。",
-              "如果联盟对决能靠魅力得分，你能带飞全州。",
-              "我把最后一个补给箱让给你，这在游戏里简直是求婚。",
-              "你的气场比全联盟集结还强，请谨慎使用。",
-              "靠近你不需要传送，帅哥，一句话就行。",
-              "Sankeyyy，你就是传奇掉落。能和你同服，我们都很幸运。"
-            ],
-            "profileLabel": "开发者资料",
-            "developerName": "Sankeyyy",
-            "stateLabel": "州",
-            "allianceLabel": "联盟",
-            "rankLabel": "排名",
-            "rankAside": "看起来确实重要到能忙个不停。",
-            "disclaimer": "赞美也许能加快开发进度，但不保证成功。鲜花概不退款。",
-            "copySuccess": "已复制贿赂消息。",
-            "copyFailed": "无法复制贿赂消息。"
-          }
+            "season6Dialog": {
+                "title": "🗺️ 第6赛季地图规划器：\n即将推出",
+                "subtitle": "第6赛季地图即将上线。",
+                "message": "565州第6赛季地图规划器仍在开发中，地图、领地规划和联盟工具都在准备中。",
+                "motivation": "想帮忙加快进度？给 Sankeyyy 送花，或多夸夸他。",
+                "briberyTitle": "怎样才能加快进度？",
+                "flowersTitle": "鲜花",
+                "complimentsTitle": "赞美",
+                "complimentPickerTitle": "选一句赞美送给 Sankeyyy",
+                "roll": "抽一句赞美",
+                "rolling": "抽取中...",
+                "copyCompliment": "复制这句赞美",
+                "compliments": [
+                    "Sankeyyy，你是传奇英雄吗？有你在，全州都更强了。",
+                    "我愿穿越整片荒地，只为听你夸我一句，再多看我一眼。",
+                    "你比成功突袭后的基地还耀眼。",
+                    "安全区算什么？我更想待在你身边。",
+                    "你的总部升级了吗？还是你本来就这么出色？",
+                    "连僵尸见你路过都会停下，忍不住多看一眼。",
+                    "大家上线真正的原因是你，每日奖励只是借口。",
+                    "如果魅力也是兵种，你的行军队伍一定满编。",
+                    "我愿让你掠夺我的基地，就这一次，别当真。",
+                    "你太有魅力了，连联盟增益都解释不了。",
+                    "我会给你留个避难所VIP位，当然是最好的位置。",
+                    "你是集结指挥官吗？我的心总是不请自来地加入你的集结。",
+                    "你的笑容比满级英雄的属性还亮眼。",
+                    "我愿用完所有加速，只为多陪你一分钟。",
+                    "除了基地，我最想守护的就是你的名声。",
+                    "有你在，这个服务器就值得留下。",
+                    "如果你是一座城，我会击败所有敌盟把你占领。",
+                    "我本想讲策略，你一出现我就忘了计划。",
+                    "你比565州的太平日子还稀有。",
+                    "我愿意和你分享资源，这可是认真的表现。",
+                    "你在时，连首都都没那么耀眼。",
+                    "你不需要战力加成，大家早已被你迷住。",
+                    "你的行军去哪我都跟，哪怕是个不靠谱的集结。",
+                    "你是SVS奖励吗？我整周努力就盼着把你赢回来。",
+                    "只有你能让我重置后还愿意继续在线。",
+                    "如果联盟对决能靠魅力得分，你能带飞全州。",
+                    "我把最后一个补给箱让给你，这在游戏里简直是求婚。",
+                    "你的气场比全联盟集结还强，请谨慎使用。",
+                    "靠近你不需要传送，帅哥，一句话就行。",
+                    "Sankeyyy，你就是传奇掉落。能和你同服，我们都很幸运。"
+                ],
+                "profileLabel": "开发者资料",
+                "developerName": "Sankeyyy",
+                "stateLabel": "州",
+                "allianceLabel": "联盟",
+                "rankLabel": "排名",
+                "rankAside": "看起来确实重要到能忙个不停。",
+                "disclaimer": "赞美也许能加快开发进度，但不保证成功。鲜花概不退款。",
+                "copySuccess": "已复制贿赂消息。",
+                "copyFailed": "无法复制贿赂消息。"
+            }
         },
         "welcome": {
             "heroEyebrow": "全新篇章，由此开启",
@@ -720,7 +720,13 @@
                     "title": "打开地图编辑器",
                     "description": "创建并探索交互式迁移地图，整理联盟并规划领地。",
                     "action": "开始规划"
+                },                "profileSignature": {
+                    "eyebrow": "你的个人资料",
+                    "title": "创建个人资料签名",
+                    "description": "为你的账户制作自定义个人资料横幅和签名。",
+                    "action": "打开签名制作工具"
                 }
+
             }
         },
         "confirmation": {
@@ -881,32 +887,154 @@
                 "peopleDescription": "我们渴望胜利，但绝不会以牺牲社区为代价。任何活动或排名，都不值得让玩家在本应享受的游戏中感到痛苦。"
             }
         },
-      "capitalWar": {
-        "modeSelectorLabel": "首都战争地图模式",
-        "attack": "进攻",
-        "attackMap": "进攻地图",
-        "defence": "防守",
-        "defenceMap": "防守地图"
-      },
-      "notFound": {
-        "status": "路线不可用",
-        "kicker": "迷路了吗？",
-        "title": "此页面不存在。",
-        "subtitle": "你似乎走错了路。",
-        "description": "别担心，再出色的探险者也会偶尔迷路。选择一个目的地，我们会带你回到正轨。",
-        "mapCaption": "你在这里……某处",
-        "destinations": {
-          "label": "实用导航",
-          "migrationTitle": "迁服",
-          "migrationDescription": "寻找前往565州的路",
-          "aboutTitle": "关于我们",
-          "aboutDescription": "认识565州的伙伴",
-          "gameTitle": "开始游戏",
-          "gameDescription": "暂时休息一下",
-          "mapTitle": "地图编辑器",
-          "mapDescription": "探索并创建迁服地图"
+        "capitalWar": {
+            "modeSelectorLabel": "首都战争地图模式",
+            "attack": "进攻",
+            "attackMap": "进攻地图",
+            "defence": "防守",
+            "defenceMap": "防守地图"
+        },
+        "signatureCreation": {
+            "header": {
+                "eyebrow": "STATE 565 · 创作工具",
+                "title": "创建签名",
+                "description": "将图片转换为由 TextMeshPro 富文本组成的像素艺术。你的图片仅保留在此设备上。",
+                "back": "首页",
+                "backAria": "返回首页"
+            },
+            "prompt": {
+                "kicker": "图片提示词 / 模板",
+                "title": "从合适的图片开始",
+                "description": "在下方编辑创意、横幅的准确文字和配色主题，然后将此提示词复制到图片生成器中。",
+                "copy": "复制提示词",
+                "label": "可编辑的像素艺术横幅图片提示词",
+                "copied": "图片提示词已复制。",
+                "copyFallback": "选择高亮的提示词并复制。",
+                "copyLog": "无法复制图片提示词。",
+                "outputOnly": "输出\n- 只返回最终图片。\n- 不要包含文字、说明、解释或其他图片。",
+                "template": "创建像素艺术横幅。\n\n我的创意（编辑这些行）\n主体：[describe your character, object or scene]\n横幅文字，精确拼写：[YOUR NAME, or \"no text\"]\n配色主题：[for example, purple and white]\n\n形状与布局\n- 超宽横幅，比例为 5.5:1（例如 1920 x 350 像素）。\n- 如果没有该比例，请使用可用的最宽比例，并将所有内容置于居中的 5.5:1 水平条带内。其余部分使用纯色背景填充。\n- 有文字时：主体放在左侧（约占三分之一宽度），文字放在右侧（约占三分之二），两者之间保留明显的垂直间隔。\n- 无文字时：将构图铺满整个宽度。\n- 使用条带的完整高度，只保留很小的边距。\n- 字母要非常大、粗且厚，至少达到条带高度的 60%，并在字母之间保留明显空隙。\n\n风格\n- 图片将缩小为仅 192 x 35 格的网格，因此使用大而简单、粗犷的形状。\n- 不使用任何比条带高度的 1/35 更细的线条、间隙或细节。\n- 仅使用纯色，最多包含背景在内的 8 种颜色。\n- 纯色的极暗背景（#050108）。\n- 主体与背景之间具有强烈对比。\n- 硬质像素边缘。\n\n避免\n渐变、柔光、模糊、平滑边缘、噪点、纹理、微小闪光、细轮廓、框架、边框、水印、签名和模型图。"
+            },
+            "source": {
+                "step": "01 / 来源",
+                "title": "选择图片",
+                "private": "仅在本设备处理",
+                "fileInput": "选择图片文件",
+                "dropTitle": "将图片拖放到此处",
+                "dropDescription": "或点击浏览 · 使用 Ctrl/⌘ + V 粘贴图片",
+                "fileTypes": "PNG、JPEG、WebP · 本地处理",
+                "pastedImage": "已粘贴的图片",
+                "browserReadError": "你的浏览器无法读取此图片。",
+                "invalidFile": "请选择图片文件以创建横幅。",
+                "readError": "无法打开此图片。请尝试 PNG、JPEG 或 WebP 图片。",
+                "readLog": "无法读取所选签名图片。",
+                "convertError": "无法使用这些设置生成横幅。",
+                "convertLog": "无法将图片转换为签名横幅。",
+                "sourceAlt": "源图片 {{fileName}}。拖动以选择裁剪区域。",
+                "replace": "替换",
+                "resetCrop": "重置裁剪",
+                "clearParts_one": "清除 {{count}} 个部分",
+                "clearParts_other": "清除 {{count}} 个部分",
+                "partsHelp_none": "在每个主体周围拖出方框。部分将从左到右排列。",
+                "partsHelp_some_one": "在每个主体周围拖出方框 · 已选择 {{count}} 个部分。部分将从左到右排列。",
+                "partsHelp_some_other": "在每个主体周围拖出方框 · 已选择 {{count}} 个部分。部分将从左到右排列。",
+                "autoHelp": "自动模式会查找并排列主体区块。拖动裁剪范围可限制扫描区域。",
+                "cropHelp": "在图片上拖动以进行裁剪。",
+                "conversionSizeNote": "转换使用最大 2400 px 的图片。"
+            },
+            "settings": {
+                "step": "02 / 调整",
+                "title": "横幅设置",
+                "width": "宽度",
+                "widthRange": "8–400",
+                "height": "高度",
+                "heightRange": "4–200",
+                "fit": "适应",
+                "fitAuto": "自动 · 排列部分",
+                "fitParts": "部分 · 绕框绘制",
+                "fitContain": "适应 · 包含",
+                "fitFill": "填充 · 裁剪",
+                "fitStretch": "拉伸",
+                "maxStretch": "最大拉伸",
+                "maxStretchAria": "部分的最大自动拉伸",
+                "position": "位置",
+                "positionAria": "图片在横幅中的位置",
+                "mode": "模式",
+                "modeSharp": "锐利",
+                "modeSmooth": "平滑",
+                "colors": "颜色",
+                "colorCount": "{{count}} 种颜色",
+                "colorAll": "全部颜色",
+                "characterLimit": "字符限制",
+                "noLimit": "0 = 无限制",
+                "keepThinLines": "保留细线",
+                "keepThinLinesHelp": "减少颜色时保留明亮细节。",
+                "backgroundTitle": "背景颜色",
+                "detectBackground": "自动检测",
+                "chooseBackground": "选择背景颜色",
+                "tagsTitle": "TextMeshPro 标签",
+                "tagSize": "大小",
+                "tagMspace": "等宽",
+                "tagLineHeight": "行高",
+                "tagFill": "填充字符"
+            },
+            "preview": {
+                "step": "03 / 预览",
+                "title": "像素预览",
+                "aria": "像素横幅预览，{{width}} 列 × {{height}} 行。点击或拖动以使用所选颜色绘制。",
+                "statusUpdating": "正在更新预览…",
+                "statusOverLimit": "超过 {{limit}} 字符限制 {{overBy}} 个字符。请尝试减小宽度和高度。",
+                "statusExact": "完全一致：每个像素都与你的图片匹配。",
+                "statusReduced": "为适应网格，部分细节或颜色已被简化。",
+                "statusEmpty": "选择图片以生成横幅。",
+                "colorsLowered": "为满足字符限制，颜色已减少至 {{count}} 种。",
+                "sourceScaled": "转换前，大尺寸源图已缩小为 {{width}} × {{height}} px。",
+                "touchUp": "微调像素",
+                "brushColor": "画笔颜色",
+                "undoAria": "撤销上一次绘制",
+                "undo": "撤销",
+                "clearEdits": "清除修改",
+                "row": "行",
+                "column": "列",
+                "paintSelected": "绘制选中的像素",
+                "paintHelp": "在预览图上点击或拖动以绘制。坐标从第 0 行、第 0 列开始。",
+                "emptyPreview": "像素横幅预览将显示在这里。"
+            },
+            "output": {
+                "step": "04 / 导出",
+                "title": "生成的代码",
+                "characters": "{{count}} 个字符",
+                "codeLabel": "生成的 TextMeshPro 富文本代码",
+                "placeholder": "选择图片以生成 TextMeshPro 代码…",
+                "copy": "复制代码",
+                "copied": "横幅代码已复制。",
+                "copyFallback": "选择高亮代码并复制。",
+                "copyLog": "无法复制签名横幅代码。",
+                "clipboardUnavailable": "剪贴板不可用。",
+                "download": "下载 .txt",
+                "filename": "signature-banner.txt",
+                "privacy": "图片在浏览器中本地处理，绝不会上传。",
+                "back": "返回 State 565"
+            }
+        },
+        "notFound": {
+            "status": "路线不可用",
+            "kicker": "迷路了吗？",
+            "title": "此页面不存在。",
+            "subtitle": "你似乎走错了路。",
+            "description": "别担心，再出色的探险者也会偶尔迷路。选择一个目的地，我们会带你回到正轨。",
+            "mapCaption": "你在这里……某处",
+            "destinations": {
+                "label": "实用导航",
+                "migrationTitle": "迁服",
+                "migrationDescription": "寻找前往565州的路",
+                "aboutTitle": "关于我们",
+                "aboutDescription": "认识565州的伙伴",
+                "gameTitle": "开始游戏",
+                "gameDescription": "暂时休息一下",
+                "mapTitle": "地图编辑器",
+                "mapDescription": "探索并创建迁服地图"
+            }
         }
-      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1804,10 +1932,10 @@
             "littleThings": "细节也重要",
             "effectsVolume": "音效音量",
             "soundEffectFootnote": "拾取物品、受伤和战斗提示音。",
-          "cameraControlsDescription": "调整生存和战役模式的镜头操作",
-          "gameControls": "游戏控制",
-          "mouseSensitivity": "鼠标灵敏度",
-          "touchTurnSensitivity": "触屏转向灵敏度"
+            "cameraControlsDescription": "调整生存和战役模式的镜头操作",
+            "gameControls": "游戏控制",
+            "mouseSensitivity": "鼠标灵敏度",
+            "touchTurnSensitivity": "触屏转向灵敏度"
         },
         "hud": {
             "runStatus": "本局状态",
@@ -1835,7 +1963,7 @@
             "movement": "移动摇杆：拖动即可移动。也可在游戏获得焦点时使用 WASD 或方向键。",
             "aim": "瞄准摇杆：拖动即可瞄准。松开后会保持当前瞄准方向。",
             "useBomb": "使用炸弹，剩余 {{count}} 个",
-          "aimCrosshair": "瞄准准星"
+            "aimCrosshair": "瞄准准星"
         },
         "pause": {
             "title": "游戏已暂停",
@@ -2481,21 +2609,21 @@
                 "description": "带有耐用金属护板、可能掉落战利品的加固储物箱。"
             }
         },
-      "stressTest": {
-        "scene": "Three.js 压力测试场景",
-        "initializing": "正在初始化 WebGL...",
-        "webglUnavailable": "WebGL 不可用：{{error}}",
-        "contextLost": "WebGL 上下文丢失 — 正在等待恢复",
-        "contextRestored": "WebGL 上下文已恢复",
-        "version": "THREE v{{version}}",
-        "fps": "FPS：{{fps}}",
-        "frame": "帧：平均 {{average}} 毫秒 / p95 {{p95}} 毫秒",
-        "simulation": "模拟：{{milliseconds}} 毫秒",
-        "render": "渲染：{{milliseconds}} 毫秒",
-        "drawCalls": "绘制调用：{{count}}",
-        "triangles": "三角形：{{count}}",
-        "entities": "实体：敌人 {{enemies}} / 投射物 {{projectiles}}"
-      }
+        "stressTest": {
+            "scene": "Three.js 压力测试场景",
+            "initializing": "正在初始化 WebGL...",
+            "webglUnavailable": "WebGL 不可用：{{error}}",
+            "contextLost": "WebGL 上下文丢失 — 正在等待恢复",
+            "contextRestored": "WebGL 上下文已恢复",
+            "version": "THREE v{{version}}",
+            "fps": "FPS：{{fps}}",
+            "frame": "帧：平均 {{average}} 毫秒 / p95 {{p95}} 毫秒",
+            "simulation": "模拟：{{milliseconds}} 毫秒",
+            "render": "渲染：{{milliseconds}} 毫秒",
+            "drawCalls": "绘制调用：{{count}}",
+            "triangles": "三角形：{{count}}",
+            "entities": "实体：敌人 {{enemies}} / 投射物 {{projectiles}}"
+        }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2673,86 +2801,86 @@
         "carousel": "轮播",
         "slide": "幻灯片"
     },
-  "canyonClashMapDisclaimer": {
-    "title": "进入峡谷对决地图前",
-    "intro": "继续前请先了解以下信息。",
-    "sensitivity": "峡谷对决策略属于敏感信息。这里的决策可能直接影响你所在州的胜负。",
-    "securityLead": "出于安全考虑，",
-    "localData": "所有地图数据仅保存在你的设备上。我们不会上传到服务器、追踪或备份数据。",
-    "responsibility": "但你需要自行负责数据安全。清除浏览器数据、更换设备、浏览器故障或误删都可能导致数据永久丢失。",
-    "recovery": "我们不会监控或恢复地图数据，也不保证其安全。策略很重要的话，请自行备份。",
-    "acknowledgment": "继续即表示你确认数据仅存储在自己的设备上，并由你负责妥善保管。",
-    "continue": "我已了解，继续",
-    "goBack": "返回"
-  },
-  "canyonClashMap": {
-    "modeSelectorTitle": "峡谷活动",
-    "modes": {
-      "minute5": "第5分钟",
-      "minute10": "第10分钟",
-      "minute15": "第15分钟",
-      "minute20": "第20分钟",
-      "minute25": "第25分钟"
+    "canyonClashMapDisclaimer": {
+        "title": "进入峡谷对决地图前",
+        "intro": "继续前请先了解以下信息。",
+        "sensitivity": "峡谷对决策略属于敏感信息。这里的决策可能直接影响你所在州的胜负。",
+        "securityLead": "出于安全考虑，",
+        "localData": "所有地图数据仅保存在你的设备上。我们不会上传到服务器、追踪或备份数据。",
+        "responsibility": "但你需要自行负责数据安全。清除浏览器数据、更换设备、浏览器故障或误删都可能导致数据永久丢失。",
+        "recovery": "我们不会监控或恢复地图数据，也不保证其安全。策略很重要的话，请自行备份。",
+        "acknowledgment": "继续即表示你确认数据仅存储在自己的设备上，并由你负责妥善保管。",
+        "continue": "我已了解，继续",
+        "goBack": "返回"
     },
-    "modeDescriptions": {
-      "minute5": "峡谷队长1 · 建筑占领速度 +50%",
-      "minute10": "军事基地 · 伤害 +30%",
-      "minute15": "峡谷队长2 · 获得积分 +50%",
-      "minute20": "能量核心 · +100,000分",
-      "minute25": "峡谷队长3 · 战场伤害 +40%"
-    },
-    "structureDetails": {
-      "openTime": "开放时间",
-      "spawnTime": "刷新时间",
-      "buffsGranted": "获得增益",
-      "points": "积分",
-      "firstCapture": "首次占领",
-      "pointsPerMinute": "积分/分钟",
-      "objectives": {
-        "militaryBase": {
-          "name": "军事基地（x2）",
-          "spawnOpenTime": "第10分钟",
-          "buffsGranted": "战场造成伤害+30%，受到伤害-5%",
-          "firstCapturePoints": "2,700积分",
-          "sustainedPoints": "1,800"
+    "canyonClashMap": {
+        "modeSelectorTitle": "峡谷活动",
+        "modes": {
+            "minute5": "第5分钟",
+            "minute10": "第10分钟",
+            "minute15": "第15分钟",
+            "minute20": "第20分钟",
+            "minute25": "第25分钟"
         },
-        "fieldHospital": {
-          "name": "野战医院（x2）",
-          "spawnOpenTime": "开始时",
-          "buffsGranted": "战场治疗速度+50%，治疗消耗-5%",
-          "firstCapturePoints": "1,800积分",
-          "sustainedPoints": "1,200"
+        "modeDescriptions": {
+            "minute5": "峡谷队长1 · 建筑占领速度 +50%",
+            "minute10": "军事基地 · 伤害 +30%",
+            "minute15": "峡谷队长2 · 获得积分 +50%",
+            "minute20": "能量核心 · +100,000分",
+            "minute25": "峡谷队长3 · 战场伤害 +40%"
         },
-        "waterRefinery": {
-          "name": "水资源精炼厂",
-          "spawnOpenTime": "开始时",
-          "firstCapturePoints": "900积分",
-          "sustainedPoints": "600"
+        "structureDetails": {
+            "openTime": "开放时间",
+            "spawnTime": "刷新时间",
+            "buffsGranted": "获得增益",
+            "points": "积分",
+            "firstCapture": "首次占领",
+            "pointsPerMinute": "积分/分钟",
+            "objectives": {
+                "militaryBase": {
+                    "name": "军事基地（x2）",
+                    "spawnOpenTime": "第10分钟",
+                    "buffsGranted": "战场造成伤害+30%，受到伤害-5%",
+                    "firstCapturePoints": "2,700积分",
+                    "sustainedPoints": "1,800"
+                },
+                "fieldHospital": {
+                    "name": "野战医院（x2）",
+                    "spawnOpenTime": "开始时",
+                    "buffsGranted": "战场治疗速度+50%，治疗消耗-5%",
+                    "firstCapturePoints": "1,800积分",
+                    "sustainedPoints": "1,200"
+                },
+                "waterRefinery": {
+                    "name": "水资源精炼厂",
+                    "spawnOpenTime": "开始时",
+                    "firstCapturePoints": "900积分",
+                    "sustainedPoints": "600"
+                },
+                "energyCell": {
+                    "name": "能源站",
+                    "spawnOpenTime": "第20分钟",
+                    "returnLabel": "返回联盟信标时",
+                    "returnPoints": "100,000积分"
+                },
+                "canyonCaptainMinute5": {
+                    "name": "峡谷队长（首领）",
+                    "spawnOpenTime": "第5分钟",
+                    "buffsGranted": "建筑占领速度+50%"
+                },
+                "canyonCaptainMinute15": {
+                    "name": "峡谷队长（首领）",
+                    "spawnOpenTime": "第15分钟",
+                    "buffsGranted": "积分+50%"
+                },
+                "canyonCaptainMinute25": {
+                    "name": "峡谷队长（首领）",
+                    "spawnOpenTime": "第25分钟",
+                    "buffsGranted": "造成伤害+40%"
+                }
+            }
         },
-        "energyCell": {
-          "name": "能源站",
-          "spawnOpenTime": "第20分钟",
-          "returnLabel": "返回联盟信标时",
-          "returnPoints": "100,000积分"
-        },
-        "canyonCaptainMinute5": {
-          "name": "峡谷队长（首领）",
-          "spawnOpenTime": "第5分钟",
-          "buffsGranted": "建筑占领速度+50%"
-        },
-        "canyonCaptainMinute15": {
-          "name": "峡谷队长（首领）",
-          "spawnOpenTime": "第15分钟",
-          "buffsGranted": "积分+50%"
-        },
-        "canyonCaptainMinute25": {
-          "name": "峡谷队长（首领）",
-          "spawnOpenTime": "第25分钟",
-          "buffsGranted": "造成伤害+40%"
-        }
-      }
-    },
-    "structurePositionsReadFailed": "无法读取已保存的峡谷对决建筑位置。",
-    "structurePositionsSaveFailed": "无法在此设备上保存峡谷对决建筑位置。"
-  }
+        "structurePositionsReadFailed": "无法读取已保存的峡谷对决建筑位置。",
+        "structurePositionsSaveFailed": "无法在此设备上保存峡谷对决建筑位置。"
+    }
 }

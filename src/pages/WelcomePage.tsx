@@ -4,7 +4,7 @@ import {
   FileText,
   Gamepad2,
   Map,
-  UsersRound,
+  Signature,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
@@ -14,31 +14,31 @@ import { SiteFooter } from '../components/SiteFooter';
 const destinations = [
   {
     number: '01',
-    key: 'community',
-    href: '/about',
-    icon: UsersRound,
-    className: 'welcome-card-community',
-  },
-  {
-    number: '02',
     key: 'migration',
     href: '/apply',
     icon: FileText,
     className: 'welcome-card-migration',
   },
   {
-    number: '03',
+    number: '02',
     key: 'game',
     href: '/game',
     icon: Gamepad2,
     className: 'welcome-card-game',
   },
   {
-    number: '04',
+    number: '03',
     key: 'map',
     href: '/map',
     icon: Map,
     className: 'welcome-card-map',
+  },
+  {
+    number: '04',
+    key: 'profileSignature',
+    href: '/signature-creation',
+    icon: Signature,
+    className: 'welcome-card-signature',
   },
 ];
 

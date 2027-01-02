@@ -204,8 +204,8 @@
             "deleted": "{{name}} dihapus.",
             "undo": "Urungkan",
             "deleteFailed": "Tahap gagal dihapus.",
-          "previousStage": "Tahap sebelumnya",
-          "nextStage": "Tahap berikutnya"
+            "previousStage": "Tahap sebelumnya",
+            "nextStage": "Tahap berikutnya"
         },
         "editAlliance": "Edit {{name}}",
         "addAllianceTitle": "Tambahkan aliansi",
@@ -338,72 +338,72 @@
             "minimum": "Tambahkan setidaknya satu aliansi.",
             "maximum": "Sebuah peta dapat memiliki paling banyak 10 aliansi."
         },
-      "playerLimitReached": "Batas jumlah pemain tercapai",
-      "players": "Pemain",
-      "addPlayer": "Tambah pemain",
-      "importPlayers": "Impor pemain",
-      "playerDialog": {
-        "addTitle": "Tambah pemain",
-        "editTitle": "Edit pemain",
-        "addDescription": "Tambahkan nama pemain, foto, atau keduanya.",
-        "editDescription": "Perbarui nama atau foto pemain ini.",
-        "name": "Nama pemain",
-        "image": "Foto pemain",
-        "removeImage": "Hapus foto",
-        "playerImageAlt": "Pemain",
-        "changePicture": "Ganti foto",
-        "dropPicture": "Letakkan foto di sini",
-        "uploadPicture": "Unggah foto pemain",
-        "browseImage": "Klik untuk memilih atau seret dan letakkan foto",
-        "replacePicture": "Klik atau letakkan foto untuk menggantinya",
-        "nameOrImageRequired": "Pemain harus memiliki nama, foto, atau keduanya.",
-        "defaultPlayerName": "Pemain {{number}}"
-      },
-      "bulkPlayersDialog": {
-        "title": "Tambah banyak pemain",
-        "description_one": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
-        "description_other": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
-        "selectionError_one": "Pilih file foto untuk {{count}} slot pemain yang tersisa.",
-        "selectionError_other": "Pilih file foto sesuai {{count}} slot pemain yang tersisa.",
-        "dropPictures": "Letakkan foto di sini",
-        "choosePictures": "Pilih foto pemain",
-        "reviewDescription": "Tinjau foto di bawah dan hapus foto yang tidak ingin ditambahkan.",
-        "addMorePictures": "Tambah foto lagi",
-        "browseImages": "Klik untuk memilih atau seret beberapa foto ke sini",
-        "selectedPictures": "Foto pemain yang dipilih",
-        "playerPictureAlt": "Foto {{name}}",
-        "removePlayer": "Hapus {{name}}",
-        "adding": "Menambahkan pemain…",
-        "addAction_one": "Tambah {{count}} pemain",
-        "addAction_other": "Tambah {{count}} pemain",
-        "tooManyPlayers_one": "Kamu hanya bisa menambah {{count}} pemain lagi.",
-        "tooManyPlayers_other": "Kamu hanya bisa menambah {{count}} pemain lagi.",
-        "failed": "Tidak semua pemain berhasil ditambahkan.",
-        "partialFailure_one": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi.",
-        "partialFailure_other": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi."
-      },
-      "playerImport": {
-        "title": "Impor pemain",
-        "description": "Pilih peta, lalu pilih pemain yang ingin diimpor.",
-        "loadFailed": "Pemain dari peta itu tidak dapat dimuat.",
-        "success_one": "{{count}} pemain diimpor ke peta ini.",
-        "success_other": "{{count}} pemain diimpor ke peta ini.",
-        "failed": "Pemain gagal diimpor.",
-        "partialFailure": "{{imported}} dari {{total}} pemain diimpor. Sisanya tidak ditambahkan.",
-        "capacity_one": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
-        "capacity_other": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
-        "listLabel": "Pemain yang akan diimpor",
-        "empty": "Peta ini tidak memiliki pemain.",
-        "noSourceMaps": "Tidak ada peta lain untuk mengimpor pemain.",
-        "importing": "Mengimpor pemain…",
-        "importSelected_one": "Impor {{count}} pemain terpilih",
-        "importSelected_other": "Impor {{count}} pemain terpilih"
-      },
-      "loadingMap": "Memuat peta",
-      "offlineMapReadFailed": "Peta offline tidak dapat dibaca.",
-      "offlineMapSaveFailed": "Koleksi peta offline tidak dapat disimpan di perangkat ini.",
-      "offlineMapName": "Peta offline",
-      "structureCoordinates": "Koordinat bangunan"
+        "playerLimitReached": "Batas jumlah pemain tercapai",
+        "players": "Pemain",
+        "addPlayer": "Tambah pemain",
+        "importPlayers": "Impor pemain",
+        "playerDialog": {
+            "addTitle": "Tambah pemain",
+            "editTitle": "Edit pemain",
+            "addDescription": "Tambahkan nama pemain, foto, atau keduanya.",
+            "editDescription": "Perbarui nama atau foto pemain ini.",
+            "name": "Nama pemain",
+            "image": "Foto pemain",
+            "removeImage": "Hapus foto",
+            "playerImageAlt": "Pemain",
+            "changePicture": "Ganti foto",
+            "dropPicture": "Letakkan foto di sini",
+            "uploadPicture": "Unggah foto pemain",
+            "browseImage": "Klik untuk memilih atau seret dan letakkan foto",
+            "replacePicture": "Klik atau letakkan foto untuk menggantinya",
+            "nameOrImageRequired": "Pemain harus memiliki nama, foto, atau keduanya.",
+            "defaultPlayerName": "Pemain {{number}}"
+        },
+        "bulkPlayersDialog": {
+            "title": "Tambah banyak pemain",
+            "description_one": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
+            "description_other": "Unggah beberapa foto untuk membuat pemain secara otomatis. Nama pemain dapat diedit nanti. Kamu bisa menambahkan {{count}} pemain lagi.",
+            "selectionError_one": "Pilih file foto untuk {{count}} slot pemain yang tersisa.",
+            "selectionError_other": "Pilih file foto sesuai {{count}} slot pemain yang tersisa.",
+            "dropPictures": "Letakkan foto di sini",
+            "choosePictures": "Pilih foto pemain",
+            "reviewDescription": "Tinjau foto di bawah dan hapus foto yang tidak ingin ditambahkan.",
+            "addMorePictures": "Tambah foto lagi",
+            "browseImages": "Klik untuk memilih atau seret beberapa foto ke sini",
+            "selectedPictures": "Foto pemain yang dipilih",
+            "playerPictureAlt": "Foto {{name}}",
+            "removePlayer": "Hapus {{name}}",
+            "adding": "Menambahkan pemain…",
+            "addAction_one": "Tambah {{count}} pemain",
+            "addAction_other": "Tambah {{count}} pemain",
+            "tooManyPlayers_one": "Kamu hanya bisa menambah {{count}} pemain lagi.",
+            "tooManyPlayers_other": "Kamu hanya bisa menambah {{count}} pemain lagi.",
+            "failed": "Tidak semua pemain berhasil ditambahkan.",
+            "partialFailure_one": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi.",
+            "partialFailure_other": "{{count}} pemain dibuat sebelum terjadi kesalahan. Periksa daftar pemain sebelum mencoba lagi."
+        },
+        "playerImport": {
+            "title": "Impor pemain",
+            "description": "Pilih peta, lalu pilih pemain yang ingin diimpor.",
+            "loadFailed": "Pemain dari peta itu tidak dapat dimuat.",
+            "success_one": "{{count}} pemain diimpor ke peta ini.",
+            "success_other": "{{count}} pemain diimpor ke peta ini.",
+            "failed": "Pemain gagal diimpor.",
+            "partialFailure": "{{imported}} dari {{total}} pemain diimpor. Sisanya tidak ditambahkan.",
+            "capacity_one": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
+            "capacity_other": "Kamu dapat mengimpor hingga {{count}} pemain lagi.",
+            "listLabel": "Pemain yang akan diimpor",
+            "empty": "Peta ini tidak memiliki pemain.",
+            "noSourceMaps": "Tidak ada peta lain untuk mengimpor pemain.",
+            "importing": "Mengimpor pemain…",
+            "importSelected_one": "Impor {{count}} pemain terpilih",
+            "importSelected_other": "Impor {{count}} pemain terpilih"
+        },
+        "loadingMap": "Memuat peta",
+        "offlineMapReadFailed": "Peta offline tidak dapat dibaca.",
+        "offlineMapSaveFailed": "Koleksi peta offline tidak dapat disimpan di perangkat ini.",
+        "offlineMapName": "Peta offline",
+        "structureCoordinates": "Koordinat bangunan"
     },
     "mapTutorial": {
         "help": {
@@ -623,69 +623,69 @@
                     "title": "Canyon Clash",
                     "description": "Rencanakan rute dan wilayah Canyon Clash bersama aliansimu.",
                     "action": "Sedang dipertimbangkan",
-                  "editorAction": "Buka Editor Canyon Clash"
+                    "editorAction": "Buka Editor Canyon Clash"
                 },
-              "season6": {
-                "eyebrow": "PETA MUSIM 6",
-                "title": "Perencana Peta Musim 6",
-                "description": "Siapkan strategi aliansimu untuk peta Musim 6 Negara 565.",
-                "action": "Segera hadir"
-              }
+                "season6": {
+                    "eyebrow": "PETA MUSIM 6",
+                    "title": "Perencana Peta Musim 6",
+                    "description": "Siapkan strategi aliansimu untuk peta Musim 6 Negara 565.",
+                    "action": "Segera hadir"
+                }
             },
-          "season6Dialog": {
-            "title": "🗺️ Perencana Peta Musim 6:\nSegera hadir",
-            "subtitle": "Peta Musim 6 akan segera hadir.",
-            "message": "Perencana Peta Musim 6 Negara 565 masih dikembangkan. Peta, perencanaan wilayah, dan alat aliansi sedang disiapkan.",
-            "motivation": "Ingin membantu mempercepatnya? Kirim bunga untuk Sankeyyy atau puji dia sebanyak-banyaknya.",
-            "briberyTitle": "Bagaimana cara mempercepatnya?",
-            "flowersTitle": "Bunga",
-            "complimentsTitle": "Pujian",
-            "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
-            "roll": "Undi pujian",
-            "rolling": "Mengundi...",
-            "copyCompliment": "Salin pujian ini",
-            "compliments": [
-              "Sankeyyy, kamu pahlawan legendaris? Kehadiranmu membuat seluruh negara lebih kuat.",
-              "Aku rela melintasi seluruh tanah tandus demi satu pujian darimu. Dan sedikit perhatian.",
-              "Kamu lebih keren daripada markas setelah serangan sukses.",
-              "Lupakan zona aman. Aku lebih suka berada di dekatmu.",
-              "Markasmu sudah ditingkatkan, atau kamu memang sehebat ini?",
-              "Bahkan zombie berhenti mengejar orang saat kamu lewat untuk mengagumimu.",
-              "Kamulah alasan orang masuk game; hadiah harian cuma alasan.",
-              "Kalau pesona adalah jenis pasukan, kamu punya satu barisan penuh.",
-              "Aku akan membiarkanmu menjarah markasku. Sekali saja, jangan keterusan.",
-              "Kamu begitu menarik sampai bonus aliansiku pun tak bisa menjelaskannya.",
-              "Aku akan menyisakan tempat untukmu di bunker. Tempat VIP, tentu saja.",
-              "Kamu pemimpin rally? Hatiku terus ikut rally-mu tanpa izin.",
-              "Senyummu punya statistik lebih bagus daripada hero level maksimal.",
-              "Akan kupakai semua speed-up hanya untuk bersamamu semenit lagi.",
-              "Yang lebih kubela daripada reputasimu hanya markasku.",
-              "Kamulah yang membuat server ini layak ditinggali.",
-              "Kalau kamu sebuah kota, akan kulawan semua aliansi musuh untuk merebutmu.",
-              "Aku mau bermain strategis, tapi kamu muncul dan rencanaku hilang.",
-              "Kamu lebih langka daripada hari damai di Negara 565.",
-              "Aku mau berbagi sumber daya denganmu. Ini serius.",
-              "Bahkan Ibu Kota tampak biasa saja saat kamu ada.",
-              "Kamu tak perlu peningkat daya; semua orang sudah terpikat.",
-              "Aku akan mengikuti barisanmu ke mana saja, bahkan ke rally yang meragukan.",
-              "Kamu hadiah SVS? Aku berjuang sepanjang minggu demi mendapatkanmu.",
-              "Hanya karena kamu aku rela tetap online setelah reset.",
-              "Kalau pesona memberi poin di Duel Aliansi, kamu bisa menggendong seluruh negara.",
-              "Kuberikan peti suplai terakhir untukmu. Di game ini, itu hampir seperti lamaran.",
-              "Kehadiranmu lebih kuat dari rally seluruh aliansi. Gunakan dengan bijak.",
-              "Tak perlu teleport untuk mendekatimu. Bilang saja, tampan.",
-              "Sankeyyy, kamu hadiah legendaris. Beruntung sekali kita satu server denganmu."
-            ],
-            "profileLabel": "Profil pengembang",
-            "developerName": "Sankeyyy",
-            "stateLabel": "Negara",
-            "allianceLabel": "Aliansi",
-            "rankLabel": "Peringkat",
-            "rankAside": "Sepertinya cukup penting sampai terlihat sibuk.",
-            "disclaimer": "Pujian mungkin mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
-            "copySuccess": "Pesan suap disalin.",
-            "copyFailed": "Pesan suap gagal disalin."
-          }
+            "season6Dialog": {
+                "title": "🗺️ Perencana Peta Musim 6:\nSegera hadir",
+                "subtitle": "Peta Musim 6 akan segera hadir.",
+                "message": "Perencana Peta Musim 6 Negara 565 masih dikembangkan. Peta, perencanaan wilayah, dan alat aliansi sedang disiapkan.",
+                "motivation": "Ingin membantu mempercepatnya? Kirim bunga untuk Sankeyyy atau puji dia sebanyak-banyaknya.",
+                "briberyTitle": "Bagaimana cara mempercepatnya?",
+                "flowersTitle": "Bunga",
+                "complimentsTitle": "Pujian",
+                "complimentPickerTitle": "Pilih pujian untuk Sankeyyy",
+                "roll": "Undi pujian",
+                "rolling": "Mengundi...",
+                "copyCompliment": "Salin pujian ini",
+                "compliments": [
+                    "Sankeyyy, kamu pahlawan legendaris? Kehadiranmu membuat seluruh negara lebih kuat.",
+                    "Aku rela melintasi seluruh tanah tandus demi satu pujian darimu. Dan sedikit perhatian.",
+                    "Kamu lebih keren daripada markas setelah serangan sukses.",
+                    "Lupakan zona aman. Aku lebih suka berada di dekatmu.",
+                    "Markasmu sudah ditingkatkan, atau kamu memang sehebat ini?",
+                    "Bahkan zombie berhenti mengejar orang saat kamu lewat untuk mengagumimu.",
+                    "Kamulah alasan orang masuk game; hadiah harian cuma alasan.",
+                    "Kalau pesona adalah jenis pasukan, kamu punya satu barisan penuh.",
+                    "Aku akan membiarkanmu menjarah markasku. Sekali saja, jangan keterusan.",
+                    "Kamu begitu menarik sampai bonus aliansiku pun tak bisa menjelaskannya.",
+                    "Aku akan menyisakan tempat untukmu di bunker. Tempat VIP, tentu saja.",
+                    "Kamu pemimpin rally? Hatiku terus ikut rally-mu tanpa izin.",
+                    "Senyummu punya statistik lebih bagus daripada hero level maksimal.",
+                    "Akan kupakai semua speed-up hanya untuk bersamamu semenit lagi.",
+                    "Yang lebih kubela daripada reputasimu hanya markasku.",
+                    "Kamulah yang membuat server ini layak ditinggali.",
+                    "Kalau kamu sebuah kota, akan kulawan semua aliansi musuh untuk merebutmu.",
+                    "Aku mau bermain strategis, tapi kamu muncul dan rencanaku hilang.",
+                    "Kamu lebih langka daripada hari damai di Negara 565.",
+                    "Aku mau berbagi sumber daya denganmu. Ini serius.",
+                    "Bahkan Ibu Kota tampak biasa saja saat kamu ada.",
+                    "Kamu tak perlu peningkat daya; semua orang sudah terpikat.",
+                    "Aku akan mengikuti barisanmu ke mana saja, bahkan ke rally yang meragukan.",
+                    "Kamu hadiah SVS? Aku berjuang sepanjang minggu demi mendapatkanmu.",
+                    "Hanya karena kamu aku rela tetap online setelah reset.",
+                    "Kalau pesona memberi poin di Duel Aliansi, kamu bisa menggendong seluruh negara.",
+                    "Kuberikan peti suplai terakhir untukmu. Di game ini, itu hampir seperti lamaran.",
+                    "Kehadiranmu lebih kuat dari rally seluruh aliansi. Gunakan dengan bijak.",
+                    "Tak perlu teleport untuk mendekatimu. Bilang saja, tampan.",
+                    "Sankeyyy, kamu hadiah legendaris. Beruntung sekali kita satu server denganmu."
+                ],
+                "profileLabel": "Profil pengembang",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Negara",
+                "allianceLabel": "Aliansi",
+                "rankLabel": "Peringkat",
+                "rankAside": "Sepertinya cukup penting sampai terlihat sibuk.",
+                "disclaimer": "Pujian mungkin mempercepat pengembangan. Hasil tidak dijamin. Bunga tidak dapat dikembalikan.",
+                "copySuccess": "Pesan suap disalin.",
+                "copyFailed": "Pesan suap gagal disalin."
+            }
         },
         "welcome": {
             "heroEyebrow": "BABAK BARU DIMULAI DI SINI",
@@ -720,7 +720,13 @@
                     "title": "Buka editor peta",
                     "description": "Buat dan jelajahi peta migrasi interaktif, atur aliansi, dan rencanakan wilayah.",
                     "action": "Mulai merencanakan"
+                },                "profileSignature": {
+                    "eyebrow": "PROFIL ANDA",
+                    "title": "Buat tanda tangan profil",
+                    "description": "Buat banner profil dan tanda tangan khusus untuk akun Anda.",
+                    "action": "Buka pembuat tanda tangan"
                 }
+
             }
         },
         "confirmation": {
@@ -881,32 +887,154 @@
                 "peopleDescription": "Kami ingin menang, tetapi tidak dengan mengorbankan komunitas. Tidak ada acara atau peringkat yang sepadan dengan membuat orang merasa sengsara dalam permainan yang seharusnya menyenangkan."
             }
         },
-      "capitalWar": {
-        "modeSelectorLabel": "Mode peta Perang Ibu Kota",
-        "attack": "Serang",
-        "attackMap": "Peta serangan",
-        "defence": "Pertahanan",
-        "defenceMap": "Peta pertahanan"
-      },
-      "notFound": {
-        "status": "Rute tidak tersedia",
-        "kicker": "Tersesat sedikit?",
-        "title": "Halaman ini tidak ada.",
-        "subtitle": "Sepertinya kamu salah jalan.",
-        "description": "Tenang, penjelajah terbaik pun kadang kehilangan arah. Pilih tujuan dan kami akan membantumu kembali ke jalur.",
-        "mapCaption": "Kamu di sini… entah di mana",
-        "destinations": {
-          "label": "Tujuan yang berguna",
-          "migrationTitle": "Migrasi",
-          "migrationDescription": "Temukan jalan ke Negara 565",
-          "aboutTitle": "Tentang kami",
-          "aboutDescription": "Kenali komunitas 565",
-          "gameTitle": "Mainkan game",
-          "gameDescription": "Beristirahatlah sejenak dari pencarian",
-          "mapTitle": "Editor peta",
-          "mapDescription": "Jelajahi dan buat peta migrasi"
+        "capitalWar": {
+            "modeSelectorLabel": "Mode peta Perang Ibu Kota",
+            "attack": "Serang",
+            "attackMap": "Peta serangan",
+            "defence": "Pertahanan",
+            "defenceMap": "Peta pertahanan"
+        },
+        "signatureCreation": {
+            "header": {
+                "eyebrow": "STATE 565 · ALAT PEMBUATAN",
+                "title": "Pembuatan tanda tangan",
+                "description": "Ubah gambar menjadi seni piksel dari teks kaya TextMeshPro. Gambar tetap tersimpan di perangkat ini.",
+                "back": "Beranda",
+                "backAria": "Kembali ke beranda"
+            },
+            "prompt": {
+                "kicker": "PROMPT / TEMPLAT GAMBAR",
+                "title": "Mulai dengan gambar yang tepat",
+                "description": "Edit ide, teks banner yang tepat, dan tema warna di bawah, lalu salin prompt ini ke generator gambar Anda.",
+                "copy": "Salin prompt",
+                "label": "Prompt gambar banner seni piksel yang dapat diedit",
+                "copied": "Prompt gambar disalin.",
+                "copyFallback": "Pilih prompt yang disorot lalu salin.",
+                "copyLog": "Prompt gambar tidak dapat disalin.",
+                "outputOnly": "OUTPUT\n- Kembalikan hanya gambar akhir.\n- Jangan sertakan teks, keterangan, penjelasan, atau gambar tambahan.",
+                "template": "Buat banner seni piksel.\n\nIDE SAYA (edit baris berikut)\nSubjek: [describe your character, object or scene]\nTeks banner, dieja persis: [YOUR NAME, or \"no text\"]\nTema warna: [for example, purple and white]\n\nBENTUK DAN TATA LETAK\n- Banner sangat lebar, rasio 5.5:1 (misalnya 1920 x 350 piksel).\n- Jika bentuk itu tidak tersedia, gunakan bentuk terlebar yang ada dan pastikan semua berada dalam strip horizontal berpusat 5.5:1. Isi sisanya dengan latar belakang polos.\n- Dengan teks: subjek utama di kiri (sekitar sepertiga lebar), teks di kanan (sekitar dua pertiga), dengan celah vertikal yang jelas di antara keduanya.\n- Tanpa teks: sebarkan komposisi sepanjang lebar penuh.\n- Gunakan seluruh tinggi strip dan hanya sisakan margin kecil.\n- Buat huruf sangat besar, tebal, dan padat, setidaknya 60% tinggi strip, dengan jarak jelas di antaranya.\n\nGAYA\n- Gambar akan diperkecil ke kisi hanya 192 x 35 kotak, jadi gunakan bentuk besar, sederhana, dan kokoh.\n- Tidak ada garis, celah, atau detail yang lebih tipis dari 1/35 tinggi strip.\n- Hanya warna solid datar, maksimal 8 termasuk latar belakang.\n- Latar belakang sangat gelap dan solid (#050108).\n- Kontras kuat antara subjek dan latar belakang.\n- Tepi piksel keras.\n\nHINDARI\nGradien, cahaya lembut, buram, tepi halus, noise, tekstur, kilau kecil, garis tipis, bingkai, batas, watermark, tanda tangan, dan mock-up."
+            },
+            "source": {
+                "step": "01 / SUMBER",
+                "title": "Pilih gambar Anda",
+                "private": "Pribadi di perangkat",
+                "fileInput": "Pilih file gambar",
+                "dropTitle": "Jatuhkan gambar di sini",
+                "dropDescription": "atau klik untuk menjelajah · tempel gambar dengan Ctrl/⌘ + V",
+                "fileTypes": "PNG, JPEG, WebP · diproses secara lokal",
+                "pastedImage": "Gambar yang ditempel",
+                "browserReadError": "Browser Anda tidak dapat membaca gambar ini.",
+                "invalidFile": "Pilih file gambar untuk membuat banner.",
+                "readError": "Gambar ini tidak dapat dibuka. Coba gambar PNG, JPEG, atau WebP.",
+                "readLog": "Gambar tanda tangan yang dipilih tidak dapat dibaca.",
+                "convertError": "Banner tidak dapat dibuat dengan pengaturan ini.",
+                "convertLog": "Gambar tidak dapat dikonversi menjadi banner tanda tangan.",
+                "sourceAlt": "Gambar sumber {{fileName}}. Seret untuk memilih bingkai potong.",
+                "replace": "Ganti",
+                "resetCrop": "Atur ulang potongan",
+                "clearParts_one": "Hapus {{count}} bagian",
+                "clearParts_other": "Hapus {{count}} bagian",
+                "partsHelp_none": "Seret kotak di sekitar setiap objek. Bagian disusun dari kiri ke kanan.",
+                "partsHelp_some_one": "Seret kotak di sekitar setiap objek · {{count}} bagian dipilih. Bagian disusun dari kiri ke kanan.",
+                "partsHelp_some_other": "Seret kotak di sekitar setiap objek · {{count}} bagian dipilih. Bagian disusun dari kiri ke kanan.",
+                "autoHelp": "Mode otomatis menemukan dan mengatur blok objek. Seret pemotongan untuk membatasi area pemindaian.",
+                "cropHelp": "Seret di atas gambar untuk memotongnya.",
+                "conversionSizeNote": "Konversi menggunakan gambar maksimal 2400 px."
+            },
+            "settings": {
+                "step": "02 / SESUAIKAN",
+                "title": "Pengaturan banner",
+                "width": "Lebar",
+                "widthRange": "8–400",
+                "height": "Tinggi",
+                "heightRange": "4–200",
+                "fit": "Paskan",
+                "fitAuto": "Otomatis · susun bagian",
+                "fitParts": "Bagian · gambar kotak",
+                "fitContain": "Paskan · muat",
+                "fitFill": "Isi · potong",
+                "fitStretch": "Regangkan",
+                "maxStretch": "Regangan maksimum",
+                "maxStretchAria": "Regangan otomatis maksimum untuk bagian",
+                "position": "Posisi",
+                "positionAria": "Posisi gambar di dalam banner",
+                "mode": "Mode",
+                "modeSharp": "Tajam",
+                "modeSmooth": "Halus",
+                "colors": "Warna",
+                "colorCount": "{{count}} warna",
+                "colorAll": "Semua warna",
+                "characterLimit": "Batas karakter",
+                "noLimit": "0 = tidak terbatas",
+                "keepThinLines": "Pertahankan garis tipis",
+                "keepThinLinesHelp": "Pertahankan detail terang saat mengurangi warna.",
+                "backgroundTitle": "Warna latar",
+                "detectBackground": "Deteksi otomatis",
+                "chooseBackground": "Pilih warna latar",
+                "tagsTitle": "Tag TextMeshPro",
+                "tagSize": "Ukuran",
+                "tagMspace": "Monospace",
+                "tagLineHeight": "Tinggi baris",
+                "tagFill": "Karakter isi"
+            },
+            "preview": {
+                "step": "03 / PRATINJAU",
+                "title": "Pratinjau piksel",
+                "aria": "Pratinjau banner piksel, {{width}} kolom dan {{height}} baris. Klik atau seret untuk melukis dengan warna yang dipilih.",
+                "statusUpdating": "Memperbarui pratinjau…",
+                "statusOverLimit": "Melebihi batas {{limit}} karakter sebanyak {{overBy}}. Coba lebar dan tinggi yang lebih kecil.",
+                "statusExact": "Salinan tepat: setiap piksel cocok dengan gambar Anda.",
+                "statusReduced": "Beberapa detail atau warna dikurangi agar pas dengan kisi.",
+                "statusEmpty": "Pilih gambar untuk membuat banner Anda.",
+                "colorsLowered": "Jumlah warna diturunkan menjadi {{count}} agar memenuhi batas karakter.",
+                "sourceScaled": "Sumber besar diperkecil menjadi {{width}} × {{height}} px sebelum konversi.",
+                "touchUp": "Sentuh piksel",
+                "brushColor": "Warna kuas",
+                "undoAria": "Urungkan sapuan cat terakhir",
+                "undo": "Urungkan",
+                "clearEdits": "Hapus suntingan",
+                "row": "Baris",
+                "column": "Kolom",
+                "paintSelected": "Warnai piksel yang dipilih",
+                "paintHelp": "Klik atau seret pada pratinjau untuk melukis. Koordinat dimulai dari baris 0, kolom 0.",
+                "emptyPreview": "Pratinjau banner piksel Anda akan muncul di sini."
+            },
+            "output": {
+                "step": "04 / EKSPOR",
+                "title": "Kode yang dibuat",
+                "characters": "{{count}} karakter",
+                "codeLabel": "Kode teks kaya TextMeshPro yang dibuat",
+                "placeholder": "Pilih gambar untuk membuat kode TextMeshPro…",
+                "copy": "Salin kode",
+                "copied": "Kode banner disalin.",
+                "copyFallback": "Pilih kode yang disorot lalu salin.",
+                "copyLog": "Kode banner tanda tangan tidak dapat disalin.",
+                "clipboardUnavailable": "Akses papan klip tidak tersedia.",
+                "download": "Unduh .txt",
+                "filename": "signature-banner.txt",
+                "privacy": "Gambar diproses secara lokal di browser Anda dan tidak pernah diunggah.",
+                "back": "Kembali ke State 565"
+            }
+        },
+        "notFound": {
+            "status": "Rute tidak tersedia",
+            "kicker": "Tersesat sedikit?",
+            "title": "Halaman ini tidak ada.",
+            "subtitle": "Sepertinya kamu salah jalan.",
+            "description": "Tenang, penjelajah terbaik pun kadang kehilangan arah. Pilih tujuan dan kami akan membantumu kembali ke jalur.",
+            "mapCaption": "Kamu di sini… entah di mana",
+            "destinations": {
+                "label": "Tujuan yang berguna",
+                "migrationTitle": "Migrasi",
+                "migrationDescription": "Temukan jalan ke Negara 565",
+                "aboutTitle": "Tentang kami",
+                "aboutDescription": "Kenali komunitas 565",
+                "gameTitle": "Mainkan game",
+                "gameDescription": "Beristirahatlah sejenak dari pencarian",
+                "mapTitle": "Editor peta",
+                "mapDescription": "Jelajahi dan buat peta migrasi"
+            }
         }
-      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1804,10 +1932,10 @@
             "littleThings": "Hal kecil yang berarti",
             "effectsVolume": "Volume efek",
             "soundEffectFootnote": "Suara item, terkena serangan, dan pertempuran.",
-          "cameraControlsDescription": "Atur kontrol kamera untuk mode Survival dan Kampanye",
-          "gameControls": "Kontrol game",
-          "mouseSensitivity": "Sensitivitas mouse",
-          "touchTurnSensitivity": "Sensitivitas putar sentuh"
+            "cameraControlsDescription": "Atur kontrol kamera untuk mode Survival dan Kampanye",
+            "gameControls": "Kontrol game",
+            "mouseSensitivity": "Sensitivitas mouse",
+            "touchTurnSensitivity": "Sensitivitas putar sentuh"
         },
         "hud": {
             "runStatus": "Status permainan",
@@ -1835,7 +1963,7 @@
             "movement": "Joystick gerak. Geser ke arah yang diinginkan. WASD atau tombol panah juga berfungsi saat fokus.",
             "aim": "Joystick bidik. Geser untuk membidik. Arah bidikan terakhir tetap digunakan setelah dilepas.",
             "useBomb": "Gunakan bom, tersisa {{count}}",
-          "aimCrosshair": "Bidik silang"
+            "aimCrosshair": "Bidik silang"
         },
         "pause": {
             "title": "Permainan dijeda",
@@ -2481,21 +2609,21 @@
                 "description": "Wadah penyimpanan berlapis logam kuat yang dapat menjatuhkan barang."
             }
         },
-      "stressTest": {
-        "scene": "Adegan uji beban Three.js",
-        "initializing": "Memulai WebGL...",
-        "webglUnavailable": "WebGL tidak tersedia: {{error}}",
-        "contextLost": "Konteks WebGL terputus — menunggu pemulihan",
-        "contextRestored": "Konteks WebGL pulih",
-        "version": "THREE v{{version}}",
-        "fps": "FPS: {{fps}}",
-        "frame": "Frame: rata-rata {{average}} ms / p95 {{p95}} ms",
-        "simulation": "Simulasi: {{milliseconds}} ms",
-        "render": "Render: {{milliseconds}} ms",
-        "drawCalls": "Draw call: {{count}}",
-        "triangles": "Segitiga: {{count}}",
-        "entities": "Entitas: {{enemies}} musuh / {{projectiles}} proyektil"
-      }
+        "stressTest": {
+            "scene": "Adegan uji beban Three.js",
+            "initializing": "Memulai WebGL...",
+            "webglUnavailable": "WebGL tidak tersedia: {{error}}",
+            "contextLost": "Konteks WebGL terputus — menunggu pemulihan",
+            "contextRestored": "Konteks WebGL pulih",
+            "version": "THREE v{{version}}",
+            "fps": "FPS: {{fps}}",
+            "frame": "Frame: rata-rata {{average}} ms / p95 {{p95}} ms",
+            "simulation": "Simulasi: {{milliseconds}} ms",
+            "render": "Render: {{milliseconds}} ms",
+            "drawCalls": "Draw call: {{count}}",
+            "triangles": "Segitiga: {{count}}",
+            "entities": "Entitas: {{enemies}} musuh / {{projectiles}} proyektil"
+        }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2673,86 +2801,86 @@
         "carousel": "karusel",
         "slide": "salindia"
     },
-  "canyonClashMapDisclaimer": {
-    "title": "Sebelum membuka Peta Canyon Clash",
-    "intro": "Perlu diketahui sebelum melanjutkan.",
-    "sensitivity": "Strategi Canyon Clash adalah informasi sensitif. Keputusan di sini dapat langsung memengaruhi peluang negara Anda untuk menang atau kalah.",
-    "securityLead": "Demi keamanan,",
-    "localData": "semua data peta hanya tersimpan di perangkatmu. Kami tidak mengunggah, melacak, atau mencadangkannya.",
-    "responsibility": "Kamu bertanggung jawab atas data. Hapus browser, ganti perangkat, gangguan, atau salah hapus bisa menyebabkan kehilangan permanen.",
-    "recovery": "Kami tidak memantau, memulihkan, atau menjamin keamanan data peta. Simpan cadangan sendiri jika strategimu penting.",
-    "acknowledgment": "Dengan melanjutkan, kamu mengakui data hanya tersimpan di perangkatmu dan kamu bertanggung jawab menjaganya.",
-    "continue": "Paham, lanjutkan",
-    "goBack": "Kembali"
-  },
-  "canyonClashMap": {
-    "modeSelectorTitle": "Event Canyon",
-    "modes": {
-      "minute5": "Menit 5",
-      "minute10": "Menit 10",
-      "minute15": "Menit 15",
-      "minute20": "Menit 20",
-      "minute25": "Menit 25"
+    "canyonClashMapDisclaimer": {
+        "title": "Sebelum membuka Peta Canyon Clash",
+        "intro": "Perlu diketahui sebelum melanjutkan.",
+        "sensitivity": "Strategi Canyon Clash adalah informasi sensitif. Keputusan di sini dapat langsung memengaruhi peluang negara Anda untuk menang atau kalah.",
+        "securityLead": "Demi keamanan,",
+        "localData": "semua data peta hanya tersimpan di perangkatmu. Kami tidak mengunggah, melacak, atau mencadangkannya.",
+        "responsibility": "Kamu bertanggung jawab atas data. Hapus browser, ganti perangkat, gangguan, atau salah hapus bisa menyebabkan kehilangan permanen.",
+        "recovery": "Kami tidak memantau, memulihkan, atau menjamin keamanan data peta. Simpan cadangan sendiri jika strategimu penting.",
+        "acknowledgment": "Dengan melanjutkan, kamu mengakui data hanya tersimpan di perangkatmu dan kamu bertanggung jawab menjaganya.",
+        "continue": "Paham, lanjutkan",
+        "goBack": "Kembali"
     },
-    "modeDescriptions": {
-      "minute5": "Kapten Canyon 1 · Kecepatan merebut bangunan +50%",
-      "minute10": "Pangkalan militer · Kerusakan +30%",
-      "minute15": "Kapten Canyon 2 · Poin diperoleh +50%",
-      "minute20": "Inti daya · +100.000 poin",
-      "minute25": "Kapten Canyon 3 · Kerusakan di medan perang +40%"
-    },
-    "structureDetails": {
-      "openTime": "Waktu Buka",
-      "spawnTime": "Waktu Muncul",
-      "buffsGranted": "Bonus yang Diberikan",
-      "points": "Poin",
-      "firstCapture": "Penangkapan Pertama",
-      "pointsPerMinute": "Poin/menit",
-      "objectives": {
-        "militaryBase": {
-          "name": "Basis Militer (x2)",
-          "spawnOpenTime": "Menit 10",
-          "buffsGranted": "+30% damage di medan perang, -5% damage diterima",
-          "firstCapturePoints": "2.700 poin",
-          "sustainedPoints": "1.800"
+    "canyonClashMap": {
+        "modeSelectorTitle": "Event Canyon",
+        "modes": {
+            "minute5": "Menit 5",
+            "minute10": "Menit 10",
+            "minute15": "Menit 15",
+            "minute20": "Menit 20",
+            "minute25": "Menit 25"
         },
-        "fieldHospital": {
-          "name": "Rumah Sakit Lapangan (x2)",
-          "spawnOpenTime": "Mulai",
-          "buffsGranted": "+50% kecepatan penyembuhan di medan perang, -5% biaya penyembuhan",
-          "firstCapturePoints": "1.800 poin",
-          "sustainedPoints": "1.200"
+        "modeDescriptions": {
+            "minute5": "Kapten Canyon 1 · Kecepatan merebut bangunan +50%",
+            "minute10": "Pangkalan militer · Kerusakan +30%",
+            "minute15": "Kapten Canyon 2 · Poin diperoleh +50%",
+            "minute20": "Inti daya · +100.000 poin",
+            "minute25": "Kapten Canyon 3 · Kerusakan di medan perang +40%"
         },
-        "waterRefinery": {
-          "name": "Kilang Air",
-          "spawnOpenTime": "Mulai",
-          "firstCapturePoints": "900 poin",
-          "sustainedPoints": "600"
+        "structureDetails": {
+            "openTime": "Waktu Buka",
+            "spawnTime": "Waktu Muncul",
+            "buffsGranted": "Bonus yang Diberikan",
+            "points": "Poin",
+            "firstCapture": "Penangkapan Pertama",
+            "pointsPerMinute": "Poin/menit",
+            "objectives": {
+                "militaryBase": {
+                    "name": "Basis Militer (x2)",
+                    "spawnOpenTime": "Menit 10",
+                    "buffsGranted": "+30% damage di medan perang, -5% damage diterima",
+                    "firstCapturePoints": "2.700 poin",
+                    "sustainedPoints": "1.800"
+                },
+                "fieldHospital": {
+                    "name": "Rumah Sakit Lapangan (x2)",
+                    "spawnOpenTime": "Mulai",
+                    "buffsGranted": "+50% kecepatan penyembuhan di medan perang, -5% biaya penyembuhan",
+                    "firstCapturePoints": "1.800 poin",
+                    "sustainedPoints": "1.200"
+                },
+                "waterRefinery": {
+                    "name": "Kilang Air",
+                    "spawnOpenTime": "Mulai",
+                    "firstCapturePoints": "900 poin",
+                    "sustainedPoints": "600"
+                },
+                "energyCell": {
+                    "name": "Stasiun Energi",
+                    "spawnOpenTime": "Menit 20",
+                    "returnLabel": "Saat kembali ke suar aliansimu",
+                    "returnPoints": "100.000 poin"
+                },
+                "canyonCaptainMinute5": {
+                    "name": "Kapten Canyon (Bos)",
+                    "spawnOpenTime": "Menit 5",
+                    "buffsGranted": "Kecepatan merebut bangunan +50%"
+                },
+                "canyonCaptainMinute15": {
+                    "name": "Kapten Canyon (Bos)",
+                    "spawnOpenTime": "Menit 15",
+                    "buffsGranted": "Poin diperoleh +50%"
+                },
+                "canyonCaptainMinute25": {
+                    "name": "Kapten Canyon (Bos)",
+                    "spawnOpenTime": "Menit 25",
+                    "buffsGranted": "Kerusakan di medan perang +40%"
+                }
+            }
         },
-        "energyCell": {
-          "name": "Stasiun Energi",
-          "spawnOpenTime": "Menit 20",
-          "returnLabel": "Saat kembali ke suar aliansimu",
-          "returnPoints": "100.000 poin"
-        },
-        "canyonCaptainMinute5": {
-          "name": "Kapten Canyon (Bos)",
-          "spawnOpenTime": "Menit 5",
-          "buffsGranted": "Kecepatan merebut bangunan +50%"
-        },
-        "canyonCaptainMinute15": {
-          "name": "Kapten Canyon (Bos)",
-          "spawnOpenTime": "Menit 15",
-          "buffsGranted": "Poin diperoleh +50%"
-        },
-        "canyonCaptainMinute25": {
-          "name": "Kapten Canyon (Bos)",
-          "spawnOpenTime": "Menit 25",
-          "buffsGranted": "Kerusakan di medan perang +40%"
-        }
-      }
-    },
-    "structurePositionsReadFailed": "Posisi struktur Canyon Clash yang tersimpan tidak dapat dibaca.",
-    "structurePositionsSaveFailed": "Posisi struktur Canyon Clash tidak dapat disimpan di perangkat ini."
-  }
+        "structurePositionsReadFailed": "Posisi struktur Canyon Clash yang tersimpan tidak dapat dibaca.",
+        "structurePositionsSaveFailed": "Posisi struktur Canyon Clash tidak dapat disimpan di perangkat ini."
+    }
 }

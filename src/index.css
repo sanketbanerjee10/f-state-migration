@@ -6747,6 +6747,16 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
   background: rgba(80, 157, 125, 0.14);
 }
 
+.welcome-card-signature .welcome-card-icon,
+.welcome-card-signature .welcome-card-action {
+  color: #e5b9d8;
+}
+
+.welcome-card-signature .welcome-card-icon {
+  border-color: rgba(220, 150, 197, 0.24);
+  background: rgba(168, 93, 143, 0.14);
+}
+
 .map-planner-hero {
   min-height: 0;
   display: flex;
@@ -7575,7 +7585,7 @@ textarea.control { min-height:100px; resize:vertical; line-height:1.5; }
 
 @media (min-width: 761px) and (max-width: 900px) and (max-height: 1200px) {
   .welcome-card-grid:not(.map-planner-card-grid) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
 }

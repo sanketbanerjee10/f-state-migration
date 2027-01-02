@@ -111,7 +111,7 @@ function useImagePaste(onImage: (file: File) => void) {
 
 export function SignatureCreationPage() {
   const { t } = useTranslation();
-  const promptTemplate = t('pages.signatureCreation.prompt.template');
+  const promptTemplate = `${t('pages.signatureCreation.prompt.template')}\n\n${t('pages.signatureCreation.prompt.outputOnly')}`;
   const [settings, setSettings] = useState(initialSettings);
   const [widthDraft, setWidthDraft] = useState(String(initialSettings.width));
   const [heightDraft, setHeightDraft] = useState(String(initialSettings.height));
@@ -593,7 +593,7 @@ export function SignatureCreationPage() {
           {error && <p className="signature-error" role="alert">{error}</p>}
         </section>
 
-        <section className="signature-card signature-settings-card" aria-labelledby="signature-settings-title">
+        {/* <section className="signature-card signature-settings-card" aria-labelledby="signature-settings-title">
           <div className="signature-card-heading">
             <div>
               <span className="signature-step">{t('pages.signatureCreation.settings.step')}</span>
@@ -755,7 +755,7 @@ export function SignatureCreationPage() {
               </label>
             </div>
           </div>
-        </section>
+        </section> */}
 
         <section className="signature-card signature-preview-card" aria-labelledby="signature-preview-title">
           <div className="signature-card-heading">

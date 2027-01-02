@@ -1,6 +1,6 @@
 .signature-page {
   min-height: 100vh;
-  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 56px) 28px;
+  /* padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 56px) 28px; */
   color: hsl(var(--foreground));
   background:
     radial-gradient(ellipse at 50% -20%, rgba(52, 103, 151, 0.19), transparent 54%),
@@ -84,6 +84,11 @@
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
   align-items: start;
   gap: 16px;
+}
+
+.signature-source-card,
+.signature-preview-card {
+  grid-column: 1 / -1;
 }
 
 .signature-card {

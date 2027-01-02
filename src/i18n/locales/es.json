@@ -204,8 +204,8 @@
             "deleted": "Se eliminó {{name}}.",
             "undo": "Deshacer",
             "deleteFailed": "No se pudo eliminar la etapa.",
-          "previousStage": "Etapa anterior",
-          "nextStage": "Etapa siguiente"
+            "previousStage": "Etapa anterior",
+            "nextStage": "Etapa siguiente"
         },
         "editAlliance": "Editar {{name}}",
         "addAllianceTitle": "Añadir alianza",
@@ -338,72 +338,72 @@
             "minimum": "Añade al menos una alianza.",
             "maximum": "Un mapa puede tener un máximo de 10 alianzas."
         },
-      "playerLimitReached": "Límite de jugadores alcanzado",
-      "players": "Jugadores",
-      "addPlayer": "Añadir jugador",
-      "importPlayers": "Importar jugadores",
-      "playerDialog": {
-        "addTitle": "Añadir jugador",
-        "editTitle": "Editar jugador",
-        "addDescription": "Añade el nombre o la imagen del jugador, o ambos.",
-        "editDescription": "Actualiza el nombre o la imagen del jugador.",
-        "name": "Nombre del jugador",
-        "image": "Imagen del jugador",
-        "removeImage": "Quitar imagen",
-        "playerImageAlt": "Jugador",
-        "changePicture": "Cambiar imagen",
-        "dropPicture": "Suelta la imagen aquí",
-        "uploadPicture": "Subir imagen del jugador",
-        "browseImage": "Haz clic para buscar o arrastra y suelta una imagen",
-        "replacePicture": "Haz clic o suelta una imagen para reemplazarla",
-        "nameOrImageRequired": "El jugador necesita un nombre, una imagen o ambos.",
-        "defaultPlayerName": "Jugador {{number}}"
-      },
-      "bulkPlayersDialog": {
-        "title": "Añadir varios jugadores",
-        "description_one": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugador más.",
-        "description_other": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugadores más.",
-        "selectionError_one": "Elige imágenes para la {{count}} plaza de jugador disponible.",
-        "selectionError_other": "Elige imágenes para las {{count}} plazas de jugador disponibles.",
-        "dropPictures": "Suelta las imágenes aquí",
-        "choosePictures": "Elegir imágenes de jugadores",
-        "reviewDescription": "Revisa las imágenes y elimina las que no quieras añadir.",
-        "addMorePictures": "Añadir más imágenes",
-        "browseImages": "Haz clic para buscar o arrastra varias imágenes",
-        "selectedPictures": "Imágenes de jugadores seleccionadas",
-        "playerPictureAlt": "Imagen de {{name}}",
-        "removePlayer": "Quitar a {{name}}",
-        "adding": "Añadiendo jugadores…",
-        "addAction_one": "Añadir {{count}} jugador",
-        "addAction_other": "Añadir {{count}} jugadores",
-        "tooManyPlayers_one": "Solo puedes añadir {{count}} jugador más.",
-        "tooManyPlayers_other": "Solo puedes añadir {{count}} jugadores más.",
-        "failed": "No se pudieron añadir todos los jugadores.",
-        "partialFailure_one": "Se creó {{count}} jugador antes del error. Revisa la lista antes de volver a intentarlo.",
-        "partialFailure_other": "Se crearon {{count}} jugadores antes del error. Revisa la lista antes de volver a intentarlo."
-      },
-      "playerImport": {
-        "title": "Importar jugadores",
-        "description": "Elige un mapa y luego selecciona los jugadores que quieras importar.",
-        "loadFailed": "No se pudieron cargar jugadores de ese mapa.",
-        "success_one": "Se importó {{count}} jugador a este mapa.",
-        "success_other": "Se importaron {{count}} jugadores a este mapa.",
-        "failed": "No se pudieron importar los jugadores.",
-        "partialFailure": "Se importaron {{imported}} de {{total}} jugadores. El resto no se añadió.",
-        "capacity_one": "Puedes importar hasta {{count}} jugador más.",
-        "capacity_other": "Puedes importar hasta {{count}} jugadores más.",
-        "listLabel": "Jugadores para importar",
-        "empty": "Este mapa no contiene jugadores.",
-        "noSourceMaps": "No hay otros mapas desde los que importar jugadores.",
-        "importing": "Importando jugadores…",
-        "importSelected_one": "Importar jugador seleccionado ({{count}})",
-        "importSelected_other": "Importar jugadores seleccionados ({{count}})"
-      },
-      "loadingMap": "Cargando mapa",
-      "offlineMapReadFailed": "No se pudo leer el mapa sin conexión.",
-      "offlineMapSaveFailed": "No se pudo guardar la colección de mapas sin conexión en este dispositivo.",
-      "offlineMapName": "Mapa sin conexión",
-      "structureCoordinates": "Coordenadas de estructuras"
+        "playerLimitReached": "Límite de jugadores alcanzado",
+        "players": "Jugadores",
+        "addPlayer": "Añadir jugador",
+        "importPlayers": "Importar jugadores",
+        "playerDialog": {
+            "addTitle": "Añadir jugador",
+            "editTitle": "Editar jugador",
+            "addDescription": "Añade el nombre o la imagen del jugador, o ambos.",
+            "editDescription": "Actualiza el nombre o la imagen del jugador.",
+            "name": "Nombre del jugador",
+            "image": "Imagen del jugador",
+            "removeImage": "Quitar imagen",
+            "playerImageAlt": "Jugador",
+            "changePicture": "Cambiar imagen",
+            "dropPicture": "Suelta la imagen aquí",
+            "uploadPicture": "Subir imagen del jugador",
+            "browseImage": "Haz clic para buscar o arrastra y suelta una imagen",
+            "replacePicture": "Haz clic o suelta una imagen para reemplazarla",
+            "nameOrImageRequired": "El jugador necesita un nombre, una imagen o ambos.",
+            "defaultPlayerName": "Jugador {{number}}"
+        },
+        "bulkPlayersDialog": {
+            "title": "Añadir varios jugadores",
+            "description_one": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugador más.",
+            "description_other": "Sube varias fotos para crear jugadores automáticamente. Puedes editar los nombres de los jugadores más tarde. Puedes añadir {{count}} jugadores más.",
+            "selectionError_one": "Elige imágenes para la {{count}} plaza de jugador disponible.",
+            "selectionError_other": "Elige imágenes para las {{count}} plazas de jugador disponibles.",
+            "dropPictures": "Suelta las imágenes aquí",
+            "choosePictures": "Elegir imágenes de jugadores",
+            "reviewDescription": "Revisa las imágenes y elimina las que no quieras añadir.",
+            "addMorePictures": "Añadir más imágenes",
+            "browseImages": "Haz clic para buscar o arrastra varias imágenes",
+            "selectedPictures": "Imágenes de jugadores seleccionadas",
+            "playerPictureAlt": "Imagen de {{name}}",
+            "removePlayer": "Quitar a {{name}}",
+            "adding": "Añadiendo jugadores…",
+            "addAction_one": "Añadir {{count}} jugador",
+            "addAction_other": "Añadir {{count}} jugadores",
+            "tooManyPlayers_one": "Solo puedes añadir {{count}} jugador más.",
+            "tooManyPlayers_other": "Solo puedes añadir {{count}} jugadores más.",
+            "failed": "No se pudieron añadir todos los jugadores.",
+            "partialFailure_one": "Se creó {{count}} jugador antes del error. Revisa la lista antes de volver a intentarlo.",
+            "partialFailure_other": "Se crearon {{count}} jugadores antes del error. Revisa la lista antes de volver a intentarlo."
+        },
+        "playerImport": {
+            "title": "Importar jugadores",
+            "description": "Elige un mapa y luego selecciona los jugadores que quieras importar.",
+            "loadFailed": "No se pudieron cargar jugadores de ese mapa.",
+            "success_one": "Se importó {{count}} jugador a este mapa.",
+            "success_other": "Se importaron {{count}} jugadores a este mapa.",
+            "failed": "No se pudieron importar los jugadores.",
+            "partialFailure": "Se importaron {{imported}} de {{total}} jugadores. El resto no se añadió.",
+            "capacity_one": "Puedes importar hasta {{count}} jugador más.",
+            "capacity_other": "Puedes importar hasta {{count}} jugadores más.",
+            "listLabel": "Jugadores para importar",
+            "empty": "Este mapa no contiene jugadores.",
+            "noSourceMaps": "No hay otros mapas desde los que importar jugadores.",
+            "importing": "Importando jugadores…",
+            "importSelected_one": "Importar jugador seleccionado ({{count}})",
+            "importSelected_other": "Importar jugadores seleccionados ({{count}})"
+        },
+        "loadingMap": "Cargando mapa",
+        "offlineMapReadFailed": "No se pudo leer el mapa sin conexión.",
+        "offlineMapSaveFailed": "No se pudo guardar la colección de mapas sin conexión en este dispositivo.",
+        "offlineMapName": "Mapa sin conexión",
+        "structureCoordinates": "Coordenadas de estructuras"
     },
     "mapTutorial": {
         "help": {
@@ -623,69 +623,69 @@
                     "title": "Canyon Clash",
                     "description": "Planifica rutas y territorio de Canyon Clash con tu alianza.",
                     "action": "En consideración",
-                  "editorAction": "Abrir editor de Canyon Clash"
+                    "editorAction": "Abrir editor de Canyon Clash"
                 },
-              "season6": {
-                "eyebrow": "MAPA DE LA TEMPORADA 6",
-                "title": "Planificador de la temporada 6",
-                "description": "Prepara la estrategia de tu alianza para el mapa de la temporada 6 del Estado 565.",
-                "action": "Próximamente"
-              }
+                "season6": {
+                    "eyebrow": "MAPA DE LA TEMPORADA 6",
+                    "title": "Planificador de la temporada 6",
+                    "description": "Prepara la estrategia de tu alianza para el mapa de la temporada 6 del Estado 565.",
+                    "action": "Próximamente"
+                }
             },
-          "season6Dialog": {
-            "title": "🗺️ Planificador de la temporada 6:\nPróximamente",
-            "subtitle": "El mapa de la temporada 6 llegará pronto.",
-            "message": "El mapa y las herramientas de territorio y alianza del planificador de la temporada 6 del Estado 565 siguen en desarrollo.",
-            "motivation": "¿Quieres ayudar a acelerar el proyecto? Envíale flores a Sankeyyy o llénalo de cumplidos.",
-            "briberyTitle": "¿Cómo hacemos que esto avance?",
-            "flowersTitle": "Flores",
-            "complimentsTitle": "Cumplidos",
-            "complimentPickerTitle": "Elige un cumplido para Sankeyyy",
-            "roll": "Sacar un cumplido",
-            "rolling": "Sorteando...",
-            "copyCompliment": "Copiar este cumplido",
-            "compliments": [
-              "Sankeyyy, ¿eres un héroe legendario? Contigo, todo el estado se vuelve más fuerte.",
-              "Cruzo todo el páramo solo por un cumplido tuyo. Y quizá un poco de atención.",
-              "Eres más atractivo que una base tras una incursión exitosa.",
-              "Olvida la zona segura; prefiero estar donde estés tú.",
-              "¿Mejoraste tu cuartel o siempre has sido así de increíble?",
-              "Hasta los zombis dejan de perseguir a todos para admirarte al pasar.",
-              "Tú eres la razón para conectarse; las recompensas diarias son una excusa.",
-              "Si el encanto fuera un tipo de tropa, tendrías una marcha completa.",
-              "Te dejaría saquear mi base. Solo esta vez, no te acostumbres.",
-              "Eres tan atractivo que ni las mejoras de alianza lo explican.",
-              "Te guardaría un puesto en el búnker. El VIP, claro.",
-              "¿Lideras una concentración? Mi corazón se une a las tuyas sin preguntar.",
-              "Tu sonrisa tiene mejores estadísticas que un héroe al máximo.",
-              "Gastaría todos mis aceleradores por un minuto más contigo.",
-              "Solo defendería mi base con más fuerza que tu reputación.",
-              "Eres quien hace que valga la pena seguir en este servidor.",
-              "Si fueras una ciudad, lucharía contra toda alianza enemiga por conquistarte.",
-              "Iba a jugar con estrategia, pero apareciste y olvidé el plan.",
-              "Eres más raro que un día tranquilo en el Estado 565.",
-              "Compartiría mis recursos contigo. Así de serio va esto.",
-              "Hasta la Capital luce menos impresionante a tu lado.",
-              "No necesitas potenciarte: ya tienes a todos hechizados.",
-              "Seguiría tu marcha a cualquier parte, incluso a una concentración dudosa.",
-              "¿Eres una recompensa de SVS? Llevo toda la semana esforzándome por conseguirte.",
-              "Solo por ti seguiría conectado después del reinicio.",
-              "Si el encanto diera puntos en el Duelo de Alianzas, cargarías con todo el estado.",
-              "Te daría la última caja de suministros. Aquí eso casi es una propuesta de matrimonio.",
-              "Tu presencia supera a una concentración de toda la alianza. Úsala con responsabilidad.",
-              "No necesito teletransportarme para acercarme a ti. Dímelo y voy, guapo.",
-              "Sankeyyy, eres un botín legendario. Qué suerte compartir servidor contigo."
-            ],
-            "profileLabel": "Perfil del desarrollador",
-            "developerName": "Sankeyyy",
-            "stateLabel": "Estado",
-            "allianceLabel": "Alianza",
-            "rankLabel": "Rango",
-            "rankAside": "Lo bastante importante como para fingir que está ocupado.",
-            "disclaimer": "Los cumplidos quizá aceleren el desarrollo. Sin garantías. Las flores no se reembolsan.",
-            "copySuccess": "Mensaje de soborno copiado.",
-            "copyFailed": "No se pudo copiar el mensaje de soborno."
-          }
+            "season6Dialog": {
+                "title": "🗺️ Planificador de la temporada 6:\nPróximamente",
+                "subtitle": "El mapa de la temporada 6 llegará pronto.",
+                "message": "El mapa y las herramientas de territorio y alianza del planificador de la temporada 6 del Estado 565 siguen en desarrollo.",
+                "motivation": "¿Quieres ayudar a acelerar el proyecto? Envíale flores a Sankeyyy o llénalo de cumplidos.",
+                "briberyTitle": "¿Cómo hacemos que esto avance?",
+                "flowersTitle": "Flores",
+                "complimentsTitle": "Cumplidos",
+                "complimentPickerTitle": "Elige un cumplido para Sankeyyy",
+                "roll": "Sacar un cumplido",
+                "rolling": "Sorteando...",
+                "copyCompliment": "Copiar este cumplido",
+                "compliments": [
+                    "Sankeyyy, ¿eres un héroe legendario? Contigo, todo el estado se vuelve más fuerte.",
+                    "Cruzo todo el páramo solo por un cumplido tuyo. Y quizá un poco de atención.",
+                    "Eres más atractivo que una base tras una incursión exitosa.",
+                    "Olvida la zona segura; prefiero estar donde estés tú.",
+                    "¿Mejoraste tu cuartel o siempre has sido así de increíble?",
+                    "Hasta los zombis dejan de perseguir a todos para admirarte al pasar.",
+                    "Tú eres la razón para conectarse; las recompensas diarias son una excusa.",
+                    "Si el encanto fuera un tipo de tropa, tendrías una marcha completa.",
+                    "Te dejaría saquear mi base. Solo esta vez, no te acostumbres.",
+                    "Eres tan atractivo que ni las mejoras de alianza lo explican.",
+                    "Te guardaría un puesto en el búnker. El VIP, claro.",
+                    "¿Lideras una concentración? Mi corazón se une a las tuyas sin preguntar.",
+                    "Tu sonrisa tiene mejores estadísticas que un héroe al máximo.",
+                    "Gastaría todos mis aceleradores por un minuto más contigo.",
+                    "Solo defendería mi base con más fuerza que tu reputación.",
+                    "Eres quien hace que valga la pena seguir en este servidor.",
+                    "Si fueras una ciudad, lucharía contra toda alianza enemiga por conquistarte.",
+                    "Iba a jugar con estrategia, pero apareciste y olvidé el plan.",
+                    "Eres más raro que un día tranquilo en el Estado 565.",
+                    "Compartiría mis recursos contigo. Así de serio va esto.",
+                    "Hasta la Capital luce menos impresionante a tu lado.",
+                    "No necesitas potenciarte: ya tienes a todos hechizados.",
+                    "Seguiría tu marcha a cualquier parte, incluso a una concentración dudosa.",
+                    "¿Eres una recompensa de SVS? Llevo toda la semana esforzándome por conseguirte.",
+                    "Solo por ti seguiría conectado después del reinicio.",
+                    "Si el encanto diera puntos en el Duelo de Alianzas, cargarías con todo el estado.",
+                    "Te daría la última caja de suministros. Aquí eso casi es una propuesta de matrimonio.",
+                    "Tu presencia supera a una concentración de toda la alianza. Úsala con responsabilidad.",
+                    "No necesito teletransportarme para acercarme a ti. Dímelo y voy, guapo.",
+                    "Sankeyyy, eres un botín legendario. Qué suerte compartir servidor contigo."
+                ],
+                "profileLabel": "Perfil del desarrollador",
+                "developerName": "Sankeyyy",
+                "stateLabel": "Estado",
+                "allianceLabel": "Alianza",
+                "rankLabel": "Rango",
+                "rankAside": "Lo bastante importante como para fingir que está ocupado.",
+                "disclaimer": "Los cumplidos quizá aceleren el desarrollo. Sin garantías. Las flores no se reembolsan.",
+                "copySuccess": "Mensaje de soborno copiado.",
+                "copyFailed": "No se pudo copiar el mensaje de soborno."
+            }
         },
         "welcome": {
             "heroEyebrow": "UN NUEVO CAPÍTULO EMPIEZA AQUÍ",
@@ -720,7 +720,13 @@
                     "title": "Abre el editor de mapas",
                     "description": "Crea y explora mapas interactivos de migración, organiza alianzas y planifica territorios.",
                     "action": "Empezar a planificar"
+                },                "profileSignature": {
+                    "eyebrow": "TU PERFIL",
+                    "title": "Crea una firma para tu perfil",
+                    "description": "Crea un banner y una firma personalizados para tu cuenta.",
+                    "action": "Abrir creador de firmas"
                 }
+
             }
         },
         "confirmation": {
@@ -881,32 +887,154 @@
                 "peopleDescription": "Queremos ganar, pero nunca a costa de la comunidad. Ningún evento ni clasificación vale la pena si hace sufrir a la gente en un juego pensado para disfrutar."
             }
         },
-      "capitalWar": {
-        "modeSelectorLabel": "Modo de mapa de la Guerra de la Capital",
-        "attack": "Ataque",
-        "attackMap": "Mapa de ataque",
-        "defence": "Defensa",
-        "defenceMap": "Mapa de defensa"
-      },
-      "notFound": {
-        "status": "Ruta no disponible",
-        "kicker": "¿Te has desviado?",
-        "title": "Esta página no existe.",
-        "subtitle": "Parece que tomaste un camino equivocado.",
-        "description": "No pasa nada: hasta los mejores exploradores pierden el rastro. Elige un destino y te ayudaremos a volver.",
-        "mapCaption": "Estás aquí… en algún lugar",
-        "destinations": {
-          "label": "Destinos útiles",
-          "migrationTitle": "Migración",
-          "migrationDescription": "Encuentra el camino al Estado 565",
-          "aboutTitle": "Sobre nosotros",
-          "aboutDescription": "Conoce a la comunidad de 565",
-          "gameTitle": "Jugar",
-          "gameDescription": "Descansa un poco de la búsqueda",
-          "mapTitle": "Editor de mapas",
-          "mapDescription": "Explora y crea mapas de migración"
+        "capitalWar": {
+            "modeSelectorLabel": "Modo de mapa de la Guerra de la Capital",
+            "attack": "Ataque",
+            "attackMap": "Mapa de ataque",
+            "defence": "Defensa",
+            "defenceMap": "Mapa de defensa"
+        },
+        "signatureCreation": {
+            "header": {
+                "eyebrow": "STATE 565 · HERRAMIENTA DE CREACIÓN",
+                "title": "Creación de firmas",
+                "description": "Convierte una imagen en arte de píxeles creado con texto enriquecido de TextMeshPro. Tu imagen permanece en este dispositivo.",
+                "back": "Inicio",
+                "backAria": "Volver al inicio"
+            },
+            "prompt": {
+                "kicker": "INDICACIÓN / PLANTILLA DE IMAGEN",
+                "title": "Empieza con la imagen adecuada",
+                "description": "Edita la idea, el texto exacto del banner y el tema de color, y luego copia esta indicación en tu generador de imágenes.",
+                "copy": "Copiar indicación",
+                "label": "Indicación editable de una imagen de banner en píxeles",
+                "copied": "Indicación de imagen copiada.",
+                "copyFallback": "Selecciona la indicación resaltada y cópiala.",
+                "copyLog": "No se pudo copiar la indicación de imagen.",
+                "outputOnly": "SALIDA\n- Devuelve solo la imagen final.\n- No incluyas texto, pies de foto, explicaciones ni imágenes adicionales.",
+                "template": "Crea un banner de pixel art.\n\nMI IDEA (edita estas líneas)\nTema: [describe your character, object or scene]\nTexto del banner, escrito exactamente: [YOUR NAME, or \"no text\"]\nTema de color: [for example, purple and white]\n\nFORMA Y DISPOSICIÓN\n- Banner muy ancho, relación 5.5:1 (por ejemplo 1920 x 350 píxeles).\n- Si ese formato no está disponible, usa el más ancho disponible y mantén todo dentro de una franja horizontal centrada de 5.5:1. Rellena el resto con un fondo liso.\n- Con texto: motivo principal a la izquierda (aproximadamente un tercio del ancho), texto a la derecha (aproximadamente dos tercios), con un espacio vertical claro entre ambos.\n- Sin texto: distribuye la composición a lo largo de todo el ancho.\n- Usa toda la altura de la franja y deja solo un margen pequeño.\n- Haz las letras enormes, en negrita y gruesas, al menos el 60 % de la altura de la franja, con espacio claro entre ellas.\n\nESTILO\n- La imagen se reducirá a una cuadrícula de solo 192 x 35 cuadrados, así que usa formas grandes, simples y robustas.\n- Ninguna línea, hueco o detalle más fino que 1/35 de la altura de la franja.\n- Solo colores sólidos planos, como máximo 8 incluidos el fondo.\n- Fondo sólido muy oscuro (#050108).\n- Fuerte contraste entre el motivo y el fondo.\n- Bordes duros de píxel.\n\nEVITAR\nDegradados, brillo suave, desenfoque, bordes suaves, ruido, textura, destellos diminutos, contornos finos, marcos, bordes, marcas de agua, firmas y maquetas."
+            },
+            "source": {
+                "step": "01 / ORIGEN",
+                "title": "Elige tu imagen",
+                "private": "Privada en el dispositivo",
+                "fileInput": "Elegir un archivo de imagen",
+                "dropTitle": "Suelta una imagen aquí",
+                "dropDescription": "o haz clic para explorar · pega una imagen con Ctrl/⌘ + V",
+                "fileTypes": "PNG, JPEG, WebP · procesado localmente",
+                "pastedImage": "Imagen pegada",
+                "browserReadError": "Tu navegador no pudo leer esta imagen.",
+                "invalidFile": "Elige un archivo de imagen para crear un banner.",
+                "readError": "No se pudo abrir esta imagen. Prueba con una imagen PNG, JPEG o WebP.",
+                "readLog": "No se pudo leer la imagen de firma seleccionada.",
+                "convertError": "No se pudo generar el banner con esta configuración.",
+                "convertLog": "No se pudo convertir la imagen en un banner de firma.",
+                "sourceAlt": "Imagen original {{fileName}}. Arrastra para elegir un recorte.",
+                "replace": "Reemplazar",
+                "resetCrop": "Restablecer recorte",
+                "clearParts_one": "Borrar {{count}} parte",
+                "clearParts_other": "Borrar {{count}} partes",
+                "partsHelp_none": "Arrastra un cuadro alrededor de cada motivo. Las partes se ordenan de izquierda a derecha.",
+                "partsHelp_some_one": "Arrastra un cuadro alrededor de cada motivo · {{count}} parte seleccionada. Las partes se ordenan de izquierda a derecha.",
+                "partsHelp_some_other": "Arrastra un cuadro alrededor de cada motivo · {{count}} partes seleccionadas. Las partes se ordenan de izquierda a derecha.",
+                "autoHelp": "El modo automático encuentra y organiza bloques de motivos. Arrastra un recorte para limitar el área que analiza.",
+                "cropHelp": "Arrastra sobre la imagen para recortarla.",
+                "conversionSizeNote": "La conversión usa una imagen máxima de 2400 px."
+            },
+            "settings": {
+                "step": "02 / AJUSTAR",
+                "title": "Configuración del banner",
+                "width": "Ancho",
+                "widthRange": "8–400",
+                "height": "Alto",
+                "heightRange": "4–200",
+                "fit": "Ajuste",
+                "fitAuto": "Auto · ordenar partes",
+                "fitParts": "Partes · dibujar cuadros",
+                "fitContain": "Contener",
+                "fitFill": "Rellenar · recortar",
+                "fitStretch": "Estirar",
+                "maxStretch": "Estiramiento máximo",
+                "maxStretchAria": "Estiramiento automático máximo de partes",
+                "position": "Posición",
+                "positionAria": "Posición de la imagen dentro del banner",
+                "mode": "Modo",
+                "modeSharp": "Nítido",
+                "modeSmooth": "Suave",
+                "colors": "Colores",
+                "colorCount": "{{count}} colores",
+                "colorAll": "Todos los colores",
+                "characterLimit": "Límite de caracteres",
+                "noLimit": "0 = sin límite",
+                "keepThinLines": "Conservar líneas finas",
+                "keepThinLinesHelp": "Conservar detalles claros al reducir los colores.",
+                "backgroundTitle": "Color de fondo",
+                "detectBackground": "Detectar automáticamente",
+                "chooseBackground": "Elegir color de fondo",
+                "tagsTitle": "Etiquetas de TextMeshPro",
+                "tagSize": "Tamaño",
+                "tagMspace": "Monoespaciado",
+                "tagLineHeight": "Altura de línea",
+                "tagFill": "Carácter de relleno"
+            },
+            "preview": {
+                "step": "03 / Vista previa",
+                "title": "Vista previa de píxeles",
+                "aria": "Vista previa del banner de píxeles, {{width}} columnas por {{height}} filas. Haz clic o arrastra para pintar con el color seleccionado.",
+                "statusUpdating": "Actualizando vista previa…",
+                "statusOverLimit": "Superas el límite de {{limit}} caracteres por {{overBy}}. Prueba con un ancho y alto menores.",
+                "statusExact": "Copia exacta: cada píxel coincide con tu imagen.",
+                "statusReduced": "Algunos detalles o colores se redujeron para ajustarse a la cuadrícula.",
+                "statusEmpty": "Elige una imagen para crear tu banner.",
+                "colorsLowered": "Los colores se redujeron a {{count}} para cumplir el límite de caracteres.",
+                "sourceScaled": "La fuente grande se redujo a {{width}} × {{height}} px antes de la conversión.",
+                "touchUp": "Retocar píxeles",
+                "brushColor": "Color del pincel",
+                "undoAria": "Deshacer la última pincelada",
+                "undo": "Deshacer",
+                "clearEdits": "Borrar modificaciones",
+                "row": "Fila",
+                "column": "Columna",
+                "paintSelected": "Pintar el píxel seleccionado",
+                "paintHelp": "Haz clic o arrastra sobre la vista previa para pintar. Las coordenadas empiezan en fila 0, columna 0.",
+                "emptyPreview": "Aquí aparecerá la vista previa de tu banner de píxeles."
+            },
+            "output": {
+                "step": "04 / EXPORTAR",
+                "title": "Código generado",
+                "characters": "{{count}} caracteres",
+                "codeLabel": "Código enriquecido generado de TextMeshPro",
+                "placeholder": "Elige una imagen para generar código de TextMeshPro…",
+                "copy": "Copiar código",
+                "copied": "Código del banner copiado.",
+                "copyFallback": "Selecciona el código resaltado y cópialo.",
+                "copyLog": "No se pudo copiar el código del banner de firma.",
+                "clipboardUnavailable": "El acceso al portapapeles no está disponible.",
+                "download": "Descargar .txt",
+                "filename": "signature-banner.txt",
+                "privacy": "Las imágenes se procesan localmente en tu navegador y nunca se suben.",
+                "back": "Volver a State 565"
+            }
+        },
+        "notFound": {
+            "status": "Ruta no disponible",
+            "kicker": "¿Te has desviado?",
+            "title": "Esta página no existe.",
+            "subtitle": "Parece que tomaste un camino equivocado.",
+            "description": "No pasa nada: hasta los mejores exploradores pierden el rastro. Elige un destino y te ayudaremos a volver.",
+            "mapCaption": "Estás aquí… en algún lugar",
+            "destinations": {
+                "label": "Destinos útiles",
+                "migrationTitle": "Migración",
+                "migrationDescription": "Encuentra el camino al Estado 565",
+                "aboutTitle": "Sobre nosotros",
+                "aboutDescription": "Conoce a la comunidad de 565",
+                "gameTitle": "Jugar",
+                "gameDescription": "Descansa un poco de la búsqueda",
+                "mapTitle": "Editor de mapas",
+                "mapDescription": "Explora y crea mapas de migración"
+            }
         }
-      }
     },
     "wizard": {
         "ocrNotice": {
@@ -1804,10 +1932,10 @@
             "littleThings": "Los pequeños detalles",
             "effectsVolume": "Volumen de efectos",
             "soundEffectFootnote": "Objetos, daño y señales de combate.",
-          "cameraControlsDescription": "Ajusta los controles de cámara para Supervivencia y Campaña",
-          "gameControls": "Controles del juego",
-          "mouseSensitivity": "Sensibilidad del ratón",
-          "touchTurnSensitivity": "Sensibilidad de giro táctil"
+            "cameraControlsDescription": "Ajusta los controles de cámara para Supervivencia y Campaña",
+            "gameControls": "Controles del juego",
+            "mouseSensitivity": "Sensibilidad del ratón",
+            "touchTurnSensitivity": "Sensibilidad de giro táctil"
         },
         "hud": {
             "runStatus": "Estado de la partida",
@@ -1835,7 +1963,7 @@
             "movement": "Joystick de movimiento. Arrastra para moverte. También puedes usar WASD o las flechas.",
             "aim": "Joystick de apuntado. Arrastra para apuntar; al soltar, se conserva la dirección.",
             "useBomb": "Usar bomba; quedan {{count}}",
-          "aimCrosshair": "Mira de apuntado"
+            "aimCrosshair": "Mira de apuntado"
         },
         "pause": {
             "title": "Partida en pausa",
@@ -2481,21 +2609,21 @@
                 "description": "Contenedores reforzados que pueden soltar botín."
             }
         },
-      "stressTest": {
-        "scene": "Escena de prueba de estrés de Three.js",
-        "initializing": "Inicializando WebGL...",
-        "webglUnavailable": "WebGL no disponible: {{error}}",
-        "contextLost": "Contexto WebGL perdido — esperando a que se restaure",
-        "contextRestored": "Contexto WebGL restaurado",
-        "version": "THREE v{{version}}",
-        "fps": "FPS: {{fps}}",
-        "frame": "Fotograma: {{average}} ms prom. / {{p95}} ms p95",
-        "simulation": "Simulación: {{milliseconds}} ms",
-        "render": "Renderizado: {{milliseconds}} ms",
-        "drawCalls": "Llamadas de dibujo: {{count}}",
-        "triangles": "Triángulos: {{count}}",
-        "entities": "Entidades: {{enemies}} enemigos / {{projectiles}} proyectiles"
-      }
+        "stressTest": {
+            "scene": "Escena de prueba de estrés de Three.js",
+            "initializing": "Inicializando WebGL...",
+            "webglUnavailable": "WebGL no disponible: {{error}}",
+            "contextLost": "Contexto WebGL perdido — esperando a que se restaure",
+            "contextRestored": "Contexto WebGL restaurado",
+            "version": "THREE v{{version}}",
+            "fps": "FPS: {{fps}}",
+            "frame": "Fotograma: {{average}} ms prom. / {{p95}} ms p95",
+            "simulation": "Simulación: {{milliseconds}} ms",
+            "render": "Renderizado: {{milliseconds}} ms",
+            "drawCalls": "Llamadas de dibujo: {{count}}",
+            "triangles": "Triángulos: {{count}}",
+            "entities": "Entidades: {{enemies}} enemigos / {{projectiles}} proyectiles"
+        }
     },
     "capitalMapTutorial": {
         "picker": {
@@ -2673,86 +2801,86 @@
         "carousel": "carrusel",
         "slide": "diapositiva"
     },
-  "canyonClashMapDisclaimer": {
-    "title": "Antes de entrar en el mapa de Canyon Clash",
-    "intro": "Un aviso rápido antes de continuar.",
-    "sensitivity": "La estrategia de Canyon Clash es sensible; tus decisiones pueden afectar directamente las opciones de victoria de tu estado.",
-    "securityLead": "Por seguridad,",
-    "localData": "todos los datos del mapa permanecen en tu dispositivo. No los subimos, rastreamos ni respaldamos.",
-    "responsibility": "Tú eres responsable de tus datos. Borrar el navegador, cambiar de dispositivo, fallos o un error pueden causar una pérdida permanente.",
-    "recovery": "No supervisamos ni recuperamos los datos del mapa, ni garantizamos su seguridad. Si tu estrategia importa, guarda tus propias copias.",
-    "acknowledgment": "Al continuar, confirmas que los datos solo se guardan en tu dispositivo y que tú debes protegerlos.",
-    "continue": "Entiendo, continuar",
-    "goBack": "Volver"
-  },
-  "canyonClashMap": {
-    "modeSelectorTitle": "Eventos del cañón",
-    "modes": {
-      "minute5": "Minuto 5",
-      "minute10": "Minuto 10",
-      "minute15": "Minuto 15",
-      "minute20": "Minuto 20",
-      "minute25": "Minuto 25"
+    "canyonClashMapDisclaimer": {
+        "title": "Antes de entrar en el mapa de Canyon Clash",
+        "intro": "Un aviso rápido antes de continuar.",
+        "sensitivity": "La estrategia de Canyon Clash es sensible; tus decisiones pueden afectar directamente las opciones de victoria de tu estado.",
+        "securityLead": "Por seguridad,",
+        "localData": "todos los datos del mapa permanecen en tu dispositivo. No los subimos, rastreamos ni respaldamos.",
+        "responsibility": "Tú eres responsable de tus datos. Borrar el navegador, cambiar de dispositivo, fallos o un error pueden causar una pérdida permanente.",
+        "recovery": "No supervisamos ni recuperamos los datos del mapa, ni garantizamos su seguridad. Si tu estrategia importa, guarda tus propias copias.",
+        "acknowledgment": "Al continuar, confirmas que los datos solo se guardan en tu dispositivo y que tú debes protegerlos.",
+        "continue": "Entiendo, continuar",
+        "goBack": "Volver"
     },
-    "modeDescriptions": {
-      "minute5": "Capitán del cañón 1 · +50 % velocidad de captura de edificios",
-      "minute10": "Base militar · +30 % de daño",
-      "minute15": "Capitán del cañón 2 · +50 % puntos obtenidos",
-      "minute20": "Núcleo de energía · +100 000 puntos",
-      "minute25": "Capitán del cañón 3 · +40 % de daño en el campo de batalla"
-    },
-    "structureDetails": {
-      "openTime": "Hora de apertura",
-      "spawnTime": "Hora de aparición",
-      "buffsGranted": "Mejoras otorgadas",
-      "points": "Puntos",
-      "firstCapture": "Primera captura",
-      "pointsPerMinute": "Puntos/min",
-      "objectives": {
-        "militaryBase": {
-          "name": "Bases militares (x2)",
-          "spawnOpenTime": "Minuto 10",
-          "buffsGranted": "+30% de daño infligido en el campo de batalla, -5% de daño recibido",
-          "firstCapturePoints": "2.700 puntos",
-          "sustainedPoints": "1.800"
+    "canyonClashMap": {
+        "modeSelectorTitle": "Eventos del cañón",
+        "modes": {
+            "minute5": "Minuto 5",
+            "minute10": "Minuto 10",
+            "minute15": "Minuto 15",
+            "minute20": "Minuto 20",
+            "minute25": "Minuto 25"
         },
-        "fieldHospital": {
-          "name": "Hospitales de campaña (x2)",
-          "spawnOpenTime": "Inicio",
-          "buffsGranted": "+50% de velocidad de curación en el campo de batalla, -5% de coste de curación",
-          "firstCapturePoints": "1.800 puntos",
-          "sustainedPoints": "1.200"
+        "modeDescriptions": {
+            "minute5": "Capitán del cañón 1 · +50 % velocidad de captura de edificios",
+            "minute10": "Base militar · +30 % de daño",
+            "minute15": "Capitán del cañón 2 · +50 % puntos obtenidos",
+            "minute20": "Núcleo de energía · +100 000 puntos",
+            "minute25": "Capitán del cañón 3 · +40 % de daño en el campo de batalla"
         },
-        "waterRefinery": {
-          "name": "Refinerías de agua",
-          "spawnOpenTime": "Inicio",
-          "firstCapturePoints": "900 puntos",
-          "sustainedPoints": "600"
+        "structureDetails": {
+            "openTime": "Hora de apertura",
+            "spawnTime": "Hora de aparición",
+            "buffsGranted": "Mejoras otorgadas",
+            "points": "Puntos",
+            "firstCapture": "Primera captura",
+            "pointsPerMinute": "Puntos/min",
+            "objectives": {
+                "militaryBase": {
+                    "name": "Bases militares (x2)",
+                    "spawnOpenTime": "Minuto 10",
+                    "buffsGranted": "+30% de daño infligido en el campo de batalla, -5% de daño recibido",
+                    "firstCapturePoints": "2.700 puntos",
+                    "sustainedPoints": "1.800"
+                },
+                "fieldHospital": {
+                    "name": "Hospitales de campaña (x2)",
+                    "spawnOpenTime": "Inicio",
+                    "buffsGranted": "+50% de velocidad de curación en el campo de batalla, -5% de coste de curación",
+                    "firstCapturePoints": "1.800 puntos",
+                    "sustainedPoints": "1.200"
+                },
+                "waterRefinery": {
+                    "name": "Refinerías de agua",
+                    "spawnOpenTime": "Inicio",
+                    "firstCapturePoints": "900 puntos",
+                    "sustainedPoints": "600"
+                },
+                "energyCell": {
+                    "name": "Estación de energía",
+                    "spawnOpenTime": "Minuto 20",
+                    "returnLabel": "Al volver a tu baliza de alianza",
+                    "returnPoints": "100.000 puntos"
+                },
+                "canyonCaptainMinute5": {
+                    "name": "Capitán del cañón (jefe)",
+                    "spawnOpenTime": "Minuto 5",
+                    "buffsGranted": "Velocidad de captura de edificios +50%"
+                },
+                "canyonCaptainMinute15": {
+                    "name": "Capitán del cañón (jefe)",
+                    "spawnOpenTime": "Minuto 15",
+                    "buffsGranted": "Puntos +50%"
+                },
+                "canyonCaptainMinute25": {
+                    "name": "Capitán del cañón (jefe)",
+                    "spawnOpenTime": "Minuto 25",
+                    "buffsGranted": "Daño infligido +40%"
+                }
+            }
         },
-        "energyCell": {
-          "name": "Estación de energía",
-          "spawnOpenTime": "Minuto 20",
-          "returnLabel": "Al volver a tu baliza de alianza",
-          "returnPoints": "100.000 puntos"
-        },
-        "canyonCaptainMinute5": {
-          "name": "Capitán del cañón (jefe)",
-          "spawnOpenTime": "Minuto 5",
-          "buffsGranted": "Velocidad de captura de edificios +50%"
-        },
-        "canyonCaptainMinute15": {
-          "name": "Capitán del cañón (jefe)",
-          "spawnOpenTime": "Minuto 15",
-          "buffsGranted": "Puntos +50%"
-        },
-        "canyonCaptainMinute25": {
-          "name": "Capitán del cañón (jefe)",
-          "spawnOpenTime": "Minuto 25",
-          "buffsGranted": "Daño infligido +40%"
-        }
-      }
-    },
-    "structurePositionsReadFailed": "No se pudieron leer las posiciones guardadas de las estructuras de Canyon Clash.",
-    "structurePositionsSaveFailed": "No se pudieron guardar las posiciones de las estructuras de Canyon Clash en este dispositivo."
-  }
+        "structurePositionsReadFailed": "No se pudieron leer las posiciones guardadas de las estructuras de Canyon Clash.",
+        "structurePositionsSaveFailed": "No se pudieron guardar las posiciones de las estructuras de Canyon Clash en este dispositivo."
+    }
 }

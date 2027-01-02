@@ -603,12 +603,13 @@
             "prompt": {
                 "kicker": "IMAGE PROMPT / TEMPLATE",
                 "title": "Start with the right image",
-                "description": "Edit the idea, exact banner text, and color theme below, then copy this prompt into your image generator.",
+                "description": "Edit the idea, exact banner text, and color theme below, then copy this prompt into your image generator. The prompt requests image-only output.",
                 "copy": "Copy prompt",
                 "label": "Editable pixel art banner image prompt",
                 "copied": "Image prompt copied.",
                 "copyFallback": "Select the highlighted prompt and copy it.",
                 "copyLog": "Unable to copy the image prompt.",
+                "outputOnly": "OUTPUT\n- Return only the final image.\n- Do not include text, captions, explanations, or additional images.",
                 "template": "Create a pixel art banner.\n\nMY IDEA (edit these lines)\nSubject: [describe your character, object or scene]\nBanner text, spelled exactly: [YOUR NAME, or \"no text\"]\nColor theme: [for example, purple and white]\n\nSHAPE AND LAYOUT\n- Very wide banner, 5.5:1 ratio (for example 1920 x 350 pixels).\n- If that shape is not available, use the widest one you have and keep everything inside a centered horizontal strip of 5.5:1. Fill the rest with plain background.\n- With text: main subject on the left (about one third of the width), text on the right (about two thirds), with a clear vertical gap between them.\n- Without text: spread the composition across the full width.\n- Use the full height of the strip and leave only a small margin.\n- Make any letters huge, bold and thick, at least 60% of the strip height, with clear space between them.\n\nSTYLE\n- The picture will be shrunk to a grid of only 192 x 35 squares, so use big, simple, chunky shapes.\n- No line, gap or detail thinner than 1/35 of the strip height.\n- Flat solid colors only, at most 8 including the background.\n- Plain solid very dark background (#050108).\n- Strong contrast between the subject and the background.\n- Hard pixel edges.\n\nAVOID\nGradients, soft glow, blur, smooth edges, noise, texture, tiny sparkles, thin outlines, frames, borders, watermarks, signatures and mock-ups."
             },
             "source": {
@@ -867,6 +868,12 @@
                     "title": "Open the map editor",
                     "description": "Create and explore interactive migration maps, organize alliances, and plan territory.",
                     "action": "Start mapping"
+                },
+                "profileSignature": {
+                    "eyebrow": "YOUR PROFILE",
+                    "title": "Create a profile signature",
+                    "description": "Build a custom profile banner and signature for your account.",
+                    "action": "Open signature creator"
                 }
             }
         },
