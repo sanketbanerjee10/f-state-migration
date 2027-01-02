@@ -23,7 +23,7 @@ import {
   type BannerOptions,
   type BannerResult,
   type LayoutBlock,
-} from '../../docs/map/signature-creation/banner-core.js';
+} from '../lib/signature-creation/banner-core.js';
 import './SignatureCreationPage.css';
 
 type SourceImage = {
