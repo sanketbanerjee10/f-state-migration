@@ -19,6 +19,9 @@ const InteractiveMapPage = lazy(() =>
 const MapPlannerPage = lazy(() =>
   import('./pages/MapPlannerPage').then((module) => ({ default: module.MapPlannerPage })),
 );
+const SignatureCreationPage = lazy(() =>
+  import('./pages/SignatureCreationPage').then((module) => ({ default: module.SignatureCreationPage })),
+);
 const CapitalWarMapPage = lazy(() =>
   import('./pages/CapitalWarMapPage').then((module) => ({ default: module.CapitalWarMapPage })),
 );
@@ -79,6 +82,7 @@ function App() {
           <Route path="/about" component={About565} />
           <Route path="/about-565" component={About565} />
           <Route path="/map" component={MapPlannerPage} />
+          <Route path="/signature-creation" component={SignatureCreationPage} />
           <Route path="/map/city/editor" component={InteractiveMapPage} />
           <Route path="/map/capital-war/editor" component={CapitalWarMapPage} />
           <Route path="/map/volcano-war/editor" component={VolcanoWarMapPage} />

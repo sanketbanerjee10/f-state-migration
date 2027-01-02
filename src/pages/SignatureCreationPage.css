@@ -1,0 +1,714 @@
+.signature-page {
+  min-height: 100vh;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 56px) 28px;
+  color: hsl(var(--foreground));
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(52, 103, 151, 0.19), transparent 54%),
+    hsl(var(--background));
+}
+
+.signature-page-header,
+.signature-workspace,
+.signature-back-home,
+.signature-page > footer {
+  width: min(1160px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.signature-page-header {
+  margin-bottom: 26px;
+}
+
+.signature-page-header .form-title {
+  margin: 8px 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+.signature-page-header .intro {
+  max-width: 660px;
+  color: hsl(var(--muted-foreground));
+}
+
+.signature-page-header .eyebrow {
+  color: #82b8ea;
+  font-family: var(--app-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.signature-prompt-card {
+  width: min(1160px, 100%);
+  margin: 0 auto 16px;
+}
+
+.signature-prompt-card .signature-card-heading {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.signature-prompt-intro {
+  margin: 0 0 12px;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.signature-prompt-text {
+  display: block;
+  width: 100%;
+  min-height: 290px;
+  max-height: 500px;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid rgba(127, 157, 189, 0.2);
+  border-radius: 7px;
+  outline: none;
+  color: #c3d4e5;
+  background: #0d1520;
+  font: 0.72rem/1.65 var(--app-font-mono);
+  white-space: pre-wrap;
+}
+
+.signature-prompt-text:focus {
+  border-color: #5594cf;
+}
+
+.signature-prompt-card .signature-primary-button {
+  flex: 0 0 auto;
+}
+
+.signature-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.signature-card {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(28, 41, 58, 0.92), rgba(20, 29, 42, 0.96));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.16);
+}
+
+.signature-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.signature-step {
+  display: block;
+  margin-bottom: 6px;
+  color: #7facd5;
+  font: 500 0.66rem/1.2 var(--app-font-mono);
+  letter-spacing: 0.12em;
+}
+
+.signature-card h2 {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.signature-private,
+.signature-dimensions,
+.signature-character-count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.72rem;
+}
+
+.signature-private {
+  color: #90d9bc;
+}
+
+.signature-dropzone {
+  display: flex;
+  min-height: 226px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+  border: 1px dashed rgba(125, 170, 214, 0.45);
+  border-radius: 9px;
+  color: hsl(var(--foreground));
+  background: rgba(15, 24, 36, 0.54);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.signature-dropzone:hover,
+.signature-dropzone:focus-visible {
+  border-color: #6ea8e1;
+  background: rgba(34, 57, 82, 0.55);
+}
+
+.signature-drop-icon,
+.signature-empty-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(112, 163, 211, 0.3);
+  border-radius: 12px;
+  color: #8bc4f3;
+  background: rgba(49, 103, 152, 0.18);
+}
+
+.signature-dropzone strong {
+  font-size: 0.95rem;
+}
+
+.signature-dropzone > span:not(.signature-drop-icon) {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.78rem;
+}
+
+.signature-dropzone .signature-file-types {
+  margin-top: 5px;
+  color: #7790aa;
+  font: 0.67rem var(--app-font-mono);
+}
+
+.signature-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.signature-source-content {
+  overflow: hidden;
+  border: 1px solid rgba(127, 157, 189, 0.2);
+  border-radius: 9px;
+  background: #0e1621;
+}
+
+.signature-source-image-wrap {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.signature-source-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.signature-source-image-wrap.is-selecting {
+  cursor: crosshair;
+}
+
+.signature-crop-box,
+.signature-layout-outline,
+.signature-crop-selection {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.signature-crop-box {
+  outline: 1px solid #a6d9ff;
+  box-shadow: 0 0 0 9999px rgba(2, 8, 15, 0.5);
+}
+
+.signature-layout-outline {
+  border: 1px solid rgba(112, 218, 180, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(10, 28, 31, 0.45);
+}
+
+.signature-layout-outline:nth-of-type(3n) {
+  border-color: rgba(136, 190, 255, 0.9);
+}
+
+.signature-layout-outline:nth-of-type(3n + 1) {
+  border-color: rgba(255, 197, 112, 0.9);
+}
+
+.signature-crop-selection {
+  border: 1px dashed #b6e2ff;
+  background: rgba(72, 152, 217, 0.18);
+}
+
+.signature-source-tools,
+.signature-export-actions,
+.signature-touchup,
+.signature-background-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.signature-source-tools {
+  min-height: 42px;
+  padding: 7px 10px;
+  border-top: 1px solid rgba(127, 157, 189, 0.15);
+}
+
+.signature-file-name {
+  min-width: 0;
+  overflow: hidden;
+  margin-right: auto;
+  color: #bdc9d6;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signature-text-button,
+.signature-icon-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #9dc8ee;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.signature-text-button:hover,
+.signature-icon-button:hover:not(:disabled) {
+  border-color: rgba(111, 163, 209, 0.27);
+  background: rgba(73, 124, 170, 0.13);
+}
+
+.signature-icon-button {
+  border-color: rgba(127, 157, 189, 0.2);
+  color: #c1ccda;
+}
+
+.signature-icon-button:disabled,
+.signature-export-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.signature-crop-hint,
+.signature-privacy-note {
+  margin: 9px 0 0;
+  color: #8293a6;
+  font-size: 0.69rem;
+  line-height: 1.5;
+}
+
+.signature-error {
+  margin: 12px 0 0;
+  color: #ff9a97;
+  font-size: 0.78rem;
+}
+
+.signature-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 12px;
+}
+
+.signature-control {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: #bdc9d6;
+  font-size: 0.72rem;
+}
+
+.signature-control > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.signature-control small {
+  color: #8293a6;
+  font-size: 0.65rem;
+}
+
+.signature-control input:not([type='range']),
+.signature-control select {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid rgba(132, 157, 186, 0.27);
+  border-radius: 6px;
+  outline: none;
+  color: #e3ebf4;
+  background: #121d2b;
+  font: 0.75rem var(--app-font-sans);
+}
+
+.signature-control input:focus,
+.signature-control select:focus {
+  border-color: #5594cf;
+  box-shadow: 0 0 0 2px rgba(85, 148, 207, 0.18);
+}
+
+.signature-control input[type='range'] {
+  width: 100%;
+  min-height: 36px;
+  accent-color: #6ba8e1;
+}
+
+.signature-check-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d3dce6;
+  cursor: pointer;
+}
+
+.signature-settings-card > .signature-check-control {
+  margin-top: 17px;
+}
+
+.signature-check-control input {
+  width: 15px;
+  height: 15px;
+  accent-color: #5897d1;
+}
+
+.signature-check-control span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signature-check-control strong {
+  font-size: 0.73rem;
+  font-weight: 550;
+}
+
+.signature-check-control small {
+  color: #8293a6;
+  font-size: 0.66rem;
+}
+
+.signature-subsection {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(127, 157, 189, 0.16);
+}
+
+.signature-subsection h3 {
+  margin: 0 0 12px;
+  color: #aab9c9;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.signature-background-control {
+  justify-content: space-between;
+}
+
+.signature-color-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b7c5d4;
+}
+
+.signature-color-field input[type='color'] {
+  width: 29px;
+  height: 29px;
+  padding: 2px;
+  border: 1px solid rgba(132, 157, 186, 0.3);
+  border-radius: 6px;
+  background: #121d2b;
+  cursor: pointer;
+}
+
+.signature-color-field code {
+  font: 0.68rem var(--app-font-mono);
+}
+
+.signature-tag-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.signature-tag-grid .signature-control input {
+  min-width: 0;
+}
+
+.signature-preview-card,
+.signature-output-card {
+  grid-column: span 2;
+}
+
+.signature-dimensions,
+.signature-character-count {
+  padding: 5px 8px;
+  border: 1px solid rgba(127, 157, 189, 0.2);
+  border-radius: 5px;
+  color: #aac3da;
+  font: 0.65rem var(--app-font-mono);
+}
+
+.signature-preview-stage {
+  display: grid;
+  min-height: 210px;
+  max-height: 420px;
+  overflow: auto;
+  place-items: center;
+  padding: 20px;
+  border: 1px solid rgba(127, 157, 189, 0.18);
+  border-radius: 8px;
+  background-color: #0d1520;
+  background-image: linear-gradient(45deg, #182432 25%, transparent 25%), linear-gradient(-45deg, #182432 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #182432 75%), linear-gradient(-45deg, transparent 75%, #182432 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+
+.signature-preview-canvas {
+  display: block;
+  width: min(100%, 960px);
+  max-height: 380px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.signature-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  color: #c4cfda;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.signature-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #e4ad65;
+}
+
+.signature-status-dot.is-exact {
+  background: #71d5ad;
+  box-shadow: 0 0 9px rgba(113, 213, 173, 0.5);
+}
+
+.signature-substatus {
+  margin: 6px 0 0 15px;
+  color: #91a2b4;
+  font-size: 0.68rem;
+}
+
+.signature-touchup {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(127, 157, 189, 0.16);
+}
+
+.signature-touchup-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  color: #c5d1dd;
+  font-size: 0.74rem;
+}
+
+.signature-keyboard-paint {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.signature-keyboard-paint .signature-control {
+  width: 92px;
+}
+
+.signature-keyboard-paint .signature-text-button {
+  min-height: 36px;
+  border-color: rgba(127, 157, 189, 0.2);
+}
+
+.signature-preview-empty {
+  display: grid;
+  min-height: 210px;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 1px dashed rgba(127, 157, 189, 0.22);
+  border-radius: 8px;
+  background: rgba(13, 21, 32, 0.62);
+}
+
+.signature-empty-mark {
+  font: 500 0.75rem var(--app-font-mono);
+}
+
+.signature-preview-empty p {
+  margin: 0;
+  color: #8798aa;
+  font-size: 0.77rem;
+}
+
+.signature-code {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  max-height: 360px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid rgba(127, 157, 189, 0.2);
+  border-radius: 7px;
+  outline: none;
+  color: #b7d9f4;
+  background: #0d1520;
+  font: 0.69rem/1.6 var(--app-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.signature-code:focus {
+  border-color: #5594cf;
+}
+
+.signature-export-actions {
+  margin-top: 13px;
+}
+
+.signature-primary-button,
+.signature-secondary-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.signature-primary-button {
+  border-color: #3479b7;
+  color: #f3f8fd;
+  background: linear-gradient(180deg, #347ab8, #28679f);
+}
+
+.signature-primary-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #438bc9, #3479b7);
+}
+
+.signature-secondary-button {
+  border-color: rgba(132, 157, 186, 0.28);
+  color: #c4d2df;
+  background: rgba(48, 65, 84, 0.45);
+}
+
+.signature-secondary-button:hover:not(:disabled) {
+  background: rgba(66, 88, 112, 0.55);
+}
+
+.signature-privacy-note {
+  margin-top: 12px;
+}
+
+.signature-back-home {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  color: #9fb3c7;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.signature-back-home:hover {
+  color: #d4e5f5;
+}
+
+.signature-page > footer {
+  margin-top: 30px;
+}
+
+.signature-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .signature-page {
+    padding: 18px 13px 24px;
+  }
+
+  .signature-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .signature-prompt-card .signature-card-heading {
+    align-items: flex-start;
+  }
+
+  .signature-prompt-text {
+    min-height: 340px;
+  }
+
+  .signature-preview-card,
+  .signature-output-card {
+    grid-column: auto;
+  }
+
+  .signature-tag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .signature-preview-stage {
+    min-height: 160px;
+    padding: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-dropzone {
+    transition: none;
+  }
+}
