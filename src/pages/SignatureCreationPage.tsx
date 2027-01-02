@@ -144,7 +144,8 @@ export function SignatureCreationPage() {
   const loadSequence = useRef(0);
 
   useEffect(() => {
-    setPrompt((current) => current === lastPromptTemplate.current ? promptTemplate : current);
+    const previousPromptTemplate = lastPromptTemplate.current;
+    setPrompt((current) => current === previousPromptTemplate ? promptTemplate : current);
     lastPromptTemplate.current = promptTemplate;
   }, [promptTemplate]);
 
